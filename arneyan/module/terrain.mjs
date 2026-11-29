@@ -182,8 +182,10 @@ export async function rollSpotted(terrain, { roll = foundryRoll, twist = "" } = 
   const data = await terrainData();
   const row = data.codex?.terrains?.[terrain];
   if (!row) return null;
-  // The Codex: fog, whiteout, sandstorm or night without light makes it 2d4 × 5ft (a twist of that kind).
-  const murk = /\b(fog|whiteout|sandstorm|night)\b/i.test(twist);
+  // The Codex: fog, whiteout, sandstorm or night without light makes it 2d4 × 5ft. Of the twists, the fogs and the
+  // whiteout hide everything from the start (the Desert's sandstorm only rolls in during round 2, and the Roads' night
+  // is lit by lanterns), so only they shorten it.
+  const murk = /\b(fog|whiteout)\b/i.test(twist);
   const m = murk && !/^light/i.test(row.spotted) ? ["", "2d4", "5"] : String(row.spotted).match(/^(\d+d\d+)\s*[×x]\s*(\d+)\s*ft$/);
   const note = data.codex.spottedNote ?? "";   // the Codex's own words (daylight, neither side hiding; fog and night)
   if (!m) return { text: row.spotted, feet: null, note };

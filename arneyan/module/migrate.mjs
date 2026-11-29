@@ -1308,7 +1308,9 @@ export async function classRework(actors, fetch, grant, notes, { kitBefore = new
           const granted = new Set(actor.items.filter(i => flag(i, "grantedBy") === kit.id).map(i => i.name));
           const added0 = (f, idx) => !!namesBefore && !namesBefore.includes(f.name) && !granted.has(f.name);
           // Never a second copy of a feature this kit already gave (a list that grew in the middle shifts the old places).
-          const only = new Set(feats.map((f, idx) => ((Number(f.level) || 1) <= level && !granted.has(f.name) && ((before[idx] ?? 99) > level || added0(f, idx)) ? `${kit.id}.${idx}` : null)).filter(Boolean));
+          // Its old level by name where the list moved (a feature inserted earlier shifts the later ones' places).
+          const oldLevel = (f, idx) => (namesBefore?.includes(f.name) ? before[namesBefore.indexOf(f.name)] : before[idx]) ?? 99;
+          const only = new Set(feats.map((f, idx) => ((Number(f.level) || 1) <= level && !granted.has(f.name) && (oldLevel(f, idx) > level || added0(f, idx)) ? `${kit.id}.${idx}` : null)).filter(Boolean));
           const added = only.size ? await grant.kit(actor, kit, only) : [];
           if (added?.length) (notes.classAdded[actor.name] ??= []).push(...added);
           const lower = actor.items.filter(i => flag(i, "grantedBy") === kit.id).map(i => {

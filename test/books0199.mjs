@@ -101,6 +101,7 @@ assert.deepEqual((({ text, n, feet }) => ({ text, n, feet }))(await TE.rollSpott
 assert.equal((await TE.rollSpotted("Swamp", { roll: async () => 5 })).feet, 50, "Swamp is the Codex's Swamp and marsh");
 assert.equal((await TE.rollSpotted("Underground")).feet, null);
 assert.equal((await TE.rollSpotted("Swamp", { roll: async f => (f === "2d4" ? 4 : 9), twist: "Fog" })).feet, 20, "fog: 2d4 × 5ft");
+assert.equal((await TE.rollSpotted("Desert", { roll: async f => (f === "2d4" ? 4 : 9), twist: "Sandstorm" })).feet, 270, "the sandstorm rolls in later");
 for (const [twist, title] of [["Sucking mud", "Sucking mud"], ["Channels", "Hidden drop-offs and channels"], ["Sinking sand", "Sinking sand"], ["Lake ice", "Lake ice and snow crust"], ["Snowfield", "Lake ice and snow crust"]]) {
   const r = await TE.twistRule(twist);
   assert.equal(r?.title, title, twist);
@@ -135,5 +136,11 @@ console.log("OK terrain card");
   const b = mk("Deleted", ["Companion", "Pack Tactics", "Beast Bond"]);
   await M.classRework([b.actor], fetch, grant, notes, { kitBefore: new Map([["Deleted.k1", [1, 1, 3]]]), kitNamesBefore: b.names, classOf: x => x.items[0] });
   assert.deepEqual(got, [], "one the GM deleted stays deleted");
+  got.length = 0;
+  // A deleted feature after the insertion stays deleted too (its old level is read by name, not by place).
+  const c = mk("Shifted", ["Companion", "Beast Bond"]);
+  c.actor.items.splice(3, 1);
+  await M.classRework([c.actor], fetch, grant, notes, { kitBefore: new Map([["Shifted.k1", [1, 3]]]), kitNamesBefore: c.names, classOf: x => x.items[0] });
+  assert.deepEqual(got, ["Pack Tactics"], "Beast Bond, deleted by the GM, stays deleted");
   console.log("OK kit features added mid-list");
 }

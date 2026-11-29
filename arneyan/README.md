@@ -14,7 +14,7 @@ Version 0.10.141 · Foundry v13 and v14 · **Playtest release**
 - **Kits replace their base feature:** a kit feature with the same name as a class feature (Bloodline Ability, Bloodline Awakening, Great Work) replaces it, so it isn't listed twice.
 - **The Lidless Codex:** the new Secret is in the Equipment compendium, with its full text (each kin, the work and the eye tyrants).
 - **One thing to tidy by hand:** the Battle Caster kit's Caster's Guard is now part of Broader Study's 9th-level step. A 9th-level or higher Battle Caster keeps an old Caster's Guard on the sheet; delete it.
-- **Terrain encounter cards:** they now show how far apart the two sides are when they spot each other (rolled from the Codex's Terrain table; 2d4 × 5ft when the twist is fog, night, a whiteout or a sandstorm). Twists with Codex rules (Sucking mud, Channels, Sinking sand, Lake ice, Snowfield) show those rules with their DCs.
+- **Terrain encounter cards:** they now show how far apart the two sides are when they spot each other (rolled from the Codex's Terrain table; 2d4 × 5ft when the twist is fog or a whiteout). Twists with Codex rules (Sucking mud, Channels, Sinking sand, Lake ice, Snowfield) show those rules with their DCs.
 
 ## What's new in 0.10.140
 
