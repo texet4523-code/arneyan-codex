@@ -121,20 +121,20 @@ def table_rows(c):
     one cell (Word repeated it, and tbl_rows kept one); a cell spanning rows repeats in the rows below at its place, as
     Word's merged cell did."""
     _, _, _, head, bodies, foot = c
-    rows, carry = [], {}          # carry: column -> [text, rows still to fill]
+    rows, carry = [], {}          # carry: column -> [text, rows still to fill, columns it spans]
 
     def add(rs):
         for r in rs:
             cells, col, src = [], 0, list(r[1])
             while src or carry and max(carry) >= col:
                 if col in carry:
-                    txt, left = carry[col]
+                    txt, left, span = carry[col]
                     cells.append(txt)
                     if left <= 1:
                         del carry[col]
                     else:
-                        carry[col] = [txt, left - 1]
-                    col += 1
+                        carry[col] = [txt, left - 1, span]
+                    col += span
                     continue
                 if not src:
                     col += 1
@@ -143,7 +143,7 @@ def table_rows(c):
                 txt = plain_text(cell[4]).strip()
                 cells.append(txt)
                 if cell[2] > 1:
-                    carry[col] = [txt, cell[2] - 1]
+                    carry[col] = [txt, cell[2] - 1, max(1, cell[3])]
                 col += max(1, cell[3])
             rows.append(cells)
     add(head[1])
