@@ -1176,6 +1176,15 @@ const classSource = cls => {
 };
 
 /** Each kit's feature levels before this update changes them (a kit's list is refreshed by the main pass). */
+/** The names of each kit's features before the update (by kit uuid), so the rework can tell a feature the books added
+ * to a kit's list (HB v0.10.98: the Beast Master's Pack Tactics, the Necromancer kits' Reshapes lines) from one the GM
+ * deleted. Pure, for tests. */
+export function kitNamesOf(actors) {
+  const out = new Map();
+  for (const actor of actors ?? []) for (const k of actor?.items?.filter?.(i => i.type === "kit") ?? []) out.set(k.uuid ?? `${actor.id}.${k.id}`, (k.system?.features ?? []).map(f => f?.name ?? ""));
+  return out;
+}
+
 export function kitLevelsOf(actors) {
   const out = new Map();
   for (const actor of actors ?? []) for (const k of actor?.items?.filter?.(i => i.type === "kit") ?? []) out.set(k.uuid ?? `${actor.id}.${k.id}`, (k.system?.features ?? []).map(f => Number(f?.level) || 1));
@@ -1223,7 +1232,7 @@ export function slotTableFrom(cls, src) {
   return JSON.stringify(had) === JSON.stringify(now) ? {} : { "system.slotTable": clone(now) };
 }
 
-export async function classRework(actors, fetch, grant, notes, { kitBefore = new Map(), worldItems = [], classOf = null } = {}) {
+export async function classRework(actors, fetch, grant, notes, { kitBefore = new Map(), kitNamesBefore = new Map(), worldItems = [], classOf = null } = {}) {
   const flag = (i, k) => i?.flags?.[SYS]?.[k];
   for (const cls of worldItems ?? []) {
     try {
@@ -1293,7 +1302,13 @@ export async function classRework(actors, fetch, grant, notes, { kitBefore = new
         if (cls) {
           const level = Number(cls.system?.levels) || 1;
           // Newly reached, or a new place in the list (books v0.10.56: a Path's list grew from two features to four).
-          const only = new Set(feats.map((f, idx) => ((Number(f.level) || 1) <= level && (before[idx] ?? 99) > level ? `${kit.id}.${idx}` : null)).filter(Boolean));
+          // A feature the books added in the middle of the list (HB v0.10.98) counts as new too, when its name wasn't in
+          // the kit before and the character has no feature of that name from this kit (one the GM deleted stays gone).
+          const namesBefore = kitNamesBefore.get(kit.uuid ?? `${actor.id}.${kit.id}`) ?? null;
+          const granted = new Set(actor.items.filter(i => flag(i, "grantedBy") === kit.id).map(i => i.name));
+          const added0 = (f, idx) => !!namesBefore && !namesBefore.includes(f.name) && !granted.has(f.name);
+          // Never a second copy of a feature this kit already gave (a list that grew in the middle shifts the old places).
+          const only = new Set(feats.map((f, idx) => ((Number(f.level) || 1) <= level && !granted.has(f.name) && ((before[idx] ?? 99) > level || added0(f, idx)) ? `${kit.id}.${idx}` : null)).filter(Boolean));
           const added = only.size ? await grant.kit(actor, kit, only) : [];
           if (added?.length) (notes.classAdded[actor.name] ??= []).push(...added);
           const lower = actor.items.filter(i => flag(i, "grantedBy") === kit.id).map(i => {
@@ -1331,6 +1346,7 @@ export async function runMigration({ force = false, legacy = null } = {}) {
   // 0.10.65: class features at the books' new levels (once, coming from an earlier version, or for a retried actor).
   const rework = (due && !newerThan(CLASS_REWORK, version) && newerThan(CLASS_REWORK, from)) || (!due && !!retry?.classes);
   const kitBefore = rework ? kitLevelsOf(only ? game.actors.filter(a => only.actors.has(a.id)) : game.actors) : new Map();
+  const kitNamesBefore = rework ? kitNamesOf(only ? game.actors.filter(a => only.actors.has(a.id)) : game.actors) : new Map();
   // First everything that's safe: unedited items, and older items already the same as the compendium.
   const res = await pass(fetch, { legacy: legacy ?? "skip", notes, actorIds, version, only });
   let legacyDone = 0;
@@ -1348,7 +1364,7 @@ export async function runMigration({ force = false, legacy = null } = {}) {
     const opts = { arneyanGrant: true };
     await classRework(only ? game.actors.filter(a => only.actors.has(a.id)) : game.actors, fetch,
       { cls: (actor, cls, ids) => P.syncClassFeatures(actor, cls, opts, { only: ids }), kit: (actor, kit, ids) => P.syncKitFeatures(actor, kit, opts, { only: ids }) },
-      notes, { kitBefore, worldItems: only ? [] : (game.items?.contents ?? []), classOf: P.classForKit });
+      notes, { kitBefore, kitNamesBefore, worldItems: only ? [] : (game.items?.contents ?? []), classOf: P.classForKit });
   }
   // 0.10.81 (books v0.10.40, K47): Legendary Resistance leaves the game; the Bestiary's line comes off solos in the world.
   if (due && newerThan(SOLO_REWORK, from) && !newerThan(SOLO_REWORK, version)) {

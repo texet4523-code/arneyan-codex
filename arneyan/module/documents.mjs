@@ -814,9 +814,9 @@ export class ArneyanActor extends Actor {
     const paHint = paOn && (sitDisHint || sit.disHint || (byHand && otherDis));
     if (paHint) notes.push(`Power Attack: the roll already has Disadvantage, so another Disadvantage changes nothing; the extra damage die still counts.`);
     notes.push(...sit.notes);
-    // Smite (books v0.10.38, K44 S4): the Paladin's first hit each encounter Smites unless they save the use.
+    // Smite (books v0.10.38, K44 S4; HB v0.10.98): the Paladin's first hit each encounter Smites and spends a use, unless they choose not to.
     const smite = this.firstSmite();
-    if (smite) notes.push(`Smite: your first hit this encounter Smites automatically unless you choose to save the use (${ArneyanItem.usesLeftText(smite.item.usesCount)}).`);
+    if (smite) notes.push(`Smite: your first hit this encounter Smites and spends a use, unless you choose not to (${ArneyanItem.usesLeftText(smite.item.usesCount)}).`);
     if (this.system.noAct) notes.unshift(`${this.name} cannot take actions right now.`);
     return sit.after(await d20Roll({
       actor: this, kind: "attack", mode, why, critAt: this.system.critRange ?? 20,

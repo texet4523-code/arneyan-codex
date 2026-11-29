@@ -50,15 +50,29 @@ function prettyTraits(t) {
 }
 
 /**
- * The class features a kit's own feature of the same name replaces (C32, R-F57): ids of abilities granted by a class
- * item whose name matches an ability granted by a kit on the same actor. Pure, for tests.
+ * The class features a kit's own feature replaces (C32, R-F57): ids of abilities the kit's class granted that the kit's
+ * list marks as replaced (`replaces`) and that the kit gave its own copy of. Pure, for tests.
  */
 export function replacedByKit(items) {
   const list = [...(items ?? [])];
-  const typeOf = new Map(list.map(i => [i.id, i.type]));
-  const by = i => i?.flags?.arneyan?.grantedBy;
-  const kitNames = new Set(list.filter(i => i.type === "ability" && typeOf.get(by(i)) === "kit").map(i => i.name));
-  return new Set(list.filter(i => i.type === "ability" && typeOf.get(by(i)) === "class" && kitNames.has(i.name)).map(i => i.id));
+  const byId = new Map(list.map(i => [i.id, i]));
+  const by = i => byId.get(i?.flags?.arneyan?.grantedBy);
+  const out = new Set();
+  for (const kit of list.filter(i => i.type === "kit")) {
+    const clsName = String(kit.system?.className ?? "").toLowerCase();
+    // Only the base features the kit's own list says it replaces (`replaces`), and only from the kit's own class.
+    const names = new Set((kit.system?.features ?? []).filter(f => f?.replaces).map(f => f.replaces));
+    for (const f of list.filter(i => i.flags?.arneyan?.grantedBy === kit.id && i.flags?.arneyan?.replaces)) names.add(f.flags.arneyan.replaces);
+    if (!names.size) continue;
+    const kitHas = new Set(list.filter(i => i.type === "ability" && i.flags?.arneyan?.grantedBy === kit.id).map(i => i.name));
+    for (const a of list) {
+      const src = by(a);
+      if (a.type !== "ability" || src?.type !== "class" || !names.has(a.name) || !kitHas.has(a.name)) continue;
+      const n = String(src.name ?? "").toLowerCase();
+      if (!clsName || n === clsName || n.startsWith(clsName + " ")) out.add(a.id);
+    }
+  }
+  return out;
 }
 
 export class ArneyanTextEditor extends HandlebarsApplicationMixin(ApplicationV2) {

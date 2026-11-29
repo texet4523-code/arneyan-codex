@@ -178,15 +178,17 @@ export async function rollTwist(terrain, { roll = foundryRoll } = {}) {
  * R-F54 (K310): how far apart the two sides are when they notice each other (the Codex's Terrain table, "Spotted at"),
  * rolled: { text: "2d6 × 20ft", feet, note } (no feet underground, where it's the edge of the party's light).
  */
-export async function rollSpotted(terrain, { roll = foundryRoll } = {}) {
+export async function rollSpotted(terrain, { roll = foundryRoll, twist = "" } = {}) {
   const data = await terrainData();
   const row = data.codex?.terrains?.[terrain];
   if (!row) return null;
-  const m = String(row.spotted).match(/^(\d+d\d+)\s*[×x]\s*(\d+)\s*ft$/);
+  // The Codex: fog, whiteout, sandstorm or night without light makes it 2d4 × 5ft (a twist of that kind).
+  const murk = /\b(fog|whiteout|sandstorm|night)\b/i.test(twist);
+  const m = murk && !/^light/i.test(row.spotted) ? ["", "2d4", "5"] : String(row.spotted).match(/^(\d+d\d+)\s*[×x]\s*(\d+)\s*ft$/);
   const note = data.codex.spottedNote ?? "";   // the Codex's own words (daylight, neither side hiding; fog and night)
   if (!m) return { text: row.spotted, feet: null, note };
   const n = await roll(m[1]);
-  return { text: row.spotted, n, feet: n * Number(m[2]), note };
+  return { text: murk && !/^light/i.test(row.spotted) ? `2d4 × 5ft, for the ${twist.toLowerCase()}` : row.spotted, n, feet: n * Number(m[2]), note };
 }
 
 /** The Codex rule a twist now has numbers from (Sucking mud, Channels, Sinking sand, Lake ice, Snowfield), or null. */
@@ -255,7 +257,7 @@ export async function terrainEncounter(terrain, { deadly = false, levels = null 
     Object.assign(state, { label: r.label, option: r.option, foes: fitOption(r.option, levels, deadly, { retainers: party.retainers }), book: false });
     state.twist = await rollTwist(terrain);
     state.twistRule = state.twist ? await twistRule(state.twist.name) : null;
-    state.spotted = await rollSpotted(terrain);
+    state.spotted = await rollSpotted(terrain, { twist: state.twist?.name ?? "" });
     state.way = await wayThrough(r.option);
   }
   const budget = state.foes ? encounterBudget(levels, state.foes, { retainers: party.retainers }) : null;

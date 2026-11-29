@@ -12,7 +12,7 @@
 - The Two-handed trait on the Catalogue's two-slot melee weapons that aren't Versatile.
 """
 import copy, glob, html, json, os, re
-from lib import OUT, fid
+from lib import OUT, fid, HtmlBuf
 import books_md
 import build_mt_items
 from icons import icon
@@ -96,6 +96,13 @@ def secrets():
     out = []
     for m in re.finditer(r"^- \*\*(.+?)\*\* \[Unique\] \(([^)]+)\)\.\s*(.+)$", block, re.M):
         name, form, text = m.group(1), m.group(2).strip(), m.group(3).strip()
+        # M&T 0.10.94 (the Lidless Codex): an entry can go on in indented lines (sub-bullets and paragraphs) up to the
+        # next Secret; they belong to its card.
+        rest = block[m.end():]
+        nxt = re.search(r"^\S", rest, re.M)
+        more = rest[:nxt.start()] if nxt else rest
+        if more.strip():
+            text = text + "\n" + more.rstrip()
         st = re.search(r"\*Study:\*([^*]*)", text)
         study = None
         if st:
@@ -110,8 +117,32 @@ def secrets():
     return out
 
 
+def _inline(t):
+    t = html.escape(t)
+    t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"\*([A-Z][A-Za-z ,']+):\*", r"<strong>\1:</strong>", t)
+    return re.sub(r"\*([^*]+)\*", r"<em>\1</em>", t)
+
+
+def secret_more(more):
+    """A Secret's indented lines: "  - " items (deeper indents nest) and "  " paragraphs, as HTML."""
+    buf = HtmlBuf()
+    for ln in more.splitlines():
+        if not ln.strip():
+            continue
+        ind = len(ln) - len(ln.lstrip(" "))
+        t = ln.strip()
+        if t.startswith("- "):
+            buf.li(_inline(t[2:]), max(0, ind // 2 - 1))
+        else:
+            buf.add(f"<p>{_inline(t)}</p>")
+    return buf.html()
+
+
 def secret_html(name, form, text):
-    """A Secret's card: its form, then Study / Teaches / The work / You gain / Upkeep as their own lines, then its history."""
+    """A Secret's card: its form, then Study / Teaches / The work / You gain / Upkeep as their own lines, then its history.
+    Indented lines after the entry's own (the Lidless Codex) follow as lists and paragraphs."""
+    text, _, more = text.partition("\n")
     body = html.escape(text)
     first = [True]
 
@@ -129,7 +160,7 @@ def secret_html(name, form, text):
         how = "Studied with its living holder, if they agree (Study a Secret)."
     else:
         how = "Studied in downtime (Study a Secret); no one can teach it."
-    return (f"<p><em>Secret ({html.escape(form)}).</em> " + body + "</p>"
+    return (f"<p><em>Secret ({html.escape(form)}).</em> " + body + "</p>" + secret_more(more)
             + f"<p class=\"arn-note\">Monsters &amp; Treasure, Secrets: one of a kind, never sold, placed by the GM. {how}</p>").replace("<p></p>", "")
 
 

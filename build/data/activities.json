@@ -893,11 +893,11 @@
     "per": "round",
     "target": "self",
     "removeConditions": false,
-    "maxLevel": 4
+    "maxLevel": 0
    }
   ],
   "confidence": "high",
-  "why": "Once per round reactive defence."
+  "why": "Reactive melee defence all game (HB v0.10.98: Deflect turns missiles only); from 5th as many a round as the Deflect attempts."
  },
  "Ascetic Recovery|Monk": {
   "activities": [

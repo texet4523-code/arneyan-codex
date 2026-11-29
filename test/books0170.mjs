@@ -110,7 +110,7 @@ console.log("books0170: ok");
   // Review fixes: the Knight's Command button, the Monk's Parrying Stance, the two capped spells.
   const cfx = n => load("class-features", d => d.name === n);
   assert.ok(!cfx("Command (Charisma)").system.activities.some(a => a.name === "Expert in Arms"), "HB v0.10.86: Expert in Arms is always on");
-  assert.equal(load("class-features", d => d.name === "Parrying Stance" && d.system.activities?.length).system.activities[0].maxLevel, 4);
+  assert.equal(load("class-features", d => d.name === "Parrying Stance" && d.system.activities?.length).system.activities[0].maxLevel, 0, "HB v0.10.98: all game");
   assert.equal(load("spells", d => d.name === "Slay Living").system.damage, "(min(@cl, 15))d6");
   assert.ok(!load("class-features", d => d.name === "Woodcraft").system.rules.length);
   // A Mechanist's repeating crossbows hold 10 Shots from 9th level; nobody else's do.

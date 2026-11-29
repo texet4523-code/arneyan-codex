@@ -78,9 +78,15 @@ for (const k of ["Draconic (Sorcerer)", "Alchemist (Artificer)"]) {
 }
 const S = await import("../arneyan/module/sheets.mjs");
 {
-  const items = [{ id: "c", type: "class" }, { id: "k", type: "kit" }, { id: "a", type: "ability", name: "Bloodline Ability", flags: { arneyan: { grantedBy: "c" } } },
+  const items = [{ id: "c", type: "class", name: "Sorcerer" }, { id: "k", type: "kit", system: { className: "Sorcerer", features: [{ name: "Bloodline Ability", replaces: "Bloodline Ability" }] } },
+    { id: "a", type: "ability", name: "Bloodline Ability", flags: { arneyan: { grantedBy: "c" } } },
     { id: "b", type: "ability", name: "Bloodline Ability", flags: { arneyan: { grantedBy: "k" } } }, { id: "d", type: "ability", name: "Metamagic", flags: { arneyan: { grantedBy: "c" } } }];
   assert.deepEqual([...S.replacedByKit(items)], ["a"]);
+  // Not across classes: a Warlock (Blade) kit's Extra Attack doesn't hide a Paladin's.
+  const multi = [{ id: "p", type: "class", name: "Paladin" }, { id: "w", type: "class", name: "Warlock (Pact of the Blade)" },
+    { id: "k", type: "kit", system: { className: "Warlock", features: [{ name: "Extra Attack", level: 7 }] } },
+    { id: "x", type: "ability", name: "Extra Attack", flags: { arneyan: { grantedBy: "p" } } }, { id: "y", type: "ability", name: "Extra Attack", flags: { arneyan: { grantedBy: "k" } } }];
+  assert.deepEqual([...S.replacedByKit(multi)], []);
 }
 console.log("OK kit replacements");
 
@@ -94,6 +100,7 @@ const TE = await import("../arneyan/module/terrain.mjs");
 assert.deepEqual((({ text, n, feet }) => ({ text, n, feet }))(await TE.rollSpotted("Forest", { roll: async () => 7 })), { text: "2d6 × 10ft", n: 7, feet: 70 });
 assert.equal((await TE.rollSpotted("Swamp", { roll: async () => 5 })).feet, 50, "Swamp is the Codex's Swamp and marsh");
 assert.equal((await TE.rollSpotted("Underground")).feet, null);
+assert.equal((await TE.rollSpotted("Swamp", { roll: async f => (f === "2d4" ? 4 : 9), twist: "Fog" })).feet, 20, "fog: 2d4 × 5ft");
 for (const [twist, title] of [["Sucking mud", "Sucking mud"], ["Channels", "Hidden drop-offs and channels"], ["Sinking sand", "Sinking sand"], ["Lake ice", "Lake ice and snow crust"], ["Snowfield", "Lake ice and snow crust"]]) {
   const r = await TE.twistRule(twist);
   assert.equal(r?.title, title, twist);
@@ -104,3 +111,29 @@ const html = TE.cardHtml({ terrain: "Swamp", band: "1-4", pl: 3, n: 2, deadly: f
   twist: { n: 1, name: "Sucking mud", axis: "hazard", text: "..." }, twistRule: await TE.twistRule("Sucking mud"), spotted: { text: "2d6 × 10ft", n: 6, feet: 60, note: "x" } }, null);
 assert.ok(html.includes("Spotted at:") && html.includes("60ft") && html.includes("Sucking mud</strong> (the Codex)"));
 console.log("OK terrain card");
+
+// Review fix: a feature the books put in the middle of a kit's list reaches characters past its level (Pack Tactics).
+{
+  const KIT = "Compendium.arneyan.kits.Item.bm";
+  const mk = (name, namesBefore) => {
+    const cls = { id: "c1", uuid: `${name}.c1`, type: "class", name: "Ranger", flags: { arneyan: { reworked: M.CLASS_REWORK } }, system: { levels: 5, features: [] }, update: async () => {} };
+    const kit = { id: "k1", uuid: `${name}.k1`, type: "kit", name: "Beast Master (Ranger)", flags: {}, _stats: { compendiumSource: KIT },
+      system: { features: [{ name: "Companion", level: 1 }, { name: "Pack Tactics", level: 2 }, { name: "Beast Bond", level: 3 }] } };
+    kit.update = async () => {};
+    const g = (id, n, idx) => ({ id, type: "ability", name: n, system: { level: 1 }, flags: { arneyan: { grantedBy: "k1", source: `k1.${idx}` } } });
+    const items = [cls, kit, g("a", "Companion", 0), g("b", "Beast Bond", 2)];
+    return { actor: { id: name, name, type: "character", items, updateEmbeddedDocuments: async () => {} }, names: new Map([[`${name}.k1`, namesBefore]]) };
+  };
+  const fetch = async u => (u === KIT ? { system: { features: [{ level: 1 }, { level: 2 }, { level: 3 }] } } : null);
+  const got = [];
+  const grant = { cls: async () => [], kit: async (actor, kit, only) => { const n = [...only].map(s => kit.system.features[Number(s.split(".").pop())].name); got.push(...n); return n; } };
+  const notes = { failed: [], classAdded: {}, classGone: {} };
+  const a = mk("New", ["Companion", "Beast Bond"]);
+  await M.classRework([a.actor], fetch, grant, notes, { kitBefore: new Map([["New.k1", [1, 3]]]), kitNamesBefore: a.names, classOf: x => x.items[0] });
+  assert.deepEqual(got, ["Pack Tactics"], "the new feature in the middle is granted");
+  got.length = 0;
+  const b = mk("Deleted", ["Companion", "Pack Tactics", "Beast Bond"]);
+  await M.classRework([b.actor], fetch, grant, notes, { kitBefore: new Map([["Deleted.k1", [1, 1, 3]]]), kitNamesBefore: b.names, classOf: x => x.items[0] });
+  assert.deepEqual(got, [], "one the GM deleted stays deleted");
+  console.log("OK kit features added mid-list");
+}
