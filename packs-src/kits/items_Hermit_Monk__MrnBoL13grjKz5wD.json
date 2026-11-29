@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-fist.svg",
  "system": {
-  "description": "<p>The ascetics of the Hollow Mountain and other remote places, who practise alone, with no students and no lineage.</p><ul><li><strong>Reshapes:</strong> Iron Mind (you gain it at 1st level).</li><li><strong>Mountain Communion:</strong> on a turn in which you do not move, the target of your Stun Attack has <strong>Disadvantage</strong> on its save. Fast Healing doubles when you meditate outdoors in natural surroundings for <strong>12 hours</strong>.<ul><li>9th level: on a turn you do not move, the first attack against you before your next turn has <strong>Disadvantage</strong>.</li></ul></li><li><strong>Unshaken Mind:</strong> you have Iron Mind from 1st level, not 8th.<ul><li>8th level: when you succeed on a <strong>Will save</strong>, the creature that forced it has <strong>Disadvantage</strong> on its save against your next Stun Attack before the end of your next turn.</li></ul></li></ul>",
+  "description": "<p>The ascetics of the Hollow Mountain and other remote places, who practise alone, with no students and no lineage.</p><ul><li><strong>Reshapes:</strong> Iron Mind (you gain it at 1st level).</li><li><strong>Mountain Communion:</strong> if you haven't moved yet this turn when you make a Stun Attack, the target has <strong>Disadvantage</strong> on its save. Fast Healing doubles when you meditate outdoors in natural surroundings for <strong>12 hours</strong>.<ul><li>9th level: if you end your turn in the space where you started it, the first attack against you before your next turn has <strong>Disadvantage</strong>.</li></ul></li><li><strong>Unshaken Mind:</strong> from 8th level, when you succeed on a <strong>Will save</strong>, the creature that forced it has <strong>Disadvantage</strong> on its save against your next Stun Attack before the end of your next turn.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -27,7 +27,7 @@
    {
     "name": "Mountain Communion",
     "level": 1,
-    "description": "<p>On a turn in which you do not move, the target of your Stun Attack has <strong>Disadvantage</strong> on its save. Fast Healing doubles when you meditate outdoors in natural surroundings for <strong>12 hours</strong>.</p><p>9th level: on a turn you do not move, the first attack against you before your next turn has <strong>Disadvantage</strong>.</p>",
+    "description": "<p>If you haven't moved yet this turn when you make a Stun Attack, the target has <strong>Disadvantage</strong> on its save. Fast Healing doubles when you meditate outdoors in natural surroundings for <strong>12 hours</strong>.</p><p>9th level: if you end your turn in the space where you started it, the first attack against you before your next turn has <strong>Disadvantage</strong>.</p>",
     "uses": {
      "value": 0,
      "max": 0,
@@ -38,7 +38,7 @@
    {
     "name": "Unshaken Mind",
     "level": 1,
-    "description": "<p>You have Iron Mind from 1st level, not 8th.</p><p>8th level: when you succeed on a <strong>Will save</strong>, the creature that forced it has <strong>Disadvantage</strong> on its save against your next Stun Attack before the end of your next turn.</p>",
+    "description": "<p>From 8th level, when you succeed on a <strong>Will save</strong>, the creature that forced it has <strong>Disadvantage</strong> on its save against your next Stun Attack before the end of your next turn.</p>",
     "uses": {
      "value": 0,
      "max": 0,
@@ -47,9 +47,9 @@
     "save": "",
     "rules": [
      {
-      "key": "adv.save",
-      "value": "1",
-      "when": "vs mind-affecting effects",
+      "key": "note.save",
+      "value": "{1:, 8:Unshaken Mind: when you succeed on a Will save, the creature that forced it has Disadvantage on its save against your next Stun Attack before the end of your next turn.}",
+      "when": "",
       "label": ""
      }
     ],

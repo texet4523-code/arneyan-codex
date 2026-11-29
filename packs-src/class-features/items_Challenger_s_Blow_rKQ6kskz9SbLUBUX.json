@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-visored-helm.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> When you use your action to attack, make one additional weapon attack as part of it, with <strong>Disadvantage</strong> (see Extra attacks in The Arneyan Codex). No <strong>Disadvantage</strong> against the creature you've Challenged; on a hit, it has <strong>Disadvantage</strong> on attacks against anyone but you until your next turn.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> When you use your action to attack, make one additional weapon attack as part of it, with <strong>Disadvantage</strong> (see Extra attacks in The Arneyan Codex).</li><li>No <strong>Disadvantage</strong> against the creature you've Challenged.</li><li>When the extra attack hits a creature, that creature has <strong>Disadvantage</strong> on attack rolls against anyone but you until the start of your next turn, whether or not it is your Challenged foe.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -30,7 +30,7 @@
     "damageType": "",
     "ability": "",
     "save": "",
-    "text": "One additional weapon attack as part of your attack action, with Disadvantage that no Advantage cancels. Against your Challenged foe, a hit gives it Disadvantage on attacks against anyone but you until your next turn.",
+    "text": "One additional weapon attack as part of your attack action, with Disadvantage that no Advantage cancels. When the extra attack hits a creature, it has Disadvantage on attack rolls against anyone but you until the start of your next turn, whether or not it is your Challenged foe.",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 0,
@@ -57,7 +57,7 @@
     "damageType": "",
     "ability": "",
     "save": "",
-    "text": "No Disadvantage on the extra attack (against your Challenged foe). Against your Challenged foe, a hit gives it Disadvantage on attacks against anyone but you until your next turn.",
+    "text": "No Disadvantage on the extra attack (against your Challenged foe). When the extra attack hits a creature, it has Disadvantage on attack rolls against anyone but you until the start of your next turn, whether or not it is your Challenged foe.",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 0,

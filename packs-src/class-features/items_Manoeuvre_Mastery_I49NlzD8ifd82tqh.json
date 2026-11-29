@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-swordman.svg",
  "system": {
-  "description": "<p>Manoeuvres that impose <strong>Disadvantage</strong> on your own attack roll (Shield Blow) are now rolled normally, with no <strong>Disadvantage</strong>.</p><ul><li><ul><li>9th level: you learn the other two Fighter Manoeuvres.</li><li>15th level: manoeuvres that would impose <strong>Disadvantage</strong> on your attack roll are rolled with <strong>Advantage</strong> instead.</li></ul></li></ul>",
+  "description": "<p>when you use Shield Blow, you don't have <strong>Disadvantage</strong> on the attack roll. This doesn't change the Power Attack feat.</p><ul><li><ul><li>9th level: you learn the other two Fighter Manoeuvres.</li><li>15th level: you have <strong>Advantage</strong> on Shield Blow's attack roll instead.</li></ul></li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-fist.svg",
  "system": {
-  "description": "<p>The first attack that would hit you each encounter is a Deflect that succeeds without a roll. Does not work against attacks you cannot perceive (invisible, surprise, etc.).</p>",
+  "description": "<p>The first attack that would hit you each encounter misses. Does not work against attacks you cannot perceive (invisible, surprise, etc.).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -31,7 +31,7 @@
     "damageType": "",
     "ability": "",
     "save": "",
-    "text": "The first attack you can perceive that would hit you each encounter misses instead, no roll needed (a Deflect that succeeds without a roll).",
+    "text": "The first attack you can perceive that would hit you each encounter misses instead, no roll needed.",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 1,

@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-death-skull.svg",
  "system": {
-  "description": "<p>The secret of lichdom is yours (see Lichdom, below). Becoming a lich still costs the phylactery, the poison and the ritual, and stays your choice. A Necromancer who refuses lichdom gains instead one more free use of Animate Dead a day and Undead Mastery +5.</p>",
+  "description": "<ul><li><strong>Effect:</strong> The secret of lichdom is yours (see Lichdom, below). Becoming a lich still costs the phylactery, the poison and the ritual, and stays your choice. A Necromancer who refuses lichdom has six free uses of Animate Dead a day and Undead Mastery +5 instead.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -25,7 +25,7 @@
  },
  "effects": [],
  "folder": "DqdJNaQd2J7f0YnS",
- "sort": 17,
+ "sort": 18,
  "ownership": {
   "default": 0
  },

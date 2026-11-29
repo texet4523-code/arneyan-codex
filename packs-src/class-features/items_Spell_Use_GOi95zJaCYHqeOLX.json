@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-death-skull.svg",
  "system": {
-  "description": "<p>Cast spells from the Necromancer spell list using standard slot progression. The save DC of your Necromancy spells is increased by 1 (Death Magic).</p>",
+  "description": "<ul><li><strong>Effect:</strong> Cast spells from the Necromancer spell list using standard slot progression. The save DC of your Necromancy spells is increased by 1 (Death Magic).</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

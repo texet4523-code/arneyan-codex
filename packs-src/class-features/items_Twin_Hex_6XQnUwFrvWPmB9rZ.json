@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-witch-flight.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> When you Hex, you may name a second creature within the Hex's range. All take the <strong>Disadvantage</strong> you chose; each saves on its own, and one shaking it off leaves it on the others.</li><li><strong>15th:</strong> You may name a third creature.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> When you Hex, you may name a second creature within the Hex's range.</li><li>All take the <strong>Disadvantage</strong> you chose; each saves on its own, and one shaking it off leaves it on the others.</li><li>When you Hex again while a creature is still under your Hex, you may keep it as one of the creatures you name; it makes no new save.</li><li><strong>15th:</strong> You may name a third creature.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -25,7 +25,7 @@
  },
  "effects": [],
  "folder": "1dlV9nfuiRwL22Wo",
- "sort": 7,
+ "sort": 6,
  "ownership": {
   "default": 0
  },

@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-hood.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> The first hit each fight with a poisoned weapon also deals +<strong>1d6</strong> poison damage. The target makes a <strong>Fortitude save</strong> against your Class Save DC to negate the extra damage.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> The first hit each encounter with a poisoned weapon also deals +<strong>1d6</strong> poison damage. The target makes a <strong>Fortitude save</strong> against your Class Save DC to negate the extra damage.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -26,7 +26,7 @@
    {
     "key": "damage",
     "value": "+1d6",
-    "when": "first hit each fight with a poisoned weapon (poison; Fortitude save negates)",
+    "when": "first hit each encounter with a poisoned weapon (poison; Fortitude save negates)",
     "label": ""
    }
   ],

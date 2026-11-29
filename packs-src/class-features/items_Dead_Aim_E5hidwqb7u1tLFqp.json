@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-pistol-gun.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> If you did not move or attack last turn, your first shot this turn has <strong>Advantage</strong> and deals +<strong>1d6</strong> damage.<ul><li>15th level: its bonus damage rises to +<strong>2d6</strong>.</li></ul></li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> If you did not move or attack last turn, your first shot this turn has <strong>Advantage</strong> and deals +<strong>1d6</strong> damage. On your first turn of an encounter, this counts if you haven't moved yet that turn.<ul><li>15th level: its bonus damage rises to +<strong>2d6</strong>.</li></ul></li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -30,7 +30,7 @@
     "damageType": "",
     "ability": "",
     "save": "",
-    "text": "If you did not move or attack last turn, your first shot this turn has Advantage and deals +{1:1d6, 15:2d6} damage.",
+    "text": "If you did not move or attack last turn, your first shot this turn has Advantage and deals +{1:1d6, 15:2d6} damage. On your first turn of an encounter, this counts if you haven't moved yet that turn.",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 0,
@@ -55,13 +55,13 @@
    {
     "key": "adv.attack.ranged",
     "value": "1",
-    "when": "first shot this turn, if you did not move or attack last turn",
+    "when": "first shot this turn, if you did not move or attack last turn (on your first turn of an encounter: if you haven't moved yet)",
     "label": ""
    },
    {
     "key": "damage.ranged",
     "value": "3:1d6, 15:2d6",
-    "when": "first shot this turn, if you did not move or attack last turn",
+    "when": "first shot this turn, if you did not move or attack last turn (on your first turn of an encounter: if you haven't moved yet)",
     "label": ""
    }
   ],

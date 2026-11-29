@@ -30,7 +30,7 @@ assert.equal(new Set(names).size, names.length, "a spell name appears twice in t
 const byName = Object.fromEntries(sp.map(d => [d.name, d]));
 const inFolder = f => sp.filter(d => folders[d.folder] === f).map(d => d.name);
 for (const f of ["Witch", "Necromancer", "Warlock"]) assert.ok(inFolder(f).length, `no ${f} folder of spells`);
-for (const n of ["Ill Omen", "Hex of Stumbling", "Bind Wound", "Evil Eye", "Contagion", "Withering Glance", "Wither Limb", "Withering Curse"]) {
+for (const n of ["Ill Omen", "Stumbling Curse", "Bind Wound", "Evil Eye", "Contagion", "Withering Glance", "Wither Limb", "Withering Curse"]) {
   assert.ok(byName[n], `Witch spell ${n} missing`);
   assert.ok(byName[n].system.classes.includes("Witch"), `${n} not on the Witch list`);
 }
@@ -41,8 +41,8 @@ for (const n of ["Eldritch Blast", "Enslave", "Slay Living"]) assert.ok(byName[n
 assert.deepEqual(byName.Contagion.system.classes, ["Witch", "Necromancer"]);
 assert.ok(byName["Cause Fear"].system.classes.includes("Warlock"), "Cause Fear is the Abyssal Path's 1st-level spell too");
 const s = n => byName[n].system;
-assert.equal(s("Hex of Stumbling").level, 1); assert.equal(s("Hex of Stumbling").save, "ref"); assert.equal(s("Hex of Stumbling").saveEffect, "Negates");
-assert.equal(s("Hex of Stumbling").range, "Range 30ft");
+assert.equal(s("Stumbling Curse").level, 1); assert.equal(s("Stumbling Curse").save, "ref"); assert.equal(s("Stumbling Curse").saveEffect, "Negates");
+assert.equal(s("Stumbling Curse").range, "Range 30ft");
 assert.equal(s("Bind Wound").damage, "1d8 + min(@cl, 10)"); assert.equal(s("Bind Wound").damageType, "healing"); assert.equal(s("Bind Wound").range, "Touch");   // 1d8 since HB v0.10.74
 assert.equal(s("Cause Light Wounds").damage, "1d8 + min(@cl, 5)"); assert.equal(s("Cause Light Wounds").damageType, "necrotic"); assert.equal(s("Cause Light Wounds").save, "", "a touch attack, no save (Handbook v0.10.11)");
 assert.equal(s("Horrid Wilting").damage, "(min(@cl, 20))d6"); assert.equal(s("Horrid Wilting").template.type, "circle"); assert.equal(s("Horrid Wilting").template.size, 30);
@@ -154,7 +154,7 @@ const wizard = makeItem(IM.ClassData, "class", "Witch", { levels: 3, bthProgress
   slotTable: Array.from({ length: 24 }, () => [2, 2, 1, 0, 0, 0, 0, 0, 0, 0]) });
 const staff = makeItem(IM.WeaponData, "weapon", "Staff", { damage: "1d6", equipped: true });
 const dagger = makeItem(IM.WeaponData, "weapon", "Dagger", { damage: "1d4", equipped: false });
-const hexS = makeItem(IM.SpellData, "spell", "Hex of Stumbling", { level: 1, className: "Witch", prepared: true, save: "ref" });
+const hexS = makeItem(IM.SpellData, "spell", "Stumbling Curse", { level: 1, className: "Witch", prepared: true, save: "ref" });
 const omen = makeItem(IM.SpellData, "spell", "Ill Omen", { level: 0, className: "Witch" });
 const bindW = makeItem(IM.SpellData, "spell", "Bind Wound", { level: 2, className: "Witch", prepared: false });
 const buff = makeItem(IM.AbilityData, "ability", "Patron Buff", { uses: { value: 1, max: 1, per: "day" } });
@@ -170,7 +170,7 @@ assert.equal(new Set(ids).size, ids.length, "HUD action ids are unique");
 for (const g of Object.keys(hud)) assert.ok(g in TAH_GROUPS, `unknown group ${g}`);
 assert.deepEqual(hud.attacks.map(a => a.name), ["Staff"], "only the weapon in hand when one is");
 assert.deepEqual(hud.cantrips.map(a => a.name), ["Ill Omen"]);
-assert.deepEqual(hud["spells-1"].map(a => a.name), ["Hex of Stumbling"]);
+assert.deepEqual(hud["spells-1"].map(a => a.name), ["Stumbling Curse"]);
 assert.equal(hud["spells-2"].length, 0, "unprepared spells stay off the HUD");
 assert.deepEqual(hud.abilities.map(a => a.name), ["Patron Buff"], "passive features stay off the HUD");
 assert.equal(hud.abilities[0].info1.text, "1/1");

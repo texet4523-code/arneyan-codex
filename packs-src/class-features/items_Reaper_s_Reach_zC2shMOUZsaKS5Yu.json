@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-hood.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> You can Cleave with any attack, not only a melee weapon, and a Cleave attack can be a Sneak Attack.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> You can Cleave with any attack, not only a melee attack. Once per round, your Cleave attack can be a Sneak Attack as well as your Sneak Attack that round, if its target meets a trigger.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

@@ -221,7 +221,8 @@ export const NAMED_UNIQUES = {
  * one that can be carried (not the Black Forge, the Blood Chalice, the Evergreen Spring, the Last Form or the Second Body). */
 export const SECRETS = ["The Golem Manuals", "The Grey Muster", "The Black Tome", "The Wasteborn Bestiary", "Orrin's Little Book",
   "The Brass Concordance", "The Phoenix Draught", "Tiahane's Tithe", "The Last Form", "Eyrie Eggs", "The Sleeping Egg", "The Black Forge",
-  "The Blood Chalice", "The Moonward Totem", "The Evergreen Spring", "A Name in Brass", "The Second Body", "A Nalwood Heartseed"];
+  "The Blood Chalice", "The Moonward Totem", "The Evergreen Spring", "A Name in Brass", "The Second Body", "A Nalwood Heartseed",
+  "The Lidless Codex"];   // M&T 0.10.94 (K331)
 export const CARRIED_SECRETS = SECRETS.filter(n => !["The Black Forge", "The Blood Chalice", "The Evergreen Spring", "The Last Form", "The Second Body"].includes(n));
 /** A dragon's hoard (M&T v0.10.45): an Adult's (G) holds a Secret on a d20 roll of 20, an Ancient's (H) on 19-20. */
 export const DRAGON_SECRET = { G: 20, H: 19 };

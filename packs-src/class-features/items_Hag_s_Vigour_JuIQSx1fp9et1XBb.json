@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-witch-flight.svg",
  "system": {
-  "description": "<p>Your patron's old magic runs truer in you, giving +1 maximum HP per Witch level (+2 from 8th; in effect a <strong>d8</strong>, then a <strong>d10</strong>)</p>",
+  "description": "<ul><li><strong>Effect:</strong> Your patron's old magic runs in you: +1 maximum HP per Witch level, +2 per level from 8th.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -35,7 +35,7 @@
  },
  "effects": [],
  "folder": "1dlV9nfuiRwL22Wo",
- "sort": 0,
+ "sort": 8,
  "ownership": {
   "default": 0
  },

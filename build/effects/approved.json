@@ -678,7 +678,7 @@
    {
     "key": "adv.check",
     "value": 1,
-    "when": "to jump, climb or manoeuvre"
+    "when": "to jump, climb or keep your footing"
    }
   ],
   "summary": "Advantage reminder on jump, climb and manoeuvre checks.",
@@ -1181,7 +1181,7 @@
   "rules": [
    {
     "key": "damage",
-    "value": 2,
+    "value": "1:1, 7:2",
     "when": "with your Weapon Master weapon",
     "weapon": "chosen"
    },
@@ -1393,7 +1393,7 @@
    {
     "key": "damage",
     "value": "+1d6",
-    "when": "first hit each fight with a poisoned weapon (poison; Fortitude save negates)"
+    "when": "first hit each encounter with a poisoned weapon (poison; Fortitude save negates)"
    }
   ],
   "summary": "+1d6 poison damage reminder on the first poisoned hit.",
@@ -1634,10 +1634,6 @@
     "value": 1
    },
    {
-    "key": "adv.save",
-    "value": "15:1"
-   },
-   {
     "key": "note.save",
     "value": "{15:Divine Monolith: creatures in the aura are immune to instant-death effects.}"
    }
@@ -1875,7 +1871,7 @@
   "rules": [
    {
     "key": "note.damage",
-    "value": "Dead Eye: on a turn you don't move, your first ranged attack's damage dice explode on either of their two highest numbers."
+    "value": "Dead Eye: on a turn you don't move, your first firearm attack's listed damage dice explode on either of their two highest numbers."
    }
   ],
   "summary": "Dead Eye reminder on your damage cards (on a turn you don't move: the first ranged attack's dice explode on their two highest numbers).",
@@ -1936,12 +1932,12 @@
    {
     "key": "adv.attack.ranged",
     "value": 1,
-    "when": "first shot this turn, if you did not move or attack last turn"
+    "when": "first shot this turn, if you did not move or attack last turn (on your first turn of an encounter: if you haven't moved yet)"
    },
    {
     "key": "damage.ranged",
     "value": "3:1d6, 15:2d6",
-    "when": "first shot this turn, if you did not move or attack last turn"
+    "when": "first shot this turn, if you did not move or attack last turn (on your first turn of an encounter: if you haven't moved yet)"
    }
   ],
   "summary": "Advantage and +1d6 (+2d6 from 13th) reminders on your first shot after a turn without moving or attacking. Updated for books v0.10.58.",
@@ -2202,7 +2198,7 @@
   "rules": [
    {
     "key": "note.spell",
-    "value": "Necrotic Aura: while you control undead within 30ft, once per encounter one creature has Disadvantage on its save against a Necromancy spell you cast."
+    "value": "Necrotic Aura: undead you control deal +1 damage on a hit and have +2 Max HP per Necromancer level. Once per encounter, one creature has Disadvantage on its save against a Necromancy spell you cast."
    }
   ],
   "summary": "A reminder on spell cards. HB v0.10.79/v0.10.80 (B-F73, B-F74).",
@@ -2325,11 +2321,11 @@
   "container": "passive",
   "rules": [
    {
-    "key": "adv.surprise",
-    "value": 1
+    "key": "note.check",
+    "value": "Survival Instincts: you can't be surprised, even by magic, and allies who can see or hear you have Advantage on checks to avoid being surprised. {1:, 15:From 15th level, no one travelling with you can be surprised in the wilderness.}"
    }
   ],
-  "summary": "Advantage on checks to avoid being surprised. Updated for books v0.10.58.",
+  "summary": "You can't be surprised (a note: the GM applies it); allies who see or hear you have Advantage against surprise.",
   "manual": "From 17th level you are never surprised in the wilderness.",
   "confidence": "high"
  },
@@ -2368,7 +2364,7 @@
    {
     "key": "adv.attack",
     "value": 1,
-    "when": "Exploit vs a creature that is flanked, in melee with an ally and not you, Restrained, Prone, or can't see you (within 30ft)"
+    "when": "Exploit vs a creature within 5ft of one of your allies, Restrained, Prone, or that can't see you (within 30ft)"
    },
    {
     "key": "note.damage",
@@ -2988,7 +2984,7 @@
    {
     "key": "adv.check",
     "value": 1,
-    "when": "Legend Lore on subjects you have formally researched or published on"
+    "when": "Bardic Lore on subjects you have formally researched or published on"
    }
   ],
   "summary": "Advantage on checks (Legend Lore on subjects you have formally researched or published on). Shown as reminders. Lectured on a creature: its first attack each round has Disadvantage.",
@@ -3969,7 +3965,7 @@
    {
     "key": "spell.damage",
     "value": "+@abilities.wis.mod",
-    "when": "once each round, to one creature a spell of yours damages (two creatures from 9th)"
+    "when": "once each round, to one creature a spell of yours damages (two in Summer once you have Turn of Seasons, three in Summer from 9th)"
    }
   ],
   "summary": "Reminder: +Wis modifier bonus damage to one target of a damage-dealing spell.",
@@ -4047,7 +4043,7 @@
   "rules": [
    {
     "key": "note.attack",
-    "value": "Cavalry Strike: while mounted, split your mount's movement before and after this attack; the target can't make an Attack of Opportunity against you or your mount for that movement."
+    "value": "Cavalry Strike: while mounted, split your mount's movement before and after your attack, and you have Ride-By, as a Knight (see Horsemanship). Your mount has Advantage on saves against fear while you ride it."
    }
   ],
   "summary": "A reminder note on your attack cards.",
@@ -4111,7 +4107,7 @@
   "rules": [
    {
     "key": "note.attack",
-    "value": "Dead Reckoning: {1:your bow and crossbow attacks ignore half and three-quarters cover and score a critical hit on a 19 or 20 against a target with no cover or an unaware one, 9:your bow and crossbow attacks ignore half and three-quarters cover and score a critical hit on a 19 or 20 against a target with no cover or an unaware one; no Disadvantage at long range, and long range doubles}."
+    "value": "Dead Reckoning: your bow and crossbow attacks ignore half cover (not three-quarters cover) and score a critical hit on a 19 or 20 against a target with no cover or an unaware one{1:, 9:; a creature you hit with Pinning Fire has Disadvantage on every attack roll it makes before the end of its next turn}."
    }
   ],
   "summary": "A reminder note on your attack cards. Updated for books v0.10.58.",
@@ -4207,7 +4203,7 @@
   "confidence": "high"
  },
  "kits/a9c6Lt8lNOCQtAZq#0": {
-  "name": "Shield Wall",
+  "name": "Overlapping Shields",
   "from": "Shield-Wall (Fighter)",
   "container": "passive",
   "rules": [
@@ -4302,7 +4298,7 @@
   "rules": [
    {
     "key": "note.attack",
-    "value": "Clockwork Precision: a repeating crossbow has no Disadvantage on a Called Shot. {1:, 9:Your repeating crossbows hold 10 Shots.}"
+    "value": "Clockwork Precision: a repeating crossbow has no Disadvantage on a Called Shot, and once per round you can reroll one damage die of a repeating crossbow hit. {1:, 9:Your repeating crossbows hold 10 Shots.}"
    }
   ],
   "summary": "Reminder on attack cards. Updated for HB v0.10.74 (K157): the 9th-level magazine of 10 Shots is counted by the reload tracker.",
@@ -4720,12 +4716,11 @@
   "container": "passive",
   "rules": [
    {
-    "key": "adv.save",
-    "value": 1,
-    "when": "vs mind-affecting effects"
+    "key": "note.save",
+    "value": "{1:, 8:Unshaken Mind: when you succeed on a Will save, the creature that forced it has Disadvantage on its save against your next Stun Attack before the end of your next turn.}"
    }
   ],
-  "summary": "Advantage on saves (vs mind-affecting effects). Shown as reminders. Updated for HB v0.10.72 (R-B94).",
+  "summary": "From 8th level: a successful Will save sets up your next Stun Attack (a note).",
   "manual": "Iron Mind from 1st level (the class feature's own effect). 8th level: after you succeed on a Will save, the creature that forced it has Disadvantage on its save against your next Stun Attack before the end of your next turn.",
   "confidence": "high"
  },
@@ -5471,7 +5466,7 @@
   "rules": [
    {
     "key": "note.attack",
-    "value": "Axe and Shield: on a hit with a hand axe, battle axe or spear while you carry a shield, you may shove the target 5ft (Strength contest)."
+    "value": "Axe and Shield: while you carry a shield and wield an axe or spear, your Hunter's Tricks gain Shield Shove: push your prey 10ft away and move up to 5ft after it{1:, 9: (it also makes a Fortitude save against your Class Save DC or falls Prone)}."
    }
   ],
   "summary": "A reminder note on your attack cards.",
@@ -5634,12 +5629,11 @@
   "container": "passive",
   "rules": [
    {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Hide on a turn you have not moved"
+    "key": "note.check",
+    "value": "Stillness: on a turn you haven't moved, creatures have Disadvantage on Search checks to find you, and your Exploit range is 60ft against a creature that has not seen you."
    }
   ],
-  "summary": "Advantage on Hide on a turn you have not moved. Shown as reminders. Updated for books v0.10.58 (R-B59 to R-B64).",
+  "summary": "On a turn you haven't moved: searchers have Disadvantage to find you (a note); Exploit at 60ft against a creature that hasn't seen you.",
   "manual": "Your Exploit range is 60ft against a creature that has not seen you.",
   "confidence": "high",
   "from": "Skulker (Rogue)"
@@ -5739,7 +5733,7 @@
   "rules": [
    {
     "key": "sense",
-    "value": "See perfectly in magical and mundane darkness"
+    "value": "See normally in darkness, magical or otherwise, to 60ft"
    },
    {
     "key": "adv.save",
@@ -10287,7 +10281,7 @@
   "rules": [
    {
     "key": "note.spell",
-    "value": "Cleansing Prayer: when this spell (or your deity's granted power) restores HP to a creature, it also ends Poisoned or Frightened on it (Sickened and Terrified included)."
+    "value": "Cleansing Prayer: when this spell (or your deity's granted power) restores HP to a creature, it also ends Poisoned and Frightened on it (Sickened and Terrified included)."
    }
   ],
   "summary": "A reminder on spell cards.",
@@ -10332,7 +10326,7 @@
   "rules": [
    {
     "key": "note.damage",
-    "value": "Lingering Death: when a creature takes necrotic damage from your spell, one undead you control may at once move up to its speed towards it."
+    "value": "Lingering Death: once on each of your turns, when a creature takes necrotic damage from your spell or your Necrotic Touch, one undead you control may at once move up to its speed towards it."
    }
   ],
   "summary": "A reminder on damage cards.",

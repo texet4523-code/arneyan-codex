@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> When a spell you cast or your deity's granted power restores HP to a creature, it also ends <strong>Poisoned</strong> or <strong>Frightened</strong> on that creature (<strong>Sickened</strong> and Terrified included).</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> When a spell you cast or your deity's granted power restores HP to a creature, it also ends <strong>Poisoned</strong> and <strong>Frightened</strong> on that creature (<strong>Sickened</strong> and Terrified included).</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -25,7 +25,7 @@
   "rules": [
    {
     "key": "note.spell",
-    "value": "Cleansing Prayer: when this spell (or your deity's granted power) restores HP to a creature, it also ends Poisoned or Frightened on it (Sickened and Terrified included).",
+    "value": "Cleansing Prayer: when this spell (or your deity's granted power) restores HP to a creature, it also ends Poisoned and Frightened on it (Sickened and Terrified included).",
     "when": "",
     "label": ""
    }

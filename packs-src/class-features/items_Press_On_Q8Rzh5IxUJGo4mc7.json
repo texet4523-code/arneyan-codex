@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-swordman.svg",
  "system": {
-  "description": "<p>When you use your action to attack, make one additional weapon attack as part of it, with <strong>Disadvantage</strong> (see Extra attacks in The Arneyan Codex).</p><ul><li>No <strong>Disadvantage</strong> if your first attack hit.</li><li>After the extra attack, you may make one Trip, Disarm or Dirty Trick contest, or one Fighter Manoeuvre if it hit, against the same target for free; it doesn't count as your <strong>once per round</strong>.</li></ul>",
+  "description": "<p>When you use your action to attack, make one additional weapon attack as part of it, with <strong>Disadvantage</strong> (see Extra attacks in The Arneyan Codex).</p><ul><li>No <strong>Disadvantage</strong> if your first attack hit.</li><li>After the extra attack, you can make one Trip, Disarm or Dirty Trick contest against its target if it is within your reach (or within <strong>30ft</strong>, for a Sharpshooter's bow or crossbow), whether or not the attack hit.</li><li>If it hit, you can use one Fighter Manoeuvre on it instead.</li><li>This is on top of any rider the hit carries, and it doesn't use up a once-per-round use.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -30,7 +30,7 @@
     "damageType": "",
     "ability": "",
     "save": "",
-    "text": "One additional weapon attack as part of your attack action, with Disadvantage that no Advantage cancels. After it, one Trip, Disarm or Dirty Trick contest, or one Fighter Manoeuvre if it hit, against the same target for free (not your once per round).",
+    "text": "One additional weapon attack as part of your attack action, with Disadvantage that no Advantage cancels. After it, one Trip, Disarm or Dirty Trick contest against its target if it is within your reach (30ft for a Sharpshooter's bow or crossbow), hit or miss; or, if it hit, one Fighter Manoeuvre on it instead. On top of any rider, and it doesn't use up a once-per-round use.",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 0,
@@ -57,7 +57,7 @@
     "damageType": "",
     "ability": "",
     "save": "",
-    "text": "Your first attack hit: the extra attack has no Disadvantage. After it, one Trip, Disarm or Dirty Trick contest, or one Fighter Manoeuvre if it hit, against the same target for free (not your once per round).",
+    "text": "Your first attack hit: the extra attack has no Disadvantage. After it, one Trip, Disarm or Dirty Trick contest against its target if it is within your reach (30ft for a Sharpshooter's bow or crossbow), hit or miss; or, if it hit, one Fighter Manoeuvre on it instead. On top of any rider, and it doesn't use up a once-per-round use.",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 0,

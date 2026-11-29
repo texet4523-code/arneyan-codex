@@ -28,6 +28,7 @@
     "name": "Bloodline Ability",
     "level": 1,
     "description": "<p>Choose one damage type tied to a dragon colour (fire, cold, lightning, acid, or poison).</p><ul><li>Gain Resistance 5 to that type.</li><li>Your AC increases by 1 permanently as scales occasionally emerge under your skin.</li><li>You speak and understand Draconic and have <strong>Advantage</strong> on Charisma checks to awe or intimidate a creature of lower Level than you.</li></ul>",
+    "replaces": "Bloodline Ability",
     "uses": {
      "value": 0,
      "max": 0,
@@ -55,6 +56,7 @@
     "name": "Bloodline Awakening",
     "level": 10,
     "description": "<p>Once per day, unleash your ancestor's aura until the encounter ends (<strong>1 minute</strong> outside one): each enemy that starts its turn within <strong>30ft</strong> of you makes a <strong>Will save</strong> or is <strong>Frightened</strong> of you until the aura ends; a creature that saves is immune to the aura for the rest of the aura. Your chosen damage type ignores resistance while it lasts.</p>",
+    "replaces": "Bloodline Awakening",
     "uses": {
      "value": 1,
      "max": 1,

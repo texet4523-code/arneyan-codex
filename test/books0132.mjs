@@ -29,7 +29,7 @@ const approved = JSON.parse(fs.readFileSync(new URL("../build/effects/approved.j
   // Spark Caster: a Reflex save against the Class Save DC, Eldritch Blast's dice plus Intelligence, no options to pick.
   const sc = feat("Spark Caster", "Artificer").system;
   assert.equal(sc.save, "ref");
-  assert.equal(sc.damageType, "force");
+  assert.equal(sc.damageType, "lightning", "HB v0.10.98");
   assert.ok(sc.damage.endsWith("+ @int.mod") && sc.damage.includes("@cl"), sc.damage);
   assert.ok(!(sc.activities ?? []).length, "no attack-roll options left");
   // Patron Favour: 1 a day, 2 from 4th, 3 from 8th.
@@ -81,7 +81,7 @@ const approved = JSON.parse(fs.readFileSync(new URL("../build/effects/approved.j
   assert.deepEqual(wall.rules.map(r => [r.key, String(r.value)]), [["adv.save", "1"]]);
   assert.ok(/fear/.test(wall.rules[0].when));
   const cav = f("Outrider (Fighter)");
-  assert.ok(cav.rules.length === 1 && cav.rules[0].key === "note.attack" && /Attack of Opportunity/.test(cav.rules[0].value));
+  assert.ok(cav.rules.length === 1 && cav.rules[0].key === "note.attack" && /Ride-By/.test(cav.rules[0].value), "HB v0.10.98: Ride-By, as a Knight");
   const guard = f("Liberator (Fighter)");
   assert.deepEqual(guard.applies.map(a => [a.target, String(a.rounds), a.rules.map(r => `${r.key} ${r.value}`).join()]), [["target", "1", "adv.against -1"]]);
   const tenor = f("Mechanist (Gunslinger)");
@@ -155,7 +155,7 @@ function warlockWith(favourLeft, powers) {
     { max: 0, per: "", formula: "", pool: "Patron Favour", value: 0 });
   assert.ok(!("pool" in M.usesFrom({ value: 1, max: 1, per: "day" }, { max: 1, per: "day", formula: "" })), "no pool on either side: no field");
   assert.equal(M.usesFrom({ value: 0, max: 0, pool: "Patron Favour" }, { max: 0, per: "" }).pool, "", "a pool the books dropped goes");
-  assert.equal(M.CLASS_REWORK, "0.10.126", "the class rework runs again: Patron Favour, Iron Mind, Metamagic at 1st");
+  assert.equal(M.CLASS_REWORK, "0.10.141", "the class rework runs again: Patron Favour, Iron Mind, Metamagic at 1st");
   // The schema fills a blank pool into every stored item and kit feature: that is no edit and no change (review
   // 0.10.75: unedited kits read as edited, and every item with uses was rewritten).
   const SRC = "Compendium.arneyan.class-features.Item.x";

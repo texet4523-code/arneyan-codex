@@ -3,7 +3,7 @@ of the Kits compendium. build_classes.py reads kits from bold "Kit —" paragrap
 use: the Witch's Patrons are list items ("Patron — Mother Loretta", then Buff (1st), Curse (6th), Physical Change
 (12th)) and the Artificer's Kits are headings ("Kit — Alchemist", then Kit Feature (1st/3rd/7th/11th), Lasting
 Work (15th), Magnum Opus (24th)). Each feature is granted at its level by the kit system."""
-import os, re
+import glob, json, os, re
 import docx
 from lib import *
 
@@ -127,6 +127,13 @@ def build(icon_for_class):
     out = {}
     for cls, kits in (("Witch", witch()), ("Artificer", artificer())):
         fol = folder("kits", cls)
+        # C32 (R-F57): a kit feature named as one of the class's own features (the Artificer's Great Work) replaces it.
+        own = {json.load(open(f))["name"] for f in glob.glob(os.path.join(OUT, "class-features", "*.json"))
+               if json.load(open(f)).get("system", {}).get("className") == cls}
+        for k in kits:
+            for f in k["features"]:
+                if f["name"] in own and not f.get("replaces"):
+                    f["replaces"] = f["name"]
         for i, k in enumerate(kits):
             desc = "".join(k["intro"]) + features_html(k["features"]) + k.get("known", "")
             item("kits", f"{k['name']} ({cls})", "kit",

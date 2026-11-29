@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-death-skull.svg",
  "system": {
-  "description": "<p>Your stronghold becomes your necropolis (see Renown in The Arneyan Codex); each season <strong>1d6</strong> skeletons or zombies rise from its dead to serve you, counting towards your Undead Mastery cap. While you hold it, those undead pay no Soul Tax.</p>",
+  "description": "<ul><li><strong>Effect:</strong> Your stronghold becomes your necropolis (see Renown in The Arneyan Codex); each season <strong>1d6</strong> skeletons or zombies rise from its dead to serve you, counting towards your Undead Mastery cap. While you hold it, those undead pay no Soul Tax.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -25,7 +25,7 @@
  },
  "effects": [],
  "folder": "DqdJNaQd2J7f0YnS",
- "sort": 18,
+ "sort": 19,
  "ownership": {
   "default": 0
  },

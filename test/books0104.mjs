@@ -51,7 +51,7 @@ assert.ok(enc.includes('["npc", "hazard"].includes(c.actor?.type)'), "a trap in 
 
 // Class-only spells: school and components.
 const spells = docs("spells");
-const want = { "Cause Fear": ["Illusion", "V, S"], "Fear (Mass)": ["Illusion", "V, S, M"], "Hex of Stumbling": ["Transmutation", "V, S"],
+const want = { "Cause Fear": ["Illusion", "V, S"], "Fear (Mass)": ["Illusion", "V, S, M"], "Stumbling Curse": ["Transmutation", "V, S"],
   "Evil Eye": ["Enchantment", "V, S"], "Enslave": ["Enchantment", "V, S"], "Slay Living": ["Necromancy", "V, S"], "Touch of Fatigue": ["Necromancy", "V, S, M"] };
 for (const [n, [school, comps]] of Object.entries(want)) {
   const s = spells.find(d => d.name === n).system;

@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-death-skull.svg",
  "system": {
-  "description": "<p>Your Undead Mastery cap rises by 5 points.</p>",
+  "description": "<ul><li><strong>Effect:</strong> Your Undead Mastery cap rises by 5 points.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -25,7 +25,7 @@
  },
  "effects": [],
  "folder": "DqdJNaQd2J7f0YnS",
- "sort": 13,
+ "sort": 14,
  "ownership": {
   "default": 0
  },

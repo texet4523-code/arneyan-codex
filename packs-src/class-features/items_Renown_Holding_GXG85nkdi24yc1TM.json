@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-death-skull.svg",
  "system": {
-  "description": "<p>you may found a crypt as your Holding (see Your Holding (15th) in Keeps &amp; Kingdoms).</p>",
+  "description": "<ul><li><strong>Effect:</strong> you may found a crypt as your Holding (see Your Holding (15th) in Keeps &amp; Kingdoms).</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -25,7 +25,7 @@
  },
  "effects": [],
  "folder": "DqdJNaQd2J7f0YnS",
- "sort": 15,
+ "sort": 16,
  "ownership": {
   "default": 0
  },

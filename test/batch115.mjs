@@ -49,7 +49,7 @@ assert.deepEqual(P.periodStep({ per: "week", value: 0, max: 1, since: 100 * DAY 
   const champion = read("kits", "items_Path_Champion_Knight_").system.features;
   assert.deepEqual(champion.find(f => f.name === "Twice Challenged").rules.map(r => [r.key, String(r.value)]), [["uses.extra.challenge", "1"]]);
   assert.equal(champion.find(f => f.name === "Champion's Blow").uses.formula, "1:1, 15:2", "HB v0.10.86: twice from 15th");
-  assert.deepEqual(read("class-features", "items_Patron_Boon_Curse_improves_").system.rules.map(r => [r.key, String(r.value)]), [["uses.extra.patron-curse", "1"]]);
+  assert.deepEqual(read("class-features", "items_Patron_s_Curse_improves_").system.rules.map(r => [r.key, String(r.value)]), [["uses.extra.patron-curse", "1"]]);
   const challenge = read("class-features", "items_Challenge_").system;
   const knight = makeActor(CharacterData, "character", {}, [
     makeItem(IM.AbilityData, "ability", "Challenge", { uses: challenge.uses }),

@@ -5,7 +5,7 @@
  "type": "feat",
  "img": "systems/arneyan/assets/icons/feat-laurels.svg",
  "system": {
-  "description": "<p>Treat wounds (Wisdom check, <strong>DC 15</strong>, Hard tier) to heal a target for HP equal to your Level + your Wisdom modifier (minimum +1). A healer can treat each target only <strong>once per day</strong>.</p><p class=\"arn-note\">Open to all classes by default.</p>",
+  "description": "<p>Treat wounds (Wisdom check, <strong>DC 15</strong>, Hard tier) to heal a target for HP equal to your Level + your Wisdom modifier (minimum +1). You can do this a number of times a day equal to your Wisdom modifier (minimum 1), and never <strong>twice a day</strong> on one creature.</p><p class=\"arn-note\">Open to all classes by default.</p>",
   "source": {
    "book": "phb",
    "page": 0
@@ -14,10 +14,10 @@
   "alsoPaths": [],
   "levelTaken": 0,
   "uses": {
-   "value": 0,
-   "max": 0,
-   "per": "",
-   "formula": ""
+   "value": 1,
+   "max": 1,
+   "per": "day",
+   "formula": "max(1, @wis.mod)"
   },
   "activities": [
    {
@@ -54,10 +54,10 @@
     "damageType": "",
     "ability": "",
     "save": "",
-    "text": "Your Level + your Wisdom modifier (minimum +1). Each target can be treated by a healer only once per day.",
+    "text": "Your Level + your Wisdom modifier (minimum +1). A number of times a day equal to your Wisdom modifier (minimum 1), and never twice a day on one creature.",
     "minLevel": 0,
     "maxLevel": 0,
-    "cost": 0,
+    "cost": 1,
     "per": "",
     "target": "",
     "removeConditions": false,

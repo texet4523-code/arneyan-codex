@@ -28,11 +28,11 @@ assert.deepEqual(names(O.optionsFor(glamour(4, 2), { on: "hit", self: false, fee
 assert.deepEqual(names(O.optionsFor(glamour(5, 2), { on: "hit", self: false, feet: 20 }, O.TESTS)), ["Misdirect"]);
 assert.deepEqual(names(O.optionsFor(glamour(5, 2), { on: "hit", self: false, feet: 35 }, O.TESTS)), [], "beyond 30ft");
 
-/* Deflect: missiles; melee from Monk 5th; magical missiles from 10th. */
+/* Deflect: missiles only (HB v0.10.98); magical missiles from 10th. */
 const monk = l => actor(cls("Monk", l), feat("Deflect (Dexterity)", [{ name: "Deflect", cost: 0 }]));
 assert.equal(O.optionsFor(monk(2), { on: "hit", self: true, melee: false }, O.TESTS).length, 1);
 assert.equal(O.optionsFor(monk(2), { on: "hit", self: true, melee: true }, O.TESTS).length, 0);
-assert.equal(O.optionsFor(monk(5), { on: "hit", self: true, melee: true }, O.TESTS).length, 1);
+assert.equal(O.optionsFor(monk(5), { on: "hit", self: true, melee: true }, O.TESTS).length, 0, "Parrying Stance, not Deflect, against melee");
 assert.equal(O.optionsFor(monk(5), { on: "hit", self: true, magical: true }, O.TESTS).length, 0);
 assert.equal(O.optionsFor(monk(10), { on: "hit", self: true, magical: true }, O.TESTS).length, 1);
 

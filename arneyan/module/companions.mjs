@@ -7,7 +7,7 @@
  *   Wizard, Summon Familiar    half the caster's maximum HP
  *   Ranger (Beast Master)      Hit Dice equal to half the Ranger level, rounded up
  *   Paladin, Divine Mount      Warhorse, Light (or Warpony), with maximum HP
- *   Knight, Birthright Mount   Warhorse, Light (15 HP)
+ *   Knight, Birthright Mount   Warhorse, Light (15 HP + 2 × Knight level)
  *   Artificer (Construct Engineer), Construct Companion: d8 Hit Dice equal to Artificer level, AC 14 +1 per four
  *     levels, attack as Martial BtH for its Hit Dice, saves half level (minimum +1), +1 damage per four levels
  * Anyone can also keep a mount or pet straight from the Bestiary, stats unchanged.
@@ -43,12 +43,12 @@ export const COMPANION_PRESETS = {
     text: "A warhorse (or a war pony for a small Paladin) with maximum HP. If it dies, a year and a day must pass before another can be called." },
   birthrightMount: { label: "Birthright Mount (Knight)", kind: "mount", feature: "Birthright Mount",
     suggest: ["Warhorse, Light"],
-    text: "A fully outfitted light warhorse (15 HP, 2d10+4)." },
+    text: "A fully outfitted light warhorse with 15 HP plus twice your Knight level (HB v0.10.98)." },
   construct: { label: "Construct Companion (Artificer)", kind: "construct", feature: "Construct Companion",
     text: "A Small construct: d8 Hit Dice equal to your Artificer level, AC 14 +1 per four levels, immune to poison, disease and sleep. It acts on your initiative and follows spoken commands; without one it takes no action." },
   // A Necromancer's raised dead (Animate Dead, Command Undead): each its own actor, so it follows its master from
   // scene to scene like any companion (Jacob's Well, 8 Nov). Undead Mastery caps how many.
-  raisedUndead: { label: "Raised undead (Necromancer)", kind: "undead", feature: ["Raise the Dead", "Animate Dead"], className: "Necromancer", undead: true,
+  raisedUndead: { label: "Raised undead (Necromancer)", kind: "undead", feature: ["Master of the Dead", "Raise the Dead", "Animate Dead"], className: "Necromancer", undead: true,
     suggest: ["Skeleton", "Zombie"],
     text: "A skeleton or zombie you animated (or an undead you commanded). It persists until destroyed or dismissed and counts towards your Undead Mastery cap: Necromancer level + Intelligence modifier in points (+5 from 15th); a skeleton or zombie is 1 point, a ghoul 2, a wight 3, a spectre 4, a skull lord 5. Put it on any scene from your sheet." },
   other: { label: "A mount or pet", kind: "pet", any: true, suggest: ["Horse, Light", "Pony", "Mule", "Donkey", "Mastiff", "Black Cat"],
@@ -133,6 +133,10 @@ export function companionStats(preset, master, base = {}, current = base) {
       out["system.attributes.hp.max"] = averageHp(`${n}d${die}`);
       break;
     }
+    case "birthrightMount":
+      // HB v0.10.98 (K326 F6): HP 15 plus twice the Knight's level.
+      out["system.attributes.hp.max"] = 15 + 2 * Math.max(1, classLevel(master, "Knight"));
+      break;
     case "divineMount": {
       const m = maxHp(base.hd);
       if (m) out["system.attributes.hp.max"] = m;

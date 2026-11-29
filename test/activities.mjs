@@ -204,7 +204,7 @@ const feats = packItems("feats");
 const feat = n => { const f = byName(feats, n); assert.ok(f, n); return f.system; };
 assert.deepEqual(feat("Lucky").uses, { value: 1, max: 1, per: "session" });
 assert.deepEqual(feat("Intimidating Presence").uses, { value: 1, max: 1, per: "encounter" });
-assert.equal(feat("Battlefield Medic").uses.max, 0, "once per day per target is not a pool");
+assert.equal(feat("Battlefield Medic").uses.formula, "max(1, @wis.mod)", "HB v0.10.98: times a day equal to your Wisdom modifier");
 assert.equal(feat("Ritual Caster").uses.max, 0);
 {
   const { item, actor } = feature({ ...feat("Intimidating Presence"), name: "Intimidating Presence" }, { level: 6, type: "feat", Model: IM.FeatData });
@@ -323,7 +323,7 @@ assert.deepEqual(feat("Cross-Trained").activities.map(a => [a.cost, a.per]), [[0
 // (Turning Radiance, books v0.10.42, is Turn Undead's damage roll: no use of its own.)
 for (const k of ["Turn Undead|Cleric"]) { const [n, c] = k.split("|"); assert.ok(dataOf(n, c).activities.filter(a => a.kind !== "damage").every(a => a.cost === 1), `${k}: each use spends one`); }
 // HB v0.10.86: a Wild Surge spends one of Metamagic's uses; Spellburn and the Corruption roll spend none.
-assert.deepEqual(dataOf("Metamagic", "Sorcerer").activities.map(a => [a.name, a.cost]), [["Spellburn", 0], ["Wild Surge", 1], ["Corruption roll", 0]]);
+assert.deepEqual(dataOf("Metamagic", "Sorcerer").activities.map(a => [a.name, a.cost]), [["Spellburn", 0], ["Free Metamagic", 0], ["Wild Surge", 1], ["Corruption roll", 0]]);
 assert.ok(dataOf("Hex (Wisdom)", "Witch").activities.every(a => !a.cost), "HB v0.10.77: Hex at will, nothing spent; its damage each turn doesn't");
 
 /* Several attacks: a blocked target (Full Cover) is skipped and the rest still roll; the use is spent once, after an

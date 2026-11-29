@@ -5,7 +5,7 @@
  *   Dead Eye          has not moved this turn (Gunslinger)
  *   Dead Aim          neither moved nor attacked on its last turn (first shot this turn)
  *   Duel's Rhythm     exactly one enemy within reach
- *   Exploit           flanked, in melee with an ally and not with you, Restrained, Prone, or can't see you (Rogue)
+ *   Exploit           within 5ft of one of your allies, Restrained, Prone, or can't see you (Rogue)
  *   Sneak Attack      can't see you, hasn't acted yet this encounter, or your Studied target (Assassin)
  * and at the end of a raging Barbarian's turn with no attack made and no damage taken since its last turn ended, a
  * card asks whether the rage ends (a button, never by itself). What the map suggests stays the players' call: the
@@ -137,11 +137,6 @@ export function hasActed(actor) {
 const tokenOf = actor => actor?.token?.object ?? actor?.getActiveTokens?.()?.[0] ?? null;
 const has = (actor, name) => [...(actor?.items ?? [])].some(i => ["ability", "feat"].includes(i.type) && i.name === name);
 const levelIn = (actor, cls) => Number([...(actor?.items ?? [])].find(i => i.type === "class" && i.name.startsWith(cls))?.system?.levels) || 0;
-const rect = tok => {
-  const d = tok.document ?? tok;
-  const gs = d.parent?.grid?.size ?? globalThis.canvas?.scene?.grid?.size ?? 100;
-  return { x: d.x, y: d.y, w: (d.width ?? 1) * gs, h: (d.height ?? 1) * gs };
-};
 const living = () => (globalThis.canvas?.tokens?.placeables ?? []).filter(t => t.actor && !["party", "storage"].includes(t.actor.type) && !t.document.hidden
   && !statusesOf(t.actor).has("dead") && !t.actor.system?.noAct);
 const hostile = (a, b) => (a.document?.disposition ?? 0) * (b.document?.disposition ?? 0) === -1;
@@ -171,7 +166,7 @@ export function markedBy(target, attacker, name) {
 
 /**
  * Exploit's and Sneak Attack's conditions as the map and the tracker see them (the reasons that hold, or []).
- * `flankedBy` is the first ally standing directly opposite the attacker... or any two of the attacker's allies.
+ * Exploit (HB v0.10.98): within 5ft of one of your allies; `opposite` is no longer used for it.
  */
 export function openings(actor, target, { me, them, allies = [], opposite = () => false, ranged = false, assassin = false } = {}) {
   const why = [];
@@ -185,15 +180,10 @@ export function openings(actor, target, { me, them, allies = [], opposite = () =
   }
   if (st.has("restrained")) why.push("it is Restrained");
   if (st.has("prone")) why.push("it is Prone");
+  // HB v0.10.98 (K327 F10): Exploit works against a creature within 5ft of one of your allies (no flanking needed).
   if (me && them) {
-    const near = allies.filter(o => feetBetween(o.document, them.document) <= reachFeet(o.actor));
-    const mine = feetBetween(me.document, them.document) <= reachFeet(actor);
-    // With you: only when you are in melee with it yourself; or two of your allies on opposite sides.
-    const flank = (mine ? near.find(o => opposite(rect(me), rect(o), rect(them))) : null)
-      ?? near.flatMap((o, i) => near.slice(i + 1).map(p => [o, p])).find(([o, p]) => opposite(rect(o), rect(p), rect(them)));
-    if (flank) why.push(`it is flanked${Array.isArray(flank) ? "" : ` (with ${flank.name})`}`);
     const ally = allies.find(o => feetBetween(o.document, them.document) <= 5);
-    if (ally && !mine) why.push(`it is in melee with ${ally.name} and not with you`);
+    if (ally) why.push(`it is within 5ft of ${ally.name}`);
   }
   return why;
 }

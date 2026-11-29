@@ -28,6 +28,7 @@
     "name": "Bloodline Ability",
     "level": 1,
     "description": "<p>Once per day, when the GM rolls for your Corruption, the GM rolls the <strong>d20</strong> twice and takes the higher. You have <strong>Advantage</strong> on saves against mind-affecting effects: the trauma made you resilient in ways others are not.</p>",
+    "replaces": "Bloodline Ability",
     "uses": {
      "value": 1,
      "max": 1,
@@ -49,6 +50,7 @@
     "name": "Bloodline Awakening",
     "level": 10,
     "description": "<p>Once per day, the force of your awakening erupts outward in a <strong>30ft radius</strong>.</p><ul><li>Each other creature within <strong>30ft</strong> makes a <strong>Will save</strong> or is <strong>Stunned</strong> until the end of your next turn and takes <strong>5d8</strong> psychic damage (half on a success).</li><li>A creature that fails by 5 or more attacks its nearest ally for <strong>1 round</strong> after the Stun ends.</li><li>You also have <strong>Advantage</strong> on saves against being <strong>Stunned</strong> or <strong>Paralysed</strong>.</li></ul>",
+    "replaces": "Bloodline Awakening",
     "uses": {
      "value": 1,
      "max": 1,

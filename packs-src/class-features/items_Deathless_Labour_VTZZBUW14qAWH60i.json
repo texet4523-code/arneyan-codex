@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-death-skull.svg",
  "system": {
-  "description": "<p>In downtime your undead dig, haul, build, farm and guard at the pace of workers who never tire. A project with undead labour takes half the time.</p>",
+  "description": "<ul><li><strong>Effect:</strong> In downtime your undead dig, haul, build, farm and guard at the pace of workers who never tire. A project with undead labour takes half the time.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -25,7 +25,7 @@
  },
  "effects": [],
  "folder": "DqdJNaQd2J7f0YnS",
- "sort": 11,
+ "sort": 12,
  "ownership": {
   "default": 0
  },

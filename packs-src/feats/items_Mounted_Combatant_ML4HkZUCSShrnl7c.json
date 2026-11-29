@@ -5,7 +5,7 @@
  "type": "feat",
  "img": "systems/arneyan/assets/icons/feat-crossed-swords.svg",
  "system": {
-  "description": "<p>While mounted, you have <strong>Advantage</strong> on melee attacks against unmounted creatures smaller than your mount. Once per round, out of turn, when your mount is hit, you can take the hit instead. Your mount can't be <strong>Frightened</strong> while you ride it.</p><p class=\"arn-note\">Available to: Fighters, Barbarians, Knights, Paladins, Spellblades, Bards, Rangers, Archers, Gunslingers, Swashbucklers, Rogues, Assassins, and Monks.</p>",
+  "description": "<p>While mounted, you have <strong>Advantage</strong> on your first melee attack each round against an unmounted creature smaller than your mount. Once per round, out of turn, when your mount is hit, you can take the hit instead. Your mount can't be <strong>Frightened</strong> while you ride it.</p><p class=\"arn-note\">Available to: Fighters, Barbarians, Knights, Paladins, Spellblades, Rangers, Archers, Gunslingers, Swashbucklers, Rogues, Assassins, and Monks.</p>",
   "source": {
    "book": "phb",
    "page": 0

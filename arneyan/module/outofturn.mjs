@@ -133,8 +133,8 @@ const sceneOf = actor => actor?.token?.parent ?? (game.combats?.contents ?? []).
 export const TESTS = {
   inReach: (actor, ev) => ev.attackerFeet === undefined || ev.attackerFeet <= reachFeet(actor),
   glamour: (actor, ev, item) => !item.usesCount || item.usesCount.value >= 1,
-  // Deflect: a missile (a nonmagical one until 10th); from 5th a melee attack too.
-  deflect: (actor, ev) => (ev.melee ? levelIn(actor, "Monk") >= 5 : !ev.magical || levelIn(actor, "Monk") >= 10),
+  // Deflect: a missile only (a nonmagical one until 10th). HB v0.10.98 (K325 F3): Parrying Stance is the melee answer.
+  deflect: (actor, ev) => !ev.melee && (!ev.magical || levelIn(actor, "Monk") >= 10),
   undeadNear: actor => {
     const scene = sceneOf(actor), me = tokenIn(scene, actor);
     if (!me) return true;

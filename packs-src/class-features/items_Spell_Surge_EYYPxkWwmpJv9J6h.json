@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-sword-spin.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Once per encounter, when you cast a spell of 1st level or higher as your action, you also make one weapon attack with your bonded weapon type as part of that action.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Once per encounter, when you cast a spell of 1st level or higher as your action, you also make one weapon attack with your bonded weapon type as part of that action. This attack can carry a Cantrip Spellstrike.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

@@ -409,7 +409,7 @@
    {
     "name": "Rage",
     "kind": "note",
-    "text": "Once per encounter, as part of an attack or your movement: enter a rage until the encounter ends, +{1:2, 10:3, 15:4} melee weapon damage. It ends early at the end of your turn if you have neither attacked nor taken damage since your last turn ended, or when you fall unconscious. Switch on the Rage toggle.",
+    "text": "Once per encounter, as part of an attack or your movement: enter a rage until the encounter ends, +{1:2, 10:3, 15:4} melee weapon damage. It ends early at the end of your turn if you have neither attacked nor taken damage since your last turn ended, or when you fall unconscious (not on the turn you enter the rage). Switch on the Rage toggle.",
     "minLevel": 0,
     "cost": 0,
     "per": "",
@@ -500,7 +500,7 @@
   "confidence": "high",
   "why": "Books v0.10.57 (R-B63, Fable 2.11): once per day, no roll."
  },
- "Banish|Cleric": {
+ "Turn the Outsider|Cleric": {
   "activities": [
    {
     "name": "Banish",
@@ -633,7 +633,7 @@
     "name": "Trick Shot",
     "kind": "check",
     "ability": "dex",
-    "text": "Attempt an impossible-looking shot against a GM-set DC; a failure simply misses.",
+    "text": "In place of one attack, attempt an impossible-looking shot against a GM-set DC (to disarm, use Called Shot (Arm)); a failure simply misses.",
     "minLevel": 0,
     "cost": 0,
     "per": "round",
@@ -651,7 +651,7 @@
     "kind": "damage",
     "formula": "3:1d6, 15:2d6",
     "damageType": "",
-    "text": "If you did not move or attack last turn, your first shot this turn has Advantage and deals +{1:1d6, 15:2d6} damage.",
+    "text": "If you did not move or attack last turn, your first shot this turn has Advantage and deals +{1:1d6, 15:2d6} damage. On your first turn of an encounter, this counts if you haven't moved yet that turn.",
     "minLevel": 0,
     "cost": 0,
     "per": "",
@@ -667,7 +667,7 @@
    {
     "name": "Perfect Shot",
     "kind": "note",
-    "text": "{1:Once per day, 15:Twice per day}, declared before rolling: if your shot hits, {1:two of its damage dice, 9:three of its damage dice, 15:every damage die} explode once, whatever they rolled (roll each again and add it; the new die explodes as normal).",
+    "text": "{1:Once per day, 15:Twice per day}, declared before rolling: if your shot hits, {1:two of its damage dice, 9:three of its damage dice, 15:every damage die} explode once, whatever they rolled (roll each again and add it; the new die explodes as normal). Bonus dice from Dead Aim and Steady Shot count as the shot's damage dice.",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -683,7 +683,7 @@
    "formula": "1:1, 15:2"
   }
  },
- "Quickened Illusion|Illusionist": {
+ "Layered Illusion|Illusionist": {
   "activities": [
    {
     "name": "Quickened Illusion",
@@ -791,7 +791,7 @@
     "kind": "damage",
     "formula": "1d4",
     "damageType": "force",
-    "text": "On a hit with your bonded weapon, the strike deals extra force damage at no slot cost. Once per round: one Spellstrike a round, through either attack.",
+    "text": "Once per round, when you hit with your bonded weapon, you can choose to make that hit a Cantrip Spellstrike (you choose after it hits): extra force damage, or the damage type of an attack cantrip you know, at no slot cost. It adds only these dice, not a cantrip's own damage or effect. Once per round: one Spellstrike a round, through either attack.",
     "minLevel": 0,
     "cost": 0,
     "per": "round",
@@ -803,7 +803,7 @@
     "kind": "damage",
     "formula": "2d4",
     "damageType": "force",
-    "text": "On a hit with your bonded weapon, the strike deals extra force damage at no slot cost. Once per round: one Spellstrike a round, through either attack.",
+    "text": "Once per round, when you hit with your bonded weapon, you can choose to make that hit a Cantrip Spellstrike (you choose after it hits): extra force damage, or the damage type of an attack cantrip you know, at no slot cost. It adds only these dice, not a cantrip's own damage or effect. Once per round: one Spellstrike a round, through either attack.",
     "minLevel": 5,
     "cost": 0,
     "per": "round",
@@ -815,7 +815,7 @@
     "kind": "damage",
     "formula": "3d4",
     "damageType": "force",
-    "text": "On a hit with your bonded weapon, the strike deals extra force damage at no slot cost. Once per round: one Spellstrike a round, through either attack.",
+    "text": "Once per round, when you hit with your bonded weapon, you can choose to make that hit a Cantrip Spellstrike (you choose after it hits): extra force damage, or the damage type of an attack cantrip you know, at no slot cost. It adds only these dice, not a cantrip's own damage or effect. Once per round: one Spellstrike a round, through either attack.",
     "minLevel": 11,
     "cost": 0,
     "per": "round",
@@ -827,7 +827,7 @@
     "kind": "damage",
     "formula": "4d4",
     "damageType": "force",
-    "text": "On a hit with your bonded weapon, the strike deals extra force damage at no slot cost. Once per round: one Spellstrike a round, through either attack.",
+    "text": "Once per round, when you hit with your bonded weapon, you can choose to make that hit a Cantrip Spellstrike (you choose after it hits): extra force damage, or the damage type of an attack cantrip you know, at no slot cost. It adds only these dice, not a cantrip's own damage or effect. Once per round: one Spellstrike a round, through either attack.",
     "minLevel": 17,
     "cost": 0,
     "per": "round",
@@ -887,7 +887,7 @@
    {
     "name": "Parrying Stance",
     "kind": "note",
-    "text": "When struck in melee while unarmed and unarmoured, add your Wisdom modifier to AC against that attack.",
+    "text": "Out of turn, when a melee attack would hit you while you are unarmed and unarmoured: add your Wisdom modifier to your AC against that attack, after the attacker rolls. Up to {1:1, 6:2, 11:3, 16:4, 20:5} a round (from 5th, as many as your Deflect attempts).{1:, 7: Once per round, when this turns a melee hit into a miss, you may hold the weapon (the attacker takes it back with a Strength contest).}",
     "minLevel": 0,
     "cost": 0,
     "per": "round",
@@ -904,7 +904,7 @@
    {
     "name": "Feign Death",
     "kind": "note",
-    "text": "Slow your vital functions until you appear dead, for minutes equal to your character level.",
+    "text": "As the Feign Death spell, on yourself only, lasting minutes equal to your Monk level.",
     "minLevel": 0,
     "cost": 0,
     "per": "",
@@ -1150,7 +1150,7 @@
    {
     "name": "Apex Predator",
     "kind": "note",
-    "text": "Once per day, when you use Marked Prey: for the encounter your marked prey has Disadvantage on Hide checks against you, its speed is halved while it moves away from you, and you know where it is while it's within 60ft; a creature that turns invisible stays marked. From 20th level (Peerless Hunter) it has no daily limit: reset its use after each encounter.",
+    "text": "Once per day, when you use Marked Prey: for the encounter your marked prey has Disadvantage on Hide checks against you, its speed is halved while it moves away from you, you know where it is while it's within 60ft, and you have no Disadvantage on attack rolls against it for being unable to see it. From 20th level (Peerless Hunter) it has no daily limit: reset its use after each encounter.",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -1506,7 +1506,7 @@
    {
     "name": "Dark Harvest",
     "kind": "note",
-    "text": "When you drop a foe to 0 HP (one that fought your side this encounter, not helpless, not summoned or controlled by your side), recover one expended slot of level up to half its Level (rounded up, minimum 1st).",
+    "text": "When you or your servant drop a foe to 0 HP (one that fought your side this encounter, not helpless, not summoned or controlled by your side), recover one expended slot of level up to half its Level (rounded up, minimum 1st).",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -1893,14 +1893,16 @@
     "name": "Healing",
     "kind": "heal",
     "formula": "@level + max(1, @wis.mod)",
-    "cost": 0,
-    "text": "Your Level + your Wisdom modifier (minimum +1). Each target can be treated by a healer only once per day."
+    "cost": 1,
+    "text": "Your Level + your Wisdom modifier (minimum +1). A number of times a day equal to your Wisdom modifier (minimum 1), and never twice a day on one creature."
    }
   ],
   "confidence": "high",
   "why": "Wisdom check DC 15, then heal Level + Wisdom modifier (minimum +1); the once per day is per target, not a pool. Checked against Handbook v0.10.10, 25 Oct.",
   "uses": {
-   "max": 0
+   "max": 1,
+   "per": "day",
+   "formula": "max(1, @wis.mod)"
   }
  },
  "Intimidating Presence|Feat": {
@@ -1925,7 +1927,7 @@
     "formula": "@martialDC",
     "cost": 0,
     "per": "round",
-    "text": "After a melee hit while holding a shield, on a creature no more than one size larger: Fortitude save against your Class Save DC (Strength or Dexterity, whichever is higher) or knocked Prone."
+    "text": "After a melee hit while holding a shield, on a creature your size or smaller: Fortitude save against your Class Save DC (Strength or Dexterity, whichever is higher) or knocked Prone."
    }
   ],
   "confidence": "high",
@@ -2443,7 +2445,7 @@
    "per": "day"
   }
  },
- "Surprise|Assassin": {
+ "Perfect Ambush|Assassin": {
   "confidence": "high",
   "why": "0.10.48: steps up with level (Progression Table). Books v0.10.35 (m58): one tier higher, no 18th or 23rd steps.",
   "activities": [
@@ -2547,7 +2549,7 @@
    {
     "name": "Inspire",
     "kind": "note",
-    "text": "The default Command, for the encounter: allies within {1:30ft, 15:60ft} who can see or hear you have Advantage on Will saves, and one hit of each ally's choice each round on your Challenged foe deals an extra weapon damage die. It also ends Frightened on allies who can hear you.",
+    "text": "The default Command, for the encounter: allies within {1:30ft, 15:60ft (120ft for a Knight Errant)} who can see or hear you have Advantage on Will saves other than against fear, and one hit of each ally's choice each round on your Challenged foe deals an extra weapon damage die. It also ends Frightened on allies who can hear you.",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -2659,7 +2661,7 @@
    {
     "name": "Smite",
     "kind": "damage",
-    "text": "The default Channel, spent when you hit (not before rolling): the hit deals extra radiant damage equal to your Paladin level, against any foe regardless of alignment. Your first hit each encounter Smites automatically unless you choose to save the use (the attack card's Smite button). Then roll the ally's healing below (no use spent). One Smite a round; Blessed Weapon adds to it.",
+    "text": "The default Channel, spent when you hit (not before rolling): the hit deals extra radiant damage equal to your Paladin level, against any foe regardless of alignment. Your first hit each encounter Smites and spends a use, unless you choose not to (the attack card's Smite button). Then roll the ally's healing below (no use spent). One Smite a round; Blessed Weapon adds to it.",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -2921,7 +2923,7 @@
    {
     "name": "Untouchable",
     "kind": "note",
-    "text": "The first attack you can perceive that would hit you each encounter misses instead, no roll needed (a Deflect that succeeds without a roll).",
+    "text": "The first attack you can perceive that would hit you each encounter misses instead, no roll needed.",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -3173,7 +3175,7 @@
    {
     "name": "Fascinate",
     "kind": "save",
-    "text": "A Performance option (1 use), out of combat: up to {1:1, 4:2, 6:4, 12:10} creatures that can see and hear you make a Will save or are Fascinated (Incapacitated, not moving) while you perform (up to 10 minutes) and for a round after. A creature that saves can't be Fascinated by you again that day. An obvious threat breaks it.",
+    "text": "A Performance option (1 use), out of combat: up to {1:1, 4:2, 6:4, 12:10} creatures that can see and hear you make a Will save or are Fascinated (Incapacitated, not moving) while you perform (up to 10 minutes) and for a round after. A creature that saves can't be Fascinated by you again that day. An obvious threat breaks it. It doesn't work on creatures that are wary of you or hostile.",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -3234,14 +3236,14 @@
     "count": "2",
     "disadvantage": "extra",
     "cost": 0,
-    "text": "One additional weapon attack as part of your attack action, with Disadvantage that no Advantage cancels. After it, one Trip, Disarm or Dirty Trick contest, or one Fighter Manoeuvre if it hit, against the same target for free (not your once per round)."
+    "text": "One additional weapon attack as part of your attack action, with Disadvantage that no Advantage cancels. After it, one Trip, Disarm or Dirty Trick contest against its target if it is within your reach (30ft for a Sharpshooter's bow or crossbow), hit or miss; or, if it hit, one Fighter Manoeuvre on it instead. On top of any rider, and it doesn't use up a once-per-round use."
    },
    {
     "name": "Press On (first attack hit)",
     "kind": "attacks",
     "count": "1",
     "cost": 0,
-    "text": "Your first attack hit: the extra attack has no Disadvantage. After it, one Trip, Disarm or Dirty Trick contest, or one Fighter Manoeuvre if it hit, against the same target for free (not your once per round)."
+    "text": "Your first attack hit: the extra attack has no Disadvantage. After it, one Trip, Disarm or Dirty Trick contest against its target if it is within your reach (30ft for a Sharpshooter's bow or crossbow), hit or miss; or, if it hit, one Fighter Manoeuvre on it instead. On top of any rider, and it doesn't use up a once-per-round use."
    }
   ],
   "confidence": "high",
@@ -3276,14 +3278,14 @@
     "count": "2",
     "disadvantage": "extra",
     "cost": 0,
-    "text": "One additional weapon attack as part of your attack action, with Disadvantage that no Advantage cancels. Against your Challenged foe, a hit gives it Disadvantage on attacks against anyone but you until your next turn."
+    "text": "One additional weapon attack as part of your attack action, with Disadvantage that no Advantage cancels. When the extra attack hits a creature, it has Disadvantage on attack rolls against anyone but you until the start of your next turn, whether or not it is your Challenged foe."
    },
    {
     "name": "Challenger's Blow (against your Challenged foe)",
     "kind": "attacks",
     "count": "2",
     "cost": 0,
-    "text": "No Disadvantage on the extra attack (against your Challenged foe). Against your Challenged foe, a hit gives it Disadvantage on attacks against anyone but you until your next turn."
+    "text": "No Disadvantage on the extra attack (against your Challenged foe). When the extra attack hits a creature, it has Disadvantage on attack rolls against anyone but you until the start of your next turn, whether or not it is your Challenged foe."
    }
   ],
   "confidence": "high",
@@ -3470,7 +3472,7 @@
    {
     "name": "Deflect",
     "kind": "check",
-    "text": "Out of turn, when a {1:nonmagical missile, 10:missile (a magical one too, such as an enchanted arrow or a spell's ranged attack)} would hit you{5:, or a melee attack}: against the attack roll; on a success it does no damage{7:, and against a melee attack you may hold the weapon instead}. Up to {2:1, 6:2, 11:3, 16:4, 20:5} a round. Needs a free hand; not while surprised or Incapacitated.",
+    "text": "Out of turn, when a {1:nonmagical missile, 10:missile (a magical one too, such as an enchanted arrow or a spell's ranged attack)} would hit you (not a siege weapon): a Dexterity check against the attack roll; on a success it does no damage{5:, and you can catch it}. Up to {2:1, 6:2, 11:3, 16:4, 20:5} a round. Needs a free hand; not while surprised or Incapacitated. Deflect turns missiles only: Parrying Stance is your melee defence.",
     "minLevel": 0,
     "cost": 0,
     "per": "round",
@@ -3665,7 +3667,7 @@
    {
     "name": "Backstab",
     "kind": "note",
-    "text": "Once per round, when you hit a creature that cannot see you with a light or finesse melee weapon, multiply the weapon's damage dice by {1:2, 5:3, 9:4, 14:5, 20:6}.",
+    "text": "Once per round, when you hit a creature with a Light or Finesse melee weapon and it can't see you, multiply the weapon's damage dice by {1:2, 5:3, 9:4, 14:5, 20:6}. A Backstab counts as an Exploit for Snatch, Dirty Fighting and your kit.",
     "minLevel": 0,
     "cost": 0,
     "per": "round",
@@ -3734,7 +3736,7 @@
    {
     "name": "Exploit",
     "kind": "note",
-    "text": "Gain Advantage and add {1:1d6, 5:2d6, 13:3d6, 17:4d6} against a creature within 30ft that is flanked, in melee with an ally and not you, Restrained, Prone or can't see you, once per round.",
+    "text": "Gain Advantage and add {1:1d6, 5:2d6, 13:3d6, 17:4d6} against a creature within 30ft that is within 5ft of one of your allies, Restrained, Prone or can't see you, once per round.",
     "minLevel": 0,
     "cost": 0,
     "per": "round",
@@ -3897,7 +3899,7 @@
     "name": "Death Attack",
     "kind": "save",
     "save": "fort",
-    "text": "Once per encounter against each Studied target: the first Sneak Attack that hits it and deals damage, once it has had the study, is a Death Attack. Fortitude save against your Class Save DC or it dies; on a success the hit deals maximum Sneak Attack dice. Only a target of Level up to your Assassin level + 2. Against a solo, a failed save deals damage equal to its current HP instead (see Solo Creatures).",
+    "text": "Once per encounter against each Studied target: the first Sneak Attack that hits it and deals damage, once you have studied it twice (once from 7th level; study before the fight or a Dossier counts as all of it), is a Death Attack. Fortitude save against your Class Save DC or it dies; on a success the hit deals maximum Sneak Attack dice. Only a target of Level up to your Assassin level + 2. Against a solo, a failed save deals damage equal to its current HP instead (see Solo Creatures).",
     "minLevel": 0,
     "cost": 0,
     "per": "",
@@ -3970,7 +3972,7 @@
     "kind": "save",
     "save": "will",
     "target": "one",
-    "text": "When you or an ally you can see within 60ft would take damage, pass it to a creature under your Hex: it makes a Will save. On a failure it takes the damage instead; on a success the damage falls where it was aimed. No action."
+    "text": "When you or an ally you can see within 60ft would take damage, pass it to a creature under your Hex: it makes a Will save. On a failure it takes the damage instead; on a success the damage falls where it was aimed. No action; you can do it out of turn."
    }
   ],
   "confidence": "high",
@@ -3986,7 +3988,7 @@
   "confidence": "high",
   "why": "0.10.115: twice per encounter from 17th (the kit's own text). HB v0.10.86 (class rebuild, level cap 20): steps moved."
  },
- "Raise the Dead|Necromancer": {
+ "Master of the Dead|Necromancer": {
   "activities": [
    {
     "name": "Animate Dead",
@@ -4046,6 +4048,17 @@
     "target": "self",
     "removeConditions": false,
     "formula": "flat"
+   },
+   {
+    "name": "Free Metamagic",
+    "kind": "note",
+    "text": "Once per encounter, one Metamagic option's base effect costs you no points (no Spellburn).",
+    "minLevel": 0,
+    "cost": 0,
+    "per": "encounter",
+    "target": "self",
+    "removeConditions": false,
+    "formula": ""
    },
    {
     "name": "Wild Surge",
@@ -4369,7 +4382,7 @@
    {
     "name": "Study",
     "kind": "note",
-    "text": "As your action, study one creature you can see; from the start of your next turn it is your Studied target until the end of the encounter (you may study before a fight). A Death Attack needs {1:two rounds, 7:one round} of study. Target it and apply Studied: your attack cards then list it for Sneak Attack.",
+    "text": "As your action, study one creature you can see; from the start of your next turn it is your Studied target until the encounter ends. You can have any number of Studied targets. Studying a creature before a fight, or having a Dossier on it, counts as all the study a Death Attack needs; in a fight a Death Attack needs {1:two rounds, 7:one round} of study. Target it and apply Studied: your attack cards then list it for Sneak Attack.",
     "minLevel": 0,
     "cost": 0,
     "per": "",
@@ -4480,7 +4493,7 @@
    {
     "name": "Terrifying",
     "kind": "note",
-    "text": "Terrifying style, while raging: when you hit, use Intimidate on that creature as part of the hit (a Will save or Frightened until the end of its next turn). A creature that saves can't be Frightened by your Terrifying again this encounter.",
+    "text": "Terrifying style, while raging: when you hit, use Intimidate on that creature as part of the hit (Intimidate's Level limit doesn't apply) (a Will save or Frightened until the end of its next turn). A creature that saves can't be Frightened by your Terrifying again this encounter.",
     "minLevel": 0,
     "cost": 0,
     "per": "round",

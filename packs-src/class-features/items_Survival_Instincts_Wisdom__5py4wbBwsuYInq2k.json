@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-bow-arrow.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> You have <strong>Advantage</strong> on checks to avoid being surprised: when the GM checks for Surprise, add 5 to your passive awareness (see Surprise Rounds in The Arneyan Codex). From 15th level you are never surprised in the wilderness.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> You can't be surprised, even by magic, and allies who can see or hear you have <strong>Advantage</strong> on checks to avoid being surprised (see Surprise Rounds in The Arneyan Codex). From 15th level, no one travelling with you can be surprised in the wilderness.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -24,8 +24,8 @@
   "className": "Ranger",
   "rules": [
    {
-    "key": "adv.surprise",
-    "value": "1",
+    "key": "note.check",
+    "value": "Survival Instincts: you can't be surprised, even by magic, and allies who can see or hear you have Advantage on checks to avoid being surprised. {1:, 15:From 15th level, no one travelling with you can be surprised in the wilderness.}",
     "when": "",
     "label": ""
    }

@@ -49,6 +49,18 @@ function prettyTraits(t) {
   return { ...t, resist: t.resist.map(word), immune: t.immune.map(word), vuln: t.vuln.map(word) };
 }
 
+/**
+ * The class features a kit's own feature of the same name replaces (C32, R-F57): ids of abilities granted by a class
+ * item whose name matches an ability granted by a kit on the same actor. Pure, for tests.
+ */
+export function replacedByKit(items) {
+  const list = [...(items ?? [])];
+  const typeOf = new Map(list.map(i => [i.id, i.type]));
+  const by = i => i?.flags?.arneyan?.grantedBy;
+  const kitNames = new Set(list.filter(i => i.type === "ability" && typeOf.get(by(i)) === "kit").map(i => i.name));
+  return new Set(list.filter(i => i.type === "ability" && typeOf.get(by(i)) === "class" && kitNames.has(i.name)).map(i => i.id));
+}
+
 export class ArneyanTextEditor extends HandlebarsApplicationMixin(ApplicationV2) {
   constructor(document, field, label, options = {}) {
     super({ id: `arneyan-editor-${document.uuid.replace(/\W/g, "-")}-${field.replace(/\W/g, "-")}`, ...options });
@@ -319,9 +331,11 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
       else gear.equipment.push(r);
     }
 
-    // Abilities, grouped by where they came from.
+    // Abilities, grouped by where they came from. A kit's feature that bears a base feature's name (Bloodline Ability,
+    // Great Work) replaces it on the sheet: the class's placeholder copy isn't listed twice (C32, R-F57).
+    const replaced = replacedByKit(actor.items);
     const abilityGroups = {};
-    for (const a of byType("ability").filter(i => i.system.kind !== "action").sort((x, y) => (x.system.level ?? 1) - (y.system.level ?? 1) || sort(x, y))) {
+    for (const a of byType("ability").filter(i => i.system.kind !== "action" && !replaced.has(i.id)).sort((x, y) => (x.system.level ?? 1) - (y.system.level ?? 1) || sort(x, y))) {
       const g = a.system.className || (a.system.kind === "monster" ? "Special Abilities" : "Other Abilities");
       (abilityGroups[g] ??= []).push(a);
     }

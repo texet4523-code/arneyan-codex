@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-pistol-gun.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Once per day, declare before rolling. If the shot hits, two of its damage dice explode once, whatever they rolled: roll each again and add it (the new die explodes as normal).</li><li><strong>More dice:</strong> three dice at 9th level.<ul><li>15th level: every damage die, and <strong>twice per day</strong>.</li></ul></li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Once per day, declare before rolling.</li><li>If the shot hits, two of its damage dice explode once, whatever they rolled: roll each again and add it (the new die explodes as normal).</li><li>Bonus dice from Dead Aim and Steady Shot count as the shot's damage dice for this.</li><li><strong>More dice:</strong> three dice at 9th level.<ul><li>15th level: every damage die, and <strong>twice per day</strong>.</li></ul></li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -31,7 +31,7 @@
     "damageType": "",
     "ability": "",
     "save": "",
-    "text": "{1:Once per day, 15:Twice per day}, declared before rolling: if your shot hits, {1:two of its damage dice, 9:three of its damage dice, 15:every damage die} explode once, whatever they rolled (roll each again and add it; the new die explodes as normal).",
+    "text": "{1:Once per day, 15:Twice per day}, declared before rolling: if your shot hits, {1:two of its damage dice, 9:three of its damage dice, 15:every damage die} explode once, whatever they rolled (roll each again and add it; the new die explodes as normal). Bonus dice from Dead Aim and Steady Shot count as the shot's damage dice.",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 1,

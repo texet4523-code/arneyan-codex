@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-death-skull.svg",
  "system": {
-  "description": "<p>Once a week, speak for <strong>10 minutes</strong> with the spirit of anyone whose name and face you know, wherever they died.</p>",
+  "description": "<ul><li><strong>Effect:</strong> Once a week, speak for <strong>10 minutes</strong> with the spirit of anyone whose name and face you know, wherever they died.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -25,7 +25,7 @@
  },
  "effects": [],
  "folder": "DqdJNaQd2J7f0YnS",
- "sort": 16,
+ "sort": 17,
  "ownership": {
   "default": 0
  },

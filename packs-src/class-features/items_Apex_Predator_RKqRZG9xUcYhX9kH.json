@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-bow-arrow.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Once per day, when you use Marked Prey, for the encounter your marked prey has <strong>Disadvantage</strong> on Hide checks against you, its speed is halved while it moves away from you, and you know where it is while it's within <strong>60ft</strong>; a creature that turns invisible stays marked.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Once per day, when you use Marked Prey, for the encounter your marked prey has <strong>Disadvantage</strong> on Hide checks against you, its speed is halved while it moves away from you, and you know where it is while it's within <strong>60ft</strong>, and you have no <strong>Disadvantage</strong> on attack rolls against it for being unable to see it.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -31,7 +31,7 @@
     "damageType": "",
     "ability": "",
     "save": "",
-    "text": "Once per day, when you use Marked Prey: for the encounter your marked prey has Disadvantage on Hide checks against you, its speed is halved while it moves away from you, and you know where it is while it's within 60ft; a creature that turns invisible stays marked. From 20th level (Peerless Hunter) it has no daily limit: reset its use after each encounter.",
+    "text": "Once per day, when you use Marked Prey: for the encounter your marked prey has Disadvantage on Hide checks against you, its speed is halved while it moves away from you, you know where it is while it's within 60ft, and you have no Disadvantage on attack rolls against it for being unable to see it. From 20th level (Peerless Hunter) it has no daily limit: reset its use after each encounter.",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 1,

@@ -95,7 +95,7 @@ SPELLS = {
     "Horrid Wilting": ("Necromancy", "V, S, M", ""),
     "Vile Blight": ("Necromancy", "V, S", ""),
     "Ill Omen": ("Necromancy", "V, S", ""),
-    "Hex of Stumbling": ("Transmutation", "V, S", ""),
+    "Stumbling Curse": ("Transmutation", "V, S", ""),
     "Bind Wound": ("Necromancy", "V, S, M", ""),
     "Evil Eye": ("Enchantment", "V, S", ""),
     "Withering Glance": ("Necromancy", "V, S", ""),

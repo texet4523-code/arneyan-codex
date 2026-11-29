@@ -28,6 +28,7 @@
     "name": "Bloodline Ability",
     "level": 1,
     "description": "<p>Once per day, channel divine energy into one spell: it deals radiant damage instead of its normal type, and creatures that fail their save against it are <strong>Blinded</strong> until the end of your next turn.</p><ul><li><strong>Advantage</strong> on saves against spells cast by Clerics, Paladins and celestials.</li><li>As a 10-minute ritual, lay hands on a creature: it has <strong>Advantage</strong> on its next save against one disease or poison affecting it.</li><li><strong>Advantage</strong> on Wisdom checks involving divine lore or identifying holy and unholy sites.</li></ul>",
+    "replaces": "Bloodline Ability",
     "uses": {
      "value": 1,
      "max": 1,
@@ -55,6 +56,7 @@
     "name": "Bloodline Awakening",
     "level": 10,
     "description": "<p>Once per day, until the encounter ends (<strong>1 minute</strong> outside one), your spells cannot be counterspelled or dispelled, and your next Wild Surge in that time carries no Corruption roll. At the end, recover one expended spell slot of 5th level or lower.</p>",
+    "replaces": "Bloodline Awakening",
     "uses": {
      "value": 1,
      "max": 1,

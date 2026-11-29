@@ -41,7 +41,7 @@ TOGGLES = {
     "Dodge": [("adv.against", "-1")],
     # A Disadvantage you choose is never offset (books v0.10.56, K89): -2, which no Advantage cancels. The Fighter's
     # Manoeuvre Mastery rolls Shield Blow normally (documents.mjs).
-    "Shield Blow": [("adv.attack", "-2"), ("note.attack", "Shield Blow: on a hit the target makes a Fortitude save or is Stunned for 1d2 rounds")],
+    "Shield Blow": [("adv.attack", "-2"), ("note.attack", "Shield Blow: while you carry a shield; it replaces all your attacks this round and deals no damage (skip the damage roll). On a hit the target makes a Fortitude save or is Stunned for 1 round")],
     "Called Shot": [("adv.attack", "-2"), ("note.attack", "Called Shot: on a hit the target makes a Fortitude save against your Class Save DC or: Head, Stunned 1 round; Arm, drops what it holds; Leg, speed halved 1 round")],
     "Flank Attack": [("adv.attack.melee", "1")],
 }

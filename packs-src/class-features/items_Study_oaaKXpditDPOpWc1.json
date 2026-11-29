@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-hood.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> As your action, study one creature you can see; from the start of your next turn it is your Studied target until the end of the encounter. You may study before a fight. A Death Attack needs <strong>two rounds</strong> of study at 1st level, and one from 7th.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> As your action, study one creature you can see.</li><li>From the start of your next turn it is your Studied target until the encounter ends.</li><li>You can have any number of Studied targets.</li><li>You may study before a fight.</li><li>Studying a creature before a fight, or having a Dossier on it, counts as all the study a Death Attack needs.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -30,7 +30,7 @@
     "damageType": "",
     "ability": "",
     "save": "",
-    "text": "As your action, study one creature you can see; from the start of your next turn it is your Studied target until the end of the encounter (you may study before a fight). A Death Attack needs {1:two rounds, 7:one round} of study. Target it and apply Studied: your attack cards then list it for Sneak Attack.",
+    "text": "As your action, study one creature you can see; from the start of your next turn it is your Studied target until the encounter ends. You can have any number of Studied targets. Studying a creature before a fight, or having a Dossier on it, counts as all the study a Death Attack needs; in a fight a Death Attack needs {1:two rounds, 7:one round} of study. Target it and apply Studied: your attack cards then list it for Sneak Attack.",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 0,

@@ -35,11 +35,11 @@ for (const c of classes.filter(x => !x.name.includes("("))) {
 
 /* Ids kept through the rebuild: moved features, renames, and the Hunter kit. */
 for (const [n, c, id] of [["Divine Intervention", "Cleric", "PhdBHCSAzFgJFz5b"], ["Hierophant", "Druid", "Th7Cb6Cp4dzahaNg"], ["Expert in Arms", "Knight", "3gIR77E7xLXq5uxV"],
-  ["Knight's Favour", "Knight", "2V18RRJiy3I6UgG7"], ["Raise the Dead", "Necromancer", "wUDfID3GbQaDq2OG"], ["Metamagic", "Sorcerer", "iG2fFKdcciI8ytpv"],
+  ["Knight's Favour", "Knight", "2V18RRJiy3I6UgG7"], ["Master of the Dead", "Necromancer", "wUDfID3GbQaDq2OG"], ["Metamagic", "Sorcerer", "iG2fFKdcciI8ytpv"],
   ["Path, Patron and Pact", "Warlock", "KGUdCUGs7JdT7FUT"], ["Second Path gift", "Warlock", "ExQfX6J8B6CA1vbj"], ["Hag's Vigour", "Witch", "JuIQSx1fp9et1XBb"], ["Blood Burn", "Sorcerer", "WpKhYgjUj5yry3Hi"]])
   assert.equal(feat(n, c)._id, id, `${n} keeps its id`);
 const M = await import("../arneyan/module/migrate.mjs");
-assert.equal(M.CLASS_REWORK, "0.10.126");
+assert.equal(M.CLASS_REWORK, "0.10.141");
 for (const id of ["tKjUGhmoYFPguIGY", "4GElPAMUOsgjLcSl", "VkVLCNJ3it9jWN1i"]) assert.ok(M.DROPPED_FEATURES.has(`Compendium.arneyan.class-features.Item.${id}`), id);
 assert.ok(!M.DROPPED_FEATURES.has("Compendium.arneyan.class-features.Item.WpKhYgjUj5yry3Hi"), "Blood Burn is back");
 assert.deepEqual(M.RENAMED_FEATURES["Compendium.arneyan.class-features.Item.iG2fFKdcciI8ytpv"], ["Spellburn", "Metamagic"]);
@@ -92,10 +92,10 @@ assert.deepEqual(feat("Hag's Vigour", "Witch").system.rules.map(r => r.value), [
 
 /* Sorcerer: flat 2-point Spellburn, Wild Surge 1/2/4 a day, Corruption on a d20 of 1 to 5. */
 const mm = feat("Metamagic", "Sorcerer").system;
-assert.deepEqual(mm.activities.map(a => [a.name, a.kind, a.formula ?? ""]), [["Spellburn", "burn", "flat"], ["Wild Surge", "note", ""], ["Corruption roll", "roll", "1d20"]]);
+assert.deepEqual(mm.activities.map(a => [a.name, a.kind, a.formula ?? ""]), [["Spellburn", "burn", "flat"], ["Free Metamagic", "note", ""], ["Wild Surge", "note", ""], ["Corruption roll", "roll", "1d20"]]);
 assert.equal(mm.uses.formula, "1:1, 5:2, 15:4");
 const D = await import("../arneyan/module/documents.mjs").catch(() => null);
-if (D) assert.equal(D.tableFor(mm.activities[2].tables, 5), "Minor Corruption");
+if (D) assert.equal(D.tableFor(mm.activities[3].tables, 5), "Minor Corruption");
 
 /* Necromancer: Undead Mastery in points (level + Int, +5 from 15th). */
 assert.deepEqual([0, 1, 2, 3, 4, 6, 7, 9, 10, 15].map(C.undeadPoints), [1, 1, 2, 2, 3, 3, 4, 4, 5, 5]);

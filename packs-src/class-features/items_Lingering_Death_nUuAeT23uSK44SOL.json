@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-death-skull.svg",
  "system": {
-  "description": "<p>When a creature takes necrotic damage from your spell, one undead you control may at once move up to its speed towards it.</p>",
+  "description": "<ul><li><strong>Effect:</strong> Once on each of your turns, when a creature takes necrotic damage from your spell or your Necrotic Touch, one undead you control may move up to its speed towards it at once.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -25,7 +25,7 @@
   "rules": [
    {
     "key": "note.damage",
-    "value": "Lingering Death: when a creature takes necrotic damage from your spell, one undead you control may at once move up to its speed towards it.",
+    "value": "Lingering Death: once on each of your turns, when a creature takes necrotic damage from your spell or your Necrotic Touch, one undead you control may at once move up to its speed towards it.",
     "when": "",
     "label": ""
    }
@@ -35,7 +35,7 @@
  },
  "effects": [],
  "folder": "DqdJNaQd2J7f0YnS",
- "sort": 3,
+ "sort": 4,
  "ownership": {
   "default": 0
  },

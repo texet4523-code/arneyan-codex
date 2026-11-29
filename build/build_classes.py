@@ -74,7 +74,7 @@ def feature_damage(cls, name):
     # Books v0.10.41: the Spark Caster states its own dice, the old Eldritch Blast progression (1d6 to 3d8 at 24th).
     if (cls, name) == ("Artificer", "Spark Caster"):
         from build_class_spells import SPARK_CASTER
-        return f"{SPARK_CASTER} + @int.mod", "force"
+        return f"{SPARK_CASTER} + @int.mod", "lightning"   # HB v0.10.98: lightning damage
     return "", ""
 
 def ordinal(n):
@@ -312,6 +312,12 @@ def build(icon_for_class):
             body = re.sub(r"^.*?Hag's Vigour:\s*", "", ch["Hit Die"])
             hv.add(esc(body[0].upper() + body[1:]), body)
             feats.insert(0, hv)
+        # HB v0.10.98 gives Hag's Vigour its own entry under 8th Level (where it improves), while the Hit Die gives it from
+        # 1st: it stays a 1st-level feature, so a Witch below 8th keeps her +1 Max HP a level (noted for [Review]).
+        if name == "Witch" and "Hag's Vigour" in ch.get("Hit Die", ""):
+            for f in feats:
+                if f.name == "Hag's Vigour":
+                    f.level = 1
         key = ch.get("Key Attribute", "Strength").split("/")[0].strip()
         # "d4 (Pact of the Chain or the Sculptor); d8 (Pact of the Blade)" and "d6, plus Hag's Vigour..." (HB v0.10.86):
         # the first die named is the class's own.
@@ -358,9 +364,13 @@ def build(icon_for_class):
         if name == "Cleric":
             bp = dict(system)
             bp["bthProgression"] = "knight"
-            # Spell slots run two rows behind the Cleric's.
-            bp["slotTable"] = [[0] * 10, [0] * 10] + (slots or [])[:MAX_LEVEL - 2] if slots else []
-            bp["description"] = "<p><strong>Battle Priest</strong> is the Cleric option for war gods: Knight Base to Hit, Extra Attack at 7th, and spell slots two rows behind the Cleric's. Everything else is as the Cleric.</p>" + system["description"]
+            # HB v0.10.98 (K327 F12): slots from the Spells Per Day row one below the Cleric level (two below from 7th),
+            # never lower than the 1st-level row, never above 7th-level slots. Cantrips are unchanged.
+            rows = slots or []
+            bp["slotTable"] = [[rows[lv][0], *rows[max(0, lv - (2 if lv + 1 >= 7 else 1))][1:8], 0, 0] for lv in range(len(rows))] if rows else []
+            bp["description"] = ("<p><strong>Battle Priest</strong> is the Cleric option for war gods: Knight Base to Hit, Extra Attack at 7th, "
+                                 "and spell slots from the row one below your Cleric level (two below from 7th; never lower than the 1st-level "
+                                 "row, never above 7th). Everything else is as the Cleric.</p>") + system["description"]
             item("classes", "Cleric (Battle Priest)", "class", bp, f"systems/arneyan/assets/classes/{name}.webp")
         if name == "Druid":
             # HB v0.10.86: the Shapeshifter kit casts from the Spells Per Day row one below the Druid level (never lower
@@ -392,6 +402,13 @@ def build(icon_for_class):
             item("classes", "Warlock (Pact of the Blade)", "class", pb, f"systems/arneyan/assets/classes/{name}.webp")
 
         fol = folder("kits", name)
+        # C32 (R-F57): a kit feature that bears one of the class's own feature names (Bloodline Ability, Great Work)
+        # replaces it, so a character has the kit's copy only (progression.mjs drops the class's placeholder).
+        own_names = {f.name for f in feats}
+        for kname, kb, kfeats in kits:
+            for kf in kfeats:
+                if kf.get("name") in own_names and not kf.get("replaces"):
+                    kf["replaces"] = kf["name"]
         for i, (kname, kb, kfeats) in enumerate(kits):
             item("kits", f"{kname} ({name})", "kit",
                  {"description": kb.html(), "source": {"book": "phb", "page": 0, "url": booksite.url("class", name)}, "className": name, "features": kfeats},

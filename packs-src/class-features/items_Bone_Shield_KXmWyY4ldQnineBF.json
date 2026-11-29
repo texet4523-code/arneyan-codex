@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-death-skull.svg",
  "system": {
-  "description": "<p>Once per round, out of turn, when an attack hits you while one of your undead is within <strong>5ft</strong> of you, the undead takes the hit instead.</p>",
+  "description": "<ul><li><strong>Effect:</strong> Once per round, out of turn, when an attack hits you while one of your undead is within <strong>5ft</strong> of you, the undead takes the hit instead (as the Warlock's Living Shield).</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -25,7 +25,7 @@
  },
  "effects": [],
  "folder": "DqdJNaQd2J7f0YnS",
- "sort": 5,
+ "sort": 6,
  "ownership": {
   "default": 0
  },

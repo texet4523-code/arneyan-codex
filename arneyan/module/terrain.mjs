@@ -174,6 +174,28 @@ export async function rollTwist(terrain, { roll = foundryRoll } = {}) {
   return { n, ...ter.twists[n - 1] };
 }
 
+/**
+ * R-F54 (K310): how far apart the two sides are when they notice each other (the Codex's Terrain table, "Spotted at"),
+ * rolled: { text: "2d6 × 20ft", feet, note } (no feet underground, where it's the edge of the party's light).
+ */
+export async function rollSpotted(terrain, { roll = foundryRoll } = {}) {
+  const data = await terrainData();
+  const row = data.codex?.terrains?.[terrain];
+  if (!row) return null;
+  const m = String(row.spotted).match(/^(\d+d\d+)\s*[×x]\s*(\d+)\s*ft$/);
+  const note = data.codex.spottedNote ?? "";   // the Codex's own words (daylight, neither side hiding; fog and night)
+  if (!m) return { text: row.spotted, feet: null, note };
+  const n = await roll(m[1]);
+  return { text: row.spotted, n, feet: n * Number(m[2]), note };
+}
+
+/** The Codex rule a twist now has numbers from (Sucking mud, Channels, Sinking sand, Lake ice, Snowfield), or null. */
+export async function twistRule(twistName) {
+  const c = (await terrainData()).codex;
+  const title = c?.twistRules?.[twistName];
+  return title && c.hazards?.[title] ? { title, lines: c.hazards[title] } : null;
+}
+
 /** A short line for an entry's creatures, as the lists print them ("2d6 Goblin (minions), 1 Goblin Boss"). */
 export const optionText = option => option.map(f => `${f.dice} ${f.name}${f.minion ? " (minions)" : f.solo ? " (solo)" : ""}`).join(", ");
 
@@ -196,7 +218,9 @@ export function cardHtml(state, budget) {
     <ul>${rows}</ul>
     ${budget ? `<p class="arn-muted">For the party: <strong>${esc(budget.label)}</strong>, ${budget.total} of ${esc(budget.budgetText)} points.</p>` : ""}
     ${budget && !state.book && budget.total < budget.budget * (state.deadly ? 2 : 1) / 2 ? `<p class="arn-warnline">As written, this is ${esc(budget.label.toLowerCase())} for the party, short of ${state.deadly ? "Deadly" : "Hard"}: add more in the Encounter Builder, or roll the book's numbers.</p>` : ""}
+    ${state.spotted ? `<p><strong>Spotted at:</strong> ${state.spotted.feet !== null && state.spotted.feet !== undefined ? `${state.spotted.feet}ft <span class="arn-muted">(${esc(state.spotted.text)}, rolled ${state.spotted.n})</span>` : esc(state.spotted.text)}. <span class="arn-muted">${esc(state.spotted.note)}</span></p>` : ""}
     ${state.twist ? `<p><strong>Twist (${state.twist.n}): ${esc(state.twist.name)}</strong> <span class="arn-muted">(${esc(state.twist.axis)})</span>: ${esc(state.twist.text)}</p>` : ""}
+    ${state.twistRule ? `<p class="arn-muted"><strong>${esc(state.twistRule.title)}</strong> (the Codex):</p><ul>${state.twistRule.lines.map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}
     ${state.way?.text ? `<p><strong>Way through (${esc(state.way.kind)}):</strong> ${esc(state.way.text)}</p>` : ""}
     <div class="arn-card-buttons">
       <button type="button" data-arn-terrain="place"><i class="fa-solid fa-map-location-dot"></i> Place on this scene</button>
@@ -230,6 +254,8 @@ export async function terrainEncounter(terrain, { deadly = false, levels = null 
   else {
     Object.assign(state, { label: r.label, option: r.option, foes: fitOption(r.option, levels, deadly, { retainers: party.retainers }), book: false });
     state.twist = await rollTwist(terrain);
+    state.twistRule = state.twist ? await twistRule(state.twist.name) : null;
+    state.spotted = await rollSpotted(terrain);
     state.way = await wayThrough(r.option);
   }
   const budget = state.foes ? encounterBudget(levels, state.foes, { retainers: party.retainers }) : null;

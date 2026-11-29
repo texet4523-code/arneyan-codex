@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-barbarian.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Once per encounter, as part of an attack or your movement, enter a rage that lasts until the encounter ends.</li><li>While raging, gain a flat bonus to melee weapon damage: +2 (1st-9th level), +3 (10th-14th level), +4 (15th+).</li><li>The rage ends early at the end of your turn if you have neither attacked nor taken damage since your last turn ended, or when you fall unconscious.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Once per encounter, as part of an attack or your movement, enter a rage that lasts until the encounter ends.</li><li>While raging, gain a flat bonus to melee weapon damage: +2 (1st-9th level), +3 (10th-14th level), +4 (15th+).</li><li>The rage ends early at the end of your turn if you have neither attacked nor taken damage since your last turn ended, or when you fall unconscious. This doesn't apply on the turn you enter the rage.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -31,7 +31,7 @@
     "damageType": "",
     "ability": "",
     "save": "",
-    "text": "Once per encounter, as part of an attack or your movement: enter a rage until the encounter ends, +{1:2, 10:3, 15:4} melee weapon damage. It ends early at the end of your turn if you have neither attacked nor taken damage since your last turn ended, or when you fall unconscious. Switch on the Rage toggle.",
+    "text": "Once per encounter, as part of an attack or your movement: enter a rage until the encounter ends, +{1:2, 10:3, 15:4} melee weapon damage. It ends early at the end of your turn if you have neither attacked nor taken damage since your last turn ended, or when you fall unconscious (not on the turn you enter the rage). Switch on the Rage toggle.",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 0,

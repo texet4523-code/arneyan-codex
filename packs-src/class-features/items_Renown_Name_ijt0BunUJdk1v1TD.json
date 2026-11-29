@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-death-skull.svg",
  "system": {
-  "description": "<p>your deeds are known. Title: A dreaded name of your choosing. Grave-diggers and body-sellers deal with you quietly: remains and costly grave components cost you half. Your first follower, a living servant, joins you.</p>",
+  "description": "<ul><li><strong>Effect:</strong> your deeds are known. Title: A dreaded name of your choosing. Grave-diggers and body-sellers deal with you quietly: remains and costly grave components cost you half. Your first follower, a living servant, joins you.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -25,7 +25,7 @@
  },
  "effects": [],
  "folder": "DqdJNaQd2J7f0YnS",
- "sort": 10,
+ "sort": 11,
  "ownership": {
   "default": 0
  },

@@ -1,0 +1,69 @@
+{
+ "_id": "s03vC9OHQh41sDYP",
+ "_key": "!items!s03vC9OHQh41sDYP",
+ "name": "The Lidless Codex",
+ "type": "equipment",
+ "img": "systems/arneyan/assets/icons/secret-secret-book.svg",
+ "folder": "P4OMgziRQewpmL4q",
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "arneyan": {
+   "secret": {
+    "weeks": 6,
+    "dc": 15,
+    "ability": "int",
+    "alt": ""
+   }
+  }
+ },
+ "effects": [],
+ "system": {
+  "description": "<p><em>Secret (tome).</em> <strong>Study:</strong> a caster with 2nd-level spells; <strong>6 weeks</strong>, <strong>DC 15</strong>. It is written in Deep Speech, so you need Comprehend Languages or Read Magic to read it. </p><p><strong>Teaches:</strong> calling beholder kin out of an eye tyrant&#x27;s dreams. You can call each kind once you can cast the spell level its line gives:</p><p class=\"arn-note\">Monsters &amp; Treasure, Secrets: one of a kind, never sold, placed by the GM. Studied in downtime (Study a Secret); no one can teach it.</p>",
+  "source": {
+   "book": "mt",
+   "page": 0
+  },
+  "quantity": 1,
+  "slots": 1.0,
+  "price": "Unique (never for sale)",
+  "equipped": false,
+  "bundle": 0,
+  "ammoType": "",
+  "container": {
+   "holds": false,
+   "capacity": 0,
+   "weightless": false,
+   "extradimensional": false
+  },
+  "consumable": {
+   "use": false,
+   "heal": ""
+  },
+  "charges": {
+   "value": 0,
+   "max": 0,
+   "recharge": "",
+   "crumble": false
+  },
+  "light": {
+   "bright": 0,
+   "dim": 0,
+   "hours": 0,
+   "lit": false,
+   "litAt": 0,
+   "angle": 360
+  },
+  "scroll": {
+   "spell": null,
+   "cl": 0,
+   "dc": 0
+  },
+  "itemSpells": [],
+  "castLevel": 0,
+  "nonCasterCl": 0,
+  "nonCasterDc": 0
+ }
+}

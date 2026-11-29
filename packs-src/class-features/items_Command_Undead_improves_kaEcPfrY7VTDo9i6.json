@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-death-skull.svg",
  "system": {
-  "description": "<p>An undead of Level 5 or lower gets no save against your Command Undead.</p>",
+  "description": "<ul><li><strong>Effect:</strong> An undead of Level 5 or lower gets no save against your Command Undead.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -25,7 +25,7 @@
  },
  "effects": [],
  "folder": "DqdJNaQd2J7f0YnS",
- "sort": 14,
+ "sort": 15,
  "ownership": {
   "default": 0
  },

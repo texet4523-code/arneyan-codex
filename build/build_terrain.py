@@ -28,8 +28,47 @@ def monsters():
     return out
 
 
+# R-F54 (K310): the Codex's Terrain table and wetland hazards (HB v0.10.95), read from the book, so the card shows the
+# "spotted at" distance and the twists that now have numbers. A twist named here takes that Codex rule.
+TWIST_RULES = {"Sucking mud": "Sucking mud", "Channels": "Hidden drop-offs and channels", "Sinking sand": "Sinking sand",
+               "Lake ice": "Lake ice and snow crust", "Snowfield": "Lake ice and snow crust"}
+
+
+def codex_terrain():
+    """{ terrains: {name: {pace, spotted, lost, watch}}, spottedNote, hazards: {title: [lines]} } from the Codex."""
+    import booksite
+    text = open(booksite.path("HB", "I_Codex.md"), encoding="utf-8").read()
+    clean = lambda t: re.sub(r"\*\*|\*", "", t).strip()
+    rows = {}
+    head = text.index("| Terrain | Pace | Spotted at | Lost | What to watch for |")
+    for line in text[head:].splitlines()[2:]:
+        if not line.startswith("|"):
+            break
+        cells = [clean(c) for c in line.strip().strip("|").split("|")]
+        rows[cells[0]] = {"pace": cells[1], "spotted": cells[2], "lost": cells[3], "watch": cells[4]}
+    tiers = {m.group(1): int(m.group(2)) for m in re.finditer(r"^\|\s*\*\*(Easy|Moderate|Hard|Very Hard|Extreme)\*\*\s*\|\s*DC (\d+)", text, re.M)}
+    assert {"Easy", "Moderate", "Hard"} <= set(tiers), tiers
+    # "(Moderate)" or "(Moderate; Hard in heavy armour)": each tier with its DC from General Difficulty Tiers.
+    dc = lambda line: re.sub(r"\b(Easy|Moderate|Hard)\b(?=[);]| in )", lambda m: f"{m.group(1)}, DC {tiers[m.group(1)]}", line)
+    note = re.search(r"\*\*Spotted at\.\*\*\s*(.+)", text).group(1).strip()
+    hazards = {}
+    for title in sorted(set(TWIST_RULES.values())):
+        m = re.search(r"^\*\*" + re.escape(title) + r"\*\*\s*\n(.*?)(?=^\*\*[^*\n]+\*\*\s*$)", text, re.S | re.M)
+        assert m, f"Codex hazard {title!r} not found"
+        hazards[title] = [dc(clean(l[2:])) for l in m.group(1).splitlines() if l.startswith("- ")]
+        assert hazards[title], title
+    return {"terrains": rows, "spottedNote": note, "hazards": hazards, "twistRules": TWIST_RULES}
+
+
 def build():
     data = json.load(open(SRC))
+    data["codex"] = codex_terrain()
+    # The lists' names against the Codex's rows ("Swamp" is the Codex's "Swamp and marsh").
+    rows = data["codex"]["terrains"]
+    for ter in data["terrains"]:
+        hit = ter["name"] if ter["name"] in rows else next((k for k in rows if k.startswith(ter["name"] + " ")), None)
+        assert hit, f"{ter['name']} is not in the Codex Terrain table"
+        rows[ter["name"]] = rows[hit]
     mons = monsters()
     problems, n = [], 0
     for ter in data["terrains"]:
@@ -54,7 +93,7 @@ def build():
     assert not problems, "terrain encounters:\n" + "\n".join(problems)
     data.pop("note", None)
     with open(OUT, "w") as fh:
-        fh.write("// Built by build/build_terrain.py from build/data/terrain_encounters.json. Don't edit by hand.\n")
+        fh.write("// Built by build/build_terrain.py from build/data/terrain_encounters.json and the Codex's Terrain table. Don't edit by hand.\n")
         fh.write("export const TERRAIN_DATA = ")
         json.dump(data, fh, ensure_ascii=False, separators=(",", ":"))
         fh.write(";\n")

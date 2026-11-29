@@ -44,7 +44,7 @@ assert.ok(/half the time/.test(skilled.system.description));
 /* K55: the Secrets. */
 const eq = read("equipment", "items_");
 const secrets = eq.filter(d => /assets\/icons\/secret-/.test(d.img));
-assert.deepEqual(secrets.map(d => d.name).sort(), [...T.SECRETS].sort(), "all 18 as cards");
+assert.deepEqual(secrets.map(d => d.name).sort(), [...T.SECRETS].sort(), "all 19 as cards");
 assert.ok(secrets.every(d => d.system.price === "Unique (never for sale)"));
 const tome = secrets.find(d => d.name === "The Black Tome");
 assert.deepEqual(tome.flags.arneyan.secret, { weeks: 12, dc: 20, ability: "int", alt: "" });

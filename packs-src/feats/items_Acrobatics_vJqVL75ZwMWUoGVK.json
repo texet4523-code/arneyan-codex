@@ -5,7 +5,7 @@
  "type": "feat",
  "img": "systems/arneyan/assets/icons/feat-target-arrows.svg",
  "system": {
-  "description": "<p>Halve falling damage; gain <strong>Advantage</strong> on checks to jump, climb, or manoeuvre. You can move through the spaces of enemies, and your movement never provokes Attacks of Opportunity.</p><p class=\"arn-note\">Available to: Rogues, Assassins, Rangers, Monks, Archers, Gunslingers, Swashbucklers, and Artificers.</p>",
+  "description": "<p>You have <strong>Advantage</strong> on checks to jump, climb or keep your footing, and you take no damage from a fall of <strong>10ft</strong> or less. Once per encounter, you can move through one enemy's space without provoking Attacks of Opportunity.</p><p class=\"arn-note\">Available to: Rogues, Assassins, Rangers, Monks, Archers, Gunslingers, Swashbucklers, Artificers, Bards, and Illusionists.</p>",
   "source": {
    "book": "phb",
    "page": 0
@@ -14,15 +14,15 @@
   "alsoPaths": [],
   "levelTaken": 0,
   "uses": {
-   "value": 0,
-   "max": 0,
-   "per": ""
+   "value": 1,
+   "max": 1,
+   "per": "encounter"
   },
   "rules": [
    {
     "key": "adv.check",
     "value": "1",
-    "when": "to jump, climb or manoeuvre",
+    "when": "to jump, climb or keep your footing",
     "label": ""
    }
   ],

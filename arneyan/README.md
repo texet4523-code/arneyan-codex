@@ -1,6 +1,19 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.140 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.141 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.141
+
+- **Player's Handbook v0.10.98 (the class check) and Monsters & Treasure v0.10.94.** Your world updates itself when you load it:
+  - **Renamed, same features:** Master of the Dead, Perfect Ambush, Turn the Outsider, Layered Illusion, Patron's Curse, Patron's Change, Killer's Step, Stumbling Curse and the Shield-Wall's Overlapping Shields. Copies in your world take the new names.
+  - **Class rework:** Spellblades of 2nd and 3rd level gain War Magic, Necromancers get the new Kit entry, and the Battle Priest's spell slots follow the new table (one row behind the Cleric, two from 7th).
+  - **Monk:** Deflect turns missiles only; Parrying Stance is the melee defence, used as often as your Deflect attempts from 5th. Untouchable makes the first hit miss.
+  - **Rogue:** Exploit works against a creature within 5ft of one of your allies. The attack card suggests it from the map.
+  - **Buttons and reminders** follow the new text across the classes, kits and feats. For example: Dead Aim on your first turn, the Paladin's first Smite each encounter, Free Metamagic once per encounter, Battlefield Medic's daily uses, Weapon Master +1 (+2 from 7th), the Spark Caster's lightning, the Knight's Birthright Mount (15 HP plus twice your Knight level) and Survival Instincts (you can't be surprised).
+  - **Shield Blow** deals no damage and stuns for 1 round.
+- **Kits replace their base feature:** a kit feature with the same name as a class feature (Bloodline Ability, Bloodline Awakening, Great Work) replaces it, so it isn't listed twice.
+- **The Lidless Codex:** the new Secret is in the Equipment compendium.
+- **Terrain encounter cards:** they now show how far apart the two sides are when they spot each other (rolled from the Codex's Terrain table). Twists with Codex rules (Sucking mud, Channels, Sinking sand, Lake ice, Snowfield) show those rules with their DCs.
 
 ## What's new in 0.10.140
 

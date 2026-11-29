@@ -96,5 +96,5 @@ const b1 = strip(rulesText("Book I:"));
 assert.equal(b1.split("Range: up to a weapon's listed range").length - 1, 1, "one Range bullet (HB v0.10.89 wording)");
 assert.ok(b1.includes("Magical healing removes non-lethal damage equal to the full amount it heals, even if the creature is already at full HP"), "books v0.10.89 wording (non-lethal from v0.10.71)");
 for (const pack of ["class-features", "classes", "../test/fixtures/pregens-jw"]) assert.ok(!/light warhorse \(19 HP/.test(allText(pack)), `${pack}: no 19 HP warhorse`);
-assert.ok(strip(one("class-features", "Birthright Mount").system.description).includes("light warhorse (15 HP, Hit Dice 2d10+4;"));
+assert.ok(strip(one("class-features", "Birthright Mount").system.description).includes("light warhorse (HP 15 plus twice your Knight level;"));
 console.log("OK books v0.10.0");

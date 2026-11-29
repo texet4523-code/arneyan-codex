@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-death-skull.svg",
  "system": {
-  "description": "<p>Once per day, as an action, every undead you controlled that was destroyed this encounter rises again with half its HP.</p><ul><li>Undead you control gain immunity to turning</li><li>Undead you control cannot be commanded by Necromancers or Clerics of lower level than you</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Once per day, as an action, every undead you controlled that was destroyed this encounter rises again with half its HP.</li><li>Undead you control can't be Turned, commanded or bound by a Cleric or Necromancer of lower level than you, and have <strong>Advantage</strong> on their saves against any other</li><li>Undead you control cannot be commanded by Necromancers or Clerics of lower level than you</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -25,7 +25,7 @@
  },
  "effects": [],
  "folder": "DqdJNaQd2J7f0YnS",
- "sort": 9,
+ "sort": 10,
  "ownership": {
   "default": 0
  },

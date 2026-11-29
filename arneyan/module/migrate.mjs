@@ -759,7 +759,7 @@ async function askLegacy(n, actors, version) {
  * v0.10.89, the class rebuild: level cap 20, Renown at 10th and 15th, new 13th and 17th features, features moved from
  * 21st to 24th down to 20th and below). A world coming from before it runs `classRework` once.
  */
-export const CLASS_REWORK = "0.10.126";
+export const CLASS_REWORK = "0.10.141";   // HB v0.10.98 (S-F15): War Magic at 2nd, the Necromancer's Kit entry
 
 /** The Shifter's lineage rework (books v0.10.37, K39), and the rules it replaces that the system set before. */
 export const SHIFT_REWORK = "0.10.79";
@@ -1079,7 +1079,7 @@ for (const [pack, id, from, to] of [
   // HB v0.10.86 (the class rebuild, S-F1): renamed in place, same id.
   ["class-features", "3gIR77E7xLXq5uxV", "Command: Expert in Arms", "Expert in Arms"],
   ["class-features", "2V18RRJiy3I6UgG7", "Battle Lord", "Knight's Favour"],
-  ["class-features", "wUDfID3GbQaDq2OG", "Animate Dead", "Raise the Dead"],
+  ["class-features", "wUDfID3GbQaDq2OG", ["Animate Dead", "Raise the Dead"], "Master of the Dead"],
   ["class-features", "KGUdCUGs7JdT7FUT", "Dark Gift", "Path, Patron and Pact"],
   ["class-features", "ExQfX6J8B6CA1vbj", "Patron Feature", "Second Path gift"],
   ["class-features", "iG2fFKdcciI8ytpv", "Spellburn", "Metamagic"],
@@ -1087,7 +1087,16 @@ for (const [pack, id, from, to] of [
   ["kits", "Nex4UELjP2glRKa4", ["Deity: Brigh (The Crafted Turn) (Cleric)"], "Deity: Brigh (Cleric)"],
   ["kits", "MCKRbFLyMiZux0Ki", ["Deity: Brigh (The Crafted Turn) (Paladin)"], "Deity: Brigh (Paladin)"],
   ["kits", "eXnwrkDsTYNjO6WQ", ["Deity: Mystra (Cleric)"], "Deity: Mystra (The Woven Turn) (Cleric)"],
-  ["kits", "NkWIjalCtasB26kT", ["Deity: Mystra (Paladin)"], "Deity: Mystra (The Woven Turn) (Paladin)"]
+  ["kits", "NkWIjalCtasB26kT", ["Deity: Mystra (Paladin)"], "Deity: Mystra (The Woven Turn) (Paladin)"],
+  // HB v0.10.98 (S-F15, K325 to K332): renamed in place, same ids.
+  ["class-features", "lLoBEobcT6Ny5jhw", ["3rd-Level Features", "Patron Boon (Curse)"], "Patron's Curse"],
+  ["class-features", "86ZftZ9zHtUjJ2lv", ["7th-Level Features", "Patron Boon (Physical Change)"], "Patron's Change"],
+  ["class-features", "3Fc8REh2QoxMQIjX", ["Patron Boon (Curse) improves"], "Patron's Curse improves"],
+  ["class-features", "4RUJYI92Q1s68PWA", ["Quickened Illusion"], "Layered Illusion"],
+  ["class-features", "EZ6s3ZMJSTaAoxcI", ["Banish"], "Turn the Outsider"],
+  ["class-features", "Sqxt8w1xDKWpnqaM", ["Surprise"], "Perfect Ambush"],
+  ["class-features", "ILGtErOpERx5YO3t", ["Shadow Step"], "Killer's Step"],
+  ["spells", "sh0dTaLqWSwdpbzT", ["Hex of Stumbling"], "Stumbling Curse"]
 
 ]) RENAMED_FEATURES[`Compendium.${SYS}.${pack}.Item.${id}`] = [from, to];
 // Books v0.10.49 (K57): the Mountaineering skill is Climb.
@@ -1203,17 +1212,28 @@ export function featureLevelMoves(items, list, level, classId) {
  * `grant` = { cls(actor, cls, only), kit(actor, kit, only) } adds features (progression.mjs); `classOf(actor, kit)` is
  * the class a kit belongs to.
  */
+/**
+ * HB v0.10.98 (K327 F12): a class's spell slot table follows the compendium's in the class rework (the Battle Priest's
+ * slots moved to one row behind, two from 7th). Update paths, or {} when it already matches or has none. Pure, for tests.
+ */
+export function slotTableFrom(cls, src) {
+  const now = src?.system?.slotTable;
+  if (!Array.isArray(now) || !now.length) return {};
+  const had = (cls?._source?.system ?? cls?.system)?.slotTable ?? [];
+  return JSON.stringify(had) === JSON.stringify(now) ? {} : { "system.slotTable": clone(now) };
+}
+
 export async function classRework(actors, fetch, grant, notes, { kitBefore = new Map(), worldItems = [], classOf = null } = {}) {
   const flag = (i, k) => i?.flags?.[SYS]?.[k];
   for (const cls of worldItems ?? []) {
     try {
       const uuid = cls?.type === "class" ? classSource(cls) : "";
       if (!uuid || flag(cls, "keepCustom") || flag(cls, "reworked") === CLASS_REWORK) continue;
-      const list = plain(await fetch(uuid))?.system?.features;
+      const src = plain(await fetch(uuid)), list = src?.system?.features;
       if (!Array.isArray(list)) continue;
       const old = cls.system.features ?? [];
       const merged = [...clone(list), ...old.filter(f => !list.some(x => x.uuid === f.uuid) && !DROPPED_FEATURES.has(f.uuid))];
-      await cls.update({ "system.features": merged, [`flags.${SYS}.featuresBefore`]: clone(old), [`flags.${SYS}.featuresBeforeFor`]: CLASS_REWORK, [`flags.${SYS}.reworked`]: CLASS_REWORK }, { arneyanMigration: true });
+      await cls.update({ "system.features": merged, ...slotTableFrom(cls, src), [`flags.${SYS}.featuresBefore`]: clone(old), [`flags.${SYS}.featuresBeforeFor`]: CLASS_REWORK, [`flags.${SYS}.reworked`]: CLASS_REWORK }, { arneyanMigration: true });
     } catch (err) { console.warn(`Arneyan | class features: ${cls?.name}`, err); }
   }
   for (const actor of actors) {
@@ -1222,7 +1242,7 @@ export async function classRework(actors, fetch, grant, notes, { kitBefore = new
       for (const cls of actor.items.filter(i => i.type === "class")) {
         const uuid = classSource(cls);
         if (!uuid || flag(cls, "keepCustom") || flag(cls, "reworked") === CLASS_REWORK) continue;
-        const list = plain(await fetch(uuid))?.system?.features;
+        const src = plain(await fetch(uuid)), list = src?.system?.features;
         if (!Array.isArray(list)) continue;
         // The list before this update (kept from a try that stopped half-way).
         // Only this rework's own copy: an earlier rework (0.10.65) left its list behind, which is older than the sheet.
@@ -1232,7 +1252,7 @@ export async function classRework(actors, fetch, grant, notes, { kitBefore = new
         const reached = new Set(old.filter(f => (Number(f.level) || 1) <= level).map(f => f.uuid));
         const only = new Set(list.filter(f => (Number(f.level) || 1) <= level && !reached.has(f.uuid)).map(f => f.uuid));
         const merged = [...clone(list), ...old.filter(f => !list.some(x => x.uuid === f.uuid) && !DROPPED_FEATURES.has(f.uuid))];
-        await cls.update({ "system.features": merged, [`flags.${SYS}.featuresBefore`]: clone(old), [`flags.${SYS}.featuresBeforeFor`]: CLASS_REWORK }, { arneyanMigration: true });
+        await cls.update({ "system.features": merged, ...slotTableFrom(cls, src), [`flags.${SYS}.featuresBefore`]: clone(old), [`flags.${SYS}.featuresBeforeFor`]: CLASS_REWORK }, { arneyanMigration: true });
         const added = only.size ? await grant.cls(actor, cls, only) : [];
         if (added?.length) (notes.classAdded[actor.name] ??= []).push(...added);
         // Features already here that now come earlier take their new level.

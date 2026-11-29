@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-cloak-dagger.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Once per round, when you hit a creature that cannot see you with a light or finesse melee weapon, multiply the weapon's damage dice (double at 1st level, rising to sextuple at 20th: see the Rogue Progression Table).</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Once per round, when you hit a creature with a Light or Finesse melee weapon and it can't see you, multiply the weapon's damage dice (double at 1st level, rising to sextuple at 20th: see the Rogue Progression Table). A Backstab counts as an Exploit for Snatch, Dirty Fighting and your kit.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -30,7 +30,7 @@
     "damageType": "",
     "ability": "",
     "save": "",
-    "text": "Once per round, when you hit a creature that cannot see you with a light or finesse melee weapon, multiply the weapon's damage dice by {1:2, 5:3, 9:4, 14:5, 20:6}.",
+    "text": "Once per round, when you hit a creature with a Light or Finesse melee weapon and it can't see you, multiply the weapon's damage dice by {1:2, 5:3, 9:4, 14:5, 20:6}. A Backstab counts as an Exploit for Snatch, Dirty Fighting and your kit.",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 0,
