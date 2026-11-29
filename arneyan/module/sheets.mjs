@@ -256,7 +256,8 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
     const byType = t => actor.items.filter(i => i.type === t).sort(sort);
     // Only the 1st level so far (one class at 1st): its HP is the full Hit Die + Con, with no roll to make.
     const firstOnly = actor.items.filter(i => i.type === "class").reduce((n, c) => n + (Number(c.system.levels) || 0), 0) <= 1;
-    const enrich = html => TextEditorImpl().enrichHTML(tidyDescription(html), { rollData: actor.getRollData(), relativeTo: actor, secrets: actor.isOwner });
+    // `doc`: the item a description belongs to, so its text knows what it is (K333's Class Save DC number for a manoeuvre).
+    const enrich = (html, doc = actor) => TextEditorImpl().enrichHTML(tidyDescription(html), { rollData: actor.getRollData(), relativeTo: doc, secrets: actor.isOwner });
 
     // Rows with an expandable description.
     const innateLeft = i => {
@@ -273,7 +274,7 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
     };
     // Options open at this level (an ability whose options have all closed, Parrying Stance from 5th, has no Use button).
     const acts = i => (i.availableActivities ?? i.system.activities ?? []).length;
-    const row = async i => ({ item: i, id: i.id, acts: acts(i), touch: isTouchAttack(i), touchSave: TOUCH_THEN_SAVE.has(i.name), usesLabel: i.type === "spell" ? innateLeft(i) : "", pool: poolLabel(i), expanded: open(i), facts: open(i) ? itemFacts(i) : [], desc: open(i) ? await enrich(i.system.description) : "" });
+    const row = async i => ({ item: i, id: i.id, acts: acts(i), touch: isTouchAttack(i), touchSave: TOUCH_THEN_SAVE.has(i.name), usesLabel: i.type === "spell" ? innateLeft(i) : "", pool: poolLabel(i), expanded: open(i), facts: open(i) ? itemFacts(i) : [], desc: open(i) ? await enrich(i.system.description, i) : "" });
     const rows = async list => Promise.all(list.map(row));
 
     // Weapons with their attack bonus and damage worked out.

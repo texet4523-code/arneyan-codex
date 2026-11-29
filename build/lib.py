@@ -97,27 +97,54 @@ def inl(xs, b=False, i=False, out=None):
     return out
 
 def plain_text(blocks):
+    """A table cell's text, as Word's cell.text gave it: each paragraph on its own line."""
     parts = []
     for b in blocks:
-        if b["t"] in ("Plain", "Para"): parts.append("".join(r.text for r in inl(b["c"])))
-        elif b["t"] in ("BulletList", "OrderedList"):
-            items = b["c"] if b["t"] == "BulletList" else b["c"][1]
-            for it in items: parts.append(plain_text(it))
-        elif b["t"] == "Div": parts.append(plain_text(b["c"][1]))
-        elif b["t"] == "LineBlock": parts.extend("".join(r.text for r in inl(l)) for l in b["c"])
-    return "\n".join(parts)
+        t, c = b["t"], b.get("c")
+        if t in ("Plain", "Para"): parts.append("".join(r.text for r in inl(c)))
+        elif t == "Header": parts.append("".join(r.text for r in inl(c[2])))
+        elif t in ("BulletList", "OrderedList"):
+            for it in (c if t == "BulletList" else c[1]): parts.append(plain_text(it))
+        elif t in ("Div", "Figure"): parts.append(plain_text(c[-1]))
+        elif t == "BlockQuote": parts.append(plain_text(c))
+        elif t == "CodeBlock": parts.append(c[1])
+        elif t == "LineBlock": parts.extend("".join(r.text for r in inl(l)) for l in c)
+        elif t == "DefinitionList":
+            for term, defs in c:
+                parts.append("".join(r.text for r in inl(term)))
+                parts.extend(plain_text(d) for d in defs)
+        elif t == "Table": parts.extend("\t".join(row) for row in table_rows(c))
+    return "\n".join(p for p in parts if p != "")
 
 def table_rows(c):
-    # pandoc 3: [attr, caption, colspecs, head, bodies, foot]
+    """Rows of cell text. pandoc 3's table: [attr, caption, colspecs, head, bodies, foot]. A cell spanning columns is
+    one cell (Word repeated it, and tbl_rows kept one); a cell spanning rows repeats in the rows below at its place, as
+    Word's merged cell did."""
     _, _, _, head, bodies, foot = c
-    rows = []
+    rows, carry = [], {}          # carry: column -> [text, rows still to fill]
+
     def add(rs):
         for r in rs:
-            cells = []
-            for cell in r[1]:
-                # cell: [attr, align, rowspan, colspan, blocks]
+            cells, col, src = [], 0, list(r[1])
+            while src or carry and max(carry) >= col:
+                if col in carry:
+                    txt, left = carry[col]
+                    cells.append(txt)
+                    if left <= 1:
+                        del carry[col]
+                    else:
+                        carry[col] = [txt, left - 1]
+                    col += 1
+                    continue
+                if not src:
+                    col += 1
+                    continue
+                cell = src.pop(0)
                 txt = plain_text(cell[4]).strip()
                 cells.append(txt)
+                if cell[2] > 1:
+                    carry[col] = [txt, cell[2] - 1]
+                col += max(1, cell[3])
             rows.append(cells)
     add(head[1])
     for b in bodies:
@@ -140,6 +167,13 @@ def blocks(bs, depth=-1, inlist=False):
             yield ("table", table_rows(c), None)
         elif t == "Div":
             yield from blocks(c[1], depth, inlist)
+        elif t == "Figure":                     # an image on its own line: its caption and blocks, as text
+            yield from blocks(c[1][1] + c[2], depth, inlist)
+        elif t == "DefinitionList":             # "Term" then ": definition": the term, then its definitions
+            for term, defs in c:
+                yield ("p", Para(inl(term), "Body Text"), depth if inlist else None)
+                for dd in defs:
+                    yield from blocks(dd, depth, inlist)
         elif t == "BlockQuote":
             yield from blocks(c, depth, inlist)
         elif t in ("RawBlock", "HorizontalRule", "Null"):

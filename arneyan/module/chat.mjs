@@ -648,11 +648,14 @@ const ABILITY_BY_NAME = { strength: "str", dexterity: "dex", constitution: "con"
  * K333: the number behind "your Class Save DC" in a character's feature text. `using`: the words after it ("Strength
  * or Dexterity", "Charisma"), which pick the attribute. Null for a creature with no Class Save DC. Pure, for tests.
  */
-export function classDCNumber(actor, using = "") {
+export function classDCNumber(actor, using = "", item = null) {
   const s = actor?.system;
   if (!s?.classDC) return null;
-  const u = String(using ?? "").toLowerCase();
-  if (/strength or dexterity/.test(u)) return s.martialDC ?? s.classDC;
+  const u = String(using ?? "").toLowerCase().replace(/^your\s+/, "");
+  if (/strength or dexterity|dexterity or strength/.test(u)) return s.martialDC ?? s.classDC;
+  // Codex: a manoeuvre or martial feat that forces a save uses Strength or Dexterity, whichever is higher (Called
+  // Shot, Shove), as the save buttons do.
+  if (!u && (item?.system?.kind === "action" || (item?.type === "feat" && /martial/i.test(item?.system?.path ?? "")))) return s.martialDC ?? s.classDC;
   const key = ABILITY_BY_NAME[u.trim()];
   const mod = key ? s.abilities?.[key]?.mod : undefined;
   if (mod === undefined || s.martialDC === undefined) return s.classDC;
@@ -661,22 +664,9 @@ export function classDCNumber(actor, using = "") {
 
 /** The actor a description belongs to: the item's owner, or the actor itself. */
 const ownerOf = doc => (doc?.documentName === "Actor" ? doc : doc?.actor ?? doc?.parent ?? null);
+const itemOf = doc => (doc?.documentName === "Item" ? doc : null);
 
 function registerEnrichers() {
-  // K333: "your Class Save DC" in a character's feature text shows its number ("Class Save DC (14)"). The words after
-  // it that pick the attribute ("using Strength or Dexterity, whichever is higher", "using Charisma") stay as written.
-  CONFIG.TextEditor.enrichers.push({
-    pattern: /Class Save DC(?! ?\(\d)((?:,| \(|) ?using ([A-Z][a-z]+(?: or [A-Z][a-z]+)?))?/g,
-    enricher: async (match, options) => {
-      const n = classDCNumber(ownerOf(options?.relativeTo), match[2] ?? "");
-      if (n === null || n === undefined) return null;
-      const span = document.createElement("span");
-      span.className = "arn-class-dc";
-      span.dataset.tooltip = "Your Class Save DC for this";
-      span.append(`Class Save DC (${n})${match[1] ?? ""}`);
-      return span;
-    }
-  });
   // @Check[ref|dc:14]{Reflex save}  or  @Check[str|dc:15] for an attribute check.
   CONFIG.TextEditor.enrichers.push({
     pattern: /@Check\[(\w+)(?:\|dc:(\d+))?\](?:\{([^}]+)\})?/g,
@@ -707,6 +697,24 @@ function registerEnrichers() {
       const a = link("arn-inline-condition", { condition: id.toLowerCase(), ...(value ? { value } : {}) }, "fa-circle-exclamation", label ?? c.name);
       a.dataset.tooltip = c.text;
       return a;
+    }
+  });
+}
+
+/** K333's enricher, registered last (after @Check, @Damage, @Condition, @PHB and @MT, whose labels may hold the words). */
+export function registerClassDCEnricher() {
+  // K333: "your Class Save DC" in a character's feature text shows its number ("Class Save DC (14)"). The words after
+  // it that pick the attribute ("using Strength or Dexterity, whichever is higher", "using Charisma") stay as written.
+  CONFIG.TextEditor.enrichers.push({
+    pattern: /Class Save DC(?! ?\(\d)((?:,| \(|) ?using (?:your )?([A-Z][a-z]+(?: or [A-Z][a-z]+)?))?/g,
+    enricher: async (match, options) => {
+      const n = classDCNumber(ownerOf(options?.relativeTo), match[2] ?? "", itemOf(options?.relativeTo));
+      if (n === null || n === undefined) return null;
+      const span = document.createElement("span");
+      span.className = "arn-class-dc";
+      span.dataset.tooltip = "Your Class Save DC for this";
+      span.append(`Class Save DC (${n})${match[1] ?? ""}`);
+      return span;
     }
   });
 }
@@ -789,6 +797,8 @@ async function onTurnChange(combat, changed, options = {}) {
 
 export function registerChat() {
   registerEnrichers();
+  // After every init hook has added its enrichers (the @PHB and @MT links are added in the system's own init).
+  Hooks.once("setup", registerClassDCEnricher);
   Hooks.on("renderChatMessageHTML", onRender);
   Hooks.on("getChatMessageContextOptions", contextOptions);
   Hooks.on("updateCombat", onTurnChange);

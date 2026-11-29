@@ -24,3 +24,15 @@ assert.deepEqual(hv.map(d => [d.name, d.system.level]).sort((a, b) => a[1] - b[1
 assert.ok(!M.DROPPED_FEATURES.has(`Compendium.arneyan.class-features.Item.${hv.find(d => d.name.endsWith("improves"))._id}`));
 assert.equal(M.CLASS_REWORK, "0.10.142");
 console.log("OK Hag's Vigour");
+// Review fixes: a manoeuvre or martial feat that only says "your Class Save DC" uses Strength or Dexterity.
+{
+  const C = await import("../arneyan/module/chat.mjs");
+  const pc = { system: { classDC: 15, martialDC: 14, abilities: { str: { mod: 0 }, dex: { mod: 2 }, cha: { mod: 1 } } } };
+  assert.equal(C.classDCNumber(pc, "", { type: "ability", system: { kind: "action" } }), 14, "Called Shot");
+  assert.equal(C.classDCNumber(pc, "", { type: "feat", system: { path: "Martial Path" } }), 14, "Shove");
+  assert.equal(C.classDCNumber(pc, "", { type: "ability", system: { kind: "class" } }), 15);
+  assert.equal(C.classDCNumber(pc, "Dexterity or Strength"), 14);
+  assert.equal(C.classDCNumber(pc, "your Charisma"), 13);
+  assert.equal(typeof C.registerClassDCEnricher, "function");
+  console.log("OK manoeuvre DCs");
+}
