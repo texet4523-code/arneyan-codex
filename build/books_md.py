@@ -3,9 +3,10 @@
 The Builder sends each Handbook book as Markdown converted by pandoc, with the tables as HTML. The readers here were
 written for the older Word and Markdown copies, so each book is turned back into the shape they read:
 
-- Book I (Codex) and Book IV (Spellcasting): Markdown -> HTML -> Word with pandoc (the HTML step keeps the tables;
-  Markdown straight to Word drops them). The Word files have the same headings, lists and tables as the old ones.
-- Book III (Classes): split at each "<!-- CLASS: Name -->" into one Word file per class, as cls/clean2 was.
+- Book I (Codex) and Book IV (Spellcasting): Markdown -> HTML -> pandoc's JSON document tree (the HTML step keeps
+  the tables). Until step 2 (K333) this went on to Word; the tree gives the readers the same headings, lists, tables
+  and bold runs, and the built packs are identical (checked 29 Nov 2026 on HB 0.10.98).
+- Book III (Classes): split at each "<!-- CLASS: Name -->" into one tree per class, as cls/clean2 was.
 - Book II (Character Creation) and Book V (Catalogue): already in the old Markdown form; copied as they are.
 
 Sources: /tmp/hb/src_v01043/HB_v0.10.43_*.md (md5s on the board, B-F12 to B-F31). Books I to IV are the Builder's
@@ -16,14 +17,15 @@ import glob, os, re, shutil, subprocess, tempfile
 import booksite
 
 # One rule book (plan step 1, 24 Nov 2026): the Handbook is the wiki's rules_src/HB, the book of record since K215, at
-# the version build/site.lock names. The Word copies below are scratch files for the older readers until step 2.
+# the version build/site.lock names. Step 2 (K318, K333): each book and each class is read as pandoc's document tree
+# from its Markdown (lib.walk_book), the JSON files below; there are no Word copies.
 SRC = booksite.path("HB")
 OUT = os.path.join(tempfile.gettempdir(), "arneyan-books")
 VERSION = booksite.versions()["HB"]
 PARTS = {"I_Codex": "I_Codex.md", "II_Character_Creation": "II_Character_Creation.md", "III_Classes": "III_Classes.md",
          "IV_Spellcasting": "IV_Spellcasting.md", "V_Catalogue": "Catalogue.md"}
-CODEX = os.path.join(OUT, "I_Codex.docx")
-SPELLS = os.path.join(OUT, "IV_Spellcasting.docx")
+CODEX = os.path.join(OUT, "I_Codex.json")
+SPELLS = os.path.join(OUT, "IV_Spellcasting.json")
 CLASSES = os.path.join(OUT, "cls")
 CC = os.path.join(OUT, "II_Character_Creation.md")
 SHOP = os.path.join(OUT, "V_Catalogue.md")
@@ -36,8 +38,8 @@ def src(part):
     return p
 
 
-def to_docx(md_path, docx_path):
-    html = docx_path[:-5] + ".html"
+def to_tree(md_path, tree_path):
+    html = tree_path[:-5] + ".html"   # name.json -> name.html
     subprocess.run(["pandoc", "-f", "markdown-smart", "-t", "html", md_path, "-o", html], check=True)
     # pandoc marks "↔" for text presentation (U+FE0E); the book has no such character.
     h = open(html, encoding="utf-8").read()
@@ -45,7 +47,8 @@ def to_docx(md_path, docx_path):
     # the spell's name has no space there (class lists and Path spells name it without one).
     h = re.sub(r"(<strong>[A-Z][A-Za-z' ]*[A-Za-z'])/ (?=[A-Z][A-Za-z' ]*</strong>)", r"\1/", h)
     open(html, "w", encoding="utf-8").write(h.replace("\ufe0e", ""))
-    subprocess.run(["pandoc", "-f", "html", "-t", "docx", html, "-o", docx_path], check=True)
+    # One rule book, step 2: the document tree the readers walk (lib.walk_book), not a Word file.
+    subprocess.run(["pandoc", "-f", "html", "-t", "json", html, "-o", tree_path], check=True)
     os.remove(html)
 
 
@@ -203,10 +206,10 @@ def prepare():
     os.makedirs(OUT, exist_ok=True)
     os.makedirs(CLASSES, exist_ok=True)
     codex = patched("I_Codex", CODEX_PATCHES)
-    to_docx(codex, CODEX)
+    to_tree(codex, CODEX)
     os.remove(codex)
     spells = patched("IV_Spellcasting", SPELL_PATCHES)
-    to_docx(spells, SPELLS)
+    to_tree(spells, SPELLS)
     os.remove(spells)
     # The site's layout markers ("<!-- NARROW -->", "<!-- WIDE -->", "<!-- PAGEBREAK -->") are for its web pages only:
     # on a line of their own in the journal they would show as text.
@@ -223,7 +226,7 @@ def prepare():
         name = name.strip()
         md = os.path.join(CLASSES, f"{name}.md")
         open(md, "w", encoding="utf-8").write(body)
-        to_docx(md, os.path.join(CLASSES, f"{name}.docx"))
+        to_tree(md, os.path.join(CLASSES, f"{name}.json"))
         os.remove(md)
         names.append(name)
     assert len(names) == 22, f"Book III should have 22 classes, found {len(names)}"

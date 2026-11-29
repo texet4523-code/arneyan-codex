@@ -1,6 +1,5 @@
 """Spells and the Spellcasting journal from the Handbook's Book IV (books_md.SPELLS, v0.10.11)."""
 import os, re
-import docx
 from lib import *
 import books_md
 import spell_damage, spell_saves
@@ -63,13 +62,13 @@ def build(icon):
     count = build_items(icon)
     if not os.path.exists(books_md.SPELLS):
         return count  # the Spellcasting journal still comes from the Word copy until plan step 2
-    d = docx.Document(books_md.SPELLS)
+    d = book(books_md.SPELLS)
     # Journal: the rules text, with the spell tables left to the compendium.
     pages = []
     cur_title = "Spellcasting in Arneyan"
     buf = HtmlBuf()
     first = True
-    for kind, obj, info in walk_docx(d):
+    for kind, obj, info in walk_book(d):
         if kind == "table":
             rows = obj
             if rows[0][:2] == ["Spell", "Classes"]:

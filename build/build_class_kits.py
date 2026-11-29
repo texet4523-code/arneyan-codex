@@ -4,7 +4,6 @@ use: the Witch's Patrons are list items ("Patron — Mother Loretta", then Buff 
 (12th)) and the Artificer's Kits are headings ("Kit — Alchemist", then Kit Feature (1st/3rd/7th/11th), Lasting
 Work (15th), Magnum Opus (24th)). Each feature is granted at its level by the kit system."""
 import glob, json, os, re
-import docx
 from lib import *
 
 import books_md
@@ -46,9 +45,9 @@ def _split(p):
 
 
 def witch():
-    d = docx.Document(os.path.join(SRC, "Witch.docx"))
+    d = book(os.path.join(SRC, "Witch.json"))
     kits, cur, on = [], None, False
-    for kind, obj, info in walk_docx(d):
+    for kind, obj, info in walk_book(d):
         if kind != "p":
             continue
         t = info["text"]
@@ -74,9 +73,9 @@ def witch():
 
 
 def artificer():
-    d = docx.Document(os.path.join(SRC, "Artificer.docx"))
+    d = book(os.path.join(SRC, "Artificer.json"))
     kits, cur, known, section, sub = [], None, {}, "", None
-    for kind, obj, info in walk_docx(d):
+    for kind, obj, info in walk_book(d):
         if kind != "p":
             continue
         t, style = info["text"], info["style"]

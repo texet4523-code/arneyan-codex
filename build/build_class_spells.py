@@ -5,7 +5,6 @@ from spell_damage.py, and areas are read later by build_areas.py like every othe
 
 Spells already in the compendium (by name) are never made again."""
 import glob, json, os, re
-import docx
 from lib import *
 import spell_damage, spell_saves
 
@@ -80,9 +79,9 @@ def _header(t):
 
 def class_only(name):
     """[(spell name, level, text, school, components)] from a class's "Class-Only Spells" section."""
-    d = docx.Document(os.path.join(SRC, f"{name}.docx"))
+    d = book(os.path.join(SRC, f"{name}.json"))
     out, on = [], False
-    for kind, obj, info in walk_docx(d):
+    for kind, obj, info in walk_book(d):
         if kind != "p":
             continue
         t = info["text"]
@@ -100,9 +99,9 @@ def class_only(name):
 
 def warlock_path_spells():
     """Path spells (Warlock, Patron Paths) missing from the master list: (name, slot level, text, path)."""
-    d = docx.Document(os.path.join(SRC, "Warlock.docx"))
+    d = book(os.path.join(SRC, "Warlock.json"))
     out, path = [], ""
-    for kind, obj, info in walk_docx(d):
+    for kind, obj, info in walk_book(d):
         if kind == "p":
             if info["style"] == "Heading 1" and info["text"].startswith("Path of"):
                 path = info["text"].strip()

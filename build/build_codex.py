@@ -1,11 +1,10 @@
 """Book I: Core Rules journal from the Handbook's Book I (books_md.CODEX, v0.10.11), one page per rule."""
 import re
-import docx
 from lib import *
 import books_md
 
 def build():
-    d = docx.Document(books_md.CODEX)
+    d = book(books_md.CODEX)
     pages = []
     section = ""
     title = "Introduction"
@@ -18,7 +17,7 @@ def build():
             pages.append((title, buf.html()))
         buf = HtmlBuf()
 
-    for kind, obj, info in walk_docx(d):
+    for kind, obj, info in walk_book(d):
         if kind == "table":
             buf.add(table_html(obj))
             continue

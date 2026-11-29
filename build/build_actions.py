@@ -16,8 +16,7 @@ What Use does:
 IDs are sha1 of the name (lib.fid), so an action keeps its ID across builds; the two the book renamed keep their old
 key (Charging is now Charge, Opportunity Attack is now Attack of Opportunity)."""
 import re
-import docx
-from lib import item, folder, esc, fix, fid, walk_docx, write
+from lib import item, folder, esc, fix, fid, book, walk_book, write
 
 import books_md
 CODEX = books_md.CODEX
@@ -102,7 +101,7 @@ def section(d):
     """Book I, Section III: {heading: [(text, is list)]} and {first column header: rows} for its tables."""
     heads, tables = {}, {}
     on, cur = False, None
-    for kind, obj, info in walk_docx(d):
+    for kind, obj, info in walk_book(d):
         if kind == "table":
             if on:
                 tables.setdefault(obj[0][0], []).append(obj)
@@ -154,7 +153,7 @@ def ul(lines):
 
 
 def build(_icon=None):
-    d = docx.Document(CODEX)
+    d = book(CODEX)
     heads, tables = section(d)
     man = tables["Action"][0][1:], tables["Manoeuvre"][0][1:], [t for t in tables["Option"] if t[0] == ["Option", "Effect"]][0][1:]
     manoeuvres = folder("actions", "Combat Manoeuvres", sort=1)

@@ -38,7 +38,7 @@ const rules = (n, c) => feat(n, c).rules.map(r => [r.key, String(r.value)]);
 // HB v0.10.76 and v0.10.77: the "improves" lines are steps of the base features; Displacement is gone.
 assert.deepEqual(rules("Arcane Ward", "Wizard"), [["cast.temp", "1:2, 8:3"]]);
 assert.deepEqual(rules("Hag's Vigour", "Witch"), [["hp.max", "{1:@cl, 8:@cl * 2, 11:20}"]], "HB v0.10.86: beyond 10th the Witch's +3 a level includes it");
-assert.ok(!features.some(f => ["Arcane Ward improves", "Hag's Vigour improves", "Displacement", "Overchannel improves"].includes(f.name)));
+assert.ok(!features.some(f => ["Arcane Ward improves", "Displacement", "Overchannel improves"].includes(f.name)));
 assert.deepEqual(rules("Iron Fists", "Monk"), [["attack", "7:1, 15:2"], ["damage", "7:1, 15:2"]], "HB v0.10.86");
 // HB v0.10.71: the book's steps as a level table.
 const ps = feat("Precise Strikes", "Rogue").rules[0].value;

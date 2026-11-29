@@ -1,6 +1,5 @@
 """Classes and kits from the Handbook's Book III, one Word file per class (books_md.CLASSES, v0.10.11)."""
 import glob, json, os, re
-import docx
 from lib import *
 
 import books_md
@@ -157,9 +156,9 @@ STANDALONE = re.compile(r"^(?:(?:Strength|Dexterity|Constitution|Intelligence|Wi
 
 
 def build(icon_for_class):
-    for path in sorted(glob.glob(os.path.join(SRC, "*.docx"))):
+    for path in sorted(glob.glob(os.path.join(SRC, "*.json"))):
         name = os.path.splitext(os.path.basename(path))[0]
-        d = docx.Document(path)
+        d = book(path)
         chassis = None
         slots = None
         tables_seen = 0
@@ -171,7 +170,7 @@ def build(icon_for_class):
         feats = []
         cur_feat = None
         cur_level = 1
-        for kind, obj, info in walk_docx(d):
+        for kind, obj, info in walk_book(d):
             if kind == "table":
                 rows = obj
                 tables_seen += 1

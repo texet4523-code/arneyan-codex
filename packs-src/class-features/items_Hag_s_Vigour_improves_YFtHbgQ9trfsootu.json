@@ -1,0 +1,33 @@
+{
+ "_id": "YFtHbgQ9trfsootu",
+ "_key": "!items!YFtHbgQ9trfsootu",
+ "name": "Hag's Vigour improves",
+ "type": "ability",
+ "img": "systems/arneyan/assets/icons/kit-witch-flight.svg",
+ "system": {
+  "description": "<ul><li><strong>Effect:</strong> +2 maximum HP per Witch level instead.</li></ul>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/classes/witch"
+  },
+  "kind": "class",
+  "uses": {
+   "value": 0,
+   "max": 0,
+   "per": ""
+  },
+  "save": "",
+  "dc": null,
+  "damage": "",
+  "level": 8,
+  "className": "Witch"
+ },
+ "effects": [],
+ "folder": "1dlV9nfuiRwL22Wo",
+ "sort": 9,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

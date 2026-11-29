@@ -759,7 +759,7 @@ async function askLegacy(n, actors, version) {
  * v0.10.89, the class rebuild: level cap 20, Renown at 10th and 15th, new 13th and 17th features, features moved from
  * 21st to 24th down to 20th and below). A world coming from before it runs `classRework` once.
  */
-export const CLASS_REWORK = "0.10.141";   // HB v0.10.98 (S-F15): War Magic at 2nd, the Necromancer's Kit entry
+export const CLASS_REWORK = "0.10.142";   // HB v0.10.98: War Magic at 2nd, the Necromancer's Kit entry (0.10.141); Hag's Vigour improves (R-S35)
 
 /** The Shifter's lineage rework (books v0.10.37, K39), and the rules it replaces that the system set before. */
 export const SHIFT_REWORK = "0.10.79";
@@ -1159,11 +1159,12 @@ export const DROPPED_FEATURES = new Set(["Compendium.arneyan.class-features.Item
     "5Da0jFwQ4vge9uqQ", "TBdSJtKfwbdIsH2y", "hkMczVteeUDEIYSY", "0FV0BOGe6LSRuyzK", "6KnvsKVmfEMQyXjz", "rHfRR0zSDCTbxJZh",
     "yGy859etfLShU7my", "pqi1fqyRJ1EGdnnE", "xSXEDyj1Q46ulmgP", "pvvQciAicNmRUPdF", "3QSAd9QndLfZ3KQW", "d3zV0G7bWbGYV43G",
     "GSqrOdw248KEDAYq", "82ymENjtohdKkNfn",
-    "TkjyeXYuj9r4ud4q", "1YI3nwYAqHY63Jck", "LmPa3baYEBdC5tcR", "MNYAdbLrAC9B6ENZ", "qjN9qC9wbBdGmzKV", "xI8qSmvEAhwkBS7n", "FUij9aQcV4itlZxV", "K94HkoZdVJgTl4hh", "PWPfDxohJxW1k6ab", "VyDNqJme3aEMq9Yk", "YFtHbgQ9trfsootu", "evoDIAWIrF8yRPxi", "QIcD2J9uMn4MYDnQ", "JauRuWRLPPADXGuw", "ebrUjtZylJkwokce", "YdQb4ZVbriq05QYc", "5pf4di3y2OSw81O5", "hkD8xcb8ShHCl8dM", "tcjlnEXGQPWKQOWG", "q5ytP3aFd70PX3Ee", "1hUKY1rVQ7gfBTeG", "tV2RgR80PQPDdNSx", "8MyaEVB3o6YlTGW5", "UTIrytRZu4fYc46O", "htfHPooYPhlXxkWY",
+    "TkjyeXYuj9r4ud4q", "1YI3nwYAqHY63Jck", "LmPa3baYEBdC5tcR", "MNYAdbLrAC9B6ENZ", "qjN9qC9wbBdGmzKV", "xI8qSmvEAhwkBS7n", "FUij9aQcV4itlZxV", "K94HkoZdVJgTl4hh", "PWPfDxohJxW1k6ab", "VyDNqJme3aEMq9Yk", "evoDIAWIrF8yRPxi", "QIcD2J9uMn4MYDnQ", "JauRuWRLPPADXGuw", "ebrUjtZylJkwokce", "YdQb4ZVbriq05QYc", "5pf4di3y2OSw81O5", "hkD8xcb8ShHCl8dM", "tcjlnEXGQPWKQOWG", "q5ytP3aFd70PX3Ee", "1hUKY1rVQ7gfBTeG", "tV2RgR80PQPDdNSx", "8MyaEVB3o6YlTGW5", "UTIrytRZu4fYc46O", "htfHPooYPhlXxkWY",
     // HB v0.10.86 to v0.10.89 (the class rebuild, S-F1 to S-F4): features cut or folded into others (Misdirect, Phantom
     // Wound and Disguise into Glamour and Eye for the False, Wild Surge and Corruption into Metamagic, Decipher Script
     // into Bardic Lore, Patron's Recipe into Cauldron Brews) and the steps past 20th. The Sorcerer's Blood Burn
     // (dropped in v0.10.78) is back at 6th.
+    // HB v0.10.98 (R-S35, K333): the Witch's Hag's Vigour improves (dropped in v0.10.78) is back at 8th.
     "1UMuzwvgTUdIc8oO", "4GElPAMUOsgjLcSl", "5waTR44flK1LDhMk", "F1NLweBWzm8qXgeP", "Hn7B5bjkQcablalR", "ISiPTJE3KZ0U5ZxJ",
     "LUQGopO0lyZpTc4H", "MucfZi6JImLUYJCh", "N7PD4mDKIBqqhbbY", "T8Kd655Ju4wEzbWQ", "VkVLCNJ3it9jWN1i", "bdYKt1a0xD9hV2mD",
     "hQU0JRCSWCJuMYdi", "lks3nolNNh8o534F", "ogym3rQFcp6fY1k1", "qQnGuk0Ssjyg4FgO", "qiamCd80Q8iAikJL", "tKjUGhmoYFPguIGY",

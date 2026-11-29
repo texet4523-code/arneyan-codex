@@ -1,6 +1,12 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.141 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.142 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.142
+
+- **Class Save DC in feature text:** on a character's sheet and cards, "your Class Save DC" shows the number beside it, e.g. "Class Save DC (14)". Where a feature names the attribute ("using Strength or Dexterity, whichever is higher", "using Charisma"), the number uses that attribute (K333).
+- **Player's Handbook v0.10.98 (R-S35):** the Witch's Hag's Vigour is a 1st-level feature, with "Hag's Vigour improves" at 8th. Witches of 8th level or higher get the new entry when the world updates. Their HP doesn't change.
+- **The rule book, step 2:** the system now reads every book straight from its Markdown, with no Word copies in between. The compendiums come out exactly as before.
 
 ## What's new in 0.10.141
 

@@ -1,8 +1,5 @@
 """Shared helpers for turning the Arneyan book sources into Foundry documents."""
 import hashlib, html, json, os, re
-from docx.oxml.ns import qn
-from docx.text.paragraph import Paragraph as DP
-from docx.table import Table as DT
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "packs-src")
 STATS = {}
@@ -58,36 +55,110 @@ def table_html(rows, cls="arn-table"):
         h += "<tr>" + "".join(f"<td>{esc(fix(c))}</td>" for c in r) + "</tr>"
     return h + "</tbody></table>"
 
-def tbl_rows(tb):
+# One rule book, step 2 (K318, K333): the books are read straight from their Markdown, through pandoc's document tree
+# (books_md.py writes one JSON tree per book or class), not through Word copies. The readers see what they saw before:
+# ("p", paragraph, info) and ("table", rows), a paragraph with .text, .style.name and .runs (.text, .bold, .italic).
+
+def book(path):
+    """A book's pandoc document tree (books_md.py wrote it)."""
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+class Run:
+    __slots__ = ("text", "bold", "italic")
+    def __init__(self, text, bold, italic): self.text, self.bold, self.italic = text, bold, italic
+
+class Style:
+    def __init__(self, name): self.name = name
+
+class Para:
+    def __init__(self, runs, style): self.runs, self.style = runs, Style(style)
+    @property
+    def text(self): return "".join(r.text for r in self.runs)
+
+def inl(xs, b=False, i=False, out=None):
+    out = [] if out is None else out
+    for x in xs:
+        t, c = x["t"], x.get("c")
+        if t == "Str": out.append(Run(c, b, i))
+        elif t in ("Space", "SoftBreak"): out.append(Run(" ", b, i))
+        elif t == "LineBreak": out.append(Run("\n", b, i))
+        elif t == "Strong": inl(c, True, i, out)
+        elif t == "Emph": inl(c, b, True, out)
+        elif t in ("Underline", "SmallCaps", "Strikeout", "Superscript", "Subscript"): inl(c, b, i, out)
+        elif t == "Span": inl(c[1], b, i, out)
+        elif t == "Link": inl(c[1], b, i, out)
+        elif t == "Code": out.append(Run(c[1], b, i))
+        elif t == "Quoted": q = '"' if c[0]["t"] == "DoubleQuote" else "'"; out.append(Run(q, b, i)); inl(c[1], b, i, out); out.append(Run(q, b, i))
+        elif t == "RawInline": pass
+        elif t == "Image": inl(c[1], b, i, out)
+        elif t == "Note": pass
+        else: raise ValueError(t)
+    return out
+
+def plain_text(blocks):
+    parts = []
+    for b in blocks:
+        if b["t"] in ("Plain", "Para"): parts.append("".join(r.text for r in inl(b["c"])))
+        elif b["t"] in ("BulletList", "OrderedList"):
+            items = b["c"] if b["t"] == "BulletList" else b["c"][1]
+            for it in items: parts.append(plain_text(it))
+        elif b["t"] == "Div": parts.append(plain_text(b["c"][1]))
+        elif b["t"] == "LineBlock": parts.extend("".join(r.text for r in inl(l)) for l in b["c"])
+    return "\n".join(parts)
+
+def table_rows(c):
+    # pandoc 3: [attr, caption, colspecs, head, bodies, foot]
+    _, _, _, head, bodies, foot = c
     rows = []
-    for r in tb.rows:
-        cells = []
-        prev = None
-        for c in r.cells:
-            if c._tc is prev:
-                continue
-            prev = c._tc
-            cells.append(c.text.strip())
-        rows.append(cells)
+    def add(rs):
+        for r in rs:
+            cells = []
+            for cell in r[1]:
+                # cell: [attr, align, rowspan, colspan, blocks]
+                txt = plain_text(cell[4]).strip()
+                cells.append(txt)
+            rows.append(cells)
+    add(head[1])
+    for b in bodies:
+        add(b[2]); add(b[3])
+    add(foot[1])
     return rows
 
-def walk_docx(d):
-    """Yield ('p', paragraph, info) or ('table', rows) in document order."""
-    for el in d.element.body:
-        if el.tag.endswith("}p"):
-            p = DP(el, d)
-            t = p.text.strip()
-            if not t:
-                continue
-            num = el.find(".//" + qn("w:numPr")) is not None
-            lvl = 0
-            if num:
-                lv = el.find(".//" + qn("w:ilvl"))
-                lvl = int(lv.get(qn("w:val"))) if lv is not None else 0
-            allb = all(r.bold for r in p.runs if r.text.strip())
-            yield ("p", p, {"text": t, "style": p.style.name, "list": num, "lvl": lvl, "bold": allb})
-        elif el.tag.endswith("}tbl"):
-            yield ("table", tbl_rows(DT(el, d)), None)
+def blocks(bs, depth=-1, inlist=False):
+    for b in bs:
+        t, c = b["t"], b.get("c")
+        if t == "Header":
+            yield ("p", Para(inl(c[2]), f"Heading {c[0]}"), depth if inlist else None)
+        elif t in ("Para", "Plain"):
+            yield ("p", Para(inl(c), "Body Text"), depth if inlist else None)
+        elif t == "BulletList" or t == "OrderedList":
+            items = c if t == "BulletList" else c[1]
+            for it in items:
+                yield from blocks(it, depth + 1, True)
+        elif t == "Table":
+            yield ("table", table_rows(c), None)
+        elif t == "Div":
+            yield from blocks(c[1], depth, inlist)
+        elif t == "BlockQuote":
+            yield from blocks(c, depth, inlist)
+        elif t in ("RawBlock", "HorizontalRule", "Null"):
+            continue
+        elif t == "LineBlock":
+            for l in c: yield ("p", Para(inl(l), "Body Text"), depth if inlist else None)
+        elif t == "CodeBlock":
+            yield ("p", Para([Run(c[1], False, False)], "Source Code"), None)
+        else:
+            raise ValueError(t)
+
+def walk_book(doc):
+    for kind, obj, lvl in blocks(doc["blocks"]):
+        if kind == "table":
+            yield ("table", obj, None); continue
+        t = obj.text.strip()
+        if not t: continue
+        allb = all(r.bold for r in obj.runs if r.text.strip())
+        yield ("p", obj, {"text": t, "style": obj.style.name, "list": lvl is not None, "lvl": lvl or 0, "bold": allb})
 
 class HtmlBuf:
     """Collects paragraphs and lists into HTML."""
