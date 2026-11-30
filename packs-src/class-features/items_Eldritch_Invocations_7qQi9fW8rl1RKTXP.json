@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-pentacle.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Choose one invocation from the list in Eldritch Invocations, below.</li><li>Choose another at 4th, 6th, 9th and 15th level, on top of the two your Pact gives at 1st. When you gain a Warlock level you may swap one invocation for another.</li><li>You cannot take the same invocation twice.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Choose one invocation from the list in Eldritch Invocations, below.</li><li>Choose another at 4th, 6th, 9th, 12th and 15th level, on top of the two your Pact gives at 1st. When you gain a Warlock level you may swap one invocation for another.</li><li>You cannot take the same invocation twice.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -83,7 +83,7 @@
   "active": false,
   "optionChoice": {
    "label": "Invocation",
-   "max": "1:2, 2:3, 4:4, 6:5, 9:6, 15:7",
+   "max": "1:2, 2:3, 4:4, 6:5, 9:6, 12:7, 15:8",
    "options": [
     {
      "name": "Lance",
@@ -102,7 +102,42 @@
     },
     {
      "name": "Long",
-     "text": "Range 120ft, and the blast ignores half and three-quarters cover. (Shapes)",
+     "text": "Range 120ft, and the blast ignores half cover. (Shapes)",
+     "rules": []
+    },
+    {
+     "name": "Cone",
+     "text": "A 30ft cone from you. (Shapes, from 6th level)",
+     "rules": []
+    },
+    {
+     "name": "Sigil",
+     "text": "You write the blast on a surface or a point within 60ft. The first creature to move within 10ft of it before the start of your next turn sets it off and saves against it. If nothing sets it off, it fades. (Shapes, from 6th level)",
+     "rules": []
+    },
+    {
+     "name": "Ricochet",
+     "text": "The blast bounces off a surface within 60ft to strike a creature you can't see but whose square you know. It has no Disadvantage for not seeing the target. Cover still counts. (Shapes)",
+     "rules": []
+    },
+    {
+     "name": "Halo",
+     "text": "The blast circles you until the start of your next turn. The first creature that hits you with a melee attack, or that ends its move within 10ft of you, takes it. You can't be the target. (Shapes, from 9th level)",
+     "rules": []
+    },
+    {
+     "name": "Comet",
+     "text": "You hurl the blast skywards. At the start of your next turn it falls on a 15ft radius around a point you choose within 120ft, and each creature there saves against it. (Shapes, from 9th level)",
+     "rules": []
+    },
+    {
+     "name": "Beam",
+     "text": "The blast is a beam on one creature within 60ft. On each of your next two turns, as your action, you can hold the beam on the same creature with no Favour, and it saves again. Each turn you hold it, the damage rises by one die (+2 dice at most). It ends if you do anything else with your action, or the creature leaves your sight. (Shapes, from 9th level)",
+     "rules": []
+    },
+    {
+     "name": "Wall",
+     "text": "A line of eldritch fire 30ft long and 10ft high on points within 60ft, lasting until the start of your next turn. A creature that starts its turn in it or crosses it saves against the blast, once per creature. (Shapes, from 12th level)",
      "rules": []
     },
     {
@@ -124,7 +159,7 @@
     },
     {
      "name": "Hellfire",
-     "text": "It takes 1d6 fire damage at the start of each of its turns (2d6 from 11th level). The fire ends when it or a creature beside it spends an action to put it out, or after 1 minute. (Marks)",
+     "text": "It takes 1d6 fire damage at the start of each of its turns (2d6 from 11th level). The fire ends when it or a creature beside it spends an action to put it out, or when the encounter ends. (Marks)",
      "rules": []
     },
     {
@@ -153,6 +188,61 @@
      "rules": []
     },
     {
+     "name": "Venom",
+     "text": "It is Poisoned, and it takes 1d6 poison damage at the start of its next turn (2d6 from 11th level). (Marks, Affliction)",
+     "rules": []
+    },
+    {
+     "name": "Rot",
+     "text": "It can't regain HP, and the blast's damage is necrotic. (Marks, Affliction)",
+     "rules": []
+    },
+    {
+     "name": "Sapping",
+     "text": "It has Disadvantage on Strength checks and Fortitude saves, and its weapon attacks deal 2 less damage. (Marks, Affliction)",
+     "rules": []
+    },
+    {
+     "name": "Thunderclap",
+     "text": "It is Deafened, and each other creature within 5ft of it takes 1d6 thunder damage, with no save. (Marks)",
+     "rules": []
+    },
+    {
+     "name": "Gravity",
+     "text": "A Large or smaller target falls Prone. (Marks)",
+     "rules": []
+    },
+    {
+     "name": "Puppeteer",
+     "text": "You move it up to 10ft in a direction you choose, along the ground. Its own movement can't undo it until its next turn. (Marks)",
+     "rules": []
+    },
+    {
+     "name": "Beacon",
+     "text": "It sheds bright light 10ft around it, can't benefit from being Invisible or hidden, and the next attack against it before the end of your next turn has Advantage. (Marks)",
+     "rules": []
+    },
+    {
+     "name": "Mirror",
+     "text": "The next time it deals damage before the end of its next turn, it takes half that damage too. (Marks)",
+     "rules": []
+    },
+    {
+     "name": "Siphon",
+     "text": "You regain 1 Patron Favour. This works only once per encounter. (Marks)",
+     "rules": []
+    },
+    {
+     "name": "Blinding",
+     "text": "It is Blinded. (Marks, from 9th level)",
+     "rules": []
+    },
+    {
+     "name": "Unweaving",
+     "text": "One spell of 3rd level or lower on it ends, as Dispel Magic (6th level or lower from 15th). (Marks, from 9th level)",
+     "rules": []
+    },
+    {
      "name": "Armour of Shadows",
      "text": "+2 AC while you wear no armour and carry no shield (+3 from 10th level). Does not stack with Bracers of Defence or Mage Armour. (Defence and utility)",
      "rules": [
@@ -178,7 +268,7 @@
     },
     {
      "name": "Mask of Many Faces",
-     "text": "Cast Change Self at will. (Defence and utility)",
+     "text": "Cast Change Self at will. (Defence and utility, from 6th level)",
      "rules": []
     },
     {
@@ -204,6 +294,29 @@
      "rules": []
     },
     {
+     "name": "Eldritch Mind",
+     "text": "You have Advantage on saves to keep concentrating on a spell, and damage of 10 or less never breaks your concentration. (Defence and utility)",
+     "rules": [
+      {
+       "key": "adv.concentration",
+       "value": "1",
+       "when": "",
+       "label": ""
+      },
+      {
+       "key": "note.save",
+       "value": "Eldritch Mind: damage of 10 or less never breaks your concentration.",
+       "when": "",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "name": "Misty Escape",
+     "text": "Once per encounter, out of turn, when you are hit, teleport up to 20ft to a space you can see. (Defence and utility, from 6th level)",
+     "rules": []
+    },
+    {
      "name": "Servant's Vigour",
      "text": "Your summons gain temporary HP equal to your Warlock level and +1 AC. (Summons)",
      "rules": []
@@ -225,12 +338,27 @@
     },
     {
      "name": "Living Shield",
-     "text": "Once per round, out of turn, when you're hit while your servant is within 5ft of you, it takes the hit instead. (Summons)",
+     "text": "Once per round, out of turn, when you're hit while your servant is within 5ft of you, it takes the hit instead (as the Necromancer's Bone Shield). (Summons)",
      "rules": []
     },
     {
      "name": "Puppet's Path",
      "text": "As part of your movement, swap places with your servant within 30ft. (Summons)",
+     "rules": []
+    },
+    {
+     "name": "Servant's Gate",
+     "text": "Once per encounter, as part of your movement, your servant teleports to a space beside you. (Summons)",
+     "rules": []
+    },
+    {
+     "name": "Feeding Bond",
+     "text": "When your servant drops a creature, it regains HP equal to your Warlock level. (Summons)",
+     "rules": []
+    },
+    {
+     "name": "Honed Servant",
+     "text": "Your servant's attacks score a critical hit on a 19 or 20. (Summons, from 12th level)",
      "rules": []
     },
     {
@@ -265,7 +393,7 @@
     },
     {
      "name": "Life Drinker",
-     "text": "Once per round, one weapon hit deals extra necrotic damage equal to your Charisma modifier. It is a flat bonus, not a rider. (Blade)",
+     "text": "Once per round, one weapon hit deals extra necrotic damage equal to your Charisma modifier. It is a flat bonus, not a rider. (Blade, any Pact)",
      "rules": [
       {
        "key": "note.damage",
@@ -277,37 +405,37 @@
     },
     {
      "name": "Shadow Lunge",
-     "text": "Once per round, as part of your movement, teleport up to 15ft to a space you can see. Once per encounter, if you end beside your branded foe, your next attack on it this turn has Advantage. (Blade)",
+     "text": "Once per round, as part of your movement, teleport up to 15ft to a space you can see. Once per encounter, if you end beside your branded foe, your next attack on it this turn has Advantage. (Blade, skirmisher)",
      "rules": []
     },
     {
      "name": "Fading Strike",
-     "text": "Once per round, after you hit your branded foe, teleport up to 10ft; this movement provokes no Attacks of Opportunity. (Blade)",
+     "text": "Once per round, after you hit your branded foe, teleport up to 10ft; this movement provokes no Attacks of Opportunity. (Blade, skirmisher)",
      "rules": []
     },
     {
      "name": "Warded Pact",
-     "text": "While you carry a shield, +1 AC. Once per round, out of turn, when an ally within 5ft of you is hit, cut that hit's damage by your Charisma modifier. (Blade)",
+     "text": "While you carry a shield, +1 AC. Once per round, out of turn, when an ally within 5ft of you is hit, cut that hit's damage by your Charisma modifier. (Blade, sword and board)",
      "rules": []
     },
     {
      "name": "Accursed Challenge",
-     "text": "When you Hex Brand a foe, it makes a Will save. On a failure it has Disadvantage on attacks against anyone but you while you are within 30ft of it; it saves again at the end of each of its turns. (Blade)",
+     "text": "When you Hex Brand a foe, it makes a Will save. On a failure, its first attack each round against anyone but you has Disadvantage while you are within 30ft of it; it saves again at the end of each of its turns. (Blade, sword and board)",
      "rules": []
     },
     {
      "name": "Reaving Curse",
-     "text": "While you wield a two-handed weapon, Hex Brand's extra die is 1d10. (Blade)",
+     "text": "While you wield a two-handed weapon, Hex Brand's extra die is 1d10. (Blade, great weapon)",
      "rules": []
     },
     {
      "name": "Hewing Strike",
-     "text": "Once per round, when you drop a creature with a two-handed weapon, make one more attack against another creature in reach. (Blade)",
+     "text": "Once per round, when you drop a creature with a two-handed weapon, make one more attack against another creature in reach. (Blade, great weapon)",
      "rules": []
     },
     {
      "name": "Twin Fangs",
-     "text": "While you fight with two weapons, your off-hand attack adds your Charisma modifier to damage. Eldritch Strike can ride it, still once a round. (Blade)",
+     "text": "While you fight with two weapons, your off-hand attack adds your Charisma modifier to damage. Eldritch Strike can ride it, still once a round. (Blade, twin blades)",
      "rules": []
     }
    ],

@@ -1,0 +1,55 @@
+{
+ "_id": "ukP47UVXl9DGiQQ7",
+ "_key": "!items!ukP47UVXl9DGiQQ7",
+ "name": "Curse of Lost Time",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
+ "system": {
+  "description": "<p><strong>Touch</strong>.</p><ul><li><strong>A living creature</strong> ages in a moment.</li><li>On a failed save it is Weakened and <strong>Unbalanced</strong> for <strong>1 hour</strong>.</li><li>On a success that lasts <strong>1 round</strong> only.</li><li>Ageless creatures are immune.</li><li><strong>A construct</strong> takes <strong>4d6</strong> damage (<strong>Fortitude halves</strong>).</li><li>On a failure it can't be repaired for <strong>1 hour</strong>.</li><li><strong>A mundane object</strong> rusts or rots: <strong>4d6</strong> damage, and it can't be repaired until Remove Curse.</li></ul><p class=\"arn-note\">A construct or a mundane object only. A living creature takes no damage.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Druid, Warlock, Witch</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/curse-of-lost-time"
+  },
+  "level": 3,
+  "className": "",
+  "classes": [
+   "Wizard",
+   "Druid",
+   "Warlock",
+   "Witch"
+  ],
+  "school": "Necromancy",
+  "castingTime": "1 action",
+  "range": "Touch",
+  "duration": "",
+  "area": "",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "fort",
+  "saveEffect": "Weakened and Unbalanced for 1 round only (a construct: half damage)",
+  "damage": "4d6",
+  "damageType": "",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "TosiXyO7gR9by0QD",
+ "sort": 158,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

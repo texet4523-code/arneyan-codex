@@ -107,6 +107,23 @@ EXPLICIT = {
     "Spirit Guardians": ("1d6", "radiant", "Radiant, or necrotic if you chose it when casting. Once per round to each enemy in the area; Will halves."),
     # "2d6 piercing damage per 5ft moved"
     "Wall of Thorns": ("2d6", "piercing", "The damage button rolls one 5ft of movement: 2d6 for each 5ft moved."),
+    # HB v0.10.103's new spells (S-F14 sync), where the parser reads them short or not at all.
+    "Cast into Time": ("5d8 + 5d6", "", "5d8 psychic plus 5d6 bludgeoning when they come back."),
+    "Curse of Lost Time": ("4d6", "", "A construct or a mundane object only. A living creature takes no damage."),
+    "Flense": ("1d6 + min(@cl, 10)", "slashing", "On a natural 20 it is also Bleeding."),
+    "Implosion": ("75", "", "One creature with a solid body each round, one you haven't targeted with this casting."),
+    "Lightning Lasso": ("2d12", "lightning", "Each round you keep concentrating, it takes 1d12 more."),
+    "Living Thunderbolt": ("4d12", "lightning", "Each creature you pass through, once a round."),
+    "Planar Collision": ("8d6 + 8d6", "", "8d6 force plus 8d6 of the plane's kind: air acid, earth bludgeoning, fire fire, water cold."),
+    "Poltergeist's Fury": ("6d4", "piercing", "When you cast it and each round you keep it. Allies who save take none."),
+    "Puppet Strings": ("7d6", "", "One attack by the creature on one in its reach, using your spell attack."),
+    "Ravenous Darkness": ("4d6", "bludgeoning", "Then 1d6 at the end of each of its turns while it stays."),
+    "Rouse Skeletons": ("2d6", "slashing", "Again in its new place each round you move the area."),
+    "Shadow Army": ("3d10 + 3d10", "", "3d10 psychic plus 3d10 bludgeoning."),
+    "Tear the Veil": ("6d12", "necrotic", "When you cast it and each round you keep it."),
+    "Vampiric Maiden": ("4d4 + 4d4", "", "4d4 piercing plus 4d4 necrotic. You gain temporary HP equal to the necrotic damage dealt."),
+    "Wall of Flesh": ("2d6", "", "Mouths only: a bite on each creature that ends its turn next to the wall, using your spell attack."),
+    "Weight of the World": ("4d12", "bludgeoning", "It is also Bleeding, taking 1d12 a turn instead of 1d4."),
 }
 
 # A reminder on the card where the text has a second number the formula can't carry.

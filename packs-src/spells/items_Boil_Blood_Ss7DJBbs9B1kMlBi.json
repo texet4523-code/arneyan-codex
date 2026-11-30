@@ -1,0 +1,54 @@
+{
+ "_id": "Ss7DJBbs9B1kMlBi",
+ "_key": "!items!Ss7DJBbs9B1kMlBi",
+ "name": "Boil Blood",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
+ "system": {
+  "description": "<p><strong>Range 60ft</strong>; one creature with blood. It takes <strong>10d10</strong> fire damage. On a failed save it also gains 2 levels of Exhaustion; a success halves the damage.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer, Druid</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/boil-blood"
+  },
+  "level": 8,
+  "className": "",
+  "classes": [
+   "Wizard",
+   "Sorcerer",
+   "Druid"
+  ],
+  "school": "Evocation",
+  "castingTime": "1 action",
+  "range": "Range 60ft",
+  "duration": "",
+  "area": "",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "fort",
+  "saveEffect": "Half damage and no Exhaustion",
+  "damage": "10d10",
+  "damageType": "fire",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "8Ed5D8Wy08SRs3fv",
+ "sort": 385,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

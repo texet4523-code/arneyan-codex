@@ -300,7 +300,7 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-third-eye.svg",
    "system": {
-    "description": "<p><strong>Self</strong>; <strong>60ft cone</strong>; <strong>1 round per level</strong>. You see which creatures and objects in the cone carry magic, and the school of the strongest aura. Blocked by <strong>1ft</strong> of stone, 1 inch of metal or <strong>3ft</strong> of wood.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Cleric, Warlock, Sorcerer, Bard, Paladin, Spellblade, Necromancer, Witch</p>",
+    "description": "<p><strong>Self</strong>; <strong>60ft cone</strong>; <strong>1 round per level</strong>.</p><ul><li>You see which creatures and objects in the cone carry magic, and the school of the strongest aura.</li><li>Blocked by <strong>1ft</strong> of stone, 1 inch of metal or <strong>3ft</strong> of wood.</li><li><strong>Higher levels:</strong> 5th: you learn the spell level of the strongest aura. 11th: you know which <strong>5ft</strong> square it comes from. 17th: you learn every aura's school and level.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Cleric, Warlock, Sorcerer, Bard, Paladin, Spellblade, Necromancer, Witch</p>",
     "source": {
      "book": "phb",
      "page": 0,
@@ -432,7 +432,7 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-magic-portal.svg",
    "system": {
-    "description": "<p><strong>Range 30ft</strong>; <strong>1 minute</strong>.</p><ul><li>An invisible hand lifts or moves one unattended object of up to 5 lb at <strong>15ft</strong> per round, or opens or closes one unlocked, unbarred door, chest, window or shutter of up to 30 lb.</li><li>It cannot attack, unlock or force anything, trigger devices that need force, or carry an object beyond <strong>30ft</strong> from you.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Sorcerer</p>",
+    "description": "<p><strong>Range 30ft</strong>; <strong>1 minute</strong>.</p><ul><li>An invisible hand lifts or moves one unattended object of up to 5 lb at <strong>15ft</strong> per round, or opens or closes one unlocked, unbarred door, chest, window or shutter of up to 30 lb.</li><li>It cannot attack, unlock or force anything, trigger devices that need force, or carry an object beyond <strong>30ft</strong> from you.</li><li><strong>Higher levels:</strong> 5th: 25 lb. 11th: 50 lb and range <strong>60ft</strong>. 17th: 100 lb.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Sorcerer</p>",
     "source": {
      "book": "phb",
      "page": 0,

@@ -1,0 +1,54 @@
+{
+ "_id": "FGR1vz3WNxwVgkXg",
+ "_key": "!items!FGR1vz3WNxwVgkXg",
+ "name": "Ravenous Darkness",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
+ "system": {
+  "description": "<p><strong>Range 120ft</strong>; a <strong>20ft</strong>-radius sphere of magical darkness with teeth; <strong>1 minute</strong>.</p><ul><li>Each creature in it, or that ends its turn there, saves or the teeth latch on: <strong>4d6</strong> bludgeoning, then <strong>1d6</strong> at the end of each of its turns while it stays.</li><li>A latched creature moves at half speed and can't step away.</li></ul><p class=\"arn-note\">Then <strong>1d6</strong> at the end of each of its turns while it stays.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Necromancer</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/ravenous-darkness"
+  },
+  "level": 6,
+  "className": "",
+  "classes": [
+   "Wizard",
+   "Warlock",
+   "Necromancer"
+  ],
+  "school": "Necromancy",
+  "castingTime": "1 action",
+  "range": "Range 120ft",
+  "duration": "",
+  "area": "20ft radius",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "fort",
+  "saveEffect": "Negates (the teeth don't latch on)",
+  "damage": "4d6",
+  "damageType": "bludgeoning",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "circle",
+   "size": 20,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": true,
+   "rounds": "10",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "QXlHSuL0zo9FjlxT",
+ "sort": 339,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

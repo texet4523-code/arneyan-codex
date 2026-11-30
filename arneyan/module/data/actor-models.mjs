@@ -1,6 +1,6 @@
 import { ARNEYAN } from "../config.mjs";
 import { servantOf, godOf, characterAllegiance, npcAllegiance } from "../favour.mjs";
-import { ModSet, collectRules, wordList, usesMax, featureLevel, optionPickMax, optionPicks } from "../effects.mjs";
+import { ModSet, collectRules, wordList, usesMax, featureLevel, optionPickMax, optionPicks, doubledResists, doubledSenses } from "../effects.mjs";
 import { awarenessOf } from "../awareness.mjs";
 
 const { NumberField, StringField, HTMLField, SchemaField, BooleanField, ArrayField } = foundry.data.fields;
@@ -412,12 +412,16 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
     s.attributes.speedMult = speedMult;
 
     // Traits.
+    // Doubling Up (HB v0.10.103): two features' Resistances to one type add up (to 15), and a sense two features
+    // give reaches 30ft further.
     s.traits = {
-      resist: [...new Set(mods.traits.resist.map(t => t.value))],
+      resist: doubledResists(mods.traits.resist),
       immune: [...new Set(mods.traits.immune.map(t => t.value))],
       vuln: [...new Set(mods.traits.vuln.map(t => t.value))],
-      // The ancestry's own vision counts even if it was never copied onto the sheet (characters made earlier).
-      senses: [...new Map([s.details.senses, ...actor.items.filter(i => i.type === "ancestry").map(i => i.system.vision), ...mods.traits.sense.map(t => t.value), ...(mods.best("speed.fly") ? [`Fly ${mods.best("speed.fly")}ft`] : [])]
+      // The ancestry's own vision counts even if it was never copied onto the sheet (characters made earlier); the
+      // sheet's copy and the ancestry's are one source.
+      senses: [...new Map([...doubledSenses([{ value: s.details.senses, label: "Ancestry", feature: true }, ...actor.items.filter(i => i.type === "ancestry").map(i => ({ value: i.system.vision, label: "Ancestry", feature: true })), ...mods.traits.sense]),
+        ...(mods.best("speed.fly") ? [`Fly ${mods.best("speed.fly")}ft`] : [])]
         .filter(Boolean).map(v => [String(v).trim().toLowerCase(), String(v).trim()])).values()]
     };
     s.critRange = Math.clamp(mods.lowest("crit.range") ?? 20, 2, 20);

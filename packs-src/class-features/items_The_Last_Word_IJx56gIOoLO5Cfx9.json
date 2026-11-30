@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-sparkling-sabre.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Once per encounter, when an attack hits you, turn it aside: it misses. This needs no check and uses no Flourish Manoeuvre. If it was a melee attack and you have a Flourish Manoeuvre left this round, you may Riposte it.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Once per encounter, when an attack hits you, it misses instead.</li><li>This needs no roll and uses no Flourish Manoeuvre.</li><li>If it was a melee attack and you have a Flourish Manoeuvre left this round, you can Riposte it, and that Riposte is a critical hit if it hits.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -25,7 +25,7 @@
  },
  "effects": [],
  "folder": "izulQ2PeBRinttAY",
- "sort": 20,
+ "sort": 23,
  "ownership": {
   "default": 0
  },

@@ -1,0 +1,63 @@
+{
+ "_id": "JEEUskPdCI92gRcL",
+ "_key": "!items!JEEUskPdCI92gRcL",
+ "name": "Panache",
+ "type": "ability",
+ "img": "systems/arneyan/assets/icons/kit-sparkling-sabre.svg",
+ "system": {
+  "description": "<ul><li><strong>Effect:</strong> You have panache points equal to your Charisma modifier (minimum 1), and you regain all of them when an encounter begins.</li><li>Once per round, after you perform a Flourish Manoeuvre, you can spend 1 panache point to perform one more that round.</li><li>It can be the same manoeuvre, and it can answer the same attack (Parry, then Riposte).</li></ul>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/classes/swashbuckler"
+  },
+  "kind": "class",
+  "uses": {
+   "value": 1,
+   "max": 1,
+   "per": "encounter",
+   "formula": "max(1, @cha.mod)"
+  },
+  "save": "",
+  "dc": null,
+  "damage": "",
+  "level": 1,
+  "className": "Swashbuckler",
+  "activities": [
+   {
+    "name": "Panache",
+    "kind": "note",
+    "formula": "",
+    "damageType": "",
+    "ability": "",
+    "save": "",
+    "text": "Once per round, after you perform a Flourish Manoeuvre: spend 1 panache point to perform one more that round. It can be the same manoeuvre, and it can answer the same attack (Parry, then Riposte).",
+    "minLevel": 0,
+    "maxLevel": 0,
+    "cost": 1,
+    "per": "round",
+    "target": "self",
+    "removeConditions": false,
+    "bonus": "",
+    "count": "",
+    "weapons": "",
+    "disadvantage": "",
+    "disUntil": 0,
+    "damageBonus": "",
+    "noStack": "",
+    "targetLevel": "",
+    "reaction": false,
+    "noDamage": false,
+    "effect": "",
+    "spendAny": false
+   }
+  ]
+ },
+ "effects": [],
+ "folder": "izulQ2PeBRinttAY",
+ "sort": 4,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

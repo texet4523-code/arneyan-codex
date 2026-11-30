@@ -1,0 +1,54 @@
+{
+ "_id": "XwnQiBV8nBSjS1lA",
+ "_key": "!items!XwnQiBV8nBSjS1lA",
+ "name": "Doom Mark",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
+ "system": {
+  "description": "<p><strong>Range 60ft</strong>; concentration, up to <strong>1 minute</strong>.</p><ul><li>Each round you cast or keep it, make a ranged touch attack.</li><li>A hit deals <strong>6d8</strong> necrotic damage and marks the creature: it is Weakened and has <strong>Disadvantage</strong> on <strong>Will saves</strong>.</li><li>When a marked creature drops, every other marked one is <strong>Unbalanced</strong> for <strong>1 round</strong>.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Cleric</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/doom-mark"
+  },
+  "level": 6,
+  "className": "",
+  "classes": [
+   "Wizard",
+   "Warlock",
+   "Cleric"
+  ],
+  "school": "Necromancy",
+  "castingTime": "1 action",
+  "range": "Range 60ft",
+  "duration": "",
+  "area": "",
+  "components": "V, S",
+  "concentration": true,
+  "ritual": false,
+  "prepared": false,
+  "save": "",
+  "saveEffect": "",
+  "damage": "6d8",
+  "damageType": "necrotic",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "QXlHSuL0zo9FjlxT",
+ "sort": 319,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

@@ -1227,11 +1227,11 @@
    {
     "key": "adv.attack.first",
     "value": 1,
-    "when": "if you moved at least 10ft this turn first",
+    "when": "if you moved at least 10ft this turn first, against a creature within 30ft",
     "weapon": "bow:remind"
    }
   ],
-  "summary": "Reminder on bow attack cards only (Advantage on the first bow attack after moving 10ft); the card's Advantage button rolls it. Kieran, 8 Nov 2026.",
+  "summary": "Reminder on bow attack cards only (Advantage on the first bow attack after moving 10ft, at a creature within 30ft); the turn check offers it. HB v0.10.103.",
   "manual": "",
   "confidence": "high"
  },
@@ -1303,8 +1303,8 @@
     "rules": []
    }
   ],
-  "summary": "On a failed Reflex save the target is Pinned: Restrained until it spends an action to pull the arrow free. Updated for books v0.10.58.",
-  "manual": "Only against a creature next to a wall, tree, mast or the ground; remove it when the creature spends an action.",
+  "summary": "Once per round, a bow hit on a creature next to a wall, tree or mast, or Prone: on a failed Reflex save it is Pinned (Restrained until it spends an action to pull the arrow free). HB v0.10.103 (6th level).",
+  "manual": "Only against a creature next to a wall, tree or mast, or Prone; remove it when the creature spends an action.",
   "confidence": "high"
  },
  "class-features/QHgvZxzGO9rtGdIo": {
@@ -1325,17 +1325,55 @@
   "name": "Seeker",
   "from": "Archer",
   "container": "passive",
-  "rules": [
-   {
-    "key": "damage.ranged",
-    "value": "+max(0,@abilities.wis.mod)",
-    "when": "with bows",
-    "weapon": "bow"
-   }
-  ],
-  "summary": "Wisdom modifier damage reminder with bows (Bent Path on every shot is now Bent Path's own 11th-level step). Updated for books v0.10.58.",
+  "rules": [],
+  "summary": "Pick Strength, Intelligence or Wisdom: its modifier (minimum 0) is added to bow damage. HB v0.10.103.",
   "manual": "",
-  "confidence": "medium"
+  "confidence": "high",
+  "optionChoice": {
+   "label": "Attribute",
+   "max": "1",
+   "options": [
+    {
+     "name": "Strength",
+     "text": "Add your Strength modifier (minimum 0) to bow damage.",
+     "rules": [
+      {
+       "key": "damage.ranged",
+       "value": "+max(0,@abilities.str.mod)",
+       "when": "with bows",
+       "weapon": "bow",
+       "label": "Seeker"
+      }
+     ]
+    },
+    {
+     "name": "Intelligence",
+     "text": "Add your Intelligence modifier (minimum 0) to bow damage.",
+     "rules": [
+      {
+       "key": "damage.ranged",
+       "value": "+max(0,@abilities.int.mod)",
+       "when": "with bows",
+       "weapon": "bow",
+       "label": "Seeker"
+      }
+     ]
+    },
+    {
+     "name": "Wisdom",
+     "text": "Add your Wisdom modifier (minimum 0) to bow damage.",
+     "rules": [
+      {
+       "key": "damage.ranged",
+       "value": "+max(0,@abilities.wis.mod)",
+       "when": "with bows",
+       "weapon": "bow",
+       "label": "Seeker"
+      }
+     ]
+    }
+   ]
+  }
  },
  "class-features/g2VIagHD4agUcanm": {
   "name": "Killer's Precision",
@@ -1587,12 +1625,12 @@
     "target": "target",
     "rounds": 0,
     "statuses": [
-     "incapacitated"
+     "fascinated"
     ],
     "rules": []
    }
   ],
-  "summary": "Held creatures are Incapacitated while you perform and for a round after. Updated for books v0.10.58.",
+  "summary": "Held creatures are Fascinated while you perform and for a round after. Updated for books v0.10.103.",
   "manual": "Will save; out of combat only; an obvious threat breaks it: remove the effect.",
   "confidence": "high"
  },
@@ -2459,11 +2497,11 @@
   "rules": [
    {
     "key": "damage",
-    "value": "+@abilities.cha.mod",
-    "when": "on your first hit in each encounter"
+    "value": "+max(1,@abilities.cha.mod)",
+    "when": "once per round, when you hit a creature with a melee weapon attack"
    }
   ],
-  "summary": "Always on: Charisma modifier damage reminder on your first hit in each encounter.",
+  "summary": "Charisma modifier (minimum 1) damage reminder, once per round on a melee weapon hit. HB v0.10.103.",
   "manual": "",
   "confidence": "high"
  },
@@ -2507,11 +2545,11 @@
   "rules": [
    {
     "key": "damage",
-    "value": "+1d4",
-    "when": "once per round, when you hit a creature you have already hit since the start of your turn"
+    "value": "+1d6",
+    "when": "your second melee weapon hit on a creature this turn (+2d6 on the third; not off-hand attacks)"
    }
   ],
-  "summary": "+1d4 damage reminder on repeat hits.",
+  "summary": "+1d6 on the second melee weapon hit on a creature in your turn, +2d6 on the third (its buttons). HB v0.10.103 (K334).",
   "manual": "",
   "confidence": "high"
  },
@@ -2625,14 +2663,13 @@
   "container": "passive",
   "rules": [
    {
-    "key": "adv.attack.first",
-    "value": 1,
-    "when": "against a target more than 60ft away, even without moving (Running Shot)",
-    "weapon": "bow:remind"
+    "key": "note.attack",
+    "value": "Long Sight: your bows' range doubles, no Disadvantage at long range, and Running Shot works against a creature at any distance ({1:Longshot beyond 60ft, 9:Longshot beyond 30ft}).",
+    "weapon": "bow"
    }
   ],
-  "summary": "Advantage on the first attack each round (bow attack, vs a target more than 60ft away, even without moving (Running Shot)). Shown as reminders.",
-  "manual": "",
+  "summary": "A reminder on bow attack cards; the turn check drops Running Shot's 30ft limit and uses Longshot's shorter distance from 9th. HB v0.10.103.",
+  "manual": "Double the bow's range increments by hand.",
   "confidence": "medium"
  },
  "kits/zDMRX1wfcZ7EVA2X#1": {
@@ -3939,21 +3976,18 @@
   "from": "City Druid (Druid)",
   "container": "passive",
   "rules": [],
-  "summary": "Once each round, a creature your spell damages or that fails a save against it has Disadvantage on its next attack roll (apply Urban Swarm to it); from 9th its speed is halved too.",
-  "manual": "Remove Urban Swarm after the creature's next attack roll. Not in the open sea, bare ice or a sealed vault.",
+  "summary": "Once each round, a creature your spell damages or that fails a save against it is Shaken (apply Urban Swarm to it); from 9th its speed is halved too. HB v0.10.103.",
+  "manual": "From 9th, halve its speed until the end of its next turn. Not in the open sea, bare ice or a sealed vault.",
   "confidence": "medium",
   "applies": [
    {
     "name": "Urban Swarm",
     "target": "target",
     "rounds": 1,
-    "statuses": [],
-    "rules": [
-     {
-      "key": "adv.attack",
-      "value": -1
-     }
-    ]
+    "statuses": [
+     "shaken"
+    ],
+    "rules": []
    }
   ]
  },
@@ -4070,7 +4104,7 @@
   "from": "Gladiator (Fighter)",
   "container": "applies",
   "rules": [],
-  "summary": "The first time each round you hit a creature you have already struck this combat: Apply Crowd's Favourite (Shaken: Disadvantage on its next attack roll, until the end of its next turn).",
+  "summary": "The first time each round you hit a creature you have already struck this combat: Apply Crowd's Favourite (Shaken: Disadvantage on its next attack roll or check, until the end of its next turn).",
   "manual": "Whether you have struck it before this combat.",
   "confidence": "high",
   "applies": [
@@ -4140,7 +4174,7 @@
    }
   ],
   "summary": "A reminder on attack cards: a critical hit on 19 or 20 against a Prone, Restrained, Blinded, surprised or flanked creature. Updated for books v0.10.58.",
-  "manual": "Count a 19 as a critical hit against such a creature. 9th: a critical hit also gives the target Disadvantage on its next attack roll.",
+  "manual": "Count a 19 as a critical hit against such a creature. 9th: a critical hit also makes the target Shaken.",
   "confidence": "medium",
   "approved": "Books v0.10.38 (B-F25)"
  },
@@ -5882,12 +5916,12 @@
   "rules": [
    {
     "key": "damage",
-    "value": "1:2d4, 9:3d4",
-    "when": "Relentless Assault (from 1st level; in place of its 1d4)"
+    "value": "1:1d4, 5:1d6",
+    "when": "Committed Blade: once per round, a hit on a creature you've already hit since the start of your last turn (a Riposte counts)"
    }
   ],
-  "summary": "Relentless Assault +2d4 (+3d4 from 9th). HB v0.10.79/v0.10.80 (B-F73, B-F74).",
-  "manual": "Relentless Assault from 1st level: use this in place of its +1d4.",
+  "summary": "Committed Blade: +1d4 (1d6 from 5th) once a round on a creature you've hit since the start of your last turn. HB v0.10.99 (K334).",
+  "manual": "From 9th level Relentless Assault's dice are d8s (roll them in place of its d6s).",
   "confidence": "medium"
  },
  "kits/GH0D13EgVJMHfhaz#1": {
@@ -5937,16 +5971,16 @@
   "rules": [
    {
     "key": "damage",
-    "value": "+@abilities.cha.mod",
-    "when": "on your second hit in each encounter; from 9th, on your first hit each round (Opening Flourish)"
+    "value": "+max(1,@abilities.cha.mod)",
+    "when": "Opening Flourish on your first two melee weapon hits each round"
    }
   ],
-  "summary": "Opening Flourish on a second hit each encounter; from 9th, on your first hit each round.",
-  "manual": "",
+  "summary": "Opening Flourish applies to your first two hits each round. HB v0.10.103.",
+  "manual": "9th: if both hits are on the same creature, it has Disadvantage on its save against the Bravado on the second hit.",
   "confidence": "high"
  },
  "kits/pgZJVTJP9Y0acBj4#1": {
-  "name": "Noble Rivalry",
+  "name": "Captain's Bearing",
   "from": "The Crimson Tide (Swashbuckler)",
   "container": "passive",
   "rules": [
@@ -5958,10 +5992,10 @@
    {
     "key": "adv.check",
     "value": 1,
-    "when": "Opal's duelling culture or noble rivalry"
+    "when": "Charisma checks with ships' officers, marines and navy captains"
    }
   ],
-  "summary": "Advantage on skill checks (Intimidation); Advantage on checks (Opal's duelling culture or noble rivalry). Shown as reminders.",
+  "summary": "Advantage on Intimidation, and on Charisma checks with ships' officers, marines and navy captains. Shown as reminders.",
   "manual": "",
   "confidence": "high"
  },
@@ -5982,7 +6016,7 @@
    }
   ],
   "summary": "Advantage on skill checks (Acrobatics on moving surfaces); Advantage on skill checks (Insight reading an opponent's fighting style mid-combat). Shown as reminders.",
-  "manual": "",
+  "manual": "As part of your action, an Insight check (Moderate) on a creature you can see fighting: on a success the GM tells you its lowest save.",
   "confidence": "high"
  },
  "kits/OUCDwGu19f12gAMP#0": {
@@ -5991,12 +6025,11 @@
   "container": "passive",
   "rules": [
    {
-    "key": "adv.check.dex",
-    "value": 1,
-    "when": "Parry checks"
+    "key": "note.check",
+    "value": "Serpent's Guard: Advantage on Parry rolls{1:, 9:; when your Parry succeeds, the attacker is Shaken until the end of its next turn}."
    }
   ],
-  "summary": "Advantage on Parry checks (meeting the attack roll already succeeds). Shown as a reminder.",
+  "summary": "Advantage on Parry rolls (use the Parry card's Advantage button); from 9th a successful Parry leaves the attacker Shaken. HB v0.10.103.",
   "manual": "",
   "confidence": "high",
   "approved": "Books v0.10.38 (B-F25)"
@@ -9555,12 +9588,12 @@
   "from": "Warlock",
   "container": "passive",
   "rules": [],
-  "summary": "Pick your invocations (two from your Pact at 1st, one at 2nd, then 4th, 6th, 9th and 15th): Shapes and Marks for the signature blast, defence, summons, patron and Blade ones. Armour of Shadows' AC and Life Drinker's damage are reminders on the sheet. HB v0.10.86 (S-F1).",
-  "manual": "Shapes and Marks apply when you spend Patron Favour on a signature blast; Blade invocations are for the Pact of the Blade (Life Drinker for any Pact).",
+  "summary": "Pick your invocations (two from your Pact at 1st, one at 2nd, then 4th, 6th, 9th, 12th and 15th): Shapes and Marks for the signature blast, defence, summons, patron and Blade ones. Armour of Shadows' AC, Eldritch Mind and Life Drinker are on the sheet; Servant's Vigour and Lasting Summons apply to Pact Summons. HB v0.10.103.",
+  "manual": "Shapes and Marks apply when you spend Patron Favour on a signature blast (the Sculptor knows every Shape it has the level for, and its Path's Mark is free); Blade invocations are for the Pact of the Blade (Life Drinker for any Pact).",
   "confidence": "high",
   "optionChoice": {
    "label": "Invocation",
-   "max": "1:2, 2:3, 4:4, 6:5, 9:6, 15:7",
+   "max": "1:2, 2:3, 4:4, 6:5, 9:6, 12:7, 15:8",
    "options": [
     {
      "name": "Lance",
@@ -9579,7 +9612,42 @@
     },
     {
      "name": "Long",
-     "text": "Range 120ft, and the blast ignores half and three-quarters cover. (Shapes)",
+     "text": "Range 120ft, and the blast ignores half cover. (Shapes)",
+     "rules": []
+    },
+    {
+     "name": "Cone",
+     "text": "A 30ft cone from you. (Shapes, from 6th level)",
+     "rules": []
+    },
+    {
+     "name": "Sigil",
+     "text": "You write the blast on a surface or a point within 60ft. The first creature to move within 10ft of it before the start of your next turn sets it off and saves against it. If nothing sets it off, it fades. (Shapes, from 6th level)",
+     "rules": []
+    },
+    {
+     "name": "Ricochet",
+     "text": "The blast bounces off a surface within 60ft to strike a creature you can't see but whose square you know. It has no Disadvantage for not seeing the target. Cover still counts. (Shapes)",
+     "rules": []
+    },
+    {
+     "name": "Halo",
+     "text": "The blast circles you until the start of your next turn. The first creature that hits you with a melee attack, or that ends its move within 10ft of you, takes it. You can't be the target. (Shapes, from 9th level)",
+     "rules": []
+    },
+    {
+     "name": "Comet",
+     "text": "You hurl the blast skywards. At the start of your next turn it falls on a 15ft radius around a point you choose within 120ft, and each creature there saves against it. (Shapes, from 9th level)",
+     "rules": []
+    },
+    {
+     "name": "Beam",
+     "text": "The blast is a beam on one creature within 60ft. On each of your next two turns, as your action, you can hold the beam on the same creature with no Favour, and it saves again. Each turn you hold it, the damage rises by one die (+2 dice at most). It ends if you do anything else with your action, or the creature leaves your sight. (Shapes, from 9th level)",
+     "rules": []
+    },
+    {
+     "name": "Wall",
+     "text": "A line of eldritch fire 30ft long and 10ft high on points within 60ft, lasting until the start of your next turn. A creature that starts its turn in it or crosses it saves against the blast, once per creature. (Shapes, from 12th level)",
      "rules": []
     },
     {
@@ -9599,7 +9667,7 @@
     },
     {
      "name": "Hellfire",
-     "text": "It takes 1d6 fire damage at the start of each of its turns (2d6 from 11th level). The fire ends when it or a creature beside it spends an action to put it out, or after 1 minute. (Marks)",
+     "text": "It takes 1d6 fire damage at the start of each of its turns (2d6 from 11th level). The fire ends when it or a creature beside it spends an action to put it out, or when the encounter ends. (Marks)",
      "rules": []
     },
     {
@@ -9628,6 +9696,61 @@
      "rules": []
     },
     {
+     "name": "Venom",
+     "text": "It is Poisoned, and it takes 1d6 poison damage at the start of its next turn (2d6 from 11th level). (Marks, Affliction)",
+     "rules": []
+    },
+    {
+     "name": "Rot",
+     "text": "It can't regain HP, and the blast's damage is necrotic. (Marks, Affliction)",
+     "rules": []
+    },
+    {
+     "name": "Sapping",
+     "text": "It has Disadvantage on Strength checks and Fortitude saves, and its weapon attacks deal 2 less damage. (Marks, Affliction)",
+     "rules": []
+    },
+    {
+     "name": "Thunderclap",
+     "text": "It is Deafened, and each other creature within 5ft of it takes 1d6 thunder damage, with no save. (Marks)",
+     "rules": []
+    },
+    {
+     "name": "Gravity",
+     "text": "A Large or smaller target falls Prone. (Marks)",
+     "rules": []
+    },
+    {
+     "name": "Puppeteer",
+     "text": "You move it up to 10ft in a direction you choose, along the ground. Its own movement can't undo it until its next turn. (Marks)",
+     "rules": []
+    },
+    {
+     "name": "Beacon",
+     "text": "It sheds bright light 10ft around it, can't benefit from being Invisible or hidden, and the next attack against it before the end of your next turn has Advantage. (Marks)",
+     "rules": []
+    },
+    {
+     "name": "Mirror",
+     "text": "The next time it deals damage before the end of its next turn, it takes half that damage too. (Marks)",
+     "rules": []
+    },
+    {
+     "name": "Siphon",
+     "text": "You regain 1 Patron Favour. This works only once per encounter. (Marks)",
+     "rules": []
+    },
+    {
+     "name": "Blinding",
+     "text": "It is Blinded. (Marks, from 9th level)",
+     "rules": []
+    },
+    {
+     "name": "Unweaving",
+     "text": "One spell of 3rd level or lower on it ends, as Dispel Magic (6th level or lower from 15th). (Marks, from 9th level)",
+     "rules": []
+    },
+    {
      "name": "Armour of Shadows",
      "text": "+2 AC while you wear no armour and carry no shield (+3 from 10th level). Does not stack with Bracers of Defence or Mage Armour. (Defence and utility)",
      "rules": [
@@ -9650,7 +9773,7 @@
     },
     {
      "name": "Mask of Many Faces",
-     "text": "Cast Change Self at will. (Defence and utility)",
+     "text": "Cast Change Self at will. (Defence and utility, from 6th level)",
      "rules": []
     },
     {
@@ -9671,6 +9794,25 @@
     {
      "name": "One with Shadows",
      "text": "In dim light or darkness you are Invisible while you stay still; moving, attacking or casting ends it. (Defence and utility)",
+     "rules": []
+    },
+    {
+     "name": "Eldritch Mind",
+     "text": "You have Advantage on saves to keep concentrating on a spell, and damage of 10 or less never breaks your concentration. (Defence and utility)",
+     "rules": [
+      {
+       "key": "adv.concentration",
+       "value": 1
+      },
+      {
+       "key": "note.save",
+       "value": "Eldritch Mind: damage of 10 or less never breaks your concentration."
+      }
+     ]
+    },
+    {
+     "name": "Misty Escape",
+     "text": "Once per encounter, out of turn, when you are hit, teleport up to 20ft to a space you can see. (Defence and utility, from 6th level)",
      "rules": []
     },
     {
@@ -9695,12 +9837,27 @@
     },
     {
      "name": "Living Shield",
-     "text": "Once per round, out of turn, when you're hit while your servant is within 5ft of you, it takes the hit instead. (Summons)",
+     "text": "Once per round, out of turn, when you're hit while your servant is within 5ft of you, it takes the hit instead (as the Necromancer's Bone Shield). (Summons)",
      "rules": []
     },
     {
      "name": "Puppet's Path",
      "text": "As part of your movement, swap places with your servant within 30ft. (Summons)",
+     "rules": []
+    },
+    {
+     "name": "Servant's Gate",
+     "text": "Once per encounter, as part of your movement, your servant teleports to a space beside you. (Summons)",
+     "rules": []
+    },
+    {
+     "name": "Feeding Bond",
+     "text": "When your servant drops a creature, it regains HP equal to your Warlock level. (Summons)",
+     "rules": []
+    },
+    {
+     "name": "Honed Servant",
+     "text": "Your servant's attacks score a critical hit on a 19 or 20. (Summons, from 12th level)",
      "rules": []
     },
     {
@@ -9735,7 +9892,7 @@
     },
     {
      "name": "Life Drinker",
-     "text": "Once per round, one weapon hit deals extra necrotic damage equal to your Charisma modifier. It is a flat bonus, not a rider. (Blade)",
+     "text": "Once per round, one weapon hit deals extra necrotic damage equal to your Charisma modifier. It is a flat bonus, not a rider. (Blade, any Pact)",
      "rules": [
       {
        "key": "note.damage",
@@ -9745,37 +9902,37 @@
     },
     {
      "name": "Shadow Lunge",
-     "text": "Once per round, as part of your movement, teleport up to 15ft to a space you can see. Once per encounter, if you end beside your branded foe, your next attack on it this turn has Advantage. (Blade)",
+     "text": "Once per round, as part of your movement, teleport up to 15ft to a space you can see. Once per encounter, if you end beside your branded foe, your next attack on it this turn has Advantage. (Blade, skirmisher)",
      "rules": []
     },
     {
      "name": "Fading Strike",
-     "text": "Once per round, after you hit your branded foe, teleport up to 10ft; this movement provokes no Attacks of Opportunity. (Blade)",
+     "text": "Once per round, after you hit your branded foe, teleport up to 10ft; this movement provokes no Attacks of Opportunity. (Blade, skirmisher)",
      "rules": []
     },
     {
      "name": "Warded Pact",
-     "text": "While you carry a shield, +1 AC. Once per round, out of turn, when an ally within 5ft of you is hit, cut that hit's damage by your Charisma modifier. (Blade)",
+     "text": "While you carry a shield, +1 AC. Once per round, out of turn, when an ally within 5ft of you is hit, cut that hit's damage by your Charisma modifier. (Blade, sword and board)",
      "rules": []
     },
     {
      "name": "Accursed Challenge",
-     "text": "When you Hex Brand a foe, it makes a Will save. On a failure it has Disadvantage on attacks against anyone but you while you are within 30ft of it; it saves again at the end of each of its turns. (Blade)",
+     "text": "When you Hex Brand a foe, it makes a Will save. On a failure, its first attack each round against anyone but you has Disadvantage while you are within 30ft of it; it saves again at the end of each of its turns. (Blade, sword and board)",
      "rules": []
     },
     {
      "name": "Reaving Curse",
-     "text": "While you wield a two-handed weapon, Hex Brand's extra die is 1d10. (Blade)",
+     "text": "While you wield a two-handed weapon, Hex Brand's extra die is 1d10. (Blade, great weapon)",
      "rules": []
     },
     {
      "name": "Hewing Strike",
-     "text": "Once per round, when you drop a creature with a two-handed weapon, make one more attack against another creature in reach. (Blade)",
+     "text": "Once per round, when you drop a creature with a two-handed weapon, make one more attack against another creature in reach. (Blade, great weapon)",
      "rules": []
     },
     {
      "name": "Twin Fangs",
-     "text": "While you fight with two weapons, your off-hand attack adds your Charisma modifier to damage. Eldritch Strike can ride it, still once a round. (Blade)",
+     "text": "While you fight with two weapons, your off-hand attack adds your Charisma modifier to damage. Eldritch Strike can ride it, still once a round. (Blade, twin blades)",
      "rules": []
     }
    ]
@@ -10057,11 +10214,11 @@
   "rules": [
    {
     "key": "note.attack",
-    "value": "Bent Path: {1:your first shot each round ignores the Disadvantage from Half Cover and reduces a shield's AC bonus by 2, 10:your first shot each round ignores the Disadvantage from Half Cover, can curve around Full Cover (with Disadvantage) and ignores the shield entirely, 15:every shot ignores the Disadvantage from Half Cover, can curve around Full Cover (with Disadvantage) and ignores the shield entirely}.",
+    "value": "Bent Path: {1:your first shot each round ignores half and three-quarters cover, and the target's shield adds 2 less to its AC, 10:your first shot each round ignores half and three-quarters cover, can curve around Full Cover (with Disadvantage) and ignores the shield entirely, 15:every shot ignores half and three-quarters cover, can curve around Full Cover (with Disadvantage) and ignores the shield entirely}.",
     "weapon": "bow"
    }
   ],
-  "summary": "A reminder on bow attack cards only.",
+  "summary": "A reminder on bow attack cards only. HB v0.10.103.",
   "manual": "Ignoring the cover Disadvantage and the shield's bonus is done by hand.",
   "confidence": "medium"
  },
@@ -10424,7 +10581,7 @@
   "from": "Archer",
   "container": "passive",
   "rules": [],
-  "summary": "Choose the special arrows (two at creation, one more at 3rd, 9th, 13th, 15th and 17th): only those arrows show as options.",
+  "summary": "Choose the special arrows (two at creation, one more at 3rd, 6th and 9th, two more at 15th): only those arrows show as options.",
   "manual": "The daily pool of crafted arrows is the Arrow Repertoire counter.",
   "confidence": "high",
   "optionChoice": {
@@ -10453,7 +10610,7 @@
     },
     {
      "name": "Smoke Arrow",
-     "text": "9th tier (2 of the pool): where it lands, a 15ft radius is heavily obscured until the end of your next turn.",
+     "text": "9th tier (2 of the pool): where it lands, a 15ft radius is heavily obscured until the end of the encounter.",
      "rules": []
     },
     {
@@ -10785,10 +10942,10 @@
   "rules": [
    {
     "key": "note.damage",
-    "value": "Crossbow Drill: a crossbow can't fire a Twin Nock; its one bolt deals an extra weapon damage die ({1:one, 15:two})."
+    "value": "Crossbow Drill: a crossbow can't fire a Twin Nock; its one bolt deals an extra weapon damage die ({1:one, 15:two}){1:, 9:. In place of Grouping: when your bolt hits a creature you hit with a bolt on your last turn, add one weapon damage die}."
    }
   ],
-  "summary": "Reminder on damage cards; crossbows count as bows for Archer features (the system does that by the kit). HB v0.10.72.",
+  "summary": "Reminder on damage cards; crossbows count as bows for Archer features (the system does that by the kit). HB v0.10.103.",
   "manual": "Heavy crossbow reloads as part of the shot; 9th level Pinning Shot needs no wall with a crossbow.",
   "confidence": "high"
  },
@@ -11058,82 +11215,82 @@
    "options": [
     {
      "name": "Hellfire Rebuke",
-     "text": "Path of the Infernal, 1st level: Once per round, out of turn, when a creature damages you, it takes 2d10 fire damage, +1d10 per 6 Warlock levels, no save.",
+     "text": "Path of the Infernal, 1st level (1 Favour): Out of turn, when a creature damages you, it takes 2d10 fire damage, +1d10 per 6 Warlock levels, no save.",
      "rules": []
     },
     {
      "name": "Binding Contract",
-     "text": "Path of the Infernal, 1st level: A creature within 60ft makes a Will save. On a failure it can't attack you or target you with a spell until the end of its next turn, and it answers one question you ask truthfully.",
+     "text": "Path of the Infernal, 1st level (1 Favour): A creature within 60ft makes a Will save. On a failure it can't attack you or target you with a spell until the end of its next turn, and it answers one question you ask truthfully.",
      "rules": []
     },
     {
      "name": "Ice Tomb",
-     "text": "Path of the Infernal, 8th level: A creature within 60ft makes a Fortitude save or is Paralysed in ice for 1 minute, with Resistance to all damage but fire while encased. It saves again at the end of each of its turns.",
+     "text": "Path of the Infernal, 8th level (1 Favour): A creature within 60ft makes a Fortitude save or is Paralysed in ice for 1 minute, with Resistance to all damage but fire while encased. It saves again at the end of each of its turns.",
      "rules": []
     },
     {
      "name": "Fallen Light",
-     "text": "Path of the Infernal, 8th level: A 30ft-radius burst on a point within 60ft, sparing creatures you choose. Undead and fiends take 8d8 radiant damage, others 4d8 fire; Reflex halves.",
+     "text": "Path of the Infernal, 8th level (1 Favour): A 30ft-radius burst on a point within 60ft, sparing creatures you choose. Undead and fiends take 8d8 radiant damage, others 4d8 fire; Reflex halves.",
      "rules": []
     },
     {
      "name": "Raise the Fallen",
-     "text": "Path of the Abyss, 1st level: A creature you kill with Eldritch Blast, a cantrip or a spell rises as a zombie at the start of your next turn. One at a time; it counts as one of your servants.",
+     "text": "Path of the Abyss, 1st level (no Favour): Once per encounter, when you kill a living creature with Eldritch Blast, a cantrip or a spell, it rises as a zombie on your side at the start of your next turn, with HP equal to twice your Warlock level. Constructs, undead and Solo creatures don't rise. It acts right after you, counts as your servant without using your one summon, and falls when the encounter ends.",
      "rules": []
     },
     {
      "name": "Maddening Gaze",
-     "text": "Path of the Abyss, 1st level: A creature within 60ft makes a Will save or is Terrified until the end of its next turn (it doesn't have to flee); on a natural 1, it is also Stunned.",
+     "text": "Path of the Abyss, 1st level (1 Favour): A creature within 60ft makes a Will save or is Terrified until the end of its next turn (it doesn't have to flee); on a natural 1, it is also Stunned.",
      "rules": []
     },
     {
      "name": "Bestial Fury",
-     "text": "Path of the Abyss, 8th level: For the encounter, the first attack against you each round has Disadvantage, and you can't be Charmed or Frightened. You can't cast spells with slots while it lasts; Eldritch Blast still works.",
+     "text": "Path of the Abyss, 8th level (1 Favour): For the encounter, the first attack against you each round has Disadvantage, and you can't be Charmed or Frightened. You can't cast spells with slots while it lasts; Eldritch Blast still works.",
      "rules": []
     },
     {
      "name": "The Hunt",
-     "text": "Path of the Abyss, 8th level: Mark a creature within 120ft for the encounter. You know where it is; one damaging spell or blast of yours each round deals +2d6 to it; and once during the encounter, when it would drop you to 0 HP, you drop to 1 instead.",
+     "text": "Path of the Abyss, 8th level (1 Favour): Mark a creature within 120ft for the encounter. You know where it is; one damaging spell or blast of yours each round deals +2d6 to it; and once during the encounter, when it would drop you to 0 HP, you drop to 1 instead.",
      "rules": []
     },
     {
      "name": "Shadow Step",
-     "text": "Path of the Fey, 1st level: Step into a shadow within 10ft and out of another within 60ft. You may take one willing creature beside you along.",
+     "text": "Path of the Fey, 1st level (1 Favour): Step into a shadow within 10ft and out of another within 60ft. You may take one willing creature beside you along.",
      "rules": []
     },
     {
      "name": "Summer's Fury",
-     "text": "Path of the Fey, 1st level: Once per round, when a creature within 30ft fails a save against a damaging effect of yours, every die of that effect against it counts as its highest.",
+     "text": "Path of the Fey, 1st level (1 Favour): When a creature within 30ft fails a save against a damaging effect of yours, every die of that effect against it counts as its highest.",
      "rules": []
     },
     {
      "name": "Unseelie Shroud",
-     "text": "Path of the Fey, 8th level: A creature within 60ft makes a Will save or for 1 minute is Blinded, has its speed halved and has Disadvantage on saves; it saves again at the end of each of its turns. This doesn't apply to an effect that kills outright.",
+     "text": "Path of the Fey, 8th level (1 Favour): A creature within 60ft makes a Will save or for 1 minute is Blinded, has its speed halved and has Disadvantage on saves; it saves again at the end of each of its turns. This doesn't apply to an effect that kills outright.",
      "rules": []
     },
     {
      "name": "Wild Growth",
-     "text": "Path of the Fey, 8th level: A 20ft radius on a point within 60ft. Each enemy there makes a Fortitude save or is Restrained, saving again at the end of each of its turns.",
+     "text": "Path of the Fey, 8th level (1 Favour): A 20ft radius on a point within 60ft. Each enemy there makes a Fortitude save or is Restrained, saving again at the end of each of its turns.",
      "rules": []
     },
     {
      "name": "Unravel",
-     "text": "Path of the Great Old One, 1st level: A creature or object within 30ft takes 1d10 necrotic damage, +1d10 per 4 Warlock levels (Fortitude halves), and attacks against it have Advantage until the end of your next turn.",
+     "text": "Path of the Great Old One, 1st level (1 Favour): A creature or object within 30ft takes 1d10 necrotic damage, +1d10 per 4 Warlock levels (Fortitude halves), and attacks against it have Advantage until the end of your next turn.",
      "rules": []
     },
     {
      "name": "The Truth Beneath",
-     "text": "Path of the Great Old One, 1st level: You gain True Seeing for 1 minute.",
+     "text": "Path of the Great Old One, 1st level (1 Favour): You gain True Seeing for 1 minute.",
      "rules": []
     },
     {
      "name": "Far Realm Rift",
-     "text": "Path of the Great Old One, 8th level: A 20ft radius on a point within 60ft. Each creature there makes a Will save or is Stunned for 1 round and takes 4d8 psychic damage. The rift lingers one round: a creature that enters it or starts its turn there saves again.",
+     "text": "Path of the Great Old One, 8th level (1 Favour): A 20ft radius on a point within 60ft. Each creature there makes a Will save or is Stunned for 1 round and takes 4d8 psychic damage. The rift lingers one round: a creature that enters it or starts its turn there saves again.",
      "rules": []
     },
     {
      "name": "Eye of Bolothamogg",
-     "text": "Path of the Great Old One, 8th level: An eye (AC 15, 30 HP) appears within 60ft for 3 rounds. On each of your turns it fires a ray at a creature it can see: 4d6 force damage, Reflex halves. A creature it kills is disintegrated.",
+     "text": "Path of the Great Old One, 8th level (1 Favour): An eye (AC 15, 30 HP) appears within 60ft for 3 rounds. On each of your turns it fires a ray at a creature it can see: 4d6 force damage, Reflex halves. A creature it kills is disintegrated.",
      "rules": []
     }
    ]
@@ -11252,6 +11409,89 @@
   },
   "summary": "Know three Metamagic options at 1st and one more at 5th, 10th and 15th (HB v0.10.86): only the ones you know show, on the sheet and on your spell cards (R-F50).",
   "manual": "",
+  "confidence": "high"
+ },
+ "class-features/1RSkjktUFE7IGQZD": {
+  "name": "Bravado",
+  "from": "Swashbuckler",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Bravado: Taunt",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "note.attack",
+      "value": "Bravado (Taunt): it takes a rash act, as the Taunt manoeuvre."
+     }
+    ]
+   },
+   {
+    "name": "Bravado: Rattle",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [
+     "shaken"
+    ],
+    "rules": []
+   }
+  ],
+  "summary": "On a failed Will save (Class Save DC, using Charisma): Taunt (a rash act) or Rattle (Shaken until the end of its next turn). Either effect also marks it for Cut Off. HB v0.10.103.",
+  "manual": "Once per round, as a rider; the Taunt's rash act is the GM's.",
+  "confidence": "high"
+ },
+ "class-features/N0eGfLIce4oi1kfV": {
+  "name": "Master Duelist",
+  "from": "Swashbuckler",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Master Duelist: Frightened",
+    "target": "target",
+    "rounds": 2,
+    "statuses": [
+     "frightened"
+    ],
+    "rules": []
+   },
+   {
+    "name": "Master Duelist: Unbalanced",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [
+     "unbalanced"
+    ],
+    "rules": []
+   },
+   {
+    "name": "Master Duelist: Shaken",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [
+     "shaken"
+    ],
+    "rules": []
+   }
+  ],
+  "summary": "On a failed Will save: Frightened of you for 2 rounds and Unbalanced until the end of its next turn; each lower-Level creature that sees it is Shaken. HB v0.10.103.",
+  "manual": "Regain the use if it drops while Frightened of you; once per encounter from 15th.",
+  "confidence": "high"
+ },
+ "class-features/EFjjjmobN4qOURNO": {
+  "name": "Grouping",
+  "from": "Archer",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "note.damage",
+    "value": "Grouping: once per turn, when you hit a creature with a bow attack for the second or third time that turn, add one weapon damage die (not maximised by Perfect Loose).",
+    "weapon": "bow"
+   }
+  ],
+  "summary": "A reminder on bow damage cards. HB v0.10.103 (9th level).",
+  "manual": "Roll the extra weapon die by hand.",
   "confidence": "high"
  }
 }

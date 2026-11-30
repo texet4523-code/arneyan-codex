@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-bowman.svg",
  "system": {
-  "description": "<p>Marksmanship of the open country, the Red Waste, the plains and the Boldock Wall, built around long sightlines.</p><ul><li><strong>Reshapes:</strong> Running Shot.</li><li><strong>Long Sight:</strong> Running Shot's trigger is also met when the target is more than <strong>60ft</strong> away, even if you have not moved.<ul><li>9th level: more than <strong>30ft</strong> away.</li></ul></li><li><strong>Patient Tracker:</strong> <strong>Advantage</strong> on Survival checks to track a wounded creature you've shot.</li></ul>",
+  "description": "<p>Marksmanship of the open country, the Red Waste, the plains and the Boldock Wall, built around long sightlines.</p><ul><li><strong>Reshapes:</strong> Running Shot.</li><li><strong>Long Sight:</strong> your bows' range doubles, you have no <strong>Disadvantage</strong> at long range, and Running Shot works against a creature at any distance.<ul><li>9th level: Longshot works beyond <strong>30ft</strong> instead of <strong>60ft</strong>.</li></ul></li><li><strong>Patient Tracker:</strong> <strong>Advantage</strong> on Survival checks to track a wounded creature you've shot.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -27,7 +27,7 @@
    {
     "name": "Long Sight",
     "level": 1,
-    "description": "<p>Running Shot's trigger is also met when the target is more than <strong>60ft</strong> away, even if you have not moved.</p><p>9th level: more than <strong>30ft</strong> away.</p>",
+    "description": "<p>Your bows' range doubles, you have no <strong>Disadvantage</strong> at long range, and Running Shot works against a creature at any distance.</p><p>9th level: Longshot works beyond <strong>30ft</strong> instead of <strong>60ft</strong>.</p>",
     "uses": {
      "value": 0,
      "max": 0,
@@ -36,11 +36,11 @@
     "save": "",
     "rules": [
      {
-      "key": "adv.attack.first",
-      "value": "1",
-      "when": "against a target more than 60ft away, even without moving (Running Shot)",
+      "key": "note.attack",
+      "value": "Long Sight: your bows' range doubles, no Disadvantage at long range, and Running Shot works against a creature at any distance ({1:Longshot beyond 60ft, 9:Longshot beyond 30ft}).",
+      "when": "",
       "label": "",
-      "weapon": "bow:remind"
+      "weapon": "bow"
      }
     ],
     "toggle": false,

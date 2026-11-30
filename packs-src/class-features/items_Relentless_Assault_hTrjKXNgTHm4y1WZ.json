@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-sparkling-sabre.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Once per round, when you hit a creature you have already hit since the start of your turn, add <strong>1d4</strong> damage.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> When you hit a creature with a melee weapon attack for the second time on your turn, add <strong>1d6</strong> to the damage. When you hit it for the third time, add <strong>2d6</strong>. This isn't a rider, so it adds to a hit that carries one. Off-hand attacks don't count towards it.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -20,17 +20,44 @@
   "save": "",
   "dc": null,
   "damage": "",
-  "level": 6,
+  "level": 9,
   "className": "Swashbuckler",
   "activities": [
    {
-    "name": "Relentless Assault",
+    "name": "Relentless Assault: second hit",
     "kind": "damage",
-    "formula": "1d4",
+    "formula": "1d6",
     "damageType": "",
     "ability": "",
     "save": "",
-    "text": "Once per round, when you hit a creature you have already hit since the start of your turn: +1d4.",
+    "text": "Your second melee weapon hit on the same creature this turn: +1d6. Not a rider, so it adds to a hit that carries one. Off-hand attacks don't count.",
+    "minLevel": 0,
+    "maxLevel": 0,
+    "cost": 0,
+    "per": "",
+    "target": "",
+    "removeConditions": false,
+    "bonus": "",
+    "count": "",
+    "weapons": "",
+    "disadvantage": "",
+    "disUntil": 0,
+    "damageBonus": "",
+    "noStack": "",
+    "targetLevel": "",
+    "reaction": false,
+    "noDamage": false,
+    "effect": "",
+    "spendAny": false
+   },
+   {
+    "name": "Relentless Assault: third hit",
+    "kind": "damage",
+    "formula": "2d6",
+    "damageType": "",
+    "ability": "",
+    "save": "",
+    "text": "Your third melee weapon hit on the same creature this turn: +2d6. Not a rider. Off-hand attacks don't count.",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 0,
@@ -54,8 +81,8 @@
   "rules": [
    {
     "key": "damage",
-    "value": "+1d4",
-    "when": "once per round, when you hit a creature you have already hit since the start of your turn",
+    "value": "+1d6",
+    "when": "your second melee weapon hit on a creature this turn (+2d6 on the third; not off-hand attacks)",
     "label": ""
    }
   ],
@@ -64,7 +91,7 @@
  },
  "effects": [],
  "folder": "izulQ2PeBRinttAY",
- "sort": 7,
+ "sort": 13,
  "ownership": {
   "default": 0
  },

@@ -1,0 +1,55 @@
+{
+ "_id": "PgBJ2Yyie7KxaKf5",
+ "_key": "!items!PgBJ2Yyie7KxaKf5",
+ "name": "Déjà Vu",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-charm.svg",
+ "system": {
+  "description": "<p><strong>Range 100ft</strong>; one creature.</p><ul><li>On a failed save, whatever it does on its next turn it must repeat on the turn after: the same attack against the same creature, the same move in the same direction.</li><li>If it can't repeat an action (a spent spell, a dead target), it acts freely but is <strong>Addled</strong> until its turn ends.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Warlock, Bard</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/d-j-vu"
+  },
+  "level": 1,
+  "className": "",
+  "classes": [
+   "Wizard",
+   "Illusionist",
+   "Warlock",
+   "Bard"
+  ],
+  "school": "Enchantment",
+  "castingTime": "1 action",
+  "range": "Range 100ft",
+  "duration": "",
+  "area": "",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "will",
+  "saveEffect": "Negates",
+  "damage": "",
+  "damageType": "",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "VsAUk70wD0mZrvI4",
+ "sort": 50,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

@@ -303,9 +303,12 @@ for (const d of [...built, ...feats, ...actions]) {
   assert.equal(made.length, 1, "used again while it's on: no second copy");
 }
 
-/* Uses from a formula: Flèche (once per encounter, twice from 15th, HB v0.10.86), and its attack spends one. */
+/* Flèche (HB v0.10.103): once per encounter, its attack spends the use; from 15th once per round (a second button
+   that spends nothing). */
 const fl = dataOf("Flèche", "Swashbuckler");
-assert.equal(fl.uses.formula, "1:1, 15:2");
+assert.equal(fl.uses.formula, "");
+assert.equal(fl.uses.max, 1);
+assert.deepEqual(fl.activities.map(a => [a.name, a.cost, a.minLevel, a.maxLevel]), [["Flèche", 1, 0, 14], ["Flèche (once a round)", 0, 15, 0]]);
 assert.equal(fl.uses.per, "encounter");
 assert.equal(fl.activities[0].cost, 1, "Flèche's attack spends a use");
 const FORMULAS = { "Turn Undead|Cleric": "3 + @wis.mod", 

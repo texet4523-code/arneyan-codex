@@ -1,0 +1,44 @@
+{
+ "_id": "EFjjjmobN4qOURNO",
+ "_key": "!items!EFjjjmobN4qOURNO",
+ "name": "Grouping",
+ "type": "ability",
+ "img": "systems/arneyan/assets/icons/kit-bowman.svg",
+ "system": {
+  "description": "<ul><li><strong>Effect:</strong> Once per turn, when you hit a creature with a bow attack for the second or third time that turn, add one weapon damage die. This isn't a rider. Perfect Loose doesn't maximise it.</li></ul>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/classes/archer"
+  },
+  "kind": "class",
+  "uses": {
+   "value": 0,
+   "max": 0,
+   "per": ""
+  },
+  "save": "",
+  "dc": null,
+  "damage": "",
+  "level": 9,
+  "className": "Archer",
+  "rules": [
+   {
+    "key": "note.damage",
+    "value": "Grouping: once per turn, when you hit a creature with a bow attack for the second or third time that turn, add one weapon damage die (not maximised by Perfect Loose).",
+    "when": "",
+    "label": "",
+    "weapon": "bow"
+   }
+  ],
+  "toggle": false,
+  "active": false
+ },
+ "effects": [],
+ "folder": "94jD7AK3Cd6vcPUH",
+ "sort": 12,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

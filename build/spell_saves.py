@@ -12,7 +12,9 @@ import re
 # Spells whose Save column is "—" in both books, though the text names a save.
 # (Polymorph: the books v0.10.11 print Touch, a touch attack on an unwilling creature. Since HB v0.10.74 an unwilling
 # creature hit by Polymorph or Plane Shift then makes a Will save, Will negates: touch.mjs's TOUCH_THEN_SAVE.)
-SAVE_ADD = {"Forcecage": "ref", "Mislead": "will", "Dispel Magic": "will", "Polymorph": "will", "Plane Shift": "will"}
+SAVE_ADD = {"Forcecage": "ref", "Mislead": "will", "Dispel Magic": "will", "Polymorph": "will", "Plane Shift": "will",
+            # HB v0.10.103: a touch attack, then "A Fortitude save halves the damage" (touch.mjs TOUCH_THEN_SAVE).
+            "Stop Heart": "fort"}
 
 EFFECT = {
     # HB v0.10.77: Book IV's Illusions and disbelief rule (a Will save on touching, being harmed by or studying it).
@@ -77,6 +79,37 @@ EFFECT = {
     "Cure Serious Wounds": "Half damage (Cause Serious Wounds only)",
     "Cure Critical Wounds": "Half damage (Cause Critical Wounds only)",
     "Healing Circle": "Half damage (Harm Circle only)",
+    # HB v0.10.103's new spells.
+    "Bestial Curse": "Unbalanced for 1 round only",
+    "Boil Blood": "Half damage and no Exhaustion",
+    "Cast into Time": "Half damage; it doesn't vanish and isn't Sickened",
+    "Curse of Lost Time": "Weakened and Unbalanced for 1 round only (a construct: half damage)",
+    "Duplicate Foe": "The copy deals half damage and lasts 2 rounds",
+    "Déjà Vu": "Negates",
+    "Fabricated Truth": "Negates (on a natural 20 it knows you tried)",
+    "Gravity Well": "Pulled 5ft instead of 15ft",
+    "Impending Doom": "Only Frightened in round 3, then half damage",
+    "Lightning Lasso": "Half damage and not held",
+    "Living Thunderbolt": "Half damage and not Dazzled",
+    "Necrotize": "Half damage, and the rot lasts 1 round",
+    "Outcast's Curse": "Lasts 10 minutes instead",
+    "Paranoia": "Lasts 1 round",
+    "Phantom Prison": "Ends the spell",
+    "Phantasmal Treasure": "Fascinated until the end of its turn only",
+    "Planar Collision": "Half damage and no push",
+    "Puppet Strings": "Not Slowed or controlled; Unbalanced for 1 round",
+    "Ravenous Darkness": "Negates (the teeth don't latch on)",
+    "Rewrite Memory": "Negates (it notices nothing)",
+    "Seal Fate": "The weakness lasts 1 round only",
+    "Shadow Army": "Half damage and no effect",
+    "Spiritual Epidemic": "The conditions last 1 round only",
+    "Steal Shadow": "Negates the damage; Weakened for 1 round only (a later wring: half damage)",
+    "Stop Heart": "Half damage, and Sickened for 1 round only",
+    "Tear the Veil": "Half damage and half the pull",
+    "Unspeakable Shadow": "Frightened for 1 round only",
+    "Vampiric Maiden": "Half damage and no hold",
+    "Wave of Despair": "Lasts 1 round",
+    "Weight of the World": "Half damage; not Stunned or Dazzled",
 }
 
 _S = r"(?:Will|Reflex|Fortitude)"

@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-bowman.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> On a hit against a creature next to a wall, tree, mast or the ground (if <strong>Prone</strong>), it makes a <strong>Reflex save</strong> against your Class Save DC or is <strong>Restrained</strong> until it spends an action to pull the arrow free.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Once per round, when you hit a creature with a bow attack while it is next to a wall, tree or mast, or is <strong>Prone</strong>, it makes a <strong>Reflex save</strong> against your Class Save DC or is <strong>Restrained</strong> until it spends an action to pull the arrow free. This is a rider.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -20,7 +20,7 @@
   "save": "ref",
   "dc": null,
   "damage": "",
-  "level": 9,
+  "level": 6,
   "className": "Archer",
   "applies": [
    {
@@ -36,7 +36,7 @@
  },
  "effects": [],
  "folder": "94jD7AK3Cd6vcPUH",
- "sort": 11,
+ "sort": 9,
  "ownership": {
   "default": 0
  },

@@ -1,0 +1,54 @@
+{
+ "_id": "3ydelQihFFqrLe7r",
+ "_key": "!items!3ydelQihFFqrLe7r",
+ "name": "Stop Heart",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
+ "system": {
+  "description": "<p><strong>Touch</strong>; one living creature. It takes <strong>10d10</strong> necrotic damage and is <strong>Sickened</strong> for <strong>1 minute</strong>. A <strong>Fortitude save</strong> halves the damage and the sickness lasts <strong>1 round</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Necromancer, Witch</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/stop-heart"
+  },
+  "level": 8,
+  "className": "",
+  "classes": [
+   "Cleric",
+   "Necromancer",
+   "Witch"
+  ],
+  "school": "Necromancy",
+  "castingTime": "1 action",
+  "range": "Touch",
+  "duration": "",
+  "area": "",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "fort",
+  "saveEffect": "Half damage, and Sickened for 1 round only",
+  "damage": "10d10",
+  "damageType": "necrotic",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "8Ed5D8Wy08SRs3fv",
+ "sort": 407,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

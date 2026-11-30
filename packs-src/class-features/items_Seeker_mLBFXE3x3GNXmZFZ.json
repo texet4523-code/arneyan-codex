@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-bowman.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> You add your Wisdom modifier (minimum 0) to bow damage.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> You add your Strength, Intelligence or Wisdom modifier (your choice when you gain this feature, minimum 0) to bow damage.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -22,21 +22,59 @@
   "damage": "",
   "level": 15,
   "className": "Archer",
-  "rules": [
-   {
-    "key": "damage.ranged",
-    "value": "+max(0,@abilities.wis.mod)",
-    "when": "with bows",
-    "label": "",
-    "weapon": "bow"
-   }
-  ],
+  "rules": [],
   "toggle": false,
-  "active": false
+  "active": false,
+  "optionChoice": {
+   "label": "Attribute",
+   "max": "1",
+   "options": [
+    {
+     "name": "Strength",
+     "text": "Add your Strength modifier (minimum 0) to bow damage.",
+     "rules": [
+      {
+       "key": "damage.ranged",
+       "value": "+max(0,@abilities.str.mod)",
+       "when": "with bows",
+       "label": "Seeker",
+       "weapon": "bow"
+      }
+     ]
+    },
+    {
+     "name": "Intelligence",
+     "text": "Add your Intelligence modifier (minimum 0) to bow damage.",
+     "rules": [
+      {
+       "key": "damage.ranged",
+       "value": "+max(0,@abilities.int.mod)",
+       "when": "with bows",
+       "label": "Seeker",
+       "weapon": "bow"
+      }
+     ]
+    },
+    {
+     "name": "Wisdom",
+     "text": "Add your Wisdom modifier (minimum 0) to bow damage.",
+     "rules": [
+      {
+       "key": "damage.ranged",
+       "value": "+max(0,@abilities.wis.mod)",
+       "when": "with bows",
+       "label": "Seeker",
+       "weapon": "bow"
+      }
+     ]
+    }
+   ],
+   "value": []
+  }
  },
  "effects": [],
  "folder": "94jD7AK3Cd6vcPUH",
- "sort": 15,
+ "sort": 16,
  "ownership": {
   "default": 0
  },

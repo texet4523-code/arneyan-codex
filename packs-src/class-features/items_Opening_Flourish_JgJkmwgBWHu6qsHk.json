@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-sparkling-sabre.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Your first hit in each encounter adds your Charisma modifier to damage.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Once per round, when you hit a creature with a melee weapon attack, add your Charisma modifier (minimum 1) to the damage.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -25,8 +25,8 @@
   "rules": [
    {
     "key": "damage",
-    "value": "+@abilities.cha.mod",
-    "when": "on your first hit in each encounter",
+    "value": "+max(1,@abilities.cha.mod)",
+    "when": "once per round, when you hit a creature with a melee weapon attack",
     "label": ""
    }
   ],

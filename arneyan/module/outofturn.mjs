@@ -1,8 +1,8 @@
 /**
  * Out-of-turn prompts (R-F50, K213 and K221). When a character is hit, missed, hurt or charged, or an enemy moves
  * through its reach, a card goes privately to its player with a button for each thing it could use right now:
- * Parry, Riposte, Uncanny Dodge, Misdirect, Deflect, Bone Shield, Heaven's Answer, Hold Ground, Brace and Fire, Knight's
- * Riposte, Primeval Will, Scapegoat and the rest below. Nothing fires by itself: the button uses the feature as its own
+ * Parry, Riposte, Acrobatic Escape, Cut Off, Uncanny Dodge, Misdirect, Deflect, Bone Shield, Heaven's Answer, Hold
+ * Ground, Brace and Fire, Knight's Riposte, Primeval Will, Scapegoat and the rest below. Nothing fires by itself: the button uses the feature as its own
  * sheet button would (its use spent, its roll made). It only takes away the remembering.
  *
  * The active GM's client sees each event once and posts the cards. A world setting turns them off.
@@ -24,8 +24,10 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
  * for an ally ("reach": its own reach; "aura": a Paladin's). `need`: an extra test (below).
  */
 export const PROMPTS = [
-  { item: "Flourish Manoeuvres", act: "Parry", on: "hit", who: "self", melee: true, text: "Parry: a Dexterity check against the attack roll; meet or beat it and the hit is negated." },
+  { item: "Flourish Manoeuvres", act: "Parry", on: "hit", who: "self", melee: true, text: "Parry: a Parry roll (d20 + BtH + Dexterity) against the attack roll; meet or beat it and the attack misses." },
   { item: "Flourish Manoeuvres", act: "Riposte", on: "miss", who: "self", melee: true, need: "inReach", text: "Riposte: one melee attack against it." },
+  { item: "Flourish Manoeuvres", act: "Acrobatic Escape", on: "hit", who: "self", text: "Acrobatic Escape: halve this attack's damage, then move up to 10ft without provoking." },
+  { item: "Flourish Manoeuvres", act: "Cut Off", on: "attack", who: "ally", need: "bravado", text: "Cut Off: it failed its save against your Bravado and attacked an ally within your reach: one melee attack against it." },
   { item: "Uncanny Dodge", act: "Uncanny Dodge", on: "hit", who: "self", text: "Halve the damage (an attacker you can see)." },
   { item: "Glamour", act: "Misdirect", on: "hit", who: "self", need: "glamour", text: "Misdirect (1 Glamour): it makes a Will save; on a failure the hit lands on a double and misses." },
   { item: "Glamour", act: "Misdirect", on: "hit", who: "ally", range: 30, level: ["Illusionist", 5], need: "glamour", text: "Misdirect (1 Glamour, an ally within 30ft): it makes a Will save; on a failure the hit lands on a double and misses." },
@@ -143,6 +145,13 @@ export const TESTS = {
   // A creature under your Hex somewhere on the map.
   hexed: actor => sceneTokens(sceneOf(actor)).some(t => [...(t.actor.effects ?? [])].some(e => !e.disabled && /hex/i.test(e.name ?? "") && String(e.origin ?? "").startsWith(`${actor.uuid}.`))),
   challenger: (actor, ev) => !!ev.attacker && markedBy(ev.attacker, actor, "Challenged"),
+  // Cut Off (Swashbuckler, HB v0.10.103): the attacker carries your Bravado's Taunt or Rattle.
+  // It must be within your reach (the ally needn't be).
+  bravado: (actor, ev) => {
+    if (!ev.attacker || !["Bravado: Taunt", "Bravado: Rattle"].some(n => markedBy(ev.attacker, actor, n))) return false;
+    const scene = sceneOf(actor), me = tokenIn(scene, actor), them = tokenIn(scene, ev.attacker);
+    return !me || !them || feetBetween(me, them) <= reachFeet(actor);
+  },
   raging: actor => features(actor).some(i => i.system?.toggle && i.system.active && /^rage$/i.test(i.name))
 };
 

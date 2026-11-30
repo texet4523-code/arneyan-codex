@@ -1,0 +1,53 @@
+{
+ "_id": "If0QiopggdfORC2p",
+ "_key": "!items!If0QiopggdfORC2p",
+ "name": "Time Beacon",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-transform.svg",
+ "system": {
+  "description": "<p><strong>Self</strong>; until the end of your turn.</p><ul><li>At the end of this turn you can rewind it to just after you cast the spell, undoing everything you did since.</li><li>A curse or other harmful magic that struck you during that turn can stop the rewind: the GM makes a dispel check for each.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/time-beacon"
+  },
+  "level": 7,
+  "className": "",
+  "classes": [
+   "Wizard",
+   "Sorcerer"
+  ],
+  "school": "Transmutation",
+  "castingTime": "1 action",
+  "range": "Self",
+  "duration": "",
+  "area": "",
+  "components": "V",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "",
+  "saveEffect": "",
+  "damage": "",
+  "damageType": "",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "Omw1ZY3EWjgKvwBc",
+ "sort": 378,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

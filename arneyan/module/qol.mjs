@@ -238,11 +238,11 @@ export async function turnReminder(combat, c = combat.combatant) {
   const regen = secondTurn || (rf?.regen && autoRegen()) ? null
     : actor.items.find(i => /regenerat/i.test(i.name) && !/^skilled regeneration$/i.test(i.name));
   if (regen) lines.push(`${regen.name}: ${String(regen.system.description ?? "").replace(/<[^>]+>/g, "").slice(0, 160)}`);
-  const ongoing = [...(actor.statuses ?? [])].filter(id => (secondTurn ? ["poisoned", "confused"] : ["burning", "poisoned", "confused"]).includes(id));
+  const ongoing = [...(actor.statuses ?? [])].filter(id => (secondTurn ? ["poisoned", "confused", "bleeding"] : ["burning", "bleeding", "poisoned", "confused"]).includes(id));
   for (const id of ongoing) {
     // A solo's second turn: no poison damage (once a round), but its end-of-turn save still comes.
     const d = secondTurn ? null : turnDamageFor(actor, id);
-    lines.push(`${({ burning: `${d?.label ?? "Burning"}: ${d?.formula ?? "1d6"} fire (card above)`, poisoned: d ? `${d.label}: ${d.formula} poison (card above), then a Fortitude save at the end of the turn` : "Poisoned: a Fortitude save at the end of the turn", confused: "Confused: roll 1d10 for what it does" })[id]}.`);
+    lines.push(`${({ burning: `${d?.label ?? "Burning"}: ${d?.formula ?? "1d6"} fire (card above)`, poisoned: d ? `${d.label}: ${d.formula} poison (card above), then a Fortitude save at the end of the turn` : "Poisoned: a Fortitude save at the end of the turn", confused: "Confused: roll 1d10 for what it does", bleeding: d ? `${d.label}: ${d.formula} (card above), then a Fortitude save at the end of the turn` : "Bleeding: a Fortitude save at the end of the turn" })[id]}.`);
   }
   if (actor.system.attributes?.stable === false && actor.system.attributes?.state === "dying") lines.push("Dying: loses 1 HP (card above).");
   if (!lines.length) return;

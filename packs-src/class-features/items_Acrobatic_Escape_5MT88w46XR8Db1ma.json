@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-sparkling-sabre.svg",
  "system": {
-  "description": "<p>when an attack hits you, halve its damage and move up to <strong>10ft</strong> without provoking Attacks of Opportunity.</p>",
+  "description": "<ul><li><strong>Effect:</strong> You learn a new Flourish Manoeuvre, Acrobatic Escape: when an attack hits you, halve its damage, then move up to <strong>10ft</strong> without provoking Attacks of Opportunity.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -20,12 +20,12 @@
   "save": "",
   "dc": null,
   "damage": "",
-  "level": 9,
+  "level": 6,
   "className": "Swashbuckler"
  },
  "effects": [],
  "folder": "izulQ2PeBRinttAY",
- "sort": 11,
+ "sort": 9,
  "ownership": {
   "default": 0
  },

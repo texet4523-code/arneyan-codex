@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-sparkling-sabre.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> You may perform two Flourish Manoeuvres each round instead of one, both out of turn.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> You can perform two Flourish Manoeuvres each round instead of one. Panache still buys one more.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -25,7 +25,7 @@
  },
  "effects": [],
  "folder": "izulQ2PeBRinttAY",
- "sort": 16,
+ "sort": 19,
  "ownership": {
   "default": 0
  },

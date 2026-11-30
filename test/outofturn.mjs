@@ -10,10 +10,11 @@ const names = list => list.map(o => o.act?.name ?? o.item.name).sort();
 
 /* A Swashbuckler: Parry when hit in melee, Riposte when missed in melee (within reach), neither at range. */
 const swash = actor(cls("Swashbuckler", 3), feat("Flourish Manoeuvres", [{ name: "Parry", cost: 0 }, { name: "Riposte", cost: 0 }, { name: "Acrobatic Escape", cost: 0 }]));
-assert.deepEqual(names(O.optionsFor(swash, { on: "hit", self: true, melee: true }, O.TESTS)), ["Parry"]);
+// HB v0.10.103: Acrobatic Escape answers any hit (the sheet hides it below 6th).
+assert.deepEqual(names(O.optionsFor(swash, { on: "hit", self: true, melee: true }, O.TESTS)), ["Acrobatic Escape", "Parry"]);
 assert.deepEqual(names(O.optionsFor(swash, { on: "miss", self: true, melee: true, attackerFeet: 5 }, O.TESTS)), ["Riposte"]);
 assert.deepEqual(names(O.optionsFor(swash, { on: "miss", self: true, melee: true, attackerFeet: 15 }, O.TESTS)), [], "out of reach");
-assert.deepEqual(names(O.optionsFor(swash, { on: "hit", self: true, melee: false }, O.TESTS)), [], "a ranged hit can't be Parried");
+assert.deepEqual(names(O.optionsFor(swash, { on: "hit", self: true, melee: false }, O.TESTS)), ["Acrobatic Escape"], "a ranged hit can't be Parried");
 
 /* A Rogue's Uncanny Dodge on any hit; not for an ally's. */
 const rogue = actor(cls("Rogue", 6), feat("Uncanny Dodge", [{ name: "Uncanny Dodge", cost: 0, per: "round" }]));

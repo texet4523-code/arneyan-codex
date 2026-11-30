@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-bowman.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> You know two special arrow types from the list below, chosen at character creation, and learn one more at 3rd, 6th and 9th level and two more at 15th, from the tiers your level allows.</li><li>Each day you can craft special arrows up to your daily pool, Dexterity modifier + Archer level (minimum 1), if you have the materials.</li><li>Unused arrows keep from day to day.</li><li><strong>Carry limit:</strong> You can never carry more crafted arrows than your daily pool. Once you hold that many, you can't craft more until you use some.</li><li><strong>Pool cost:</strong> a 1st-tier arrow uses 1 of your pool, a 9th-tier arrow 2 and a 15th-tier arrow 3. You can loose only one special arrow each round (one arrow of a Twin Nock).</li><li><strong>Fire Arrow:</strong> +<strong>1d6</strong> fire damage on hit (+<strong>2d6</strong> from 9th level, +<strong>3d6</strong> from 15th); can ignite flammable material</li><li><strong>Whistling Arrow:</strong> deals no damage, but is audible up to <strong>500ft</strong> and can be used as a signal; a creature unfamiliar with the sound makes a <strong>Will save</strong> against your Class Save DC or is Shaken for <strong>1 round</strong></li><li><strong>Rope Arrow:</strong> trails a thin line up to <strong>60ft</strong>, anchors on a solid hit; can be climbed</li><li><strong>Broadhead Arrow:</strong> has the Armour Piercing trait, no other bonus</li><li><strong>From 9th level, Smoke Arrow:</strong> where it lands, a <strong>15ft radius</strong> is heavily obscured until the end of your next turn</li><li><strong>From 9th level, Net Arrow:</strong> on a hit, a Large or smaller target makes a <strong>Reflex save</strong> against your Class Save DC or is <strong>Restrained</strong> until it spends an action to break free</li><li><strong>From 15th level, Exploding Arrow:</strong> on a hit, or at a point within range, it bursts: each creature within <strong>10ft</strong> makes a <strong>Reflex save</strong> against your Class Save DC, taking <strong>4d6</strong> thunder damage, or half on a success</li><li><strong>From 15th level, Lightning Arrow:</strong> on a hit, +<strong>6d6</strong> lightning damage to the target</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> You know two special arrow types from the Arrows table below, chosen at character creation, and learn one more at 3rd, 6th and 9th level and two more at 15th, from the tiers your level allows.</li><li>Your daily pool is your Archer level plus your Dexterity modifier (minimum 1).</li><li>During your daily preparation, you craft special arrows up to your daily pool from scavenged or carried materials, at no cost.</li><li>Where there is nothing to work with (open desert, a bare dungeon), materials cost 1 sp an arrow.</li><li>Unused arrows keep from day to day.</li><li><strong>Carry limit:</strong> You can never carry more crafted arrows than your daily pool. Once you hold that many, you can't craft more until you use some.</li><li><strong>Pool cost:</strong> a 1st-tier arrow uses 1 of your pool, a 9th-tier arrow 2 and a 15th-tier arrow 3. You can loose only one special arrow each round (one arrow of a Twin Nock).</li></ul><p><em>Arrows</em></p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -18,7 +18,7 @@
    "per": "day",
    "formula": "max(1, @dex.mod + @cl)"
   },
-  "save": "will",
+  "save": "",
   "dc": null,
   "damage": "",
   "level": 1,
@@ -31,7 +31,7 @@
     "damageType": "fire",
     "ability": "",
     "save": "",
-    "text": "The arrow deals an extra {1:1d6, 9:2d6, 15:3d6} fire damage on a hit and can ignite flammable material. (Special arrows a day: Dexterity modifier + Archer level, minimum 1. A 9th-tier arrow uses 2 of the pool and a 15th-tier arrow 3; only one special arrow a round.)",
+    "text": "The arrow deals an extra {1:1d6, 9:2d6, 15:3d6} fire damage on a hit and can ignite flammable material. (Daily pool: Archer level + Dexterity modifier, minimum 1. A 9th-tier arrow uses 2 of the pool and a 15th-tier arrow 3; only one special arrow a round.)",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 1,
@@ -139,7 +139,7 @@
     "damageType": "",
     "ability": "",
     "save": "",
-    "text": "Where it lands, a 15ft radius is heavily obscured until the end of your next turn. (9th tier: uses 2 of your pool.)",
+    "text": "Where it lands, a 15ft radius is heavily obscured until the end of the encounter. (9th tier: uses 2 of your pool.)",
     "minLevel": 9,
     "maxLevel": 0,
     "cost": 2,
@@ -165,7 +165,7 @@
     "formula": "",
     "damageType": "",
     "ability": "",
-    "save": "reflex",
+    "save": "ref",
     "text": "On a hit, a Large or smaller target makes a Reflex save against your Class Save DC or is Restrained until it spends an action to break free. (9th tier: uses 2 of your pool.)",
     "minLevel": 9,
     "maxLevel": 0,
@@ -192,7 +192,7 @@
     "formula": "",
     "damageType": "",
     "ability": "",
-    "save": "reflex",
+    "save": "ref",
     "text": "On a hit, or at a point within range, it bursts: each creature within 10ft makes a Reflex save against your Class Save DC, taking 4d6 thunder damage, or half on a success. (15th tier: uses 3 of your pool.)",
     "minLevel": 15,
     "maxLevel": 0,
@@ -270,7 +270,7 @@
     },
     {
      "name": "Smoke Arrow",
-     "text": "9th tier (2 of the pool): where it lands, a 15ft radius is heavily obscured until the end of your next turn.",
+     "text": "9th tier (2 of the pool): where it lands, a 15ft radius is heavily obscured until the end of the encounter.",
      "rules": []
     },
     {

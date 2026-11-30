@@ -1,0 +1,54 @@
+{
+ "_id": "T8nDrjmKAphjRd4m",
+ "_key": "!items!T8nDrjmKAphjRd4m",
+ "name": "Planar Collision",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
+ "system": {
+  "description": "<p><strong>Range 300ft</strong>; a <strong>60ft</strong>-radius burst.</p><ul><li>You smash a piece of an elemental plane into this one.</li><li>Each creature takes <strong>8d6</strong> force damage plus <strong>8d6</strong> of the plane's kind: air acid, earth bludgeoning, fire fire, water cold.</li><li>On a failed <strong>Reflex save</strong> it is also hurled <strong>25ft</strong> from the centre, taking <strong>1d6</strong> for every <strong>10ft</strong> it couldn't travel because a wall stopped it.</li><li>A success halves the damage and there is no push.</li><li>The area stays wrecked for a year and a day: difficult terrain, and <strong>2d6</strong> of the plane's damage to anything that ends its turn there, until it is dispelled.</li></ul><p class=\"arn-note\"><strong>8d6</strong> force plus <strong>8d6</strong> of the plane's kind: air acid, earth bludgeoning, fire fire, water cold.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer, Druid</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/planar-collision"
+  },
+  "level": 9,
+  "className": "",
+  "classes": [
+   "Wizard",
+   "Sorcerer",
+   "Druid"
+  ],
+  "school": "Evocation",
+  "castingTime": "1 action",
+  "range": "Range 300ft",
+  "duration": "",
+  "area": "60ft radius",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "ref",
+  "saveEffect": "Half damage and no push",
+  "damage": "8d6 + 8d6",
+  "damageType": "",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "circle",
+   "size": 60,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "DZhLUyqqvQ2IZkrt",
+ "sort": 432,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

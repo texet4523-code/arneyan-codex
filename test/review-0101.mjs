@@ -325,7 +325,7 @@ const M = await import("../arneyan/module/migrate.mjs");
   batches.length = 0; batches.push([...new Map(all.map(u => [u._id, u])).values()].filter(u => changed.has(u._id)));
   assert.ok(!changed.has(homebrew.id) && !changed.has(keptWoi.id), "homebrew and Keep my edits: untouched");
   assert.ok(!changed.has(cls[0].id), "classes are left alone");
-  assert.equal(oldFleche.system.uses.formula, "1:1, 15:2", "Flèche's uses formula (HB v0.10.86: twice from 15th)");
+  assert.equal(oldFleche.system.uses.formula, "", "Flèche's uses (HB v0.10.103: once per encounter; once a round from 15th is its own button)");
   assert.equal(oldFleche.system.activities[0].cost, 1, "its attack now spends a use");
   assert.equal(oldFleche.system.uses.value, 1, "uses left kept (1, within the new maximum)");
   assert.equal(oldFleche.system.description, "<p>My notes</p>", "description kept");

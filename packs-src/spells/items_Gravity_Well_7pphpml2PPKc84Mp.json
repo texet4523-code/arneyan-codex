@@ -1,0 +1,54 @@
+{
+ "_id": "7pphpml2PPKc84Mp",
+ "_key": "!items!7pphpml2PPKc84Mp",
+ "name": "Gravity Well",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-transform.svg",
+ "system": {
+  "description": "<p><strong>Range 120ft</strong>; a <strong>30ft</strong>-radius burst. Every creature and loose object in it is pulled towards the centre: <strong>15ft</strong> on a failed save, <strong>5ft</strong> on a success. Creatures nearer the centre move first.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Sorcerer</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/gravity-well"
+  },
+  "level": 3,
+  "className": "",
+  "classes": [
+   "Wizard",
+   "Warlock",
+   "Sorcerer"
+  ],
+  "school": "Transmutation",
+  "castingTime": "1 action",
+  "range": "Range 120ft",
+  "duration": "",
+  "area": "30ft radius",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "ref",
+  "saveEffect": "Pulled 5ft instead of 15ft",
+  "damage": "",
+  "damageType": "",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "circle",
+   "size": 30,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "TosiXyO7gR9by0QD",
+ "sort": 169,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

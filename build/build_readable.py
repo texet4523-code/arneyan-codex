@@ -19,7 +19,8 @@ LONG_BOLD = 90
 
 ABBREV = {"e.g", "i.e", "vs", "etc", "p", "pp", "approx", "st", "mr", "mrs", "dr", "cf", "lvl", "cl", "hd"}
 CONDITIONS = ["Blinded", "Charmed", "Deafened", "Frightened", "Grappled", "Incapacitated", "Invisible", "Paralysed", "Petrified",
-              "Poisoned", "Prone", "Restrained", "Stunned", "Unconscious", "Exhausted", "Confused", "Slowed", "Dazed", "Sickened", "Fatigued"]
+              "Poisoned", "Prone", "Restrained", "Stunned", "Unconscious", "Exhausted", "Confused", "Slowed", "Dazed", "Sickened", "Fatigued",
+              "Unbalanced", "Dazzled", "Addled", "Fascinated", "Bleeding"]
 NUM = r"(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)"
 KEY_TERMS = re.compile("|".join([
     r"\b\d*d\d+(?:\s*[+−-]\s*\d+)?(?:\s*(?:per|/)\s*level)?\b",          # 2d6, 1d6 per level

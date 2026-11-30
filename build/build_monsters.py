@@ -24,7 +24,9 @@ DAMAGE = ["slashing", "piercing", "bludgeoning", "fire", "cold", "lightning", "t
 CONDITIONS = {"Blinded": "blinded", "Burning": "burning", "Charmed": "charmed", "Deafened": "deafened", "Dominated": "dominated",
               "Frightened": "frightened", "Terrified": "terrified", "Incapacitated": "incapacitated", "Invisible": "invisible", "Paralysed": "paralysed",
               "Petrified": "petrified", "Poisoned": "poisoned", "Prone": "prone", "Restrained": "restrained", "Stunned": "stunned",
-              "Unconscious": "unconscious", "Sickened": "poisoned"}
+              "Unconscious": "unconscious", "Sickened": "poisoned",
+              # HB v0.10.103's new conditions.
+              "Unbalanced": "unbalanced", "Dazed": "dazed", "Dazzled": "dazzled", "Addled": "addled", "Fascinated": "fascinated", "Bleeding": "bleeding"}
 CONDITION_IMMUNE = {"charm": "charmed", "fear": "frightened", "frighten": "frightened", "unconscious": "unconscious", "paralyse": "paralysed", "paralysis": "paralysed", "poisoned": "poisoned",
                     "petrif": "petrified", "stun": "stunned", "blind": "blinded", "deafen": "deafened", "prone": "prone"}
 SAVE = {"fortitude": "fort", "reflex": "ref", "will": "will"}

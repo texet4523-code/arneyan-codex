@@ -1,0 +1,53 @@
+{
+ "_id": "ew3nV4J8535nU87U",
+ "_key": "!items!ew3nV4J8535nU87U",
+ "name": "Fated Confrontation",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-third-eye.svg",
+ "system": {
+  "description": "<p><strong>Range 120ft</strong>; you or a willing ally, and one enemy; <strong>1 minute</strong>.</p><ul><li>The ally can teleport to within <strong>30ft</strong> of the enemy.</li><li>For <strong>1 round</strong> nothing but each other can affect either of them: no help, no spells, no hazards (effects already on them carry on).</li><li>For the minute, once on each of its turns, each of them can roll with <strong>Advantage</strong> against the other, or give the other <strong>Disadvantage</strong> on a save against its own effect.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Wizard</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/fated-confrontation"
+  },
+  "level": 9,
+  "className": "",
+  "classes": [
+   "Cleric",
+   "Wizard"
+  ],
+  "school": "Divination",
+  "castingTime": "1 action",
+  "range": "Range 120ft",
+  "duration": "",
+  "area": "",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "",
+  "saveEffect": "",
+  "damage": "",
+  "damageType": "",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "DZhLUyqqvQ2IZkrt",
+ "sort": 423,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

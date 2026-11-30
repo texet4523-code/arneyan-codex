@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-transform.svg",
  "system": {
-  "description": "<p><strong>Range 120ft</strong>; one creature; <strong>10 minutes</strong>. You whisper a message that only the target hears, and it can whisper a reply you alone hear. Blocked by <strong>1ft</strong> of stone, 1 inch of metal, or a silence effect.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Warlock, Bard, Sorcerer</p>",
+  "description": "<p><strong>Range 120ft</strong>; one creature; <strong>10 minutes</strong>.</p><ul><li>You whisper a message that only the target hears, and it can whisper a reply you alone hear.</li><li>Blocked by <strong>1ft</strong> of stone, 1 inch of metal, or a silence effect.</li><li><strong>Higher levels:</strong> 5th: range <strong>240ft</strong>. 11th: it passes through stone and metal. 17th: range <strong>1 mile</strong>, to a creature you know.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Warlock, Bard, Sorcerer</p>",
   "source": {
    "book": "phb",
    "page": 0,

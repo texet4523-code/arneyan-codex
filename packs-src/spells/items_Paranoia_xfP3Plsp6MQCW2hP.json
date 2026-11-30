@@ -1,0 +1,55 @@
+{
+ "_id": "xfP3Plsp6MQCW2hP",
+ "_key": "!items!xfP3Plsp6MQCW2hP",
+ "name": "Paranoia",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-charm.svg",
+ "system": {
+  "description": "<p><strong>Range 30ft</strong>; one creature; <strong>1 minute</strong>.</p><ul><li>On a failed save it sees every creature as a threat, allies included.</li><li>It treats no one as an ally, though it still goes for whoever is hurting it first.</li><li>On a success this lasts <strong>1 round</strong>.</li><li>From 11th level you can target up to five creatures.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Warlock, Bard</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/paranoia"
+  },
+  "level": 2,
+  "className": "",
+  "classes": [
+   "Wizard",
+   "Illusionist",
+   "Warlock",
+   "Bard"
+  ],
+  "school": "Enchantment",
+  "castingTime": "1 action",
+  "range": "Range 30ft",
+  "duration": "",
+  "area": "",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "will",
+  "saveEffect": "Lasts 1 round",
+  "damage": "",
+  "damageType": "",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "r3QkMiGjdblPLlGw",
+ "sort": 130,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

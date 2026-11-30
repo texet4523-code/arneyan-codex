@@ -1,0 +1,33 @@
+{
+ "_id": "7zjYiuKktakfOdzp",
+ "_key": "!items!7zjYiuKktakfOdzp",
+ "name": "Cut Off",
+ "type": "ability",
+ "img": "systems/arneyan/assets/icons/kit-sparkling-sabre.svg",
+ "system": {
+  "description": "<ul><li><strong>Effect:</strong> You learn a new Flourish Manoeuvre, Cut Off: when a creature within your reach that failed its save against your Bravado since the start of your last turn attacks one of your allies, make one melee weapon attack against it.</li></ul>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/classes/swashbuckler"
+  },
+  "kind": "class",
+  "uses": {
+   "value": 0,
+   "max": 0,
+   "per": ""
+  },
+  "save": "",
+  "dc": null,
+  "damage": "",
+  "level": 11,
+  "className": "Swashbuckler"
+ },
+ "effects": [],
+ "folder": "izulQ2PeBRinttAY",
+ "sort": 16,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

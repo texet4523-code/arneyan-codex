@@ -1,0 +1,53 @@
+{
+ "_id": "1GkMi5hScXuq65y8",
+ "_key": "!items!1GkMi5hScXuq65y8",
+ "name": "Bilocation",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-transform.svg",
+ "system": {
+  "description": "<p><strong>Self</strong>; <strong>10 minutes</strong>.</p><ul><li>You are in two places at once.: Each time you act, you choose which of you does it, and both of you can move; You share HP and conditions, and an area that covers both of you hits you only once.</li><li>When it ends, or when you end it, you choose which of you stays.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/bilocation"
+  },
+  "level": 9,
+  "className": "",
+  "classes": [
+   "Wizard",
+   "Sorcerer"
+  ],
+  "school": "Transmutation",
+  "castingTime": "1 action",
+  "range": "Self",
+  "duration": "",
+  "area": "",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "",
+  "saveEffect": "",
+  "damage": "",
+  "damageType": "",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "DZhLUyqqvQ2IZkrt",
+ "sort": 418,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

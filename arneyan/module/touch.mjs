@@ -17,6 +17,8 @@ export const TOUCH_ATTACK = new Set([
   "Harm", "Touch of Fatigue", "Death Knell", "Polymorph", "Plane Shift", "Temporal Stasis", "Imprisonment",
   // "As Bestow Curse" (Necromancer class-only spell, Handbook v0.10.11).
   "Bestow Curse (Greater)",
+  // HB v0.10.103's new touch spells; Doom Mark's is a ranged touch attack.
+  "Flense", "Stop Heart", "Doom Mark",
   // Reversible: the touch attack is for the reversed form (or, for the cures, an undead).
   "Cure Light Wounds", "Cure Serious Wounds", "Cure Critical Wounds", "Heal", "Remove Curse", "Remove Disease",
   "Remove Blindness or Deafness", "Enhance Attribute", "Restoration"
@@ -30,7 +32,10 @@ export const REVERSED_ONLY = new Set(["Heal", "Remove Curse", "Remove Disease", 
 
 /** A creature hit by one of these then makes a save as well: Polymorph and Plane Shift (HB v0.10.74, Will negates, an
  * unwilling creature), Ghoul Touch (Fortitude negates) and Contagion (the disease's own save against your spell DC). */
-export const TOUCH_THEN_SAVE = new Set(["Polymorph", "Plane Shift", "Ghoul Touch", "Contagion"]);
+export const TOUCH_THEN_SAVE = new Set(["Polymorph", "Plane Shift", "Ghoul Touch", "Contagion", "Stop Heart"]);
+
+/** Ranged touch attacks (HB v0.10.103: Doom Mark): the attack takes ranged modifiers, not melee ones. */
+export const RANGED_TOUCH = new Set(["Doom Mark"]);
 
 /** The save a touch-then-save spell asks for: "its Will save", or the disease's for Contagion. */
 export function thenSaveName(item, saveTypes = {}) {
@@ -52,6 +57,7 @@ export function touchLabel(item) {
   if (CURES.has(n)) return "Touch attack: an undead, or cast reversed";
   if (REVERSED_ONLY.has(n)) return "Touch attack (cast reversed)";
   if (n === "Polymorph" || n === "Plane Shift") return "Touch attack (an unwilling creature)";
+  if (RANGED_TOUCH.has(n)) return "Ranged touch attack";
   return "Touch attack";
 }
 
@@ -59,7 +65,7 @@ export function touchLabel(item) {
 export function touchParts(actor, item) {
   if (!actor) return [];
   // Bless, a curse on attacks and the like count, as on any melee attack.
-  const rules = actor.system?.mods?.parts?.("attack", "attack.melee") ?? [];
+  const rules = actor.system?.mods?.parts?.("attack", RANGED_TOUCH.has(String(item?.name ?? "").trim()) ? "attack.ranged" : "attack.melee") ?? [];
   if (actor.type !== "character") return [{ label: "Attack", value: Number(actor.system?.attributes?.attack ?? actor.system?.bth ?? 0) || 0 }, ...rules];
   const c = item?.caster ?? null;
   const parts = [{ label: "BtH", value: Number(actor.system?.bth ?? 0) || 0 }, ...rules];

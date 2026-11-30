@@ -1,7 +1,8 @@
 /**
  * Turn checks (R-F50, K213 and K221: what Foundry can take off the player). Foundry sees token movement and attacks
  * each turn, so the attack card says when a feature that hangs on them applies, instead of the player remembering:
- *   Running Shot      moved 10ft this turn before the bow attack (any distance from 10th, Never Still)
+ *   Running Shot      moved 10ft this turn before the bow attack, at a creature within 30ft (any move from 10th,
+ *                     Never Still); Longshot: more than 60ft away, moved or not
  *   Dead Eye          has not moved this turn (Gunslinger)
  *   Dead Aim          neither moved nor attacked on its last turn (first shot this turn)
  *   Duel's Rhythm     exactly one enemy within reach
@@ -202,11 +203,20 @@ export async function turnHints(actor, item, targets, { opposite = () => false }
   const t = targets.length === 1 ? targets[0] : null;
   const them = t?.token?.object ?? t?.token ?? null;
 
-  // Running Shot (Archer): moved 10ft this turn before the first bow attack (from 10th, Never Still: any distance).
+  // Running Shot (Archer): moved 10ft this turn before the first bow attack (from 10th, Never Still: any distance), at a
+  // creature within 30ft (HB v0.10.103; the Longsight kit's Long Sight: at any distance). Longshot (6th): Running
+  // Shot's Advantage on the first bow attack each turn at a creature more than 60ft away (Long Sight 9th: 30ft),
+  // moved or not.
   if (has(actor, "Running Shot") && info?.mine && weaponMatches({ weapon: "bow" }, item)) {
     const need = has(actor, "Never Still") ? 1 : 10;
+    const anyRange = has(actor, "Long Sight");
+    const feet = me && them && globalThis.canvas?.scene ? feetBetween(me.document, them.document) : null;
+    const longAt = anyRange && levelIn(actor, "Archer") >= 9 ? 30 : 60;
+    const longshot = has(actor, "Longshot") && feet !== null && feet > longAt;
     if (info.attacked) out.notes.push("Running Shot: only your first bow attack each turn; you have already attacked this turn, so if that was a bow attack it doesn't apply.");
-    else if (info.moved >= need) out.maybe.push([1, `Running Shot (you moved ${info.moved}ft this turn)`]);
+    else if (longshot) out.maybe.push([1, `Longshot (${feet}ft away, more than ${longAt}ft)`]);
+    else if (info.moved >= need && !anyRange && feet !== null && feet > 30) out.notes.push(`Running Shot: no Advantage: the target is ${feet}ft away, and it needs a creature within 30ft.`);
+    else if (info.moved >= need) out.maybe.push([1, `Running Shot (you moved ${info.moved}ft this turn${anyRange ? "" : "; a creature within 30ft"})`]);
     else out.notes.push(`Running Shot: no Advantage yet: you have moved ${info.moved}ft this turn${need > 1 ? ", and it needs 10ft" : ""}.`);
   }
   // Dead Eye and Dead Aim (Gunslinger): ranged attacks on your own turn.

@@ -783,7 +783,7 @@ async function onTurnChange(combat, changed, options = {}) {
     ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor }),
       content: `<div class="arn-card"><header class="arn-card-title">${esc(actor.name)}: ${esc(d.label)}</header>
-        <button type="button" class="arn-inline arn-inline-damage" data-formula="${d.formula}" data-type="${d.type}"><i class="fa-solid fa-${d.type === "poison" ? "skull-crossbones" : "fire"}"></i> ${d.formula} ${d.type} damage</button>${d.note ? `<p class="arn-card-meta">${esc(d.note)}</p>` : ""}</div>`
+        <button type="button" class="arn-inline arn-inline-damage" data-formula="${d.formula}" data-type="${d.type}"><i class="fa-solid fa-${d.type === "poison" ? "skull-crossbones" : d.type === "fire" ? "fire" : "droplet"}"></i> ${d.formula}${d.type ? ` ${d.type}` : ""} damage</button>${d.note ? `<p class="arn-card-meta">${esc(d.note)}</p>` : ""}</div>`
     });
   }
   // The reminder card comes last, after the expired effects are gone and the bleeding and burning cards.

@@ -27,8 +27,9 @@ assert.ok(ws.system.optionChoice.options.find(o => o.name === "Bind").text.inclu
 assert.ok(cf.find(i => i.name === "Weapon Training").system.description.includes("Shield Guard"));
 // K133.
 const tn = cf.find(i => i.name === "Twin Nock").system.activities;
-assert.deepEqual(tn.map(a => a.name), ["Twin Nock", "Twin Nock (not moved this turn)"]);
-assert.ok(!tn[1].disadvantage && tn[0].disadvantage === "rest");
+// HB v0.10.103: the second arrow has Disadvantage until 10th, moved or not (the stood-still button is gone).
+assert.deepEqual(tn.map(a => a.name), ["Twin Nock"]);
+assert.ok(tn[0].disadvantage === "rest" && tn[0].disUntil === 10);
 assert.ok(!cf.some(i => i.name === "Open Vein"), "HB v0.10.86: Open Vein (24th) is gone");
 assert.ok(!cf.some(i => i.name === "Marked for Death (Improved)"));
 assert.ok(/\["Quick Reflexes \(Improved\)", "Marked for Death \(Improved\)"\], "Open Vein"/.test(src("module/migrate.mjs")), "characters' copies are renamed");

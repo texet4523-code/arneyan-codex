@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-domino-mask.svg",
  "system": {
-  "description": "<p><strong>Range and duration as the spell copied</strong>.</p><ul><li>Weave shadow into a copy of one Evocation or Conjuration spell you have <strong>seen cast within the last minute</strong>, by anyone, of a level no higher than the highest spell level you can cast.</li><li>It has the copied spell's full effect, but every save it calls for is a <strong>Will save</strong>; a creature that succeeds sees the shadow for what it is, takes half damage and ignores the spell's other effects.</li><li>A copied spell that calls for no save gives each creature it affects one <strong>Will save</strong> to halve its damage.</li><li>A shadow creature's or object's attacks count as the spell's.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Bard</p>",
+  "description": "<p><strong>1. Choose a spell:</strong> when you cast Shadow Magic, name any one spell of 4th level or lower from any class's list.</p><ul><li>You don't need to know it or have it prepared.</li><li>You can't name a spell that heals, restores or brings back the dead, a ritual, or a spell with a costly material component.<br/> <strong>2. It becomes that spell:</strong> for this casting, Shadow Magic is the named spell made of shadow.</li><li>It has that spell's range, area, targets, damage, duration and concentration, and anything that scales with level uses your caster level.<br/> <strong>3. Saves become Will saves:</strong> every save the named spell calls for is a <strong>Will save</strong> against your spell DC.</li><li>On a failure, the spell works on that creature in full.</li><li>On a success, the creature sees the shadow for what it is: it takes half damage and ignores the spell's other effects.<br/> <strong>4. Spells with no save:</strong> if the named spell calls for no save, each creature it affects makes one <strong>Will save</strong> the first time it is affected, with the same results.<br/> <strong>5. Willing creatures:</strong> don't save; the spell simply works on them.<br/> <strong>6. Shadow creatures and objects:</strong> anything the spell creates uses the named spell's numbers.</li><li>Its attacks and effects count as Shadow Magic, so a creature that saw through the spell takes half damage from them and ignores their other effects.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Bard</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -20,7 +20,7 @@
   ],
   "school": "Illusion",
   "castingTime": "1 action",
-  "range": "Range and duration as the spell copied",
+  "range": "",
   "duration": "",
   "area": "",
   "components": "V, S",
@@ -46,7 +46,7 @@
  },
  "effects": [],
  "folder": "ou2DIMq26iUx90nk",
- "sort": 269,
+ "sort": 295,
  "ownership": {
   "default": 0
  },

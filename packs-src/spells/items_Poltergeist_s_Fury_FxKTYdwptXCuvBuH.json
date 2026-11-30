@@ -1,0 +1,54 @@
+{
+ "_id": "FxKTYdwptXCuvBuH",
+ "_key": "!items!FxKTYdwptXCuvBuH",
+ "name": "Poltergeist's Fury",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
+ "system": {
+  "description": "<p><strong>A 20ft radius around you that moves with you</strong>; concentration, up to <strong>1 minute</strong>.</p><ul><li>Loose objects whirl round you, giving you half cover.</li><li>Creatures in the area take <strong>6d4</strong> piercing when you cast it and each round you keep it, and a <strong>Reflex save</strong> halves it.</li><li>Allies who save take none.</li><li>Each round the radius can grow <strong>10ft</strong>, up to <strong>100ft</strong>.</li></ul><p class=\"arn-note\">When you cast it and each round you keep it. Allies who save take none.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Bard</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/poltergeists-fury"
+  },
+  "level": 6,
+  "className": "",
+  "classes": [
+   "Wizard",
+   "Warlock",
+   "Bard"
+  ],
+  "school": "Evocation",
+  "castingTime": "1 action",
+  "range": "",
+  "duration": "",
+  "area": "20ft radius",
+  "components": "V, S",
+  "concentration": true,
+  "ritual": false,
+  "prepared": false,
+  "save": "ref",
+  "saveEffect": "Half",
+  "damage": "6d4",
+  "damageType": "piercing",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "circle",
+   "size": 20,
+   "width": 0,
+   "attached": true,
+   "fromSelf": false,
+   "lingering": true,
+   "rounds": "10",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "QXlHSuL0zo9FjlxT",
+ "sort": 336,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

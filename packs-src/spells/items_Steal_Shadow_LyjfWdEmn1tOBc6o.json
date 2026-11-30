@@ -1,0 +1,55 @@
+{
+ "_id": "LyjfWdEmn1tOBc6o",
+ "_key": "!items!LyjfWdEmn1tOBc6o",
+ "name": "Steal Shadow",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
+ "system": {
+  "description": "<p><strong>Range 60ft</strong>; one creature; concentration, up to <strong>1 minute</strong>.</p><ul><li>On a failed save you tear away its shadow: it takes <strong>3d4</strong> necrotic damage, casts no shadow, and is Weakened while you hold it.</li><li>Each round you keep concentrating, you can wring the shadow for <strong>3d4</strong> more (<strong>Fortitude halves</strong>).</li><li>On a success it is Weakened for <strong>1 round</strong> only.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Witch, Necromancer</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/steal-shadow"
+  },
+  "level": 3,
+  "className": "",
+  "classes": [
+   "Wizard",
+   "Warlock",
+   "Witch",
+   "Necromancer"
+  ],
+  "school": "Necromancy",
+  "castingTime": "1 action",
+  "range": "Range 60ft",
+  "duration": "",
+  "area": "",
+  "components": "V, S",
+  "concentration": true,
+  "ritual": false,
+  "prepared": false,
+  "save": "fort",
+  "saveEffect": "Negates the damage; Weakened for 1 round only (a later wring: half damage)",
+  "damage": "3d4",
+  "damageType": "necrotic",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "TosiXyO7gR9by0QD",
+ "sort": 200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

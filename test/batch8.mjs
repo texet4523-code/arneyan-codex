@@ -24,7 +24,8 @@ const pack = name => { const dir = new URL(`../packs-src/${name}/`, import.meta.
   const inv = pack("class-features").find(d => d.name === "Eldritch Invocations").system;
   const three = { ...inv, optionChoice: { ...inv.optionChoice, value: ["Devil's Sight", "Repelling", "Armour of Shadows"] } };
   // HB v0.10.86 (S-F1): two from the Pact at 1st, one at 2nd, then 4th, 6th, 9th and 15th; Agonising is a Mark.
-  assert.deepEqual([1, 2, 4, 6, 9, 15, 20].map(l => E.optionPickMax(inv, l)), [2, 3, 4, 5, 6, 7, 7]);
+  // HB v0.10.103: one more at 12th.
+  assert.deepEqual([1, 2, 4, 6, 9, 12, 15, 20].map(l => E.optionPickMax(inv, l)), [2, 3, 4, 5, 6, 7, 8, 8]);
   assert.ok(!inv.optionChoice.options.some(o => o.name === "Agonising Blast") && inv.optionChoice.options.some(o => o.name === "Agonising"));
   assert.deepEqual(E.optionPicks(three, 1), ["Devil's Sight", "Repelling"], "only two count at 1st");
   assert.equal(E.optionPicks(three, 2).length, 3);

@@ -1,0 +1,53 @@
+{
+ "_id": "ssWL37W0TpbNYfV8",
+ "_key": "!items!ssWL37W0TpbNYfV8",
+ "name": "Implosion",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-transform.svg",
+ "system": {
+  "description": "<p><strong>Range 30ft</strong>; concentration, up to <strong>1 minute</strong>. Each round, one creature with a solid body that you haven't targeted with this casting folds in on itself: 75 damage, and a <strong>Fortitude save</strong> halves it.</p><p class=\"arn-note\">One creature with a solid body each round, one you haven't targeted with this casting.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Druid</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/implosion"
+  },
+  "level": 9,
+  "className": "",
+  "classes": [
+   "Wizard",
+   "Druid"
+  ],
+  "school": "Transmutation",
+  "castingTime": "1 action",
+  "range": "Range 30ft",
+  "duration": "",
+  "area": "",
+  "components": "V, S",
+  "concentration": true,
+  "ritual": false,
+  "prepared": false,
+  "save": "fort",
+  "saveEffect": "Half",
+  "damage": "75",
+  "damageType": "",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "DZhLUyqqvQ2IZkrt",
+ "sort": 426,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

@@ -1,0 +1,55 @@
+{
+ "_id": "F8SgVADsWLhGaBL4",
+ "_key": "!items!F8SgVADsWLhGaBL4",
+ "name": "Wave of Despair",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-charm.svg",
+ "system": {
+  "description": "<p><strong>A 30ft cone</strong>. On a failed save a creature sobs for <strong>1 minute</strong>: it can't act out of turn, and at the start of each of its turns it saves or is <strong>Slowed</strong> for that turn. On a success this lasts <strong>1 round</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Warlock, Bard</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/wave-of-despair"
+  },
+  "level": 5,
+  "className": "",
+  "classes": [
+   "Wizard",
+   "Illusionist",
+   "Warlock",
+   "Bard"
+  ],
+  "school": "Enchantment",
+  "castingTime": "1 action",
+  "range": "",
+  "duration": "",
+  "area": "30ft cone",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "will",
+  "saveEffect": "Lasts 1 round",
+  "damage": "",
+  "damageType": "",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "cone",
+   "size": 30,
+   "width": 0,
+   "attached": false,
+   "fromSelf": true,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "ou2DIMq26iUx90nk",
+ "sort": 308,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

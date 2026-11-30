@@ -9,6 +9,7 @@ RENAMED = {"Malediction": "Hex"}
 CLASSES = {"Wiz": "Wizard", "Cle": "Cleric", "Ill": "Illusionist", "Dru": "Druid", "Sor": "Sorcerer", "Wit": "Witch",
            "Bar": "Bard", "War": "Warlock", "Mag": "Spellblade", "Spb": "Spellblade", "Nec": "Necromancer", "Pal": "Paladin"}
 SAVES = {"Will": "will", "Reflex": "ref", "Fortitude": "fort"}
+COPIES_CONCENTRATION = {"Shadow Magic", "Greater Shadow Magic"}
 LEVELS = ["Cantrips", "1st Level", "2nd Level", "3rd Level", "4th Level", "5th Level", "6th Level", "7th Level", "8th Level", "9th Level"]
 DTYPES = ["slashing", "piercing", "bludgeoning", "fire", "cold", "lightning", "thunder", "acid", "poison", "necrotic", "radiant", "psychic", "force"]
 
@@ -34,7 +35,8 @@ def build_items(icon):
         comps = s.get("cp") or ""
         rich, text = _site_text(s.get("d"))
         rng = re.match(r"^(Range [^;.]+|Touch|Self|Personal)", text)
-        conc = bool(re.search(r"\bconcentration\b", text, re.I))
+        # Shadow Magic takes its named spell's concentration (HB v0.10.100): not a concentration spell of its own.
+        conc = bool(re.search(r"\bconcentration\b", text, re.I)) and name not in COPIES_CONCENTRATION
         dmg, dtype, dnote = spell_damage.for_spell(name, text)
         save = save or spell_saves.SAVE_ADD.get(name, "")
         notes = [esc(dnote)] if dnote else []

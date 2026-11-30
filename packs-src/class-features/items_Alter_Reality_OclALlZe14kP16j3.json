@@ -1,0 +1,33 @@
+{
+ "_id": "OclALlZe14kP16j3",
+ "_key": "!items!OclALlZe14kP16j3",
+ "name": "Alter Reality",
+ "type": "ability",
+ "img": "systems/arneyan/assets/icons/kit-pentacle.svg",
+ "system": {
+  "description": "<ul><li><strong>Effect:</strong> You can perform Alter Reality as a Ritual, though not cast it as a spell (see Spellcasting in Arneyan).</li></ul>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/classes/warlock"
+  },
+  "kind": "class",
+  "uses": {
+   "value": 0,
+   "max": 0,
+   "per": ""
+  },
+  "save": "",
+  "dc": null,
+  "damage": "",
+  "level": 17,
+  "className": "Warlock"
+ },
+ "effects": [],
+ "folder": "T3ndcZaUyzMXclDX",
+ "sort": 17,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

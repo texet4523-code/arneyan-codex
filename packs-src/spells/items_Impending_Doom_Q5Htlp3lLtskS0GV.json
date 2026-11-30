@@ -1,0 +1,55 @@
+{
+ "_id": "Q5Htlp3lLtskS0GV",
+ "_key": "!items!Q5Htlp3lLtskS0GV",
+ "name": "Impending Doom",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-third-eye.svg",
+ "system": {
+  "description": "<p><strong>Range 30ft</strong>; one living creature; <strong>3 rounds</strong>.</p><ul><li>It sees its own death coming closer.</li><li>On a failed save: <strong>Round 1:</strong> it is <strong>Unbalanced</strong>; <strong>Round 2:</strong> it is also <strong>Frightened</strong>; <strong>Round 3:</strong> it is also <strong>Stunned</strong> (stun rule); <strong>End of round 3:</strong> it takes <strong>6d6</strong> psychic damage.</li><li>On a success it is only <strong>Frightened</strong> in round 3, then takes half damage.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Witch, Cleric</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/impending-doom"
+  },
+  "level": 3,
+  "className": "",
+  "classes": [
+   "Wizard",
+   "Warlock",
+   "Witch",
+   "Cleric"
+  ],
+  "school": "Divination",
+  "castingTime": "1 action",
+  "range": "Range 30ft",
+  "duration": "",
+  "area": "",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "will",
+  "saveEffect": "Only Frightened in round 3, then half damage",
+  "damage": "6d6",
+  "damageType": "psychic",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "TosiXyO7gR9by0QD",
+ "sort": 174,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

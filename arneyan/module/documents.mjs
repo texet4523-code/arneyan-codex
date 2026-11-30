@@ -6,7 +6,7 @@ import { servantOf, godOf, lostToForsaken, strainedKey, highestSlotLevel, isTurn
 import { d20Roll, luckCheck, damageRoll, modeFromEvent, resolveFormula, manualAdvantage } from "./rolls.mjs";
 import { setClassLevel, syncKitFeatures, removeGrants, firstLevelSetup, firstLevelSetupRunning, promptSkill, ancestrySetup, LUCK_FEATS, syncLuckFeats, removeLuckFeat, newLuckRecord, levelChangeRunning } from "./progression.mjs";
 import { stampOnCreate, stampOf, tracked } from "./migrate.mjs";
-import { usesMax, effectDataFor, applyEffectTo, startConcentration, endConcentration, statusesOf, toggleCondition, immuneTo, fearEitherOr, weaponKey, weaponPickMax, featureLevel, rerollDice, rerollNote, chosenRules, levelText, optionPickMax, optionPicks } from "./effects.mjs";
+import { usesMax, effectDataFor, applyEffectTo, startConcentration, endConcentration, statusesOf, toggleCondition, immuneTo, fearEitherOr, weaponKey, weaponPickMax, featureLevel, rerollDice, rerollNote, chosenRules, levelText, optionPickMax, optionPicks, doublingUpParts } from "./effects.mjs";
 import { useEquipment, spendAmmo, rechargeAtDawn, putOutData, ammoFor } from "./gear.mjs";
 import { attackSituation, firstAgainst, markedFirst, targetAC, combatUse, isSubdualWeapon, subdualUpdate, syncSubdual, isReactionFeature, firearmOf } from "./combat.mjs";
 import { formulaUsesFor } from "./data/actor-models.mjs";
@@ -554,7 +554,9 @@ export class ArneyanActor extends Actor {
     const m = this.mods;
     const parts = [{ label: ARNEYAN.abilityAbbr[key], value: this.system.abilities[key].mod }, ...(m?.parts("check", `check.${key}`) ?? [])];
     if (Number(bonus)) parts.push({ label: label || "Bonus", value: Number(bonus) });
-    const { mode, why } = advFrom(event, m?.adv("adv.check", `adv.check.${key}`, ...advKeys) ?? NONE, ...(auto ? [AUTO] : []));
+    const advCheck = m?.adv("adv.check", `adv.check.${key}`, ...advKeys) ?? NONE;
+    parts.push(...doublingUpParts(advCheck));
+    const { mode, why } = advFrom(event, advCheck, ...(auto ? [AUTO] : []));
     const fail = m?.has(`fail.check.${key}`) ? m.sources(`fail.check.${key}`).join(", ") : "";
     return d20Roll({ actor: this, kind: "check", mode, why, title: title || `${ARNEYAN.abilities[key]} Check`, parts, target: dc, notes: [...new Set([...(m?.notesFor("check") ?? []), ...more])], autoFail: fail, footer, rollMode, extra: { ...extra, ability: key } });
   }
@@ -574,6 +576,9 @@ export class ArneyanActor extends Actor {
     // Wounded by Nalwood: the Weave falters, Disadvantage to keep concentrating.
     if (concentration && disrupted) adv = { ...adv, values: [...(adv.values ?? []), -1], dis: [...(adv.dis ?? []), "Nalwood disrupts the Weave"] };
     const lastChance = /^Last Chance/.test(String(source ?? ""));
+    // Doubling Up (HB v0.10.103): a second Advantage on the same save gives +2.
+    const doubled = doublingUpParts(adv);
+    if (doubled.length) parts = [...parts, ...doubled];
     const { mode, why } = advFrom(event, adv, ...(noSecond || lastChance ? [AUTO] : []));
     const fail = m?.has(`fail.save.${key}`) ? m.sources(`fail.save.${key}`).join(", ") : "";
     return d20Roll({
@@ -601,7 +606,9 @@ export class ArneyanActor extends Actor {
     const masterSrc = master || knack ? { values: [1], adv: [master ? "Master" : "Knack"], dis: [] } : NONE;
     // Perception (a monster's, or a character's) also takes Advantage on noticing (adv.awareness).
     const keys = /^perception$/i.test(String(item.name).trim()) && !advKeys.includes("adv.awareness") ? [...advKeys, "adv.awareness"] : advKeys;
-    const { mode, why } = advFrom(event, masterSrc, m?.adv("adv.check", `adv.check.${ab}`, "adv.skill", ...keys) ?? NONE, ...(auto ? [AUTO] : []));
+    const advSkill = m?.adv("adv.check", `adv.check.${ab}`, "adv.skill", ...keys) ?? NONE;
+    parts.push(...doublingUpParts(advSkill));
+    const { mode, why } = advFrom(event, masterSrc, advSkill, ...(auto ? [AUTO] : []));
     const fail = m?.has(`fail.check.${ab}`) ? m.sources(`fail.check.${ab}`).join(", ") : "";
     return d20Roll({
       actor: this, kind: "skill", mode, why, title: `${title ? `${title}: ` : ""}${item.name} (${ARNEYAN.skillTiers[item.system.tier] ?? "Trained"})`, parts, target: dc,

@@ -60,7 +60,7 @@ assert.ok(feat("Command Undead", "Necromancer").activities.some(a => a.name === 
 
 /* Warlock: an invocation at 6th too. Hex is Malediction (the Witch keeps her Hex). */
 const inv = JSON.parse(fs.readFileSync(new URL("../build/effects/approved.json", import.meta.url), "utf8"))["class-features/7qQi9fW8rl1RKTXP"];
-assert.equal(inv.optionChoice.max, "1:2, 2:3, 4:4, 6:5, 9:6, 15:7", "HB v0.10.86 (S-F1)");
+assert.equal(inv.optionChoice.max, "1:2, 2:3, 4:4, 6:5, 9:6, 12:7, 15:8", "HB v0.10.86 (S-F1); one more at 12th (HB v0.10.103)");
 const mal = spells.find(s => s._id === "0zqPnCOdDm0Tb4IW");
 assert.equal(mal.name, "Malediction", "Hex's compendium id");
 assert.equal(mal.system.applies[0].name, "Maledicted");

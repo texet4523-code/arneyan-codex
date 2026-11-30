@@ -1,0 +1,55 @@
+{
+ "_id": "eJu6JEs7oC3fOpBa",
+ "_key": "!items!eJu6JEs7oC3fOpBa",
+ "name": "Necrotize",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
+ "system": {
+  "description": "<p><strong>Range 60ft</strong>; one living creature.</p><ul><li>It takes <strong>1d6</strong> necrotic damage per level (maximum <strong>15d6</strong>), and one part rots. Roll <strong>d4</strong>: 1.</li><li><strong>Bones:</strong> it takes 3 more bludgeoning damage; 2.</li><li><strong>Joints:</strong> it is <strong>Unbalanced</strong>; 3.</li><li><strong>Legs:</strong> speed −<strong>10ft</strong>; 4.</li><li><strong>Muscles:</strong> it is Weakened.</li><li>On a failed save the rot lasts <strong>1 minute</strong>.</li><li>On a success it takes half damage and the rot lasts <strong>1 round</strong>.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Druid, Warlock, Necromancer</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/necrotize"
+  },
+  "level": 6,
+  "className": "",
+  "classes": [
+   "Wizard",
+   "Druid",
+   "Warlock",
+   "Necromancer"
+  ],
+  "school": "Necromancy",
+  "castingTime": "1 action",
+  "range": "Range 60ft",
+  "duration": "",
+  "area": "",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "fort",
+  "saveEffect": "Half damage, and the rot lasts 1 round",
+  "damage": "(min(@cl, 15))d6",
+  "damageType": "necrotic",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "QXlHSuL0zo9FjlxT",
+ "sort": 333,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

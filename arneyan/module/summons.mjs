@@ -15,6 +15,7 @@
  */
 import { ARNEYAN } from "./config.mjs";
 import { formatSpan, MINUTE, HOUR, ROUND, roundSeconds } from "./worldtime.mjs";
+import { PACT_DATA } from "./pact-data.mjs";
 
 const SYS = "arneyan";
 const SOCKET = `system.${SYS}`;
@@ -70,24 +71,22 @@ export const SUMMON_SPELLS = {
 /** Spell-made attackers with no creature to place (Spellcasting in Arneyan): casting one still ends the last summon. */
 export const ATTACKER_SPELLS = ["Spiritual Weapon", "Mordenkainen's Sword", "Mordenkainen's Faithful Hound", "Bigby's Clenched Fist", "Bigby's Crushing Hand", "Bigby's Interposing Hand", "Shadow Monsters", "Changestaff"];
 
-/** The Warlock's patron paths: which kits belong to each, and its servants by tier (Warlock class, Shared Summons). */
-export const PACT_PATHS = {
-  infernal: { label: "Path of the Infernal", kits: ["Asmodeus", "Zariel", "Dispater", "Mammon", "Belial & Fierna", "Levistus", "Glasya", "Baalzebul", "Mephistopheles"],
-    pool: [["Imp"], ["Hell Hound"], ["Cambion"], ["Erinyes"]] },
-  abyss: { label: "Path of the Abyss", kits: ["Orcus", "Graz'zt", "Demogorgon", "Baphomet", "Yeenoghu"],
-    pool: [["Quasit"], ["Dretch", "Dretch"], ["Succubus"], ["Vrock"]] },
-  fey: { label: "Path of the Fey", kits: ["The Queen of Air and Darkness", "Verenestra", "Tiandra"],
-    pool: [["Pixie"], ["Redcap"], ["Unicorn"], ["Treant"]] },
-  goo: { label: "Path of the Great Old One", kits: ["Tharizdun, the Chained God", "Bolothamogg"],
-    pool: [["Star Spawn Grue"], ["Intellect Devourer"], ["Chuul"], ["Star Spawn Hulk"]] }
-};
-/** Servants with double the HP and damage dice of their Bestiary blocks (HB v0.10.79 and v0.10.80, K198): every
- * Tier 1 to 3 servant, and the Erinyes and Treant in Tier 4. */
-export const pactDoubled = (tier, name = "") => tier <= 3 || ["Erinyes", "Treant"].includes(name);
+/**
+ * The Warlock's patron paths (Book III, Shared Summons, HB v0.10.103; built into pact-data.mjs): each path's patrons
+ * (kits) and three servants a tier, Striker, Warden and Trickster, with the HP and AC the table gives (summons use
+ * its stats, not the Bestiary's) and each one's Arrival (Pact of the Chain).
+ */
+export const PACT_PATHS = PACT_DATA;
+/** Servants with double the damage dice of their Bestiary blocks (the table already shows them doubled): every Tier 1
+ * to 3 servant, and a Tier 4 servant of Level 9 or lower. Their HP is the table's. */
+export const pactDoubled = (tier, level = 99) => tier <= 3 || Number(level) <= 9;
 /** Warlock level each tier unlocks at, and the slot level it spends (Tier 4 needs Pact Summons (Tier 4): a 5th-level slot). */
 export const PACT_TIERS = [{ tier: 1, level: 3, slot: 1 }, { tier: 2, level: 7, slot: 2 }, { tier: 3, level: 11, slot: 3 }, { tier: 4, level: 15, slot: 5 }];
 /** A combat summons lasts 1 minute, a ritual summons (10 minutes to call) 1 hour. */
-export const PACT_MODES = { combat: { label: "Combat summons (your action, 1 minute)", seconds: MINUTE }, ritual: { label: "Ritual summons (10 minutes, lasts 1 hour)", seconds: HOUR } };
+export const PACT_MODES = { combat: { label: "Combat summons (your action, 1 minute)", seconds: MINUTE }, ritual: { label: "Ritual summons (10 minutes, lasts 1 hour)", seconds: HOUR },
+  bound: { label: "Bound Servant (a combat summons of your highest tier, no slot)", seconds: MINUTE } };
+/** Lasting Summons (an invocation, from 6th): combat summons last 10 minutes, ritual summons 8 hours. */
+const LASTING = { combat: 10 * MINUTE, bound: 10 * MINUTE, ritual: 8 * HOUR };
 
 /** A Warlock's path from their kit's name ("Asmodeus (Warlock)"), or "". */
 export function pactPath(kitNames = []) {
@@ -101,6 +100,49 @@ export function pactPath(kitNames = []) {
 /** The tiers a Warlock can call: unlocked by level (and Tier 4 by its own feature). */
 export function pactTiers(warlockLevel, hasTier4 = false) {
   return PACT_TIERS.filter(t => warlockLevel >= t.level && (t.tier < 4 || hasTier4));
+}
+
+/** The Warlock's Pact, from its kit ("Pact of the Chain (Warlock)"): chain, sculptor, blade or "". */
+export function pactKind(kitNames = []) {
+  for (const n of kitNames) {
+    const m = /^pact of the (chain|sculptor|blade)\b/i.exec(String(n));
+    if (m) return m[1].toLowerCase();
+  }
+  return "";
+}
+
+/** Bound Servants a day: one (two from 10th), and one more for the Pact of the Chain (Bound Command). */
+export const boundServants = (warlockLevel, pact = "") => (warlockLevel >= 3 ? (warlockLevel >= 10 ? 2 : 1) + (pact === "chain" ? 1 : 0) : 0);
+
+/**
+ * The tiers open to each way of calling (HB v0.10.103): a combat summons of the Sculptor or the Blade is one tier
+ * lower than its highest; a Bound Servant is always the highest tier; the Blade calls Tier 4 only through Bound
+ * Servant until 17th level.
+ */
+export function pactTiersFor(mode, warlockLevel, { hasTier4 = false, pact = "" } = {}) {
+  const open = pactTiers(warlockLevel, hasTier4);
+  if (!open.length) return [];
+  const top = open[open.length - 1].tier;
+  if (mode === "bound") return open.filter(t => t.tier === top);
+  let out = open;
+  if (pact === "blade" && warlockLevel < 17) out = out.filter(t => t.tier < 4);
+  if (mode === "combat" && (pact === "sculptor" || pact === "blade")) out = out.filter(t => t.tier < top);
+  return out;
+}
+
+/** The Eldritch Invocations a character has picked (names). */
+function invocationsOf(actor) {
+  const it = actor?.items?.find?.(i => i.name === "Eldritch Invocations");
+  const picked = it?.system?.optionChoice?.value ?? [];
+  return new Set(Array.isArray(picked) ? picked : []);
+}
+
+/** Can a slain servant be called again? Not until a long rest; a Chain servant once the encounter ends. */
+function pactSlainBlocks(actor) {
+  const slain = actor?.getFlag?.(SYS, "pactSlain");
+  if (!slain) return false;
+  if (slain !== "encounter") return true;
+  return (game.combats?.contents ?? []).some(c => c.started && c.combatants.some(cb => cb.actorId === actor.id || cb.actor === actor));
 }
 
 /** A creature's Level as a number: ½ and ¼ count as halves and quarters. */
@@ -306,42 +348,66 @@ async function pickPact(actor, item, req, mode) {
   if (!lock) return ui.notifications.warn(`${actor.name} has no Warlock levels.`);
   const lvl = lock.system.levels;
   const hasT4 = actor.items.some(i => /^pact summons \(tier 4\)/i.test(i.name));
-  const tiers = pactTiers(lvl, hasT4);
-  if (!tiers.length) return ui.notifications.warn("Pact Summons opens at Warlock level 3.");
-  let path = pactPath(actor.items.filter(i => i.type === "kit").map(i => i.name));
+  const kits = actor.items.filter(i => i.type === "kit").map(i => i.name);
+  const pact = pactKind(kits);
+  if (!pactTiers(lvl, hasT4).length) return ui.notifications.warn("Pact Summons opens at Warlock level 3.");
+  let path = pactPath(kits);
   const caster = actor.system.casters?.find(c => c.id === lock.id);
-  const slain = actor.getFlag(SYS, "pactSlain");
-  if (slain) return ui.notifications.warn(`${actor.name}'s servant was slain: it can't be called again until a long rest.`);
+  if (pactSlainBlocks(actor)) return ui.notifications.warn(`${actor.name}'s servant was slain: it can't be called again ${actor.getFlag(SYS, "pactSlain") === "encounter" ? "until the encounter ends" : "until a long rest"}.`);
+  const boundMax = boundServants(lvl, pact);
+  const boundLeft = Math.max(0, boundMax - (Number(actor.getFlag(SYS, "pactBound")) || 0));
   const pathPick = path ? `<p>${esc(PACT_PATHS[path].label)}</p>` : `<label>Path <select name="path">${Object.entries(PACT_PATHS).map(([k, p]) => `<option value="${k}">${esc(p.label)}</option>`).join("")}</select></label>`;
-  const tierRows = PACT_TIERS.map(t => {
-    const open = tiers.some(x => x.tier === t.tier);
-    const left = caster?.slots?.[t.slot]?.left ?? 0;
-    const why = !open ? (t.tier === 4 && lvl >= 15 ? "needs Pact Summons (Tier 4)" : `Warlock level ${t.level}`) : left <= 0 ? `no ${ARNEYAN.spellLevels[t.slot]}-level slot left` : "";
-    return `<label class="${why ? "arn-muted" : ""}"><input type="radio" name="tier" value="${t.tier}" ${why ? "disabled" : ""}> Tier ${t.tier}: <span class="arn-tier-name" data-tier="${t.tier}"></span> (${ARNEYAN.spellLevels[t.slot]}-level slot)${why ? ` · ${esc(why)}` : ""}</label>`;
+  // One radio per servant: Tier, role and name; what each way of calling allows is set when the mode changes.
+  const servantRows = PACT_TIERS.map(t => [0, 1, 2].map(i => `<label class="arn-pact-servant" data-tier="${t.tier}"><input type="radio" name="servant" value="${t.tier}:${i}"> Tier ${t.tier} · <span class="arn-pact-role" data-tier="${t.tier}" data-i="${i}"></span> <span class="arn-pact-why"></span></label>`).join("")).join("");
+  const modeRows = Object.entries(PACT_MODES).map(([k, m]) => {
+    const why = k === "bound" ? (boundLeft > 0 ? `${boundLeft} of ${boundMax} left today` : `none left today (${boundMax} a day)`) : "";
+    return `<label class="${k === "bound" && !boundLeft ? "arn-muted" : ""}"><input type="radio" name="mode" value="${k}" ${k === (mode || "combat") ? "checked" : ""} ${k === "bound" && !boundLeft ? "disabled" : ""}> ${esc(m.label)}${why ? ` · ${esc(why)}` : ""}</label>`;
   }).join("");
+  const lower = pact === "sculptor" || pact === "blade";
   const content = `<div class="arn-summon">
     ${pathPick}
-    <fieldset class="arn-summon-opts">${tierRows}</fieldset>
-    <fieldset class="arn-summon-opts">${Object.entries(PACT_MODES).map(([k, m]) => `<label><input type="radio" name="mode" value="${k}" ${k === (mode || "combat") ? "checked" : ""}> ${esc(m.label)}</label>`).join("")}</fieldset>
-    <p class="arn-muted">It acts straight after you, moving and taking one action, and obeys your spoken commands (with none, it attacks the nearest visible enemy). One at a time. Tier 1 to 3 servants, and the Erinyes and Treant, have double the HP and damage dice of their stat blocks.</p></div>`;
-  const names = p => Object.fromEntries(PACT_PATHS[p].pool.map((c, i) => [i + 1, c.length > 1 ? `${c[0]} pair` : c[0]]));
+    <fieldset class="arn-summon-opts">${modeRows}</fieldset>
+    <fieldset class="arn-summon-opts arn-pact-list">${servantRows}</fieldset>
+    <p class="arn-muted">It acts straight after you, moving and taking one action, and obeys your spoken commands (with none, it attacks the nearest visible enemy). One at a time. It has the HP and AC of your Path's Shared Summons table; Tier 1 to 3 servants, and a Tier 4 servant of Level 9 or lower, have double the damage dice of their stat blocks.${lower ? " Your Pact's combat summons are one tier lower than your highest; your Bound Servant is still your highest." : ""}${pact === "chain" ? " A combat summons (a Bound Servant's too) makes its Arrival as it appears." : ""}</p></div>`;
   const result = await foundry.applications.api.DialogV2.wait({
-    window: { title: "Pact Summons", icon: "fa-solid fa-dragon" }, classes: ["arneyan", "arn-summon-app"], position: { width: 480 }, content,
-    buttons: [{ action: "go", label: "Summon", icon: "fa-solid fa-dragon", default: true, callback: (ev, btn) => ({
-      path: path || btn.form.elements.path?.value, tier: Number(btn.form.querySelector("input[name=tier]:checked")?.value) || 0,
-      mode: btn.form.querySelector("input[name=mode]:checked")?.value || "combat" }) }, { action: "cancel", label: "Cancel" }],
+    window: { title: "Pact Summons", icon: "fa-solid fa-dragon" }, classes: ["arneyan", "arn-summon-app"], position: { width: 520 }, content,
+    buttons: [{ action: "go", label: "Summon", icon: "fa-solid fa-dragon", default: true, callback: (ev, btn) => {
+      const v = String(btn.form.querySelector("input[name=servant]:checked:not(:disabled)")?.value ?? "");
+      const [tier, pick] = v.split(":").map(Number);
+      return { path: path || btn.form.elements.path?.value, tier: tier || 0, pick: Number.isFinite(pick) ? pick : -1,
+        mode: btn.form.querySelector("input[name=mode]:checked")?.value || "combat" };
+    } }, { action: "cancel", label: "Cancel" }],
     rejectClose: false,
     render: (event, dialog) => {
       const root = dialog?.element ?? event?.target?.element;
-      const show = () => { const p = path || root.querySelector("select[name=path]")?.value || "infernal"; const n = names(p); root.querySelectorAll(".arn-tier-name").forEach(s => { s.textContent = n[s.dataset.tier]; }); };
-      root?.querySelector("select[name=path]")?.addEventListener("change", show);
-      if (root) show();
+      if (!root) return;
+      const show = () => {
+        const p = path || root.querySelector("select[name=path]")?.value || "infernal";
+        const m = root.querySelector("input[name=mode]:checked")?.value || "combat";
+        const ok = new Set(pactTiersFor(m, lvl, { hasTier4: hasT4, pact }).map(t => t.tier));
+        root.querySelectorAll(".arn-pact-role").forEach(sp => { const sv = PACT_PATHS[p].pool[sp.dataset.tier - 1][sp.dataset.i]; sp.textContent = `${sv.role}: ${sv.name} (Level ${sv.level}, ${sv.hp} HP, AC ${sv.ac})`; });
+        root.querySelectorAll(".arn-pact-servant").forEach(l => {
+          const t = PACT_TIERS.find(x => x.tier === Number(l.dataset.tier));
+          const left = caster?.slots?.[t.slot]?.left ?? 0;
+          const why = !ok.has(t.tier) ? (t.tier > (pactTiers(lvl, hasT4).at(-1)?.tier ?? 0) ? (t.tier === 4 && lvl >= 15 ? "needs Pact Summons (Tier 4)" : `Warlock level ${t.level}`) : m === "bound" ? "a Bound Servant is your highest tier" : "not for this way of calling")
+            : m !== "bound" && left <= 0 ? `no ${ARNEYAN.spellLevels[t.slot]}-level slot left` : m === "bound" ? "no slot" : `${ARNEYAN.spellLevels[t.slot]}-level slot`;
+          const off = !ok.has(t.tier) || (m !== "bound" && left <= 0);
+          const input = l.querySelector("input");
+          input.disabled = off;
+          if (off) input.checked = false;
+          l.classList.toggle("arn-muted", off);
+          l.querySelector(".arn-pact-why").textContent = `· ${why}`;
+        });
+      };
+      root.querySelector("select[name=path]")?.addEventListener("change", show);
+      root.querySelectorAll("input[name=mode]").forEach(r => r.addEventListener("change", show));
+      show();
     }
   });
   if (!result || typeof result !== "object") return;
-  if (!result.tier) return ui.notifications.warn("Pick a tier.");
+  if (!result.tier || result.pick < 0) return ui.notifications.warn("Pick a servant.");
   path = result.path;
-  return send({ ...req, kind: "pact", tier: result.tier, path, mode: result.mode });
+  return send({ ...req, kind: "pact", tier: result.tier, pick: result.pick, path, mode: result.mode });
 }
 
 function send(msg) {
@@ -396,23 +462,47 @@ export async function doSummonRequest(msg, senderId) {
   } else if (msg.kind === "pact") {
     if (!/^pact summons/i.test(item.name)) throw new Error("Not Pact Summons.");
     const lock = warlockOf(caster);
-    const tiers = pactTiers(lock?.system.levels ?? 0, caster.items.some(i => /^pact summons \(tier 4\)/i.test(i.name)));
+    const lvl = lock?.system.levels ?? 0;
+    const kits = caster.items.filter(i => i.type === "kit").map(i => i.name);
+    const pact = pactKind(kits);
+    const modeKey = String(msg.mode);
+    const mode = PACT_MODES[modeKey];
+    const tiers = pactTiersFor(modeKey, lvl, { hasTier4: caster.items.some(i => /^pact summons \(tier 4\)/i.test(i.name)), pact });
     const t = tiers.find(x => x.tier === Number(msg.tier));
     const path = PACT_PATHS[String(msg.path)];
-    const mode = PACT_MODES[String(msg.mode)];
-    if (!t || !path || !mode) throw new Error("That tier isn't open.");
-    if (caster.getFlag(SYS, "pactSlain")) throw new Error("The servant was slain: not until a long rest.");
-    const names = path.pool[t.tier - 1];
-    const picks = [...new Set(names)].map(n => ({ entry: index.find(e => e.name === n), count: names.filter(x => x === n).length })).filter(p => p.entry);
-    if (!picks.length) throw new Error(`${names[0]} isn't in the Bestiary.`);
-    // Every summons spends a slot of the creature's tier.
-    const used = Array.from({ length: 10 }, (_, i) => lock.system.slotsUsed?.[i] ?? 0);
-    const slot = caster.system.casters?.find(c => c.id === lock.id)?.slots?.[t.slot];
-    if (!slot || slot.left <= 0) throw new Error(`No ${ARNEYAN.spellLevels[t.slot]}-level slot left.`);
-    used[t.slot] += 1;
-    await lock.update({ "system.slotsUsed": used });
-    plan = { name: "Pact Summons", kind: "pact", tier: t.tier, picks, seconds: mode.seconds, concentration: false, double: pactDoubled(t.tier, names[0]),
-      note: `${ARNEYAN.spellLevels[t.slot]}-level slot spent. It acts straight after you; if you fall unconscious it only defends itself.` };
+    if (!t || !path || !mode) throw new Error("That tier isn't open for that way of calling.");
+    if (pactSlainBlocks(caster)) throw new Error("The servant was slain: it can't be called again yet.");
+    const servant = path.pool[t.tier - 1]?.[Number(msg.pick)];
+    if (!servant) throw new Error("No such servant.");
+    const entry = index.find(e => e.name === servant.creature);
+    if (!entry) throw new Error(`${servant.creature} isn't in the Bestiary.`);
+    let spent;
+    if (modeKey === "bound") {
+      // Bound Servant: no slot, a few times a day (refilled by a long rest).
+      const used = Number(caster.getFlag(SYS, "pactBound")) || 0;
+      if (used >= boundServants(lvl, pact)) throw new Error("No Bound Servant left today.");
+      await caster.setFlag(SYS, "pactBound", used + 1);
+      spent = `Bound Servant: no slot (${boundServants(lvl, pact) - used - 1} left today).`;
+    } else {
+      // Every other summons spends a slot of the creature's tier.
+      const used = Array.from({ length: 10 }, (_, i) => lock.system.slotsUsed?.[i] ?? 0);
+      const slot = caster.system.casters?.find(c => c.id === lock.id)?.slots?.[t.slot];
+      if (!slot || slot.left <= 0) throw new Error(`No ${ARNEYAN.spellLevels[t.slot]}-level slot left.`);
+      used[t.slot] += 1;
+      await lock.update({ "system.slotsUsed": used });
+      spent = `${ARNEYAN.spellLevels[t.slot]}-level slot spent.`;
+    }
+    const invs = invocationsOf(caster);
+    const lasting = invs.has("Lasting Summons") && lvl >= 6;
+    // Servant's Vigour: the invocation, or the Pact of the Chain's Bound Command.
+    const vigour = invs.has("Servant's Vigour") || pact === "chain";
+    const notes = [spent, "It acts straight after you; if you fall unconscious it only defends itself."];
+    if (vigour) notes.push(`Servant's Vigour: ${lvl} temporary HP and +1 AC.`);
+    if (pact === "chain") notes.push("Bound Command: it adds your Charisma modifier to its attack rolls, and to the damage of one hit each round.");
+    plan = { name: "Pact Summons", kind: "pact", tier: t.tier, picks: [{ entry, count: servant.count }], seconds: lasting ? LASTING[modeKey] : mode.seconds, concentration: false,
+      double: pactDoubled(t.tier, servant.level), servant, vigour: vigour ? lvl : 0, chain: pact === "chain",
+      arrival: pact === "chain" && modeKey !== "ritual" ? { ...servant.arrival, greater: lvl >= 15, dc: caster.system.classDC ?? null } : null,
+      note: notes.join(" ") };
   } else throw new Error("Unknown summoning.");
   return placeSummon(caster, token, plan, now);
 }
@@ -431,6 +521,17 @@ export function pactPowers(data) {
     it.system.uses = { ...(it.system.uses ?? {}), value: 1, max: 1, per: "encounter" };
   }
   return data;
+}
+
+/**
+ * A Pact of the Chain servant's Arrival (HB v0.10.103), on the summons card: saves against the Class Save DC, effects
+ * until the end of the creature's next turn unless it says otherwise; Greater Arrivals (15th) doubles a radius and
+ * lets a one-enemy Arrival take two.
+ */
+export function arrivalHtml(a) {
+  const dc = a.dc ? ` Saves are against your Class Save DC (${a.dc}).` : " Saves are against your Class Save DC.";
+  return `<p><strong>Arrival, ${esc(a.name)}:</strong> ${esc(a.text)}</p>
+    <p class="arn-card-meta">${esc(`Effects last until the end of the creature's next turn unless it says otherwise.${dc} A creature Stunned by an Arrival can't be Stunned by an Arrival again this encounter.${a.greater ? " Greater Arrivals: its radius doubles, and if it targets one enemy it targets two." : ""}`)}</p>`;
 }
 
 /** Make the creatures, put them on the map and in the combat, and remember them on the caster. */
@@ -456,12 +557,18 @@ async function placeSummon(caster, token, plan, now) {
     foundry.utils.setProperty(data, `flags.${SYS}.bestiary`, p.entry.uuid);
     if (plan.kind === "pact") pactPowers(data);
     if (plan.double) {
-      const hp = data.system.attributes.hp;
-      hp.max = (hp.max || 1) * 2; hp.value = hp.max;
       for (const it of data.items ?? []) {
         if (it.system?.damage) it.system.damage = doubleDice(it.system.damage);
         for (const b of it.system?.bonusDamage ?? []) b.formula = doubleDice(b.formula);
       }
+    }
+    // A Warlock's servant has the HP and AC of its Shared Summons table (HB v0.10.103), and Servant's Vigour adds
+    // temporary HP equal to the Warlock's level and +1 AC.
+    if (plan.servant) {
+      const hp = data.system.attributes.hp;
+      hp.max = plan.servant.hp; hp.value = hp.max;
+      data.system.attributes.ac = plan.servant.ac + (plan.vigour ? 1 : 0);
+      if (plan.vigour) hp.temp = plan.vigour;
     }
     const actor = await Actor.create(data, { arneyanGrant: true });
     actorIds.push(actor.id);
@@ -487,14 +594,14 @@ async function placeSummon(caster, token, plan, now) {
   const rec = {
     id: foundry.utils.randomID(), name: names.join(", "),
     source: plan.name, kind: plan.kind, tier: plan.tier ?? 0, sceneId: scene.id, tokenIds: made.map(t => t.id), actorIds,
-    endsAt: now + plan.seconds, expires, concentration: plan.concentration
+    endsAt: now + plan.seconds, expires, concentration: plan.concentration, ...(plan.chain ? { chain: true } : {})
   };
   await caster.update({ [`flags.${SYS}.summon`]: rec });
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: caster }),
     content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-dragon"></i> <span>${esc(caster.name)} summons ${esc(rec.name)}</span></header>
       <p>${esc(plan.name)}${plan.rolled ? ` (${esc(plan.rolled)} rolled: ${made.length})` : ""}. ${made.length} creature${made.length === 1 ? "" : "s"} beside ${esc(caster.name)}, for ${formatSpan(plan.seconds)}${plan.concentration ? " while concentrating" : ""}.${combat ? " They act straight after their summoner." : ""}</p>
-      ${plan.note ? `<p class="arn-card-meta">${esc(plan.note)}</p>` : ""}</div>`
+      ${plan.note ? `<p class="arn-card-meta">${esc(plan.note)}</p>` : ""}${plan.arrival ? arrivalHtml(plan.arrival) : ""}</div>`
   });
   return rec;
 }
@@ -516,9 +623,10 @@ export async function endSummon(caster, reason = "ended") {
     const a = game.actors.get(id);
     if (a && !game.scenes.some(s => s.tokens.some(t => t.actorId === id))) await a.delete({ arneyanForce: true }).catch(() => null);
   }
-  if (reason === "slain" && rec.kind === "pact") await caster.setFlag(SYS, "pactSlain", true);
+  // A slain servant: not again until a long rest; a Pact of the Chain servant once the encounter ends (HB v0.10.103).
+  if (reason === "slain" && rec.kind === "pact") await caster.setFlag(SYS, "pactSlain", rec.chain ? "encounter" : true);
   const why = { replaced: "a new summoning replaces it", dismissed: "dismissed", time: "its time is up", concentration: "concentration ended", slain: "slain", attacker: "another spell-made attacker replaces it" }[reason] ?? reason;
-  if (rec.name) ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: caster }), content: `<div class="arn-card"><p><i class="fa-solid fa-dragon"></i> ${esc(caster.name)}'s ${esc(rec.name)} (${esc(rec.source)}) departs: ${esc(why)}.${reason === "slain" && rec.kind === "pact" ? " It can't be called again until a long rest." : ""}</p></div>` });
+  if (rec.name) ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: caster }), content: `<div class="arn-card"><p><i class="fa-solid fa-dragon"></i> ${esc(caster.name)}'s ${esc(rec.name)} (${esc(rec.source)}) departs: ${esc(why)}.${reason === "slain" && rec.kind === "pact" ? (rec.chain ? " It can be called again once the encounter ends." : " It can't be called again until a long rest.") : ""}</p></div>` });
 }
 
 /** Actors (world and unlinked tokens) holding a summon record. */
@@ -607,7 +715,8 @@ export function registerSummons() {
     if (!pact && !(item.type === "spell" && SUMMON_SPELLS[item.name])) return;
     const card = html.querySelector?.(".arn-card") ?? html;
     if (!card || card.querySelector(".arn-summon-btn")) return;
-    const mode = /ritual/i.test(card.querySelector(".arn-card-title")?.textContent ?? "") ? "ritual" : "combat";
+    const title = card.querySelector(".arn-card-title")?.textContent ?? "";
+    const mode = /ritual/i.test(title) ? "ritual" : /bound servant/i.test(title) ? "bound" : "combat";
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "arn-summon-btn";
@@ -657,9 +766,10 @@ export function registerSummons() {
     if (followers.length) c.parent.updateEmbeddedDocuments("Combatant", followers.map(x => ({ _id: x.id, initiative: c.initiative - 0.01 })), { arneyanSummon: true }).catch(() => null);
   });
 
-  // A long rest lets a slain pact servant be called again.
+  // A long rest lets a slain pact servant be called again, and refills the Bound Servants.
   Hooks.on("updateActor", (actor, changes, options, userId) => {
-    if (userId !== game.user.id || !foundry.utils.hasProperty(changes, "system.rest.haven") || !actor.getFlag(SYS, "pactSlain")) return;
-    actor.unsetFlag(SYS, "pactSlain");
+    if (userId !== game.user.id || !foundry.utils.hasProperty(changes, "system.rest.haven")) return;
+    if (actor.getFlag(SYS, "pactSlain")) actor.unsetFlag(SYS, "pactSlain");
+    if (actor.getFlag(SYS, "pactBound")) actor.unsetFlag(SYS, "pactBound");
   });
 }

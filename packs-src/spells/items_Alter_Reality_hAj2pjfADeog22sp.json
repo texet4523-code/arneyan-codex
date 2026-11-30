@@ -1,0 +1,52 @@
+{
+ "_id": "hAj2pjfADeog22sp",
+ "_key": "!items!hAj2pjfADeog22sp",
+ "name": "Alter Reality",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-charm.svg",
+ "system": {
+  "description": "<p><strong>Cast as a spell:</strong> copies any spell of 9th level or lower from your own class's list, or any spell from another list of 7th level or lower, with the same rules as Wish.</p><ul><li><strong>Cast as a Ritual:</strong> no slot; <strong>1 hour</strong>; 2,500 gp of components; you gain 2 levels of Exhaustion.</li><li>Your power names a price besides: a Warlock's patron a service, a Witch's coven a favour, a Bard's muse a tale to be told.</li><li>Choose one: Rewrite one belief held by everyone in a settlement, as Fabricated Truth, for a year; End any curse, disease, affliction, attribute loss or Exhaustion; Free a creature from Imprisonment, Temporal Stasis, Maze or Trap the Soul; Return a dead creature to life as True Resurrection, with no body or time limit (plus 25,000 gp of diamond dust); Carry up to 8 creatures anywhere on any plane.</li><li>Any other effect must be approved by the GM before the ritual begins.</li><li>It can't kill a creature outright or grant levels, and the GM names its cost up front.</li><li>A Warlock or Bard of 17th level or higher can perform this as a Ritual, though not cast it as a spell.</li></ul><p class=\"arn-note\"><strong>Costly component:</strong> see Rare Spell Components in the Shopkeeper's Catalogue.</p><p class=\"arn-note\"><strong>Classes:</strong> Witch</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/alter-reality"
+  },
+  "level": 9,
+  "className": "Witch",
+  "classes": [
+   "Witch"
+  ],
+  "school": "Enchantment",
+  "castingTime": "1 action",
+  "range": "",
+  "duration": "",
+  "area": "",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": true,
+  "prepared": false,
+  "save": "",
+  "saveEffect": "",
+  "damage": "",
+  "damageType": "",
+  "reversible": false,
+  "costly": true,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "DZhLUyqqvQ2IZkrt",
+ "sort": 414,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

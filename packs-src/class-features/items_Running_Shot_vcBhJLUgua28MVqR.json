@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-bowman.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> If you moved at least <strong>10ft</strong> this turn before attacking with a bow, gain <strong>Advantage</strong> on your first bow attack roll that turn.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> If you moved at least <strong>10ft</strong> on your turn before attacking with a bow, you have <strong>Advantage</strong> on your first bow attack roll this turn against a creature within <strong>30ft</strong> of you.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -26,7 +26,7 @@
    {
     "key": "adv.attack.first",
     "value": "1",
-    "when": "if you moved at least 10ft this turn first",
+    "when": "if you moved at least 10ft this turn first, against a creature within 30ft",
     "label": "",
     "weapon": "bow:remind"
    }

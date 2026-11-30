@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-bowman.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Once per encounter, make a single ranged attack against any target you have line of sight to, regardless of range, cover, or obstruction: the shot arcs and curves as needed to arrive. No distance penalty applies, Half and Full Cover do not hinder it, and the attack can't be a Called Shot.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Once per encounter, when you use your action to attack with a bow, one arrow of your choice can target any creature you can see, whatever the range. Half, three-quarters and full cover don't hinder it, and it can't be a Called Shot.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -30,7 +30,7 @@
     "damageType": "",
     "ability": "",
     "save": "",
-    "text": "Make one ranged attack against any target in line of sight, ignoring range, cover and obstruction.",
+    "text": "When you use your action to attack with a bow: one arrow of your choice can target any creature you can see, whatever the range. Half, three-quarters and full cover don't hinder it, and it can't be a Called Shot.",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 1,
@@ -54,7 +54,7 @@
  },
  "effects": [],
  "folder": "94jD7AK3Cd6vcPUH",
- "sort": 20,
+ "sort": 21,
  "ownership": {
   "default": 0
  },

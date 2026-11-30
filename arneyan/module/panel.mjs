@@ -27,7 +27,7 @@ function entries(actor) {
     const cond = status ? ARNEYAN.conditions[status] : null;
     const badge = badgeOf(e);
     const counted = !!cond && counterKind(status) !== "none";
-    const what = status === "burning" ? "stacks (1d6 each)" : status === "poisoned" ? "venom (1d6 a turn)" : "rounds left";
+    const what = status === "burning" ? "stacks (1d6 each)" : status === "bleeding" ? "wounds (1d4 each)" : status === "poisoned" ? "venom (1d6 a turn)" : "rounds left";
     const rules = (f.rules ?? []).map(r => `${r.key} ${r.value}${r.when ? ` (${r.when})` : ""}`).join(", ");
     out.push({
       kind: "effect", id: e.uuid, img: e.img || (status ? `systems/${SYS}/assets/conditions/${status}.svg` : "icons/svg/aura.svg"),

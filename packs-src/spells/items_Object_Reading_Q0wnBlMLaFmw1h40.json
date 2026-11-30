@@ -1,0 +1,55 @@
+{
+ "_id": "Q0wnBlMLaFmw1h40",
+ "_key": "!items!Q0wnBlMLaFmw1h40",
+ "name": "Object Reading",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-third-eye.svg",
+ "system": {
+  "description": "<p><strong>Touch</strong>; one object.</p><ul><li>You learn one thing about an emotional event the object was present for in the last week: who held it when they were afraid, angry or grieving, and roughly why.</li><li>Cast it again on the same object for more about that event, or for another one.</li><li>The window grows with your level: a month at 3rd, a year at 7th, a decade at 11th, a century at 15th, its whole history at 17th.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Illusionist, Warlock, Witch, Bard</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/object-reading"
+  },
+  "level": 1,
+  "className": "",
+  "classes": [
+   "Illusionist",
+   "Warlock",
+   "Witch",
+   "Bard"
+  ],
+  "school": "Divination",
+  "castingTime": "1 action",
+  "range": "Touch",
+  "duration": "",
+  "area": "",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "",
+  "saveEffect": "",
+  "damage": "",
+  "damageType": "",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "VsAUk70wD0mZrvI4",
+ "sort": 79,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

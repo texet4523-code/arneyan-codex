@@ -1,6 +1,50 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.142 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.143 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.143
+
+- **Player's Handbook v0.10.103, Monsters & Treasure v0.10.95 and Keeps & Kingdoms v0.5.11.** Your world updates itself when you load it.
+- **Conditions:**
+  - **Shaken** now covers the next attack roll or check.
+  - **Weakened** is Disadvantage on Strength-based attacks, Strength checks and Fortitude saves.
+  - **Six new conditions:** Unbalanced, Dazed, Dazzled, Addled, Fascinated and Bleeding, each with its own icon and its rolls applied.
+  - **Bleeding** stacks like Burning. It deals 1d4 for each wound at the start of the creature's turn, with a card for it.
+  - A solo shakes off Dazed and Fascinated like other control effects.
+- **Doubling Up:**
+  - Resistances to one damage type from two of a character's features add up, to 15 at most.
+  - A sense two features give reaches 30ft further.
+  - A second Advantage on the same save or check adds +2.
+- **55 new spells.** Their damage and save buttons are worked out from the text. Spells that mix damage types say so on the card.
+  - Flense and Stop Heart are touch attacks, and Stop Heart's target then saves.
+  - Doom Mark is a ranged touch attack.
+  - Shadow Magic is no longer marked as a concentration spell (it takes the copied spell's).
+- **Swashbuckler, rebuilt:**
+  - **New features:** Panache (Charisma modifier points an encounter for one more Flourish Manoeuvre a round), Bravado at 3rd (a Will save against your Class Save DC using Charisma, with Taunt or Rattle to apply) and Cut Off at 11th.
+  - **Parry** is now a d20 + BtH + Dexterity roll.
+  - **Opening Flourish** applies once a round.
+  - **Relentless Assault** moves to 9th: +1d6 on the second hit on a creature in your turn, and +2d6 on the third.
+  - **Master Duelist** at 10th leaves the creature Frightened and Unbalanced, and onlookers of lower Level Shaken.
+  - **Level moves:** Acrobatic Escape is now at 6th, Disarming Strike at 4th and Balestra at 7th.
+  - **Kits:** the Crimson Tide's Committed Blade and Captain's Bearing; the Eltor Court and Silver Serpent kits follow their new text.
+  - **Out-of-turn prompts:** you get prompts for Acrobatic Escape, and for Cut Off when a creature carrying your Bravado attacks an ally.
+- **Archer, rebuilt:**
+  - **New feature:** Grouping at 9th.
+  - **Running Shot** works against a creature within 30ft. The Longsight kit lifts that limit. Longshot (6th) is suggested on the attack card against a creature more than 60ft away.
+  - **Seeker** lets you pick Strength, Intelligence or Wisdom.
+  - **Twin Nock:** the second arrow has Disadvantage until 10th, whether you moved or not.
+  - **Pinning Shot** moves to 6th.
+  - The Net and Exploding Arrows' save buttons work again.
+- **Warlock:**
+  - **Invocations:** one more at 12th, with the new Shapes and Marks (Cone, Sigil, Ricochet, Halo, Comet, Beam, Wall, the Affliction Marks and more), Eldritch Mind, Misty Escape, Servant's Gate, Feeding Bond and Honed Servant.
+  - **Path gifts** show their Favour cost. Hellfire Rebuke and Summer's Fury are no longer once per round.
+- **Pact Summons:**
+  - Each Path has three servants a tier: Striker, Warden and Trickster. Each comes with its HP and AC from the Shared Summons table.
+  - **Bound Servant:** one free combat summons of your highest tier a day (two from 10th). The Pact of the Chain gets one more.
+  - **Sculptor and Blade:** their combat summons are one tier lower.
+  - **Pact of the Chain:** its servants get Servant's Vigour and make their Arrival on a combat summons (Greater Arrivals at 15th).
+  - **Lasting Summons** lengthens the summons.
+- **By hand:** the Sword of Wounding's Bleeding and a Chain Warlock's second servant (9th) are applied by hand, using the Bleeding condition and a second summons.
 
 ## What's new in 0.10.142
 

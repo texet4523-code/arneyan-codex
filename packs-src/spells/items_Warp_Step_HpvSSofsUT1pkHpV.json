@@ -1,0 +1,54 @@
+{
+ "_id": "HpvSSofsUT1pkHpV",
+ "_key": "!items!HpvSSofsUT1pkHpV",
+ "name": "Warp Step",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-transform.svg",
+ "system": {
+  "description": "<p><strong>Self</strong>. Your speed is +<strong>5ft</strong>, and you can move twice as part of your action. 5th: +<strong>10ft</strong>. 11th: it also works for climbing, flying or swimming, if you can.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer, Warlock</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/warp-step"
+  },
+  "level": 0,
+  "className": "",
+  "classes": [
+   "Wizard",
+   "Sorcerer",
+   "Warlock"
+  ],
+  "school": "Transmutation",
+  "castingTime": "1 action",
+  "range": "Self",
+  "duration": "",
+  "area": "",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "",
+  "saveEffect": "",
+  "damage": "",
+  "damageType": "",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "dTT7k26x8ayyUTNM",
+ "sort": 34,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

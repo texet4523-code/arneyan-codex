@@ -98,23 +98,41 @@ const warlock = docs("classes").find(d => d.name === "Warlock");
 const wtext = strip(warlock.system.description);
 for (const k of docs("kits").filter(d => d.system.className === "Warlock" && !/^Pact of the /.test(d.name))) assert.ok(S.pactPath([k.name]), `${k.name} has a path`);   // HB v0.10.86: Pact kits aren't patrons
 assert.equal(S.pactPath(["Graz'zt (Warlock)"]), "abyss");
+// HB v0.10.103: three servants a tier (Striker, Warden, Trickster), each with the table's HP and AC and an Arrival.
 for (const p of Object.values(S.PACT_PATHS)) {
   assert.ok(wtext.includes(p.label), p.label);
-  for (const names of p.pool) {
-    for (const n of names) assert.ok(byName.has(n), `${n} is in the Bestiary`);
-    assert.ok(wtext.includes(names.length > 1 ? `${names[0]} pair` : names[0]), `${names[0]} is in the Warlock's table`);
+  assert.equal(p.pool.length, 4, p.label);
+  for (const row of p.pool) {
+    assert.deepEqual(row.map(s => s.role), ["Striker", "Warden", "Trickster"], p.label);
+    for (const sv of row) {
+      assert.ok(byName.has(sv.creature), `${sv.creature} is in the Bestiary`);
+      assert.ok(wtext.includes(sv.name) && wtext.includes(`Arrival, ${sv.arrival.name}`), `${sv.name} and its Arrival are in the Warlock's table`);
+      assert.ok(sv.hp > 0 && sv.ac > 0 && sv.count >= 1 && sv.arrival.text, sv.name);
+    }
   }
 }
+assert.equal(S.PACT_PATHS.abyss.pool[0][1].count, 3, "three manes");
+assert.equal(S.PACT_PATHS.abyss.pool[1][1].count, 2, "a dretch pair");
+assert.equal(S.PACT_PATHS.infernal.pool[0][2].hp, 18, "the Imp's HP is the table's");
+assert.equal(S.pactKind(["Asmodeus (Warlock)", "Pact of the Chain (Warlock)"]), "chain");
+assert.equal(S.boundServants(3), 1); assert.equal(S.boundServants(10), 2); assert.equal(S.boundServants(10, "chain"), 3); assert.equal(S.boundServants(2, "chain"), 0);
+assert.deepEqual(S.pactTiersFor("combat", 11, { pact: "sculptor" }).map(t => t.tier), [1, 2], "Sculptor: combat summons one tier lower");
+assert.deepEqual(S.pactTiersFor("bound", 11, { pact: "sculptor" }).map(t => t.tier), [3], "Bound Servant: the highest tier");
+assert.deepEqual(S.pactTiersFor("combat", 3, { pact: "blade" }).map(t => t.tier), [], "Blade at 3rd: no combat summons but the Bound Servant");
+assert.deepEqual(S.pactTiersFor("ritual", 15, { pact: "blade", hasTier4: true }).map(t => t.tier), [1, 2, 3], "Blade: Tier 4 only through Bound Servant until 17th");
+assert.deepEqual(S.pactTiersFor("bound", 15, { pact: "blade", hasTier4: true }).map(t => t.tier), [4]);
+assert.deepEqual(S.pactTiersFor("combat", 11, { pact: "chain" }).map(t => t.tier), [1, 2, 3]);
+assert.ok(S.arrivalHtml({ name: "Baying", text: "each enemy within 15ft makes a Will save or is Frightened of the hound.", dc: 14, greater: true }).includes("Greater Arrivals"));
 const pactText = strip(docs("class-features").find(d => d.name === "Pact Summons").system.description);
-assert.ok(pactText.includes("combat summons uses your action and lasts 1 minute") && pactText.includes("lasts 1 hour") && pactText.includes("double the HP and damage dice"));
+assert.ok(pactText.includes("combat summons uses your action and lasts 1 minute") && pactText.includes("lasts 1 hour") && pactText.includes("double the HP and damage dice") && pactText.includes("Sculptor and Blade"));
 assert.deepEqual(S.pactTiers(7).map(t => t.tier), [1, 2]);
 assert.deepEqual(S.pactTiers(15).map(t => t.tier), [1, 2, 3]);
 assert.deepEqual(S.pactTiers(15, true).map(t => t.slot), [1, 2, 3, 5]);
 assert.equal(S.doubleDice("1d4"), "2d4");
 assert.equal(S.doubleDice("1d6+2 plus 2d4"), "2d6+2 plus 4d4");
 assert.equal(S.doubleDice("1"), "1");
-assert.ok(S.pactDoubled(1) && S.pactDoubled(2) && S.pactDoubled(3) && S.pactDoubled(4, "Erinyes") && S.pactDoubled(4, "Treant"), "K198 doubling");
-assert.ok(!S.pactDoubled(4, "Vrock") && !S.pactDoubled(4, "Star Spawn Hulk"), "other Tier 4 rows stay");
+assert.ok(S.pactDoubled(1, 12) && S.pactDoubled(2) && S.pactDoubled(3) && S.pactDoubled(4, 7) && S.pactDoubled(4, 9), "doubling: Tiers 1 to 3, and Tier 4 of Level 9 or lower");
+assert.ok(!S.pactDoubled(4, 11) && !S.pactDoubled(4, 12) && !S.pactDoubled(4, 10), "other Tier 4 rows stay");
 const combats = new Map([["c", { started: true, round: 4, turn: 2 }]]);
 assert.equal(S.summonOver({ endsAt: 10, expires: { combat: "c", round: 4, turn: 3 } }, 999, combats), false, "the combat's clock, not the world's");
 assert.equal(S.summonOver({ endsAt: 10, expires: { combat: "c", round: 4, turn: 2 } }, 0, combats), true);

@@ -1,0 +1,54 @@
+{
+ "_id": "XNzC3680EZkVve1C",
+ "_key": "!items!XNzC3680EZkVve1C",
+ "name": "Tear the Veil",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
+ "system": {
+  "description": "<p><strong>Range 300ft</strong>; a <strong>60ft</strong>-radius burst; concentration, up to <strong>1 minute</strong>.</p><ul><li>The world tears open onto the void.</li><li>The area is difficult terrain for the living.</li><li>When you cast it, and each round you keep it, each living creature there takes <strong>6d12</strong> necrotic and is pulled <strong>30ft</strong> towards the centre.</li><li>A <strong>Fortitude save</strong> halves the damage and the pull.</li><li>A living creature that starts its turn within <strong>15ft</strong> of the centre gains 1 level of Exhaustion.</li><li>One that starts its turn there with 4 or more makes a <strong>Fortitude save</strong> or crumbles to ash and rises as a wraith under no one's control.</li><li>That is a kill effect.</li></ul><p class=\"arn-note\">When you cast it and each round you keep it.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Necromancer, Witch</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/tear-the-veil"
+  },
+  "level": 9,
+  "className": "",
+  "classes": [
+   "Cleric",
+   "Necromancer",
+   "Witch"
+  ],
+  "school": "Necromancy",
+  "castingTime": "1 action",
+  "range": "Range 300ft",
+  "duration": "",
+  "area": "60ft radius",
+  "components": "V, S",
+  "concentration": true,
+  "ritual": false,
+  "prepared": false,
+  "save": "fort",
+  "saveEffect": "Half damage and half the pull",
+  "damage": "6d12",
+  "damageType": "necrotic",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "circle",
+   "size": 60,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": true,
+   "rounds": "10",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "DZhLUyqqvQ2IZkrt",
+ "sort": 441,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

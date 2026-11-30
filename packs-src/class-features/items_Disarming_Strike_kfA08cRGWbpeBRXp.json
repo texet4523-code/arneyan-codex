@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-sparkling-sabre.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Once per round, when you hit, the target also makes a <strong>Fortitude save</strong> against your Class Save DC or drops what it holds, and you may knock it <strong>10ft</strong> away.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Once per round, when you hit a creature with a melee weapon attack, it must succeed on a <strong>Fortitude save</strong> against your Class Save DC or drop one item it holds. You can knock the item up to <strong>10ft</strong> away. This is a rider.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -17,15 +17,15 @@
    "max": 0,
    "per": ""
   },
-  "save": "fort",
+  "save": "",
   "dc": null,
   "damage": "",
-  "level": 7,
+  "level": 4,
   "className": "Swashbuckler"
  },
  "effects": [],
  "folder": "izulQ2PeBRinttAY",
- "sort": 8,
+ "sort": 7,
  "ownership": {
   "default": 0
  },

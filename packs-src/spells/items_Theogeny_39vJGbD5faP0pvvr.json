@@ -1,0 +1,52 @@
+{
+ "_id": "39vJGbD5faP0pvvr",
+ "_key": "!items!39vJGbD5faP0pvvr",
+ "name": "Theogeny",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
+ "system": {
+  "description": "<p><strong>A 120ft radius around you, moving with you</strong>; <strong>1 minute</strong>.</p><ul><li>Your god's realm flowers around you.</li><li>Your allies there fly at their speed, and their weapon hits deal +<strong>1d10</strong> radiant (necrotic if your god's Allegiance is Evil).</li><li>Your enemies there take 5 more damage from that type, and take 10 of it whenever a hit against them is a natural 20 or they roll a natural 1 on a save.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Cleric</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/theogeny"
+  },
+  "level": 9,
+  "className": "Cleric",
+  "classes": [
+   "Cleric"
+  ],
+  "school": "Evocation",
+  "castingTime": "1 action",
+  "range": "",
+  "duration": "",
+  "area": "120ft radius",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "",
+  "saveEffect": "",
+  "damage": "",
+  "damageType": "",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "circle",
+   "size": 120,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": true,
+   "rounds": "10",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "DZhLUyqqvQ2IZkrt",
+ "sort": 443,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

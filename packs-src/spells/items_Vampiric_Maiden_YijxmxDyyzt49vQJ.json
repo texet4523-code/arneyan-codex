@@ -1,0 +1,54 @@
+{
+ "_id": "YijxmxDyyzt49vQJ",
+ "_key": "!items!YijxmxDyyzt49vQJ",
+ "name": "Vampiric Maiden",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
+ "system": {
+  "description": "<p><strong>Range 30ft</strong>; one creature.</p><ul><li>A ghostly iron maiden snaps shut on it: <strong>4d4</strong> piercing and <strong>4d4</strong> necrotic damage.</li><li>You gain <strong>temporary HP</strong> equal to the necrotic damage dealt, for <strong>1 minute</strong>.</li><li>On a failed save it is also held in place for <strong>1 round</strong>, until it spends an action to pull free.</li><li>A success halves the damage and there is no hold.</li></ul><p class=\"arn-note\"><strong>4d4</strong> piercing plus <strong>4d4</strong> necrotic. You gain <strong>temporary HP</strong> equal to the necrotic damage dealt.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Necromancer</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/vampiric-maiden"
+  },
+  "level": 4,
+  "className": "",
+  "classes": [
+   "Wizard",
+   "Warlock",
+   "Necromancer"
+  ],
+  "school": "Necromancy",
+  "castingTime": "1 action",
+  "range": "Range 30ft",
+  "duration": "",
+  "area": "",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "fort",
+  "saveEffect": "Half damage and no hold",
+  "damage": "4d4 + 4d4",
+  "damageType": "",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "gmeeLA9Ry0Rv4bd0",
+ "sort": 256,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

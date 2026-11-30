@@ -1,0 +1,87 @@
+{
+ "_id": "1RSkjktUFE7IGQZD",
+ "_key": "!items!1RSkjktUFE7IGQZD",
+ "name": "Bravado",
+ "type": "ability",
+ "img": "systems/arneyan/assets/icons/kit-sparkling-sabre.svg",
+ "system": {
+  "description": "<ul><li><strong>Effect:</strong> Once per round, when you hit a creature with a melee weapon attack, you can make it attempt a <strong>Will save</strong> against your Class Save DC, using Charisma as the key attribute for this feature. On a failure, choose one:<ul><li><strong>Taunt:</strong> it takes a rash act, as the Taunt manoeuvre (Combat Manoeuvres in The Arneyan Codex), with no contest. Taunt's once-per-fight limit doesn't apply to your Bravado.</li><li><strong>Rattle:</strong> it is Shaken until the end of its next turn.</li></ul></li><li>Bravado is a rider: a hit carries only one rider (Disarming Strike, Master Duelist and Bravado are all riders).</li></ul>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/classes/swashbuckler"
+  },
+  "kind": "class",
+  "uses": {
+   "value": 0,
+   "max": 0,
+   "per": ""
+  },
+  "save": "will",
+  "dc": null,
+  "damage": "",
+  "level": 3,
+  "className": "Swashbuckler",
+  "activities": [
+   {
+    "name": "Bravado",
+    "kind": "save",
+    "formula": "10 + max(1, floor(@cl / 2)) + @abilities.cha.mod",
+    "damageType": "",
+    "ability": "",
+    "save": "will",
+    "text": "Once per round, when you hit a creature with a melee weapon attack: it makes a Will save against your Class Save DC, using Charisma. On a failure, choose Taunt (it takes a rash act, as the Taunt manoeuvre, with no contest; Taunt's once-per-fight limit doesn't apply) or Rattle (it is Shaken until the end of its next turn). Bravado is a rider: a hit carries only one rider.",
+    "minLevel": 0,
+    "maxLevel": 0,
+    "cost": 0,
+    "per": "round",
+    "target": "one",
+    "removeConditions": false,
+    "bonus": "",
+    "count": "",
+    "weapons": "",
+    "disadvantage": "",
+    "disUntil": 0,
+    "damageBonus": "",
+    "noStack": "",
+    "targetLevel": "",
+    "reaction": false,
+    "noDamage": false,
+    "effect": "Bravado: Taunt, Bravado: Rattle",
+    "spendAny": false
+   }
+  ],
+  "applies": [
+   {
+    "name": "Bravado: Taunt",
+    "target": "target",
+    "rounds": "1",
+    "statuses": [],
+    "rules": [
+     {
+      "key": "note.attack",
+      "value": "Bravado (Taunt): it takes a rash act, as the Taunt manoeuvre.",
+      "when": "",
+      "label": ""
+     }
+    ]
+   },
+   {
+    "name": "Bravado: Rattle",
+    "target": "target",
+    "rounds": "1",
+    "statuses": [
+     "shaken"
+    ],
+    "rules": []
+   }
+  ]
+ },
+ "effects": [],
+ "folder": "izulQ2PeBRinttAY",
+ "sort": 6,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

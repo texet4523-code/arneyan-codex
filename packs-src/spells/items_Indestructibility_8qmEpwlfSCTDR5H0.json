@@ -1,0 +1,55 @@
+{
+ "_id": "8qmEpwlfSCTDR5H0",
+ "_key": "!items!8qmEpwlfSCTDR5H0",
+ "name": "Indestructibility",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-magic-shield.svg",
+ "system": {
+  "description": "<p><strong>Self</strong>; until the start of your next turn. Nothing harms you: no damage, no condition, no effect you don't allow, except from an artefact or a god.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Cleric, Sorcerer, Druid</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/indestructibility"
+  },
+  "level": 9,
+  "className": "",
+  "classes": [
+   "Wizard",
+   "Cleric",
+   "Sorcerer",
+   "Druid"
+  ],
+  "school": "Abjuration",
+  "castingTime": "1 action",
+  "range": "Self",
+  "duration": "",
+  "area": "",
+  "components": "V",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "",
+  "saveEffect": "",
+  "damage": "",
+  "damageType": "",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "DZhLUyqqvQ2IZkrt",
+ "sort": 428,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

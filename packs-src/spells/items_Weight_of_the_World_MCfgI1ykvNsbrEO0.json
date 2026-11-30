@@ -1,0 +1,53 @@
+{
+ "_id": "MCfgI1ykvNsbrEO0",
+ "_key": "!items!MCfgI1ykvNsbrEO0",
+ "name": "Weight of the World",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-transform.svg",
+ "system": {
+  "description": "<p><strong>Range 120ft</strong>; one creature. Crushing gravity for an instant: <strong>4d12</strong> bludgeoning damage, and it is <strong>Bleeding</strong>, taking <strong>1d12</strong> a turn instead of <strong>1d4</strong>. On a failed save it is also <strong>Stunned</strong> (stun rule) and <strong>Dazzled</strong> for <strong>1 minute</strong>. On a success it takes half damage and no stun.</p><p class=\"arn-note\">It is also <strong>Bleeding</strong>, taking <strong>1d12</strong> a turn instead of <strong>1d4</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/weight-of-the-world"
+  },
+  "level": 5,
+  "className": "",
+  "classes": [
+   "Wizard",
+   "Warlock"
+  ],
+  "school": "Transmutation",
+  "castingTime": "1 action",
+  "range": "Range 120ft",
+  "duration": "",
+  "area": "",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "fort",
+  "saveEffect": "Half damage; not Stunned or Dazzled",
+  "damage": "4d12",
+  "damageType": "bludgeoning",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "ou2DIMq26iUx90nk",
+ "sort": 309,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

@@ -1,0 +1,54 @@
+{
+ "_id": "Tcsr45h2ujuqRApI",
+ "_key": "!items!Tcsr45h2ujuqRApI",
+ "name": "Living Thunderbolt",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-transform.svg",
+ "system": {
+  "description": "<p><strong>Self</strong>; <strong>1 minute</strong>.</p><ul><li>You become living lightning: You fly <strong>60ft</strong>; You have Resistance 10 to lightning; You slip any non-magical hold; You can move through creatures.</li><li>Each creature you pass through takes <strong>4d12</strong> lightning, and a <strong>Reflex save</strong> halves it.</li><li>On a failure it is also <strong>Dazzled</strong> for <strong>1 round</strong>.</li><li>A creature can take this <strong>once a round</strong>.</li></ul><p class=\"arn-note\">Each creature you pass through, <strong>once a round</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer, Druid</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/living-thunderbolt"
+  },
+  "level": 6,
+  "className": "",
+  "classes": [
+   "Wizard",
+   "Sorcerer",
+   "Druid"
+  ],
+  "school": "Transmutation",
+  "castingTime": "1 action",
+  "range": "Self",
+  "duration": "",
+  "area": "",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "ref",
+  "saveEffect": "Half damage and not Dazzled",
+  "damage": "4d12",
+  "damageType": "lightning",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "QXlHSuL0zo9FjlxT",
+ "sort": 330,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

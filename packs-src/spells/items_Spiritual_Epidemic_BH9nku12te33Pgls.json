@@ -1,0 +1,54 @@
+{
+ "_id": "BH9nku12te33Pgls",
+ "_key": "!items!BH9nku12te33Pgls",
+ "name": "Spiritual Epidemic",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
+ "system": {
+  "description": "<p><strong>Range 120ft</strong>; one creature. On a failed save it is Weakened and <strong>Addled</strong> for <strong>1 minute</strong>, then stays <strong>Addled</strong> for good. Anyone who casts a spell on it is struck too, and must save the same way. On a success the conditions last <strong>1 round</strong> only.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Witch, Necromancer</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/spiritual-epidemic"
+  },
+  "level": 8,
+  "className": "",
+  "classes": [
+   "Cleric",
+   "Witch",
+   "Necromancer"
+  ],
+  "school": "Necromancy",
+  "castingTime": "1 action",
+  "range": "Range 120ft",
+  "duration": "",
+  "area": "",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "will",
+  "saveEffect": "The conditions last 1 round only",
+  "damage": "",
+  "damageType": "",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "8Ed5D8Wy08SRs3fv",
+ "sort": 406,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

@@ -188,7 +188,7 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-third-eye.svg",
    "system": {
-    "description": "<p><strong>Self</strong>; <strong>60ft cone</strong>; <strong>1 round per level</strong>. You see which creatures and objects in the cone carry magic, and the school of the strongest aura. Blocked by <strong>1ft</strong> of stone, 1 inch of metal or <strong>3ft</strong> of wood.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Cleric, Warlock, Sorcerer, Bard, Paladin, Spellblade, Necromancer, Witch</p>",
+    "description": "<p><strong>Self</strong>; <strong>60ft cone</strong>; <strong>1 round per level</strong>.</p><ul><li>You see which creatures and objects in the cone carry magic, and the school of the strongest aura.</li><li>Blocked by <strong>1ft</strong> of stone, 1 inch of metal or <strong>3ft</strong> of wood.</li><li><strong>Higher levels:</strong> 5th: you learn the spell level of the strongest aura. 11th: you know which <strong>5ft</strong> square it comes from. 17th: you learn every aura's school and level.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Cleric, Warlock, Sorcerer, Bard, Paladin, Spellblade, Necromancer, Witch</p>",
     "source": {
      "book": "phb",
      "page": 0,
@@ -340,7 +340,7 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-domino-mask.svg",
    "system": {
-    "description": "<p><strong>Range 30ft</strong>; <strong>1 minute</strong>. Create a small, still, silent visual illusion of an object or creature in a <strong>5ft cube</strong>, with no smell or heat. See Illusions and disbelief.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Bard</p>",
+    "description": "<p><strong>Range 30ft</strong>; <strong>1 minute</strong>. Create a small, still, silent visual illusion of an object or creature in a <strong>5ft cube</strong>, with no smell or heat. See Illusions and disbelief. <strong>Higher levels:</strong> 5th: sound or image. 11th: both, and it can move within <strong>30ft</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Bard</p>",
     "source": {
      "book": "phb",
      "page": 0,

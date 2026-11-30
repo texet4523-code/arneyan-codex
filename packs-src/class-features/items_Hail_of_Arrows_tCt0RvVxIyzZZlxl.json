@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-bowman.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Once per encounter, as your action, make one bow attack against every creature in a <strong>15ft radius</strong> within long range (Longshot's range), rolling damage separately for each. Hail of Arrows uses plain arrows only.</li><li>15th level: a <strong>30ft radius</strong>, and a second use per encounter</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Once per encounter, as your action, make one bow attack against every creature within <strong>15ft</strong> of a point you choose within your bow's long range, rolling damage separately for each. It uses plain arrows, except as follows.</li><li>11th level: you can make the whole volley one 1st-tier special arrow type, spending 1 from your daily pool for each creature it hits. This is the exception to the one-special-arrow-a-round rule.</li><li>15th level: the radius becomes <strong>30ft</strong>, and you get a second use per encounter.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -31,7 +31,7 @@
     "damageType": "",
     "ability": "",
     "save": "",
-    "text": "As your action, make one bow attack against every creature in a {1:15ft, 15:30ft} radius within long range, rolling damage separately for each. Plain arrows only.",
+    "text": "As your action: one bow attack against every creature within {1:15ft, 15:30ft} of a point you choose within your bow's long range, rolling damage separately for each. Plain arrows, except that from 11th level the whole volley can be one 1st-tier special arrow type, spending 1 from your daily pool for each creature it hits (the exception to one special arrow a round).",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 1,
@@ -55,7 +55,7 @@
  },
  "effects": [],
  "folder": "94jD7AK3Cd6vcPUH",
- "sort": 10,
+ "sort": 11,
  "ownership": {
   "default": 0
  },

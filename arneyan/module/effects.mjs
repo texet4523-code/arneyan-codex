@@ -388,7 +388,7 @@ export function collectRules(actor, baseData = {}) {
       }
       rules = (rules ?? []).filter(r => !capped(r));
     }
-    push(rules, item.name, { cl }, weaponPicks(item.system, cl));
+    push(rules, item.name, { cl, kind: item.type }, weaponPicks(item.system, cl));
   }
   for (const { rule, label, cl } of itemBest.values()) push([rule], label, { cl });
   // Active Effects on the actor (spells, abilities and conditions applied to it).
@@ -513,7 +513,8 @@ export class ModSet {
     if (key === "damage.reroll" || key === "heal.reroll") return this.#push(this.flags, key, { label: r.label, value: evalNumber(r.value, r.data) });
     if (Object.hasOwn(this.traits, key)) {
       for (const v of String(r.value ?? "").split(",").map(x => x.trim().toLowerCase()).filter(Boolean)) {
-        this.traits[key].push({ value: v, label: r.label });
+        // Doubling Up counts a character's own features (class, kit, ancestry and feat), not gear or spells on it.
+        this.traits[key].push({ value: v, label: r.label, feature: FEATURE_KINDS.has(r.data?.kind) });
       }
       return;
     }
@@ -630,6 +631,66 @@ export class ModSet {
  * A value that changes with level, as a level table: "1:1, 10:1d4" is 1 from 1st and 1d4 from 10th (Stun Attack's
  * rounds). Anything else comes back as it is.
  */
+/**
+ * Doubling Up (the Codex, HB v0.10.103): when two of your features give you the same thing, the second still counts.
+ * Resistances to the same type from two features add up, to 15 at most; a halving resistance stays as it is, and one
+ * typed on the sheet is kept beside them (not added). `list`: [{ value: "fire 5", label }].
+ */
+const FEATURE_KINDS = new Set(["ability", "feat", "ancestry", "kit", "class"]);
+export function doubledResists(list) {
+  const flat = new Map(), out = [];
+  for (const t of list ?? []) {
+    const v = String(t?.value ?? "").trim().toLowerCase();
+    const m = /^(\S+)\s+(\d+)$/.exec(v);
+    if (!v) continue;
+    if (!m || !t.feature) { out.push(v); continue; }
+    const g = flat.get(m[1]) ?? new Map();
+    const key = t.label || `#${g.size}`;
+    g.set(key, Math.max(g.get(key) ?? 0, Number(m[2])));
+    flat.set(m[1], g);
+  }
+  for (const [w, g] of flat) {
+    const amts = [...g.values()];
+    out.push(`${w} ${amts.length > 1 ? Math.min(15, amts.reduce((a, b) => a + b, 0)) : amts[0]}`);
+  }
+  return [...new Set(out)];
+}
+
+/**
+ * Doubling Up for senses: a sense you already have reaches 30ft further for each other feature that gives it, and
+ * low-light vision a second time becomes darkvision 30ft. `list`: [{ value: "Darkvision 60ft", label }] (one source
+ * per label; the ancestry's vision and the sheet's copy of it share one).
+ */
+export function doubledSenses(list) {
+  const groups = new Map();
+  for (const t of list ?? []) {
+    for (const v of String(t?.value ?? "").split(",").map(x => x.trim()).filter(Boolean)) {
+      const m = /^(.*?)\s*(\d+)\s*ft\.?$/i.exec(v);
+      const text = (m ? m[1] : v).trim();
+      const key = text.toLowerCase();
+      const g = groups.get(key) ?? { text, feet: null, labels: new Set() };
+      if (m) g.feet = Math.max(g.feet ?? 0, Number(m[2]));
+      // Only features count twice (the ancestry's vision is one); a spell's or an item's sense is the longer of the two.
+      g.labels.add(t.feature === false ? "" : (t.label || v));
+      groups.set(key, g);
+    }
+  }
+  const out = [];
+  for (const [key, g] of groups) {
+    const more = Math.max(0, [...g.labels].filter(Boolean).length - 1);
+    if (key === "low-light vision" && more > 0 && !groups.has("darkvision")) out.push("Darkvision 30ft");
+    else if (g.feet === null) out.push(g.text);
+    else out.push(`${g.text} ${g.feet + 30 * more}ft`);
+  }
+  return out;
+}
+
+/** Doubling Up for Advantage: a save or check that already has Advantage from one feature gets +2 from a second. */
+export function doublingUpParts(adv) {
+  const from = [...new Set(adv?.adv ?? [])];
+  return from.length >= 2 && !(adv?.dis ?? []).length ? [{ label: `Doubling Up (${from[1]}: a second Advantage)`, value: 2 }] : [];
+}
+
 export function byLevelTable(value, level) {
   const s = String(value ?? "").trim();
   if (!/^\d+\s*:/.test(s)) return value;

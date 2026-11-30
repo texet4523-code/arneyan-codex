@@ -154,6 +154,10 @@ export function turnDamageFor(actor, id) {
     const n = Math.max(1, conditionValue(actor, id));
     return { formula: `${n}d6`, type: "fire", label: n > 1 ? `Burning ${n}` : "Burning" };
   }
+  if (id === "bleeding") {
+    const n = Math.max(1, conditionValue(actor, id));
+    return { formula: `${n}d4`, type: "", label: n > 1 ? `Bleeding ${n}` : "Bleeding", note: "Ends when it is healed, treated, or saves (Fortitude, the source's DC) at the end of a turn." };
+  }
   if (id === "poisoned") {
     const stage = conditionValue(actor, id);
     if (!stage) return null; // Poisoned or Sickened by something that isn't a venom: no damage

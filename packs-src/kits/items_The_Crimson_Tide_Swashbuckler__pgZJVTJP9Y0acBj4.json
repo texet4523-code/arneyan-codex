@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-sparkling-sabre.svg",
  "system": {
-  "description": "<p>Opal's most aggressive duelling school: attack as defence, momentum as armour. It is taught to the fleet's captains, and Lankhmar's Opal founders carried it there.</p><ul><li><strong>Reshapes:</strong> Relentless Assault.</li><li><strong>Committed Blade:</strong> you gain Relentless Assault at 1st level. It adds <strong>2d4</strong> (<strong>3d4</strong> from 9th level).</li><li><strong>Noble Rivalry:</strong> <strong>Advantage</strong> on Intimidation checks and on checks involving duelling culture and noble rivalries.</li></ul>",
+  "description": "<p>Opal's most aggressive duelling school: attack as defence, momentum as armour. It is taught to the fleet's captains, and Lankhmar's Opal founders carried it there.</p><ul><li><strong>Reshapes:</strong> Relentless Assault.</li><li><strong>Committed Blade:</strong> from 1st level, <strong>once per round</strong>, when you hit a creature you've already hit since the start of your last turn (a Riposte counts), add <strong>1d4</strong> to the damage (<strong>1d6</strong> from 5th level). This isn't a rider.<ul><li>9th level: Relentless Assault's dice are d8s instead of d6s. Committed Blade still applies beside it.</li></ul></li><li><strong>Captain's Bearing:</strong> <strong>Advantage</strong> on Intimidation checks, and on Charisma checks with ships' officers, marines and navy captains.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -27,47 +27,18 @@
    {
     "name": "Committed Blade",
     "level": 1,
-    "description": "<p>You gain Relentless Assault at 1st level. It adds <strong>2d4</strong> (<strong>3d4</strong> from 9th level).</p>",
+    "description": "<p>From 1st level, <strong>once per round</strong>, when you hit a creature you've already hit since the start of your last turn (a Riposte counts), add <strong>1d4</strong> to the damage (<strong>1d6</strong> from 5th level). This isn't a rider.</p><p>9th level: Relentless Assault's dice are d8s instead of d6s. Committed Blade still applies beside it.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "activities": [
-     {
-      "name": "Relentless Assault",
-      "kind": "damage",
-      "formula": "1:2d4, 9:3d4",
-      "damageType": "",
-      "ability": "",
-      "save": "",
-      "text": "Relentless Assault from 1st level: once per round, when you hit a creature you have already hit since the start of your turn, add this in place of its 1d4.",
-      "minLevel": 0,
-      "maxLevel": 0,
-      "cost": 0,
-      "per": "round",
-      "target": "",
-      "removeConditions": false,
-      "bonus": "",
-      "count": "",
-      "weapons": "",
-      "disadvantage": "",
-      "disUntil": 0,
-      "damageBonus": "",
-      "noStack": "",
-      "targetLevel": "",
-      "reaction": false,
-      "noDamage": false,
-      "effect": "",
-      "spendAny": false
-     }
-    ],
     "rules": [
      {
       "key": "damage",
-      "value": "1:2d4, 9:3d4",
-      "when": "Relentless Assault (from 1st level; in place of its 1d4)",
+      "value": "1:1d4, 5:1d6",
+      "when": "Committed Blade: once per round, a hit on a creature you've already hit since the start of your last turn (a Riposte counts)",
       "label": ""
      }
     ],
@@ -75,9 +46,9 @@
     "active": false
    },
    {
-    "name": "Noble Rivalry",
+    "name": "Captain's Bearing",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on Intimidation checks and on checks involving duelling culture and noble rivalries.</p>",
+    "description": "<p><strong>Advantage</strong> on Intimidation checks, and on Charisma checks with ships' officers, marines and navy captains.</p>",
     "uses": {
      "value": 0,
      "max": 0,
@@ -94,7 +65,7 @@
      {
       "key": "adv.check",
       "value": "1",
-      "when": "Opal's duelling culture or noble rivalry",
+      "when": "Charisma checks with ships' officers, marines and navy captains",
       "label": ""
      }
     ],

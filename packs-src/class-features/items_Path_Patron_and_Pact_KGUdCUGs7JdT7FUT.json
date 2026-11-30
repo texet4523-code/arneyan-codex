@@ -32,7 +32,7 @@
     "damageType": "fire",
     "ability": "",
     "save": "",
-    "text": "Infernal (1st). Once per round, out of turn, when a creature damages you: it takes fire damage, no save. From 15th (The Pact Deepens) half as many dice again.",
+    "text": "Infernal (1st, 1 Favour). Out of turn, when a creature damages you: it takes fire damage, no save. From 15th (The Pact Deepens) half as many dice again.",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 1,
@@ -59,7 +59,7 @@
     "damageType": "",
     "ability": "",
     "save": "will",
-    "text": "Infernal (1st). A creature within 60ft makes a Will save. On a failure it can't attack you or target you with a spell until the end of its next turn, and it answers one question you ask truthfully.",
+    "text": "Infernal (1st, 1 Favour). A creature within 60ft makes a Will save. On a failure it can't attack you or target you with a spell until the end of its next turn, and it answers one question you ask truthfully.",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 1,
@@ -86,7 +86,7 @@
     "damageType": "",
     "ability": "",
     "save": "fort",
-    "text": "Infernal (8th). A creature within 60ft makes a Fortitude save or is Paralysed in ice for 1 minute, with Resistance to all damage but fire while encased. It saves again at the end of each of its turns.",
+    "text": "Infernal (8th, 1 Favour). A creature within 60ft makes a Fortitude save or is Paralysed in ice for 1 minute, with Resistance to all damage but fire while encased. It saves again at the end of each of its turns.",
     "minLevel": 8,
     "maxLevel": 0,
     "cost": 1,
@@ -113,7 +113,7 @@
     "damageType": "",
     "ability": "",
     "save": "ref",
-    "text": "Infernal (8th). A 30ft-radius burst on a point within 60ft, sparing creatures you choose: Reflex halves. Roll the damage below: 4d8 fire, or 8d8 radiant against undead and fiends (half as many dice again from 15th).",
+    "text": "Infernal (8th, 1 Favour). A 30ft-radius burst on a point within 60ft, sparing creatures you choose: Reflex halves. Roll the damage below: 4d8 fire, or 8d8 radiant against undead and fiends (half as many dice again from 15th).",
     "minLevel": 8,
     "maxLevel": 0,
     "cost": 1,
@@ -194,11 +194,11 @@
     "damageType": "",
     "ability": "",
     "save": "",
-    "text": "Abyss (1st, no Favour). A creature you kill with Eldritch Blast, a cantrip or a spell rises as a zombie at the start of your next turn. One at a time; it counts as one of your servants.",
+    "text": "Abyss (1st, no Favour). Once per encounter, when you kill a living creature with Eldritch Blast, a cantrip or a spell, it rises as a zombie on your side at the start of your next turn, with HP equal to twice your Warlock level. Constructs, undead and Solo creatures don't rise. It acts right after you, counts as your servant without using your one summon, and falls when the encounter ends.",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 0,
-    "per": "",
+    "per": "encounter",
     "target": "self",
     "removeConditions": false,
     "bonus": "",
@@ -221,7 +221,7 @@
     "damageType": "",
     "ability": "",
     "save": "will",
-    "text": "Abyss (1st). A creature within 60ft makes a Will save or is Terrified until the end of its next turn (it doesn't have to flee); on a natural 1, it is also Stunned.",
+    "text": "Abyss (1st, 1 Favour). A creature within 60ft makes a Will save or is Terrified until the end of its next turn (it doesn't have to flee); on a natural 1, it is also Stunned.",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 1,
@@ -248,7 +248,7 @@
     "damageType": "",
     "ability": "",
     "save": "",
-    "text": "Abyss (8th). For the encounter, the first attack against you each round has Disadvantage, and you can't be Charmed or Frightened. You can't cast spells with slots while it lasts; Eldritch Blast still works.",
+    "text": "Abyss (8th, 1 Favour). For the encounter, the first attack against you each round has Disadvantage, and you can't be Charmed or Frightened. You can't cast spells with slots while it lasts; Eldritch Blast still works.",
     "minLevel": 8,
     "maxLevel": 0,
     "cost": 1,
@@ -275,7 +275,7 @@
     "damageType": "",
     "ability": "",
     "save": "",
-    "text": "Abyss (8th). Mark a creature within 120ft for the encounter. You know where it is; one damaging spell or blast of yours each round deals extra damage to it (below); and once during the encounter, when it would drop you to 0 HP, you drop to 1 instead.",
+    "text": "Abyss (8th, 1 Favour). Mark a creature within 120ft for the encounter. You know where it is; one damaging spell or blast of yours each round deals extra damage to it (below); and once during the encounter, when it would drop you to 0 HP, you drop to 1 instead.",
     "minLevel": 8,
     "maxLevel": 0,
     "cost": 1,
@@ -329,7 +329,7 @@
     "damageType": "",
     "ability": "",
     "save": "",
-    "text": "Fey (1st). Step into a shadow within 10ft and out of another within 60ft. You may take one willing creature beside you along.",
+    "text": "Fey (1st, 1 Favour). Step into a shadow within 10ft and out of another within 60ft. You may take one willing creature beside you along.",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 1,
@@ -356,7 +356,7 @@
     "damageType": "",
     "ability": "",
     "save": "",
-    "text": "Fey (1st). Once per round, when a creature within 30ft fails a save against a damaging effect of yours, every die of that effect against it counts as its highest.",
+    "text": "Fey (1st, 1 Favour). When a creature within 30ft fails a save against a damaging effect of yours, every die of that effect against it counts as its highest.",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 1,
@@ -383,7 +383,7 @@
     "damageType": "",
     "ability": "",
     "save": "will",
-    "text": "Fey (8th). A creature within 60ft makes a Will save or for 1 minute is Blinded, has its speed halved and has Disadvantage on saves; it saves again at the end of each of its turns. This doesn't apply to an effect that kills outright.",
+    "text": "Fey (8th, 1 Favour). A creature within 60ft makes a Will save or for 1 minute is Blinded, has its speed halved and has Disadvantage on saves; it saves again at the end of each of its turns. This doesn't apply to an effect that kills outright.",
     "minLevel": 8,
     "maxLevel": 0,
     "cost": 1,
@@ -410,7 +410,7 @@
     "damageType": "",
     "ability": "",
     "save": "fort",
-    "text": "Fey (8th). A 20ft radius on a point within 60ft. Each enemy there makes a Fortitude save or is Restrained, saving again at the end of each of its turns.",
+    "text": "Fey (8th, 1 Favour). A 20ft radius on a point within 60ft. Each enemy there makes a Fortitude save or is Restrained, saving again at the end of each of its turns.",
     "minLevel": 8,
     "maxLevel": 0,
     "cost": 1,
@@ -437,7 +437,7 @@
     "damageType": "",
     "ability": "",
     "save": "fort",
-    "text": "Great Old One (1st). A creature or object within 30ft makes a Fortitude save: it takes the damage below (half on a success), and attacks against it have Advantage until the end of your next turn.",
+    "text": "Great Old One (1st, 1 Favour). A creature or object within 30ft makes a Fortitude save: it takes the damage below (half on a success), and attacks against it have Advantage until the end of your next turn.",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 1,
@@ -491,7 +491,7 @@
     "damageType": "",
     "ability": "",
     "save": "",
-    "text": "Great Old One (1st). You gain True Seeing for 1 minute.",
+    "text": "Great Old One (1st, 1 Favour). You gain True Seeing for 1 minute.",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 1,
@@ -518,7 +518,7 @@
     "damageType": "",
     "ability": "",
     "save": "will",
-    "text": "Great Old One (8th). A 20ft radius on a point within 60ft. Each creature there makes a Will save or is Stunned for 1 round and takes the damage below. The rift lingers one round: a creature that enters it or starts its turn there saves again.",
+    "text": "Great Old One (8th, 1 Favour). A 20ft radius on a point within 60ft. Each creature there makes a Will save or is Stunned for 1 round and takes the damage below. The rift lingers one round: a creature that enters it or starts its turn there saves again.",
     "minLevel": 8,
     "maxLevel": 0,
     "cost": 1,
@@ -572,7 +572,7 @@
     "damageType": "",
     "ability": "",
     "save": "",
-    "text": "Great Old One (8th). An eye (AC 15, 30 HP) appears within 60ft for 3 rounds. On each of your turns it fires a ray at a creature it can see (below). A creature it kills is disintegrated.",
+    "text": "Great Old One (8th, 1 Favour). An eye (AC 15, 30 HP) appears within 60ft for 3 rounds. On each of your turns it fires a ray at a creature it can see (below). A creature it kills is disintegrated.",
     "minLevel": 8,
     "maxLevel": 0,
     "cost": 1,
@@ -629,82 +629,82 @@
    "options": [
     {
      "name": "Hellfire Rebuke",
-     "text": "Path of the Infernal, 1st level: Once per round, out of turn, when a creature damages you, it takes 2d10 fire damage, +1d10 per 6 Warlock levels, no save.",
+     "text": "Path of the Infernal, 1st level (1 Favour): Out of turn, when a creature damages you, it takes 2d10 fire damage, +1d10 per 6 Warlock levels, no save.",
      "rules": []
     },
     {
      "name": "Binding Contract",
-     "text": "Path of the Infernal, 1st level: A creature within 60ft makes a Will save. On a failure it can't attack you or target you with a spell until the end of its next turn, and it answers one question you ask truthfully.",
+     "text": "Path of the Infernal, 1st level (1 Favour): A creature within 60ft makes a Will save. On a failure it can't attack you or target you with a spell until the end of its next turn, and it answers one question you ask truthfully.",
      "rules": []
     },
     {
      "name": "Ice Tomb",
-     "text": "Path of the Infernal, 8th level: A creature within 60ft makes a Fortitude save or is Paralysed in ice for 1 minute, with Resistance to all damage but fire while encased. It saves again at the end of each of its turns.",
+     "text": "Path of the Infernal, 8th level (1 Favour): A creature within 60ft makes a Fortitude save or is Paralysed in ice for 1 minute, with Resistance to all damage but fire while encased. It saves again at the end of each of its turns.",
      "rules": []
     },
     {
      "name": "Fallen Light",
-     "text": "Path of the Infernal, 8th level: A 30ft-radius burst on a point within 60ft, sparing creatures you choose. Undead and fiends take 8d8 radiant damage, others 4d8 fire; Reflex halves.",
+     "text": "Path of the Infernal, 8th level (1 Favour): A 30ft-radius burst on a point within 60ft, sparing creatures you choose. Undead and fiends take 8d8 radiant damage, others 4d8 fire; Reflex halves.",
      "rules": []
     },
     {
      "name": "Raise the Fallen",
-     "text": "Path of the Abyss, 1st level: A creature you kill with Eldritch Blast, a cantrip or a spell rises as a zombie at the start of your next turn. One at a time; it counts as one of your servants.",
+     "text": "Path of the Abyss, 1st level (no Favour): Once per encounter, when you kill a living creature with Eldritch Blast, a cantrip or a spell, it rises as a zombie on your side at the start of your next turn, with HP equal to twice your Warlock level. Constructs, undead and Solo creatures don't rise. It acts right after you, counts as your servant without using your one summon, and falls when the encounter ends.",
      "rules": []
     },
     {
      "name": "Maddening Gaze",
-     "text": "Path of the Abyss, 1st level: A creature within 60ft makes a Will save or is Terrified until the end of its next turn (it doesn't have to flee); on a natural 1, it is also Stunned.",
+     "text": "Path of the Abyss, 1st level (1 Favour): A creature within 60ft makes a Will save or is Terrified until the end of its next turn (it doesn't have to flee); on a natural 1, it is also Stunned.",
      "rules": []
     },
     {
      "name": "Bestial Fury",
-     "text": "Path of the Abyss, 8th level: For the encounter, the first attack against you each round has Disadvantage, and you can't be Charmed or Frightened. You can't cast spells with slots while it lasts; Eldritch Blast still works.",
+     "text": "Path of the Abyss, 8th level (1 Favour): For the encounter, the first attack against you each round has Disadvantage, and you can't be Charmed or Frightened. You can't cast spells with slots while it lasts; Eldritch Blast still works.",
      "rules": []
     },
     {
      "name": "The Hunt",
-     "text": "Path of the Abyss, 8th level: Mark a creature within 120ft for the encounter. You know where it is; one damaging spell or blast of yours each round deals +2d6 to it; and once during the encounter, when it would drop you to 0 HP, you drop to 1 instead.",
+     "text": "Path of the Abyss, 8th level (1 Favour): Mark a creature within 120ft for the encounter. You know where it is; one damaging spell or blast of yours each round deals +2d6 to it; and once during the encounter, when it would drop you to 0 HP, you drop to 1 instead.",
      "rules": []
     },
     {
      "name": "Shadow Step",
-     "text": "Path of the Fey, 1st level: Step into a shadow within 10ft and out of another within 60ft. You may take one willing creature beside you along.",
+     "text": "Path of the Fey, 1st level (1 Favour): Step into a shadow within 10ft and out of another within 60ft. You may take one willing creature beside you along.",
      "rules": []
     },
     {
      "name": "Summer's Fury",
-     "text": "Path of the Fey, 1st level: Once per round, when a creature within 30ft fails a save against a damaging effect of yours, every die of that effect against it counts as its highest.",
+     "text": "Path of the Fey, 1st level (1 Favour): When a creature within 30ft fails a save against a damaging effect of yours, every die of that effect against it counts as its highest.",
      "rules": []
     },
     {
      "name": "Unseelie Shroud",
-     "text": "Path of the Fey, 8th level: A creature within 60ft makes a Will save or for 1 minute is Blinded, has its speed halved and has Disadvantage on saves; it saves again at the end of each of its turns. This doesn't apply to an effect that kills outright.",
+     "text": "Path of the Fey, 8th level (1 Favour): A creature within 60ft makes a Will save or for 1 minute is Blinded, has its speed halved and has Disadvantage on saves; it saves again at the end of each of its turns. This doesn't apply to an effect that kills outright.",
      "rules": []
     },
     {
      "name": "Wild Growth",
-     "text": "Path of the Fey, 8th level: A 20ft radius on a point within 60ft. Each enemy there makes a Fortitude save or is Restrained, saving again at the end of each of its turns.",
+     "text": "Path of the Fey, 8th level (1 Favour): A 20ft radius on a point within 60ft. Each enemy there makes a Fortitude save or is Restrained, saving again at the end of each of its turns.",
      "rules": []
     },
     {
      "name": "Unravel",
-     "text": "Path of the Great Old One, 1st level: A creature or object within 30ft takes 1d10 necrotic damage, +1d10 per 4 Warlock levels (Fortitude halves), and attacks against it have Advantage until the end of your next turn.",
+     "text": "Path of the Great Old One, 1st level (1 Favour): A creature or object within 30ft takes 1d10 necrotic damage, +1d10 per 4 Warlock levels (Fortitude halves), and attacks against it have Advantage until the end of your next turn.",
      "rules": []
     },
     {
      "name": "The Truth Beneath",
-     "text": "Path of the Great Old One, 1st level: You gain True Seeing for 1 minute.",
+     "text": "Path of the Great Old One, 1st level (1 Favour): You gain True Seeing for 1 minute.",
      "rules": []
     },
     {
      "name": "Far Realm Rift",
-     "text": "Path of the Great Old One, 8th level: A 20ft radius on a point within 60ft. Each creature there makes a Will save or is Stunned for 1 round and takes 4d8 psychic damage. The rift lingers one round: a creature that enters it or starts its turn there saves again.",
+     "text": "Path of the Great Old One, 8th level (1 Favour): A 20ft radius on a point within 60ft. Each creature there makes a Will save or is Stunned for 1 round and takes 4d8 psychic damage. The rift lingers one round: a creature that enters it or starts its turn there saves again.",
      "rules": []
     },
     {
      "name": "Eye of Bolothamogg",
-     "text": "Path of the Great Old One, 8th level: An eye (AC 15, 30 HP) appears within 60ft for 3 rounds. On each of your turns it fires a ray at a creature it can see: 4d6 force damage, Reflex halves. A creature it kills is disintegrated.",
+     "text": "Path of the Great Old One, 8th level (1 Favour): An eye (AC 15, 30 HP) appears within 60ft for 3 rounds. On each of your turns it fires a ray at a creature it can see: 4d6 force damage, Reflex halves. A creature it kills is disintegrated.",
      "rules": []
     }
    ],

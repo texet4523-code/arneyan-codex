@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-oak-leaf.svg",
  "system": {
-  "description": "<p>The independent circle of Mournas, outside the Cabal, and the hedge-druids of Opal's gardens: the wild that lives in walls, gutters and gardens.</p><ul><li><strong>Reshapes:</strong> your spells (Urban Swarm) and, from 4th level, Beast Kin: town creatures answer you as readily as wild ones.</li><li><strong>Urban Swarm:</strong> once each round, one creature that takes damage from your spell or fails a save against it has <strong>Disadvantage</strong> on its next attack roll, as rats, birds and insects mob it. It works wherever such creatures can reach: not in the open sea, bare ice or a sealed vault.<ul><li>9th level: the swarm also halves the creature's speed until the end of its next turn.</li></ul></li><li><strong>City's Wild:</strong> <strong>Advantage</strong> on checks to find shelter, safe passage or allies in a city through its wild things: the rats in the walls, the moss on the stones, the gardens between buildings.</li></ul>",
+  "description": "<p>The independent circle of Mournas, outside the Cabal, and the hedge-druids of Opal's gardens: the wild that lives in walls, gutters and gardens.</p><ul><li><strong>Reshapes:</strong> your spells (Urban Swarm) and, from 4th level, Beast Kin: town creatures answer you as readily as wild ones.</li><li><strong>Urban Swarm:</strong> once each round, one creature that takes damage from your spell or fails a save against it is Shaken, as rats, birds and insects mob it. It works wherever such creatures can reach: not in the open sea, bare ice or a sealed vault.<ul><li>9th level: the swarm also halves the creature's speed until the end of its next turn.</li></ul></li><li><strong>City's Wild:</strong> <strong>Advantage</strong> on checks to find shelter, safe passage or allies in a city through its wild things: the rats in the walls, the moss on the stones, the gardens between buildings.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -27,7 +27,7 @@
    {
     "name": "Urban Swarm",
     "level": 1,
-    "description": "<p>Once each round, one creature that takes damage from your spell or fails a save against it has <strong>Disadvantage</strong> on its next attack roll, as rats, birds and insects mob it. It works wherever such creatures can reach: not in the open sea, bare ice or a sealed vault.</p><p>9th level: the swarm also halves the creature's speed until the end of its next turn.</p>",
+    "description": "<p>Once each round, one creature that takes damage from your spell or fails a save against it is Shaken, as rats, birds and insects mob it. It works wherever such creatures can reach: not in the open sea, bare ice or a sealed vault.</p><p>9th level: the swarm also halves the creature's speed until the end of its next turn.</p>",
     "uses": {
      "value": 0,
      "max": 0,
@@ -42,7 +42,7 @@
       "damageType": "",
       "ability": "",
       "save": "",
-      "text": "One creature that took damage from your spell or failed a save against it has Disadvantage on its next attack roll. {1:, 9:Its speed is also halved until the end of its next turn.} Not in the open sea or on bare ice or in a sealed vault.",
+      "text": "One creature that took damage from your spell or failed a save against it is Shaken. {1:, 9:Its speed is also halved until the end of its next turn.} Not in the open sea or on bare ice or in a sealed vault.",
       "minLevel": 0,
       "maxLevel": 0,
       "cost": 0,
@@ -71,15 +71,10 @@
       "name": "Urban Swarm",
       "target": "target",
       "rounds": "1",
-      "statuses": [],
-      "rules": [
-       {
-        "key": "adv.attack",
-        "value": "-1",
-        "when": "",
-        "label": ""
-       }
-      ]
+      "statuses": [
+       "shaken"
+      ],
+      "rules": []
      }
     ]
    },

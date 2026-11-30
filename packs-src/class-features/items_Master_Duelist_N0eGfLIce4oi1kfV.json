@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-sparkling-sabre.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Once per day, when you hit, the target makes a <strong>Will save</strong> against your Class Save DC or is <strong>Frightened</strong> of you for the encounter, and every creature of lower Level than you that sees it has <strong>Disadvantage</strong> on its first attack against you.</li><li>15th level: once per encounter instead of <strong>once per day</strong></li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Once per day, when you hit a creature with a melee weapon attack, you can make it attempt a <strong>Will save</strong> against your Class Save DC.</li><li>On a failure, it is <strong>Frightened</strong> of you for <strong>2 rounds</strong> and <strong>Unbalanced</strong> until the end of its next turn, and each creature of lower Level than you that sees this is Shaken.</li><li>If that creature drops to <strong>0 HP</strong> while it's <strong>Frightened</strong> of you, you regain this use. This is a rider.</li><li>15th level: once per encounter instead of <strong>once per day</strong>, and you can use it with a Riposte.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -31,7 +31,7 @@
     "damageType": "",
     "ability": "",
     "save": "will",
-    "text": "When you hit: the target makes a Will save against your Class Save DC or is Frightened of you for the encounter, and every creature of lower Level that sees it has Disadvantage on its first attack against you. Once per day (once per encounter from 15th level).",
+    "text": "When you hit a creature with a melee weapon attack (from 15th, a Riposte too): it makes a Will save against your Class Save DC. On a failure it is Frightened of you for 2 rounds and Unbalanced until the end of its next turn, and each creature of lower Level than you that sees this is Shaken. If it drops to 0 HP while Frightened of you, you regain this use. This is a rider.",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 1,
@@ -48,14 +48,43 @@
     "targetLevel": "",
     "reaction": false,
     "noDamage": false,
-    "effect": "",
+    "effect": "Master Duelist: Frightened, Master Duelist: Unbalanced, Master Duelist: Shaken",
     "spendAny": false
+   }
+  ],
+  "applies": [
+   {
+    "name": "Master Duelist: Frightened",
+    "target": "target",
+    "rounds": "2",
+    "statuses": [
+     "frightened"
+    ],
+    "rules": []
+   },
+   {
+    "name": "Master Duelist: Unbalanced",
+    "target": "target",
+    "rounds": "1",
+    "statuses": [
+     "unbalanced"
+    ],
+    "rules": []
+   },
+   {
+    "name": "Master Duelist: Shaken",
+    "target": "target",
+    "rounds": "1",
+    "statuses": [
+     "shaken"
+    ],
+    "rules": []
    }
   ]
  },
  "effects": [],
  "folder": "izulQ2PeBRinttAY",
- "sort": 12,
+ "sort": 14,
  "ownership": {
   "default": 0
  },

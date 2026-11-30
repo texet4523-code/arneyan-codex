@@ -1,0 +1,54 @@
+{
+ "_id": "PSm71BdgNq53x51X",
+ "_key": "!items!PSm71BdgNq53x51X",
+ "name": "Outcast's Curse",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-charm.svg",
+ "system": {
+  "description": "<p><strong>Touch</strong>; one creature. On a failed save, everyone it meets starts one step colder towards it on the Reaction table, and its Charisma checks have <strong>Disadvantage</strong>. It lasts until Remove Curse. On a success it lasts <strong>10 minutes</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Warlock, Witch, Bard</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/outcasts-curse"
+  },
+  "level": 4,
+  "className": "",
+  "classes": [
+   "Warlock",
+   "Witch",
+   "Bard"
+  ],
+  "school": "Enchantment",
+  "castingTime": "1 action",
+  "range": "Touch",
+  "duration": "",
+  "area": "",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "will",
+  "saveEffect": "Lasts 10 minutes instead",
+  "damage": "",
+  "damageType": "",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "gmeeLA9Ry0Rv4bd0",
+ "sort": 239,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

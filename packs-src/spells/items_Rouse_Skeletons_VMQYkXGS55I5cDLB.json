@@ -1,0 +1,55 @@
+{
+ "_id": "VMQYkXGS55I5cDLB",
+ "_key": "!items!VMQYkXGS55I5cDLB",
+ "name": "Rouse Skeletons",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
+ "system": {
+  "description": "<p><strong>Range 60ft</strong>; a <strong>10ft</strong>-radius burst; concentration, up to <strong>1 minute</strong>.</p><ul><li>Grasping skeletal arms burst from the ground.</li><li>The area is difficult terrain, and creatures standing in it take <strong>2d6</strong> slashing (<strong>Reflex halves</strong>).</li><li>Each round you keep concentrating, you can move the area up to <strong>20ft</strong>, dealing the damage again in its new place.</li></ul><p class=\"arn-note\">Again in its new place each round you move the area.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Necromancer, Cleric</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/rouse-skeletons"
+  },
+  "level": 3,
+  "className": "",
+  "classes": [
+   "Wizard",
+   "Warlock",
+   "Necromancer",
+   "Cleric"
+  ],
+  "school": "Necromancy",
+  "castingTime": "1 action",
+  "range": "Range 60ft",
+  "duration": "",
+  "area": "10ft radius",
+  "components": "V, S",
+  "concentration": true,
+  "ritual": false,
+  "prepared": false,
+  "save": "ref",
+  "saveEffect": "Half",
+  "damage": "2d6",
+  "damageType": "slashing",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "circle",
+   "size": 10,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": true,
+   "rounds": "10",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "TosiXyO7gR9by0QD",
+ "sort": 191,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

@@ -1,0 +1,54 @@
+{
+ "_id": "27VE4eoJjWzIt3AO",
+ "_key": "!items!27VE4eoJjWzIt3AO",
+ "name": "Bestial Curse",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-transform.svg",
+ "system": {
+  "description": "<p><strong>Touch</strong>; one humanoid.</p><ul><li>On a failed save it turns half-beast for <strong>1 hour</strong> (until Remove Curse on a natural 1): It gains a claw, horn or bite attack; It has <strong>Disadvantage</strong> on Dexterity checks; It takes 2 more damage from silver; Any fiddly hand task (casting with S components, picking a lock) fails on a 1 to 5 on a <strong>d20</strong>.</li><li>On a success it is <strong>Unbalanced</strong> for <strong>1 round</strong> only.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Witch, Warlock, Druid</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/bestial-curse"
+  },
+  "level": 4,
+  "className": "",
+  "classes": [
+   "Witch",
+   "Warlock",
+   "Druid"
+  ],
+  "school": "Transmutation",
+  "castingTime": "1 action",
+  "range": "Touch",
+  "duration": "",
+  "area": "",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "fort",
+  "saveEffect": "Unbalanced for 1 round only",
+  "damage": "",
+  "damageType": "",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "gmeeLA9Ry0Rv4bd0",
+ "sort": 214,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

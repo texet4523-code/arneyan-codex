@@ -6,7 +6,7 @@
     "kind": "damage",
     "formula": "1:1d6, 9:2d6, 15:3d6",
     "damageType": "fire",
-    "text": "The arrow deals an extra {1:1d6, 9:2d6, 15:3d6} fire damage on a hit and can ignite flammable material. (Special arrows a day: Dexterity modifier + Archer level, minimum 1. A 9th-tier arrow uses 2 of the pool and a 15th-tier arrow 3; only one special arrow a round.)",
+    "text": "The arrow deals an extra {1:1d6, 9:2d6, 15:3d6} fire damage on a hit and can ignite flammable material. (Daily pool: Archer level + Dexterity modifier, minimum 1. A 9th-tier arrow uses 2 of the pool and a 15th-tier arrow 3; only one special arrow a round.)",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -47,7 +47,7 @@
    {
     "name": "Smoke Arrow",
     "kind": "note",
-    "text": "Where it lands, a 15ft radius is heavily obscured until the end of your next turn. (9th tier: uses 2 of your pool.)",
+    "text": "Where it lands, a 15ft radius is heavily obscured until the end of the encounter. (9th tier: uses 2 of your pool.)",
     "minLevel": 9,
     "cost": 2,
     "per": "",
@@ -57,7 +57,7 @@
    {
     "name": "Net Arrow",
     "kind": "save",
-    "save": "reflex",
+    "save": "ref",
     "text": "On a hit, a Large or smaller target makes a Reflex save against your Class Save DC or is Restrained until it spends an action to break free. (9th tier: uses 2 of your pool.)",
     "minLevel": 9,
     "cost": 2,
@@ -68,7 +68,7 @@
    {
     "name": "Exploding Arrow",
     "kind": "save",
-    "save": "reflex",
+    "save": "ref",
     "text": "On a hit, or at a point within range, it bursts: each creature within 10ft makes a Reflex save against your Class Save DC, taking 4d6 thunder damage, or half on a success. (15th tier: uses 3 of your pool.)",
     "minLevel": 15,
     "cost": 3,
@@ -146,39 +146,29 @@
     "disadvantage": "rest",
     "disUntil": 10,
     "cost": 0,
-    "text": "Arrows in place of the one attack your action gives you, at one target or split; each gets your Bow Mastery bonus, except that from 15th the third arrow deals only its weapon die. Extra Attack, an off-hand weapon and Flowing Strikes add nothing. Until 10th level you cannot also have Running Shot's Advantage this turn. If both arrows hit one creature, it has Disadvantage on its next attack roll before the end of its next turn.",
-    "damageBonus": "2:1, 6:2, 15:3",
-    "noStack": "Bow Mastery"
-   },
-   {
-    "name": "Twin Nock (not moved this turn)",
-    "kind": "attacks",
-    "count": "1:2, 15:3",
-    "weapons": "arrow",
-    "cost": 0,
-    "text": "No Disadvantage on the second arrow: you haven't moved this turn. Arrows in place of the one attack your action gives you, at one target or split; each gets your Bow Mastery bonus. Extra Attack, an off-hand weapon and Flowing Strikes add nothing. Until 10th level you cannot also have Running Shot's Advantage this turn. If both arrows hit one creature, it has Disadvantage on its next attack roll before the end of its next turn.",
+    "text": "When you use your action to attack with a bow: two arrows instead of one (three from 15th, the third with only its weapon die), at one target or split. The second arrow has Disadvantage until 10th level (Advantage never cancels it). Each arrow gets your Bow Mastery bonus; Running Shot's Advantage applies to the first. Extra Attack, an off-hand weapon, Haste and Flowing Strikes add nothing. If both arrows hit one creature, it is Shaken until the end of its next turn.",
     "damageBonus": "2:1, 6:2, 15:3",
     "noStack": "Bow Mastery"
    }
   ],
   "confidence": "high",
-  "why": "HB v0.10.86: two arrows (three from 15th, the third with only its weapon die), the second at Disadvantage until 10th, each with Bow Mastery's bonus (+1 from 2nd, +2 at 6th, +3 at 15th)."
+  "why": "HB v0.10.103: two arrows (three from 15th, the third with only its weapon die), the second at Disadvantage until 10th whether or not you moved, each with Bow Mastery's bonus."
  },
  "Hail of Arrows|Archer": {
   "activities": [
    {
     "name": "Hail of Arrows",
     "kind": "note",
-    "text": "As your action, make one bow attack against every creature in a {1:15ft, 15:30ft} radius within long range, rolling damage separately for each. Plain arrows only.",
-    "minLevel": 0,
     "cost": 1,
     "per": "",
     "target": "",
-    "removeConditions": false
+    "minLevel": 0,
+    "removeConditions": false,
+    "text": "As your action: one bow attack against every creature within {1:15ft, 15:30ft} of a point you choose within your bow's long range, rolling damage separately for each. Plain arrows, except that from 11th level the whole volley can be one 1st-tier special arrow type, spending 1 from your daily pool for each creature it hits (the exception to one special arrow a round)."
    }
   ],
   "confidence": "high",
-  "why": "Once per encounter area attack. HB v0.10.86 (class rebuild, level cap 20): steps moved.",
+  "why": "HB v0.10.103: once per encounter at 8th, special arrows from 11th, 30ft and a second use from 15th.",
   "uses": {
    "max": 1,
    "per": "encounter",
@@ -206,7 +196,7 @@
    {
     "name": "The Arrow Finds Its Mark",
     "kind": "note",
-    "text": "Make one ranged attack against any target in line of sight, ignoring range, cover and obstruction.",
+    "text": "When you use your action to attack with a bow: one arrow of your choice can target any creature you can see, whatever the range. Half, three-quarters and full cover don't hinder it, and it can't be a Called Shot.",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -1389,43 +1379,58 @@
  "Flourish Manoeuvres|Swashbuckler": {
   "activities": [
    {
-    "name": "Parry",
-    "kind": "check",
-    "ability": "dex",
-    "text": "Against the attacker's attack roll; on success negate the hit.",
     "minLevel": 0,
     "cost": 0,
     "per": "round",
     "target": "self",
     "removeConditions": false,
-    "reaction": true
+    "name": "Parry",
+    "kind": "check",
+    "ability": "dex",
+    "bonus": "@bth",
+    "reaction": true,
+    "text": "When a creature hits you with a melee attack: a Parry roll (d20 + your BtH + your Dexterity modifier). If your total equals or beats the attacker's roll, the attack misses, and it counts as a miss for Riposte."
    },
    {
-    "name": "Riposte",
-    "kind": "attacks",
-    "text": "When an enemy misses you with a melee attack, a free attack against it as your Flourish for the round.",
     "minLevel": 0,
     "cost": 0,
     "per": "round",
     "target": "one",
     "removeConditions": false,
+    "name": "Riposte",
+    "kind": "attacks",
     "count": "1",
-    "reaction": true
+    "weapons": "melee",
+    "reaction": true,
+    "text": "When a creature within your reach misses you with a melee attack: one melee weapon attack against it. It isn't an extra attack, so it doesn't have Disadvantage."
    },
    {
-    "name": "Acrobatic Escape",
-    "kind": "note",
-    "text": "When an attack hits you (your Flourish for the round): halve its damage and move up to 10ft without provoking Attacks of Opportunity. No check.",
-    "minLevel": 9,
+    "minLevel": 6,
     "cost": 0,
     "per": "round",
     "target": "self",
     "removeConditions": false,
-    "reaction": true
+    "name": "Acrobatic Escape",
+    "kind": "note",
+    "reaction": true,
+    "text": "When an attack hits you: halve its damage, then move up to 10ft without provoking Attacks of Opportunity. No roll."
+   },
+   {
+    "minLevel": 11,
+    "cost": 0,
+    "per": "round",
+    "target": "one",
+    "removeConditions": false,
+    "name": "Cut Off",
+    "kind": "attacks",
+    "count": "1",
+    "weapons": "melee",
+    "reaction": true,
+    "text": "When a creature within your reach that failed its save against your Bravado since the start of your last turn attacks one of your allies: one melee weapon attack against it."
    }
   ],
   "confidence": "high",
-  "why": "Parry and Riposte at 1st (HB v0.10.80), Acrobatic Escape at 9th; one Flourish a round, not in medium or heavy armour or with a shield. Riposte rolls its free attack."
+  "why": "HB v0.10.103: Parry and Riposte at 1st, Acrobatic Escape at 6th, Cut Off at 11th; one Flourish Manoeuvre a round (two from 15th, Second Flourish), Panache buys one more; not in medium or heavy armour or with a shield. Parry is d20 + BtH + Dexterity against the attack roll."
  },
  "Flèche|Swashbuckler": {
   "activities": [
@@ -1437,15 +1442,26 @@
     "disadvantage": "fixed",
     "cost": 1,
     "per": "",
-    "text": "One additional melee attack this round as part of your action, with Disadvantage that no Advantage cancels (an extra attack)."
+    "maxLevel": 14,
+    "text": "Once per encounter, when you attack with Dazzling Combo: one more melee weapon attack as part of the same action, with Disadvantage."
+   },
+   {
+    "name": "Flèche (once a round)",
+    "kind": "attacks",
+    "count": "1",
+    "weapons": "melee",
+    "disadvantage": "fixed",
+    "cost": 0,
+    "per": "round",
+    "minLevel": 15,
+    "text": "From 15th level, once per round, when you attack with Dazzling Combo: one more melee weapon attack as part of the same action, with Disadvantage."
    }
   ],
   "confidence": "high",
-  "why": "Once per encounter, twice from 17th (HB v0.10.80); once a round. HB v0.10.86 (class rebuild, level cap 20): steps moved.",
+  "why": "HB v0.10.103: once per encounter at 8th; from 15th once per round (the second button, which spends nothing).",
   "uses": {
    "max": 1,
-   "per": "encounter",
-   "formula": "1:1, 15:2"
+   "per": "encounter"
   }
  },
  "Eldritch Invocations|Warlock": {
@@ -1480,7 +1496,7 @@
    {
     "name": "Combat Summons",
     "kind": "note",
-    "text": "As your action, expend a slot of the servant's tier (Tier 4: a 5th-level slot) to summon it for 1 minute. Only one summon can be active at a time.",
+    "text": "As your action, expend a slot of the servant's tier (Tier 4: a 5th-level slot) to call one of its three servants (Striker, Warden or Trickster) for 1 minute. The Sculptor's and the Blade's are one tier lower than their highest. One summon at a time.",
     "minLevel": 0,
     "cost": 0,
     "per": "",
@@ -1490,8 +1506,18 @@
    {
     "name": "Ritual Summons",
     "kind": "note",
-    "text": "Over 10 minutes, expend a slot of the servant's tier (Tier 4: a 5th-level slot) to summon it for 1 hour. Only one summon can be active at a time.",
+    "text": "Over 10 minutes, expend a slot of the servant's tier (Tier 4: a 5th-level slot) to call one of its servants for 1 hour. No Arrival. One summon at a time.",
     "minLevel": 0,
+    "cost": 0,
+    "per": "",
+    "target": "",
+    "removeConditions": false
+   },
+   {
+    "name": "Bound Servant",
+    "kind": "note",
+    "text": "Once a day (twice from 10th; one more for the Pact of the Chain), a combat summons of your highest tier costs no slot.",
+    "minLevel": 3,
     "cost": 0,
     "per": "",
     "target": "",
@@ -1499,7 +1525,7 @@
    }
   ],
   "confidence": "high",
-  "why": "Paid with spell slots; stat blocks elsewhere."
+  "why": "HB v0.10.103: three servants a tier with roles; slots by tier; Bound Servant free a few times a day (counted on the character, refilled by a long rest)."
  },
  "Dark Harvest|Warlock": {
   "activities": [
@@ -1765,15 +1791,22 @@
  "Relentless Assault|Swashbuckler": {
   "activities": [
    {
-    "name": "Relentless Assault",
+    "name": "Relentless Assault: second hit",
     "kind": "damage",
-    "formula": "1d4",
+    "formula": "1d6",
     "cost": 0,
-    "text": "Once per round, when you hit a creature you have already hit since the start of your turn: +1d4."
+    "text": "Your second melee weapon hit on the same creature this turn: +1d6. Not a rider, so it adds to a hit that carries one. Off-hand attacks don't count."
+   },
+   {
+    "name": "Relentless Assault: third hit",
+    "kind": "damage",
+    "formula": "2d6",
+    "cost": 0,
+    "text": "Your third melee weapon hit on the same creature this turn: +2d6. Not a rider. Off-hand attacks don't count."
    }
   ],
   "confidence": "high",
-  "why": "Once per round (K200). HB v0.10.79/v0.10.80 (B-F73, B-F74)."
+  "why": "HB v0.10.103 (9th level, K334): +1d6 on the second hit on a creature in your turn, +2d6 on the third. The Crimson Tide's 9th level makes the dice d8s."
  },
  "Cleave|Action": {
   "activities": [
@@ -2112,20 +2145,6 @@
   ],
   "confidence": "high",
   "why": "+1d6 lightning to one target."
- },
- "Committed Blade|The Crimson Tide (Swashbuckler)": {
-  "activities": [
-   {
-    "name": "Relentless Assault",
-    "kind": "damage",
-    "formula": "1:2d4, 9:3d4",
-    "cost": 0,
-    "per": "round",
-    "text": "Relentless Assault from 1st level: once per round, when you hit a creature you have already hit since the start of your turn, add this in place of its 1d4."
-   }
-  ],
-  "confidence": "high",
-  "why": "Replaces Relentless Assault's 1d4, from 1st (HB v0.10.80)."
  },
  "Physical Change|Patron: Frostmother Ysolde (Bheur Hag) (Witch)": {
   "activities": [
@@ -2526,19 +2545,20 @@
  "Master Duelist|Swashbuckler": {
   "activities": [
    {
-    "name": "Master Duelist",
-    "kind": "save",
-    "text": "When you hit: the target makes a Will save against your Class Save DC or is Frightened of you for the encounter, and every creature of lower Level that sees it has Disadvantage on its first attack against you. Once per day (once per encounter from 15th level).",
     "minLevel": 0,
     "cost": 1,
     "per": "",
     "target": "one",
     "removeConditions": false,
-    "save": "will"
+    "name": "Master Duelist",
+    "kind": "save",
+    "save": "will",
+    "effect": "Master Duelist: Frightened, Master Duelist: Unbalanced, Master Duelist: Shaken",
+    "text": "When you hit a creature with a melee weapon attack (from 15th, a Riposte too): it makes a Will save against your Class Save DC. On a failure it is Frightened of you for 2 rounds and Unbalanced until the end of its next turn, and each creature of lower Level than you that sees this is Shaken. If it drops to 0 HP while Frightened of you, you regain this use. This is a rider."
    }
   ],
   "confidence": "high",
-  "why": "Once per day; once per encounter from 15th: reset its use after each encounter. HB v0.10.86.",
+  "why": "HB v0.10.103 (10th level): once per day, once per encounter from 15th (reset its use after each encounter); a use comes back when the Frightened creature drops.",
   "uses": {
    "max": 1,
    "per": "day"
@@ -3362,18 +3382,18 @@
     "count": "2",
     "disadvantage": "extra",
     "cost": 0,
-    "text": "One additional weapon attack as part of your attack action, with Disadvantage that no Advantage cancels. If both hit, Encore: the second hit adds your Charisma modifier to damage again."
+    "text": "When you use your action to attack: one more weapon attack as part of the same action. It has Disadvantage (an extra attack), unless both attacks target the same creature."
    },
    {
-    "name": "Dazzling Combo (Duel's Rhythm on)",
+    "name": "Dazzling Combo (same creature)",
     "kind": "attacks",
     "count": "2",
     "cost": 0,
-    "text": "No Disadvantage on the extra attack (Duel's Rhythm on). If both hit, Encore: the second hit adds your Charisma modifier to damage again."
+    "text": "Both attacks at the same creature: no Disadvantage on the second."
    }
   ],
   "confidence": "high",
-  "why": "Books v0.10.57 (R-B62): Extra Attack at 5th with its own name; the button without Disadvantage is for when its condition applies."
+  "why": "HB v0.10.103: Extra Attack at 5th; the second attack has Disadvantage unless both target the same creature (the button without it is for that)."
  },
  "Two-Gun Shot|Gunslinger": {
   "activities": [
@@ -3947,7 +3967,7 @@
     "cost": 0,
     "per": "round",
     "target": "one",
-    "text": "One creature that took damage from your spell or failed a save against it has Disadvantage on its next attack roll. {1:, 9:Its speed is also halved until the end of its next turn.} Not in the open sea or on bare ice or in a sealed vault."
+    "text": "One creature that took damage from your spell or failed a save against it is Shaken. {1:, 9:Its speed is also halved until the end of its next turn.} Not in the open sea or on bare ice or in a sealed vault."
    }
   ],
   "confidence": "high",
@@ -4130,7 +4150,7 @@
    {
     "name": "Hellfire Rebuke",
     "kind": "damage",
-    "text": "Infernal (1st). Once per round, out of turn, when a creature damages you: it takes fire damage, no save. From 15th (The Pact Deepens) half as many dice again.",
+    "text": "Infernal (1st, 1 Favour). Out of turn, when a creature damages you: it takes fire damage, no save. From 15th (The Pact Deepens) half as many dice again.",
     "minLevel": 0,
     "cost": 1,
     "per": "round",
@@ -4143,7 +4163,7 @@
    {
     "name": "Binding Contract",
     "kind": "save",
-    "text": "Infernal (1st). A creature within 60ft makes a Will save. On a failure it can't attack you or target you with a spell until the end of its next turn, and it answers one question you ask truthfully.",
+    "text": "Infernal (1st, 1 Favour). A creature within 60ft makes a Will save. On a failure it can't attack you or target you with a spell until the end of its next turn, and it answers one question you ask truthfully.",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -4154,7 +4174,7 @@
    {
     "name": "Ice Tomb",
     "kind": "save",
-    "text": "Infernal (8th). A creature within 60ft makes a Fortitude save or is Paralysed in ice for 1 minute, with Resistance to all damage but fire while encased. It saves again at the end of each of its turns.",
+    "text": "Infernal (8th, 1 Favour). A creature within 60ft makes a Fortitude save or is Paralysed in ice for 1 minute, with Resistance to all damage but fire while encased. It saves again at the end of each of its turns.",
     "minLevel": 8,
     "cost": 1,
     "per": "",
@@ -4165,7 +4185,7 @@
    {
     "name": "Fallen Light",
     "kind": "save",
-    "text": "Infernal (8th). A 30ft-radius burst on a point within 60ft, sparing creatures you choose: Reflex halves. Roll the damage below: 4d8 fire, or 8d8 radiant against undead and fiends (half as many dice again from 15th).",
+    "text": "Infernal (8th, 1 Favour). A 30ft-radius burst on a point within 60ft, sparing creatures you choose: Reflex halves. Roll the damage below: 4d8 fire, or 8d8 radiant against undead and fiends (half as many dice again from 15th).",
     "minLevel": 8,
     "cost": 1,
     "per": "",
@@ -4200,17 +4220,17 @@
    {
     "name": "Raise the Fallen",
     "kind": "note",
-    "text": "Abyss (1st, no Favour). A creature you kill with Eldritch Blast, a cantrip or a spell rises as a zombie at the start of your next turn. One at a time; it counts as one of your servants.",
+    "text": "Abyss (1st, no Favour). Once per encounter, when you kill a living creature with Eldritch Blast, a cantrip or a spell, it rises as a zombie on your side at the start of your next turn, with HP equal to twice your Warlock level. Constructs, undead and Solo creatures don't rise. It acts right after you, counts as your servant without using your one summon, and falls when the encounter ends.",
     "minLevel": 0,
     "cost": 0,
-    "per": "",
+    "per": "encounter",
     "target": "self",
     "removeConditions": false
    },
    {
     "name": "Maddening Gaze",
     "kind": "save",
-    "text": "Abyss (1st). A creature within 60ft makes a Will save or is Terrified until the end of its next turn (it doesn't have to flee); on a natural 1, it is also Stunned.",
+    "text": "Abyss (1st, 1 Favour). A creature within 60ft makes a Will save or is Terrified until the end of its next turn (it doesn't have to flee); on a natural 1, it is also Stunned.",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -4221,7 +4241,7 @@
    {
     "name": "Bestial Fury",
     "kind": "note",
-    "text": "Abyss (8th). For the encounter, the first attack against you each round has Disadvantage, and you can't be Charmed or Frightened. You can't cast spells with slots while it lasts; Eldritch Blast still works.",
+    "text": "Abyss (8th, 1 Favour). For the encounter, the first attack against you each round has Disadvantage, and you can't be Charmed or Frightened. You can't cast spells with slots while it lasts; Eldritch Blast still works.",
     "minLevel": 8,
     "cost": 1,
     "per": "",
@@ -4231,7 +4251,7 @@
    {
     "name": "The Hunt",
     "kind": "note",
-    "text": "Abyss (8th). Mark a creature within 120ft for the encounter. You know where it is; one damaging spell or blast of yours each round deals extra damage to it (below); and once during the encounter, when it would drop you to 0 HP, you drop to 1 instead.",
+    "text": "Abyss (8th, 1 Favour). Mark a creature within 120ft for the encounter. You know where it is; one damaging spell or blast of yours each round deals extra damage to it (below); and once during the encounter, when it would drop you to 0 HP, you drop to 1 instead.",
     "minLevel": 8,
     "cost": 1,
     "per": "",
@@ -4252,7 +4272,7 @@
    {
     "name": "Shadow Step",
     "kind": "note",
-    "text": "Fey (1st). Step into a shadow within 10ft and out of another within 60ft. You may take one willing creature beside you along.",
+    "text": "Fey (1st, 1 Favour). Step into a shadow within 10ft and out of another within 60ft. You may take one willing creature beside you along.",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -4262,7 +4282,7 @@
    {
     "name": "Summer's Fury",
     "kind": "note",
-    "text": "Fey (1st). Once per round, when a creature within 30ft fails a save against a damaging effect of yours, every die of that effect against it counts as its highest.",
+    "text": "Fey (1st, 1 Favour). When a creature within 30ft fails a save against a damaging effect of yours, every die of that effect against it counts as its highest.",
     "minLevel": 0,
     "cost": 1,
     "per": "round",
@@ -4272,7 +4292,7 @@
    {
     "name": "Unseelie Shroud",
     "kind": "save",
-    "text": "Fey (8th). A creature within 60ft makes a Will save or for 1 minute is Blinded, has its speed halved and has Disadvantage on saves; it saves again at the end of each of its turns. This doesn't apply to an effect that kills outright.",
+    "text": "Fey (8th, 1 Favour). A creature within 60ft makes a Will save or for 1 minute is Blinded, has its speed halved and has Disadvantage on saves; it saves again at the end of each of its turns. This doesn't apply to an effect that kills outright.",
     "minLevel": 8,
     "cost": 1,
     "per": "",
@@ -4283,7 +4303,7 @@
    {
     "name": "Wild Growth",
     "kind": "save",
-    "text": "Fey (8th). A 20ft radius on a point within 60ft. Each enemy there makes a Fortitude save or is Restrained, saving again at the end of each of its turns.",
+    "text": "Fey (8th, 1 Favour). A 20ft radius on a point within 60ft. Each enemy there makes a Fortitude save or is Restrained, saving again at the end of each of its turns.",
     "minLevel": 8,
     "cost": 1,
     "per": "",
@@ -4294,7 +4314,7 @@
    {
     "name": "Unravel",
     "kind": "save",
-    "text": "Great Old One (1st). A creature or object within 30ft makes a Fortitude save: it takes the damage below (half on a success), and attacks against it have Advantage until the end of your next turn.",
+    "text": "Great Old One (1st, 1 Favour). A creature or object within 30ft makes a Fortitude save: it takes the damage below (half on a success), and attacks against it have Advantage until the end of your next turn.",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -4317,7 +4337,7 @@
    {
     "name": "The Truth Beneath",
     "kind": "note",
-    "text": "Great Old One (1st). You gain True Seeing for 1 minute.",
+    "text": "Great Old One (1st, 1 Favour). You gain True Seeing for 1 minute.",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -4327,7 +4347,7 @@
    {
     "name": "Far Realm Rift",
     "kind": "save",
-    "text": "Great Old One (8th). A 20ft radius on a point within 60ft. Each creature there makes a Will save or is Stunned for 1 round and takes the damage below. The rift lingers one round: a creature that enters it or starts its turn there saves again.",
+    "text": "Great Old One (8th, 1 Favour). A 20ft radius on a point within 60ft. Each creature there makes a Will save or is Stunned for 1 round and takes the damage below. The rift lingers one round: a creature that enters it or starts its turn there saves again.",
     "minLevel": 8,
     "cost": 1,
     "per": "",
@@ -4350,7 +4370,7 @@
    {
     "name": "Eye of Bolothamogg",
     "kind": "note",
-    "text": "Great Old One (8th). An eye (AC 15, 30 HP) appears within 60ft for 3 rounds. On each of your turns it fires a ray at a creature it can see (below). A creature it kills is disintegrated.",
+    "text": "Great Old One (8th, 1 Favour). An eye (AC 15, 30 HP) appears within 60ft for 3 rounds. On each of your turns it fires a ray at a creature it can see (below). A creature it kills is disintegrated.",
     "minLevel": 8,
     "cost": 1,
     "per": "",
@@ -4544,5 +4564,45 @@
   "uses": {
    "max": 0
   }
+ },
+ "Panache|Swashbuckler": {
+  "activities": [
+   {
+    "minLevel": 0,
+    "cost": 1,
+    "per": "round",
+    "target": "self",
+    "removeConditions": false,
+    "name": "Panache",
+    "kind": "note",
+    "text": "Once per round, after you perform a Flourish Manoeuvre: spend 1 panache point to perform one more that round. It can be the same manoeuvre, and it can answer the same attack (Parry, then Riposte)."
+   }
+  ],
+  "confidence": "high",
+  "why": "HB v0.10.103: panache points equal to your Charisma modifier (minimum 1), all regained when an encounter begins.",
+  "uses": {
+   "max": 1,
+   "per": "encounter",
+   "formula": "max(1, @cha.mod)"
+  }
+ },
+ "Bravado|Swashbuckler": {
+  "activities": [
+   {
+    "minLevel": 0,
+    "cost": 0,
+    "per": "round",
+    "target": "one",
+    "removeConditions": false,
+    "name": "Bravado",
+    "kind": "save",
+    "save": "will",
+    "formula": "10 + max(1, floor(@cl / 2)) + @abilities.cha.mod",
+    "effect": "Bravado: Taunt, Bravado: Rattle",
+    "text": "Once per round, when you hit a creature with a melee weapon attack: it makes a Will save against your Class Save DC, using Charisma. On a failure, choose Taunt (it takes a rash act, as the Taunt manoeuvre, with no contest; Taunt's once-per-fight limit doesn't apply) or Rattle (it is Shaken until the end of its next turn). Bravado is a rider: a hit carries only one rider."
+   }
+  ],
+  "confidence": "high",
+  "why": "HB v0.10.103 (3rd level). The DC is the Class Save DC with Charisma as its attribute."
  }
 }

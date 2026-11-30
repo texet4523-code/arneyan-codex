@@ -1,0 +1,52 @@
+{
+ "_id": "bZV4V7wtEey4PCku",
+ "_key": "!items!bZV4V7wtEey4PCku",
+ "name": "Nature's Bidding",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-oak-leaf.svg",
+ "system": {
+  "description": "<p><strong>Cast as a spell:</strong> copies any Druid spell of 9th level or lower, or any spell from another list of 7th level or lower, with the same rules as Wish.</p><ul><li><strong>Cast as a Ritual:</strong> no slot; <strong>1 hour</strong> under the open sky; 1,000 gp of offerings given back to the land; you gain 2 levels of Exhaustion.</li><li>Choose one: Return a dead creature to life as True Resurrection, with no body or time limit, in a body the land grows (plus 25,000 gp of diamond dust); End any curse, disease, affliction, attribute loss or Exhaustion; Heal a land of blight, drought or corruption across up to 10 hexes; Set a region's weather or season for a year and a day; Carry up to 8 creatures anywhere in the natural world on this plane.</li><li>Nature refuses anything unnatural (making undead, unmaking a place), and the GM may grant something nearer its will instead.</li></ul><p class=\"arn-note\"><strong>Costly component:</strong> see Rare Spell Components in the Shopkeeper's Catalogue.</p><p class=\"arn-note\"><strong>Classes:</strong> Druid</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/natures-bidding"
+  },
+  "level": 9,
+  "className": "Druid",
+  "classes": [
+   "Druid"
+  ],
+  "school": "Nature",
+  "castingTime": "1 action",
+  "range": "",
+  "duration": "",
+  "area": "",
+  "components": "V, S, M",
+  "concentration": false,
+  "ritual": true,
+  "prepared": false,
+  "save": "",
+  "saveEffect": "",
+  "damage": "",
+  "damageType": "",
+  "reversible": false,
+  "costly": true,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "DZhLUyqqvQ2IZkrt",
+ "sort": 431,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

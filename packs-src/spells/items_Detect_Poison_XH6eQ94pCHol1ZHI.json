@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-third-eye.svg",
  "system": {
-  "description": "<p><strong>Range 30ft</strong>; one creature, one object or a <strong>5ft cube</strong>. You learn whether it is poisonous or carries poison, and the kind of poison. Detection ends after <strong>1 round</strong> of study.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Druid, Warlock, Paladin, Spellblade, Necromancer, Witch, Bard</p>",
+  "description": "<p><strong>Range 30ft</strong>; one creature, one object or a <strong>5ft cube</strong>. You learn whether it is poisonous or carries poison, and the kind of poison. Detection ends after <strong>1 round</strong> of study. <strong>Higher levels:</strong> 5th: you also learn its save DC and how it is delivered.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Druid, Warlock, Paladin, Spellblade, Necromancer, Witch, Bard</p>",
   "source": {
    "book": "phb",
    "page": 0,

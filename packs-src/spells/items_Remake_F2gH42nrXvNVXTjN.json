@@ -1,0 +1,55 @@
+{
+ "_id": "F2gH42nrXvNVXTjN",
+ "_key": "!items!F2gH42nrXvNVXTjN",
+ "name": "Remake",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-transform.svg",
+ "system": {
+  "description": "<p><strong>Range 5ft</strong>.</p><ul><li>You remake a destroyed object that fits in a <strong>5ft cube</strong>, perfect and whole, from any remnant of it (a shard, a splinter, the dust Disintegrate left).</li><li>You must picture it clearly, and it fails if the object still exists somewhere.</li><li>A magic item gets its lasting powers back, but its charges and daily uses start spent.</li><li>It can't remake an artefact.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Cleric, Druid, Sorcerer</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/remake"
+  },
+  "level": 9,
+  "className": "",
+  "classes": [
+   "Wizard",
+   "Cleric",
+   "Druid",
+   "Sorcerer"
+  ],
+  "school": "Transmutation",
+  "castingTime": "1 action",
+  "range": "Range 5ft",
+  "duration": "",
+  "area": "",
+  "components": "V, S, M",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "",
+  "saveEffect": "",
+  "damage": "",
+  "damageType": "",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "DZhLUyqqvQ2IZkrt",
+ "sort": 435,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}
