@@ -628,7 +628,8 @@ export async function endSummon(caster, reason = "ended") {
   }
   // A slain servant: not again until a long rest; a Pact of the Chain servant once the encounter ends (HB v0.10.103).
   if (reason === "slain" && rec.kind === "pact") {
-    const fight = rec.expires?.combat ?? (game.combats?.contents ?? []).find(c => c.started && c.combatants.some(cb => cb.actorId === caster.id))?.id ?? "";
+    // The fight it fell in: the one going on now with its summoner (a lasting servant can outlive the fight it came in).
+    const fight = (game.combats?.contents ?? []).find(c => c.started && c.combatants.some(cb => cb.actorId === caster.id))?.id ?? rec.expires?.combat ?? "";
     await caster.setFlag(SYS, "pactSlain", rec.chain ? `encounter:${fight}` : true);
   }
   const why = { replaced: "a new summoning replaces it", dismissed: "dismissed", time: "its time is up", concentration: "concentration ended", slain: "slain", attacker: "another spell-made attacker replaces it" }[reason] ?? reason;

@@ -117,7 +117,7 @@ assert.deepEqual(E.doublingUpParts({ adv: ["A", "B"], feat: ["A", "B"], dis: [] 
 assert.deepEqual(E.doublingUpParts({ adv: ["A", "A"], feat: ["A", "A"], dis: [] }), [], "one source twice");
 assert.deepEqual(E.doublingUpParts({ adv: ["A", "B"], feat: ["A", "B"], dis: ["C"] }), [], "cancelled");
 assert.deepEqual(E.doublingUpParts({ adv: ["A", "Bless"], feat: ["A"], dis: [] }), [], "a spell isn't a feature");
-assert.deepEqual(E.doubledResists([{ value: "cold", label: "Fire Shield", feature: false }, { value: "cold 5", label: "Goliath", feature: true }, { value: "cold 5", label: "Auril", feature: true }]), ["cold 10", "cold"], "the doubled total comes first");
+assert.deepEqual(E.doubledResists([{ value: "cold", label: "Fire Shield", feature: false }, { value: "cold 5", label: "Goliath", feature: true }, { value: "cold 5", label: "Auril", feature: true }]), ["cold 10", "cold"], "the doubled total and the halving one are both kept (the damage takes the bigger)");
 assert.deepEqual(E.doubledSenses([{ value: "Low-Light", label: "Ancestry", feature: true }, { value: "low-light", label: "Kit", feature: true }]), ["Darkvision 30ft"], "the ancestries' spelling");
 const W = await import("../arneyan/module/summons.mjs");
 globalThis.game.combats = Object.assign([], { contents: [], get: () => null });

@@ -1009,7 +1009,10 @@ export class ArneyanActor extends Actor {
       const im = ty ? match(t.immune, ty) : null;
       if (im) { d = 0; lines.push(`immune to ${label(im[0], ty)}`); }
       else {
-        const r = ty ? match(t.resist, ty) : null;
+        // Of several Resistances to the type (a halving one and a flat one), the one that takes off more.
+        const rs = ty ? t.resist.map(x => String(x).split(/\s+/)).filter(([w]) => w === ty || w === "all" || weaponTrait(w, ty, weapon)) : [];
+        const off = x => { const n = Number(x[x.length - 1]); return n ? Math.min(d, n) : d / 2; };
+        const r = rs.length ? rs.reduce((best, x) => (off(x) > off(best) ? x : best)) : null;
         if (r) {
           const amt = Number(r[r.length - 1]);
           const key = r.join(" ");

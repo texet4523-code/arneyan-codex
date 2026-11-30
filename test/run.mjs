@@ -404,6 +404,17 @@ assert.equal(saved["system.attributes.hp.value"], 30 - (7 + 3 + 0 + 4));
 assert.ok(res.line.includes("takes 14 damage: 7 slashing, 3 fire, 4 acid") && res.line.includes("resists fire 5") && res.line.includes("immune to poison"), res.line);
 res = await dummy.applyDamage(6, { type: "cold" });
 assert.ok(res.line.startsWith("Troll takes 6 cold damage"), res.line);
+// Two Resistances to one type (Fire Shield's halving and a flat 5): the one that takes off more (HB v0.10.103 review).
+{
+  const two = Object.create(ArneyanActor.prototype);
+  let got = null;
+  Object.assign(two, { name: "Sorcerer", type: "npc", effects: [], update: async d => { got = d; }, _syncDowned: async () => {} });
+  Object.defineProperty(two, "system", { value: { attributes: { hp: { value: 40, max: 40, temp: 0 } }, traits: { resist: ["fire 5", "fire"], immune: [], vuln: [] }, dr: 0 } });
+  await two.applyDamage(30, { type: "fire" });
+  assert.equal(got["system.attributes.hp.value"], 40 - 15, "30 fire halved, not -5");
+  await two.applyDamage(6, { type: "fire" });
+  assert.equal(got["system.attributes.hp.value"], 40 - 1, "6 fire: 5 off beats halving");
+}
 // One hit, one instance: "all 5" comes off once; halving rounds down once at the end.
 dummy.system.traits = { resist: ["all 5"], immune: [], vuln: [] }; dummy.system.attributes.hp.value = 30;
 res = await dummy.applyDamage(0, { parts: [{ type: "slashing", amount: 7 }, { type: "fire", amount: 4 }] });
