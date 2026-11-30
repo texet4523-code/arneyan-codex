@@ -423,6 +423,18 @@ def build():
                       + (" The player plays the flaw; the GM gives Advantage or Disadvantage where it bites." if kind == "Indefinite" else "") + "</p>", sort=100000 + i * 1000)
         _check_ranges(doc, 10)
 
+    # M&T 0.10.96 (R-S52): Lingering curse seeds (d6), from the GM section Lingering Curses.
+    curse = front.split("# Lingering Curses", 1)[1].split("\n# ", 1)[0]
+    seeds = re.findall(r"^(\d)\. (.+)$", curse.split("**Lingering curse seeds (d6)**", 1)[1], re.M)
+    assert len(seeds) == 6, len(seeds)
+    img_curse = icons.icon("treasure", "evil-moon")
+    res = [T.text(int(n), int(n), lib.plain(re.match(r"\*\*(.+?)\*\*", txt).group(1)) if re.match(r"\*\*(.+?)\*\*", txt) else label(txt), lib.md_inline(txt), img=img_curse) for n, txt in seeds]
+    doc = T.table("Lingering Curse Seeds", "1d6", res, f_gm, img_curse,
+                  "<p>A seed for a lingering curse (Monsters &amp; Treasure, Lingering Curses): onset in weeks or months, three stages, "
+                  "and a key. Remove Curse ends a lingering curse only with its key present; without it, a successful casting check holds "
+                  "the curse at its stage for a month. About one curse an adventure at most, never two on one character.</p>", sort=700000)
+    _check_ranges(doc, 6)
+
     chase = front.split("# Chases", 1)[1]
     rows = [[c.strip() for c in line.strip().strip("|").split("|")] for line in chase.splitlines() if re.match(r"\|\s*\d+\s*\|", line)]
     assert len(rows) == 10, len(rows)

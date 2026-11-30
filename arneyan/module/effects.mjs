@@ -253,6 +253,8 @@ export function weaponMatches(rule, item, opts = {}) {
     return names.some(n => /crossbow/i.test(n)) && [...(item.actor?.items ?? item.parent?.items ?? [])].some(i => i.type === "kit" && /^arbalester\b/i.test(i.name ?? ""));
   }
   if (scope === "two-handed") return isTwoHanded(item, opts);
+  // Firearms (the Gunslinger's Deadly Shot, HB 0.10.106): what combat.mjs's firearmOf reads as one.
+  if (scope === "firearm") return firearmForGunslinger(item);
   // Unarmed strikes (the Monk's Iron Fists, books v0.10.41): Unarmed Strike, or the Catalogue's Fist (the pregens carry it).
   if (scope === "unarmed") return /^(unarmed strike|fist)$/i.test(item._source?.name ?? item.name ?? "");
   if (scope === "chosen") {
@@ -262,6 +264,25 @@ export function weaponMatches(rule, item, opts = {}) {
   // A weapon group (the Fighter's Weapon Specialisation, HB v0.10.70): "group:hew".
   if (scope.startsWith("group:")) return weaponGroup(item) === scope.slice(6).trim();
   return false;
+}
+
+/** A firearm: a weapon whose text names a misfire ("misfire on 1-2") or a silent mechanism, or a set misfire flag (combat.mjs firearmOf). */
+export function isFirearm(item) {
+  if (item?.type !== "weapon") return false;
+  const s = item.system ?? {};
+  const text = `${s.description ?? ""} ${s.traits ?? ""}`.replace(/<[^>]+>/g, " ");
+  return /misfire\s+on\s+(never|\d+)/i.test(text) || /silent mechanism/i.test(text) || item.flags?.arneyan?.misfire !== undefined;
+}
+
+/**
+ * A firearm as a Gunslinger feature counts one: a firearm, or with the Mechanist kit a repeating crossbow (HB: "every
+ * Gunslinger feature that works with a firearm also works with a repeating crossbow").
+ */
+export function firearmForGunslinger(item) {
+  if (isFirearm(item)) return true;
+  if (item?.type !== "weapon") return false;
+  const names = [item._source?.name, item.name, item.flags?.arneyan?.baseWeapon].map(n => String(n ?? ""));
+  return names.some(n => /\brepeating\b/i.test(n) && /crossbow/i.test(n)) && [...(item.actor?.items ?? item.parent?.items ?? [])].some(i => i.type === "kit" && /^mechanist\b/i.test(i.name ?? ""));
 }
 
 /**
@@ -327,6 +348,7 @@ export function scopeText(rule) {
   const scope = String(rule?.weapon ?? "").trim();
   if (scope === "two-handed") return "with two-handed weapons";
   if (scope === "chosen") return rule.names?.length ? `with ${rule.names.join(" or ")}` : "with the picked weapon (none picked yet)";
+  if (scope === "firearm") return "with firearms";
   if (scope.startsWith("group:")) return `with ${ARNEYAN.weaponGroups[scope.slice(6).trim()] ?? scope.slice(6)} weapons`;
   return scope ? `with ${scope} weapons` : "";
 }

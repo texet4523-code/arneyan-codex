@@ -1,0 +1,108 @@
+{
+ "_id": "I6F8D7bYIrgaMFNs",
+ "_key": "!tables!I6F8D7bYIrgaMFNs",
+ "name": "Lingering Curse Seeds",
+ "img": "systems/arneyan/assets/icons/treasure-evil-moon.svg",
+ "description": "<p>A seed for a lingering curse (Monsters &amp; Treasure, Lingering Curses): onset in weeks or months, three stages, and a key. Remove Curse ends a lingering curse only with its key present; without it, a successful casting check holds the curse at its stage for a month. About one curse an adventure at most, never two on one character.</p>",
+ "results": [
+  {
+   "_id": "EgrQjmFrfopJWuvt",
+   "_key": "!tables.results!I6F8D7bYIrgaMFNs.EgrQjmFrfopJWuvt",
+   "type": "text",
+   "name": "The Withering Hand",
+   "description": "<strong>The Withering Hand</strong> (a mummy's touch): stage 1 the hand greys; stage 2 Disadvantage on Strength checks; stage 3 you can't regain HP from rests. Key: the mummy's own funeral oils.",
+   "img": "systems/arneyan/assets/icons/treasure-evil-moon.svg",
+   "weight": 1,
+   "range": [
+    1,
+    1
+   ],
+   "drawn": false,
+   "flags": {}
+  },
+  {
+   "_id": "b0S1tBc0zOC3eFZ7",
+   "_key": "!tables.results!I6F8D7bYIrgaMFNs.b0S1tBc0zOC3eFZ7",
+   "type": "text",
+   "name": "The Hound's Mark",
+   "description": "<strong>The Hound's Mark</strong> (a hag): beasts shy from you, then hunt you, then you change on the full moon. Key: the hag's true name.",
+   "img": "systems/arneyan/assets/icons/treasure-evil-moon.svg",
+   "weight": 1,
+   "range": [
+    2,
+    2
+   ],
+   "drawn": false,
+   "flags": {}
+  },
+  {
+   "_id": "LLwxHCoKkt4Sp3OD",
+   "_key": "!tables.results!I6F8D7bYIrgaMFNs.LLwxHCoKkt4Sp3OD",
+   "type": "text",
+   "name": "The Drowned Man's Thirst",
+   "description": "<strong>The Drowned Man's Thirst</strong> (a cursed well): you're always thirsty, then you need twice the water, then you breathe water and not air. Key: return what was stolen from the well.",
+   "img": "systems/arneyan/assets/icons/treasure-evil-moon.svg",
+   "weight": 1,
+   "range": [
+    3,
+    3
+   ],
+   "drawn": false,
+   "flags": {}
+  },
+  {
+   "_id": "JQaBzGUtLnW4y5rv",
+   "_key": "!tables.results!I6F8D7bYIrgaMFNs.JQaBzGUtLnW4y5rv",
+   "type": "text",
+   "name": "The Unremembered",
+   "description": "<strong>The Unremembered</strong> (a fey bargain broken): strangers forget you an hour after meeting you, then friends after a day, then the party. Key: a gift freely given to the fey you wronged.",
+   "img": "systems/arneyan/assets/icons/treasure-evil-moon.svg",
+   "weight": 1,
+   "range": [
+    4,
+    4
+   ],
+   "drawn": false,
+   "flags": {}
+  },
+  {
+   "_id": "ds3HimRG3XMjvJPD",
+   "_key": "!tables.results!I6F8D7bYIrgaMFNs.ds3HimRG3XMjvJPD",
+   "type": "text",
+   "name": "The Ash Tongue",
+   "description": "<strong>The Ash Tongue</strong> (a dragon's dying curse): your words come out as smoke when you lie, then when you're afraid, then always. Key: a scale from the dragon's mate.",
+   "img": "systems/arneyan/assets/icons/treasure-evil-moon.svg",
+   "weight": 1,
+   "range": [
+    5,
+    5
+   ],
+   "drawn": false,
+   "flags": {}
+  },
+  {
+   "_id": "cA6W6Lic897MidNI",
+   "_key": "!tables.results!I6F8D7bYIrgaMFNs.cA6W6Lic897MidNI",
+   "type": "text",
+   "name": "The Long Night",
+   "description": "<strong>The Long Night</strong> (a tomb's warding): you can't sleep in daylight, then in moonlight, then at all (Exhaustion each week). Key: lay the tomb's builder to rest.",
+   "img": "systems/arneyan/assets/icons/treasure-evil-moon.svg",
+   "weight": 1,
+   "range": [
+    6,
+    6
+   ],
+   "drawn": false,
+   "flags": {}
+  }
+ ],
+ "formula": "1d6",
+ "replacement": true,
+ "displayRoll": true,
+ "folder": "bN0fgtO1jI21VSjj",
+ "sort": 700000,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

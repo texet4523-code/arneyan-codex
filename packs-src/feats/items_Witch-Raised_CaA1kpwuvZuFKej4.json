@@ -1,0 +1,29 @@
+{
+ "_id": "CaA1kpwuvZuFKej4",
+ "_key": "!items!CaA1kpwuvZuFKej4",
+ "name": "Witch-Raised",
+ "type": "feat",
+ "img": "systems/arneyan/assets/icons/feat-laurels.svg",
+ "system": {
+  "description": "<p><strong>Perk.</strong> Hedge witches and village wise-folk treat you as kin, and you know the signs of a witch's house and the old bargains.</p><p><strong>Hook.</strong> The witch who raised you will come to collect what you owe.</p><p class=\"arn-note\">Optional rule (GM's call, off by default): each character takes one Background feat free at 1st level, on top of their class feat.</p><ul><li>A Background feat works only out of combat.</li><li>Each gives a perk, a hook for the GM, and the Background Story Bonus with its named group: <strong>Advantage</strong> on Reaction Checks with them.</li></ul>",
+  "source": {
+   "book": "phb",
+   "page": 0
+  },
+  "path": "Background Path",
+  "alsoPaths": [],
+  "levelTaken": 0,
+  "uses": {
+   "value": 0,
+   "max": 0,
+   "per": ""
+  }
+ },
+ "effects": [],
+ "folder": "ImiKc5yVv6HhkOAQ",
+ "sort": 11,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

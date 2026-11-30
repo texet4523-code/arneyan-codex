@@ -1,0 +1,68 @@
+{
+ "_id": "HTpYFzgCGg4JN3oO",
+ "_key": "!items!HTpYFzgCGg4JN3oO",
+ "name": "Boots of the Restless Road",
+ "type": "equipment",
+ "img": "systems/arneyan/assets/icons/magic-boots.svg",
+ "folder": "sWjBwvg8tMltI0Gn",
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {},
+ "effects": [],
+ "system": {
+  "description": "<p><em>Bargain item, Uncommon.</em></p><p><strong>Power.</strong> +<strong>10ft</strong> speed, and you never take forced-march Exhaustion.</p><p><strong>Price.</strong> You can&#x27;t sleep two nights running under the same roof. If you try, you rest as if in the open (no full rest) and dream of the road.</p><p><strong>Key.</strong> Walk the road back to where the boots were made, and leave them there.</p><p class=\"arn-note\">Monsters &amp; Treasure, Bargain Items.</p><ul><li>A bargain item is honest about its power and quiet about its price.</li><li>Identify reveals the power and that the item &quot;asks something&quot;; the price shows in play.</li><li>Unlike a cursed item it can be taken off, but its price stays with you until the bargain is broken, and the GM may let the item find its way back.</li><li>Breaking a bargain takes more than Remove Curse: each entry names a <strong>key</strong> (a place, a person or a deed), and Remove Curse ends the bargain only with the key present.</li><li>A bargain item is valued at its power&#x27;s price and turns up rarely: about one magic item in twenty.</li></ul>",
+  "source": {
+   "book": "mt",
+   "page": 0
+  },
+  "quantity": 1,
+  "slots": 1,
+  "bundle": 0,
+  "price": "",
+  "equipped": false,
+  "inside": "",
+  "identified": true,
+  "unidentifiedName": "",
+  "unidentifiedDescription": "",
+  "ammoType": "",
+  "container": {
+   "holds": false,
+   "capacity": 0,
+   "weightless": false,
+   "extradimensional": false
+  },
+  "consumable": {
+   "use": false,
+   "heal": ""
+  },
+  "charges": {
+   "value": 0,
+   "max": 0,
+   "recharge": "",
+   "crumble": false
+  },
+  "light": {
+   "bright": 0,
+   "dim": 0,
+   "hours": 0,
+   "lit": false,
+   "litAt": 0,
+   "angle": 360
+  },
+  "scroll": {
+   "spell": null,
+   "cl": 0,
+   "dc": 0
+  },
+  "itemSpells": [],
+  "castLevel": 0,
+  "nonCasterCl": 0,
+  "nonCasterDc": 0,
+  "rules": [],
+  "toggle": false,
+  "active": false,
+  "applies": []
+ }
+}

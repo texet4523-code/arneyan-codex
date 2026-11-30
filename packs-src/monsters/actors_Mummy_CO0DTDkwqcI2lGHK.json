@@ -187,7 +187,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-mummy-head.svg",
    "system": {
-    "description": "<p>A creature hit by its fist makes a @Check[fort|dc:15]{Fortitude save DC 15} or cannot regain HP, and gains 1 level of Exhaustion each day until the curse is lifted.</p>",
+    "description": "<p>A creature hit by its fist makes a @Check[fort|dc:15]{Fortitude save DC 15} or is cursed with Mummy Rot, a lingering curse.</p><ul><li>It regains only half the HP from any healing, and gains 1 level of Exhaustion at the end of each week, which rest doesn't remove, until the curse is lifted.</li><li>Key: the mummy's own funeral oils, or its destruction in its own tomb.</li></ul>",
     "source": {
      "book": "mt",
      "page": 0

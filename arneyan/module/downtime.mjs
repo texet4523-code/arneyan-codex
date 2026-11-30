@@ -300,7 +300,7 @@ export function trainedFeatData(data, level) {
 async function addTrainedFeat(actor, typed) {
   const pack = game.packs.get(`${SYS}.feats`);
   if (!pack) return;
-  const index = [...(await pack.getIndex({ fields: ["system.path", "system.alsoPaths"] }))].filter(e => e.type === "feat" && !UNTEACHABLE.includes(e.name) && e.system?.path)
+  const index = [...(await pack.getIndex({ fields: ["system.path", "system.alsoPaths"] }))].filter(e => e.type === "feat" && !UNTEACHABLE.includes(e.name) && e.system?.path && e.system.path !== "Background Path")
     .sort((a, b) => a.name.localeCompare(b.name));
   // Weapon Master can be taken again for another weapon (K57), so it stays on the list.
   const owned = new Set(actor.items.filter(i => i.type === "feat" && i.name !== "Weapon Master").map(i => i.name));

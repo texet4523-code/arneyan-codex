@@ -1,0 +1,68 @@
+{
+ "_id": "UEnT53OqdbMOoZnT",
+ "_key": "!items!UEnT53OqdbMOoZnT",
+ "name": "Lantern of the Drowned",
+ "type": "equipment",
+ "img": "systems/arneyan/assets/icons/magic-lantern-flame.svg",
+ "folder": "sWjBwvg8tMltI0Gn",
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {},
+ "effects": [],
+ "system": {
+  "description": "<p><em>Bargain item, Uncommon.</em></p><p><strong>Power.</strong> Its light (<strong>30ft</strong>) shows invisible creatures, spirits and the ethereal, and undead in it can&#x27;t hide.</p><p><strong>Price.</strong> The dead know where it is. Undead in a fight with you attack its bearer first, and restless spirits come to it at night with their grievances.</p><p><strong>Key.</strong> Grant one drowned spirit its last wish.</p><p class=\"arn-note\">Monsters &amp; Treasure, Bargain Items.</p><ul><li>A bargain item is honest about its power and quiet about its price.</li><li>Identify reveals the power and that the item &quot;asks something&quot;; the price shows in play.</li><li>Unlike a cursed item it can be taken off, but its price stays with you until the bargain is broken, and the GM may let the item find its way back.</li><li>Breaking a bargain takes more than Remove Curse: each entry names a <strong>key</strong> (a place, a person or a deed), and Remove Curse ends the bargain only with the key present.</li><li>A bargain item is valued at its power&#x27;s price and turns up rarely: about one magic item in twenty.</li></ul>",
+  "source": {
+   "book": "mt",
+   "page": 0
+  },
+  "quantity": 1,
+  "slots": 1,
+  "bundle": 0,
+  "price": "",
+  "equipped": false,
+  "inside": "",
+  "identified": true,
+  "unidentifiedName": "",
+  "unidentifiedDescription": "",
+  "ammoType": "",
+  "container": {
+   "holds": false,
+   "capacity": 0,
+   "weightless": false,
+   "extradimensional": false
+  },
+  "consumable": {
+   "use": false,
+   "heal": ""
+  },
+  "charges": {
+   "value": 0,
+   "max": 0,
+   "recharge": "",
+   "crumble": false
+  },
+  "light": {
+   "bright": 30,
+   "dim": 60,
+   "hours": 0,
+   "lit": false,
+   "litAt": 0,
+   "angle": 360
+  },
+  "scroll": {
+   "spell": null,
+   "cl": 0,
+   "dc": 0
+  },
+  "itemSpells": [],
+  "castLevel": 0,
+  "nonCasterCl": 0,
+  "nonCasterDc": 0,
+  "rules": [],
+  "toggle": false,
+  "active": false,
+  "applies": []
+ }
+}

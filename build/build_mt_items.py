@@ -39,10 +39,14 @@ ON_HIT = re.compile(r"\+(\d+d\d+)\s*(fire|cold|lightning|radiant|necrotic|poison
 # Folder (name, slug, sort) for each section.
 FOLDERS = {"named": ("Named Uniques", "named-uniques", 66), "common": ("Common Magic Items", "common-magic-items", 64),
            "cursed": ("Cursed Items", "cursed-items", 65), "artefact": ("Artefacts", "artefacts", 68),
-           "growing": ("Growing Uniques", "growing-uniques", 67)}
+           "growing": ("Growing Uniques", "growing-uniques", 67), "bargain": ("Bargain Items", "bargain-items", 69)}
 NOTE = {"named": "Monsters &amp; Treasure, Named Uniques.", "common": "Monsters &amp; Treasure, Common Magic Items.",
         "cursed": "Monsters &amp; Treasure, Cursed Items.", "artefact": "Monsters &amp; Treasure, Artefacts.",
-        "growing": "Monsters &amp; Treasure, Growing Uniques."}
+        "growing": "Monsters &amp; Treasure, Growing Uniques.", "bargain": "Monsters &amp; Treasure, Bargain Items."}
+# Bargain items (M&T 0.10.96, R-S52): what each is built on. The book values one "at its power's price" and prints no
+# number, so only an item whose power is a named item's takes that price (the Ring); the rest are left blank (F-R row).
+BARGAIN_BASE = {"Blade of the Hungry Moon": ("weapon", "Sword, Long", 2), "Ring of Invisibility and Contrariness": (None, "Ring of Invisibility", 0)}
+BARGAIN_LIGHT = {"Lantern of the Drowned": 30}
 # Common items small enough to bundle 5 to a slot.
 SMALL = re.compile(r"\b(Bead|Candle|Die|Key|Arrow|Ammunition|Ruby|Eye)\b")
 NEVER_SOLD = "Unique (never for sale)"
@@ -327,4 +331,30 @@ def build(by_name, pack):
             doc["_key"] = f"!items!{_id}"
         save(pack, name, _id, doc)
         made += 1
+
+    # Bargain Items: honest about the power, quiet about the price; a table of Item, Power, Price and Key.
+    i = t.find("## Bargain Items")
+    rows = []
+    if i >= 0:
+        block = t[i + 3:].split("\n#", 1)[0]
+        intro = next((ln.strip() for ln in block.split("\n") if ln.startswith("A bargain item")), "")
+        rows = re.findall(r"^\|\s*\*\*(.+?)\*\*\s*(?:\[(\w[\w ]*)\])?\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*$", block, re.M)
+    else:
+        print("gear: WARNING no '## Bargain Items' in the treasure chapter")
+    for name, rarity, power, price_text, key in rows:
+        kind, base, plus = BARGAIN_BASE.get(name, (None, None, 0))
+        if kind and not known(kind, base):
+            kind = None
+        named = by_name.get(base) if base and not kind else None
+        price = named[1]["system"].get("price", "") if named else ""
+        desc = (f"<p><em>Bargain item{', ' + html.escape(rarity) if rarity else ''}.</em></p>"
+                f"<p><strong>Power.</strong> {p(power)}</p><p><strong>Price.</strong> {p(price_text)}</p><p><strong>Key.</strong> {p(key)}</p>"
+                f"<p class=\"arn-note\">{NOTE['bargain']} {p(intro)}</p>")
+        extra = [{"formula": "1d6", "type": "necrotic", "when": "", "mode": False}] if name == "Blade of the Hungry Moon" else None
+        more = {"light": {"bright": BARGAIN_LIGHT[name], "dim": BARGAIN_LIGHT[name] * 2}} if name in BARGAIN_LIGHT and not kind else None
+        img = (icon("weapon", base) if kind == "weapon" else named[1]["img"] if named else icon("magic", name))
+        _id, doc = doc_for(f"bargain|{name}", name, desc, kind, base, plus, by_name, folders["bargain"], img, price, extra=extra, more=more)
+        save(pack, name, _id, doc)
+        made += 1
+    assert not rows or len(rows) == 8, f"Bargain Items: {len(rows)} rows, the book lists 8"
     return made

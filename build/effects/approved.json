@@ -11493,5 +11493,26 @@
   "summary": "A reminder on bow damage cards. HB v0.10.103 (9th level).",
   "manual": "Roll the extra weapon die by hand.",
   "confidence": "high"
+ },
+ "class-features/BUihDDxU614TTqf6": {
+  "name": "Deadly Shot",
+  "from": "Gunslinger",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "crit.range",
+    "value": "5:19, 9:18, 15:17",
+    "weapon": "firearm"
+   },
+   {
+    "key": "damage",
+    "value": "{9:@abilities.dex.mod}",
+    "weapon": "firearm",
+    "label": "Deadly Shot"
+   }
+  ],
+  "summary": "Firearm attacks crit on 19-20 (18-20 from 9th, 17-20 from 15th; a crit below 20 still has to hit). From 9th, Dexterity added to firearm damage again, and a firearm critical adds the weapon's dice again, exploding (documents.mjs deadlyShotDice). HB 0.10.106 (R-S51).",
+  "manual": "",
+  "confidence": "high"
  }
 }

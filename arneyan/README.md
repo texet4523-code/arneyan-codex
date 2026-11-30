@@ -1,6 +1,15 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.145 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.146 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.146
+
+- **Player's Handbook v0.10.107 and Monsters & Treasure v0.10.96.** Your world updates itself when you load it.
+- **Deadly Shot (Gunslinger, 5th).** Firearm attacks score a critical hit on 19 or 20, on 18 to 20 from 9th and on 17 to 20 from 15th. A roll below 20 still has to hit. From 9th, firearm damage adds your Dexterity again, and a firearm critical rolls the weapon's dice once more, exploding. It works with a Mechanist's repeating crossbows too, and an off-hand shot doesn't add the extra Dexterity. Gunslingers of 5th or higher get the feature when the world updates.
+- **Background Feats (optional rule).** The sixteen Background feats are in the Feats compendium on their own Background Path. They are off by default: a table that uses the rule takes one free at 1st. Downtime training doesn't offer them.
+- **Bargain Items.** Eight new magic items in their own folder, each with its power, its price and the key that breaks the bargain. The Blade of the Hungry Moon is a +2 long sword with 1d6 necrotic.
+- **Lingering Curse Seeds.** A new d6 roll table in Downtime & Mishaps, from the Monsters & Treasure GM section.
+- **Mummy Rot.** The Mummy and Mummy Lord carry the new lingering curse: half healing, and a level of Exhaustion each week that rest doesn't remove.
 
 ## What's new in 0.10.145
 

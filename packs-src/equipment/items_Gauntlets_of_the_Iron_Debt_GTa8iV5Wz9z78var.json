@@ -1,0 +1,68 @@
+{
+ "_id": "GTa8iV5Wz9z78var",
+ "_key": "!items!GTa8iV5Wz9z78var",
+ "name": "Gauntlets of the Iron Debt",
+ "type": "equipment",
+ "img": "systems/arneyan/assets/icons/magic-gloves.svg",
+ "folder": "sWjBwvg8tMltI0Gn",
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {},
+ "effects": [],
+ "system": {
+  "description": "<p><em>Bargain item, Rare.</em></p><p><strong>Power.</strong> Your Strength is 19 while you wear them (no effect if it is already 19 or more).</p><p><strong>Price.</strong> Each dawn they take a coin&#x27;s worth of iron from you: an arrowhead, a nail, a buckle, a blade. If you can&#x27;t pay, they take <strong>1 HP</strong> from your maximum until you can.</p><p><strong>Key.</strong> Pay the debt in full: a hundredweight of iron given to a smith who needs it.</p><p class=\"arn-note\">Monsters &amp; Treasure, Bargain Items.</p><ul><li>A bargain item is honest about its power and quiet about its price.</li><li>Identify reveals the power and that the item &quot;asks something&quot;; the price shows in play.</li><li>Unlike a cursed item it can be taken off, but its price stays with you until the bargain is broken, and the GM may let the item find its way back.</li><li>Breaking a bargain takes more than Remove Curse: each entry names a <strong>key</strong> (a place, a person or a deed), and Remove Curse ends the bargain only with the key present.</li><li>A bargain item is valued at its power&#x27;s price and turns up rarely: about one magic item in twenty.</li></ul>",
+  "source": {
+   "book": "mt",
+   "page": 0
+  },
+  "quantity": 1,
+  "slots": 1,
+  "bundle": 0,
+  "price": "",
+  "equipped": false,
+  "inside": "",
+  "identified": true,
+  "unidentifiedName": "",
+  "unidentifiedDescription": "",
+  "ammoType": "",
+  "container": {
+   "holds": false,
+   "capacity": 0,
+   "weightless": false,
+   "extradimensional": false
+  },
+  "consumable": {
+   "use": false,
+   "heal": ""
+  },
+  "charges": {
+   "value": 0,
+   "max": 0,
+   "recharge": "",
+   "crumble": false
+  },
+  "light": {
+   "bright": 0,
+   "dim": 0,
+   "hours": 0,
+   "lit": false,
+   "litAt": 0,
+   "angle": 360
+  },
+  "scroll": {
+   "spell": null,
+   "cl": 0,
+   "dc": 0
+  },
+  "itemSpells": [],
+  "castLevel": 0,
+  "nonCasterCl": 0,
+  "nonCasterDc": 0,
+  "rules": [],
+  "toggle": false,
+  "active": false,
+  "applies": []
+ }
+}

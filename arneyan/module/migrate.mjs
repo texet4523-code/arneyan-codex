@@ -759,7 +759,7 @@ async function askLegacy(n, actors, version) {
  * v0.10.89, the class rebuild: level cap 20, Renown at 10th and 15th, new 13th and 17th features, features moved from
  * 21st to 24th down to 20th and below). A world coming from before it runs `classRework` once.
  */
-export const CLASS_REWORK = "0.10.143";   // HB v0.10.103: Swashbuckler and Archer rebuilt (Bravado, Panache, Cut Off, Grouping, moved levels), the Chain's Arrival kit entries
+export const CLASS_REWORK = "0.10.146";   // HB v0.10.106: the Gunslinger gains Deadly Shot at 5th (R-S51). Before: 0.10.143, the Swashbuckler and Archer rebuilt, the Chain's Arrival kit entries
 
 /** The Shifter's lineage rework (books v0.10.37, K39), and the rules it replaces that the system set before. */
 export const SHIFT_REWORK = "0.10.79";

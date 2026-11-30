@@ -1,0 +1,29 @@
+{
+ "_id": "QsAlziGOKFrnM9UA",
+ "_key": "!items!QsAlziGOKFrnM9UA",
+ "name": "Outlaw",
+ "type": "feat",
+ "img": "systems/arneyan/assets/icons/feat-laurels.svg",
+ "system": {
+  "description": "<p><strong>Perk.</strong> You know the hidden paths and fences of your region, and outlaws treat you as one of their own.</p><p><strong>Hook.</strong> There's a bounty on your old name.</p><p class=\"arn-note\">Optional rule (GM's call, off by default): each character takes one Background feat free at 1st level, on top of their class feat.</p><ul><li>A Background feat works only out of combat.</li><li>Each gives a perk, a hook for the GM, and the Background Story Bonus with its named group: <strong>Advantage</strong> on Reaction Checks with them.</li></ul>",
+  "source": {
+   "book": "phb",
+   "page": 0
+  },
+  "path": "Background Path",
+  "alsoPaths": [],
+  "levelTaken": 0,
+  "uses": {
+   "value": 0,
+   "max": 0,
+   "per": ""
+  }
+ },
+ "effects": [],
+ "folder": "ImiKc5yVv6HhkOAQ",
+ "sort": 4,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

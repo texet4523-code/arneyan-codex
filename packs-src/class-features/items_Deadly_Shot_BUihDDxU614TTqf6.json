@@ -1,0 +1,51 @@
+{
+ "_id": "BUihDDxU614TTqf6",
+ "_key": "!items!BUihDDxU614TTqf6",
+ "name": "Deadly Shot",
+ "type": "ability",
+ "img": "systems/arneyan/assets/icons/kit-pistol-gun.svg",
+ "system": {
+  "description": "<ul><li><strong>Effect:</strong> Your firearm attacks score a critical hit on a 19 or 20; on an 18 to 20 from 9th, and a 17 to 20 from 15th. From 9th, a firearm critical hit also explodes every damage die once, whatever it rolled (the new dice explode as normal), and you add your Dexterity modifier to firearm damage again (on top of the Dexterity every ranged attack adds).</li></ul>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/classes/gunslinger"
+  },
+  "kind": "class",
+  "uses": {
+   "value": 0,
+   "max": 0,
+   "per": ""
+  },
+  "save": "",
+  "dc": null,
+  "damage": "",
+  "level": 5,
+  "className": "Gunslinger",
+  "rules": [
+   {
+    "key": "crit.range",
+    "value": "5:19, 9:18, 15:17",
+    "when": "",
+    "label": "",
+    "weapon": "firearm"
+   },
+   {
+    "key": "damage",
+    "value": "{9:@abilities.dex.mod}",
+    "when": "",
+    "label": "Deadly Shot",
+    "weapon": "firearm"
+   }
+  ],
+  "toggle": false,
+  "active": false
+ },
+ "effects": [],
+ "folder": "CQq9CSkBWcsx4eIg",
+ "sort": 8,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

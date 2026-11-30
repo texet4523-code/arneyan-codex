@@ -6,7 +6,7 @@ import { servantOf, godOf, lostToForsaken, strainedKey, highestSlotLevel, isTurn
 import { d20Roll, luckCheck, damageRoll, modeFromEvent, resolveFormula, manualAdvantage } from "./rolls.mjs";
 import { setClassLevel, syncKitFeatures, removeGrants, firstLevelSetup, firstLevelSetupRunning, promptSkill, ancestrySetup, LUCK_FEATS, syncLuckFeats, removeLuckFeat, newLuckRecord, levelChangeRunning } from "./progression.mjs";
 import { stampOnCreate, stampOf, tracked } from "./migrate.mjs";
-import { usesMax, effectDataFor, applyEffectTo, startConcentration, endConcentration, statusesOf, toggleCondition, immuneTo, fearEitherOr, weaponKey, weaponPickMax, featureLevel, rerollDice, rerollNote, chosenRules, levelText, optionPickMax, optionPicks, doublingUpParts } from "./effects.mjs";
+import { usesMax, effectDataFor, applyEffectTo, startConcentration, endConcentration, statusesOf, toggleCondition, immuneTo, fearEitherOr, weaponKey, weaponPickMax, featureLevel, rerollDice, rerollNote, chosenRules, levelText, optionPickMax, optionPicks, doublingUpParts, firearmForGunslinger } from "./effects.mjs";
 import { useEquipment, spendAmmo, rechargeAtDawn, putOutData, ammoFor } from "./gear.mjs";
 import { attackSituation, firstAgainst, markedFirst, targetAC, combatUse, isSubdualWeapon, subdualUpdate, syncSubdual, isReactionFeature, firearmOf } from "./combat.mjs";
 import { formulaUsesFor } from "./data/actor-models.mjs";
@@ -447,6 +447,19 @@ export function capHpChange(actor, changes) {
   }
 }
 
+/**
+ * Deadly Shot (the Gunslinger, HB 0.10.106): from 9th, a firearm critical hit explodes every damage die once, whatever it
+ * rolled, and the new dice explode as normal. The weapon's own dice again, exploding ("2d6x"), or "" when it doesn't apply.
+ */
+export function deadlyShotDice(actor, item, formula) {
+  if (actor?.type !== "character" || !firearmForGunslinger(item)) return "";
+  if (!(actor.items ?? []).some(i => i.type === "ability" && i.name === "Deadly Shot")) return "";
+  const cl = Number((actor.items ?? []).find(i => i.type === "class" && i.name === "Gunslinger")?.system?.levels) || 0;
+  if (cl < 9) return "";
+  const dice = [...String(formula ?? "").matchAll(/(\d*)d(\d+)/gi)].map(m => `${m[1] || 1}d${m[2]}x`);
+  return dice.join(" + ");
+}
+
 export class ArneyanActor extends Actor {
   async _preCreate(data, options, user) {
     if ((await super._preCreate(data, options, user)) === false) return false;
@@ -826,7 +839,7 @@ export class ArneyanActor extends Actor {
     if (smite) notes.push(`Smite: your first hit this encounter Smites and spends a use, unless you choose not to (${ArneyanItem.usesLeftText(smite.item.usesCount)}).`);
     if (this.system.noAct) notes.unshift(`${this.name} cannot take actions right now.`);
     return sit.after(await d20Roll({
-      actor: this, kind: "attack", mode, why, critAt: this.system.critRange ?? 20,
+      actor: this, kind: "attack", mode, why, critAt: Math.min(this.system.critRange ?? 20, fw?.mods.lowest("crit.range") ?? 20),
       targets: targets.map(t => ({ name: t.name, ac: targetAC(t.actor, { ranged }), uuid: t.actor.uuid })),
       title: `${item.name}: ${label || `${offhand ? "Off-hand " : ""}Attack`}${ammo ? ` (${ammo.name})` : ""}`, parts: [...this.attackParts(item), ...(ammoPlus ? [{ label: ammo.name, value: ammoPlus }] : [])], notes,
       extra: { itemId: item.id, actorUuid: this.uuid, ammoName, ...(bonus ? { featureBonus: bonus } : {}), ...(dice ? { weaponDice: dice } : {}), ...(pa.off ? { noPowerAttack: true } : {}), ...(paHint ? { paDis: true } : {}), ...sit.extra },
@@ -928,6 +941,10 @@ export class ArneyanActor extends Actor {
     // The attack didn't count as a Power Attack (not the first this round, or already at Disadvantage): no extra die.
     if (noPowerAttack) own.notes = own.notes.filter(n => !/^Power Attack\b/.test(n));
     const { terms, notes } = featureBonusTerms(this.damageTerms(item, { include }), annotateAllegiance(own.notes, allegianceTargets()), bonus);
+    // Deadly Shot's Dexterity "again" (on top of the Dexterity a ranged attack adds): an off-hand shot adds none, so none again.
+    if (offhand) for (let i = terms.length - 1; i >= 0; i--) if (terms[i].label === "Deadly Shot") terms.splice(i, 1);
+    const ds = crit ? deadlyShotDice(this, item, own.formula) : "";
+    if (ds) terms.push({ label: "Deadly Shot (each die explodes once more)", value: `+${ds}` });
     return damageRoll({ ammo, offhand, subdual: isSubdualWeapon(item), featureBonus: bonus, weaponDice: dice || "",
       actor: this, item, title: `${item.name}: ${offhand ? "Off-hand " : ""}${crit ? "Critical Damage" : "Damage"}`, formula: own.formula, mod, crit, damageType: sys.damageType,
       terms, notes, extras, include, hits, misses

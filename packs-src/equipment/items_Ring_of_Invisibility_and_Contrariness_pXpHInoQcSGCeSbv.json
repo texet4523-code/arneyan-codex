@@ -1,0 +1,68 @@
+{
+ "_id": "pXpHInoQcSGCeSbv",
+ "_key": "!items!pXpHInoQcSGCeSbv",
+ "name": "Ring of Invisibility and Contrariness",
+ "type": "equipment",
+ "img": "systems/arneyan/assets/icons/magic-ring.svg",
+ "folder": "sWjBwvg8tMltI0Gn",
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {},
+ "effects": [],
+ "system": {
+  "description": "<p><em>Bargain item, Rare.</em></p><p><strong>Power.</strong> As a Ring of Invisibility.</p><p><strong>Price.</strong> While worn, you speak against the first plan the party makes in each scene and won&#x27;t agree to it until someone wins you over (a Charisma check, <strong>DC 12</strong>, or a good argument). You can still act as you like.</p><p><strong>Key.</strong> Agree to a plan, unasked, at the worst possible moment.</p><p class=\"arn-note\">Monsters &amp; Treasure, Bargain Items.</p><ul><li>A bargain item is honest about its power and quiet about its price.</li><li>Identify reveals the power and that the item &quot;asks something&quot;; the price shows in play.</li><li>Unlike a cursed item it can be taken off, but its price stays with you until the bargain is broken, and the GM may let the item find its way back.</li><li>Breaking a bargain takes more than Remove Curse: each entry names a <strong>key</strong> (a place, a person or a deed), and Remove Curse ends the bargain only with the key present.</li><li>A bargain item is valued at its power&#x27;s price and turns up rarely: about one magic item in twenty.</li></ul>",
+  "source": {
+   "book": "mt",
+   "page": 0
+  },
+  "quantity": 1,
+  "slots": 1,
+  "bundle": 0,
+  "price": "350 gp",
+  "equipped": false,
+  "inside": "",
+  "identified": true,
+  "unidentifiedName": "",
+  "unidentifiedDescription": "",
+  "ammoType": "",
+  "container": {
+   "holds": false,
+   "capacity": 0,
+   "weightless": false,
+   "extradimensional": false
+  },
+  "consumable": {
+   "use": false,
+   "heal": ""
+  },
+  "charges": {
+   "value": 0,
+   "max": 0,
+   "recharge": "",
+   "crumble": false
+  },
+  "light": {
+   "bright": 0,
+   "dim": 0,
+   "hours": 0,
+   "lit": false,
+   "litAt": 0,
+   "angle": 360
+  },
+  "scroll": {
+   "spell": null,
+   "cl": 0,
+   "dc": 0
+  },
+  "itemSpells": [],
+  "castLevel": 0,
+  "nonCasterCl": 0,
+  "nonCasterDc": 0,
+  "rules": [],
+  "toggle": false,
+  "active": false,
+  "applies": []
+ }
+}

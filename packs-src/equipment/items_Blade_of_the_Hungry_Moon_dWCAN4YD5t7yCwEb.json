@@ -1,0 +1,59 @@
+{
+ "_id": "dWCAN4YD5t7yCwEb",
+ "_key": "!items!dWCAN4YD5t7yCwEb",
+ "name": "Blade of the Hungry Moon",
+ "type": "weapon",
+ "img": "systems/arneyan/assets/icons/weapon-broadsword.svg",
+ "folder": "sWjBwvg8tMltI0Gn",
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "arneyan": {
+   "baseWeapon": "Sword, Long"
+  }
+ },
+ "effects": [],
+ "system": {
+  "description": "<p><em>Bargain item, Rare.</em></p><p><strong>Power.</strong> A long sword +2 that deals +<strong>1d6</strong> necrotic damage.</p><p><strong>Price.</strong> After a fight in which it killed nothing, it hungers: you can&#x27;t regain HP from a rest until it has drawn blood again.</p><p><strong>Key.</strong> Sheathe it for a full moon&#x27;s cycle without once drawing it.</p><p class=\"arn-note\">Monsters &amp; Treasure, Bargain Items.</p><ul><li>A bargain item is honest about its power and quiet about its price.</li><li>Identify reveals the power and that the item &quot;asks something&quot;; the price shows in play.</li><li>Unlike a cursed item it can be taken off, but its price stays with you until the bargain is broken, and the GM may let the item find its way back.</li><li>Breaking a bargain takes more than Remove Curse: each entry names a <strong>key</strong> (a place, a person or a deed), and Remove Curse ends the bargain only with the key present.</li><li>A bargain item is valued at its power&#x27;s price and turns up rarely: about one magic item in twenty.</li></ul>",
+  "source": {
+   "book": "mt",
+   "page": 0
+  },
+  "quantity": 1,
+  "slots": 1.0,
+  "bundle": 0,
+  "price": "",
+  "equipped": false,
+  "inside": "",
+  "identified": true,
+  "unidentifiedName": "",
+  "unidentifiedDescription": "",
+  "damage": "1d8",
+  "damageType": "slashing",
+  "ability": "str",
+  "ranged": false,
+  "range": "",
+  "magic": 2,
+  "attackBonus": 0,
+  "traits": "Versatile",
+  "group": "bind",
+  "ammoType": "",
+  "ammoId": "",
+  "bonusDamage": [
+   {
+    "formula": "1d6",
+    "type": "necrotic",
+    "when": "",
+    "mode": false
+   }
+  ],
+  "modeLabel": "",
+  "modeLight": 0,
+  "rules": [],
+  "toggle": false,
+  "active": false,
+  "applies": []
+ }
+}

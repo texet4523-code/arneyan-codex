@@ -1,0 +1,29 @@
+{
+ "_id": "Fs0gB4hJH0OMHbTZ",
+ "_key": "!items!Fs0gB4hJH0OMHbTZ",
+ "name": "Farmhand",
+ "type": "feat",
+ "img": "systems/arneyan/assets/icons/feat-laurels.svg",
+ "system": {
+  "description": "<p><strong>Perk.</strong> Common folk in villages start one step friendlier, and you can earn your keep anywhere crops grow.</p><p><strong>Hook.</strong> Your village is in trouble and doesn't know it yet.</p><p class=\"arn-note\">Optional rule (GM's call, off by default): each character takes one Background feat free at 1st level, on top of their class feat.</p><ul><li>A Background feat works only out of combat.</li><li>Each gives a perk, a hook for the GM, and the Background Story Bonus with its named group: <strong>Advantage</strong> on Reaction Checks with them.</li></ul>",
+  "source": {
+   "book": "phb",
+   "page": 0
+  },
+  "path": "Background Path",
+  "alsoPaths": [],
+  "levelTaken": 0,
+  "uses": {
+   "value": 0,
+   "max": 0,
+   "per": ""
+  }
+ },
+ "effects": [],
+ "folder": "ImiKc5yVv6HhkOAQ",
+ "sort": 12,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

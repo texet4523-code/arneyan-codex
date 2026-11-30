@@ -67,6 +67,25 @@ def build(icon):
                 desc += "".join(f'<p class="arn-note">{md_inline(n_)}</p>' for n_ in notes)
             feats[fname_clean] = {"desc": desc, "path": pname, "also": also, "fol": fol, "n": n, "pname": pname, "notes": notes}
             n += 1
+    # Background Feats (HB 0.10.107, R-S53): an optional rule, off by default. Each row is a feat on a Path of its own;
+    # its perk and hook, and the rule's note. Downtime training never offers them (downtime.mjs).
+    bm = re.search(r"^# Background Feats[^\n]*\n(.*?)(?=^# )", md, re.M | re.S)
+    if bm:
+        bpath = "Background Path"
+        bfol = folder("feats", bpath, sort=9)
+        rule = next((ln.strip() for ln in bm.group(1).split("\n") if ln.strip().startswith("Optional rule")), "")
+        n = 0
+        for row in re.findall(r"^\|\s*\*\*(.+?)\*\*\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*$", bm.group(1), re.M):
+            bname, perk, hook = plain(row[0]).strip(), row[1], row[2]
+            assert bname not in feats, f"Background feat {bname} has a class-bound feat's name"
+            item("feats", bname, "feat", {
+                "description": f"<p><strong>Perk.</strong> {md_inline(perk)}</p><p><strong>Hook.</strong> {md_inline(hook)}</p>"
+                               f"<p class=\"arn-note\">{md_inline(rule)}</p>",
+                "source": {"book": "phb", "page": 0}, "path": bpath, "alsoPaths": [], "levelTaken": 0
+            }, icon("feat", "General Path"), folder=bfol, sort=n)
+            n += 1
+        assert n == 16, f"Background feats: {n} rows, the book lists 16"
+
     for fname_clean, f in feats.items():
         item("feats", fname_clean, "feat", {
             "description": f["desc"], "source": {"book": "phb", "page": 0},
