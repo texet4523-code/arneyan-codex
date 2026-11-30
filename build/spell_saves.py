@@ -12,9 +12,7 @@ import re
 # Spells whose Save column is "—" in both books, though the text names a save.
 # (Polymorph: the books v0.10.11 print Touch, a touch attack on an unwilling creature. Since HB v0.10.74 an unwilling
 # creature hit by Polymorph or Plane Shift then makes a Will save, Will negates: touch.mjs's TOUCH_THEN_SAVE.)
-SAVE_ADD = {"Forcecage": "ref", "Mislead": "will", "Dispel Magic": "will", "Polymorph": "will", "Plane Shift": "will",
-            # HB v0.10.103: a touch attack, then "A Fortitude save halves the damage" (touch.mjs TOUCH_THEN_SAVE).
-            "Stop Heart": "fort"}
+SAVE_ADD = {"Forcecage": "ref", "Mislead": "will", "Dispel Magic": "will", "Polymorph": "will", "Plane Shift": "will"}
 
 EFFECT = {
     # HB v0.10.77: Book IV's Illusions and disbelief rule (a Will save on touching, being harmed by or studying it).

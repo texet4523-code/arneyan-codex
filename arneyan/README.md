@@ -1,6 +1,12 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.143 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.144 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.144
+
+- **Player's Handbook v0.10.104.** Your world updates itself when you load it.
+- **Stop Heart** is now a Fortitude save for half damage, with no touch attack first.
+- The Codex now spells out two rules the system already applied: Doubling Up's +2 comes only from features, and when an effect halves damage you also resist, the one that removes more applies.
 
 ## What's new in 0.10.143
 

@@ -39,7 +39,7 @@ const FULL = { Wiz: "Wizard", Sor: "Sorcerer", Ill: "Illusionist", War: "Warlock
 const SAVE = { Reflex: "ref", Fortitude: "fort", Will: "will", "—": "", "": "", Touch: "", "Touch (ranged)": "" };
 // Touch spells that then allow a save (touch.mjs TOUCH_THEN_SAVE); Dispel Magic's Will save is the bearer's, for a
 // carried item (Book IV's list shows "—").
-const SAVE_OK = { Polymorph: "will", "Plane Shift": "will", "Dispel Magic": "will", "Stop Heart": "fort" };
+const SAVE_OK = { Polymorph: "will", "Plane Shift": "will", "Dispel Magic": "will" };
 const spells = new Map(pack("spells").map(s => [norm(s.name), s.system]));
 const siteSpells = site("spells.json");
 for (const s of siteSpells) {

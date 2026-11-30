@@ -17,8 +17,8 @@ export const TOUCH_ATTACK = new Set([
   "Harm", "Touch of Fatigue", "Death Knell", "Polymorph", "Plane Shift", "Temporal Stasis", "Imprisonment",
   // "As Bestow Curse" (Necromancer class-only spell, Handbook v0.10.11).
   "Bestow Curse (Greater)",
-  // HB v0.10.103's new touch spells; Doom Mark's is a ranged touch attack.
-  "Flense", "Stop Heart", "Doom Mark",
+  // HB v0.10.103's new touch spells; Doom Mark's is a ranged touch attack. (Stop Heart is a Fortitude save from 0.10.104.)
+  "Flense", "Doom Mark",
   // Reversible: the touch attack is for the reversed form (or, for the cures, an undead).
   "Cure Light Wounds", "Cure Serious Wounds", "Cure Critical Wounds", "Heal", "Remove Curse", "Remove Disease",
   "Remove Blindness or Deafness", "Enhance Attribute", "Restoration"
@@ -32,7 +32,7 @@ export const REVERSED_ONLY = new Set(["Heal", "Remove Curse", "Remove Disease", 
 
 /** A creature hit by one of these then makes a save as well: Polymorph and Plane Shift (HB v0.10.74, Will negates, an
  * unwilling creature), Ghoul Touch (Fortitude negates) and Contagion (the disease's own save against your spell DC). */
-export const TOUCH_THEN_SAVE = new Set(["Polymorph", "Plane Shift", "Ghoul Touch", "Contagion", "Stop Heart"]);
+export const TOUCH_THEN_SAVE = new Set(["Polymorph", "Plane Shift", "Ghoul Touch", "Contagion"]);
 
 /** Ranged touch attacks (HB v0.10.103: Doom Mark): the attack takes ranged modifiers, not melee ones. */
 export const RANGED_TOUCH = new Set(["Doom Mark"]);

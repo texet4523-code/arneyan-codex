@@ -47,8 +47,9 @@ assert.equal(sp("Lightning Lasso").saveEffect, "Half damage and not held");
 assert.match(sp("Steal Shadow").saveEffect, /^Negates the damage/, "no damage on a success");
 for (const [n, s] of spells) if (s.save) assert.ok(s.saveEffect, `${n}: a save with no "On a save" line`);
 const T = await import("../arneyan/module/touch.mjs");
-assert.ok(T.TOUCH_ATTACK.has("Flense") && T.TOUCH_ATTACK.has("Stop Heart") && T.TOUCH_ATTACK.has("Doom Mark"));
-assert.ok(T.TOUCH_THEN_SAVE.has("Stop Heart"));
+assert.ok(T.TOUCH_ATTACK.has("Flense") && T.TOUCH_ATTACK.has("Doom Mark"));
+// HB v0.10.104 (K353, R-S49): Stop Heart is a Fortitude save, no touch attack.
+assert.ok(!T.TOUCH_ATTACK.has("Stop Heart") && !T.TOUCH_THEN_SAVE.has("Stop Heart"));
 assert.equal(T.touchLabel({ name: "Doom Mark" }), "Ranged touch attack");
 console.log("OK spells");
 
