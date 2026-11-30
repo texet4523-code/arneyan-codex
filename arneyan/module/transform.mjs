@@ -14,6 +14,7 @@
 import { ARNEYAN } from "./config.mjs";
 import { unset } from "./compat.mjs";
 import { WILD_FORMS } from "./wild-forms.mjs";
+import { doubleDice } from "./summons.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 const SYS = "arneyan";
@@ -105,6 +106,14 @@ export function formData(original, form, o = {}) {
     const dc = original.system.spellDC ?? original.system.classDC ?? 0;
     if (data.type === "npc" && dc) foundry.utils.setProperty(data, "system.attributes.spellDC", dc);
   }
+  // A Shapeshifter's form (Beast Shape, HB 0.10.108): the form's own attacks have double damage dice; the druid's kept
+  // spells and features stay as they are.
+  if (opts.wildShape && isShapeshifter(original)) {
+    for (const it of items[0]) {
+      if (it.system?.damage) it.system.damage = doubleDice(it.system.damage);
+      for (const b of it.system?.bonusDamage ?? []) b.formula = doubleDice(b.formula);
+    }
+  }
   data.items = merged(...items);
   // Wild Shape: up to an hour (its effect ending brings the druid back), and Deepened Shape's temporary HP.
   const wild = opts.wildShape ? [{
@@ -114,12 +123,21 @@ export function formData(original, form, o = {}) {
   }] : [];
   if (opts.tempHp > 0) foundry.utils.setProperty(data, "system.attributes.hp.temp", Math.round(opts.tempHp));
   // Wild Shape (books v0.10.41, K48 B-S4): the form's HP can't exceed the druid's own Max HP (temporary HP kept).
+  // A Shapeshifter's forms (Beast Shape, HB 0.10.108) have double the HP and damage dice of their stat blocks, as a
+  // Warlock's servants do, and their HP can't exceed twice the druid's Max HP.
   const ownMax = Number(original.system?.attributes?.hp?.effectiveMax ?? original.system?.attributes?.hp?.max) || 0;
+  const doubled = !!opts.wildShape && isShapeshifter(original);
+  if (doubled) {
+    const hp = foundry.utils.getProperty(data, "system.attributes.hp") ?? {};
+    for (const k of ["max", "value"]) if (Number.isFinite(Number(hp[k]))) foundry.utils.setProperty(data, `system.attributes.hp.${k}`, 2 * Number(hp[k]));
+  }
+  const hpCap = (doubled ? 2 : 1) * ownMax;
   if (opts.wildShape && ownMax > 0) {
     const hp = foundry.utils.getProperty(data, "system.attributes.hp") ?? {};
-    if (Number(hp.max) > ownMax) foundry.utils.setProperty(data, "system.attributes.hp.max", ownMax);
-    if (Number(hp.value) > ownMax) foundry.utils.setProperty(data, "system.attributes.hp.value", ownMax);
+    if (Number(hp.max) > hpCap) foundry.utils.setProperty(data, "system.attributes.hp.max", hpCap);
+    if (Number(hp.value) > hpCap) foundry.utils.setProperty(data, "system.attributes.hp.value", hpCap);
   }
+  info.doubled = doubled;
   info.wildShape = !!opts.wildShape;
   data.effects = merged(f.effects ?? [], opts.keepEffects ? carriedEffects(original) : [], wild);
   data.flags = { ...(data.flags ?? {}), [SYS]: { ...(data.flags?.[SYS] ?? {}), transform: info } };
@@ -660,7 +678,7 @@ export async function wildShape(item) {
     defaults: { ...DEFAULT_OPTIONS, keepSpells: casting > 0 },
     // HB v0.10.86: no spells in Wild Shape, except the Shapeshifter's Wild Shape Casting (5th: up to 2nd level, 4th from 9th).
     spellsLocked: casting > 0 || game.user.isGM ? "" : (shapeshifter ? `from ${WILD_CASTING_LEVEL}th level: Wild Shape Casting` : "a Druid can't cast in Wild Shape (the Shapeshifter kit's Wild Shape Casting can)"),
-    note: `${shapeshifter ? "A beast or one of Beast Shape's monsters" : "A beast"} of Level ${cap} or lower (two-thirds of your Druid level, at least 1${shapeshifter ? "" : ", at most 10"}). Higher ones are shown locked. ${uses.max > 0 ? `${uses.value} of ${uses.max} uses left today. ` : ""}Up to 1 hour; at 0 HP you return to your own form. Until 5th level a flying form must be Small or smaller.${casting ? ` Wild Shape Casting: cantrips and prepared spells up to ${casting === 4 ? "4th" : "2nd"} level.` : ""}${deepened ? " Primal Strikes: change form as your action without another use, and your natural attacks count as magical." : ""}`
+    note: `${shapeshifter ? "A beast or one of Beast Shape's monsters" : "A beast"} of Level ${cap} or lower (two-thirds of your Druid level, at least 1${shapeshifter ? "" : ", at most 10"}). Higher ones are shown locked. ${uses.max > 0 ? `${uses.value} of ${uses.max} uses left today. ` : ""}${shapeshifter ? "Beast Shape: the form has double its HP and damage dice (HP never above twice your Max HP). " : ""}Up to 1 hour; at 0 HP you return to your own form. Until 5th level a flying form must be Small or smaller.${casting ? ` Wild Shape Casting: cantrips and prepared spells up to ${casting === 4 ? "4th" : "2nd"} level.` : ""}${deepened ? " Primal Strikes: change form as your action without another use, and your natural attacks count as magical." : ""}`
   });
   if (!choice) return;
   const picked = entries.find(e => e.uuid === choice.uuid);

@@ -12,7 +12,7 @@
  "flags": {},
  "effects": [],
  "system": {
-  "description": "<p><em>Bargain item, Rare.</em></p><p><strong>Power.</strong> At will, as part of your action, take any humanoid face you have seen (as a disguise, <strong>Will save</strong> to see through it at your Class or spell DC, else <strong>DC 15</strong>).</p><p><strong>Price.</strong> Each time you take it off, roll a <strong>d20</strong>. On a 1, the face you wore stays for a day, and your own face is a stranger to everyone who knew it.</p><p><strong>Key.</strong> Be recognised, without the mask, by someone who has never seen your face.</p><p class=\"arn-note\">Monsters &amp; Treasure, Bargain Items.</p><ul><li>A bargain item is honest about its power and quiet about its price.</li><li>Identify reveals the power and that the item &quot;asks something&quot;; the price shows in play.</li><li>Unlike a cursed item it can be taken off, but its price stays with you until the bargain is broken, and the GM may let the item find its way back.</li><li>Breaking a bargain takes more than Remove Curse: each entry names a <strong>key</strong> (a place, a person or a deed), and Remove Curse ends the bargain only with the key present.</li><li>A bargain item is valued at its power&#x27;s price and turns up rarely: about one magic item in twenty.</li></ul>",
+  "description": "<p><em>Bargain item, Rare.</em></p><p><strong>Power.</strong> At will, as part of your action, take any humanoid face you have seen (as a disguise, <strong>Will save</strong> to see through it at your Class or spell DC, else <strong>DC 15</strong>).</p><p><strong>Price.</strong> Each time you take it off, roll a <strong>d20</strong>. On a 1, the face you wore stays for a day, and your own face is a stranger to everyone who knew it.</p><p><strong>Key.</strong> Be recognised, without the mask, by someone who has never seen your face.</p><p class=\"arn-note\">Monsters &amp; Treasure, Bargain Items.</p><ul><li>A bargain item is honest about its power and quiet about its price.</li><li>Identify reveals the power and that the item &quot;asks something&quot;; the price shows in play.</li><li>Unlike a cursed item it can be taken off, but its price stays with you until the bargain is broken, and the GM may let the item find its way back.</li><li>Breaking a bargain takes more than Remove Curse: each entry names a <strong>key</strong> (a place, a person or a deed), and Remove Curse ends the bargain only with the key present.</li><li>A bargain item is valued at its power&#x27;s price (the Value column) and turns up rarely: about one magic item in twenty.</li></ul>",
   "source": {
    "book": "mt",
    "page": 0
@@ -20,7 +20,7 @@
   "quantity": 1,
   "slots": 1,
   "bundle": 0,
-  "price": "",
+  "price": "350 gp",
   "equipped": false,
   "inside": "",
   "identified": true,

@@ -759,7 +759,7 @@ async function askLegacy(n, actors, version) {
  * v0.10.89, the class rebuild: level cap 20, Renown at 10th and 15th, new 13th and 17th features, features moved from
  * 21st to 24th down to 20th and below). A world coming from before it runs `classRework` once.
  */
-export const CLASS_REWORK = "0.10.146";   // HB v0.10.106: the Gunslinger gains Deadly Shot at 5th (R-S51). Before: 0.10.143, the Swashbuckler and Archer rebuilt, the Chain's Arrival kit entries
+export const CLASS_REWORK = "0.10.147";   // HB v0.10.108: the Chain's Unbroken Chain (9th) and Two servants (15th) swap places. Before: 0.10.146, Deadly Shot at 5th; 0.10.143, the Swashbuckler and Archer rebuilt, the Chain's Arrival kit entries
 
 /** The Shifter's lineage rework (books v0.10.37, K39), and the rules it replaces that the system set before. */
 export const SHIFT_REWORK = "0.10.79";
@@ -1290,36 +1290,57 @@ export async function classRework(actors, fetch, grant, notes, { kitBefore = new
         const feats = kit.system?.features ?? [];
         const levels = feats.map(f => Number(f?.level) || 1);
         const ksrc = compendiumSourceOf(kit);
-        const want = ksrc ? (plain(await fetch(ksrc))?.system?.features ?? []).map(f => Number(f?.level) || 1) : null;
+        const wantFeats = ksrc ? (plain(await fetch(ksrc))?.system?.features ?? []) : null;
+        const want = wantFeats ? wantFeats.map(f => Number(f?.level) || 1) : null;
+        // Its names before this update, kept on the kit beside the levels for a retry (a snapshot taken on a later run
+        // would already read the new list).
+        const namesBefore = (flag(kit, "featureNamesBeforeFor") === CLASS_REWORK ? flag(kit, "featureNamesBefore") : null) ?? kitNamesBefore.get(kit.uuid ?? `${actor.id}.${kit.id}`) ?? null;
+        const names = feats.map(f => f?.name ?? "");
+        // Two features can swap levels with the levels list unchanged (HB 0.10.108: the Chain's Unbroken Chain to 9th,
+        // Two servants to 15th): the names say the list moved.
+        const sameNames = list => !namesBefore || JSON.stringify(list) === JSON.stringify(namesBefore);
         // The books didn't move this kit's features: nothing to do.
-        if (!before || !want || JSON.stringify(want) === JSON.stringify(before)) continue;
+        const wantNames = wantFeats ? wantFeats.map(f => f?.name ?? "") : [];
+        if (!before || !want || (JSON.stringify(want) === JSON.stringify(before) && (!wantNames.some(Boolean) || sameNames(wantNames)))) continue;
         // The main pass hasn't given it the new levels yet (it failed, or the GM keeps the kit's own list): keep the
         // old levels on it and look again on the next try.
-        if (JSON.stringify(levels) === JSON.stringify(before)) {
-          if (flag(kit, "featureLevelsBeforeFor") !== CLASS_REWORK) await kit.update({ [`flags.${SYS}.featureLevelsBefore`]: before, [`flags.${SYS}.featureLevelsBeforeFor`]: CLASS_REWORK }, { arneyanMigration: true });
+        if (JSON.stringify(levels) === JSON.stringify(before) && sameNames(names)) {
+          if (flag(kit, "featureLevelsBeforeFor") !== CLASS_REWORK) await kit.update({ [`flags.${SYS}.featureLevelsBefore`]: before, [`flags.${SYS}.featureLevelsBeforeFor`]: CLASS_REWORK,
+            ...(namesBefore ? { [`flags.${SYS}.featureNamesBefore`]: namesBefore, [`flags.${SYS}.featureNamesBeforeFor`]: CLASS_REWORK } : {}) }, { arneyanMigration: true });
           continue;
         }
         const cls = classOf ? classOf(actor, kit) : null;
         if (cls) {
           const level = Number(cls.system?.levels) || 1;
+          // Its old level by name where the list moved (a feature inserted earlier shifts the later ones' places).
+          const oldLevel = (f, idx) => (namesBefore?.includes(f.name) ? before[namesBefore.indexOf(f.name)] : before[idx]) ?? 99;
+          // First, the features this kit gave: found by name (a list whose order changed moves their places), they take
+          // their new place and level, before anything is granted by place (a stale place would block the new feature
+          // there). One that now comes later than the character's level is listed for the GM; its old level is the
+          // snapshot's, since the main pass may already have given the item its new one.
+          const ups = [], later = [];
+          for (const i of actor.items.filter(x => flag(x, "grantedBy") === kit.id)) {
+            const idx = Number(String(flag(i, "source") ?? "").split(".").pop());
+            const at = feats[idx]?.name === i.name ? idx : feats.findIndex(f => f?.name === i.name);
+            if (at < 0) continue;
+            const lv = Number(feats[at]?.level) || 0, had = Number(i.system?.level) || 1;
+            const up = {};
+            if (at !== idx) up[`flags.${SYS}.source`] = `${kit.id}.${at}`;
+            if (lv && lv !== had) up["system.level"] = lv;
+            if (lv > level && oldLevel(feats[at], at) <= level) later.push(`${i.name} (now level ${lv})`);
+            if (Object.keys(up).length) ups.push({ _id: i.id, ...up });
+          }
+          if (ups.length) await actor.updateEmbeddedDocuments("Item", ups, { arneyanMigration: true });
+          if (later.length) (notes.classLater[actor.name] ??= []).push(...later);
           // Newly reached, or a new place in the list (books v0.10.56: a Path's list grew from two features to four).
           // A feature the books added in the middle of the list (HB v0.10.98) counts as new too, when its name wasn't in
           // the kit before and the character has no feature of that name from this kit (one the GM deleted stays gone).
-          const namesBefore = kitNamesBefore.get(kit.uuid ?? `${actor.id}.${kit.id}`) ?? null;
+          // Never a second copy of a feature this kit already gave.
           const granted = new Set(actor.items.filter(i => flag(i, "grantedBy") === kit.id).map(i => i.name));
           const added0 = (f, idx) => !!namesBefore && !namesBefore.includes(f.name) && !granted.has(f.name);
-          // Never a second copy of a feature this kit already gave (a list that grew in the middle shifts the old places).
-          // Its old level by name where the list moved (a feature inserted earlier shifts the later ones' places).
-          const oldLevel = (f, idx) => (namesBefore?.includes(f.name) ? before[namesBefore.indexOf(f.name)] : before[idx]) ?? 99;
           const only = new Set(feats.map((f, idx) => ((Number(f.level) || 1) <= level && !granted.has(f.name) && (oldLevel(f, idx) > level || added0(f, idx)) ? `${kit.id}.${idx}` : null)).filter(Boolean));
           const added = only.size ? await grant.kit(actor, kit, only) : [];
           if (added?.length) (notes.classAdded[actor.name] ??= []).push(...added);
-          const lower = actor.items.filter(i => flag(i, "grantedBy") === kit.id).map(i => {
-            const idx = Number(String(flag(i, "source") ?? "").split(".").pop());
-            const lv = Number(feats[idx]?.level) || 0;
-            return lv && feats[idx]?.name === i.name && lv < (Number(i.system?.level) || 1) ? { _id: i.id, "system.level": lv } : null;
-          }).filter(Boolean);
-          if (lower.length) await actor.updateEmbeddedDocuments("Item", lower, { arneyanMigration: true });
         }
         await kit.update({ [`flags.${SYS}.reworked`]: CLASS_REWORK }, { arneyanMigration: true });
       }

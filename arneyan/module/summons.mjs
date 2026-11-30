@@ -77,9 +77,10 @@ export const ATTACKER_SPELLS = ["Spiritual Weapon", "Mordenkainen's Sword", "Mor
  * its stats, not the Bestiary's) and each one's Arrival (Pact of the Chain).
  */
 export const PACT_PATHS = PACT_DATA;
-/** Servants with double the damage dice of their Bestiary blocks (the table already shows them doubled): every Tier 1
- * to 3 servant, and a Tier 4 servant of Level 9 or lower. Their HP is the table's. */
-export const pactDoubled = (tier, level = 99) => tier <= 3 || Number(level) <= 9;
+/** Servants with double the damage dice of their Bestiary blocks (the table already shows them doubled): Tier 1 and 2
+ * (HB 0.10.108). Tier 3 servants, and a Tier 4 servant of Level 9 or lower, have double HP but their own dice; every
+ * servant's HP is the table's. `level` is kept for callers. */
+export const pactDoubled = (tier, level = 99) => tier <= 2;
 /** Warlock level each tier unlocks at, and the slot level it spends (Tier 4 needs Pact Summons (Tier 4): a 5th-level slot). */
 export const PACT_TIERS = [{ tier: 1, level: 3, slot: 1 }, { tier: 2, level: 7, slot: 2 }, { tier: 3, level: 11, slot: 3 }, { tier: 4, level: 15, slot: 5 }];
 /** A combat summons lasts 1 minute, a ritual summons (10 minutes to call) 1 hour. */
@@ -371,7 +372,7 @@ async function pickPact(actor, item, req, mode) {
     ${pathPick}
     <fieldset class="arn-summon-opts">${modeRows}</fieldset>
     <fieldset class="arn-summon-opts arn-pact-list">${servantRows}</fieldset>
-    <p class="arn-muted">It acts straight after you, moving and taking one action, and obeys your spoken commands (with none, it attacks the nearest visible enemy). One at a time. It has the HP and AC of your Path's Shared Summons table; Tier 1 to 3 servants, and a Tier 4 servant of Level 9 or lower, have double the damage dice of their stat blocks.${lower ? " Your Pact's combat summons are one tier lower than your highest; your Bound Servant is still your highest." : ""}${pact === "chain" ? " A combat summons (a Bound Servant's too) makes its Arrival as it appears." : ""}</p></div>`;
+    <p class="arn-muted">It acts straight after you, moving and taking one action, and obeys your spoken commands (with none, it attacks the nearest visible enemy). One at a time. It has the HP and AC of your Path's Shared Summons table; Tier 1 and 2 servants have double the damage dice of their stat blocks, and Tier 3 and 4 servants their own.${lower ? " Your Pact's combat summons are one tier lower than your highest; your Bound Servant is still your highest." : ""}${pact === "chain" ? " A combat summons (a Bound Servant's too) makes its Arrival as it appears." : ""}</p></div>`;
   const result = await foundry.applications.api.DialogV2.wait({
     window: { title: "Pact Summons", icon: "fa-solid fa-dragon" }, classes: ["arneyan", "arn-summon-app"], position: { width: 520 }, content,
     buttons: [{ action: "go", label: "Summon", icon: "fa-solid fa-dragon", default: true, callback: (ev, btn) => {

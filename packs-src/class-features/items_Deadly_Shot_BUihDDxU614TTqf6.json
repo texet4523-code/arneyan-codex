@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-pistol-gun.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Your firearm attacks score a critical hit on a 19 or 20; on an 18 to 20 from 9th, and a 17 to 20 from 15th. From 9th, a firearm critical hit also explodes every damage die once, whatever it rolled (the new dice explode as normal), and you add your Dexterity modifier to firearm damage again (on top of the Dexterity every ranged attack adds).</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Your firearm attacks score a critical hit on a 19 or 20; on an 18 to 20 from 9th, and a 17 to 20 from 15th. From 9th, a firearm critical hit also explodes every damage die once, whatever it rolled (the new dice explode as normal), and a firearm shot that adds your Dexterity modifier to its damage adds it again.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

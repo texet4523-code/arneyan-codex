@@ -43,8 +43,7 @@ FOLDERS = {"named": ("Named Uniques", "named-uniques", 66), "common": ("Common M
 NOTE = {"named": "Monsters &amp; Treasure, Named Uniques.", "common": "Monsters &amp; Treasure, Common Magic Items.",
         "cursed": "Monsters &amp; Treasure, Cursed Items.", "artefact": "Monsters &amp; Treasure, Artefacts.",
         "growing": "Monsters &amp; Treasure, Growing Uniques.", "bargain": "Monsters &amp; Treasure, Bargain Items."}
-# Bargain items (M&T 0.10.96, R-S52): what each is built on. The book values one "at its power's price" and prints no
-# number, so only an item whose power is a named item's takes that price (the Ring); the rest are left blank (F-R row).
+# Bargain items (M&T 0.10.96, R-S52): what each is built on. Their price is the table's Value column (M&T 0.10.97).
 BARGAIN_BASE = {"Blade of the Hungry Moon": ("weapon", "Sword, Long", 2), "Ring of Invisibility and Contrariness": (None, "Ring of Invisibility", 0)}
 BARGAIN_LIGHT = {"Lantern of the Drowned": 30}
 # Common items small enough to bundle 5 to a slot.
@@ -338,15 +337,16 @@ def build(by_name, pack):
     if i >= 0:
         block = t[i + 3:].split("\n#", 1)[0]
         intro = next((ln.strip() for ln in block.split("\n") if ln.startswith("A bargain item")), "")
-        rows = re.findall(r"^\|\s*\*\*(.+?)\*\*\s*(?:\[(\w[\w ]*)\])?\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*$", block, re.M)
+        # M&T 0.10.97 (K361): a fifth column, Value.
+        rows = re.findall(r"^\|\s*\*\*(.+?)\*\*\s*(?:\[(\w[\w ]*)\])?\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*$", block, re.M)
     else:
         print("gear: WARNING no '## Bargain Items' in the treasure chapter")
-    for name, rarity, power, price_text, key in rows:
+    for name, rarity, power, price_text, key, value in rows:
         kind, base, plus = BARGAIN_BASE.get(name, (None, None, 0))
         if kind and not known(kind, base):
             kind = None
         named = by_name.get(base) if base and not kind else None
-        price = named[1]["system"].get("price", "") if named else ""
+        price = value.strip() if re.search(r"\d\s*[gsc]p", value) else (named[1]["system"].get("price", "") if named else "")
         desc = (f"<p><em>Bargain item{', ' + html.escape(rarity) if rarity else ''}.</em></p>"
                 f"<p><strong>Power.</strong> {p(power)}</p><p><strong>Price.</strong> {p(price_text)}</p><p><strong>Key.</strong> {p(key)}</p>"
                 f"<p class=\"arn-note\">{NOTE['bargain']} {p(intro)}</p>")

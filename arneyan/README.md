@@ -1,6 +1,14 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.146 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.147 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.147
+
+- **Player's Handbook v0.10.108 and Monsters & Treasure v0.10.97.** Your world updates itself when you load it.
+- **Warlock servants.** Tier 1 and 2 servants still have double damage dice; Tier 3 servants, and Tier 4 servants of Level 9 or lower, now use their own stat block's dice, with the table's doubled HP. The Star Spawn Hulk makes one Slam.
+- **Pact of the Chain.** Unbroken Chain now comes at 9th and Two servants at 15th. A Chain Warlock of 9th to 14th gets Unbroken Chain; Two servants moves to 15th, and the world update lists it for the GM.
+- **Shapeshifter forms.** A Shapeshifter's Wild Shape forms have double the HP and damage dice of their stat blocks, with HP never above twice the Druid's Max HP.
+- **Bargain Items** now have their values from the table, and the Background Feats rule and Deadly Shot have the books' new wording.
 
 ## What's new in 0.10.146
 

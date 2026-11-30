@@ -941,8 +941,9 @@ export class ArneyanActor extends Actor {
     // The attack didn't count as a Power Attack (not the first this round, or already at Disadvantage): no extra die.
     if (noPowerAttack) own.notes = own.notes.filter(n => !/^Power Attack\b/.test(n));
     const { terms, notes } = featureBonusTerms(this.damageTerms(item, { include }), annotateAllegiance(own.notes, allegianceTargets()), bonus);
-    // Deadly Shot's Dexterity "again" (on top of the Dexterity a ranged attack adds): an off-hand shot adds none, so none again.
-    if (offhand) for (let i = terms.length - 1; i >= 0; i--) if (terms[i].label === "Deadly Shot") terms.splice(i, 1);
+    // Deadly Shot's Dexterity again (HB 0.10.108): only on a shot that adds Dexterity (not off-hand, not a weapon on
+    // another attribute).
+    if (offhand || this.type !== "character" || this._weaponAbility(item) !== "dex") for (let i = terms.length - 1; i >= 0; i--) if (terms[i].label === "Deadly Shot") terms.splice(i, 1);
     const ds = crit ? deadlyShotDice(this, item, own.formula) : "";
     if (ds) terms.push({ label: "Deadly Shot (each die explodes once more)", value: `+${ds}` });
     return damageRoll({ ammo, offhand, subdual: isSubdualWeapon(item), featureBonus: bonus, weaponDice: dice || "",
