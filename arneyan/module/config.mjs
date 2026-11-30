@@ -304,7 +304,7 @@ ARNEYAN.conditions = {
     text: "Stunned a little. On its turn it can move or take its action, not both, and it can't act out of turn." },
   dazzled: { name: "Dazzled", icon: "sunglasses", rules: [R("adv.attack.ranged", -1), R("note.attack", "Dazzled: everything it sees counts as Partially Hidden to it")],
     text: "Its sight swims. Everything it sees counts as Partially Hidden to it, and it has Disadvantage on ranged attacks." },
-  addled: { name: "Addled", icon: "brainstorm", rules: [R("adv.save.will", -1), R("adv.check.int", -1), R("adv.check.wis", -1), R("adv.check.cha", -1), R("note.attack", "Addled: casting a spell needs a concentration check (DC 10 + the spell's level), or the spell is lost")],
+  addled: { name: "Addled", icon: "brainstorm", rules: [R("adv.save.will", -1), R("adv.check.int", -1), R("adv.check.wis", -1), R("adv.check.cha", -1), R("note.spell", "Addled: casting a spell needs a concentration check (DC 10 + the spell's level), or the spell is lost")],
     text: "The mind fogged. Disadvantage on Will saves and on Intelligence, Wisdom and Charisma checks. Casting a spell needs a concentration check (DC 10 + the spell's level), or the spell is lost." },
   fascinated: { name: "Fascinated", icon: "psychic-waves", rules: [R("note.attack", "Fascinated: can't take actions other than watching or moving towards the source; ends if it or an ally is attacked or clearly threatened")],
     text: "Rapt. It can't take actions other than watching or moving towards the source, and doesn't notice anything else. Ends at once if it or an ally is attacked or clearly threatened." },

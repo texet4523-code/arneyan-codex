@@ -25,7 +25,7 @@
   "rules": [
    {
     "key": "note.damage",
-    "value": "Grouping: once per turn, when you hit a creature with a bow attack for the second or third time that turn, add one weapon damage die (not maximised by Perfect Loose).",
+    "value": "Grouping: once per turn, when you hit a creature with a bow attack for the second or third time that turn, add one weapon damage die (not maximised by Perfect Loose). (An Arbalester's crossbow uses Crossbow Drill's version instead.)",
     "when": "",
     "label": "",
     "weapon": "bow"

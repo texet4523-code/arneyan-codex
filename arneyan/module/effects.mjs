@@ -524,7 +524,7 @@ export class ModSet {
       return;
     }
     if (key.startsWith("adv.") || key.startsWith("fail.") || key.startsWith("no.") || key.endsWith(".mult") || key.startsWith("crit.against")) {
-      return this.#push(this.flags, key, { label: r.label, value: evalNumber(r.value, r.data) });
+      return this.#push(this.flags, key, { label: r.label, value: evalNumber(r.value, r.data), ...(FEATURE_KINDS.has(r.data?.kind) ? { feature: true } : {}) });
     }
     const n = evalNumber(r.value, r.data);
     if (n) this.#push(this.numbers, key, { label: r.label, value: n });
@@ -588,6 +588,7 @@ export class ModSet {
     return {
       values: list.map(e => (e.value <= -2 ? -2 : Math.sign(e.value))),
       adv: list.filter(e => e.value > 0).map(e => e.label),
+      feat: list.filter(e => e.value > 0 && e.feature).map(e => e.label),
       dis: list.filter(e => e.value < 0).map(e => e.label)
     };
   }
@@ -628,10 +629,6 @@ export class ModSet {
 }
 
 /**
- * A value that changes with level, as a level table: "1:1, 10:1d4" is 1 from 1st and 1d4 from 10th (Stun Attack's
- * rounds). Anything else comes back as it is.
- */
-/**
  * Doubling Up (the Codex, HB v0.10.103): when two of your features give you the same thing, the second still counts.
  * Resistances to the same type from two features add up, to 15 at most; a halving resistance stays as it is, and one
  * typed on the sheet is kept beside them (not added). `list`: [{ value: "fire 5", label }].
@@ -649,11 +646,12 @@ export function doubledResists(list) {
     g.set(key, Math.max(g.get(key) ?? 0, Number(m[2])));
     flat.set(m[1], g);
   }
-  for (const [w, g] of flat) {
+  // The features' totals first: the damage takes the first entry for a type, so a doubled one isn't shadowed.
+  const totals = [...flat].map(([w, g]) => {
     const amts = [...g.values()];
-    out.push(`${w} ${amts.length > 1 ? Math.min(15, amts.reduce((a, b) => a + b, 0)) : amts[0]}`);
-  }
-  return [...new Set(out)];
+    return `${w} ${amts.length > 1 ? Math.min(15, amts.reduce((a, b) => a + b, 0)) : amts[0]}`;
+  });
+  return [...new Set([...totals, ...out])];
 }
 
 /**
@@ -678,7 +676,7 @@ export function doubledSenses(list) {
   const out = [];
   for (const [key, g] of groups) {
     const more = Math.max(0, [...g.labels].filter(Boolean).length - 1);
-    if (key === "low-light vision" && more > 0 && !groups.has("darkvision")) out.push("Darkvision 30ft");
+    if (/^low-light(?: vision)?$/.test(key) && more > 0 && !groups.has("darkvision")) out.push("Darkvision 30ft");
     else if (g.feet === null) out.push(g.text);
     else out.push(`${g.text} ${g.feet + 30 * more}ft`);
   }
@@ -687,10 +685,15 @@ export function doubledSenses(list) {
 
 /** Doubling Up for Advantage: a save or check that already has Advantage from one feature gets +2 from a second. */
 export function doublingUpParts(adv) {
-  const from = [...new Set(adv?.adv ?? [])];
+  // Two of your features (HB v0.10.103): Advantage from gear, spells or effects doesn't count towards it.
+  const from = [...new Set(adv?.feat ?? [])];
   return from.length >= 2 && !(adv?.dis ?? []).length ? [{ label: `Doubling Up (${from[1]}: a second Advantage)`, value: 2 }] : [];
 }
 
+/**
+ * A value that changes with level, as a level table: "1:1, 10:1d4" is 1 from 1st and 1d4 from 10th (Stun Attack's
+ * rounds). Anything else comes back as it is.
+ */
 export function byLevelTable(value, level) {
   const s = String(value ?? "").trim();
   if (!/^\d+\s*:/.test(s)) return value;

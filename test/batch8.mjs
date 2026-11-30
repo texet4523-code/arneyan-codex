@@ -14,13 +14,13 @@ const pack = name => { const dir = new URL(`../packs-src/${name}/`, import.meta.
   assert.deepEqual(em.optionChoice.options.map(o => o.name), ["Fire", "Cold", "Lightning", "Thunder"], "HB v0.10.78");
   assert.deepEqual(E.chosenRules(em), [], "nothing until the element is picked");
   const picked = { ...em, optionChoice: { ...em.optionChoice, value: ["Cold"] } };
-  assert.deepEqual(E.chosenRules(picked).map(r => [r.key, r.value]), [["resist", "cold"], ["immune", "{15:cold}"]], "Resistance from 8th, immunity from 15th (HB v0.10.86)");
+  assert.deepEqual(E.chosenRules(picked).map(r => [r.key, r.value]), [["resist", "cold 5"], ["immune", "{15:cold}"]], "Resistance from 8th, immunity from 15th (HB v0.10.86)");
   // HB v0.10.76: Elemental Mastery (Improved) is gone (the Druid rework).
   assert.ok(!pack("class-features").some(d => d.name === "Elemental Mastery (Improved)"));
   const druid = lvl => E.collectRules({ items: Object.assign([{ type: "class", name: "Druid", system: { levels: lvl } }, { type: "ability", name: "Elemental Mastery", system: { ...picked, className: "Druid" } }], { find: Array.prototype.find }), effects: [], system: { level: lvl } }, { level: lvl })
     .filter(r => ["resist", "immune"].includes(r.key)).map(r => `${r.key} ${r.value}`);
-  assert.deepEqual(druid(8), ["resist cold"]);
-  assert.deepEqual(druid(20), ["resist cold", "immune cold"]);
+  assert.deepEqual(druid(8), ["resist cold 5"], "Resistance with no number is Resistance 5 (the Codex)");
+  assert.deepEqual(druid(20), ["resist cold 5", "immune cold"]);
   const inv = pack("class-features").find(d => d.name === "Eldritch Invocations").system;
   const three = { ...inv, optionChoice: { ...inv.optionChoice, value: ["Devil's Sight", "Repelling", "Armour of Shadows"] } };
   // HB v0.10.86 (S-F1): two from the Pact at 1st, one at 2nd, then 4th, 6th, 9th and 15th; Agonising is a Mark.
@@ -39,7 +39,7 @@ const pack = name => { const dir = new URL(`../packs-src/${name}/`, import.meta.
   assert.equal(E.itemRulesActive(invItem), true);
   assert.equal(E.itemRulesActive({ ...invItem, system: inv }), false, "nothing picked: nothing to apply");
   const rules = E.collectRules({ items: Object.assign([cls, invItem, emItem], { find: Array.prototype.find }), effects: [], system: { level: 9 } }, { level: 9 });
-  assert.ok(rules.some(r => r.key === "resist" && r.value === "cold"), "Elemental Mastery's pick applies (Resistance, books v0.10.22)");
+  assert.ok(rules.some(r => r.key === "resist" && r.value === "cold 5"), "Elemental Mastery's pick applies (Resistance, books v0.10.22)");
   assert.ok(rules.some(r => r.key === "sense" && /Devil's Sight/.test(r.value)), "an invocation applies");
   const docs = fs.readFileSync(new URL("../arneyan/module/documents.mjs", import.meta.url), "utf8");
   assert.ok(docs.includes("optionDialogs.has(item.uuid)") && docs.includes('"option", { atLevelEnd: true }'), "one option question at a time; a level up asks at its end");

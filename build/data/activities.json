@@ -4153,7 +4153,7 @@
     "text": "Infernal (1st, 1 Favour). Out of turn, when a creature damages you: it takes fire damage, no save. From 15th (The Pact Deepens) half as many dice again.",
     "minLevel": 0,
     "cost": 1,
-    "per": "round",
+    "per": "",
     "target": "one",
     "removeConditions": false,
     "formula": "(2 + floor(@cl / 6) + floor((2 + floor(@cl / 6)) / 2) * min(1, floor(@cl / 15)))d10",
@@ -4285,7 +4285,7 @@
     "text": "Fey (1st, 1 Favour). When a creature within 30ft fails a save against a damaging effect of yours, every die of that effect against it counts as its highest.",
     "minLevel": 0,
     "cost": 1,
-    "per": "round",
+    "per": "",
     "target": "one",
     "removeConditions": false
    },

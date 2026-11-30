@@ -1,4 +1,4 @@
-// HB v0.10.103, MT v0.10.95, KK v0.5.11 (S-F14): the conditions review, the C35 spells, the Swashbuckler and Archer
+// HB v0.10.103, MT v0.10.95, KK v0.5.11 (R-S36 to R-S48): the conditions review, the C35 spells, the Swashbuckler and Archer
 // rebuilt, and the Warlock's invocations, Shared Summons roles and Arrivals.
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -113,7 +113,15 @@ assert.deepEqual(E.doubledSenses([{ value: "Darkvision 60ft", label: "Ancestry",
 assert.deepEqual(E.doubledSenses([{ value: "Darkvision 60ft", label: "Ancestry", feature: true }, { value: "darkvision 60ft", label: "Void-blooded", feature: true }]), ["Darkvision 90ft"]);
 assert.deepEqual(E.doubledSenses([{ value: "Darkvision 60ft", label: "Ancestry", feature: true }, { value: "darkvision 60ft", label: "Darkvision", feature: false }]), ["Darkvision 60ft"], "a spell's sense doesn't add");
 assert.deepEqual(E.doubledSenses([{ value: "Low-light vision", label: "Ancestry", feature: true }, { value: "low-light vision", label: "Kit", feature: true }]), ["Darkvision 30ft"]);
-assert.deepEqual(E.doublingUpParts({ adv: ["A", "B"], dis: [] }).map(p => p.value), [2]);
-assert.deepEqual(E.doublingUpParts({ adv: ["A", "A"], dis: [] }), [], "one source twice");
-assert.deepEqual(E.doublingUpParts({ adv: ["A", "B"], dis: ["C"] }), [], "cancelled");
+assert.deepEqual(E.doublingUpParts({ adv: ["A", "B"], feat: ["A", "B"], dis: [] }).map(p => p.value), [2]);
+assert.deepEqual(E.doublingUpParts({ adv: ["A", "A"], feat: ["A", "A"], dis: [] }), [], "one source twice");
+assert.deepEqual(E.doublingUpParts({ adv: ["A", "B"], feat: ["A", "B"], dis: ["C"] }), [], "cancelled");
+assert.deepEqual(E.doublingUpParts({ adv: ["A", "Bless"], feat: ["A"], dis: [] }), [], "a spell isn't a feature");
+assert.deepEqual(E.doubledResists([{ value: "cold", label: "Fire Shield", feature: false }, { value: "cold 5", label: "Goliath", feature: true }, { value: "cold 5", label: "Auril", feature: true }]), ["cold 10", "cold"], "the doubled total comes first");
+assert.deepEqual(E.doubledSenses([{ value: "Low-Light", label: "Ancestry", feature: true }, { value: "low-light", label: "Kit", feature: true }]), ["Darkvision 30ft"], "the ancestries' spelling");
+const W = await import("../arneyan/module/summons.mjs");
+globalThis.game.combats = Object.assign([], { contents: [], get: () => null });
+const slainActor = f => ({ id: "w", getFlag: () => f });
+assert.ok(W.pactSlainBlocks(slainActor(true)), "slain: until a long rest");
+assert.ok(!W.pactSlainBlocks(slainActor("encounter:gone")), "a Chain servant: its fight is over");
 console.log("OK Doubling Up");

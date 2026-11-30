@@ -35,7 +35,7 @@
      "rules": [
       {
        "key": "resist",
-       "value": "fire",
+       "value": "fire 5",
        "when": "",
        "label": ""
       },
@@ -53,7 +53,7 @@
      "rules": [
       {
        "key": "resist",
-       "value": "cold",
+       "value": "cold 5",
        "when": "",
        "label": ""
       },
@@ -71,7 +71,7 @@
      "rules": [
       {
        "key": "resist",
-       "value": "lightning",
+       "value": "lightning 5",
        "when": "",
        "label": ""
       },
@@ -89,7 +89,7 @@
      "rules": [
       {
        "key": "resist",
-       "value": "thunder",
+       "value": "thunder 5",
        "when": "",
        "label": ""
       },

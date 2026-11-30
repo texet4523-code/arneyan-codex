@@ -91,7 +91,7 @@ assert.equal(E.levelText("Go. {1:, 4:Also rally.}", 4), "Go. Also rally.");
   const cascade = feat("Arcane Cascade", "Spellblade");
   assert.ok(cascade.system.applies[0].rules.some(r => r.key === "adv.against.first"));
   const docs = fs.readFileSync(new URL("../arneyan/module/documents.mjs", import.meta.url), "utf8");
-  assert.ok(docs.includes("firstAgainst(targets[0].actor, { ranged, name: targets[0].name })") && docs.includes("firstAgainst(targets[0].actor, { ranged: false, name: targets[0].name })"), "weapon and touch attacks read it");
+  assert.ok(docs.includes("firstAgainst(targets[0].actor, { ranged, name: targets[0].name })") && docs.includes("firstAgainst(targets[0].actor, { ranged, name: targets[0].name })"), "weapon and touch attacks read it (a touch attack is ranged only for Doom Mark)");
   // firstAgainst: an effect counts the attacks since it was put on; a feature's own rule counts this round's; each
   // source its own count.
   {

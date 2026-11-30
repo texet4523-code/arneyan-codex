@@ -138,10 +138,13 @@ function invocationsOf(actor) {
 }
 
 /** Can a slain servant be called again? Not until a long rest; a Chain servant once the encounter ends. */
-function pactSlainBlocks(actor) {
+export function pactSlainBlocks(actor) {
   const slain = actor?.getFlag?.(SYS, "pactSlain");
   if (!slain) return false;
-  if (slain !== "encounter") return true;
+  if (!String(slain).startsWith("encounter")) return true;
+  // "encounter:<combat id>": only while that fight goes on (no id: any fight the summoner is in).
+  const id = String(slain).split(":")[1] ?? "";
+  if (id) return !!game.combats?.get?.(id)?.started;
   return (game.combats?.contents ?? []).some(c => c.started && c.combatants.some(cb => cb.actorId === actor.id || cb.actor === actor));
 }
 
@@ -353,7 +356,7 @@ async function pickPact(actor, item, req, mode) {
   if (!pactTiers(lvl, hasT4).length) return ui.notifications.warn("Pact Summons opens at Warlock level 3.");
   let path = pactPath(kits);
   const caster = actor.system.casters?.find(c => c.id === lock.id);
-  if (pactSlainBlocks(actor)) return ui.notifications.warn(`${actor.name}'s servant was slain: it can't be called again ${actor.getFlag(SYS, "pactSlain") === "encounter" ? "until the encounter ends" : "until a long rest"}.`);
+  if (pactSlainBlocks(actor)) return ui.notifications.warn(`${actor.name}'s servant was slain: it can't be called again ${String(actor.getFlag(SYS, "pactSlain")).startsWith("encounter") ? "until the encounter ends" : "until a long rest"}.`);
   const boundMax = boundServants(lvl, pact);
   const boundLeft = Math.max(0, boundMax - (Number(actor.getFlag(SYS, "pactBound")) || 0));
   const pathPick = path ? `<p>${esc(PACT_PATHS[path].label)}</p>` : `<label>Path <select name="path">${Object.entries(PACT_PATHS).map(([k, p]) => `<option value="${k}">${esc(p.label)}</option>`).join("")}</select></label>`;
@@ -361,7 +364,7 @@ async function pickPact(actor, item, req, mode) {
   const servantRows = PACT_TIERS.map(t => [0, 1, 2].map(i => `<label class="arn-pact-servant" data-tier="${t.tier}"><input type="radio" name="servant" value="${t.tier}:${i}"> Tier ${t.tier} · <span class="arn-pact-role" data-tier="${t.tier}" data-i="${i}"></span> <span class="arn-pact-why"></span></label>`).join("")).join("");
   const modeRows = Object.entries(PACT_MODES).map(([k, m]) => {
     const why = k === "bound" ? (boundLeft > 0 ? `${boundLeft} of ${boundMax} left today` : `none left today (${boundMax} a day)`) : "";
-    return `<label class="${k === "bound" && !boundLeft ? "arn-muted" : ""}"><input type="radio" name="mode" value="${k}" ${k === (mode || "combat") ? "checked" : ""} ${k === "bound" && !boundLeft ? "disabled" : ""}> ${esc(m.label)}${why ? ` · ${esc(why)}` : ""}</label>`;
+    return `<label class="${k === "bound" && !boundLeft ? "arn-muted" : ""}"><input type="radio" name="mode" value="${k}" ${k === ((mode === "bound" && !boundLeft ? "" : mode) || "combat") ? "checked" : ""} ${k === "bound" && !boundLeft ? "disabled" : ""}> ${esc(m.label)}${why ? ` · ${esc(why)}` : ""}</label>`;
   }).join("");
   const lower = pact === "sculptor" || pact === "blade";
   const content = `<div class="arn-summon">
@@ -385,7 +388,7 @@ async function pickPact(actor, item, req, mode) {
         const p = path || root.querySelector("select[name=path]")?.value || "infernal";
         const m = root.querySelector("input[name=mode]:checked")?.value || "combat";
         const ok = new Set(pactTiersFor(m, lvl, { hasTier4: hasT4, pact }).map(t => t.tier));
-        root.querySelectorAll(".arn-pact-role").forEach(sp => { const sv = PACT_PATHS[p].pool[sp.dataset.tier - 1][sp.dataset.i]; sp.textContent = `${sv.role}: ${sv.name} (Level ${sv.level}, ${sv.hp} HP, AC ${sv.ac})`; });
+        root.querySelectorAll(".arn-pact-role").forEach(sp => { const sv = PACT_PATHS[p].pool[sp.dataset.tier - 1][sp.dataset.i]; sp.textContent = `${sv.role}: ${sv.name} (Level ${({ 0.25: "¼", 0.5: "½" })[sv.level] ?? sv.level}, ${sv.hp} HP, AC ${sv.ac})`; });
         root.querySelectorAll(".arn-pact-servant").forEach(l => {
           const t = PACT_TIERS.find(x => x.tier === Number(l.dataset.tier));
           const left = caster?.slots?.[t.slot]?.left ?? 0;
@@ -624,7 +627,10 @@ export async function endSummon(caster, reason = "ended") {
     if (a && !game.scenes.some(s => s.tokens.some(t => t.actorId === id))) await a.delete({ arneyanForce: true }).catch(() => null);
   }
   // A slain servant: not again until a long rest; a Pact of the Chain servant once the encounter ends (HB v0.10.103).
-  if (reason === "slain" && rec.kind === "pact") await caster.setFlag(SYS, "pactSlain", rec.chain ? "encounter" : true);
+  if (reason === "slain" && rec.kind === "pact") {
+    const fight = rec.expires?.combat ?? (game.combats?.contents ?? []).find(c => c.started && c.combatants.some(cb => cb.actorId === caster.id))?.id ?? "";
+    await caster.setFlag(SYS, "pactSlain", rec.chain ? `encounter:${fight}` : true);
+  }
   const why = { replaced: "a new summoning replaces it", dismissed: "dismissed", time: "its time is up", concentration: "concentration ended", slain: "slain", attacker: "another spell-made attacker replaces it" }[reason] ?? reason;
   if (rec.name) ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: caster }), content: `<div class="arn-card"><p><i class="fa-solid fa-dragon"></i> ${esc(caster.name)}'s ${esc(rec.name)} (${esc(rec.source)}) departs: ${esc(why)}.${reason === "slain" && rec.kind === "pact" ? (rec.chain ? " It can be called again once the encounter ends." : " It can't be called again until a long rest.") : ""}</p></div>` });
 }

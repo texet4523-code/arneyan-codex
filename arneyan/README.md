@@ -14,7 +14,8 @@ Version 0.10.143 · Foundry v13 and v14 · **Playtest release**
 - **Doubling Up:**
   - Resistances to one damage type from two of a character's features add up, to 15 at most.
   - A sense two features give reaches 30ft further.
-  - A second Advantage on the same save or check adds +2.
+  - A second Advantage from your features on the same save or check adds +2.
+  - The Infernal Sorcerer's and Elemental Mastery's Resistance is now Resistance 5, as the Codex rules for a Resistance with no number. It used to halve the damage.
 - **55 new spells.** Their damage and save buttons are worked out from the text. Spells that mix damage types say so on the card.
   - Flense and Stop Heart are touch attacks, and Stop Heart's target then saves.
   - Doom Mark is a ranged touch attack.

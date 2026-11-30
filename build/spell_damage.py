@@ -107,7 +107,7 @@ EXPLICIT = {
     "Spirit Guardians": ("1d6", "radiant", "Radiant, or necrotic if you chose it when casting. Once per round to each enemy in the area; Will halves."),
     # "2d6 piercing damage per 5ft moved"
     "Wall of Thorns": ("2d6", "piercing", "The damage button rolls one 5ft of movement: 2d6 for each 5ft moved."),
-    # HB v0.10.103's new spells (S-F14 sync), where the parser reads them short or not at all.
+    # HB v0.10.103's new spells (R-S44), where the parser reads them short or not at all.
     "Cast into Time": ("5d8 + 5d6", "", "5d8 psychic plus 5d6 bludgeoning when they come back."),
     "Curse of Lost Time": ("4d6", "", "A construct or a mundane object only. A living creature takes no damage."),
     "Flense": ("1d6 + min(@cl, 10)", "slashing", "On a natural 20 it is also Bleeding."),

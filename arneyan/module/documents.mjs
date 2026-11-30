@@ -1,6 +1,6 @@
 import { endHiding, rollHide } from "./stealth.mjs";
 import { areaButton } from "./areas.mjs";
-import { isTouchAttack, touchLabel, touchParts, touchApplies, CURES, REVERSED_ONLY, TOUCH_THEN_SAVE, thenSaveName } from "./touch.mjs";
+import { isTouchAttack, touchLabel, touchParts, touchApplies, CURES, REVERSED_ONLY, TOUCH_THEN_SAVE, RANGED_TOUCH, thenSaveName } from "./touch.mjs";
 import { ARNEYAN } from "./config.mjs";
 import { servantOf, godOf, lostToForsaken, strainedKey, highestSlotLevel, isTurnUndead, annotateAllegiance, itemNamesAlignment } from "./favour.mjs";
 import { d20Roll, luckCheck, damageRoll, modeFromEvent, resolveFormula, manualAdvantage } from "./rolls.mjs";
@@ -870,13 +870,15 @@ export class ArneyanActor extends Actor {
     await endHiding(this, "casts a spell").catch(() => null);
     const targets = targetActors();
     if (!targets.length) ui.notifications.info("Target the creature you touch (an ally needs no roll).");
-    const own = this.mods?.adv("adv.attack", "adv.attack.melee") ?? NONE;
+    // A ranged touch attack (Doom Mark) is a ranged attack; the rest are melee.
+    const ranged = RANGED_TOUCH.has(String(item.name ?? "").trim());
+    const own = this.mods?.adv("adv.attack", ranged ? "adv.attack.ranged" : "adv.attack.melee") ?? NONE;
     // A single target's conditions change the roll, as for any melee attack (Blinded, Stunned, Paralysed...).
     let against = NONE;
     const tm = targets.length === 1 ? targets[0].actor.system.mods : null;
     if (tm) {
-      const a = tm.adv("adv.against", "adv.against.melee");
-      const fa = firstAgainst(targets[0].actor, { ranged: false, name: targets[0].name });
+      const a = tm.adv("adv.against", ranged ? "adv.against.ranged" : "adv.against.melee");
+      const fa = firstAgainst(targets[0].actor, { ranged, name: targets[0].name });
       const mk = markedFirst(this, targets[0].actor, { name: targets[0].name });
       against = { values: [...a.values, ...fa.values, ...mk.values], adv: [...a.adv.map(l => `${targets[0].name}: ${l}`), ...fa.adv, ...mk.adv], dis: [...a.dis.map(l => `${targets[0].name}: ${l}`), ...fa.dis, ...mk.dis] };
     }
@@ -885,11 +887,11 @@ export class ArneyanActor extends Actor {
     const cure = CURES.has(item.name);
     return d20Roll({
       actor: this, kind: "attack", mode, why, critAt: 20,
-      targets: targets.map(t => ({ name: t.name, ac: targetAC(t.actor, { ranged: false }), uuid: t.actor.uuid })),
-      title: `${item.name}: Touch attack`, parts: touchParts(this, item),
+      targets: targets.map(t => ({ name: t.name, ac: targetAC(t.actor, { ranged }), uuid: t.actor.uuid })),
+      title: `${item.name}: ${ranged ? "Ranged touch attack" : "Touch attack"}`, parts: touchParts(this, item),
       notes: [...(this.system.noAct ? [`${this.name} cannot take actions right now.`] : []), TOUCH_THEN_SAVE.has(item.name) ? `A touch spell: on a hit, the creature then makes ${thenSaveName(item, ARNEYAN.saveTypes)}; on a miss, nothing.` : "A touch spell: the attack replaces the save. On a hit it takes full effect; on a miss, none."],
       // Counted as a melee attack against the target this round ("the first attack against it", firstAgainst).
-      extra: { itemId: item.id, actorUuid: this.uuid, touchSpell: item.uuid, cl, melee: true, ...(combatFor(this)?.started ? { stamp: `${combatFor(this).id}.${combatFor(this).round}` } : {}) },
+      extra: { itemId: item.id, actorUuid: this.uuid, touchSpell: item.uuid, cl, melee: !ranged, ...(ranged ? { ranged: true } : {}), ...(combatFor(this)?.started ? { stamp: `${combatFor(this).id}.${combatFor(this).round}` } : {}) },
       footer: ({ natural }) => {
         if (natural === 1) return "";
         const b = [];
@@ -1215,6 +1217,8 @@ export class ArneyanActor extends Actor {
     if (this.type !== "character") return "";
     // A long rest lets a slain pact servant be called again (Warlock, Pact Summons).
     if (this.getFlag(SYS, "pactSlain")) await this.unsetFlag(SYS, "pactSlain").catch(() => null);
+    // The Warlock's Bound Servants come back with a long rest (HB v0.10.103).
+    if (this.getFlag(SYS, "pactBound")) await this.unsetFlag(SYS, "pactBound").catch(() => null);
     // What lasts until the next long rest in an Artificer's workshop ends (ledgers.mjs, R-F50).
     await (await import("./ledgers.mjs")).afterRest(this).catch(err => console.warn("Arneyan | workshop", err));
     // A 20th-level Sorcerer's second Metamagic option on one spell comes back (metamagic.mjs).
