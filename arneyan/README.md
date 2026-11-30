@@ -1,6 +1,11 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.144 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.145 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.145
+
+- **Player's Handbook v0.10.105.** Your world updates itself when you load it.
+- **Pact servants attack as their Shared Summons row reads.** The Spined Devil throws one tail spine, not two, and the Dretch pair each make one claw attack.
 
 ## What's new in 0.10.144
 

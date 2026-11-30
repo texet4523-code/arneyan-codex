@@ -527,6 +527,49 @@ export function pactPowers(data) {
 }
 
 /**
+ * A servant's attack named as its Shared Summons row counts it: "Tail spine ×2" in the Bestiary becomes "Tail spine"
+ * where the row reads "one tail spine +4 (...)", and gains "×2" where the row adds "x2". Unchanged when the row doesn't
+ * name the attack.
+ */
+const attackBase = name => String(name ?? "").replace(/\s+[×x]\s*\d+\s*$/i, "").trim();
+/** Sets a weapon's attack count in its name and in its "N attacks" trait (multiattack.mjs reads the larger of the two). */
+function setAttacks(it, n) {
+  it.name = n > 1 ? `${attackBase(it.name)} ×${n}` : attackBase(it.name);
+  const t = String(it.system?.traits ?? "");
+  if (!/\b\d+\s+attacks\b/i.test(t)) return;
+  it.system.traits = (n > 1 ? t.replace(/\b\d+\s+attacks\b/i, `${n} attacks`) : t.replace(/,?\s*\b\d+\s+attacks\b/i, "")).replace(/^[,\s]+|[,\s]+$/g, "");
+}
+/** How many times the Shared Summons row says this attack is made (null when the row doesn't name it). */
+export function servantAttackCount(name, stats) {
+  const base = attackBase(name);
+  if (!base || !stats) return null;
+  const esc = base.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const m = new RegExp(`\\b${esc}\\s*\\+\\d+\\s*\\([^)]*\\)(\\s*[x×]\\s*(\\d+))?`, "i").exec(stats);
+  return m ? (m[2] ? Number(m[2]) : 1) : null;
+}
+export function servantAttackName(name, stats) {
+  const n = servantAttackCount(name, stats);
+  if (n == null) return name;
+  return n > 1 ? `${attackBase(name)} ×${n}` : attackBase(name);
+}
+/** Renames a servant's weapons so the attack count follows its table row. Weapons already listed once per attack (the Quasit's two Claws) are kept as they are. */
+export function applyServantAttacks(items, stats) {
+  const groups = new Map();
+  for (const it of items ?? []) if (it.type === "weapon") {
+    const k = attackBase(it.name).toLowerCase();
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(it);
+  }
+  for (const list of groups.values()) {
+    const n = servantAttackCount(list[0].name, stats);
+    if (n == null) continue;
+    if (list.length === 1) setAttacks(list[0], n);
+    else if (n === list.length) for (const it of list) setAttacks(it, 1);
+  }
+  return items;
+}
+
+/**
  * A Pact of the Chain servant's Arrival (HB v0.10.103), on the summons card: saves against the Class Save DC, effects
  * until the end of the creature's next turn unless it says otherwise; Greater Arrivals (15th) doubles a radius and
  * lets a one-enemy Arrival take two.
@@ -568,6 +611,8 @@ async function placeSummon(caster, token, plan, now) {
     // A Warlock's servant has the HP and AC of its Shared Summons table (HB v0.10.103), and Servant's Vigour adds
     // temporary HP equal to the Warlock's level and +1 AC.
     if (plan.servant) {
+      // How many times each attack is made follows the table too (HB v0.10.105: the Spined Devil throws one tail spine).
+      applyServantAttacks(data.items, plan.servant.stats);
       const hp = data.system.attributes.hp;
       hp.max = plan.servant.hp; hp.value = hp.max;
       data.system.attributes.ac = plan.servant.ac + (plan.vigour ? 1 : 0);
