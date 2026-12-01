@@ -36,7 +36,7 @@ for (const b of meta.books) check(lock[b.id] === b.ver, `${b.id}: wiki ${b.ver},
 const norm = n => n.replace(/\s*\/\s*/g, "/").trim();
 const FULL = { Wiz: "Wizard", Sor: "Sorcerer", Ill: "Illusionist", War: "Warlock", Spb: "Spellblade", Nec: "Necromancer",
   Cle: "Cleric", Dru: "Druid", Bar: "Bard", Pal: "Paladin", Wit: "Witch" };
-const SAVE = { Reflex: "ref", Fortitude: "fort", Will: "will", "—": "", "": "", Touch: "", "Touch (ranged)": "" };
+const SAVE = { Reflex: "ref", Fortitude: "fort", Will: "will", "—": "", "": "", Touch: "", "Touch (ranged)": "", "Spell attack": "" };
 // Touch spells that then allow a save (touch.mjs TOUCH_THEN_SAVE); Dispel Magic's Will save is the bearer's, for a
 // carried item (Book IV's list shows "—").
 const SAVE_OK = { Polymorph: "will", "Plane Shift": "will", "Dispel Magic": "will" };

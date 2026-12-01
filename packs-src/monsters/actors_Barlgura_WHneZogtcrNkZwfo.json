@@ -262,7 +262,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-devil-mask.svg",
    "system": {
-    "description": "<p>Spell <strong>DC 14</strong>. <strong>1/day</strong> each: @UUID[Compendium.arneyan.spells.Item.fMGUN32mdJNL0v5F]{Entangle}, @UUID[Compendium.arneyan.spells.Item.GrdJ5CiCdD1yHwzN]{Phantasmal Force}. <strong>2/day</strong>: @UUID[Compendium.arneyan.spells.Item.do2FllQRU9sJuZsq]{Change Self}, @UUID[Compendium.arneyan.spells.Item.46zEhtoX4b0YgM31]{Invisibility} (self only).</p>",
+    "description": "<p>Spell <strong>DC 14</strong>. <strong>1/day</strong> each: @UUID[Compendium.arneyan.spells.Item.fMGUN32mdJNL0v5F]{Entangle}, @UUID[Compendium.arneyan.spells.Item.GrdJ5CiCdD1yHwzN]{Phantasmal Force}. <strong>2/day</strong>: @UUID[Compendium.arneyan.spells.Item.do2FllQRU9sJuZsq]{Disguise Self}, @UUID[Compendium.arneyan.spells.Item.46zEhtoX4b0YgM31]{Invisibility} (self only).</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -426,7 +426,7 @@
    "folder": null
   },
   {
-   "name": "Change Self (2/day)",
+   "name": "Disguise Self (2/day)",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-domino-mask.svg",
    "system": {
@@ -434,7 +434,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/change-self"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/disguise-self"
     },
     "level": 1,
     "className": "",
@@ -479,8 +479,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.do2FllQRU9sJuZsq"
    },
-   "_id": "ZnjP3VhS39iGg6On",
-   "_key": "!actors.items!WHneZogtcrNkZwfo.ZnjP3VhS39iGg6On",
+   "_id": "bbPf87uvaTaYA4UG",
+   "_key": "!actors.items!WHneZogtcrNkZwfo.bbPf87uvaTaYA4UG",
    "sort": 800,
    "ownership": {
     "default": 0

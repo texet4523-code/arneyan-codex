@@ -247,7 +247,8 @@ def load_spells():
         SPELLS[d["name"].lower()] = d["_id"]
         SPELL_DOCS[d["name"].lower()] = d
     # A renamed spell's old name still finds it (HB 0.10.110: Magic Missile is Jorhim's Magic Missile).
-    for new, old in json.load(open(os.path.join(os.path.dirname(__file__), "data", "spell_renames.json")))["renames"].items():
+    _r = json.load(open(os.path.join(os.path.dirname(__file__), "data", "spell_renames.json")))
+    for new, old in [*_r["renames"].items(), *((n, o) for o, n in _r.get("merged", {}).items())]:
         if new.lower() in SPELL_DOCS:
             SPELLS.setdefault(old.lower(), SPELLS[new.lower()])
             SPELL_DOCS.setdefault(old.lower(), SPELL_DOCS[new.lower()])

@@ -1,7 +1,7 @@
 {
  "_id": "LzVuYzLSBtwgRUfe",
  "_key": "!items!LzVuYzLSBtwgRUfe",
- "name": "Rewrite Memory",
+ "name": "Modify Memory",
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-charm.svg",
  "system": {
@@ -9,7 +9,7 @@
   "source": {
    "book": "phb",
    "page": 0,
-   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/rewrite-memory"
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/modify-memory"
   },
   "level": 4,
   "className": "",
@@ -46,7 +46,7 @@
  },
  "effects": [],
  "folder": "gmeeLA9Ry0Rv4bd0",
- "sort": 244,
+ "sort": 232,
  "ownership": {
   "default": 0
  },

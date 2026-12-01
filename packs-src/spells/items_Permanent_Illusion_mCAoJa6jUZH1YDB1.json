@@ -1,7 +1,7 @@
 {
  "_id": "mCAoJa6jUZH1YDB1",
  "_key": "!items!mCAoJa6jUZH1YDB1",
- "name": "Permanent Image",
+ "name": "Permanent Illusion",
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-domino-mask.svg",
  "system": {
@@ -9,7 +9,7 @@
   "source": {
    "book": "phb",
    "page": 0,
-   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/permanent-image"
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/permanent-illusion"
   },
   "level": 6,
   "className": "Illusionist",
@@ -44,7 +44,7 @@
  },
  "effects": [],
  "folder": "QXlHSuL0zo9FjlxT",
- "sort": 333,
+ "sort": 331,
  "ownership": {
   "default": 0
  },

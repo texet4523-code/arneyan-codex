@@ -1,7 +1,7 @@
 {
  "_id": "dFeCq1a2PEj4JorY",
  "_key": "!items!dFeCq1a2PEj4JorY",
- "name": "Disjunction",
+ "name": "Mordenkainen's Disjunction",
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-magic-shield.svg",
  "system": {
@@ -9,7 +9,7 @@
   "source": {
    "book": "phb",
    "page": 0,
-   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/disjunction"
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/mordenkainens-disjunction"
   },
   "level": 9,
   "className": "Wizard",
@@ -44,7 +44,7 @@
  },
  "effects": [],
  "folder": "DZhLUyqqvQ2IZkrt",
- "sort": 421,
+ "sort": 428,
  "ownership": {
   "default": 0
  },

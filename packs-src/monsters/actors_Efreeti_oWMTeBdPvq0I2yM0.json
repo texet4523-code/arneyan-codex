@@ -193,7 +193,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-fire-silhouette.svg",
    "system": {
-    "description": "<p>Spell <strong>DC 18</strong>. At will: @UUID[Compendium.arneyan.spells.Item.xEH8tQjB58AOW3JT]{Detect Magic}, @UUID[Compendium.arneyan.spells.Item.n5gAbS5LJdUZdfBP]{Produce Flame}. <strong>3/day</strong>: @UUID[Compendium.arneyan.spells.Item.ogmrN3QIRvKIpbla]{Burning Hands}, @UUID[Compendium.arneyan.spells.Item.cQXELZRRfPKJO9p3]{Enlarge}, @UUID[Compendium.arneyan.spells.Item.46zEhtoX4b0YgM31]{Invisibility}. <strong>1/day</strong>: @UUID[Compendium.arneyan.spells.Item.5bsYjyZvp6V579Li]{Wall of Fire} (@Check[ref|dc:18]{Reflex DC 18}), @UUID[Compendium.arneyan.spells.Item.RjGWGxIhUqHUiLMv]{Wish} (for others only).</p>",
+    "description": "<p>Spell <strong>DC 18</strong>. At will: @UUID[Compendium.arneyan.spells.Item.xEH8tQjB58AOW3JT]{Detect Magic}, @UUID[Compendium.arneyan.spells.Item.n5gAbS5LJdUZdfBP]{Produce Flame}. <strong>3/day</strong>: @UUID[Compendium.arneyan.spells.Item.ogmrN3QIRvKIpbla]{Burning Hands}, @UUID[Compendium.arneyan.spells.Item.cQXELZRRfPKJO9p3]{Enlarge/Reduce}, @UUID[Compendium.arneyan.spells.Item.46zEhtoX4b0YgM31]{Invisibility}. <strong>1/day</strong>: @UUID[Compendium.arneyan.spells.Item.5bsYjyZvp6V579Li]{Wall of Fire} (@Check[ref|dc:18]{Reflex DC 18}), @UUID[Compendium.arneyan.spells.Item.RjGWGxIhUqHUiLMv]{Wish} (for others only).</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -230,7 +230,7 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-third-eye.svg",
    "system": {
-    "description": "<p><strong>Self</strong>; <strong>60ft cone</strong>; <strong>1 round per level</strong>.</p><ul><li>You see which creatures and objects in the cone carry magic, and the school of the strongest aura.</li><li>Blocked by <strong>1ft</strong> of stone, 1 inch of metal or <strong>3ft</strong> of wood.</li><li><strong>Higher levels:</strong> 5th: you learn the spell level of the strongest aura. 11th: you know which <strong>5ft</strong> square it comes from. 17th: you learn every aura's school and level.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Cleric, Warlock, Sorcerer, Bard, Paladin, Spellblade, Necromancer, Witch</p>",
+    "description": "<p><strong>Self</strong>; <strong>60ft cone</strong>; <strong>1 minute</strong>.</p><ul><li>You see which creatures and objects in the cone carry magic, and the school of the strongest aura.</li><li>Blocked by <strong>1ft</strong> of stone, 1 inch of metal or <strong>3ft</strong> of wood.</li><li><strong>Higher levels:</strong> 5th: you learn the spell level of the strongest aura. 11th: you know which <strong>5ft</strong> square it comes from. 17th: you learn every aura's school and level.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Cleric, Warlock, Sorcerer, Bard, Paladin, Spellblade, Necromancer, Witch</p>",
     "source": {
      "book": "phb",
      "page": 0,
@@ -272,7 +272,7 @@
      "attached": false,
      "fromSelf": true,
      "lingering": true,
-     "rounds": "1*@cl",
+     "rounds": "10",
      "sizeFormula": ""
     }
    },
@@ -414,15 +414,15 @@
    "folder": null
   },
   {
-   "name": "Enlarge (3/day)",
+   "name": "Enlarge/Reduce (3/day)",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-transform.svg",
    "system": {
-    "description": "<p><strong>Range 30ft</strong>; one creature; <strong>1 round per level</strong>.</p><ul><li>The target doubles in height and gains +2 Strength and −2 Dexterity; <strong>Fortitude negates</strong> (a willing target may forgo the save).</li><li>Cast reversed (Reduce): the target halves in height, gaining −2 Strength and +2 Dexterity; <strong>Fortitude negates</strong>.</li></ul><p class=\"arn-note\"><strong>Reversible:</strong> may be cast as its opposite with the same slot.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer</p>",
+    "description": "<p><strong>Range 30ft</strong>; one creature; <strong>1 minute per level</strong>.</p><ul><li>The target doubles in height and gains +2 Strength and −2 Dexterity; <strong>Fortitude negates</strong> (a willing target may forgo the save).</li><li>Or choose Reduce: the target halves in height, gaining −2 Strength and +2 Dexterity; <strong>Fortitude negates</strong>.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer</p>",
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/enlarge"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/enlarge-reduce"
     },
     "level": 1,
     "className": "",
@@ -443,7 +443,7 @@
     "saveEffect": "Negates",
     "damage": "",
     "damageType": "",
-    "reversible": true,
+    "reversible": false,
     "costly": false,
     "template": {
      "type": "",
@@ -459,7 +459,7 @@
      {
       "name": "Enlarged",
       "target": "target",
-      "rounds": "@cl",
+      "rounds": "10*@cl",
       "statuses": [],
       "rules": [
        {
@@ -479,7 +479,7 @@
      {
       "name": "Reduced (reversed)",
       "target": "target",
-      "rounds": "@cl",
+      "rounds": "10*@cl",
       "statuses": [],
       "rules": [
        {
@@ -507,8 +507,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.cQXELZRRfPKJO9p3"
    },
-   "_id": "JHQM6mTqijnXN5rK",
-   "_key": "!actors.items!oWMTeBdPvq0I2yM0.JHQM6mTqijnXN5rK",
+   "_id": "0LNuHUdB1F7Z1yaU",
+   "_key": "!actors.items!oWMTeBdPvq0I2yM0.0LNuHUdB1F7Z1yaU",
    "sort": 700,
    "ownership": {
     "default": 0
@@ -675,7 +675,7 @@
     "range": "",
     "duration": "",
     "area": "",
-    "components": "V",
+    "components": "V, M (ritual only)",
     "concentration": false,
     "ritual": true,
     "prepared": false,

@@ -193,7 +193,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-devil-mask.svg",
    "system": {
-    "description": "<p>Spell <strong>DC 19</strong>. At will: @UUID[Compendium.arneyan.spells.Item.5BabqoPlgFsjgySK]{Charm Person} (@Check[will|dc:19]{Will DC 19}), @UUID[Compendium.arneyan.spells.Item.do2FllQRU9sJuZsq]{Change Self}. <strong>1/day</strong> each: @UUID[Compendium.arneyan.spells.Item.d8VhQbI4Ah3bdXZ3]{Confusion} (@Check[will|dc:19]{Will DC 19}), @UUID[Compendium.arneyan.spells.Item.sPNYzzVBNaySeweE]{Dominate Person} (@Check[will|dc:19]{Will DC 19}).</p>",
+    "description": "<p>Spell <strong>DC 19</strong>. At will: @UUID[Compendium.arneyan.spells.Item.5BabqoPlgFsjgySK]{Charm Person} (@Check[will|dc:19]{Will DC 19}), @UUID[Compendium.arneyan.spells.Item.do2FllQRU9sJuZsq]{Disguise Self}. <strong>1/day</strong> each: @UUID[Compendium.arneyan.spells.Item.d8VhQbI4Ah3bdXZ3]{Confusion} (@Check[will|dc:19]{Will DC 19}), @UUID[Compendium.arneyan.spells.Item.sPNYzzVBNaySeweE]{Dominate Person} (@Check[will|dc:19]{Will DC 19}).</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -301,7 +301,7 @@
    "folder": null
   },
   {
-   "name": "Change Self (at will)",
+   "name": "Disguise Self (at will)",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-domino-mask.svg",
    "system": {
@@ -309,7 +309,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/change-self"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/disguise-self"
     },
     "level": 1,
     "className": "",
@@ -354,8 +354,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.do2FllQRU9sJuZsq"
    },
-   "_id": "6L946CrO3jbt122F",
-   "_key": "!actors.items!JxtHUWzUb3mORZL7.6L946CrO3jbt122F",
+   "_id": "VbLkcRsn3mP3n4N9",
+   "_key": "!actors.items!JxtHUWzUb3mORZL7.VbLkcRsn3mP3n4N9",
    "sort": 500,
    "ownership": {
     "default": 0

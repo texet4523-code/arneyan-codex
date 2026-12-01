@@ -282,20 +282,21 @@
   {
    "name": "Detect Alignment (at will)",
    "type": "spell",
-   "img": "systems/arneyan/assets/icons/spell-holy-symbol.svg",
+   "img": "systems/arneyan/assets/icons/spell-magic-swirl.svg",
    "system": {
-    "description": "<p><strong>Range 30ft</strong>; <strong>1 minute</strong>. One object or location you look at is revealed as radiating Good, Evil, Law or Chaos, or none of these. Does not work on creatures.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric</p>",
+    "description": "<p><strong>Range 30ft</strong>; <strong>1 minute</strong>. One object or location you look at is revealed as radiating Good, Evil, Law or Chaos, or none of these. Does not work on creatures.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Druid</p>",
     "source": {
      "book": "phb",
      "page": 0,
      "url": "https://arneyan-wiki.pages.dev/#/rules/spells/detect-alignment"
     },
     "level": 0,
-    "className": "Cleric",
+    "className": "",
     "classes": [
-     "Cleric"
+     "Cleric",
+     "Druid"
     ],
-    "school": "Divine",
+    "school": "Divine / Nature",
     "castingTime": "1 action",
     "range": "Range 30ft",
     "duration": "",
@@ -343,7 +344,7 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-third-eye.svg",
    "system": {
-    "description": "<p><strong>Self</strong>; <strong>60ft cone</strong>; <strong>1 round per level</strong>.</p><ul><li>You see which creatures and objects in the cone carry magic, and the school of the strongest aura.</li><li>Blocked by <strong>1ft</strong> of stone, 1 inch of metal or <strong>3ft</strong> of wood.</li><li><strong>Higher levels:</strong> 5th: you learn the spell level of the strongest aura. 11th: you know which <strong>5ft</strong> square it comes from. 17th: you learn every aura's school and level.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Cleric, Warlock, Sorcerer, Bard, Paladin, Spellblade, Necromancer, Witch</p>",
+    "description": "<p><strong>Self</strong>; <strong>60ft cone</strong>; <strong>1 minute</strong>.</p><ul><li>You see which creatures and objects in the cone carry magic, and the school of the strongest aura.</li><li>Blocked by <strong>1ft</strong> of stone, 1 inch of metal or <strong>3ft</strong> of wood.</li><li><strong>Higher levels:</strong> 5th: you learn the spell level of the strongest aura. 11th: you know which <strong>5ft</strong> square it comes from. 17th: you learn every aura's school and level.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Cleric, Warlock, Sorcerer, Bard, Paladin, Spellblade, Necromancer, Witch</p>",
     "source": {
      "book": "phb",
      "page": 0,
@@ -385,7 +386,7 @@
      "attached": false,
      "fromSelf": true,
      "lingering": true,
-     "rounds": "1*@cl",
+     "rounds": "10",
      "sizeFormula": ""
     }
    },
@@ -411,7 +412,7 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-magic-portal.svg",
    "system": {
-    "description": "<p><strong>Range 60ft</strong>; <strong>20ft</strong>-radius sphere, <strong>10 minutes per level</strong>. Creatures inside can see no further than <strong>5ft</strong>, and attacks into or out of the fog have <strong>Disadvantage</strong>. A moderate wind (10 mph) halves the duration; a strong wind (20 mph) disperses it in <strong>1 round</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Sorcerer, Bard</p>",
+    "description": "<p><strong>Range 60ft</strong>; <strong>20ft</strong>-radius sphere (or centred on you, in which case it moves with you), <strong>10 minutes per level</strong>.</p><ul><li>Creatures inside can see no further than <strong>5ft</strong>, and attacks into or out of the fog have <strong>Disadvantage</strong>.</li><li>A moderate wind (10 mph) halves the duration; a strong wind (20 mph) disperses it in <strong>1 round</strong>.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Druid, Sorcerer, Bard, Witch</p>",
     "source": {
      "book": "phb",
      "page": 0,
@@ -422,8 +423,10 @@
     "classes": [
      "Wizard",
      "Illusionist",
+     "Druid",
      "Sorcerer",
-     "Bard"
+     "Bard",
+     "Witch"
     ],
     "school": "Conjuration",
     "castingTime": "1 action",
@@ -910,7 +913,7 @@
     "range": "",
     "duration": "",
     "area": "",
-    "components": "V",
+    "components": "V, M (ritual only)",
     "concentration": false,
     "ritual": true,
     "prepared": false,

@@ -1,6 +1,17 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.148 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.149 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.149
+
+- **Player's Handbook v0.10.114 and Monsters & Treasure v0.10.100.** Your world updates itself when you load it.
+- **More spells take their familiar names.** 23 spells are renamed, among them Find Familiar, Disguise Self, Spare the Dying, Mass Cure Wounds, Clairvoyance, Enlarge/Reduce, Modify Memory, Protection from Energy, Antimagic Field and Rary's Telepathic Bond. They are the same spells: your characters' and monsters' copies are renamed, and the old names still find them.
+- **Five spells joined others.** Obscuring Mist is now part of Fog Cloud, Wraithform of Gaseous Form, Detect Neutrality of Detect Alignment, and Bigby's Clenched Fist and Crushing Hand of Bigby's Hand. Copies of the old spells on characters, monsters and in the Items directory stay where they are, and the world update lists them for the GM to swap.
+- **Bigby's Hand** is one spell with four uses (Clenched Fist, Forceful Hand, Grasping Hand, Interposing Hand) and needs concentration. Its card rolls the fist's damage (Reflex halves) and can apply Restrained for the Grasping Hand.
+- **New spells:** Phantom Steed (3rd, ritual) and Mirage Arcane (7th).
+- **Durations:** Greater Invisibility lasts 1 round per level; Enlarge/Reduce, Friends and Magic Weapon 1 minute per level; Prayer 1 minute. Project Image no longer needs concentration. Fog Cloud is placed at range (centred on you is the option).
+- **Spell attacks:** Doom Mark's roll is now called a spell attack.
+- **Class lists** follow the books, and the Illusionist's always-prepared spell is Disguise Self.
 
 ## What's new in 0.10.148
 

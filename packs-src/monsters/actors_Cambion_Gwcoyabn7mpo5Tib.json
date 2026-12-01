@@ -225,7 +225,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-devil-mask.svg",
    "system": {
-    "description": "<p>Spell <strong>DC 15</strong>. <strong>3/day</strong> each: @UUID[Compendium.arneyan.spells.Item.5BabqoPlgFsjgySK]{Charm Person} (@Check[will|dc:15]{Will DC 15}), @UUID[Compendium.arneyan.spells.Item.do2FllQRU9sJuZsq]{Change Self}. <strong>1/day</strong>: @UUID[Compendium.arneyan.spells.Item.cxeScr3dI1q3mVCs]{Command} (@Check[will|dc:15]{Will DC 15}).</p>",
+    "description": "<p>Spell <strong>DC 15</strong>. <strong>3/day</strong> each: @UUID[Compendium.arneyan.spells.Item.5BabqoPlgFsjgySK]{Charm Person} (@Check[will|dc:15]{Will DC 15}), @UUID[Compendium.arneyan.spells.Item.do2FllQRU9sJuZsq]{Disguise Self}. <strong>1/day</strong>: @UUID[Compendium.arneyan.spells.Item.cxeScr3dI1q3mVCs]{Command} (@Check[will|dc:15]{Will DC 15}).</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -333,7 +333,7 @@
    "folder": null
   },
   {
-   "name": "Change Self (3/day)",
+   "name": "Disguise Self (3/day)",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-domino-mask.svg",
    "system": {
@@ -341,7 +341,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/change-self"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/disguise-self"
     },
     "level": 1,
     "className": "",
@@ -386,8 +386,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.do2FllQRU9sJuZsq"
    },
-   "_id": "dAilmS6mMaAj1deV",
-   "_key": "!actors.items!Gwcoyabn7mpo5Tib.dAilmS6mMaAj1deV",
+   "_id": "YKij51avtB6fQmwZ",
+   "_key": "!actors.items!Gwcoyabn7mpo5Tib.YKij51avtB6fQmwZ",
    "sort": 600,
    "ownership": {
     "default": 0
@@ -397,7 +397,7 @@
   {
    "name": "Command (1/day)",
    "type": "spell",
-   "img": "systems/arneyan/assets/icons/spell-holy-symbol.svg",
+   "img": "systems/arneyan/assets/icons/spell-charm.svg",
    "system": {
     "description": "<p><strong>Range 30ft</strong>; one creature that understands your language.</p><ul><li>It follows a one-word command on its next turn: Approach (moves towards you), Drop (releases held items), Flee (moves away at full speed), or Halt (does not move). <strong>Will negates</strong>.</li><li>Mindless creatures are immune.</li><li>Harmful commands are ignored.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Paladin, Warlock</p>",
     "source": {
@@ -412,7 +412,7 @@
      "Paladin",
      "Warlock"
     ],
-    "school": "Divine",
+    "school": "Enchantment",
     "castingTime": "1 action",
     "range": "Range 30ft",
     "duration": "",

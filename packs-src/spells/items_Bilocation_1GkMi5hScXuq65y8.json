@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-transform.svg",
  "system": {
-  "description": "<p><strong>Self</strong>; <strong>10 minutes</strong>.</p><ul><li>You are in two places at once.: Each time you act, you choose which of you does it, and both of you can move; You share HP and conditions, and an area that covers both of you hits you only once.</li><li>When it ends, or when you end it, you choose which of you stays.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer</p>",
+  "description": "<p><strong>Self</strong>; <strong>10 minutes</strong>.</p><ul><li>You are in two places at once.</li><li>Each time you act, you choose which of you does it, and both of you can move; You share HP and conditions, and an area that covers both of you hits you only once.</li><li>When it ends, or when you end it, you choose which of you stays.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -45,7 +45,7 @@
  },
  "effects": [],
  "folder": "DZhLUyqqvQ2IZkrt",
- "sort": 420,
+ "sort": 417,
  "ownership": {
   "default": 0
  },

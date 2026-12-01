@@ -1,0 +1,64 @@
+{
+ "_id": "QVzdNF6DNXCpICzW",
+ "_key": "!items!QVzdNF6DNXCpICzW",
+ "name": "Bigby's Hand",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
+ "system": {
+  "description": "<p><strong>Range 60ft</strong>; <strong>1 round per level</strong> (concentration).</p><ul><li>A Large hand of force appears (AC 20, <strong>10 HP</strong> per level).</li><li>As part of your action each round, move it up to <strong>60ft</strong> and choose one: <strong>Clenched Fist:</strong> it strikes one creature for <strong>1d8</strong> force damage per two levels (maximum <strong>10d8</strong>); <strong>Reflex halves</strong>.</li><li><strong>Forceful Hand:</strong> it shoves a creature up to <strong>5ft</strong> + <strong>5ft</strong> per four levels away from you; a Strength check against your spell DC resists.</li><li><strong>Grasping Hand:</strong> it seizes a Large or smaller creature; <strong>Reflex negates</strong>.</li><li>A held creature is <strong>Restrained</strong> and takes <strong>2d6</strong> + your casting modifier bludgeoning damage at the start of each of your turns, automatically; it escapes with a Strength check against your spell DC as its action.</li><li><strong>Interposing Hand:</strong> it stays between you and one creature, which can't reach you in melee unless it pushes past with a Strength check against your spell DC (Large or larger creatures have <strong>Advantage</strong>).</li><li><strong>Higher levels:</strong> 17th: the hand is Huge, grasps Huge creatures, crushes for <strong>3d10 + 10</strong>, and escape checks have <strong>Disadvantage</strong>.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/bigbys-hand"
+  },
+  "level": 5,
+  "className": "",
+  "classes": [
+   "Wizard",
+   "Sorcerer"
+  ],
+  "school": "Evocation",
+  "castingTime": "1 action",
+  "range": "Range 60ft",
+  "duration": "",
+  "area": "",
+  "components": "V, S, M",
+  "concentration": true,
+  "ritual": false,
+  "prepared": false,
+  "save": "ref",
+  "saveEffect": "Half",
+  "damage": "(max(1, min(floor(@cl/2), 10)))d8",
+  "damageType": "force",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  },
+  "applies": [
+   {
+    "name": "Grasping Hand",
+    "target": "target",
+    "rounds": "0",
+    "statuses": [
+     "restrained"
+    ],
+    "rules": []
+   }
+  ]
+ },
+ "effects": [],
+ "folder": "ou2DIMq26iUx90nk",
+ "sort": 259,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

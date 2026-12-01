@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-domino-mask.svg",
  "system": {
-  "description": "<p><strong>Range 30ft</strong>; <strong>1 minute</strong>. Create a small, still, silent visual illusion of an object or creature in a <strong>5ft cube</strong>, with no smell or heat. See Illusions and disbelief. <strong>Higher levels:</strong> 5th: sound or image. 11th: both, and it can move within <strong>30ft</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Bard</p>",
+  "description": "<p><strong>Range 30ft</strong>; <strong>1 minute</strong>.</p><ul><li>Create a small, still, silent visual illusion of an object or creature in a <strong>5ft cube</strong>, with no smell or heat.</li><li>See Illusions and disbelief.</li><li><strong>Higher levels:</strong> 5th: the image can fill a <strong>10ft cube</strong> or move within range. 11th: it can also make sound, as Ghost Sound.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Bard</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -46,7 +46,7 @@
  },
  "effects": [],
  "folder": "dTT7k26x8ayyUTNM",
- "sort": 19,
+ "sort": 17,
  "ownership": {
   "default": 0
  },

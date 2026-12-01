@@ -47,7 +47,7 @@ assert.equal(sp("Fire Trap").damage, "(min(@cl, 10))d6");
 assert.equal(sp("Hellish Rebuke").damage, "2d10");
 assert.equal(sp("Hellish Rebuke").save, "");
 assert.match(sp("Spike Stones").description, /rolls one <strong>5ft<\/strong> of movement/);
-assert.equal(sp("Obscuring Mist").template.attached, true, "the mist moves with you");
+assert.equal(sp("Fog Cloud").template.attached, false, "Fog Cloud (Obscuring Mist joined it, HB v0.10.114) is placed at range; centred on you is the option");
 const approved = JSON.parse(fs.readFileSync(new URL("../build/effects/approved.json", import.meta.url), "utf8"));
 const aid = approved["spells/w1q43lsWVCiOgl2M"].applies[0].rules;
 assert.deepEqual(aid.map(r => r.key), ["attack", "save", "hp.temp"]);

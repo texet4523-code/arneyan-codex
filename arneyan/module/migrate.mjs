@@ -771,12 +771,15 @@ async function askLegacy(n, actors, version) {
  * those fields, so world copies (on characters and monsters) take them once, unless Keep my edits is ticked:
  * Dispel Illusion, Dispel Magic, Feeblemind, Greater Phantasmal Force, Displaced Image, Veil. */
 export const SPELL_FIELDS_0210 = new Set(["PhMkojxFFzsctTL6", "1Cb6U9s3sOq0u5Mp", "teHIr9w7eqL9Po3G", "EuxBJLZa7X31h7rz", "9Y4JhamjGL6foZwt", "yTisRd2rHKaPAIp4"]);
+/** HB 0.10.114 (R-S57 to R-S59): Bigby's Hand (Interposing Hand's entry, now one spell of four uses) is concentration. */
+export const SPELL_FIELDS_0214 = new Set(["QVzdNF6DNXCpICzW"]);
 export function spellFieldsFill(item, src) {
-  if (item?.type !== "spell" || !src || item.flags?.[SYS]?.keepCustom || item.flags?.[SYS]?.spells0210) return {};
+  if (item?.type !== "spell" || !src || item.flags?.[SYS]?.keepCustom) return {};
   const id = String(item._stats?.compendiumSource ?? item.flags?.core?.sourceId ?? "").split(".").pop();
-  if (!SPELL_FIELDS_0210.has(id)) return {};
+  const flag = SPELL_FIELDS_0210.has(id) ? "spells0210" : SPELL_FIELDS_0214.has(id) ? "spells0214" : null;
+  if (!flag || item.flags?.[SYS]?.[flag]) return {};
   const s = item._source?.system ?? item.system ?? {}, o = src.system ?? {};
-  const upd = { [`flags.${SYS}.spells0210`]: true };
+  const upd = { [`flags.${SYS}.${flag}`]: true };
   for (const k of ["level", "concentration", "range", "area"]) if (o[k] !== undefined && JSON.stringify(s[k]) !== JSON.stringify(o[k])) upd[`system.${k}`] = clone(o[k]);
   return upd;
 }
@@ -925,6 +928,11 @@ export const GONE_0195 = new Map([["Compendium.arneyan.spells.Item.UtjRPPHpnuJ81
   ["Compendium.arneyan.spells.Item.nkbTY84hVJUkgLEG", "Dismissal (Banishment is on the Paladin's list)"], ["Compendium.arneyan.feats.Item.jhJ7Tl00cgGly3kl", "Blood Magic (Cross-Trained replaces it)"],
   ["Compendium.arneyan.equipment.Item.9Ov7HWkacmSOq9va", "Ring of Swimming"], ["Compendium.arneyan.equipment.Item.D3zrYB5V334tdj2P", "Ring of Jumping"]]);
 
+/** HB 0.10.112 to 0.10.114 (R-S58, R-S59): spells folded into another (build/data/spell_renames.json "merged"). Their
+ * world copies are named for the GM, not deleted; the old name still finds the spell they joined. */
+export const SPELLS_0214 = "0.10.149";
+export const GONE_0214 = new Map([["Compendium.arneyan.spells.Item.ZFhwUhijKSXifKDv", "Obscuring Mist (now part of Fog Cloud)"], ["Compendium.arneyan.spells.Item.XrmsybBWPBZqdXgI", "Wraithform (now part of Gaseous Form)"], ["Compendium.arneyan.spells.Item.jJVzFOCcwnam91Vg", "Detect Neutrality (now part of Detect Alignment)"], ["Compendium.arneyan.spells.Item.KPQcsntSmUxX7swM", "Bigby's Clenched Fist (now part of Bigby's Hand)"], ["Compendium.arneyan.spells.Item.iNAM5iNqmZOQBlWw", "Bigby's Crushing Hand (now part of Bigby's Hand)"]]);
+
 /**
  * The renames a Magus's items need (class name, Kits "(Magus)", and every system.className that names it, kit-granted
  * features' "Battle Caster (Magus)" included): [{ _id, ... }] for updateEmbeddedDocuments or updateDocuments.
@@ -962,7 +970,7 @@ export const RENAMED_FEATURES = Object.fromEntries([
 ].map(([id, from, to]) => [`Compendium.${SYS}.class-features.Item.${id}`, [from, to]]));
 // Books v0.10.41 (K49): the Warlock's Hex spell is Malediction (the Witch's Hex feature keeps its name).
 RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.0zqPnCOdDm0Tb4IW`] = ["Hex", "Malediction"];
-// HB 0.10.110 (R-S56): R131's wizards' names, Major Image and the Greater spells (build/data/spell_renames.json).
+// Renamed spells, HB 0.10.110 to 0.10.114 (R-S56, R-S58, R-S59; build/data/spell_renames.json).
 RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.AQrHYMRn6oDA17KZ`] = ["Magic Missile", "Jorhim's Magic Missile"];
 RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.7HR2PiOVhrNBSQMq`] = ["Arcane Eye", "Talithaln's Arcane Eye"];
 RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.VdasPug6iHfrOl21`] = ["Mislead", "Odile's Mislead"];
@@ -982,6 +990,29 @@ RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.iUWzlYMevPeoGOU9`] = ["Time Stop
 RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.BqnljtarRPIIaAdQ`] = ["Spectral Force", "Major Image"];
 RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.WYEqhPNiYURpK2iR`] = ["Improved Invisibility", "Greater Invisibility"];
 RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.EuxBJLZa7X31h7rz`] = ["Improved Phantasmal Force", "Greater Phantasmal Force"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.IEltIjSpKzAX1mmV`] = ["Summon Familiar", "Find Familiar"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.xO0a5ncl8m3FZUAQ`] = ["Wall of Wind", "Wind Wall"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.mCAoJa6jUZH1YDB1`] = ["Permanent Image", "Permanent Illusion"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.RWHXptVyleQ5mGan`] = ["Magic Stones", "Magic Stone"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.FfBp4kAbfysequoE`] = ["Discern Lies", "Detect Lie"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.P63SK4E6c1F8LWqR`] = ["Command Plants", "Animate Plants"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.iHgo1M034afBfBnO`] = ["Dreaming", "Greater Dream"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.PjD8kUhW711tqkw0`] = ["Remove Blindness or Deafness", "Remove Blindness/Deafness"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.5T8WoNldYvJWq5u8`] = ["Mnemonic Enhancer", "Rary's Mnemonic Enhancer"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.598BLm2IlRGoaJub`] = ["Telepathic Bond", "Rary's Telepathic Bond"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.dFeCq1a2PEj4JorY`] = ["Disjunction", "Mordenkainen's Disjunction"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.LzVuYzLSBtwgRUfe`] = ["Rewrite Memory", "Modify Memory"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.fY7H9EPpM6fiNS3R`] = ["Protection from Elements", "Protection from Energy"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.VWVWdR2yWnDfbMl2`] = ["First Aid", "Spare the Dying"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.suPeAK50yuKj2lug`] = ["Clairaudience/Clairvoyance", "Clairvoyance"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.do2FllQRU9sJuZsq`] = ["Change Self", "Disguise Self"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.cQXELZRRfPKJO9p3`] = ["Enlarge", "Enlarge/Reduce"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.KpltA0NrjCWDXuAy`] = ["Flame Arrow", "Flame Arrows"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.tBnRcggMBTUWyqna`] = ["Antipathy", "Antipathy/Sympathy"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.5dmy5MBWIGjglbd1`] = ["Anti-Magic Shell", "Antimagic Field"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.M8lAYJXCbrDNutZo`] = ["Major Creation", "Creation"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.4cH37sbUYkEaBzQS`] = ["Healing Circle", "Mass Cure Wounds"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.QVzdNF6DNXCpICzW`] = ["Bigby's Interposing Hand", "Bigby's Hand"];
 // Books v0.10.55 (R-B54, K77): the Magus is the Spellblade, its class and Kits renamed in place (same documents).
 RENAMED_FEATURES[`Compendium.${SYS}.classes.Item.LvKwCIHxnmqy9ycn`] = ["Magus", "Spellblade"];
 // Books v0.10.56 to v0.10.58 (R-B59 to R-B64): kits renamed for their style ("Gladiator, The Pit-Forged" is
@@ -1588,6 +1619,16 @@ export async function runMigration({ force = false, legacy = null } = {}) {
       for (const i of game.items ?? []) if (GONE_0195.has(sourceOf(i))) (notes.gone ??= []).push(`Items directory: ${GONE_0195.get(sourceOf(i))}`);
     } catch (err) {
       console.warn("Arneyan | HB 0.10.95 step", err);
+    }
+  }
+  // HB 0.10.112 to 0.10.114: name the copies of spells folded into another (Obscuring Mist into Fog Cloud).
+  if (due && newerThan(SPELLS_0214, from) && !newerThan(SPELLS_0214, version)) {
+    try {
+      const holders = [...game.actors, ...[...(game.scenes ?? [])].flatMap(s => [...(s.tokens ?? [])].filter(t => !t.actorLink && t.actor).map(t => t.actor))];
+      for (const actor of holders) for (const i of actor.items ?? []) if (GONE_0214.has(sourceOf(i))) (notes.gone ??= []).push(`${actor.isToken ? `${actor.name} (token)` : actor.name}: ${GONE_0214.get(sourceOf(i))}`);
+      for (const i of game.items ?? []) if (GONE_0214.has(sourceOf(i))) (notes.gone ??= []).push(`Items directory: ${GONE_0214.get(sourceOf(i))}`);
+    } catch (err) {
+      console.warn("Arneyan | HB 0.10.114 step", err);
     }
   }
   if (due) await game.settings.set(SYS, "migratedTo", version);

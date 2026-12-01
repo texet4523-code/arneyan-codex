@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-domino-mask.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> <strong>Advantage</strong> on saves against illusions and on checks to see through disguises. Once a round, when you see or touch something you suspect is an illusion, you can make the save to see through it without using your action.</li><li>6th level: you sense the location and movement of <strong>Invisible</strong> creatures and objects within <strong>30ft</strong>, with no check.</li><li>15th level: you also sense their shape and size.</li><li>20th level: you permanently see all things as the True Seeing spell.</li><li><strong>Disguise (Charisma):</strong> as the Assassin's Disguise, and you may roll Intelligence instead of Charisma when the disguise is made with illusion. You always have Change Self prepared; it doesn't count against your prepared spells.<ul><li>10th level: change your appearance at will, as the Change Self spell. Once per day the change also fools touch, smell and True Seeing until you end it</li></ul></li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> <strong>Advantage</strong> on saves against illusions and on checks to see through disguises. Once a round, when you see or touch something you suspect is an illusion, you can make the save to see through it without using your action.</li><li>6th level: you sense the location and movement of <strong>Invisible</strong> creatures and objects within <strong>30ft</strong>, with no check.</li><li>15th level: you also sense their shape and size.</li><li>20th level: you permanently see all things as the True Seeing spell.</li><li><strong>Disguise (Charisma):</strong> as the Assassin's Disguise, and you may roll Intelligence instead of Charisma when the disguise is made with illusion. You always have Disguise Self prepared; it doesn't count against your prepared spells.<ul><li>10th level: change your appearance at will, as the Disguise Self spell. Once per day the change also fools touch, smell and True Seeing until you end it</li></ul></li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -25,7 +25,7 @@
   "className": "Illusionist",
   "grantSpells": [
    {
-    "name": "Change Self",
+    "name": "Disguise Self",
     "level": 1
    }
   ],
@@ -58,7 +58,7 @@
     "spendAny": false
    },
    {
-    "name": "Change Self",
+    "name": "Disguise Self",
     "kind": "note",
     "formula": "",
     "damageType": "",

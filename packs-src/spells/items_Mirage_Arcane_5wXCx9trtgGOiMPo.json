@@ -1,0 +1,52 @@
+{
+ "_id": "5wXCx9trtgGOiMPo",
+ "_key": "!items!5wXCx9trtgGOiMPo",
+ "name": "Mirage Arcane",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-domino-mask.svg",
+ "system": {
+  "description": "<p><strong>One hex</strong> (<strong>6 miles</strong> across) you can see or are standing in; <strong>1 day per level</strong>.</p><ul><li>The hex's terrain looks, sounds, smells and feels like other terrain you choose: a forest becomes grassland, a road a bog, a lake a meadow, a pass a sheer cliff.</li><li>You can add or hide structures (a village, a tower, a bridge), but not creatures; creatures in it look as they are.</li><li>It feels real, so open ground can become difficult terrain or the reverse, and travellers lose pace or get lost as if the terrain were real.</li><li>It can't hold weight: an illusory bridge or floor over a drop gives way.</li><li>A creature that studies part of it closely (an action) makes a <strong>Will save</strong> to see through that part; Detect Illusion and True Seeing show it for what it is.</li><li>Seeing through it doesn't end it for anyone else.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Illusionist</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/mirage-arcane"
+  },
+  "level": 7,
+  "className": "Illusionist",
+  "classes": [
+   "Illusionist"
+  ],
+  "school": "Illusion",
+  "castingTime": "1 action",
+  "range": "",
+  "duration": "",
+  "area": "",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "will",
+  "saveEffect": "Sees through the part it studied",
+  "damage": "",
+  "damageType": "",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "Omw1ZY3EWjgKvwBc",
+ "sort": 363,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

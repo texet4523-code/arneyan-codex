@@ -290,7 +290,7 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
    "system": {
-    "description": "<p><strong>Range 60ft</strong>; 20ft-radius sphere fixed on a point or object, for <strong>1 round per level</strong>. Nonmagical light is extinguished and magical light of spell level 2 or lower is suppressed; no creature can see inside, darkvision included. Cast reversed (Light), it sheds bright light in 20ft radius for the same duration and dispels Darkness of equal or lower level.</p><p class=\"arn-note\"><strong>Reversible:</strong> may be cast as its opposite with the same slot.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Wizard, Illusionist, Bard, Sorcerer, Spellblade, Warlock</p>",
+    "description": "<p><strong>Range 60ft</strong>; 20ft-radius sphere fixed on a point or object, for <strong>1 minute per level</strong>. Nonmagical light is extinguished and magical light of spell level 2 or lower is suppressed; no creature can see inside, darkvision included.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Wizard, Illusionist, Bard, Sorcerer, Spellblade, Warlock</p>",
     "source": {
      "book": "phb",
      "page": 0,
@@ -320,7 +320,7 @@
     "saveEffect": "",
     "damage": "",
     "damageType": "",
-    "reversible": true,
+    "reversible": false,
     "costly": false,
     "template": {
      "type": "circle",
@@ -329,7 +329,7 @@
      "attached": false,
      "fromSelf": false,
      "lingering": true,
-     "rounds": "1*@cl",
+     "rounds": "10*@cl",
      "sizeFormula": ""
     }
    },
@@ -355,7 +355,7 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
    "system": {
-    "description": "<p><strong>Range 10ft</strong>. Raises skeletons or zombies from bones or corpses; total HD raised = your level, each with the HD it had in life (maximum 6 HD each). They obey your spoken commands within 60ft and stay active for <strong>1 hour per level</strong>, then fall inert; you control at most 2 × your level in HD at once (oldest go inert first). A Necromancer's raised undead use Undead Mastery and Soul Tax instead; any other caster uses this paragraph. Cast reversed (Rest the <strong>Dead</strong>): Range 30ft; one undead of Level up to your level is destroyed; <strong>Will negates</strong>. Material: a black onyx worth <strong>25 sp</strong> per HD of each undead raised, consumed.</p><p class=\"arn-note\"><strong>Reversible:</strong> may be cast as its opposite with the same slot.</p><p class=\"arn-note\"><strong>Costly component:</strong> see Rare Spell Components in the Shopkeeper's Catalogue.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Cleric, Necromancer, Witch</p>",
+    "description": "<p><strong>Range 10ft</strong>. Raises skeletons or zombies from bones or corpses; total HD raised = your level, each with the HD it had in life (maximum 6 HD each). They obey your spoken commands within 60ft and stay active for <strong>1 hour per level</strong>, then fall inert; you control at most 2 × your level in HD at once (oldest go inert first). A Necromancer's raised undead use Undead Mastery and Soul Tax instead; any other caster uses this paragraph. Cast reversed (Rest the <strong>Dead</strong>): Range 30ft; one undead of Level up to your level (Level 6 at most) is destroyed; <strong>Will negates</strong>. Material: a black onyx worth <strong>25 sp</strong> per HD of each undead raised, consumed.</p><p class=\"arn-note\"><strong>Reversible:</strong> may be cast as its opposite with the same slot.</p><p class=\"arn-note\"><strong>Costly component:</strong> see Rare Spell Components in the Shopkeeper's Catalogue.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Cleric, Necromancer, Witch</p>",
     "source": {
      "book": "phb",
      "page": 0,

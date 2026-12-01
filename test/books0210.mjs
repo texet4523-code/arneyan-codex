@@ -15,7 +15,7 @@ const AM = await import("../arneyan/module/data/actor-models.mjs");
 const P = await import("../arneyan/module/progression.mjs");
 
 // Renamed spells: same id, the new name; the old name still finds them; world copies are renamed.
-assert.equal(Object.keys(R.renames).length, 19);
+assert.equal(Object.keys(R.renames).length, 42);   // 19, then 23 more in HB v0.10.114
 for (const [now, was] of Object.entries(R.renames)) {
   const s = sp(now);
   assert.ok(s, now);
@@ -40,21 +40,21 @@ assert.equal(sp("Greater Phantasmal Force").system.level, 5);
 assert.equal(sp("Dispel Illusion").system.level, 2);
 assert.equal(sp("Dispel Magic").system.level, 4);
 assert.equal(sp("Feeblemind").system.level, 7);
-for (const n of ["Slow", "Wraithform", "Reverse Gravity", "Sunburst", "Astral Projection"]) assert.ok(!sp(n).system.classes.includes("Illusionist"), n);
+for (const n of ["Slow", "Gaseous Form", "Reverse Gravity", "Sunburst", "Astral Projection"]) assert.ok(!sp(n).system.classes.includes("Illusionist"), n);
 assert.ok(sp("Sleep").system.classes.includes("Illusionist"));
 assert.deepEqual(sp("Vision").system.classes, ["Wizard", "Cleric"]);
 
 // The Illusionist: spells its features keep prepared.
 const feats = pack("class-features");
 const grant = n => feats.find(f => f.name === n && f.system.className === "Illusionist")?.system.grantSpells;
-assert.deepEqual(grant("Eye for the False"), [{ name: "Change Self", level: 1 }]);
+assert.deepEqual(grant("Eye for the False"), [{ name: "Disguise Self", level: 1 }]);
 assert.deepEqual(grant("Half-Real"), [{ name: "Shadow Monsters", level: 15 }]);
 assert.deepEqual(grant("Spell Use"), [{ name: "Shadow Magic", level: 9 }]);
 {
-  // syncGrantedSpells on a 9th-level Illusionist: Change Self and Shadow Magic, not Shadow Monsters; an old copy marked prepared.
+  // syncGrantedSpells on a 9th-level Illusionist: Disguise Self and Shadow Magic, not Shadow Monsters; an old copy marked prepared.
   const src = { "U.eye": { system: { grantSpells: grant("Eye for the False") } }, "U.use": { system: { grantSpells: grant("Spell Use") } }, "U.half": { system: { grantSpells: grant("Half-Real") } } };
   globalThis.fromUuid = async u => src[u] ?? null;
-  const docs = Object.fromEntries(["Change Self", "Shadow Magic", "Shadow Monsters"].map(n => [n, sp(n)]));
+  const docs = Object.fromEntries(["Disguise Self", "Shadow Magic", "Shadow Monsters"].map(n => [n, sp(n)]));
   game.packs = { get: () => ({ getIndex: async () => Object.values(docs).map(d => ({ _id: d._id, name: d.name })), getDocument: async id => { const d = Object.values(docs).find(x => x._id === id); return { uuid: `Compendium.arneyan.spells.Item.${id}`, toObject: () => structuredClone(d) }; } }) };
   const flagged = (id, source) => ({ id, type: "ability", name: id, system: {}, flags: { arneyan: { grantedBy: "c1", source } }, getFlag: function (_, k) { return this.flags.arneyan[k]; } });
   const items = [flagged("eye", "U.eye"), flagged("use", "U.use"), flagged("half", "U.half")];
@@ -63,7 +63,7 @@ assert.deepEqual(grant("Spell Use"), [{ name: "Shadow Magic", level: 9 }]);
   items.find = Array.prototype.find; items.filter = Array.prototype.filter;
   const cls = { id: "c1", name: "Illusionist", system: { levels: 9 } };
   await P.syncGrantedSpells(actor, cls);
-  assert.deepEqual(created.map(c => [c.name, c.system.prepared, c.flags.arneyan.grantedSpell, c.system.className]), [["Change Self", true, "c1", "Illusionist"], ["Shadow Magic", true, "c1", "Illusionist"]]);
+  assert.deepEqual(created.map(c => [c.name, c.system.prepared, c.flags.arneyan.grantedSpell, c.system.className]), [["Disguise Self", true, "c1", "Illusionist"], ["Shadow Magic", true, "c1", "Illusionist"]]);
   delete game.packs; delete globalThis.fromUuid;
 }
 

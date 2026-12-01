@@ -21,14 +21,14 @@ export const TOUCH_ATTACK = new Set([
   "Flense", "Doom Mark",
   // Reversible: the touch attack is for the reversed form (or, for the cures, an undead).
   "Cure Light Wounds", "Cure Serious Wounds", "Cure Critical Wounds", "Heal", "Remove Curse", "Remove Disease",
-  "Remove Blindness or Deafness", "Enhance Attribute", "Restoration"
+  "Remove Blindness/Deafness", "Enhance Attribute", "Restoration"
 ]);
 
 /** Spells whose touch heals an ally and harms (or, reversed, wounds) on a hit. */
 export const CURES = new Set(["Cure Light Wounds", "Cure Serious Wounds", "Cure Critical Wounds"]);
 
 /** Spells whose touch attack is only for the reversed form (an ally gets the spell as normal). */
-export const REVERSED_ONLY = new Set(["Heal", "Remove Curse", "Remove Disease", "Remove Blindness or Deafness", "Enhance Attribute", "Restoration"]);
+export const REVERSED_ONLY = new Set(["Heal", "Remove Curse", "Remove Disease", "Remove Blindness/Deafness", "Enhance Attribute", "Restoration"]);
 
 /** A creature hit by one of these then makes a save as well: Polymorph and Plane Shift (HB v0.10.74, Will negates, an
  * unwilling creature), Ghoul Touch (Fortitude negates) and Contagion (the disease's own save against your spell DC). */
@@ -57,7 +57,7 @@ export function touchLabel(item) {
   if (CURES.has(n)) return "Touch attack: an undead, or cast reversed";
   if (REVERSED_ONLY.has(n)) return "Touch attack (cast reversed)";
   if (n === "Polymorph" || n === "Plane Shift") return "Touch attack (an unwilling creature)";
-  if (RANGED_TOUCH.has(n)) return "Ranged touch attack";
+  if (RANGED_TOUCH.has(n)) return "Spell attack";   // HB v0.10.114 calls it a spell attack (a touch attack roll at range)
   return "Touch attack";
 }
 

@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
  "system": {
-  "description": "<p><strong>Range 60ft</strong>; a wall <strong>30ft</strong> long and <strong>20ft</strong> high of living flesh; <strong>1 minute</strong>.</p><ul><li>Each <strong>5ft</strong> section has AC 10 and <strong>40 HP</strong>, and healing restores it.</li><li>Choose one: <strong>Mouths:</strong> bite each creature that ends its turn next to it, using your spell attack, for <strong>2d6</strong>; <strong>Eyes:</strong> you see through it; <strong>Arms:</strong> each creature that ends its turn next to it makes a <strong>Reflex save</strong> or is grabbed.</li></ul><p class=\"arn-note\">Mouths only: a bite on each creature that ends its turn next to the wall, using your spell attack.</p><p class=\"arn-note\"><strong>Classes:</strong> Druid, Warlock, Necromancer, Witch</p>",
+  "description": "<p><strong>Range 60ft</strong>; a wall <strong>30ft</strong> long and <strong>20ft</strong> high of living flesh; <strong>1 minute</strong>.</p><ul><li>Each <strong>5ft</strong> section has AC 10 and <strong>40 HP</strong>, and healing restores it.</li><li>Choose one: <strong>Mouths:</strong> bite each creature that ends its turn next to it, using your spell attack, for <strong>2d6</strong>; <strong>Eyes:</strong> you see through it; <strong>Arms:</strong> each creature that ends its turn next to it makes a <strong>Reflex save</strong> or is <strong>Restrained</strong>.</li></ul><p class=\"arn-note\">Mouths only: a bite on each creature that ends its turn next to the wall, using your spell attack.</p><p class=\"arn-note\"><strong>Classes:</strong> Druid, Warlock, Necromancer, Witch</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -28,8 +28,8 @@
   "concentration": false,
   "ritual": false,
   "prepared": false,
-  "save": "",
-  "saveEffect": "",
+  "save": "ref",
+  "saveEffect": "Negates",
   "damage": "2d6",
   "damageType": "",
   "reversible": false,
@@ -47,7 +47,7 @@
  },
  "effects": [],
  "folder": "ou2DIMq26iUx90nk",
- "sort": 303,
+ "sort": 301,
  "ownership": {
   "default": 0
  },

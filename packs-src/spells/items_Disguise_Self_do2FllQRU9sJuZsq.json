@@ -1,7 +1,7 @@
 {
  "_id": "do2FllQRU9sJuZsq",
  "_key": "!items!do2FllQRU9sJuZsq",
- "name": "Change Self",
+ "name": "Disguise Self",
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-domino-mask.svg",
  "system": {
@@ -9,7 +9,7 @@
   "source": {
    "book": "phb",
    "page": 0,
-   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/change-self"
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/disguise-self"
   },
   "level": 1,
   "className": "",
@@ -47,7 +47,7 @@
  },
  "effects": [],
  "folder": "VsAUk70wD0mZrvI4",
- "sort": 42,
+ "sort": 51,
  "ownership": {
   "default": 0
  },

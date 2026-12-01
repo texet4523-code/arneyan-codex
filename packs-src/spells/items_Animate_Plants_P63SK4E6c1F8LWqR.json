@@ -1,7 +1,7 @@
 {
  "_id": "P63SK4E6c1F8LWqR",
  "_key": "!items!P63SK4E6c1F8LWqR",
- "name": "Command Plants",
+ "name": "Animate Plants",
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-oak-leaf.svg",
  "system": {
@@ -9,7 +9,7 @@
   "source": {
    "book": "phb",
    "page": 0,
-   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/command-plants"
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/animate-plants"
   },
   "level": 8,
   "className": "Druid",
@@ -55,7 +55,7 @@
  },
  "effects": [],
  "folder": "8Ed5D8Wy08SRs3fv",
- "sort": 388,
+ "sort": 383,
  "ownership": {
   "default": 0
  },

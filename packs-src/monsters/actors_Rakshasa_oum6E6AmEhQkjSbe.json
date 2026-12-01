@@ -267,7 +267,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-devil-mask.svg",
    "system": {
-    "description": "<p>Spell <strong>DC 20</strong>. At will: @UUID[Compendium.arneyan.spells.Item.PpAtDk4AIVhXWvjF]{Detect Thoughts}, @UUID[Compendium.arneyan.spells.Item.do2FllQRU9sJuZsq]{Change Self}, @UUID[Compendium.arneyan.spells.Item.AFRtgCyQ4YRadGrg]{Mage Hand}, @UUID[Compendium.arneyan.spells.Item.TpjKnDEP9HP4TDTM]{Silent Image}. <strong>3/day</strong> each: @UUID[Compendium.arneyan.spells.Item.5BabqoPlgFsjgySK]{Charm Person} (@Check[will|dc:20]{Will DC 20}), @UUID[Compendium.arneyan.spells.Item.xEH8tQjB58AOW3JT]{Detect Magic}, @UUID[Compendium.arneyan.spells.Item.46zEhtoX4b0YgM31]{Invisibility}, @UUID[Compendium.arneyan.spells.Item.BqnljtarRPIIaAdQ]{Major Image}, @UUID[Compendium.arneyan.spells.Item.oPVEvNFAtDMvupX1]{Suggestion} (@Check[will|dc:20]{Will DC 20}). <strong>1/day</strong> each: @UUID[Compendium.arneyan.spells.Item.sPNYzzVBNaySeweE]{Dominate Person} (@Check[will|dc:20]{Will DC 20}), @UUID[Compendium.arneyan.spells.Item.rBcnhLiT5w4NlZTl]{Fly}, @UUID[Compendium.arneyan.spells.Item.FNsHVVVbhe3VWRhc]{Plane Shift}, @UUID[Compendium.arneyan.spells.Item.VxbCRNTnzPCp7Aug]{True Seeing}.</p>",
+    "description": "<p>Spell <strong>DC 20</strong>. At will: @UUID[Compendium.arneyan.spells.Item.PpAtDk4AIVhXWvjF]{Detect Thoughts}, @UUID[Compendium.arneyan.spells.Item.do2FllQRU9sJuZsq]{Disguise Self}, @UUID[Compendium.arneyan.spells.Item.AFRtgCyQ4YRadGrg]{Mage Hand}, @UUID[Compendium.arneyan.spells.Item.TpjKnDEP9HP4TDTM]{Silent Image}. <strong>3/day</strong> each: @UUID[Compendium.arneyan.spells.Item.5BabqoPlgFsjgySK]{Charm Person} (@Check[will|dc:20]{Will DC 20}), @UUID[Compendium.arneyan.spells.Item.xEH8tQjB58AOW3JT]{Detect Magic}, @UUID[Compendium.arneyan.spells.Item.46zEhtoX4b0YgM31]{Invisibility}, @UUID[Compendium.arneyan.spells.Item.BqnljtarRPIIaAdQ]{Major Image}, @UUID[Compendium.arneyan.spells.Item.oPVEvNFAtDMvupX1]{Suggestion} (@Check[will|dc:20]{Will DC 20}). <strong>1/day</strong> each: @UUID[Compendium.arneyan.spells.Item.sPNYzzVBNaySeweE]{Dominate Person} (@Check[will|dc:20]{Will DC 20}), @UUID[Compendium.arneyan.spells.Item.rBcnhLiT5w4NlZTl]{Fly}, @UUID[Compendium.arneyan.spells.Item.FNsHVVVbhe3VWRhc]{Plane Shift}, @UUID[Compendium.arneyan.spells.Item.VxbCRNTnzPCp7Aug]{True Seeing}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -364,7 +364,7 @@
    "folder": null
   },
   {
-   "name": "Change Self (at will)",
+   "name": "Disguise Self (at will)",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-domino-mask.svg",
    "system": {
@@ -372,7 +372,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/change-self"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/disguise-self"
     },
     "level": 1,
     "className": "",
@@ -417,8 +417,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.do2FllQRU9sJuZsq"
    },
-   "_id": "KKDi8Jmm4EjRqCC1",
-   "_key": "!actors.items!oum6E6AmEhQkjSbe.KKDi8Jmm4EjRqCC1",
+   "_id": "Y2e5cQUhRcEwAPHA",
+   "_key": "!actors.items!oum6E6AmEhQkjSbe.Y2e5cQUhRcEwAPHA",
    "sort": 700,
    "ownership": {
     "default": 0
@@ -491,16 +491,17 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-domino-mask.svg",
    "system": {
-    "description": "<p><strong>Range 60ft</strong>; <strong>15ft cube</strong>; <strong>1 minute</strong>. Create a visual illusion of an object or creature that makes no sound, smell or heat and cannot harm. See Illusions and disbelief.</p><p class=\"arn-note\"><strong>Classes:</strong> Illusionist</p>",
+    "description": "<p><strong>Range 60ft</strong>; <strong>15ft cube</strong>; <strong>1 minute</strong>. Create a visual illusion of an object or creature that makes no sound, smell or heat and cannot harm. See Illusions and disbelief.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Bard</p>",
     "source": {
      "book": "phb",
      "page": 0,
      "url": "https://arneyan-wiki.pages.dev/#/rules/spells/silent-image"
     },
     "level": 1,
-    "className": "Illusionist",
+    "className": "",
     "classes": [
-     "Illusionist"
+     "Wizard",
+     "Bard"
     ],
     "school": "Illusion",
     "castingTime": "1 action",
@@ -625,7 +626,7 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-third-eye.svg",
    "system": {
-    "description": "<p><strong>Self</strong>; <strong>60ft cone</strong>; <strong>1 round per level</strong>.</p><ul><li>You see which creatures and objects in the cone carry magic, and the school of the strongest aura.</li><li>Blocked by <strong>1ft</strong> of stone, 1 inch of metal or <strong>3ft</strong> of wood.</li><li><strong>Higher levels:</strong> 5th: you learn the spell level of the strongest aura. 11th: you know which <strong>5ft</strong> square it comes from. 17th: you learn every aura's school and level.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Cleric, Warlock, Sorcerer, Bard, Paladin, Spellblade, Necromancer, Witch</p>",
+    "description": "<p><strong>Self</strong>; <strong>60ft cone</strong>; <strong>1 minute</strong>.</p><ul><li>You see which creatures and objects in the cone carry magic, and the school of the strongest aura.</li><li>Blocked by <strong>1ft</strong> of stone, 1 inch of metal or <strong>3ft</strong> of wood.</li><li><strong>Higher levels:</strong> 5th: you learn the spell level of the strongest aura. 11th: you know which <strong>5ft</strong> square it comes from. 17th: you learn every aura's school and level.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Cleric, Warlock, Sorcerer, Bard, Paladin, Spellblade, Necromancer, Witch</p>",
     "source": {
      "book": "phb",
      "page": 0,
@@ -667,7 +668,7 @@
      "attached": false,
      "fromSelf": true,
      "lingering": true,
-     "rounds": "1*@cl",
+     "rounds": "10",
      "sizeFormula": ""
     }
    },

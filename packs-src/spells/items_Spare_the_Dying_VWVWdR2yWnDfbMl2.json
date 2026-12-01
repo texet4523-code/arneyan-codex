@@ -1,7 +1,7 @@
 {
  "_id": "VWVWdR2yWnDfbMl2",
  "_key": "!items!VWVWdR2yWnDfbMl2",
- "name": "First Aid",
+ "name": "Spare the Dying",
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
  "system": {
@@ -9,7 +9,7 @@
   "source": {
    "book": "phb",
    "page": 0,
-   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/first-aid"
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/spare-the-dying"
   },
   "level": 0,
   "className": "",
@@ -48,7 +48,7 @@
  },
  "effects": [],
  "folder": "dTT7k26x8ayyUTNM",
- "sort": 12,
+ "sort": 27,
  "ownership": {
   "default": 0
  },

@@ -1,5 +1,5 @@
 {
- "_note": "Spells the books renamed (new name -> old name): the compendium keeps the old id (build_spells.py), world copies are renamed (migrate.mjs RENAMED_FEATURES), and the old name still finds the spell (wands, monsters, spellByName). HB 0.10.110 (R-S56): R131's wizards' names, Major Image, the Greater spells.",
+ "_note": "Spells the books renamed (new name -> old name): the compendium keeps the old id (build_spells.py), world copies are renamed (migrate.mjs RENAMED_FEATURES), and the old name still finds the spell (wands, monsters, spellByName). HB 0.10.110 (R-S56): R131's wizards' names, Major Image, the Greater spells. HB 0.10.112 to 0.10.114 (R-S58, R-S59): Fable's spell pass and the 5e names; 'merged': spells folded into another, whose old name finds it (their world copies are listed in the update, not deleted).",
  "renames": {
   "Jorhim's Magic Missile": "Magic Missile",
   "Talithaln's Arcane Eye": "Arcane Eye",
@@ -19,7 +19,30 @@
   "Atreus's Time Stop": "Time Stop",
   "Major Image": "Spectral Force",
   "Greater Invisibility": "Improved Invisibility",
-  "Greater Phantasmal Force": "Improved Phantasmal Force"
+  "Greater Phantasmal Force": "Improved Phantasmal Force",
+  "Find Familiar": "Summon Familiar",
+  "Wind Wall": "Wall of Wind",
+  "Permanent Illusion": "Permanent Image",
+  "Magic Stone": "Magic Stones",
+  "Detect Lie": "Discern Lies",
+  "Animate Plants": "Command Plants",
+  "Greater Dream": "Dreaming",
+  "Remove Blindness/Deafness": "Remove Blindness or Deafness",
+  "Rary's Mnemonic Enhancer": "Mnemonic Enhancer",
+  "Rary's Telepathic Bond": "Telepathic Bond",
+  "Mordenkainen's Disjunction": "Disjunction",
+  "Modify Memory": "Rewrite Memory",
+  "Protection from Energy": "Protection from Elements",
+  "Spare the Dying": "First Aid",
+  "Clairvoyance": "Clairaudience/Clairvoyance",
+  "Disguise Self": "Change Self",
+  "Enlarge/Reduce": "Enlarge",
+  "Flame Arrows": "Flame Arrow",
+  "Antipathy/Sympathy": "Antipathy",
+  "Antimagic Field": "Anti-Magic Shell",
+  "Creation": "Major Creation",
+  "Mass Cure Wounds": "Healing Circle",
+  "Bigby's Hand": "Bigby's Interposing Hand"
  },
  "ids": {
   "Jorhim's Magic Missile": "AQrHYMRn6oDA17KZ",
@@ -40,6 +63,43 @@
   "Atreus's Time Stop": "iUWzlYMevPeoGOU9",
   "Major Image": "BqnljtarRPIIaAdQ",
   "Greater Invisibility": "WYEqhPNiYURpK2iR",
-  "Greater Phantasmal Force": "EuxBJLZa7X31h7rz"
+  "Greater Phantasmal Force": "EuxBJLZa7X31h7rz",
+  "Find Familiar": "IEltIjSpKzAX1mmV",
+  "Wind Wall": "xO0a5ncl8m3FZUAQ",
+  "Permanent Illusion": "mCAoJa6jUZH1YDB1",
+  "Magic Stone": "RWHXptVyleQ5mGan",
+  "Detect Lie": "FfBp4kAbfysequoE",
+  "Animate Plants": "P63SK4E6c1F8LWqR",
+  "Greater Dream": "iHgo1M034afBfBnO",
+  "Remove Blindness/Deafness": "PjD8kUhW711tqkw0",
+  "Rary's Mnemonic Enhancer": "5T8WoNldYvJWq5u8",
+  "Rary's Telepathic Bond": "598BLm2IlRGoaJub",
+  "Mordenkainen's Disjunction": "dFeCq1a2PEj4JorY",
+  "Modify Memory": "LzVuYzLSBtwgRUfe",
+  "Protection from Energy": "fY7H9EPpM6fiNS3R",
+  "Spare the Dying": "VWVWdR2yWnDfbMl2",
+  "Clairvoyance": "suPeAK50yuKj2lug",
+  "Disguise Self": "do2FllQRU9sJuZsq",
+  "Enlarge/Reduce": "cQXELZRRfPKJO9p3",
+  "Flame Arrows": "KpltA0NrjCWDXuAy",
+  "Antipathy/Sympathy": "tBnRcggMBTUWyqna",
+  "Antimagic Field": "5dmy5MBWIGjglbd1",
+  "Creation": "M8lAYJXCbrDNutZo",
+  "Mass Cure Wounds": "4cH37sbUYkEaBzQS",
+  "Bigby's Hand": "QVzdNF6DNXCpICzW"
+ },
+ "merged": {
+  "Obscuring Mist": "Fog Cloud",
+  "Wraithform": "Gaseous Form",
+  "Detect Neutrality": "Detect Alignment",
+  "Bigby's Clenched Fist": "Bigby's Hand",
+  "Bigby's Crushing Hand": "Bigby's Hand"
+ },
+ "mergedIds": {
+  "Obscuring Mist": "ZFhwUhijKSXifKDv",
+  "Wraithform": "XrmsybBWPBZqdXgI",
+  "Detect Neutrality": "jJVzFOCcwnam91Vg",
+  "Bigby's Clenched Fist": "KPQcsntSmUxX7swM",
+  "Bigby's Crushing Hand": "iNAM5iNqmZOQBlWw"
  }
 }

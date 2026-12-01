@@ -188,7 +188,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-angel-wings.svg",
    "system": {
-    "description": "<p>Spell <strong>DC 19</strong>. At will: @UUID[Compendium.arneyan.spells.Item.efUc4YO3W4HAvYZN]{Gaseous Form}, @UUID[Compendium.arneyan.spells.Item.EuxBJLZa7X31h7rz]{Greater Phantasmal Force}, @UUID[Compendium.arneyan.spells.Item.xO0a5ncl8m3FZUAQ]{Wall of Wind}. <strong>1/day</strong> each: @UUID[Compendium.arneyan.spells.Item.9N0fC3WlZZ5yN2Jd]{Create Food and Water}, @UUID[Compendium.arneyan.spells.Item.FNsHVVVbhe3VWRhc]{Plane Shift}, @UUID[Compendium.arneyan.spells.Item.SC9XbAERdQ6hWMjC]{Control Weather}.</p>",
+    "description": "<p>Spell <strong>DC 19</strong>. At will: @UUID[Compendium.arneyan.spells.Item.efUc4YO3W4HAvYZN]{Gaseous Form}, @UUID[Compendium.arneyan.spells.Item.EuxBJLZa7X31h7rz]{Greater Phantasmal Force}, @UUID[Compendium.arneyan.spells.Item.xO0a5ncl8m3FZUAQ]{Wind Wall}. <strong>1/day</strong> each: @UUID[Compendium.arneyan.spells.Item.9N0fC3WlZZ5yN2Jd]{Create Food and Water}, @UUID[Compendium.arneyan.spells.Item.FNsHVVVbhe3VWRhc]{Plane Shift}, @UUID[Compendium.arneyan.spells.Item.SC9XbAERdQ6hWMjC]{Control Weather}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -363,7 +363,7 @@
    "folder": null
   },
   {
-   "name": "Wall of Wind (at will)",
+   "name": "Wind Wall (at will)",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-oak-leaf.svg",
    "system": {
@@ -371,7 +371,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/wall-of-wind"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/wind-wall"
     },
     "level": 3,
     "className": "Druid",
@@ -413,8 +413,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.xO0a5ncl8m3FZUAQ"
    },
-   "_id": "loYt6J2VSJ4ip8Lc",
-   "_key": "!actors.items!EzyLSJogfTmz0KJi.loYt6J2VSJ4ip8Lc",
+   "_id": "fL0l8zB86TjHhxVj",
+   "_key": "!actors.items!EzyLSJogfTmz0KJi.fL0l8zB86TjHhxVj",
    "sort": 600,
    "ownership": {
     "default": 0

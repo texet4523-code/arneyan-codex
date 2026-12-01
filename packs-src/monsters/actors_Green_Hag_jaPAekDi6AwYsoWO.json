@@ -399,16 +399,17 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-domino-mask.svg",
    "system": {
-    "description": "<p><strong>Range 60ft</strong>; <strong>15ft cube</strong>; <strong>1 minute</strong>. Create a visual illusion of an object or creature that makes no sound, smell or heat and cannot harm. See Illusions and disbelief.</p><p class=\"arn-note\"><strong>Classes:</strong> Illusionist</p>",
+    "description": "<p><strong>Range 60ft</strong>; <strong>15ft cube</strong>; <strong>1 minute</strong>. Create a visual illusion of an object or creature that makes no sound, smell or heat and cannot harm. See Illusions and disbelief.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Bard</p>",
     "source": {
      "book": "phb",
      "page": 0,
      "url": "https://arneyan-wiki.pages.dev/#/rules/spells/silent-image"
     },
     "level": 1,
-    "className": "Illusionist",
+    "className": "",
     "classes": [
-     "Illusionist"
+     "Wizard",
+     "Bard"
     ],
     "school": "Illusion",
     "castingTime": "1 action",

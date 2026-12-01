@@ -69,7 +69,7 @@ export const SUMMON_SPELLS = {
 };
 
 /** Spell-made attackers with no creature to place (Spellcasting in Arneyan): casting one still ends the last summon. */
-export const ATTACKER_SPELLS = ["Spiritual Weapon", "Mordenkainen's Sword", "Mordenkainen's Faithful Hound", "Bigby's Clenched Fist", "Bigby's Crushing Hand", "Bigby's Interposing Hand", "Shadow Monsters", "Changestaff"];
+export const ATTACKER_SPELLS = ["Spiritual Weapon", "Mordenkainen's Sword", "Mordenkainen's Faithful Hound", "Bigby's Hand", "Shadow Monsters", "Changestaff"];
 
 /**
  * The Warlock's patron paths (Book III, Shared Summons, HB v0.10.103; built into pact-data.mjs): each path's patrons

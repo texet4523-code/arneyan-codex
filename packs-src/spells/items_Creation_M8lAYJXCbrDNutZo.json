@@ -1,7 +1,7 @@
 {
  "_id": "M8lAYJXCbrDNutZo",
  "_key": "!items!M8lAYJXCbrDNutZo",
- "name": "Major Creation",
+ "name": "Creation",
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-magic-portal.svg",
  "system": {
@@ -9,7 +9,7 @@
   "source": {
    "book": "phb",
    "page": 0,
-   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/major-creation"
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/creation"
   },
   "level": 5,
   "className": "Illusionist",
@@ -44,7 +44,7 @@
  },
  "effects": [],
  "folder": "ou2DIMq26iUx90nk",
- "sort": 285,
+ "sort": 268,
  "ownership": {
   "default": 0
  },

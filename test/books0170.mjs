@@ -105,7 +105,7 @@ console.log("books0170: ok");
   const mc = load("kk-rules", d => d.name === "Chapter 4: Mass Combat");
   assert.equal(mc._id, "AcyYlNZhkhU798yV", "the Mass Combat journal keeps the Warfare journal's id");
   assert.ok(!load("kk-rules", d => d.name === "Chapter 4: Warfare"));
-  assert.equal(fsx.readdirSync(root + "spells").filter(f => f.startsWith("items_Clairaudience")).length, 1, "one Clairaudience/Clairvoyance");
+  assert.equal(fsx.readdirSync(root + "spells").filter(f => f.startsWith("items_Clairvoyance")).length, 1, "one Clairvoyance (was Clairaudience/Clairvoyance)");
   const kn = load("classes", d => d.name === "Knight").system.features;
   assert.equal(kn.find(f => f.name === "Challenge").level, 1); assert.equal(kn.find(f => f.name === "Expert in Arms").level, 2);   // HB v0.10.86: always on, no Command
   // Review fixes: the Knight's Command button, the Monk's Parrying Stance, the two capped spells.

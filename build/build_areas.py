@@ -36,7 +36,8 @@ def area_of(text):
     self_ = bool(re.match(r"\s*self\b", head, re.I))
     # Follows the caster (an aura) when it says so, or is a circle around them, unless it says it stays put
     # (Obscuring Mist: "It does not move with you": placed where the caster stands, with Remove area).
-    stays = bool(re.search(r"does not move with you|doesn't move with you|stays where", t, re.I))
+    # Fog Cloud (HB v0.10.114): placed at range, "or centred on you, in which case it moves with you": placed by default.
+    stays = bool(re.search(r"does not move with you|doesn't move with you|stays where|\(or centred on you", t, re.I))
     out["attached"] = not stays and (bool(re.search(r"moves with you", head, re.I)) or (self_ and out["type"] == "circle" and bool(re.search(r"around you|centred on you|centered on you", head, re.I))))
     out["fromSelf"] = self_ or out["type"] == "cone"  # a cone always spreads from the caster
     out["lingering"] = bool(re.search(r"\b\d+\s*(?:round|minute|hour|turn)s?\b|round per level|minute per level|minutes per level|hours? per level|rounds per level|concentration", head, re.I))
@@ -60,7 +61,7 @@ def rounds_of(head):
 
 # Spells whose "radius" or "cube" is a light, an object or a wall, not an area to place.
 NOT_AREAS = {"Daylight", "Produce Flame", "Secret Page", "Wall of Iron", "Detect Poison", "Polymorph Any Object",
-             "Zylan's Sequester", "Stone Tell", "Antipathy"}
+             "Zylan's Sequester", "Stone Tell", "Antipathy/Sympathy"}
 
 # Spells whose duration is on the creatures, not the area: the area is cleared like an instant one.
 ON_CREATURES = {"Fear (Mass)"}
@@ -92,12 +93,12 @@ FLAGS = {
     "Spike Stones": {"lingering": True, "rounds": "600*@cl"},            # "for 1 hour per level"
     "Sleet Storm": {"lingering": True, "rounds": "1*@cl"},               # "covers the area for 1 round per level"
     "Hallucinatory Terrain": {"lingering": True, "rounds": "600*@cl"},   # "for 1 hour per level"
-    "Permanent Image": {"lingering": True, "rounds": ""},                # "lasts until dispelled"
+    "Permanent Illusion": {"lingering": True, "rounds": ""},                # "lasts until dispelled"
     "Plant Growth": {"lingering": True, "rounds": ""},                   # "until it is cleared or burned"
     "Prismatic Spray": {"lingering": False, "rounds": ""},               # instant; "1 minute" is the Indigo ray's Blinded
     "Wail of the Banshee": {"fromSelf": True},                           # "40ft radius around you"
     "Prayer": {"fromSelf": True},                                        # "40ft radius centred on you"
-    "Disjunction": {"fromSelf": True},                                   # "30ft-radius burst centred on you"
+    "Mordenkainen's Disjunction": {"fromSelf": True},                                   # "30ft-radius burst centred on you"
     "Leomund's Tiny Hut": {"fromSelf": True},                            # "a 10ft-radius dome centred on you, stationary"
 }
 

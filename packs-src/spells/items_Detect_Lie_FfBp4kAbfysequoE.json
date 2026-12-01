@@ -1,15 +1,15 @@
 {
  "_id": "FfBp4kAbfysequoE",
  "_key": "!items!FfBp4kAbfysequoE",
- "name": "Discern Lies",
+ "name": "Detect Lie",
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Range 30ft</strong>; one creature you can see.</p><ul><li>For up to <strong>1 round per level</strong> (concentration) you know whether each statement it makes is a deliberate lie; <strong>Will negates</strong>.</li><li>Cast reversed (Undetectable Lies): touched creature's statements cannot be detected as false by magic for <strong>1 hour per level</strong>, no save.</li></ul><p class=\"arn-note\"><strong>Reversible:</strong> may be cast as its opposite with the same slot.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric</p>",
+  "description": "<p><strong>Range 30ft</strong>; one creature you can see.</p><ul><li>For up to <strong>1 round per level</strong> (concentration) you know whether each statement it makes is a deliberate lie; <strong>Will negates</strong>.</li><li>Cast reversed (Undetectable Lie): touched creature's statements cannot be detected as false by magic for <strong>1 hour per level</strong>, no save.</li></ul><p class=\"arn-note\"><strong>Reversible:</strong> may be cast as its opposite with the same slot.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric</p>",
   "source": {
    "book": "phb",
    "page": 0,
-   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/discern-lies"
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/detect-lie"
   },
   "level": 4,
   "className": "Cleric",
@@ -44,7 +44,7 @@
  },
  "effects": [],
  "folder": "gmeeLA9Ry0Rv4bd0",
- "sort": 219,
+ "sort": 215,
  "ownership": {
   "default": 0
  },

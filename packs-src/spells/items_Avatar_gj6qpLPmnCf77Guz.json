@@ -3,7 +3,7 @@
  "_key": "!items!gj6qpLPmnCf77Guz",
  "name": "Avatar",
  "type": "spell",
- "img": "systems/arneyan/assets/icons/spell-transform.svg",
+ "img": "systems/arneyan/assets/icons/spell-holy-symbol.svg",
  "system": {
   "description": "<p><strong>Self</strong>; <strong>1 minute</strong>.</p><ul><li>You become a Huge avatar of your god: AC 22, 30 <strong>temporary HP</strong>, darkvision; <strong>Advantage</strong> on Strength checks; One attack in the shape of your god's favoured weapon, reach <strong>15ft</strong> (or <strong>120ft</strong> for a bow or a spear-thrower god), using your spell attack, <strong>6d8</strong> + your Wisdom modifier; Fly <strong>60ft</strong> for a god of sky, sun or storm; burrow <strong>30ft</strong> for a god of earth or the dead; swim <strong>60ft</strong> for a god of sea or river.</li><li>You can't cast spells in this form.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Cleric</p>",
   "source": {
@@ -16,7 +16,7 @@
   "classes": [
    "Cleric"
   ],
-  "school": "Transmutation",
+  "school": "Divine",
   "castingTime": "1 action",
   "range": "Self",
   "duration": "",
@@ -44,7 +44,7 @@
  },
  "effects": [],
  "folder": "DZhLUyqqvQ2IZkrt",
- "sort": 418,
+ "sort": 416,
  "ownership": {
   "default": 0
  },

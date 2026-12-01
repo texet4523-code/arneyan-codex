@@ -32,7 +32,7 @@ export const COMPANION_PRESETS = {
   witchFamiliar: { label: "Familiar (Witch)", kind: "familiar", feature: "Familiar", className: "Witch",
     suggest: ["Black Cat", "Raven", "Toad", "Moth", "Bat", "Owl", "Rat", "Weasel"],
     text: "1 HP per two Witch levels (minimum 1), AC 14; from 6th (Bonded Familiar) 1 HP per Witch level and AC 16. It acts on its own each round and can deliver a Hex or touch spell for you, as your action, if adjacent to the target. It understands you within 1 mile." },
-  wizardFamiliar: { label: "Familiar (Summon Familiar)", kind: "familiar", spell: "Summon Familiar",
+  wizardFamiliar: { label: "Familiar (Find Familiar)", kind: "familiar", spell: "Find Familiar",
     suggest: ["Bat", "Black Cat", "Owl", "Rat", "Raven", "Toad", "Weasel"],
     text: "Half your maximum HP. It acts on your turn; you can see through its eyes and speak to it within 1 mile while you concentrate. If it dies, you can summon another after 1 week." },
   rangerCompanion: { label: "Bonded Companion (Beast Master)", kind: "companion", feature: "Bonded Companion", beasts: true,

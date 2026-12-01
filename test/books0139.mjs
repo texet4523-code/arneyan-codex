@@ -6,7 +6,7 @@ const read = dir => fs.readdirSync(new URL(`../packs-src/${dir}/`, import.meta.u
   .map(f => JSON.parse(fs.readFileSync(new URL(`../packs-src/${dir}/${f}`, import.meta.url), "utf8")));
 const spells = read("spells");
 const school = n => spells.find(s => s.name === n)?.system.school;
-assert.deepEqual(["Prismatic Spray", "Lyarin's Prismatic Wall", "Major Creation", "Limited Wish"].map(school), ["Evocation", "Abjuration", "Conjuration", "Conjuration"]);
+assert.deepEqual(["Prismatic Spray", "Lyarin's Prismatic Wall", "Creation", "Limited Wish"].map(school), ["Evocation", "Abjuration", "Conjuration", "Conjuration"]);
 assert.equal(school("Sending"), "Evocation", "Sending stays Evocation");
 assert.ok(spells.find(s => s.name === "Limited Wish").system.classes.includes("Wizard"), "class lists unchanged");
 console.log("OK books v0.10.39");

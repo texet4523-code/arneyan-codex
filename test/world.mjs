@@ -33,7 +33,7 @@ assert.equal(T.spellDurationSeconds(spells.get("Summon Monster").system.descript
 assert.equal(T.spellDurationSeconds(spells.get("Sunbeam").system.description, 5), 30, "1 round per level");
 assert.equal(T.spellDurationSeconds(spells.get("Bless").system.description, 9), 60, "Bless: 1 minute");
 assert.equal(T.spellDurationSeconds(spells.get("Summon Animals").system.description, 7), 7 * 60, "1 minute per level");
-assert.equal(T.spellDurationSeconds(spells.get("Summon Familiar").system.description, 3), 0, "casting time and the week's wait are not durations");
+assert.equal(T.spellDurationSeconds(spells.get("Find Familiar").system.description, 3), 0, "casting time and the week's wait are not durations");
 assert.equal(T.spellDurationSeconds("Stunned for 1d4 rounds", 3), 0, "dice durations are rolled, not read");
 assert.equal(T.durationsInText("10 minutes per level")[0].seconds(4), 2400);
 assert.equal(T.durationsInText("for 1 day/level")[0].seconds(2), 2 * T.DAY);
@@ -189,7 +189,7 @@ assert.equal(C.constructWeapon("scout", 3).system.damage, "1d6");
 const pal = makeActor(CharacterData, "character", {}, [cls("Paladin", 4)]);
 assert.deepEqual(C.presetsFor(pal).map(p => p.key), ["other"], "no Divine Mount without the feature");
 assert.equal(C.presetsFor(pal, { all: true }).length, Object.keys(C.COMPANION_PRESETS).length);
-const wiz = makeActor(CharacterData, "character", {}, [cls("Wizard", 1), makeItem(IM.SpellData, "spell", "Summon Familiar", { level: 1 })]);
+const wiz = makeActor(CharacterData, "character", {}, [cls("Wizard", 1), makeItem(IM.SpellData, "spell", "Find Familiar", { level: 1 })]);
 assert.ok(C.presetsFor(wiz).some(p => p.key === "wizardFamiliar"));
 
 /* ---------------- Downtime ---------------- */

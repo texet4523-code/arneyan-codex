@@ -188,7 +188,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-goblin-head.svg",
    "system": {
-    "description": "<p>Spell <strong>DC 13</strong>. <strong>1/day</strong> each: @UUID[Compendium.arneyan.spells.Item.do2FllQRU9sJuZsq]{Change Self}, @UUID[Compendium.arneyan.spells.Item.ef6aRYPFOP3x8DjP]{Darkness}, @UUID[Compendium.arneyan.spells.Item.TpjKnDEP9HP4TDTM]{Silent Image}.</p>",
+    "description": "<p>Spell <strong>DC 13</strong>. <strong>1/day</strong> each: @UUID[Compendium.arneyan.spells.Item.do2FllQRU9sJuZsq]{Disguise Self}, @UUID[Compendium.arneyan.spells.Item.ef6aRYPFOP3x8DjP]{Darkness}, @UUID[Compendium.arneyan.spells.Item.TpjKnDEP9HP4TDTM]{Silent Image}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -221,7 +221,7 @@
    "folder": null
   },
   {
-   "name": "Change Self (1/day)",
+   "name": "Disguise Self (1/day)",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-domino-mask.svg",
    "system": {
@@ -229,7 +229,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/change-self"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/disguise-self"
     },
     "level": 1,
     "className": "",
@@ -274,8 +274,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.do2FllQRU9sJuZsq"
    },
-   "_id": "njYxOxLn7Pq0jzsR",
-   "_key": "!actors.items!ViYSQ41WCLLLzgqp.njYxOxLn7Pq0jzsR",
+   "_id": "27ZbiJSrxWYV8G1c",
+   "_key": "!actors.items!ViYSQ41WCLLLzgqp.27ZbiJSrxWYV8G1c",
    "sort": 400,
    "ownership": {
     "default": 0
@@ -287,7 +287,7 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
    "system": {
-    "description": "<p><strong>Range 60ft</strong>; <strong>20ft</strong>-radius sphere fixed on a point or object, for <strong>1 round per level</strong>.</p><ul><li>Nonmagical light is extinguished and magical light of spell level 2 or lower is suppressed; no creature can see inside, darkvision included.</li><li>Cast reversed (Light), it sheds bright light in <strong>20ft radius</strong> for the same duration and dispels Darkness of equal or lower level.</li></ul><p class=\"arn-note\"><strong>Reversible:</strong> may be cast as its opposite with the same slot.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Wizard, Illusionist, Bard, Sorcerer, Spellblade, Warlock</p>",
+    "description": "<p><strong>Range 60ft</strong>; <strong>20ft</strong>-radius sphere fixed on a point or object, for <strong>1 minute per level</strong>. Nonmagical light is extinguished and magical light of spell level 2 or lower is suppressed; no creature can see inside, darkvision included.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Wizard, Illusionist, Bard, Sorcerer, Spellblade, Warlock</p>",
     "source": {
      "book": "phb",
      "page": 0,
@@ -317,7 +317,7 @@
     "saveEffect": "",
     "damage": "",
     "damageType": "",
-    "reversible": true,
+    "reversible": false,
     "costly": false,
     "template": {
      "type": "circle",
@@ -326,7 +326,7 @@
      "attached": false,
      "fromSelf": false,
      "lingering": true,
-     "rounds": "1*@cl",
+     "rounds": "10*@cl",
      "sizeFormula": ""
     }
    },
@@ -352,16 +352,17 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-domino-mask.svg",
    "system": {
-    "description": "<p><strong>Range 60ft</strong>; <strong>15ft cube</strong>; <strong>1 minute</strong>. Create a visual illusion of an object or creature that makes no sound, smell or heat and cannot harm. See Illusions and disbelief.</p><p class=\"arn-note\"><strong>Classes:</strong> Illusionist</p>",
+    "description": "<p><strong>Range 60ft</strong>; <strong>15ft cube</strong>; <strong>1 minute</strong>. Create a visual illusion of an object or creature that makes no sound, smell or heat and cannot harm. See Illusions and disbelief.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Bard</p>",
     "source": {
      "book": "phb",
      "page": 0,
      "url": "https://arneyan-wiki.pages.dev/#/rules/spells/silent-image"
     },
     "level": 1,
-    "className": "Illusionist",
+    "className": "",
     "classes": [
-     "Illusionist"
+     "Wizard",
+     "Bard"
     ],
     "school": "Illusion",
     "castingTime": "1 action",

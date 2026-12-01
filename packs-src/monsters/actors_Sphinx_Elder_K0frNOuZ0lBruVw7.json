@@ -196,20 +196,21 @@
   {
    "name": "Detect Alignment",
    "type": "spell",
-   "img": "systems/arneyan/assets/icons/spell-holy-symbol.svg",
+   "img": "systems/arneyan/assets/icons/spell-magic-swirl.svg",
    "system": {
-    "description": "<p><strong>Range 30ft</strong>; <strong>1 minute</strong>. One object or location you look at is revealed as radiating Good, Evil, Law or Chaos, or none of these. Does not work on creatures.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric</p>",
+    "description": "<p><strong>Range 30ft</strong>; <strong>1 minute</strong>. One object or location you look at is revealed as radiating Good, Evil, Law or Chaos, or none of these. Does not work on creatures.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Druid</p>",
     "source": {
      "book": "phb",
      "page": 0,
      "url": "https://arneyan-wiki.pages.dev/#/rules/spells/detect-alignment"
     },
     "level": 0,
-    "className": "Cleric",
+    "className": "",
     "classes": [
-     "Cleric"
+     "Cleric",
+     "Druid"
     ],
-    "school": "Divine",
+    "school": "Divine / Nature",
     "castingTime": "1 action",
     "range": "Range 30ft",
     "duration": "",
@@ -255,7 +256,7 @@
   {
    "name": "Command",
    "type": "spell",
-   "img": "systems/arneyan/assets/icons/spell-holy-symbol.svg",
+   "img": "systems/arneyan/assets/icons/spell-charm.svg",
    "system": {
     "description": "<p><strong>Range 30ft</strong>; one creature that understands your language.</p><ul><li>It follows a one-word command on its next turn: Approach (moves towards you), Drop (releases held items), Flee (moves away at full speed), or Halt (does not move). <strong>Will negates</strong>.</li><li>Mindless creatures are immune.</li><li>Harmful commands are ignored.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Paladin, Warlock</p>",
     "source": {
@@ -270,7 +271,7 @@
      "Paladin",
      "Warlock"
     ],
-    "school": "Divine",
+    "school": "Enchantment",
     "castingTime": "1 action",
     "range": "Range 30ft",
     "duration": "",

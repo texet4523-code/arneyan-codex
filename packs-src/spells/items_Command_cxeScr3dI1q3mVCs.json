@@ -3,7 +3,7 @@
  "_key": "!items!cxeScr3dI1q3mVCs",
  "name": "Command",
  "type": "spell",
- "img": "systems/arneyan/assets/icons/spell-holy-symbol.svg",
+ "img": "systems/arneyan/assets/icons/spell-charm.svg",
  "system": {
   "description": "<p><strong>Range 30ft</strong>; one creature that understands your language.</p><ul><li>It follows a one-word command on its next turn: Approach (moves towards you), Drop (releases held items), Flee (moves away at full speed), or Halt (does not move). <strong>Will negates</strong>.</li><li>Mindless creatures are immune.</li><li>Harmful commands are ignored.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Paladin, Warlock</p>",
   "source": {
@@ -18,7 +18,7 @@
    "Paladin",
    "Warlock"
   ],
-  "school": "Divine",
+  "school": "Enchantment",
   "castingTime": "1 action",
   "range": "Range 30ft",
   "duration": "",
@@ -46,7 +46,7 @@
  },
  "effects": [],
  "folder": "VsAUk70wD0mZrvI4",
- "sort": 46,
+ "sort": 44,
  "ownership": {
   "default": 0
  },

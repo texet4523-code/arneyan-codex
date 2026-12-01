@@ -902,7 +902,7 @@ export class ArneyanActor extends Actor {
     return d20Roll({
       actor: this, kind: "attack", mode, why, critAt: 20,
       targets: targets.map(t => ({ name: t.name, ac: targetAC(t.actor, { ranged }), uuid: t.actor.uuid })),
-      title: `${item.name}: ${ranged ? "Ranged touch attack" : "Touch attack"}`, parts: touchParts(this, item),
+      title: `${item.name}: ${ranged ? "Spell attack" : "Touch attack"}`, parts: touchParts(this, item),
       notes: [...(this.system.noAct ? [`${this.name} cannot take actions right now.`] : []), TOUCH_THEN_SAVE.has(item.name) ? `A touch spell: on a hit, the creature then makes ${thenSaveName(item, ARNEYAN.saveTypes)}; on a miss, nothing.` : "A touch spell: the attack replaces the save. On a hit it takes full effect; on a miss, none."],
       // Counted as a melee attack against the target this round ("the first attack against it", firstAgainst).
       extra: { itemId: item.id, actorUuid: this.uuid, touchSpell: item.uuid, cl, melee: !ranged, ...(ranged ? { ranged: true } : {}), ...(combatFor(this)?.started ? { stamp: `${combatFor(this).id}.${combatFor(this).round}` } : {}) },

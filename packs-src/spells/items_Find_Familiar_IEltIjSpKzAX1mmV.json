@@ -1,7 +1,7 @@
 {
  "_id": "IEltIjSpKzAX1mmV",
  "_key": "!items!IEltIjSpKzAX1mmV",
- "name": "Summon Familiar",
+ "name": "Find Familiar",
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-magic-portal.svg",
  "system": {
@@ -9,7 +9,7 @@
   "source": {
    "book": "phb",
    "page": 0,
-   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/summon-familiar"
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/find-familiar"
   },
   "level": 1,
   "className": "Wizard",
@@ -44,7 +44,7 @@
  },
  "effects": [],
  "folder": "VsAUk70wD0mZrvI4",
- "sort": 92,
+ "sort": 59,
  "ownership": {
   "default": 0
  },

@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
  "system": {
-  "description": "<p><strong>Touch</strong>; one creature. Choose at casting: −4 to one attribute (minimum 1), or <strong>Disadvantage</strong> on one of attack rolls, saving throws or attribute checks. Lasts <strong>1 hour per level</strong>. Remove Curse ends it.</p><p class=\"arn-note\"><strong>Classes:</strong> Warlock, Necromancer, Witch</p>",
+  "description": "<p><strong>Touch</strong>; one creature. Choose at casting: −4 to one attribute (minimum 1), or <strong>Disadvantage</strong> on one of attack rolls, saving throws or attribute checks. Lasts <strong>1 hour per level</strong>. Remove Curse ends it.</p><p class=\"arn-note\"><strong>Classes:</strong> Warlock, Necromancer</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -15,8 +15,7 @@
   "className": "",
   "classes": [
    "Warlock",
-   "Necromancer",
-   "Witch"
+   "Necromancer"
   ],
   "school": "Necromancy",
   "castingTime": "1 action",
@@ -104,7 +103,7 @@
  },
  "effects": [],
  "folder": "TosiXyO7gR9by0QD",
- "sort": 150,
+ "sort": 148,
  "ownership": {
   "default": 0
  },

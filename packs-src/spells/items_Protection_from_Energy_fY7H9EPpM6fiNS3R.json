@@ -1,24 +1,24 @@
 {
- "_id": "jJVzFOCcwnam91Vg",
- "_key": "!items!jJVzFOCcwnam91Vg",
- "name": "Detect Neutrality",
+ "_id": "fY7H9EPpM6fiNS3R",
+ "_key": "!items!fY7H9EPpM6fiNS3R",
+ "name": "Protection from Energy",
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-oak-leaf.svg",
  "system": {
-  "description": "<p><strong>Range 30ft</strong>; <strong>1 minute</strong>. One object or location you look at is revealed as radiating Neutrality (neither Good, Evil, Law nor Chaos) or not. Does not work on creatures.</p><p class=\"arn-note\"><strong>Classes:</strong> Druid</p>",
+  "description": "<p><strong>Touch</strong>; one creature. Choose fire, cold, acid, lightning or thunder: for <strong>10 minutes per level</strong> it absorbs 12 damage per level (maximum 120) of that type, then the spell ends.</p><p class=\"arn-note\"><strong>Classes:</strong> Druid</p>",
   "source": {
    "book": "phb",
    "page": 0,
-   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/detect-neutrality"
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/protection-from-energy"
   },
-  "level": 0,
+  "level": 3,
   "className": "Druid",
   "classes": [
    "Druid"
   ],
   "school": "Nature",
   "castingTime": "1 action",
-  "range": "Range 30ft",
+  "range": "Touch",
   "duration": "",
   "area": "",
   "components": "V, S",
@@ -43,8 +43,8 @@
   }
  },
  "effects": [],
- "folder": "dTT7k26x8ayyUTNM",
- "sort": 8,
+ "folder": "TosiXyO7gR9by0QD",
+ "sort": 184,
  "ownership": {
   "default": 0
  },

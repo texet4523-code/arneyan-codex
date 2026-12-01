@@ -1,15 +1,15 @@
 {
  "_id": "5T8WoNldYvJWq5u8",
  "_key": "!items!5T8WoNldYvJWq5u8",
- "name": "Mnemonic Enhancer",
+ "name": "Rary's Mnemonic Enhancer",
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-transform.svg",
  "system": {
-  "description": "<p><strong>Self</strong>. For <strong>24 hours</strong> you gain extra spell slots totalling 6 spell levels (for example six 1st-level slots, or two 3rd-level slots). You cannot gain slots above 3rd level, and you can benefit from this spell <strong>once a day</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer</p>",
+  "description": "<p><strong>Self</strong>. For <strong>24 hours</strong> you gain extra spell slots totalling 3 spell levels (for example three 1st-level slots, or one 3rd-level slot). You cannot gain slots above 3rd level, and you can benefit from this spell <strong>once a day</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer</p>",
   "source": {
    "book": "phb",
    "page": 0,
-   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/mnemonic-enhancer"
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/rarys-mnemonic-enhancer"
   },
   "level": 4,
   "className": "",
@@ -45,7 +45,7 @@
  },
  "effects": [],
  "folder": "gmeeLA9Ry0Rv4bd0",
- "sort": 234,
+ "sort": 239,
  "ownership": {
   "default": 0
  },

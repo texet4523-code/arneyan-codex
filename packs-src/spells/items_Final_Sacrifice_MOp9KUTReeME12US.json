@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
  "system": {
-  "description": "<p><strong>Range 120ft</strong>; one creature you summoned or permanently control (a servant, a summoned creature, your own undead).</p><ul><li>It dies at once and bursts: each creature within <strong>20ft</strong> takes <strong>1d6</strong> fire damage per level (maximum <strong>10d6</strong>), and a <strong>Reflex save</strong> halves it.</li><li>A cold or water creature deals cold damage instead.</li><li>It fails on a creature you have only taken control of (Command Undead, a charm), and breaks that control.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Necromancer</p>",
+  "description": "<p><strong>Range 120ft</strong>; one creature you summoned or permanently control (a servant, a summoned creature, your own undead).</p><ul><li>It dies at once and bursts: each creature within <strong>20ft</strong> takes <strong>1d6</strong> fire damage per level (maximum <strong>6d6</strong>), and a <strong>Reflex save</strong> halves it.</li><li>A cold or water creature deals cold damage instead.</li><li>It fails on a creature you have only taken control of (Command Undead, a charm), and breaks that control.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Necromancer</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -29,7 +29,7 @@
   "prepared": false,
   "save": "ref",
   "saveEffect": "Half",
-  "damage": "(min(@cl, 10))d6",
+  "damage": "(min(@cl, 6))d6",
   "damageType": "fire",
   "reversible": false,
   "costly": false,
@@ -46,7 +46,7 @@
  },
  "effects": [],
  "folder": "r3QkMiGjdblPLlGw",
- "sort": 114,
+ "sort": 113,
  "ownership": {
   "default": 0
  },

@@ -6418,14 +6418,14 @@
   "confidence": "high"
  },
  "spells/cQXELZRRfPKJO9p3": {
-  "name": "Enlarge",
+  "name": "Enlarge/Reduce",
   "from": "Spell L1",
   "container": "applies",
   "applies": [
    {
     "name": "Enlarged",
     "target": "target",
-    "rounds": "@cl",
+    "rounds": "10*@cl",
     "statuses": [],
     "rules": [
      {
@@ -6441,7 +6441,7 @@
    {
     "name": "Reduced (reversed)",
     "target": "target",
-    "rounds": "@cl",
+    "rounds": "10*@cl",
     "statuses": [],
     "rules": [
      {
@@ -6457,7 +6457,8 @@
   ],
   "summary": "Enlarge: +2 Str, -2 Dex; Reduce: -2 Str, +2 Dex; 1 round per level.",
   "manual": "Size change.",
-  "confidence": "high"
+  "confidence": "high",
+  "why": ""
  },
  "spells/fMGUN32mdJNL0v5F": {
   "name": "Entangle",
@@ -6530,7 +6531,7 @@
    {
     "name": "Friends",
     "target": "self",
-    "rounds": "@cl",
+    "rounds": "10*@cl",
     "statuses": [],
     "rules": [
      {
@@ -6542,7 +6543,8 @@
   ],
   "summary": "+2d4 Cha for 1 round per level.",
   "manual": "Hostility afterwards.",
-  "confidence": "high"
+  "confidence": "high",
+  "why": ""
  },
  "spells/dskce5RsFnSPXooa": {
   "name": "Grease",
@@ -6657,7 +6659,7 @@
    {
     "name": "Magic Weapon",
     "target": "target",
-    "rounds": "@cl",
+    "rounds": "10*@cl",
     "statuses": [],
     "rules": [
      {
@@ -6675,7 +6677,8 @@
   ],
   "summary": "+1 attack and damage reminders with the weapon for 1 round per level.",
   "manual": "Better placed on the weapon item; magical for resistance.",
-  "confidence": "medium"
+  "confidence": "medium",
+  "why": ""
  },
  "spells/A91JjCEXBT93e1Bu": {
   "name": "Protection from Alignment",
@@ -7154,28 +7157,6 @@
   "manual": "Ends on attacking, casting or dealing damage.",
   "confidence": "high"
  },
- "spells/ZFhwUhijKSXifKDv": {
-  "name": "Obscuring Mist",
-  "from": "Spell L2",
-  "container": "applies",
-  "applies": [
-   {
-    "name": "In Obscuring Mist",
-    "target": "target",
-    "rounds": "10*@cl",
-    "statuses": [],
-    "rules": [
-     {
-      "key": "adv.against",
-      "value": -1
-     }
-    ]
-   }
-  ],
-  "summary": "Creatures inside: attackers have Disadvantage.",
-  "manual": "Area-based; no targeting beyond 5ft.",
-  "confidence": "medium"
- },
  "spells/bksfG7IweNFoafhq": {
   "name": "Pyrotechnics",
   "from": "Spell L2",
@@ -7398,7 +7379,7 @@
   "confidence": "medium"
  },
  "spells/KpltA0NrjCWDXuAy": {
-  "name": "Flame Arrow",
+  "name": "Flame Arrows",
   "from": "Spell L3",
   "container": "applies",
   "applies": [
@@ -7592,7 +7573,7 @@
    {
     "name": "Prayer (ally)",
     "target": "target",
-    "rounds": "@cl",
+    "rounds": "10",
     "statuses": [],
     "rules": [
      {
@@ -7612,7 +7593,7 @@
    {
     "name": "Prayer (enemy)",
     "target": "target",
-    "rounds": "@cl",
+    "rounds": "10",
     "statuses": [],
     "rules": [
      {
@@ -7632,10 +7613,11 @@
   ],
   "summary": "Allies: first-attack Advantage, +1 damage and saves; enemies: the reverse; 1 round per level.",
   "manual": "Area-based (40ft).",
-  "confidence": "high"
+  "confidence": "high",
+  "why": ""
  },
  "spells/PjD8kUhW711tqkw0": {
-  "name": "Remove Blindness or Deafness",
+  "name": "Remove Blindness/Deafness",
   "from": "Spell L3",
   "container": "applies",
   "applies": [
@@ -7823,28 +7805,6 @@
   "summary": "Incapacitated until the start of its next turn on a failed Fortitude save.",
   "manual": "Area-based.",
   "confidence": "high"
- },
- "spells/XrmsybBWPBZqdXgI": {
-  "name": "Wraithform",
-  "from": "Spell L3",
-  "container": "applies",
-  "applies": [
-   {
-    "name": "Wraithform",
-    "target": "self",
-    "rounds": "2*@cl",
-    "statuses": [],
-    "rules": [
-     {
-      "key": "no.cast",
-      "value": 1
-     }
-    ]
-   }
-  ],
-  "summary": "Cannot cast for 2 rounds per level.",
-  "manual": "Immunity to nonmagical weapons, half damage from magical ones, no attacks.",
-  "confidence": "medium"
  },
  "spells/VcPy65vH9unvRCjq": {
   "name": "Charm Monster",
@@ -8100,7 +8060,7 @@
    {
     "name": "Greater Invisibility",
     "target": "target",
-    "rounds": "10*@cl",
+    "rounds": "@cl",
     "statuses": [
      "invisible"
     ],
@@ -8109,7 +8069,8 @@
   ],
   "summary": "Invisible for 1 minute per level, even when attacking.",
   "manual": "",
-  "confidence": "high"
+  "confidence": "high",
+  "why": ""
  },
  "spells/SBAwUFa06hBtyvex": {
   "name": "Neutralise Poison",
@@ -8814,12 +8775,12 @@
   "confidence": "medium"
  },
  "spells/tBnRcggMBTUWyqna": {
-  "name": "Antipathy",
+  "name": "Antipathy/Sympathy",
   "from": "Spell L8",
   "container": "applies",
   "applies": [
    {
-    "name": "Antipathy",
+    "name": "Antipathy/Sympathy",
     "target": "target",
     "rounds": "600*@cl",
     "statuses": [
@@ -8830,25 +8791,6 @@
   ],
   "summary": "Frightened while in the area (1 hour per level). HB v0.10.72: Terrified.",
   "manual": "Per-round saves; Sympathy option.",
-  "confidence": "medium"
- },
- "spells/KPQcsntSmUxX7swM": {
-  "name": "Bigby's Clenched Fist",
-  "from": "Spell L8",
-  "container": "applies",
-  "applies": [
-   {
-    "name": "Grappled by the Fist",
-    "target": "target",
-    "rounds": 0,
-    "statuses": [
-     "restrained"
-    ],
-    "rules": []
-   }
-  ],
-  "summary": "Grapple option: Restrained until a Strength check succeeds.",
-  "manual": "",
   "confidence": "medium"
  },
  "spells/qXI7ZbojSnoAqJpv": {
@@ -8874,7 +8816,7 @@
   "confidence": "high"
  },
  "spells/P63SK4E6c1F8LWqR": {
-  "name": "Command Plants",
+  "name": "Animate Plants",
   "from": "Spell L8",
   "container": "applies",
   "applies": [
@@ -9199,27 +9141,8 @@
   "manual": "Repeat saves; damage.",
   "confidence": "medium"
  },
- "spells/iNAM5iNqmZOQBlWw": {
-  "name": "Bigby's Crushing Hand",
-  "from": "Spell L9",
-  "container": "applies",
-  "applies": [
-   {
-    "name": "Crushed",
-    "target": "target",
-    "rounds": 0,
-    "statuses": [
-     "restrained"
-    ],
-    "rules": []
-   }
-  ],
-  "summary": "Restrained until it escapes.",
-  "manual": "Escape at Disadvantage; damage.",
-  "confidence": "high"
- },
  "spells/iHgo1M034afBfBnO": {
-  "name": "Dreaming",
+  "name": "Greater Dream",
   "from": "Spell L9",
   "container": "applies",
   "applies": [
@@ -11514,5 +11437,24 @@
   "summary": "Firearm attacks crit on 19-20 (18-20 from 9th, 17-20 from 15th; a crit below 20 still has to hit). From 9th, Dexterity added to firearm damage again, and a firearm critical adds the weapon's dice again, exploding (documents.mjs deadlyShotDice). HB 0.10.106 (R-S51).",
   "manual": "",
   "confidence": "high"
+ },
+ "spells/QVzdNF6DNXCpICzW": {
+  "name": "Bigby's Hand",
+  "from": "Spell L5",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Grasping Hand",
+    "target": "target",
+    "rounds": 0,
+    "statuses": [
+     "restrained"
+    ],
+    "rules": []
+   }
+  ],
+  "summary": "Grasping Hand option: Restrained until a Strength check against your spell DC succeeds.",
+  "manual": "Choose the hand's use each round; the held creature's 2d6 + casting modifier each of your turns; the shove and the Interposing Hand.",
+  "confidence": "medium"
  }
 }

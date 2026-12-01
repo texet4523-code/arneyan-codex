@@ -3,7 +3,7 @@
  "_key": "!items!qR2OySKeXODRhwLp",
  "name": "Sunburst",
  "type": "spell",
- "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
+ "img": "systems/arneyan/assets/icons/spell-oak-leaf.svg",
  "system": {
   "description": "<p><strong>Range 120ft</strong>; <strong>30ft</strong>-radius burst of sunlight.</p><ul><li>All creatures take <strong>1d6</strong> radiant damage per level (maximum <strong>12d6</strong>); <strong>Reflex halves</strong>.</li><li>Creatures within <strong>10ft</strong> of the centre are also <strong>Blinded</strong> for <strong>2d4</strong> rounds; <strong>Reflex negates</strong>.</li><li>Undead of Level 8 or lower are destroyed outright (<strong>Reflex negates</strong>); larger undead take <strong>10d6 radiant damage</strong>; <strong>Reflex halves</strong>.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Druid</p>",
   "source": {
@@ -16,7 +16,7 @@
   "classes": [
    "Druid"
   ],
-  "school": "Evocation",
+  "school": "Nature",
   "castingTime": "1 action",
   "range": "Range 120ft",
   "duration": "",
@@ -55,7 +55,7 @@
  },
  "effects": [],
  "folder": "8Ed5D8Wy08SRs3fv",
- "sort": 410,
+ "sort": 408,
  "ownership": {
   "default": 0
  },

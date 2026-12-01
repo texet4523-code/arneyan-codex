@@ -264,8 +264,8 @@
    "_id": "5o34E7vWxZB8M0oV",
    "_key": "!tables.results!htheg3MwIMcFLVA3.5o34E7vWxZB8M0oV",
    "type": "text",
-   "name": "You grow to twice your size for 1 hour, as Enlarge",
-   "description": "You grow to twice your size for 1 hour, as Enlarge. Your clothing and armour do not grow with you and tear free.",
+   "name": "You grow to twice your size for 1 hour, as Enlarge/Reduce",
+   "description": "You grow to twice your size for 1 hour, as Enlarge/Reduce. Your clothing and armour do not grow with you and tear free.",
    "img": "systems/arneyan/assets/icons/treasure-evil-moon.svg",
    "weight": 1,
    "range": [
@@ -1150,7 +1150,7 @@
    "_key": "!tables.results!htheg3MwIMcFLVA3.AGcvd9bEG2e5m9DP",
    "type": "text",
    "name": "Null",
-   "description": "Null: all magic within 30ft of you, your own included, is suppressed for 1d4 rounds, as Anti-Magic Shell.",
+   "description": "Null: all magic within 30ft of you, your own included, is suppressed for 1d4 rounds, as Antimagic Field.",
    "img": "systems/arneyan/assets/icons/treasure-evil-moon.svg",
    "weight": 1,
    "range": [

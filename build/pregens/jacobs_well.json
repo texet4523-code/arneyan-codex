@@ -334,7 +334,7 @@
    "cantrips": [
     "Sacred Flame",
     "Toll the Dead",
-    "First Aid",
+    "Spare the Dying",
     "Light"
    ],
    "prepared": [
@@ -1045,7 +1045,7 @@
     "Thorn Whip",
     "Poison Spray",
     "Endure Elements",
-    "First Aid"
+    "Spare the Dying"
    ],
    "prepared": [
     "Cure Light Wounds",
@@ -1058,7 +1058,7 @@
    "notes": "Animal Friendship is Bramble's: you cast it on him each evening and the slot is back by morning. Other good picks tonight: Goodberry, Thunderwave (1st); Produce Flame, Speak with Animals, Hold Animal (2nd)."
   },
   "personality": "You are a red-haired wood elf in a crown of antlers and leaves, never far from Bramble, the bad-tempered boar who adopted you. Warm, blunt and fiercely protective, you patch up anyone who stands still long enough, then tell them off for getting hurt. You trained with the Nalwood circle and joined the Keepers because hurt people rarely come to the forest. This frozen country is nobody's forest, and Bramble hates the snow even more than you do.",
-  "inAFight": "Keep everyone standing with Cure Light Wounds and First Aid. Open with Faerie Fire or Entangle on a crowd so the others hit with Advantage, Barkskin the front-liner before a big fight, and let Bramble charge anything that gets too close. When cornered, Wild Shape into something with tusks.",
+  "inAFight": "Keep everyone standing with Cure Light Wounds and Spare the Dying. Open with Faerie Fire or Entangle on a crowd so the others hit with Advantage, Barkskin the front-liner before a big fight, and let Bramble charge anything that gets too close. When cornered, Wild Shape into something with tusks.",
   "hook": "The spirits around this inn are frightened of something inside it, and they won't say what.",
   "abilitiesHtml": "<p><strong>Spellcasting.</strong> Wisdom. Spell save DC 13. Slots: 4 cantrips, three 1st, two 2nd. Prepare 5 spells each morning from the whole Druid list. No metal armour or shield. See the spell page.</p><p><strong>Wild Shape.</strong> Twice a day, as your action, become a beast (or one of the listed beast-like monsters) of Level 1 or lower for up to an hour, using its whole stat block from Monsters &amp; Treasure (a boar like Bramble is Level 1). You keep your mind; you can't cast in a form that can't speak, and when the form drops to 0 HP you return with the HP you had.</p><p><strong>Resist Elements (2nd).</strong> Advantage on saves against fire, water, earth, air, cold and lightning attacks.</p><p><strong>Woodland Stride (3rd).</strong> Move through natural difficult terrain (thorns, briars, deep snow-choked undergrowth) at full speed, leaving no trail. Magical terrain still hinders you.</p><p><strong>Nature Lore (Wisdom).</strong> In the Nalwood, identify plants and animals perfectly, tell whether water is safe, and find shelter and food for one person; elsewhere, this frozen country included, it takes a Wisdom check. Feeding more takes 6 hours of foraging and a Moderate Wisdom (Survival) check, and feeds 2d4 more.</p><p><strong>Kit: Nalwood Cabal.</strong> <b>Forest Vigour:</b> healing you cast restores +1 HP per die. <b>Ancient Lore:</b> Advantage on Nature Lore checks in any old-growth forest.</p><p><strong>Healer (feat, 1st).</strong> Healing spells and brewed potions restore +1 HP per die. With Forest Vigour, your Cure Light Wounds heals 1d8+5. Once a day, cast a healing spell of 3rd level or lower without spending a slot.</p><p><strong>Bramble.</strong> A wild boar you keep with Animal Friendship, one of your prepared spells. You renew it each evening before you rest (he makes the Will save each time, and has never wanted to), so the slot is back by morning; harm him and the friendship ends. He follows you and the GM runs him: Level 1, AC 16, 9 HP, speed 40ft, Tusk +4 (1d8+2), Charge (+1d8, and Fortitude DC 12 or Prone, after a 20ft straight run), Relentless once a day.</p><p><strong>Elf (Saevren).</strong> Speed 35ft, low-light vision. Immune to magical sleep, and Advantage on saves against charm. Trance (4 hours rests you). Keen Senses: Advantage on sight and hearing Perception, and on concentration saves. Advantage on Stealth and Perception in natural surroundings. <b>Camouflage:</b> once a day, as part of your movement in natural terrain, become undetectable to passive notice until you move or act. Weapon training: longbow, shortbow, shortsword, hand axe.</p><p><strong>No forged metal.</strong> Your weapons and armour are wood, leather and stone, as a druid's must be. You speak Druidic, the circle's secret tongue, and Sylvan, learned in the Nalwood.</p>",
   "vision": "Low-light vision",

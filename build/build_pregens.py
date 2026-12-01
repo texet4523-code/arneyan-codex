@@ -102,7 +102,8 @@ def load(pack):
 
 
 # Renamed spells, old name -> new (build/data/spell_renames.json).
-SPELL_RENAMED = {norm(o): n for n, o in json.load(open(os.path.join(os.path.dirname(__file__), "data", "spell_renames.json")))["renames"].items()}
+_SR = json.load(open(os.path.join(os.path.dirname(__file__), "data", "spell_renames.json")))
+SPELL_RENAMED = {**{norm(o): n for n, o in _SR["renames"].items()}, **{norm(o): n for o, n in _SR.get("merged", {}).items()}}
 
 class Index:
     """Name lookups in one compendium: exact, aliased, "Long Sword" for "Sword, Long", then a singular form."""

@@ -193,7 +193,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-devil-mask.svg",
    "system": {
-    "description": "<p>Spell <strong>DC 20</strong>. At will: @UUID[Compendium.arneyan.spells.Item.do2FllQRU9sJuZsq]{Change Self}, @UUID[Compendium.arneyan.spells.Item.suPeAK50yuKj2lug]{Clairaudience/Clairvoyance}, @UUID[Compendium.arneyan.spells.Item.ef6aRYPFOP3x8DjP]{Darkness}, @UUID[Compendium.arneyan.spells.Item.xEH8tQjB58AOW3JT]{Detect Magic}, @UUID[Compendium.arneyan.spells.Item.PpAtDk4AIVhXWvjF]{Detect Thoughts}, @UUID[Compendium.arneyan.spells.Item.1Cb6U9s3sOq0u5Mp]{Dispel Magic}, @UUID[Compendium.arneyan.spells.Item.46zEhtoX4b0YgM31]{Invisibility} (self only), @UUID[Compendium.arneyan.spells.Item.oPVEvNFAtDMvupX1]{Suggestion} (@Check[will|dc:20]{Will DC 20}). <strong>3/day</strong> each: @UUID[Compendium.arneyan.spells.Item.DxQPGMgfUrbJBar3]{Dimension Door}, @UUID[Compendium.arneyan.spells.Item.hVxOJRgloBfCFcXc]{Fear} (@Check[will|dc:20]{Will DC 20}), @UUID[Compendium.arneyan.spells.Item.5bsYjyZvp6V579Li]{Wall of Fire}. <strong>1/day</strong> each: @UUID[Compendium.arneyan.spells.Item.BqttIfSs6bJ0skQv]{Fireball} (@Check[ref|dc:20]{Reflex DC 20}), @UUID[Compendium.arneyan.spells.Item.3wMd0vWJejMk1VWh]{Mass Suggestion} (@Check[will|dc:20]{Will DC 20}).</p>",
+    "description": "<p>Spell <strong>DC 20</strong>. At will: @UUID[Compendium.arneyan.spells.Item.do2FllQRU9sJuZsq]{Disguise Self}, @UUID[Compendium.arneyan.spells.Item.suPeAK50yuKj2lug]{Clairvoyance}, @UUID[Compendium.arneyan.spells.Item.ef6aRYPFOP3x8DjP]{Darkness}, @UUID[Compendium.arneyan.spells.Item.xEH8tQjB58AOW3JT]{Detect Magic}, @UUID[Compendium.arneyan.spells.Item.PpAtDk4AIVhXWvjF]{Detect Thoughts}, @UUID[Compendium.arneyan.spells.Item.1Cb6U9s3sOq0u5Mp]{Dispel Magic}, @UUID[Compendium.arneyan.spells.Item.46zEhtoX4b0YgM31]{Invisibility} (self only), @UUID[Compendium.arneyan.spells.Item.oPVEvNFAtDMvupX1]{Suggestion} (@Check[will|dc:20]{Will DC 20}). <strong>3/day</strong> each: @UUID[Compendium.arneyan.spells.Item.DxQPGMgfUrbJBar3]{Dimension Door}, @UUID[Compendium.arneyan.spells.Item.hVxOJRgloBfCFcXc]{Fear} (@Check[will|dc:20]{Will DC 20}), @UUID[Compendium.arneyan.spells.Item.5bsYjyZvp6V579Li]{Wall of Fire}. <strong>1/day</strong> each: @UUID[Compendium.arneyan.spells.Item.BqttIfSs6bJ0skQv]{Fireball} (@Check[ref|dc:20]{Reflex DC 20}), @UUID[Compendium.arneyan.spells.Item.3wMd0vWJejMk1VWh]{Mass Suggestion} (@Check[will|dc:20]{Will DC 20}).</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -226,7 +226,7 @@
    "folder": null
   },
   {
-   "name": "Change Self (at will)",
+   "name": "Disguise Self (at will)",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-domino-mask.svg",
    "system": {
@@ -234,7 +234,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/change-self"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/disguise-self"
     },
     "level": 1,
     "className": "",
@@ -279,8 +279,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.do2FllQRU9sJuZsq"
    },
-   "_id": "BWadWS8iL6jrL17f",
-   "_key": "!actors.items!HlD1iZPpkYWLbeyg.BWadWS8iL6jrL17f",
+   "_id": "s6lQNAXSAsa8T14F",
+   "_key": "!actors.items!HlD1iZPpkYWLbeyg.s6lQNAXSAsa8T14F",
    "sort": 400,
    "ownership": {
     "default": 0
@@ -288,7 +288,7 @@
    "folder": null
   },
   {
-   "name": "Clairaudience/Clairvoyance (at will)",
+   "name": "Clairvoyance (at will)",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-third-eye.svg",
    "system": {
@@ -296,7 +296,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/clairaudience-clairvoyance"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/clairvoyance"
     },
     "level": 3,
     "className": "",
@@ -342,8 +342,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.suPeAK50yuKj2lug"
    },
-   "_id": "mwVcFfHXYPdZDxfA",
-   "_key": "!actors.items!HlD1iZPpkYWLbeyg.mwVcFfHXYPdZDxfA",
+   "_id": "yxO03aHkb7kY22N6",
+   "_key": "!actors.items!HlD1iZPpkYWLbeyg.yxO03aHkb7kY22N6",
    "sort": 500,
    "ownership": {
     "default": 0
@@ -355,7 +355,7 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
    "system": {
-    "description": "<p><strong>Range 60ft</strong>; <strong>20ft</strong>-radius sphere fixed on a point or object, for <strong>1 round per level</strong>.</p><ul><li>Nonmagical light is extinguished and magical light of spell level 2 or lower is suppressed; no creature can see inside, darkvision included.</li><li>Cast reversed (Light), it sheds bright light in <strong>20ft radius</strong> for the same duration and dispels Darkness of equal or lower level.</li></ul><p class=\"arn-note\"><strong>Reversible:</strong> may be cast as its opposite with the same slot.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Wizard, Illusionist, Bard, Sorcerer, Spellblade, Warlock</p>",
+    "description": "<p><strong>Range 60ft</strong>; <strong>20ft</strong>-radius sphere fixed on a point or object, for <strong>1 minute per level</strong>. Nonmagical light is extinguished and magical light of spell level 2 or lower is suppressed; no creature can see inside, darkvision included.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Wizard, Illusionist, Bard, Sorcerer, Spellblade, Warlock</p>",
     "source": {
      "book": "phb",
      "page": 0,
@@ -385,7 +385,7 @@
     "saveEffect": "",
     "damage": "",
     "damageType": "",
-    "reversible": true,
+    "reversible": false,
     "costly": false,
     "template": {
      "type": "circle",
@@ -394,7 +394,7 @@
      "attached": false,
      "fromSelf": false,
      "lingering": true,
-     "rounds": "1*@cl",
+     "rounds": "10*@cl",
      "sizeFormula": ""
     }
    },
@@ -420,7 +420,7 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-third-eye.svg",
    "system": {
-    "description": "<p><strong>Self</strong>; <strong>60ft cone</strong>; <strong>1 round per level</strong>.</p><ul><li>You see which creatures and objects in the cone carry magic, and the school of the strongest aura.</li><li>Blocked by <strong>1ft</strong> of stone, 1 inch of metal or <strong>3ft</strong> of wood.</li><li><strong>Higher levels:</strong> 5th: you learn the spell level of the strongest aura. 11th: you know which <strong>5ft</strong> square it comes from. 17th: you learn every aura's school and level.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Cleric, Warlock, Sorcerer, Bard, Paladin, Spellblade, Necromancer, Witch</p>",
+    "description": "<p><strong>Self</strong>; <strong>60ft cone</strong>; <strong>1 minute</strong>.</p><ul><li>You see which creatures and objects in the cone carry magic, and the school of the strongest aura.</li><li>Blocked by <strong>1ft</strong> of stone, 1 inch of metal or <strong>3ft</strong> of wood.</li><li><strong>Higher levels:</strong> 5th: you learn the spell level of the strongest aura. 11th: you know which <strong>5ft</strong> square it comes from. 17th: you learn every aura's school and level.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Cleric, Warlock, Sorcerer, Bard, Paladin, Spellblade, Necromancer, Witch</p>",
     "source": {
      "book": "phb",
      "page": 0,
@@ -462,7 +462,7 @@
      "attached": false,
      "fromSelf": true,
      "lingering": true,
-     "rounds": "1*@cl",
+     "rounds": "10",
      "sizeFormula": ""
     }
    },

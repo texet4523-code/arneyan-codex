@@ -271,7 +271,7 @@
   {
    "name": "Command",
    "type": "spell",
-   "img": "systems/arneyan/assets/icons/spell-holy-symbol.svg",
+   "img": "systems/arneyan/assets/icons/spell-charm.svg",
    "system": {
     "description": "<p><strong>Range 30ft</strong>; one creature that understands your language.</p><ul><li>It follows a one-word command on its next turn: Approach (moves towards you), Drop (releases held items), Flee (moves away at full speed), or Halt (does not move). <strong>Will negates</strong>.</li><li>Mindless creatures are immune.</li><li>Harmful commands are ignored.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Paladin, Warlock</p>",
     "source": {
@@ -286,7 +286,7 @@
      "Paladin",
      "Warlock"
     ],
-    "school": "Divine",
+    "school": "Enchantment",
     "castingTime": "1 action",
     "range": "Range 30ft",
     "duration": "",
@@ -471,7 +471,7 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
    "system": {
-    "description": "<p><strong>Touch</strong>; one creature. Choose at casting: −4 to one attribute (minimum 1), or <strong>Disadvantage</strong> on one of attack rolls, saving throws or attribute checks. Lasts <strong>1 hour per level</strong>. Remove Curse ends it.</p><p class=\"arn-note\"><strong>Classes:</strong> Warlock, Necromancer, Witch</p>",
+    "description": "<p><strong>Touch</strong>; one creature. Choose at casting: −4 to one attribute (minimum 1), or <strong>Disadvantage</strong> on one of attack rolls, saving throws or attribute checks. Lasts <strong>1 hour per level</strong>. Remove Curse ends it.</p><p class=\"arn-note\"><strong>Classes:</strong> Warlock, Necromancer</p>",
     "source": {
      "book": "phb",
      "page": 0,
@@ -481,8 +481,7 @@
     "className": "",
     "classes": [
      "Warlock",
-     "Necromancer",
-     "Witch"
+     "Necromancer"
     ],
     "school": "Necromancy",
     "castingTime": "1 action",

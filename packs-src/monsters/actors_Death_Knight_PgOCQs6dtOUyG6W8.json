@@ -196,7 +196,7 @@
   {
    "name": "Command",
    "type": "spell",
-   "img": "systems/arneyan/assets/icons/spell-holy-symbol.svg",
+   "img": "systems/arneyan/assets/icons/spell-charm.svg",
    "system": {
     "description": "<p><strong>Range 30ft</strong>; one creature that understands your language.</p><ul><li>It follows a one-word command on its next turn: Approach (moves towards you), Drop (releases held items), Flee (moves away at full speed), or Halt (does not move). <strong>Will negates</strong>.</li><li>Mindless creatures are immune.</li><li>Harmful commands are ignored.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Paladin, Warlock</p>",
     "source": {
@@ -211,7 +211,7 @@
      "Paladin",
      "Warlock"
     ],
-    "school": "Divine",
+    "school": "Enchantment",
     "castingTime": "1 action",
     "range": "Range 30ft",
     "duration": "",
@@ -477,7 +477,7 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-holy-symbol.svg",
    "system": {
-    "description": "<p><strong>Range 40ft radius centred on you</strong>; <strong>1 round per level</strong> (concentration). Allies in the area have <strong>Advantage</strong> on their first attack roll each round and gain +1 to damage rolls and saves; enemies in it have <strong>Disadvantage</strong> on their first attack roll each round and take −1 to damage rolls and saves. <strong>No save</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Paladin</p>",
+    "description": "<p><strong>Range 40ft radius centred on you</strong>; <strong>1 minute</strong> (concentration). Allies in the area have <strong>Advantage</strong> on their first attack roll each round and gain +1 to damage rolls and saves; enemies in it have <strong>Disadvantage</strong> on their first attack roll each round and take −1 to damage rolls and saves. <strong>No save</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Paladin</p>",
     "source": {
      "book": "phb",
      "page": 0,
@@ -511,14 +511,14 @@
      "attached": false,
      "fromSelf": true,
      "lingering": true,
-     "rounds": "1*@cl",
+     "rounds": "10",
      "sizeFormula": ""
     },
     "applies": [
      {
       "name": "Prayer (ally)",
       "target": "target",
-      "rounds": "@cl",
+      "rounds": "10",
       "statuses": [],
       "rules": [
        {
@@ -544,7 +544,7 @@
      {
       "name": "Prayer (enemy)",
       "target": "target",
-      "rounds": "@cl",
+      "rounds": "10",
       "statuses": [],
       "rules": [
        {

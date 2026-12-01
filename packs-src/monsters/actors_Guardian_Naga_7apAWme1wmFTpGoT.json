@@ -199,7 +199,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-snake.svg",
    "system": {
-    "description": "<p>Casts as an 11th-level cleric (spell <strong>DC 19</strong>). Typical spells: @UUID[Compendium.arneyan.spells.Item.cxeScr3dI1q3mVCs]{Command} (@Check[will|dc:19]{Will DC 19}), @UUID[Compendium.arneyan.spells.Item.0AoOqUyjFR2SqcaG]{Shield of Faith}, @UUID[Compendium.arneyan.spells.Item.4nLaFkHRDF7RjfUW]{Hold Person} (@Check[will|dc:19]{Will DC 19}), @UUID[Compendium.arneyan.spells.Item.LFBQ2JnUcllqqI6s]{Bestow Curse}, @UUID[Compendium.arneyan.spells.Item.suPeAK50yuKj2lug]{Clairaudience/Clairvoyance}, @UUID[Compendium.arneyan.spells.Item.FtOb5tA9Nm3DS9PW]{Banishment}, @UUID[Compendium.arneyan.spells.Item.aT6raQpidW7Zt9cG]{Freedom of Movement}, @UUID[Compendium.arneyan.spells.Item.vSLpeM4i6d9ckMqS]{Flame Strike} (@Check[ref|dc:19]{Reflex DC 19}), @UUID[Compendium.arneyan.spells.Item.8qeCc03NCm5HLXnV]{Geas}, @UUID[Compendium.arneyan.spells.Item.VxbCRNTnzPCp7Aug]{True Seeing}.</p>",
+    "description": "<p>Casts as an 11th-level cleric (spell <strong>DC 19</strong>). Typical spells: @UUID[Compendium.arneyan.spells.Item.cxeScr3dI1q3mVCs]{Command} (@Check[will|dc:19]{Will DC 19}), @UUID[Compendium.arneyan.spells.Item.0AoOqUyjFR2SqcaG]{Shield of Faith}, @UUID[Compendium.arneyan.spells.Item.4nLaFkHRDF7RjfUW]{Hold Person} (@Check[will|dc:19]{Will DC 19}), @UUID[Compendium.arneyan.spells.Item.LFBQ2JnUcllqqI6s]{Bestow Curse}, @UUID[Compendium.arneyan.spells.Item.suPeAK50yuKj2lug]{Clairvoyance}, @UUID[Compendium.arneyan.spells.Item.FtOb5tA9Nm3DS9PW]{Banishment}, @UUID[Compendium.arneyan.spells.Item.aT6raQpidW7Zt9cG]{Freedom of Movement}, @UUID[Compendium.arneyan.spells.Item.vSLpeM4i6d9ckMqS]{Flame Strike} (@Check[ref|dc:19]{Reflex DC 19}), @UUID[Compendium.arneyan.spells.Item.8qeCc03NCm5HLXnV]{Geas}, @UUID[Compendium.arneyan.spells.Item.VxbCRNTnzPCp7Aug]{True Seeing}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -234,7 +234,7 @@
   {
    "name": "Command",
    "type": "spell",
-   "img": "systems/arneyan/assets/icons/spell-holy-symbol.svg",
+   "img": "systems/arneyan/assets/icons/spell-charm.svg",
    "system": {
     "description": "<p><strong>Range 30ft</strong>; one creature that understands your language.</p><ul><li>It follows a one-word command on its next turn: Approach (moves towards you), Drop (releases held items), Flee (moves away at full speed), or Halt (does not move). <strong>Will negates</strong>.</li><li>Mindless creatures are immune.</li><li>Harmful commands are ignored.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Paladin, Warlock</p>",
     "source": {
@@ -249,7 +249,7 @@
      "Paladin",
      "Warlock"
     ],
-    "school": "Divine",
+    "school": "Enchantment",
     "castingTime": "1 action",
     "range": "Range 30ft",
     "duration": "",
@@ -450,7 +450,7 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
    "system": {
-    "description": "<p><strong>Touch</strong>; one creature. Choose at casting: −4 to one attribute (minimum 1), or <strong>Disadvantage</strong> on one of attack rolls, saving throws or attribute checks. Lasts <strong>1 hour per level</strong>. Remove Curse ends it.</p><p class=\"arn-note\"><strong>Classes:</strong> Warlock, Necromancer, Witch</p>",
+    "description": "<p><strong>Touch</strong>; one creature. Choose at casting: −4 to one attribute (minimum 1), or <strong>Disadvantage</strong> on one of attack rolls, saving throws or attribute checks. Lasts <strong>1 hour per level</strong>. Remove Curse ends it.</p><p class=\"arn-note\"><strong>Classes:</strong> Warlock, Necromancer</p>",
     "source": {
      "book": "phb",
      "page": 0,
@@ -460,8 +460,7 @@
     "className": "",
     "classes": [
      "Warlock",
-     "Necromancer",
-     "Witch"
+     "Necromancer"
     ],
     "school": "Necromancy",
     "castingTime": "1 action",
@@ -565,7 +564,7 @@
    "folder": null
   },
   {
-   "name": "Clairaudience/Clairvoyance",
+   "name": "Clairvoyance",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-third-eye.svg",
    "system": {
@@ -573,7 +572,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/clairaudience-clairvoyance"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/clairvoyance"
     },
     "level": 3,
     "className": "",
@@ -619,8 +618,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.suPeAK50yuKj2lug"
    },
-   "_id": "4OxTMP40vaL2EBuL",
-   "_key": "!actors.items!7apAWme1wmFTpGoT.4OxTMP40vaL2EBuL",
+   "_id": "GQHX53SV3cRSmYxj",
+   "_key": "!actors.items!7apAWme1wmFTpGoT.GQHX53SV3cRSmYxj",
    "sort": 800,
    "ownership": {
     "default": 0

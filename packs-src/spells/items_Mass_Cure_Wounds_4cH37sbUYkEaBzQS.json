@@ -1,15 +1,15 @@
 {
  "_id": "4cH37sbUYkEaBzQS",
  "_key": "!items!4cH37sbUYkEaBzQS",
- "name": "Healing Circle",
+ "name": "Mass Cure Wounds",
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Range 30ft</strong>; <strong>20ft</strong>-radius burst.</p><ul><li>Heals <strong>1d8 + 1 per level</strong> (maximum +10) hit points to each living creature in the area; does not affect undead or constructs.</li><li>Cast reversed (Harm Circle): each living creature in the area takes the same amount as necrotic damage, and makes a <strong>Fortitude save</strong> when the spell is cast for half.</li></ul><p class=\"arn-note\"><strong>Reversible:</strong> may be cast as its opposite with the same slot.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric</p>",
+  "description": "<p><strong>Range 30ft</strong>; <strong>20ft</strong>-radius burst.</p><ul><li>Heals <strong>1d8 + 1 per level</strong> (maximum +10) hit points to each living creature in the area; does not affect undead or constructs.</li><li>Cast reversed (Mass Cause Wounds): each living creature in the area takes the same amount as necrotic damage, and makes a <strong>Fortitude save</strong> when the spell is cast for half.</li></ul><p class=\"arn-note\"><strong>Reversible:</strong> may be cast as its opposite with the same slot.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric</p>",
   "source": {
    "book": "phb",
    "page": 0,
-   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/healing-circle"
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/mass-cure-wounds"
   },
   "level": 5,
   "className": "Cleric",
@@ -26,7 +26,7 @@
   "ritual": false,
   "prepared": false,
   "save": "fort",
-  "saveEffect": "Half damage (Harm Circle only)",
+  "saveEffect": "Half damage (Mass Cause Wounds only)",
   "damage": "1d8 + min(@cl, 10)",
   "damageType": "healing",
   "reversible": true,
@@ -44,7 +44,7 @@
  },
  "effects": [],
  "folder": "ou2DIMq26iUx90nk",
- "sort": 280,
+ "sort": 283,
  "ownership": {
   "default": 0
  },

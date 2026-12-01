@@ -24,7 +24,7 @@ assert.ok(/^Half damage/.test(spells["Circle of Death"].saveEffect) && !/negat/i
 assert.equal(spells["Shatter"].save, "fort");
 assert.equal(spells["Sunbeam"].concentration, true);
 assert.equal(spells["Sunbeam"].damage, "4d6");
-assert.match(spells["Mnemonic Enhancer"].description, /totalling 6 spell levels/);
+assert.match(spells["Rary's Mnemonic Enhancer"].description, /totalling 3 spell levels/);   // HB v0.10.114
 assert.match(spells["Death Knell"].description, /twice its Level/);
 assert.match(spells["Shadow Monsters"].description, /total Levels up to your level/);
 

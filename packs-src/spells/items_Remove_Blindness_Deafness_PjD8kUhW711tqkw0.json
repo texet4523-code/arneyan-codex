@@ -1,15 +1,15 @@
 {
  "_id": "PjD8kUhW711tqkw0",
  "_key": "!items!PjD8kUhW711tqkw0",
- "name": "Remove Blindness or Deafness",
+ "name": "Remove Blindness/Deafness",
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Touch</strong>. Ends <strong>Blinded</strong> or <strong>Deafened</strong> on one creature (not if caused by a spell of 4th level or higher). Cast reversed (Cause Blindness or Deafness): the target is <strong>Blinded</strong> or <strong>Deafened</strong> (your choice) for <strong>1 minute per level</strong>.</p><p class=\"arn-note\"><strong>Reversible:</strong> may be cast as its opposite with the same slot.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric</p>",
+  "description": "<p><strong>Touch</strong>. Ends <strong>Blinded</strong> or <strong>Deafened</strong> on one creature (not if caused by a spell of 4th level or higher). Cast reversed (Blindness/Deafness): as Blindness/Deafness, by touch.</p><p class=\"arn-note\"><strong>Reversible:</strong> may be cast as its opposite with the same slot.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric</p>",
   "source": {
    "book": "phb",
    "page": 0,
-   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/remove-blindness-or-deafness"
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/remove-blindness-deafness"
   },
   "level": 3,
   "className": "Cleric",
@@ -64,7 +64,7 @@
  },
  "effects": [],
  "folder": "TosiXyO7gR9by0QD",
- "sort": 187,
+ "sort": 186,
  "ownership": {
   "default": 0
  },

@@ -1,7 +1,7 @@
 {
  "_id": "5dmy5MBWIGjglbd1",
  "_key": "!items!5dmy5MBWIGjglbd1",
- "name": "Anti-Magic Shell",
+ "name": "Antimagic Field",
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-magic-shield.svg",
  "system": {
@@ -9,7 +9,7 @@
   "source": {
    "book": "phb",
    "page": 0,
-   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/anti-magic-shell"
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/antimagic-field"
   },
   "level": 6,
   "className": "Wizard",
@@ -44,7 +44,7 @@
  },
  "effects": [],
  "folder": "QXlHSuL0zo9FjlxT",
- "sort": 310,
+ "sort": 308,
  "ownership": {
   "default": 0
  },

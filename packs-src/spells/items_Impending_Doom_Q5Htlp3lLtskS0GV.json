@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-third-eye.svg",
  "system": {
-  "description": "<p><strong>Range 30ft</strong>; one living creature; <strong>3 rounds</strong>.</p><ul><li>It sees its own death coming closer.</li><li>On a failed save: <strong>Round 1:</strong> it is <strong>Unbalanced</strong>; <strong>Round 2:</strong> it is also <strong>Frightened</strong>; <strong>Round 3:</strong> it is also <strong>Stunned</strong> (stun rule); <strong>End of round 3:</strong> it takes <strong>6d6</strong> psychic damage.</li><li>On a success it is only <strong>Frightened</strong> in round 3, then takes half damage.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Witch, Cleric</p>",
+  "description": "<p><strong>Range 30ft</strong>; one living creature; <strong>3 rounds</strong>.</p><ul><li>It sees its own death coming closer.</li><li>On a failed save: <strong>Round 1:</strong> it is <strong>Unbalanced</strong>; <strong>Round 2:</strong> it is also <strong>Frightened</strong>; <strong>Round 3:</strong> it is also <strong>Stunned</strong> (stun rule); <strong>End of round 3:</strong> it takes <strong>6d6</strong> psychic damage.</li><li>On a success it is only <strong>Frightened</strong> in round 3, then takes half damage.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Cleric, Warlock, Witch</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -15,9 +15,10 @@
   "className": "",
   "classes": [
    "Wizard",
+   "Illusionist",
+   "Cleric",
    "Warlock",
-   "Witch",
-   "Cleric"
+   "Witch"
   ],
   "school": "Divination",
   "castingTime": "1 action",
@@ -47,7 +48,7 @@
  },
  "effects": [],
  "folder": "TosiXyO7gR9by0QD",
- "sort": 172,
+ "sort": 170,
  "ownership": {
   "default": 0
  },

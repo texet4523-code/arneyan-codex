@@ -50,7 +50,7 @@ const T = await import("../arneyan/module/touch.mjs");
 assert.ok(T.TOUCH_ATTACK.has("Flense") && T.TOUCH_ATTACK.has("Doom Mark"));
 // HB v0.10.104 (K353, R-S49): Stop Heart is a Fortitude save, no touch attack.
 assert.ok(!T.TOUCH_ATTACK.has("Stop Heart") && !T.TOUCH_THEN_SAVE.has("Stop Heart"));
-assert.equal(T.touchLabel({ name: "Doom Mark" }), "Ranged touch attack");
+assert.equal(T.touchLabel({ name: "Doom Mark" }), "Spell attack");   // HB v0.10.114
 console.log("OK spells");
 
 /* Swashbuckler and Archer. */
