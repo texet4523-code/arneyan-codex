@@ -55,7 +55,7 @@ export const isTouchAttack = item => {
 export function touchLabel(item) {
   const n = String(item?.name ?? "").trim();
   if (CURES.has(n)) return "Touch attack: an undead, or cast reversed";
-  if (REVERSED_ONLY.has(n)) return "Touch attack (cast reversed)";
+  if (REVERSED_ONLY.has(n) || n === "Remove Blindness or Deafness") return "Touch attack (cast reversed)";   // an old copy kept under its name
   if (n === "Polymorph" || n === "Plane Shift") return "Touch attack (an unwilling creature)";
   if (RANGED_TOUCH.has(n)) return "Spell attack";   // HB v0.10.114 calls it a spell attack (a touch attack roll at range)
   return "Touch attack";

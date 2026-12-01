@@ -87,6 +87,7 @@ assert.deepEqual(M.goneCopies([{ name: "Rogue", items: [{ _stats: { compendiumSo
 
 // Copies kept under an old name still work.
 assert.ok(T.isTouchAttack({ type: "spell", name: "Remove Blindness or Deafness" }));
+assert.equal(T.touchLabel({ name: "Remove Blindness or Deafness" }), "Touch attack (cast reversed)");
 assert.ok(S.ATTACKER_OLD_NAMES.includes("Bigby's Crushing Hand"));
 assert.ok(C.presetsFor({ items: [{ type: "spell", name: "Summon Familiar" }] }).some(p => p.key === "wizardFamiliar"), "an old Summon Familiar copy still offers the familiar");
 assert.ok(C.presetsFor({ items: [{ type: "spell", name: "Find Familiar" }] }).some(p => p.key === "wizardFamiliar"));
