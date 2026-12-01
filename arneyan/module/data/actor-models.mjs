@@ -142,7 +142,7 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
         bthBonus: int(0),
         xp: int(0, { min: 0 }),
         exhaustion: int(0, { min: 0, max: 6 }),
-        /** Below 0 HP but stabilised (an ally's Wisdom check, Last Chance, First Aid): no longer bleeding. */
+        /** Below 0 HP but stabilised (an ally's Wisdom check, Last Chance, Spare the Dying): no longer bleeding. */
         stable: new BooleanField({ initial: false })
       }),
       /** Nightly HP from a safe haven, rolled once on checking in (0 when not in one). */
