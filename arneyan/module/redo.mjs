@@ -125,7 +125,7 @@ async function lastChanceChanged(message) {
   else await actor.update({ "system.attributes.stable": false, [`flags.${SYS}.lastChance`]: true });
   return ChatMessage.create({ speaker: message.speaker, content: `<div class="arn-card"><p>${esc(actor.name)}'s Last Chance, worked out again: ${ok
     ? "stabilised after all, and stops bleeding."
-    : "not stabilised after all. Still dying: only an ally (a Wisdom check, DC 10) or First Aid can stabilise them now."}</p></div>` });
+    : "not stabilised after all. Still dying: only an ally (a Wisdom check, DC 10) or the Spare the Dying cantrip can stabilise them now."}</p></div>` });
 }
 
 /** A firearm's misfire, from the kept die: the jam put on or taken off, and the card's footer to match. */

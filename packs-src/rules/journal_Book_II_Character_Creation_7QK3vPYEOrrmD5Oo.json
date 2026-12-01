@@ -489,7 +489,7 @@
    },
    "text": {
     "format": 1,
-    "content": "<p>When a character is reduced to 0 HP, they fall unconscious but stable; below 0 HP they begin dying (see Death &amp; Dying in The Arneyan Codex). Luck can provide a narrow window of survival.</p><ul><li><strong>Last Chance:</strong> once each time they are dying, a dying character may burn 1 Luck to try to stabilise. Once they are stable, back at 0 HP or more, or dead, the next time they are dying brings a new chance.</li><li><strong>The roll:</strong> a Fortitude save (DC 10). On a success the character stops dying and is stabilised, still unconscious at their current HP. On a failure they keep dying, and only an ally (Wisdom check, DC 10) or First Aid can stabilise them.</li><li><strong>First Aid:</strong> the cantrip stabilises a dying creature without a roll.</li></ul>"
+    "content": "<p>When a character is reduced to 0 HP, they fall unconscious but stable; below 0 HP they begin dying (see Death &amp; Dying in The Arneyan Codex). Luck can provide a narrow window of survival.</p><ul><li><strong>Last Chance:</strong> once each time they are dying, a dying character may burn 1 Luck to try to stabilise. Once they are stable, back at 0 HP or more, or dead, the next time they are dying brings a new chance.</li><li><strong>The roll:</strong> a Fortitude save (DC 10). On a success the character stops dying and is stabilised, still unconscious at their current HP. On a failure they keep dying, and only an ally (Wisdom check, DC 10) or the Spare the Dying cantrip can stabilise them.</li><li><strong>Spare the Dying:</strong> the cantrip stabilises a dying creature without a roll.</li></ul>"
    },
    "sort": 2600000,
    "ownership": {

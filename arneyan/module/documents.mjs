@@ -1162,14 +1162,14 @@ export class ArneyanActor extends Actor {
 
   /**
    * Last Chance: burn 1 Luck for a Fortitude save, DC 10. A success stabilises the character. Once each time they're
-   * dying (Kieran, 28 Oct 2026: "once per dying episode"): after a failure only an ally (or First Aid) can stabilise
+   * dying (Kieran, 28 Oct 2026: "once per dying episode"): after a failure only an ally (or the Spare the Dying cantrip) can stabilise
    * them. Stabilised, healed to 0 or more, or dead, the next time they're dying is a new chance.
    */
   async lastChance(event) {
     if (this.type !== "character" || this.system.attributes.state !== "dying") return ui.notifications.warn(`${this.name} isn't dying.`);
     // A second click while the first is still on its way: one roll per Luck.
     if (this._lastChanceBusy) return;
-    if (this.getFlag(SYS, "lastChance")) return ui.notifications.warn(`${this.name} has had their Last Chance this time: only an ally (a Wisdom check, DC 10) or First Aid can stabilise them now.`);
+    if (this.getFlag(SYS, "lastChance")) return ui.notifications.warn(`${this.name} has had their Last Chance this time: only an ally (a Wisdom check, DC 10) or the Spare the Dying cantrip can stabilise them now.`);
     if ((this.system.luck?.value ?? 0) < 1) return ui.notifications.warn(`${this.name} has no Luck left to burn.`);
     this._lastChanceBusy = true;
     try { await this._lastChanceRoll(event); } finally { this._lastChanceBusy = false; }
@@ -1182,10 +1182,10 @@ export class ArneyanActor extends Actor {
     // Kept on the card: Advantage or Disadvantage pressed afterwards works it out again (redo.mjs).
     if (msg?.canUserModify?.(game.user, "update")) await msg.setFlag(SYS, "lastChanceOk", ok).catch(() => null);
     if (ok) await this.update({ "system.attributes.stable": true, ...unset(`flags.${SYS}.lastChance`) });
-    ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: this }), content: `<div class="arn-card"><p>${esc(this.name)} ${ok ? "is stabilised and stops bleeding." : "is still dying. That was their Last Chance this time: only an ally (a Wisdom check, DC 10) or First Aid can stabilise them now."}</p></div>` });
+    ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: this }), content: `<div class="arn-card"><p>${esc(this.name)} ${ok ? "is stabilised and stops bleeding." : "is still dying. That was their Last Chance this time: only an ally (a Wisdom check, DC 10) or the Spare the Dying cantrip can stabilise them now."}</p></div>` });
   }
 
-  /** An ally's successful Wisdom check (DC 10), First Aid, or the GM's say-so. */
+  /** An ally's successful Wisdom check (DC 10), the Spare the Dying cantrip, or the GM's say-so. */
   async stabilise() {
     if (this.type !== "character" || !game.user.isGM) return;
     await this.update({ "system.attributes.stable": true, ...unset(`flags.${SYS}.lastChance`) });
