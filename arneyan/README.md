@@ -1,6 +1,11 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.149 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.150 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.150
+
+- **Player's Handbook v0.10.115.** The dying rules and character creation name the Spare the Dying cantrip (it was First Aid, the old name, which is also a skill). The Blessed Sorcerer's bloodline cantrips are Sacred Flame and Spare the Dying.
+- **Dying cards:** the "can stabilise them now" lines name the Spare the Dying cantrip.
 
 ## What's new in 0.10.149
 
