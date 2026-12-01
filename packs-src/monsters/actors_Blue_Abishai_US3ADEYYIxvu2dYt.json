@@ -238,7 +238,7 @@
    "folder": null
   },
   {
-   "name": "Magic Missile",
+   "name": "Jorhim's Magic Missile",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
    "system": {
@@ -246,7 +246,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/magic-missile"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/jorhims-magic-missile"
     },
     "level": 1,
     "className": "",
@@ -291,8 +291,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.AQrHYMRn6oDA17KZ"
    },
-   "_id": "LlBU1SSVTxy2uMUP",
-   "_key": "!actors.items!US3ADEYYIxvu2dYt.LlBU1SSVTxy2uMUP",
+   "_id": "qNsYRpZLeNOxqC51",
+   "_key": "!actors.items!US3ADEYYIxvu2dYt.qNsYRpZLeNOxqC51",
    "sort": 400,
    "ownership": {
     "default": 0
@@ -363,7 +363,7 @@
        },
        {
         "key": "immune",
-        "value": "spell:Magic Missile",
+        "value": "spell:Jorhim's Magic Missile",
         "when": "",
         "label": "Shield"
        }
@@ -635,7 +635,7 @@
    "folder": null
   },
   {
-   "name": "Wall of Force",
+   "name": "Halvard's Wall of Force",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
    "system": {
@@ -643,7 +643,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/wall-of-force"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/halvards-wall-of-force"
     },
     "level": 5,
     "className": "",
@@ -686,8 +686,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.5hER9G7OSUDbnEfc"
    },
-   "_id": "XXUJHhzKaISBY0u8",
-   "_key": "!actors.items!US3ADEYYIxvu2dYt.XXUJHhzKaISBY0u8",
+   "_id": "gZnn8TYNkJz9kYQw",
+   "_key": "!actors.items!US3ADEYYIxvu2dYt.gZnn8TYNkJz9kYQw",
    "sort": 1000,
    "ownership": {
     "default": 0
@@ -695,7 +695,7 @@
    "folder": null
   },
   {
-   "name": "Chain Lightning",
+   "name": "Zolaeir's Chain Lightning",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
    "system": {
@@ -703,7 +703,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/chain-lightning"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/zolaeirs-chain-lightning"
     },
     "level": 6,
     "className": "",
@@ -746,8 +746,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.K5yC38tndzb5KEst"
    },
-   "_id": "fJoeVZ3OjsnsYcw1",
-   "_key": "!actors.items!US3ADEYYIxvu2dYt.fJoeVZ3OjsnsYcw1",
+   "_id": "2kXQQJAkcxbmENuT",
+   "_key": "!actors.items!US3ADEYYIxvu2dYt.2kXQQJAkcxbmENuT",
    "sort": 1100,
    "ownership": {
     "default": 0

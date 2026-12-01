@@ -105,7 +105,7 @@ plan = await I.planImport(I.readImport(JSON.stringify({ type: "character", name:
   gear: "Rope, Hemp (50ft); Sword, Long" })), { find });
 const sp = plan.found.filter(x => x.pack === "spells");
 assert.ok(sp.some(x => x.name === "Animate Dead (Greater)" && !x.className), "the Greater spell, no class from its bracket");
-assert.ok(sp.some(x => x.name === "Magic Missile" && x.className === "Wizard"));
+assert.ok(sp.some(x => x.name === "Jorhim's Magic Missile" && x.className === "Wizard"));
 assert.deepEqual(plan.picks.map(p => [p.name, p.weapons.join(), p.pick]), [["Weapon Specialisation", "Greatsword", ""], ["Attribute Bonus", "", "con"]]);
 assert.ok(!plan.missing.some(m => m.includes("Weapon Specialisation")), "a class feature in feats is a pick, not a missing feat");
 assert.equal(plan.found.filter(x => x.pack === "equipment").length, 2, "semicolons split, commas don't");

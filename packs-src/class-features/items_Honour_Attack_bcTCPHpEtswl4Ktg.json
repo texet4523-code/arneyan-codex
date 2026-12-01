@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-visored-helm.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Add your Charisma modifier to your first attack roll each round against your Challenged foe. Always on.</li><li>15th level: once per encounter, your first hit on your Challenged foe doubles the weapon's damage dice (flat modifiers are not doubled). It never stacks with another doubling, such as a lance's charge: use one.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Add your Charisma modifier to your first attack roll each round against your Challenged foe.</li><li>15th level: once per encounter, your first hit on your Challenged foe doubles the weapon's damage dice (flat modifiers are not doubled). It never stacks with another doubling, such as a lance's charge: use one.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

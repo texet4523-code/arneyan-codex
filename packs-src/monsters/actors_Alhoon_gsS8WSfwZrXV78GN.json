@@ -294,7 +294,7 @@
        },
        {
         "key": "immune",
-        "value": "spell:Magic Missile",
+        "value": "spell:Jorhim's Magic Missile",
         "when": "",
         "label": "Shield"
        }
@@ -448,7 +448,7 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-domino-mask.svg",
    "system": {
-    "description": "<p><strong>Range 60ft</strong>; one creature sees its worst fear. <strong>Will negates</strong>.</p><ul><li>On a failed save it must make a <strong>Fortitude save</strong>: failure reduces it to <strong>0 HP</strong> from fright (a player character is unconscious but stable; a monster dies, as at <strong>0 HP</strong>); success deals <strong>3d6 psychic damage</strong>.</li><li>Mindless creatures and creatures immune to fear are unaffected.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Illusionist, Necromancer, Warlock</p>",
+    "description": "<p><strong>Range 60ft</strong>; one creature sees its worst fear. <strong>Will save</strong>.</p><ul><li>On a failure it takes <strong>1d6</strong> psychic damage per level (maximum <strong>10d6</strong>) and is <strong>Frightened</strong> of you for <strong>1d4</strong> rounds; on a success, half damage and Shaken.</li><li>Mindless creatures and creatures immune to fear are unaffected.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Illusionist, Necromancer, Warlock</p>",
     "source": {
      "book": "phb",
      "page": 0,
@@ -471,8 +471,8 @@
     "ritual": false,
     "prepared": false,
     "save": "will",
-    "saveEffect": "Negates (on a failure it makes a Fortitude save: failure drops it to 0 HP, success takes 3d6 psychic damage)",
-    "damage": "3d6",
+    "saveEffect": "Half damage and Shaken (on a failure, Frightened of you for 1d4 rounds)",
+    "damage": "(min(@cl, 10))d6",
     "damageType": "psychic",
     "reversible": false,
     "costly": false,
@@ -505,7 +505,7 @@
    "folder": null
   },
   {
-   "name": "Wall of Force",
+   "name": "Halvard's Wall of Force",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
    "system": {
@@ -513,7 +513,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/wall-of-force"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/halvards-wall-of-force"
     },
     "level": 5,
     "className": "",
@@ -556,8 +556,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.5hER9G7OSUDbnEfc"
    },
-   "_id": "Wig4uTv0FE4h80qC",
-   "_key": "!actors.items!gsS8WSfwZrXV78GN.Wig4uTv0FE4h80qC",
+   "_id": "q6XgPf1g7mLpK6Yq",
+   "_key": "!actors.items!gsS8WSfwZrXV78GN.q6XgPf1g7mLpK6Yq",
    "sort": 800,
    "ownership": {
     "default": 0

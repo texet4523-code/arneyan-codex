@@ -205,6 +205,10 @@ def spell_names():
         d = json.load(open(f))
         if d.get("type") == "spell":
             names[d["name"].lower()] = d["name"]
+    # A renamed spell's old name still finds it ("One charge casts Magic Missile": Jorhim's Magic Missile).
+    for new, old in json.load(open(os.path.join(os.path.dirname(__file__), "data", "spell_renames.json")))["renames"].items():
+        if new.lower() in names:
+            names.setdefault(old.lower(), names[new.lower()])
     return names
 
 

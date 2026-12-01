@@ -39,7 +39,7 @@ for (const [n, c, id] of [["Divine Intervention", "Cleric", "PhdBHCSAzFgJFz5b"],
   ["Path, Patron and Pact", "Warlock", "KGUdCUGs7JdT7FUT"], ["Second Path gift", "Warlock", "ExQfX6J8B6CA1vbj"], ["Hag's Vigour", "Witch", "JuIQSx1fp9et1XBb"], ["Blood Burn", "Sorcerer", "WpKhYgjUj5yry3Hi"]])
   assert.equal(feat(n, c)._id, id, `${n} keeps its id`);
 const M = await import("../arneyan/module/migrate.mjs");
-assert.equal(M.CLASS_REWORK, "0.10.147");
+assert.equal(M.CLASS_REWORK, "0.10.148");
 for (const id of ["tKjUGhmoYFPguIGY", "4GElPAMUOsgjLcSl", "VkVLCNJ3it9jWN1i"]) assert.ok(M.DROPPED_FEATURES.has(`Compendium.arneyan.class-features.Item.${id}`), id);
 assert.ok(!M.DROPPED_FEATURES.has("Compendium.arneyan.class-features.Item.WpKhYgjUj5yry3Hi"), "Blood Burn is back");
 assert.deepEqual(M.RENAMED_FEATURES["Compendium.arneyan.class-features.Item.iG2fFKdcciI8ytpv"], ["Spellburn", "Metamagic"]);
@@ -110,7 +110,7 @@ assert.ok(!/Mighty Deed of Arms feat/.test(combat));
 const eq = docs("equipment");
 assert.ok(!eq.some(d => ["Tags", "Price bands for magical goods, alchemy and spell components", "Money", "Selling"].includes(d.name)));
 const sp = docs("spells");
-assert.equal(sp.find(s => s.name === "Delayed Blast Fireball").system.damage, "(min(@cl, 12))d6 + 1 * min(@cl, 12)");
+assert.equal(sp.find(s => s.name === "Hoshiro's Delayed Blast Fireball").system.damage, "(min(@cl, 12))d6 + 1 * min(@cl, 12)");
 assert.equal(sp.find(s => s.name === "Earthquake").system.template.sizeFormula, "min(5*@cl, 100)");
 assert.ok(/between −40 and 50 degrees Celsius/.test(plain(sp.find(s => s.name === "Endure Elements").system.description)), "Endure Elements in Celsius");
 

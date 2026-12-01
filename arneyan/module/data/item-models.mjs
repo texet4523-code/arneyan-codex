@@ -241,6 +241,9 @@ export class KitData extends BaseItemData {
   static defineSchema() {
     return {
       ...base(), className: str(),
+      /** The attribute the class casts with under this kit, in place of the class's own (HB 0.10.110: the
+       * Glamourwright's Charisma); blank: the class's own. */
+      castingAbility: str(),
       /** A deity's or patron's alignment (books v0.10.19): a servant's or a Warlock's Allegiance comes from it. */
       alignment: str(),
       /** Kit features, each gained at a class level. */
@@ -296,6 +299,9 @@ export class AbilityData extends BaseItemData {
       className: str(),
       /** What a player picks when using it (Lay on Hands: Heal, Cure Disease, Divine Healing). Several: a prompt. */
       activities: activityField(),
+      /** Spells it keeps prepared from a class level (HB 0.10.110: the Illusionist's Change Self, Shadow Monsters and
+       * Shadow Magic); progression.mjs puts them on the sheet. */
+      grantSpells: new ArrayField(new SchemaField({ name: str(), level: int(1, { min: 0 }) })),
       ...effectFields()
     };
   }

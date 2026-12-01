@@ -77,6 +77,48 @@ export async function syncClassFeatures(actor, cls, options = { arneyanGrant: tr
   if (toDelete.length) await actor.deleteEmbeddedDocuments("Item", toDelete);
   if (create.length) await actor.createEmbeddedDocuments("Item", create, { ...options, parent: undefined });
   await dropReplaced(actor, cls, options);
+  await syncGrantedSpells(actor, cls, options);
+  return create.map(c => c.name);
+}
+
+/**
+ * Spells this class's features keep prepared (HB 0.10.110: "You always have Change Self prepared; it doesn't count
+ * against your prepared spells"): each from its class level, from the Spells compendium, marked prepared. A spell of
+ * that name already on the sheet is marked prepared instead; one this gave goes again if the class drops below its
+ * level. What a feature grants is read from its compendium entry, so a world copy from before needs no update.
+ */
+export async function syncGrantedSpells(actor, cls, options = { arneyanGrant: true }) {
+  if (!actor || !cls) return [];
+  const level = Number(cls.system?.levels) || 1;
+  const wants = [];
+  for (const f of grantedBy(actor, cls)) {
+    const src = f.getFlag(FLAG, "source");
+    const doc = src ? await fromUuid(src).catch(() => null) : null;
+    for (const g of doc?.system?.grantSpells ?? f.system?.grantSpells ?? []) wants.push({ ...g, from: f });
+  }
+  const mine = actor.items.filter(i => i.type === "spell" && i.getFlag(FLAG, "grantedSpell") === cls.id);
+  const gone = mine.filter(s => !wants.some(w => w.name === s.name && w.level <= level)).map(s => s.id);
+  if (gone.length) await actor.deleteEmbeddedDocuments("Item", gone);
+  const pack = game.packs.get(`${FLAG}.spells`);
+  const index = pack ? await pack.getIndex() : [];
+  const create = [], prep = [];
+  for (const w of wants.filter(w => w.level <= level)) {
+    const have = actor.items.find(i => i.type === "spell" && i.name === w.name);
+    if (have) { if (!have.system.prepared) prep.push({ _id: have.id, "system.prepared": true }); continue; }
+    const e = index.find?.(x => x.name === w.name);
+    const doc = e ? await pack.getDocument(e._id) : null;
+    if (!doc) continue;
+    const data = doc.toObject();
+    delete data._id;
+    data.folder = null;
+    foundry.utils.setProperty(data, "system.prepared", true);
+    foundry.utils.setProperty(data, "system.className", cls.name);
+    foundry.utils.setProperty(data, `flags.${FLAG}.grantedSpell`, cls.id);
+    foundry.utils.setProperty(data, "_stats.compendiumSource", doc.uuid);
+    create.push(data);
+  }
+  if (prep.length) await actor.updateEmbeddedDocuments("Item", prep);
+  if (create.length) await actor.createEmbeddedDocuments("Item", create, { ...options, parent: undefined });
   return create.map(c => c.name);
 }
 
@@ -138,6 +180,8 @@ export async function removeGrants(actor, source) {
     const kits = actor.items.filter(i => i.type === "kit" && i.system.className
       && (base === i.system.className.toLowerCase() || base.startsWith(i.system.className.toLowerCase() + " ")));
     ids.push(...kits.map(k => k.id), ...kits.flatMap(k => grantedBy(actor, k).map(i => i.id)));
+    // And the spells its features kept prepared (syncGrantedSpells).
+    ids.push(...actor.items.filter(i => i.type === "spell" && i.getFlag(FLAG, "grantedSpell") === source.id).map(i => i.id));
     // Take off the HP and Luck this class gave.
     const hp = (source.system.hpRolls ?? []).reduce((a, b) => a + b, 0);
     const luck = (source.system.luckGains ?? []).reduce((a, b) => a + b, 0);

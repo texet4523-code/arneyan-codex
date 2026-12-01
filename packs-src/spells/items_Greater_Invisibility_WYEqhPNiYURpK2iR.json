@@ -1,7 +1,7 @@
 {
  "_id": "WYEqhPNiYURpK2iR",
  "_key": "!items!WYEqhPNiYURpK2iR",
- "name": "Improved Invisibility",
+ "name": "Greater Invisibility",
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-domino-mask.svg",
  "system": {
@@ -9,7 +9,7 @@
   "source": {
    "book": "phb",
    "page": 0,
-   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/improved-invisibility"
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/greater-invisibility"
   },
   "level": 4,
   "className": "",
@@ -44,7 +44,7 @@
   },
   "applies": [
    {
-    "name": "Improved Invisibility",
+    "name": "Greater Invisibility",
     "target": "target",
     "rounds": "10*@cl",
     "statuses": [
@@ -56,7 +56,7 @@
  },
  "effects": [],
  "folder": "gmeeLA9Ry0Rv4bd0",
- "sort": 233,
+ "sort": 228,
  "ownership": {
   "default": 0
  },

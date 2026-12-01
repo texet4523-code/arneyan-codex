@@ -1,7 +1,7 @@
 {
  "_id": "Jfoz0POJfUxp55qa",
  "_key": "!items!Jfoz0POJfUxp55qa",
- "name": "Teleportation Circle",
+ "name": "Elnora's Teleportation Circle",
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-magic-portal.svg",
  "system": {
@@ -9,7 +9,7 @@
   "source": {
    "book": "phb",
    "page": 0,
-   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/teleportation-circle"
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/elnoras-teleportation-circle"
   },
   "level": 8,
   "className": "Wizard",
@@ -44,7 +44,7 @@
  },
  "effects": [],
  "folder": "8Ed5D8Wy08SRs3fv",
- "sort": 411,
+ "sort": 395,
  "ownership": {
   "default": 0
  },

@@ -167,7 +167,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-hooded-figure.svg",
    "system": {
-    "description": "<p>Casts as a 10th-level wizard (spell <strong>DC 17</strong>). Typical spells: @UUID[Compendium.arneyan.spells.Item.AQrHYMRn6oDA17KZ]{Magic Missile}, @UUID[Compendium.arneyan.spells.Item.hKa4zuGE3Wqlu9jX]{Shield}, @UUID[Compendium.arneyan.spells.Item.46zEhtoX4b0YgM31]{Invisibility}, @UUID[Compendium.arneyan.spells.Item.rDpdzZoIy4ena8a1]{Web} (@Check[ref|dc:17]{Reflex DC 17}), @UUID[Compendium.arneyan.spells.Item.yYUNzeina2wZOAwO]{Lightning Bolt} (@Check[ref|dc:17]{Reflex DC 17}), @UUID[Compendium.arneyan.spells.Item.rBcnhLiT5w4NlZTl]{Fly}, @UUID[Compendium.arneyan.spells.Item.WYEqhPNiYURpK2iR]{Improved Invisibility}, @UUID[Compendium.arneyan.spells.Item.n8TMmevXLiQJvt74]{Cloudkill} (@Check[fort|dc:17]{Fortitude DC 17}).</p>",
+    "description": "<p>Casts as a 10th-level wizard (spell <strong>DC 17</strong>). Typical spells: @UUID[Compendium.arneyan.spells.Item.AQrHYMRn6oDA17KZ]{Magic Missile}, @UUID[Compendium.arneyan.spells.Item.hKa4zuGE3Wqlu9jX]{Shield}, @UUID[Compendium.arneyan.spells.Item.46zEhtoX4b0YgM31]{Invisibility}, @UUID[Compendium.arneyan.spells.Item.rDpdzZoIy4ena8a1]{Web} (@Check[ref|dc:17]{Reflex DC 17}), @UUID[Compendium.arneyan.spells.Item.yYUNzeina2wZOAwO]{Lightning Bolt} (@Check[ref|dc:17]{Reflex DC 17}), @UUID[Compendium.arneyan.spells.Item.rBcnhLiT5w4NlZTl]{Fly}, @UUID[Compendium.arneyan.spells.Item.WYEqhPNiYURpK2iR]{Greater Invisibility}, @UUID[Compendium.arneyan.spells.Item.n8TMmevXLiQJvt74]{Cloudkill} (@Check[fort|dc:17]{Fortitude DC 17}).</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -200,7 +200,7 @@
    "folder": null
   },
   {
-   "name": "Magic Missile",
+   "name": "Jorhim's Magic Missile",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
    "system": {
@@ -208,7 +208,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/magic-missile"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/jorhims-magic-missile"
     },
     "level": 1,
     "className": "",
@@ -253,8 +253,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.AQrHYMRn6oDA17KZ"
    },
-   "_id": "5NKofiR3NXO73yED",
-   "_key": "!actors.items!zik3vWIjwaHY1wga.5NKofiR3NXO73yED",
+   "_id": "fPCyoRLZI8vXOLzc",
+   "_key": "!actors.items!zik3vWIjwaHY1wga.fPCyoRLZI8vXOLzc",
    "sort": 300,
    "ownership": {
     "default": 0
@@ -325,7 +325,7 @@
        },
        {
         "key": "immune",
-        "value": "spell:Magic Missile",
+        "value": "spell:Jorhim's Magic Missile",
         "when": "",
         "label": "Shield"
        }
@@ -639,7 +639,7 @@
    "folder": null
   },
   {
-   "name": "Improved Invisibility",
+   "name": "Greater Invisibility",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-domino-mask.svg",
    "system": {
@@ -647,7 +647,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/improved-invisibility"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/greater-invisibility"
     },
     "level": 4,
     "className": "",
@@ -682,7 +682,7 @@
     },
     "applies": [
      {
-      "name": "Improved Invisibility",
+      "name": "Greater Invisibility",
       "target": "target",
       "rounds": "10*@cl",
       "statuses": [
@@ -701,8 +701,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.WYEqhPNiYURpK2iR"
    },
-   "_id": "eG2LHbpcNlXHQfm3",
-   "_key": "!actors.items!zik3vWIjwaHY1wga.eG2LHbpcNlXHQfm3",
+   "_id": "xRadYnc7arir1lPx",
+   "_key": "!actors.items!zik3vWIjwaHY1wga.xRadYnc7arir1lPx",
    "sort": 900,
    "ownership": {
     "default": 0

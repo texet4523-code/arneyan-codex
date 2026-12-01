@@ -54,7 +54,7 @@
     5,
     4,
     4,
-    2,
+    3,
     2,
     2,
     0
@@ -231,7 +231,7 @@
    "folder": null
   },
   {
-   "name": "Magic Missile",
+   "name": "Jorhim's Magic Missile",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
    "system": {
@@ -239,7 +239,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/magic-missile"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/jorhims-magic-missile"
     },
     "level": 1,
     "className": "",
@@ -284,8 +284,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.AQrHYMRn6oDA17KZ"
    },
-   "_id": "XJYHegkEM4OE6i92",
-   "_key": "!actors.items!vkfHqwu0r9kTRmZA.XJYHegkEM4OE6i92",
+   "_id": "yRlhAgRDhdFi0m4L",
+   "_key": "!actors.items!vkfHqwu0r9kTRmZA.yRlhAgRDhdFi0m4L",
    "sort": 400,
    "ownership": {
     "default": 0
@@ -356,7 +356,7 @@
        },
        {
         "key": "immune",
-        "value": "spell:Magic Missile",
+        "value": "spell:Jorhim's Magic Missile",
         "when": "",
         "label": "Shield"
        }
@@ -910,7 +910,7 @@
    "folder": null
   },
   {
-   "name": "Chain Lightning",
+   "name": "Zolaeir's Chain Lightning",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
    "system": {
@@ -918,7 +918,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/chain-lightning"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/zolaeirs-chain-lightning"
     },
     "level": 6,
     "className": "",
@@ -961,8 +961,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.K5yC38tndzb5KEst"
    },
-   "_id": "ITCstua3J40MVZWZ",
-   "_key": "!actors.items!vkfHqwu0r9kTRmZA.ITCstua3J40MVZWZ",
+   "_id": "1xibn8f0LSiDIFI5",
+   "_key": "!actors.items!vkfHqwu0r9kTRmZA.1xibn8f0LSiDIFI5",
    "sort": 1400,
    "ownership": {
     "default": 0

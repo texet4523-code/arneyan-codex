@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-domino-mask.svg",
  "system": {
-  "description": "<p><strong>Self</strong>; <strong>1 minute per level</strong>. Your image appears <strong>2ft</strong> from your true position; each weapon attack or single-target spell against you has a 50% chance to hit the image and fail (roll <strong>d20</strong>, 1-10). Area effects are unaffected.</p><p class=\"arn-note\"><strong>Classes:</strong> Illusionist</p>",
+  "description": "<p><strong>Range 120ft</strong>; <strong>1 minute per level</strong> (concentration).</p><ul><li>An exact double of you appears in range.</li><li>As part of your action, give it one instruction (\"run to that lever\", \"draw the guards off\"); it carries it out at your speed and improvises sensibly.</li><li>It can pretend to act, speak and fight, but can't touch, move or harm anything.</li><li>You can cast spells from its space as if you stood there.</li><li>A creature that touches it, or sees it fail to affect something, makes a <strong>Will save</strong> to see through it.</li><li>One hit or damaging effect destroys it.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Illusionist</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -18,15 +18,15 @@
   ],
   "school": "Illusion",
   "castingTime": "1 action",
-  "range": "Self",
+  "range": "Range 120ft",
   "duration": "",
   "area": "",
   "components": "V, S",
-  "concentration": false,
+  "concentration": true,
   "ritual": false,
   "prepared": false,
-  "save": "",
-  "saveEffect": "",
+  "save": "will",
+  "saveEffect": "Sees through it",
   "damage": "",
   "damageType": "",
   "reversible": false,
@@ -44,7 +44,7 @@
  },
  "effects": [],
  "folder": "TosiXyO7gR9by0QD",
- "sort": 162,
+ "sort": 160,
  "ownership": {
   "default": 0
  },

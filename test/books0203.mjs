@@ -65,7 +65,7 @@ assert.equal(feat("Panache", "Swashbuckler").uses.formula, "max(1, @cha.mod)");
 assert.equal(feat("Panache", "Swashbuckler").uses.per, "encounter");
 const fm = feat("Flourish Manoeuvres", "Swashbuckler").activities;
 assert.deepEqual(fm.map(a => [a.name, a.minLevel]), [["Parry", 0], ["Riposte", 0], ["Acrobatic Escape", 6], ["Cut Off", 11]]);
-assert.equal(fm[0].bonus, "@bth", "a Parry roll is d20 + BtH + Dexterity");
+assert.equal(fm[0].bonus, "@bth + @meleeMagic", "a Parry roll is d20 + BtH + Dexterity + the weapon's magic bonus (HB 0.10.110)");
 assert.deepEqual([["Acrobatic Escape", 6], ["Disarming Strike", 4], ["Balestra", 7], ["Relentless Assault", 9], ["Master Duelist", 10]].map(([n]) => [n, feat(n, "Swashbuckler").level]),
   [["Acrobatic Escape", 6], ["Disarming Strike", 4], ["Balestra", 7], ["Relentless Assault", 9], ["Master Duelist", 10]]);
 assert.deepEqual(feat("Relentless Assault", "Swashbuckler").activities.map(a => a.formula), ["1d6", "2d6"]);

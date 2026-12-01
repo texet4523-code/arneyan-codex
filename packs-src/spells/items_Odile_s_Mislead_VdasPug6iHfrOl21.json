@@ -1,7 +1,7 @@
 {
  "_id": "VdasPug6iHfrOl21",
  "_key": "!items!VdasPug6iHfrOl21",
- "name": "Mislead",
+ "name": "Odile's Mislead",
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-domino-mask.svg",
  "system": {
@@ -9,7 +9,7 @@
   "source": {
    "book": "phb",
    "page": 0,
-   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/mislead"
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/odiles-mislead"
   },
   "level": 5,
   "className": "",
@@ -45,7 +45,7 @@
   },
   "applies": [
    {
-    "name": "Mislead",
+    "name": "Odile's Mislead",
     "target": "self",
     "rounds": "@cl",
     "statuses": [
@@ -57,7 +57,7 @@
  },
  "effects": [],
  "folder": "ou2DIMq26iUx90nk",
- "sort": 286,
+ "sort": 288,
  "ownership": {
   "default": 0
  },

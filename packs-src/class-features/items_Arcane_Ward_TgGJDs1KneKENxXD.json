@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-wizard-face.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> When you spend a spell slot to cast a spell, you gain <strong>temporary HP</strong> equal to twice the spell's level until the encounter ends (<strong>1 minute</strong> outside one). Keep the higher amount; it doesn't stack. Always on.</li><li>8th level: three times the spell's level.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> When you spend a spell slot to cast a spell, you gain <strong>temporary HP</strong> equal to twice the spell's level until the encounter ends (<strong>1 minute</strong> outside one). Keep the higher amount; it doesn't stack.</li><li>8th level: three times the spell's level.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

@@ -290,7 +290,7 @@ ARNEYAN.conditions = {
   // The rest of the Codex's conditions table (Section IV).
   confused: { name: "Confused", icon: "spinning-top", rules: [R("note.init", "Confused: roll 1d10 at the start of each turn (1-3 attack the nearest creature, 4-6 do nothing, 7-8 move randomly at full speed, 9-10 act normally)")],
     text: "Acts at random. At the start of each of its turns roll 1d10: 1-3 it attacks the nearest creature, friend or foe; 4-6 it does nothing; 7-8 it moves in a random direction at full speed; 9-10 it acts normally." },
-  // HB v0.10.103: Shaken covers the next attack roll or check.
+  // HB v0.10.103: Shaken covers the next attack roll or check (HB 0.10.110: not a save, which reads adv.save).
   shaken: { name: "Shaken", icon: "shaking-hands", rules: [R("adv.attack", -1), R("adv.check", -1), R("note.attack", "Shaken: remove it after this roll"), R("note.check", "Shaken: remove it after this check")],
     text: "Disadvantage on its next attack roll or check. Ends after that roll or check, or the effect's duration." },
   slowed: { name: "Slowed", icon: "snail", rules: [R("speed.mult", 0.5), R("note.attack", "Slowed: only one attack per round")],

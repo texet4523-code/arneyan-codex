@@ -54,8 +54,8 @@
     5,
     4,
     4,
+    3,
     2,
-    1,
     1,
     0
    ],
@@ -257,7 +257,7 @@
        },
        {
         "key": "immune",
-        "value": "spell:Magic Missile",
+        "value": "spell:Jorhim's Magic Missile",
         "when": "",
         "label": "Shield"
        }
@@ -349,13 +349,13 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-magic-shield.svg",
    "system": {
-    "description": "<p><strong>Range 120ft</strong>; one creature, object or <strong>20ft</strong>-radius area.</p><ul><li>Each ongoing spell effect there ends automatically if the spell's level is 3 or lower; for a higher level, make a casting check (<strong>d20</strong> + casting-stat modifier + half your level (minimum 1)) vs <strong>DC 10</strong> + the spell's level.</li><li>A magic item in the area is suppressed for <strong>1d4</strong> rounds if you succeed on a casting check against <strong>DC 10</strong> + its rarity (Uncommon 1, Rare 3, Very Rare 5); a worn or carried item uses its bearer's <strong>Will save</strong> instead.</li><li>Artefacts and Uniques are unaffected.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Cleric, Warlock, Bard, Paladin, Spellblade, Witch</p>",
+    "description": "<p><strong>Range 120ft</strong>; one creature, object or <strong>20ft</strong>-radius area.</p><ul><li>Each ongoing spell effect there ends automatically if the spell's level is 4th or lower; for a higher level, make a casting check (<strong>d20</strong> + casting-stat modifier + half your level (minimum 1)) vs <strong>DC 10</strong> + the spell's level.</li><li>A magic item in the area is suppressed for <strong>1d4</strong> rounds if you succeed on a casting check against <strong>DC 10</strong> + its rarity (Uncommon 1, Rare 3, Very Rare 5); a worn or carried item uses its bearer's <strong>Will save</strong> instead.</li><li>Artefacts and Uniques are unaffected.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Cleric, Warlock, Bard, Paladin, Spellblade, Witch</p>",
     "source": {
      "book": "phb",
      "page": 0,
      "url": "https://arneyan-wiki.pages.dev/#/rules/spells/dispel-magic"
     },
-    "level": 3,
+    "level": 4,
     "className": "",
     "classes": [
      "Wizard",
@@ -411,7 +411,7 @@
    "folder": null
   },
   {
-   "name": "Wall of Force",
+   "name": "Halvard's Wall of Force",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
    "system": {
@@ -419,7 +419,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/wall-of-force"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/halvards-wall-of-force"
     },
     "level": 5,
     "className": "",
@@ -462,8 +462,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.5hER9G7OSUDbnEfc"
    },
-   "_id": "amIoiR2U5lE7dxU0",
-   "_key": "!actors.items!jjif6jFlPfDsoZut.amIoiR2U5lE7dxU0",
+   "_id": "2Mrpx2CWsUoZMbhA",
+   "_key": "!actors.items!jjif6jFlPfDsoZut.2Mrpx2CWsUoZMbhA",
    "sort": 600,
    "ownership": {
     "default": 0
@@ -471,7 +471,7 @@
    "folder": null
   },
   {
-   "name": "Globe of Invulnerability",
+   "name": "Kas'zin's Globe of Invulnerability",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-magic-shield.svg",
    "system": {
@@ -479,7 +479,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/globe-of-invulnerability"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/kaszins-globe-of-invulnerability"
     },
     "level": 6,
     "className": "",
@@ -522,8 +522,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.kU2XAL9NNqNtyJ7S"
    },
-   "_id": "YOLoNX3AoZEiRfWL",
-   "_key": "!actors.items!jjif6jFlPfDsoZut.YOLoNX3AoZEiRfWL",
+   "_id": "1w2JOPZ3LLUv1opY",
+   "_key": "!actors.items!jjif6jFlPfDsoZut.1w2JOPZ3LLUv1opY",
    "sort": 700,
    "ownership": {
     "default": 0
@@ -531,7 +531,7 @@
    "folder": null
   },
   {
-   "name": "Chain Lightning",
+   "name": "Zolaeir's Chain Lightning",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
    "system": {
@@ -539,7 +539,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/chain-lightning"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/zolaeirs-chain-lightning"
     },
     "level": 6,
     "className": "",
@@ -582,8 +582,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.K5yC38tndzb5KEst"
    },
-   "_id": "sXIaVKtsl2x8opV2",
-   "_key": "!actors.items!jjif6jFlPfDsoZut.sXIaVKtsl2x8opV2",
+   "_id": "7crCLdPk8CbZ8r3Y",
+   "_key": "!actors.items!jjif6jFlPfDsoZut.7crCLdPk8CbZ8r3Y",
    "sort": 800,
    "ownership": {
     "default": 0
@@ -591,7 +591,7 @@
    "folder": null
   },
   {
-   "name": "Maze",
+   "name": "Venaran's Maze",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-magic-portal.svg",
    "system": {
@@ -599,7 +599,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/maze"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/venarans-maze"
     },
     "level": 8,
     "className": "Wizard",
@@ -641,8 +641,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.35OfUCQegJFuZ6eJ"
    },
-   "_id": "e4ouZA2OTTgBEne6",
-   "_key": "!actors.items!jjif6jFlPfDsoZut.e4ouZA2OTTgBEne6",
+   "_id": "N8ZLGbzJrposRAoN",
+   "_key": "!actors.items!jjif6jFlPfDsoZut.N8ZLGbzJrposRAoN",
    "sort": 900,
    "ownership": {
     "default": 0

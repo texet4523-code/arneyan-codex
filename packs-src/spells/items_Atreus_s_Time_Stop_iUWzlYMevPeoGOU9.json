@@ -1,7 +1,7 @@
 {
  "_id": "iUWzlYMevPeoGOU9",
  "_key": "!items!iUWzlYMevPeoGOU9",
- "name": "Time Stop",
+ "name": "Atreus's Time Stop",
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-transform.svg",
  "system": {
@@ -9,7 +9,7 @@
   "source": {
    "book": "phb",
    "page": 0,
-   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/time-stop"
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/atreuss-time-stop"
   },
   "level": 9,
   "className": "Wizard",
@@ -44,7 +44,7 @@
  },
  "effects": [],
  "folder": "DZhLUyqqvQ2IZkrt",
- "sort": 444,
+ "sort": 417,
  "ownership": {
   "default": 0
  },

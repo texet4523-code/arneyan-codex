@@ -231,7 +231,7 @@
    "folder": null
   },
   {
-   "name": "Magic Missile",
+   "name": "Jorhim's Magic Missile",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
    "system": {
@@ -239,7 +239,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/magic-missile"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/jorhims-magic-missile"
     },
     "level": 1,
     "className": "",
@@ -284,8 +284,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.AQrHYMRn6oDA17KZ"
    },
-   "_id": "ozUwAKenrzQgbmhm",
-   "_key": "!actors.items!vwAAY85oqbVZ9jEL.ozUwAKenrzQgbmhm",
+   "_id": "N93ZxcToUizs3XZH",
+   "_key": "!actors.items!vwAAY85oqbVZ9jEL.N93ZxcToUizs3XZH",
    "sort": 400,
    "ownership": {
     "default": 0
@@ -356,7 +356,7 @@
        },
        {
         "key": "immune",
-        "value": "spell:Magic Missile",
+        "value": "spell:Jorhim's Magic Missile",
         "when": "",
         "label": "Shield"
        }

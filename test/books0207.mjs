@@ -53,7 +53,7 @@ assert.equal(D.deadlyShotDice(shooter(15), pistol, "2d6r<=2x + 1d4"), "2d6x + 1d
 assert.equal(D.deadlyShotDice(shooter(8), pistol, "2d6x"), "", "not before 9th");
 assert.equal(D.deadlyShotDice(shooter(12), sword, "1d8"), "", "firearms only");
 assert.equal(D.deadlyShotDice({ type: "character", items: [{ type: "class", name: "Gunslinger", system: { levels: 12 } }] }, pistol, "2d6x"), "", "only with the feature");
-assert.equal(M.CLASS_REWORK, "0.10.147", "worlds take Deadly Shot");
+assert.equal(M.CLASS_REWORK, "0.10.148", "worlds take Deadly Shot");
 
 // ---- Background Feats (an optional rule)
 const bg = read("feats", j => j.system.path === "Background Path");

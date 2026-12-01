@@ -12,7 +12,7 @@ import re
 # Spells whose Save column is "—" in both books, though the text names a save.
 # (Polymorph: the books v0.10.11 print Touch, a touch attack on an unwilling creature. Since HB v0.10.74 an unwilling
 # creature hit by Polymorph or Plane Shift then makes a Will save, Will negates: touch.mjs's TOUCH_THEN_SAVE.)
-SAVE_ADD = {"Forcecage": "ref", "Mislead": "will", "Dispel Magic": "will", "Polymorph": "will", "Plane Shift": "will"}
+SAVE_ADD = {"Forcecage": "ref", "Odile's Mislead": "will", "Dispel Magic": "will", "Polymorph": "will", "Plane Shift": "will"}
 
 EFFECT = {
     # HB v0.10.77: Book IV's Illusions and disbelief rule (a Will save on touching, being harmed by or studying it).
@@ -22,12 +22,13 @@ EFFECT = {
     # Illusions: a save sees through them.
     "Minor Illusion": "Sees through it",
     "Silent Image": "Sees through it",
-    "Improved Phantasmal Force": "Sees through it",
-    "Spectral Force": "Sees through it",
+    "Greater Phantasmal Force": "Half damage and not Prone (a creature that sees through it ignores it)",
+    "Displaced Image": "Sees through it",
+    "Major Image": "Sees through it",
     "Hallucinatory Terrain": "Sees through it",
     "Permanent Image": "Sees through it",
     "Veil": "Sees through it",
-    "Mislead": "Sees through the double",
+    "Odile's Mislead": "Sees through the double",
     "Shadow Monsters": "Sees through it and takes no damage from it",
     "Shadow Magic": "Sees through it and is unaffected",
     "Greater Shadow Magic": "Sees through it and is unaffected",
@@ -52,12 +53,14 @@ EFFECT = {
     "Shout": "Half damage and not Deafened",
     "Dreaming": "Half damage and no Exhaustion (Nightmare)",
     "Prismatic Spray": "Half damage (red, orange, yellow); the other colours as listed",
-    "Prismatic Wall": "Half damage (red, orange, yellow layers); the other layers as listed",
+    "Lyarin's Prismatic Wall": "Half damage (red, orange, yellow layers); the other layers as listed",
     "Prismatic Sphere": "Half damage (red, orange, yellow layers); the other layers as listed",
-    "Phantasmal Killer": "Negates (on a failure it makes a Fortitude save: failure drops it to 0 HP, success takes 3d6 psychic damage)",
+    # HB 0.10.110 (R-S56, K365): Phantasmal Killer no longer kills; Vision of Death (6th) does.
+    "Phantasmal Killer": "Half damage and Shaken (on a failure, Frightened of you for 1d4 rounds)",
+    "Vision of Death": "Negates (on a failure it makes a Fortitude save: failure drops it to 0 HP, success takes the damage and is Frightened of you for 1 round)",
     "Contact Other Plane": "No harm (your own Will save, DC 15, not your spell DC)",
     "Reverse Gravity": "Grabs a fixed object and stays put",
-    "Wall of Force": "Picks which side of the wall it is on",
+    "Halvard's Wall of Force": "Picks which side of the wall it is on",
     "Forcecage": "Slips out of the cage",
     "Dispel Magic": "A worn or carried magic item is not suppressed",
     # Reversible spells whose save is the reverse's.

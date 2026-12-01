@@ -24,7 +24,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
  * for an ally ("reach": its own reach; "aura": a Paladin's). `need`: an extra test (below).
  */
 export const PROMPTS = [
-  { item: "Flourish Manoeuvres", act: "Parry", on: "hit", who: "self", melee: true, text: "Parry: a Parry roll (d20 + BtH + Dexterity) against the attack roll; meet or beat it and the attack misses." },
+  { item: "Flourish Manoeuvres", act: "Parry", on: "hit", who: "self", melee: true, text: "Parry: a Parry roll (d20 + BtH + Dexterity + your weapon's magic bonus) against the attack roll; meet or beat it and the attack misses." },
   { item: "Flourish Manoeuvres", act: "Riposte", on: "miss", who: "self", melee: true, need: "inReach", text: "Riposte: one melee attack against it." },
   { item: "Flourish Manoeuvres", act: "Acrobatic Escape", on: "hit", who: "self", text: "Acrobatic Escape: halve this attack's damage, then move up to 10ft without provoking." },
   { item: "Flourish Manoeuvres", act: "Cut Off", on: "attack", who: "ally", need: "bravado", text: "Cut Off: it failed its save against your Bravado and attacked an ally within your reach: one melee attack against it." },

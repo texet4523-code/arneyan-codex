@@ -518,7 +518,7 @@
    "folder": null
   },
   {
-   "name": "Globe of Invulnerability (1/day)",
+   "name": "Kas'zin's Globe of Invulnerability (1/day)",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-magic-shield.svg",
    "system": {
@@ -526,7 +526,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/globe-of-invulnerability"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/kaszins-globe-of-invulnerability"
     },
     "level": 6,
     "className": "",
@@ -569,8 +569,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.kU2XAL9NNqNtyJ7S"
    },
-   "_id": "OqFjWpfmQZ6nvCtc",
-   "_key": "!actors.items!aBomDyADI1RsyGJS.OqFjWpfmQZ6nvCtc",
+   "_id": "CzRftnIfwAW5RrDj",
+   "_key": "!actors.items!aBomDyADI1RsyGJS.CzRftnIfwAW5RrDj",
    "sort": 800,
    "ownership": {
     "default": 0
@@ -638,7 +638,7 @@
    "folder": null
   },
   {
-   "name": "Wall of Force (1/day)",
+   "name": "Halvard's Wall of Force (1/day)",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
    "system": {
@@ -646,7 +646,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/wall-of-force"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/halvards-wall-of-force"
     },
     "level": 5,
     "className": "",
@@ -689,8 +689,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.5hER9G7OSUDbnEfc"
    },
-   "_id": "ymZQ1L7dvpYZREMT",
-   "_key": "!actors.items!aBomDyADI1RsyGJS.ymZQ1L7dvpYZREMT",
+   "_id": "P9Lof4oyTsaLNDlo",
+   "_key": "!actors.items!aBomDyADI1RsyGJS.P9Lof4oyTsaLNDlo",
    "sort": 1000,
    "ownership": {
     "default": 0

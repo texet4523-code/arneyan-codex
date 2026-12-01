@@ -189,7 +189,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-tentacles-skull.svg",
    "system": {
-    "description": "<p>Spell <strong>DC 17</strong>. <strong>3/day</strong> each: @UUID[Compendium.arneyan.spells.Item.5BabqoPlgFsjgySK]{Charm Person} (@Check[will|dc:17]{Will DC 17}), @UUID[Compendium.arneyan.spells.Item.kBpGm2UqsC7Kv0j9]{Mirror Image}, @UUID[Compendium.arneyan.spells.Item.tKux9yZ5Ic5Wj8Vw]{Scrying}, @UUID[Compendium.arneyan.spells.Item.oPVEvNFAtDMvupX1]{Suggestion} (@Check[will|dc:17]{Will DC 17}), @UUID[Compendium.arneyan.spells.Item.BqnljtarRPIIaAdQ]{Spectral Force}.</p>",
+    "description": "<p>Spell <strong>DC 17</strong>. <strong>3/day</strong> each: @UUID[Compendium.arneyan.spells.Item.5BabqoPlgFsjgySK]{Charm Person} (@Check[will|dc:17]{Will DC 17}), @UUID[Compendium.arneyan.spells.Item.kBpGm2UqsC7Kv0j9]{Mirror Image}, @UUID[Compendium.arneyan.spells.Item.tKux9yZ5Ic5Wj8Vw]{Scrying}, @UUID[Compendium.arneyan.spells.Item.oPVEvNFAtDMvupX1]{Suggestion} (@Check[will|dc:17]{Will DC 17}), @UUID[Compendium.arneyan.spells.Item.BqnljtarRPIIaAdQ]{Major Image}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -489,7 +489,7 @@
    "folder": null
   },
   {
-   "name": "Spectral Force (3/day)",
+   "name": "Major Image (3/day)",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-domino-mask.svg",
    "system": {
@@ -497,7 +497,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/spectral-force"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/major-image"
     },
     "level": 3,
     "className": "",
@@ -540,8 +540,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.BqnljtarRPIIaAdQ"
    },
-   "_id": "qW88EHp29MsnS7Hy",
-   "_key": "!actors.items!gQmKnDKT4RbMbfAD.qW88EHp29MsnS7Hy",
+   "_id": "DsAl2zuy855kg9GV",
+   "_key": "!actors.items!gQmKnDKT4RbMbfAD.DsAl2zuy855kg9GV",
    "sort": 800,
    "ownership": {
     "default": 0

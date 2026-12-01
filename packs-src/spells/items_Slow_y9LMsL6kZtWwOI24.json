@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-transform.svg",
  "system": {
-  "description": "<p><strong>Range 90ft</strong>; up to 1 creature per level, within <strong>30ft</strong> of each other. Targets are <strong>Slowed</strong> and take −2 AC for <strong>1 round per level</strong>. <strong>Will negates</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Sorcerer</p>",
+  "description": "<p><strong>Range 90ft</strong>; up to 1 creature per level, within <strong>30ft</strong> of each other. Targets are <strong>Slowed</strong> and take −2 AC for <strong>1 round per level</strong>. <strong>Will negates</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -15,7 +15,6 @@
   "className": "",
   "classes": [
    "Wizard",
-   "Illusionist",
    "Sorcerer"
   ],
   "school": "Transmutation",
@@ -62,7 +61,7 @@
  },
  "effects": [],
  "folder": "TosiXyO7gR9by0QD",
- "sort": 194,
+ "sort": 193,
  "ownership": {
   "default": 0
  },

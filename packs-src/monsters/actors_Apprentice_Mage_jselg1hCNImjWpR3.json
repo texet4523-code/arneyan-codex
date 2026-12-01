@@ -195,7 +195,7 @@
    "folder": null
   },
   {
-   "name": "Magic Missile",
+   "name": "Jorhim's Magic Missile",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
    "system": {
@@ -203,7 +203,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/magic-missile"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/jorhims-magic-missile"
     },
     "level": 1,
     "className": "",
@@ -248,8 +248,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.AQrHYMRn6oDA17KZ"
    },
-   "_id": "EH0KJQcolcLiDwpY",
-   "_key": "!actors.items!jselg1hCNImjWpR3.EH0KJQcolcLiDwpY",
+   "_id": "z0VewNqOiz0Odk46",
+   "_key": "!actors.items!jselg1hCNImjWpR3.z0VewNqOiz0Odk46",
    "sort": 300,
    "ownership": {
     "default": 0
@@ -320,7 +320,7 @@
        },
        {
         "key": "immune",
-        "value": "spell:Magic Missile",
+        "value": "spell:Jorhim's Magic Missile",
         "when": "",
         "label": "Shield"
        }
@@ -350,7 +350,7 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-charm.svg",
    "system": {
-    "description": "<p><strong>Range 90ft</strong>; <strong>15ft radius</strong>. Creatures with a total of <strong>2d4</strong> Levels + your caster level fall <strong>Unconscious</strong> for <strong>1d4</strong> minutes (lowest Level first; creatures of Level 5 or higher unaffected); damage wakes a sleeper. <strong>Will negates</strong>. Undead and constructs are immune.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Sorcerer, Bard, Necromancer, Witch</p>",
+    "description": "<p><strong>Range 90ft</strong>; <strong>15ft radius</strong>. Creatures with a total of <strong>2d4</strong> Levels + your caster level fall <strong>Unconscious</strong> for <strong>1d4</strong> minutes (lowest Level first; creatures of Level 5 or higher unaffected); damage wakes a sleeper. <strong>Will negates</strong>. Undead and constructs are immune.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Warlock, Sorcerer, Bard, Necromancer, Witch</p>",
     "source": {
      "book": "phb",
      "page": 0,
@@ -360,6 +360,7 @@
     "className": "",
     "classes": [
      "Wizard",
+     "Illusionist",
      "Warlock",
      "Sorcerer",
      "Bard",

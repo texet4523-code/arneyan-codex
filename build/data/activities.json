@@ -678,7 +678,7 @@
    {
     "name": "Quickened Illusion",
     "kind": "note",
-    "text": "When you cast a spell, spend Glamour equal to the level of a prepared Illusion spell of {1:2nd, 9:3rd, 15:4th} level or lower to cast it as part of the same action; it uses its slot as normal.",
+    "text": "When you cast a spell, you can also cast an Illusion spell you have prepared, of {1:2nd, 9:3rd, 15:4th} level or lower, as part of the same action. Spend Glamour equal to its level; it uses its slot as normal.",
     "minLevel": 0,
     "cost": 0,
     "per": "",
@@ -1387,9 +1387,9 @@
     "name": "Parry",
     "kind": "check",
     "ability": "dex",
-    "bonus": "@bth",
+    "bonus": "@bth + @meleeMagic",
     "reaction": true,
-    "text": "When a creature hits you with a melee attack: a Parry roll (d20 + your BtH + your Dexterity modifier). If your total equals or beats the attacker's roll, the attack misses, and it counts as a miss for Riposte."
+    "text": "When a creature hits you with a melee attack: a Parry roll (d20 + your BtH + your Dexterity modifier + your weapon's magic bonus). If your total equals or beats the attacker's roll, the attack misses, and it counts as a miss for Riposte."
    },
    {
     "minLevel": 0,
@@ -3537,10 +3537,10 @@
   "uses": {
    "max": 1,
    "per": "rest",
-   "formula": "max(1, @int.mod + floor(@cl/2))"
+   "formula": "max(1, @casting.illusionist + floor(@cl/2))"
   },
   "confidence": "high",
-  "why": "Books v0.10.58 (R-B55, K78): Glamour points equal to Intelligence modifier + half Illusionist level (minimum 1), all back on a full rest. The tricks spend it (uses.pool). 9th level: 2 back when an encounter starts with the pool empty (by hand). HB v0.10.86: Misdirect and Phantom Wound are Glamour's own tricks (1 point each)."
+  "why": "HB 0.10.110: the Illusionist's casting attribute's modifier (the Glamourwright's Charisma; @casting.illusionist, so another casting class doesn't count). Books v0.10.58 (R-B55, K78): Glamour points equal to Intelligence modifier + half Illusionist level (minimum 1), all back on a full rest. The tricks spend it (uses.pool). 9th level: 2 back when an encounter starts with the pool empty (by hand). HB v0.10.86: Misdirect and Phantom Wound are Glamour's own tricks (1 point each)."
  },
  "Mirage Step|Illusionist": {
   "activities": [
@@ -4134,7 +4134,7 @@
     "kind": "note",
     "cost": 1,
     "target": "self",
-    "text": "Once per day: the change also fools touch, smell and True Seeing until you dispel it.",
+    "text": "Once per day: the change also fools touch, smell and True Seeing until you end it.",
     "minLevel": 10
    }
   ],

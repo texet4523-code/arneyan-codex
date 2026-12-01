@@ -155,6 +155,15 @@ BULLET_FEATURES = {"Fighter"}
 STANDALONE = re.compile(r"^(?:(?:Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma|Attribute) Bonus|Renown: .+)$")
 
 
+def granted_spells(text, level):
+    """Spells a feature keeps prepared (HB 0.10.110: "You always have Change Self prepared", "from 9th level, you always
+    have Shadow Magic prepared"): {"grantSpells": [{name, level}]}, given at that class level (progression.mjs)."""
+    out = []
+    for m in re.finditer(r"(?:from (\d+)(?:st|nd|rd|th) level, )?you always have ([A-Z][\w' ]+?) prepared", text, re.I):
+        out.append({"name": m.group(2).strip(), "level": int(m.group(1)) if m.group(1) else level})
+    return {"grantSpells": out} if out else {}
+
+
 def build(icon_for_class):
     for path in sorted(glob.glob(os.path.join(SRC, "*.json"))):
         name = os.path.splitext(os.path.basename(path))[0]
@@ -354,7 +363,7 @@ def build(icon_for_class):
                 "description": body, "source": {"book": "phb", "page": 0, "url": booksite.url("class", name)}, "kind": "class",
                 "uses": uses_of(f.text), "save": save_of(f.text), "dc": None, "damage": feature_damage(name, f.name)[0],
                 **({"damageType": feature_damage(name, f.name)[1]} if feature_damage(name, f.name)[1] else {}),
-                "level": f.level, "className": name
+                "level": f.level, "className": name, **granted_spells(f.text, f.level)
             }, icon_for_class(name, f.name), folder=ffol, sort=i, key=f"{name}|{f.level}|{f.name}|{i}",
                _id=known[n] if n < len(known) else None)
             system["features"].append({"level": f.level, "name": f.name, "uuid": f"Compendium.arneyan.class-features.Item.{fdoc['_id']}"})
@@ -409,6 +418,14 @@ def build(icon_for_class):
                 if kf.get("name") in own_names and not kf.get("replaces"):
                     kf["replaces"] = kf["name"]
         for i, (kname, kb, kfeats) in enumerate(kits):
+            # A kit that casts with another attribute (HB 0.10.110, the Glamourwright's Showman's Casting: "You use
+            # Charisma in place of Intelligence for everything Intelligence does in this class").
+            cast = ""
+            for kf in kfeats:
+                cm = re.search(r"You use (\w+) in place of (\w+) for everything", re.sub(r"<[^>]+>", "", kf.get("description", "")))
+                if cm:
+                    cast = {"Strength": "str", "Dexterity": "dex", "Constitution": "con", "Intelligence": "int", "Wisdom": "wis", "Charisma": "cha"}.get(cm.group(1), "")
             item("kits", f"{kname} ({name})", "kit",
-                 {"description": kb.html(), "source": {"book": "phb", "page": 0, "url": booksite.url("class", name)}, "className": name, "features": kfeats},
+                 {"description": kb.html(), "source": {"book": "phb", "page": 0, "url": booksite.url("class", name)}, "className": name, "features": kfeats,
+                  **({"castingAbility": cast} if cast else {})},
                  icon_for_class(name, kname), folder=fol, sort=i)

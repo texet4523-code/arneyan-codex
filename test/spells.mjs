@@ -35,10 +35,10 @@ assert.equal(mult(s("Finger of Death").saveEffect), 1, "Finger of Death: a save 
 assert.equal(mult(s("Shatter").saveEffect), 0.5, "Shatter: Fortitude halves");
 assert.equal(mult(s("Web").saveEffect), 0.5, "Web: the fire damage, Reflex halves");
 // Saves the Save column leaves out but the text states.
-assert.equal(s("Forcecage").save, "ref"); assert.equal(s("Polymorph").save, "will", "Touch: a touch attack on an unwilling creature, then a Will save (Handbook v0.10.74)"); assert.equal(s("Mislead").save, "will");
+assert.equal(s("Forcecage").save, "ref"); assert.equal(s("Polymorph").save, "will", "Touch: a touch attack on an unwilling creature, then a Will save (Handbook v0.10.74)"); assert.equal(s("Odile's Mislead").save, "will");
 
 // ---- Damage the text states, with its scaling.
-assert.equal(at("Magic Missile", 1), "1d4+1", "1 missile at 1st"); assert.equal(at("Magic Missile", 6), "3d4+3"); assert.equal(at("Magic Missile", 14), "5d4+5", "max 5 missiles");
+assert.equal(at("Jorhim's Magic Missile", 1), "1d4+1", "1 missile at 1st"); assert.equal(at("Jorhim's Magic Missile", 6), "3d4+3"); assert.equal(at("Jorhim's Magic Missile", 14), "5d4+5", "max 5 missiles");
 assert.equal(at("Melf's Minute Meteors", 4), "4d4"); assert.equal(at("Melf's Minute Meteors", 15), "10d4", "max 10 meteors");
 assert.equal(at("Glyph of Warding", 1), "1d8"); assert.equal(at("Glyph of Warding", 7), "3d8"); assert.equal(at("Glyph of Warding", 20), "5d8");
 assert.equal(s("Glyph of Warding").damageType, "thunder");
@@ -46,7 +46,7 @@ assert.equal(s("Meteor Swarm").damage, "10d6 + 10d6"); assert.equal(s("Prismatic
 for (const [n, f, t] of [["Spike Growth", "1d4", "piercing"], ["Spike Stones", "1d8", "piercing"], ["Wall of Thorns", "2d6", "piercing"], ["Animate Objects", "1d8", "bludgeoning"]]) {
   assert.equal(s(n).damage, f, n); assert.equal(s(n).damageType, t, n);
 }
-assert.ok(plain(s("Magic Missile").description).includes("each missile deals 1d4+1"), "Magic Missile explains the split");
+assert.ok(plain(s("Jorhim's Magic Missile").description).includes("each missile deals 1d4+1"), "Jorhim's Magic Missile explains the split");
 assert.equal(s("Cure Light Wounds").damageType, "healing", "healing stays healing");
 // Text with dice and "damage" and no formula: only the ones rolled by hand (mishaps, falls, side effects) or done elsewhere.
 const BY_HAND = ["Aid", "Bless Water", "Earthquake", "Ethereal Jaunt", "Meld into Stone", "Restoration", "Reverse Gravity", "Shillelagh", "Spirit Guardians", "Teleport"];

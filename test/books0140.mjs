@@ -19,7 +19,7 @@ assert.ok(!monsters.some(m => m.items.some(i => i.name === "Legendary Resistance
 // M&T v0.10.75: "Solo: Dragon." and the rules as a solo (phases), on every creature marked Solo and no other.
 assert.ok(solos.every(m => /<strong>Solo(: [A-Z][a-z ]+)?\.<\/strong>/.test(m.system.details.description)));
 assert.ok(!monsters.filter(m => !m.system.details.isSolo).some(m => /<strong>Solo[:.]/.test(m.system.details.description)));
-const maze = read("spells", "items_").find(s => s.name === "Maze");
+const maze = read("spells", "items_").find(s => s.name === "Venaran's Maze");
 assert.ok(!/Legendary Resistance/.test(maze.system.description));
 const book4 = read("rules", "journal_").find(j => j.name === "Book IV: Spellcasting");
 assert.equal(book4.pages.find(p => p.name === "Solo Creatures")?._id, "WeB56u4ggrXEjqDY", "the old page's id");
@@ -59,7 +59,7 @@ assert.ok("polymorph" in S.noCounts() && "feeblemind" in S.noCounts());
   const lasting = { effects: [{ name: "Held", disabled: false, statuses: new Set(["paralysed"]), flags: { arneyan: { expires: { combat: "c1", round: 5, turn: 1 } } } }] };
   assert.deepEqual(S.controlOn(lasting, { combat }), ["paralysed"]);
 }
-assert.equal(M.CLASS_REWORK, "0.10.147", "worlds at 0.10.79 and 0.10.80 take the new class features (again for HB v0.10.73)");
+assert.equal(M.CLASS_REWORK, "0.10.148", "worlds at 0.10.79 and 0.10.80 take the new class features (again for HB v0.10.73)");
 {
   const actor = { effects: [{ name: "Feeblemind", disabled: false, statuses: new Set() }, { name: "Prone", disabled: false, statuses: new Set(["prone"]) }, { name: "Slow", disabled: false, statuses: new Set(["slowed"]) }] };
   assert.deepEqual(S.controlOn(actor).sort(), ["feeblemind", "slowed"]);

@@ -101,6 +101,9 @@ def load(pack):
     return out
 
 
+# Renamed spells, old name -> new (build/data/spell_renames.json).
+SPELL_RENAMED = {norm(o): n for n, o in json.load(open(os.path.join(os.path.dirname(__file__), "data", "spell_renames.json")))["renames"].items()}
+
 class Index:
     """Name lookups in one compendium: exact, aliased, "Long Sword" for "Sword, Long", then a singular form."""
     def __init__(self, pack, types=None):
@@ -118,6 +121,9 @@ class Index:
 
     def find(self, name):
         n = norm(name)
+        # A renamed spell's old name (HB 0.10.110: Magic Missile is Jorhim's Magic Missile).
+        if self.pack == "spells":
+            n = norm(SPELL_RENAMED.get(n, n))
         bare = re.sub(r"\s*\(.*?\)", "", n).strip()
         head = bare.split(",")[0].strip()
         tries = []

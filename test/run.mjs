@@ -466,11 +466,13 @@ Object.defineProperty(shielded, "system", { value: { attributes: { hp: { value: 
 assert.ok((await shielded.applyDamage(5, { type: "force", spell: "Magic Missile" })).text.includes("immune to Magic Missile"));
 assert.ok(!(await shielded.applyDamage(5, { type: "fire", spell: "Fireball" })).text.includes("immune"));
 const shieldSpell = JSON.parse(fs.readFileSync("packs-src/spells/" + fs.readdirSync("packs-src/spells").find(f => /^items_Shield_[A-Za-z0-9]+\.json$/.test(f))));
-assert.ok(shieldSpell.system.applies?.[0]?.rules.some(r => r.key === "immune" && r.value === "spell:Magic Missile"), "Shield's effect is approved and built");
+assert.ok(shieldSpell.system.applies?.[0]?.rules.some(r => r.key === "immune" && r.value === "spell:Jorhim's Magic Missile"), "Shield's effect is approved and built");
+// The old name on an older Shield still stops the renamed spell (HB 0.10.110), and the new one the old.
+assert.ok((await shielded.applyDamage(5, { type: "force", spell: "Jorhim's Magic Missile" })).text.includes("immune"));
 // Wands and staffs know their spells; blank scrolls know their level.
 const edir = "packs-src/equipment/";
 const wandDoc = JSON.parse(fs.readFileSync(edir + fs.readdirSync(edir).find(f => f.startsWith("items_Wand_of_Magic_Missiles_"))));
-assert.deepEqual(wandDoc.system.itemSpells, [{ name: "Magic Missile", cost: 1 }]); assert.equal(wandDoc.system.castLevel, 3);
+assert.deepEqual(wandDoc.system.itemSpells, [{ name: "Jorhim's Magic Missile", cost: 1 }]); assert.equal(wandDoc.system.castLevel, 3);
 const { blankScrollLevel } = await import("../arneyan/module/gear.mjs");
 assert.equal(blankScrollLevel({ name: "Scroll, 3rd level", system: { scroll: { spell: null } } }), 3);
 assert.equal(blankScrollLevel({ name: "Scroll, cantrip", system: { scroll: { spell: null } } }), 0);

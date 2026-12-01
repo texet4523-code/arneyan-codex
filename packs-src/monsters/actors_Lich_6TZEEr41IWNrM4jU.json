@@ -194,7 +194,7 @@
    "folder": null
   },
   {
-   "name": "Magic Missile",
+   "name": "Jorhim's Magic Missile",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
    "system": {
@@ -202,7 +202,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/magic-missile"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/jorhims-magic-missile"
     },
     "level": 1,
     "className": "",
@@ -247,8 +247,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.AQrHYMRn6oDA17KZ"
    },
-   "_id": "1W413r5Num5Iq6a1",
-   "_key": "!actors.items!6TZEEr41IWNrM4jU.1W413r5Num5Iq6a1",
+   "_id": "g9SQ3jOuSTT4fqtS",
+   "_key": "!actors.items!6TZEEr41IWNrM4jU.g9SQ3jOuSTT4fqtS",
    "sort": 300,
    "ownership": {
     "default": 0
@@ -319,7 +319,7 @@
        },
        {
         "key": "immune",
-        "value": "spell:Magic Missile",
+        "value": "spell:Jorhim's Magic Missile",
         "when": "",
         "label": "Shield"
        }
@@ -411,13 +411,13 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-magic-shield.svg",
    "system": {
-    "description": "<p><strong>Range 120ft</strong>; one creature, object or <strong>20ft</strong>-radius area.</p><ul><li>Each ongoing spell effect there ends automatically if the spell's level is 3 or lower; for a higher level, make a casting check (<strong>d20</strong> + casting-stat modifier + half your level (minimum 1)) vs <strong>DC 10</strong> + the spell's level.</li><li>A magic item in the area is suppressed for <strong>1d4</strong> rounds if you succeed on a casting check against <strong>DC 10</strong> + its rarity (Uncommon 1, Rare 3, Very Rare 5); a worn or carried item uses its bearer's <strong>Will save</strong> instead.</li><li>Artefacts and Uniques are unaffected.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Cleric, Warlock, Bard, Paladin, Spellblade, Witch</p>",
+    "description": "<p><strong>Range 120ft</strong>; one creature, object or <strong>20ft</strong>-radius area.</p><ul><li>Each ongoing spell effect there ends automatically if the spell's level is 4th or lower; for a higher level, make a casting check (<strong>d20</strong> + casting-stat modifier + half your level (minimum 1)) vs <strong>DC 10</strong> + the spell's level.</li><li>A magic item in the area is suppressed for <strong>1d4</strong> rounds if you succeed on a casting check against <strong>DC 10</strong> + its rarity (Uncommon 1, Rare 3, Very Rare 5); a worn or carried item uses its bearer's <strong>Will save</strong> instead.</li><li>Artefacts and Uniques are unaffected.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Cleric, Warlock, Bard, Paladin, Spellblade, Witch</p>",
     "source": {
      "book": "phb",
      "page": 0,
      "url": "https://arneyan-wiki.pages.dev/#/rules/spells/dispel-magic"
     },
-    "level": 3,
+    "level": 4,
     "className": "",
     "classes": [
      "Wizard",
@@ -669,7 +669,7 @@
    "folder": null
   },
   {
-   "name": "Wall of Force",
+   "name": "Halvard's Wall of Force",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
    "system": {
@@ -677,7 +677,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/wall-of-force"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/halvards-wall-of-force"
     },
     "level": 5,
     "className": "",
@@ -720,8 +720,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.5hER9G7OSUDbnEfc"
    },
-   "_id": "rO4nD3jTUthTNmgJ",
-   "_key": "!actors.items!6TZEEr41IWNrM4jU.rO4nD3jTUthTNmgJ",
+   "_id": "H2QyHqASD1jEyYPh",
+   "_key": "!actors.items!6TZEEr41IWNrM4jU.H2QyHqASD1jEyYPh",
    "sort": 1000,
    "ownership": {
     "default": 0
@@ -729,7 +729,7 @@
    "folder": null
   },
   {
-   "name": "Disintegrate",
+   "name": "Orrin's Disintegrate",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-transform.svg",
    "system": {
@@ -737,7 +737,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/disintegrate"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/orrins-disintegrate"
     },
     "level": 6,
     "className": "",
@@ -780,8 +780,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.plviZS0VEOdMNLkC"
    },
-   "_id": "0oEEQ83CgTkKd5gj",
-   "_key": "!actors.items!6TZEEr41IWNrM4jU.0oEEQ83CgTkKd5gj",
+   "_id": "7Dr79bQ0yekKu4JG",
+   "_key": "!actors.items!6TZEEr41IWNrM4jU.7Dr79bQ0yekKu4JG",
    "sort": 1100,
    "ownership": {
     "default": 0

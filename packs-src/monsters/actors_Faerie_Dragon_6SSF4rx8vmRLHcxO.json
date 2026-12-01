@@ -187,7 +187,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Spell <strong>DC 13</strong>.</p><ul><li>Its colour shows its age and its magic.</li><li>Red: @UUID[Compendium.arneyan.spells.Item.PCNomSTIYJbJRX3a]{Dancing Lights}, @UUID[Compendium.arneyan.spells.Item.AFRtgCyQ4YRadGrg]{Mage Hand}, @UUID[Compendium.arneyan.spells.Item.TpjKnDEP9HP4TDTM]{Silent Image}.</li><li>Orange to blue add @UUID[Compendium.arneyan.spells.Item.mkPuEoZ3iLHnMOCR]{Colour Spray}, @UUID[Compendium.arneyan.spells.Item.kBpGm2UqsC7Kv0j9]{Mirror Image}, @UUID[Compendium.arneyan.spells.Item.oPVEvNFAtDMvupX1]{Suggestion} (@Check[will|dc:13]{Will DC 13}).</li><li>Indigo and violet add @UUID[Compendium.arneyan.spells.Item.BqnljtarRPIIaAdQ]{Spectral Force} and @UUID[Compendium.arneyan.spells.Item.Hu5Nkr2VmWzyG2Uj]{Polymorph} (@Check[will|dc:13]{Will DC 13}).</li><li>Each <strong>1/day</strong> except the first three.</li></ul>",
+    "description": "<p>Spell <strong>DC 13</strong>.</p><ul><li>Its colour shows its age and its magic.</li><li>Red: @UUID[Compendium.arneyan.spells.Item.PCNomSTIYJbJRX3a]{Dancing Lights}, @UUID[Compendium.arneyan.spells.Item.AFRtgCyQ4YRadGrg]{Mage Hand}, @UUID[Compendium.arneyan.spells.Item.TpjKnDEP9HP4TDTM]{Silent Image}.</li><li>Orange to blue add @UUID[Compendium.arneyan.spells.Item.mkPuEoZ3iLHnMOCR]{Colour Spray}, @UUID[Compendium.arneyan.spells.Item.kBpGm2UqsC7Kv0j9]{Mirror Image}, @UUID[Compendium.arneyan.spells.Item.oPVEvNFAtDMvupX1]{Suggestion} (@Check[will|dc:13]{Will DC 13}).</li><li>Indigo and violet add @UUID[Compendium.arneyan.spells.Item.BqnljtarRPIIaAdQ]{Major Image} and @UUID[Compendium.arneyan.spells.Item.Hu5Nkr2VmWzyG2Uj]{Polymorph} (@Check[will|dc:13]{Will DC 13}).</li><li>Each <strong>1/day</strong> except the first three.</li></ul>",
     "source": {
      "book": "mt",
      "page": 0
@@ -619,7 +619,7 @@
    "folder": null
   },
   {
-   "name": "Spectral Force",
+   "name": "Major Image",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-domino-mask.svg",
    "system": {
@@ -627,7 +627,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/spectral-force"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/major-image"
     },
     "level": 3,
     "className": "",
@@ -670,8 +670,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.BqnljtarRPIIaAdQ"
    },
-   "_id": "xQbpTZ5ReMqFwJtQ",
-   "_key": "!actors.items!6SSF4rx8vmRLHcxO.xQbpTZ5ReMqFwJtQ",
+   "_id": "uCeZ40yFn6Y1Unye",
+   "_key": "!actors.items!6SSF4rx8vmRLHcxO.uCeZ40yFn6Y1Unye",
    "sort": 1000,
    "ownership": {
     "default": 0

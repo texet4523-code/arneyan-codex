@@ -224,13 +224,13 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-magic-shield.svg",
    "system": {
-    "description": "<p><strong>Range 120ft</strong>; one creature, object or <strong>20ft</strong>-radius area.</p><ul><li>Each ongoing spell effect there ends automatically if the spell's level is 3 or lower; for a higher level, make a casting check (<strong>d20</strong> + casting-stat modifier + half your level (minimum 1)) vs <strong>DC 10</strong> + the spell's level.</li><li>A magic item in the area is suppressed for <strong>1d4</strong> rounds if you succeed on a casting check against <strong>DC 10</strong> + its rarity (Uncommon 1, Rare 3, Very Rare 5); a worn or carried item uses its bearer's <strong>Will save</strong> instead.</li><li>Artefacts and Uniques are unaffected.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Cleric, Warlock, Bard, Paladin, Spellblade, Witch</p>",
+    "description": "<p><strong>Range 120ft</strong>; one creature, object or <strong>20ft</strong>-radius area.</p><ul><li>Each ongoing spell effect there ends automatically if the spell's level is 4th or lower; for a higher level, make a casting check (<strong>d20</strong> + casting-stat modifier + half your level (minimum 1)) vs <strong>DC 10</strong> + the spell's level.</li><li>A magic item in the area is suppressed for <strong>1d4</strong> rounds if you succeed on a casting check against <strong>DC 10</strong> + its rarity (Uncommon 1, Rare 3, Very Rare 5); a worn or carried item uses its bearer's <strong>Will save</strong> instead.</li><li>Artefacts and Uniques are unaffected.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Cleric, Warlock, Bard, Paladin, Spellblade, Witch</p>",
     "source": {
      "book": "phb",
      "page": 0,
      "url": "https://arneyan-wiki.pages.dev/#/rules/spells/dispel-magic"
     },
-    "level": 3,
+    "level": 4,
     "className": "",
     "classes": [
      "Wizard",
@@ -405,7 +405,7 @@
    "folder": null
   },
   {
-   "name": "Time Stop (1/day)",
+   "name": "Atreus's Time Stop (1/day)",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-transform.svg",
    "system": {
@@ -413,7 +413,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/time-stop"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/atreuss-time-stop"
     },
     "level": 9,
     "className": "Wizard",
@@ -455,8 +455,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.iUWzlYMevPeoGOU9"
    },
-   "_id": "PGdOksUuD8BRE3On",
-   "_key": "!actors.items!PMATp68ENBLFtq6p.PGdOksUuD8BRE3On",
+   "_id": "0xMoFhXTzbURQJYl",
+   "_key": "!actors.items!PMATp68ENBLFtq6p.0xMoFhXTzbURQJYl",
    "sort": 600,
    "ownership": {
     "default": 0

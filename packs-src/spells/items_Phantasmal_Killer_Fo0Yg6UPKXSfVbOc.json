@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-domino-mask.svg",
  "system": {
-  "description": "<p><strong>Range 60ft</strong>; one creature sees its worst fear. <strong>Will negates</strong>.</p><ul><li>On a failed save it must make a <strong>Fortitude save</strong>: failure reduces it to <strong>0 HP</strong> from fright (a player character is unconscious but stable; a monster dies, as at <strong>0 HP</strong>); success deals <strong>3d6 psychic damage</strong>.</li><li>Mindless creatures and creatures immune to fear are unaffected.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Illusionist, Necromancer, Warlock</p>",
+  "description": "<p><strong>Range 60ft</strong>; one creature sees its worst fear. <strong>Will save</strong>.</p><ul><li>On a failure it takes <strong>1d6</strong> psychic damage per level (maximum <strong>10d6</strong>) and is <strong>Frightened</strong> of you for <strong>1d4</strong> rounds; on a success, half damage and Shaken.</li><li>Mindless creatures and creatures immune to fear are unaffected.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Illusionist, Necromancer, Warlock</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -28,8 +28,8 @@
   "ritual": false,
   "prepared": false,
   "save": "will",
-  "saveEffect": "Negates (on a failure it makes a Fortitude save: failure drops it to 0 HP, success takes 3d6 psychic damage)",
-  "damage": "3d6",
+  "saveEffect": "Half damage and Shaken (on a failure, Frightened of you for 1d4 rounds)",
+  "damage": "(min(@cl, 10))d6",
   "damageType": "psychic",
   "reversible": false,
   "costly": false,
@@ -46,7 +46,7 @@
  },
  "effects": [],
  "folder": "gmeeLA9Ry0Rv4bd0",
- "sort": 240,
+ "sort": 238,
  "ownership": {
   "default": 0
  },

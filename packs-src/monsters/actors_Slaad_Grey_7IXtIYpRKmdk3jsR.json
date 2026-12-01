@@ -225,7 +225,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-all-seeing-eye.svg",
    "system": {
-    "description": "<p>Spell <strong>DC 17</strong>. At will: @UUID[Compendium.arneyan.spells.Item.xEH8tQjB58AOW3JT]{Detect Magic}, @UUID[Compendium.arneyan.spells.Item.PpAtDk4AIVhXWvjF]{Detect Thoughts}, @UUID[Compendium.arneyan.spells.Item.46zEhtoX4b0YgM31]{Invisibility} (self only), @UUID[Compendium.arneyan.spells.Item.AFRtgCyQ4YRadGrg]{Mage Hand}, @UUID[Compendium.arneyan.spells.Item.BqnljtarRPIIaAdQ]{Spectral Force}. <strong>2/day</strong>: @UUID[Compendium.arneyan.spells.Item.hVxOJRgloBfCFcXc]{Fear} (@Check[will|dc:17]{Will DC 17}), @UUID[Compendium.arneyan.spells.Item.rBcnhLiT5w4NlZTl]{Fly}, @UUID[Compendium.arneyan.spells.Item.BqttIfSs6bJ0skQv]{Fireball} (@Check[ref|dc:17]{Reflex DC 17}), @UUID[Compendium.arneyan.spells.Item.dSRD84MqXap8YkEs]{Tongues}. <strong>1/day</strong>: @UUID[Compendium.arneyan.spells.Item.FNsHVVVbhe3VWRhc]{Plane Shift} (self only).</p>",
+    "description": "<p>Spell <strong>DC 17</strong>. At will: @UUID[Compendium.arneyan.spells.Item.xEH8tQjB58AOW3JT]{Detect Magic}, @UUID[Compendium.arneyan.spells.Item.PpAtDk4AIVhXWvjF]{Detect Thoughts}, @UUID[Compendium.arneyan.spells.Item.46zEhtoX4b0YgM31]{Invisibility} (self only), @UUID[Compendium.arneyan.spells.Item.AFRtgCyQ4YRadGrg]{Mage Hand}, @UUID[Compendium.arneyan.spells.Item.BqnljtarRPIIaAdQ]{Major Image}. <strong>2/day</strong>: @UUID[Compendium.arneyan.spells.Item.hVxOJRgloBfCFcXc]{Fear} (@Check[will|dc:17]{Will DC 17}), @UUID[Compendium.arneyan.spells.Item.rBcnhLiT5w4NlZTl]{Fly}, @UUID[Compendium.arneyan.spells.Item.BqttIfSs6bJ0skQv]{Fireball} (@Check[ref|dc:17]{Reflex DC 17}), @UUID[Compendium.arneyan.spells.Item.dSRD84MqXap8YkEs]{Tongues}. <strong>1/day</strong>: @UUID[Compendium.arneyan.spells.Item.FNsHVVVbhe3VWRhc]{Plane Shift} (self only).</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -528,7 +528,7 @@
    "folder": null
   },
   {
-   "name": "Spectral Force (at will)",
+   "name": "Major Image (at will)",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-domino-mask.svg",
    "system": {
@@ -536,7 +536,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/spectral-force"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/major-image"
     },
     "level": 3,
     "className": "",
@@ -579,8 +579,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.BqnljtarRPIIaAdQ"
    },
-   "_id": "tJlfPNQCOYIILTsC",
-   "_key": "!actors.items!7IXtIYpRKmdk3jsR.tJlfPNQCOYIILTsC",
+   "_id": "v0cxEpheCxXfWGTN",
+   "_key": "!actors.items!7IXtIYpRKmdk3jsR.v0cxEpheCxXfWGTN",
    "sort": 900,
    "ownership": {
     "default": 0

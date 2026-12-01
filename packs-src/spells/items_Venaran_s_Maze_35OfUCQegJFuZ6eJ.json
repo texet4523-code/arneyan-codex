@@ -1,7 +1,7 @@
 {
  "_id": "35OfUCQegJFuZ6eJ",
  "_key": "!items!35OfUCQegJFuZ6eJ",
- "name": "Maze",
+ "name": "Venaran's Maze",
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-magic-portal.svg",
  "system": {
@@ -9,7 +9,7 @@
   "source": {
    "book": "phb",
    "page": 0,
-   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/maze"
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/venarans-maze"
   },
   "level": 8,
   "className": "Wizard",
@@ -44,7 +44,7 @@
  },
  "effects": [],
  "folder": "8Ed5D8Wy08SRs3fv",
- "sort": 398,
+ "sort": 413,
  "ownership": {
   "default": 0
  },

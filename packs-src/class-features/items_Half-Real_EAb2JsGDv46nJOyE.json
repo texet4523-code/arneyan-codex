@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-domino-mask.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Damage your Illusion spells deal to a creature that believes them is real: it can drop the creature to <strong>0 HP</strong>, and Shadow Monsters, which reduces its damage to believers, deals full damage. A creature that sees through the illusion takes none.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Damage your Illusion spells deal can drop a creature to <strong>0 HP</strong>, even where the spell calls its damage nonlethal (Phantasmal Force).</li><li>Shadow Monsters deals full damage to creatures that haven't seen through it, and half to those that have.</li><li>You always have Shadow Monsters prepared; it doesn't count against your prepared spells.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -22,10 +22,16 @@
   "damage": "",
   "level": 15,
   "className": "Illusionist",
+  "grantSpells": [
+   {
+    "name": "Shadow Monsters",
+    "level": 15
+   }
+  ],
   "rules": [
    {
     "key": "note.damage",
-    "value": "Half-Real: your Illusion spells' damage to a creature that believes them is real (it can drop it to 0 HP and doesn't fade); half-damage illusions (Shadow Monsters) deal full.",
+    "value": "Half-Real: damage your Illusion spells deal can drop a creature to 0 HP, even nonlethal damage (Phantasmal Force); Shadow Monsters deals full damage to creatures that haven't seen through it, half to those that have.",
     "when": "",
     "label": ""
    }

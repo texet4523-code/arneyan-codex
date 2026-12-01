@@ -1,7 +1,7 @@
 {
  "_id": "5hER9G7OSUDbnEfc",
  "_key": "!items!5hER9G7OSUDbnEfc",
- "name": "Wall of Force",
+ "name": "Halvard's Wall of Force",
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
  "system": {
@@ -9,7 +9,7 @@
   "source": {
    "book": "phb",
    "page": 0,
-   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/wall-of-force"
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/halvards-wall-of-force"
   },
   "level": 5,
   "className": "",
@@ -45,7 +45,7 @@
  },
  "effects": [],
  "folder": "ou2DIMq26iUx90nk",
- "sort": 304,
+ "sort": 279,
  "ownership": {
   "default": 0
  },

@@ -401,6 +401,12 @@ export function collectRules(actor, baseData = {}) {
     const cls = cn ? (classNamed(cn) ?? (kit?.system?.className ? classNamed(String(kit.system.className).toLowerCase()) : null)) : null;
     const cl = cls?.system.levels ?? baseData.level ?? 1;
     let rules = chosenRules(item.system, cl);
+    // A kit that swaps the class's casting attribute "for everything it does in this class" (HB 0.10.110, the
+    // Glamourwright): the class's own bonus to that attribute (the 15th-level Intelligence Bonus) goes to the new one.
+    const own = cls?.system?.castingAbility || "";
+    const swap = own && item.type === "ability" ? [...(actor.items ?? [])].find(i => i.type === "kit" && i.system?.castingAbility && i.system.castingAbility !== own
+      && cls.name.toLowerCase().startsWith(String(i.system.className ?? "").toLowerCase()) && String(i.system.className ?? "")) : null;
+    if (swap) rules = (rules ?? []).map(r => String(r?.key ?? "").trim() === `ability.${own}` ? { ...r, key: `ability.${swap.system.castingAbility}` } : r);
     if (item.type === "equipment" && !/^Ioun Stone/i.test(item.name ?? "")) {
       // Bonuses only: a penalty (a cursed item's -1 AC) still counts.
       const capped = r => ["ac", "save"].includes(String(r?.key ?? "").trim()) && !String(r?.when ?? "").trim() && Number(r?.value) > 0;
@@ -706,9 +712,10 @@ export function doubledSenses(list) {
 }
 
 /** Doubling Up for Advantage: a save or check that already has Advantage from one feature gets +2 from a second. */
-export function doublingUpParts(adv) {
-  // Two of your features (HB v0.10.103): Advantage from gear, spells or effects doesn't count towards it.
-  const from = [...new Set(adv?.feat ?? [])];
+export function doublingUpParts(adv, already = []) {
+  // Two of your features (HB v0.10.103): Advantage from gear, spells or effects doesn't count towards it. Master
+  // training in the skill counts as the first (HB 0.10.110): `already` names it.
+  const from = [...new Set([...already, ...(adv?.feat ?? [])])];
   return from.length >= 2 && !(adv?.dis ?? []).length ? [{ label: `Doubling Up (${from[1]}: a second Advantage)`, value: 2 }] : [];
 }
 

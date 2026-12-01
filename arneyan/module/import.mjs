@@ -9,6 +9,7 @@
  * shows what the chat wrote. NPCs take a stat block (Level, HD, HP, AC, attacks, abilities), optionally starting from
  * a Bestiary monster.
  */
+import { SPELL_ALIASES } from "./spell-aliases.mjs";
 import { ARNEYAN } from "./config.mjs";
 import { weaponKey, groupsOfWeapons } from "./effects.mjs";
 import { syncClassFeatures, syncKitFeatures } from "./progression.mjs";
@@ -330,7 +331,8 @@ export async function planImport(data, { find = finder } = {}) {
   const classNames = (await find("classes")).entries.map(e => norm(e.name));
   for (const v of list(data.spells)) {
     const s = entryIn(v, "className", spellF, ["spell"], b => classNames.includes(norm(b)));
-    const e = spellF.find(s.name, { types: ["spell"] });
+    // A renamed spell's old name still finds it (HB 0.10.110: Magic Missile is Jorhim's Magic Missile).
+    const e = spellF.find(s.name, { types: ["spell"] }) ?? (SPELL_ALIASES[norm(s.name)] ? spellF.find(SPELL_ALIASES[norm(s.name)], { types: ["spell"] }) : null);
     if (e) hit("spells", e, { className: s.class ?? s.className ?? "", prepared: !!s.prepared });
     else miss("Spell", s.name, { name: s.name, type: "ability", system: { kind: "other", description: textHtml(s.text ?? "A spell the import didn't find in the compendium.") } });
   }
@@ -555,7 +557,9 @@ export async function applyImport(actor, plan, { replace = true } = {}) {
     named.add(norm(m.name));
   }
   await create(skillsGiven);
-  await create((await itemsFor("spells")).map(({ f, d }) => {
+  // A spell a class already put on the sheet (the Illusionist's always-prepared spells, HB 0.10.110) isn't made twice.
+  const spellsHere = new Set(actor.items.filter(i => i.type === "spell").map(i => norm(i.name)));
+  await create((await itemsFor("spells")).filter(({ d }) => !spellsHere.has(norm(d.name))).map(({ f, d }) => {
     if (f.className) d.system.className = f.className;
     else if (actor.type === "character") {
       const caster = actor.items.find(i => i.type === "class" && i.system.castingAbility && (d.system.classes ?? []).some(l => i.name === l || i.name.startsWith(`${l} `)));

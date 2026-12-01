@@ -342,6 +342,8 @@ export function kitFill(item, src) {
   }
   const wiki = src.flags?.[SYS]?.wiki;
   if (wiki && !f.wiki) upd[`flags.${SYS}.wiki`] = wiki;
+  // A kit that casts with another attribute (HB 0.10.110: the Glamourwright's Charisma).
+  if ((o.castingAbility ?? "") !== (s.castingAbility ?? "") && !back.includes("system.castingAbility")) upd["system.castingAbility"] = o.castingAbility ?? "";
   return upd;
 }
 
@@ -438,7 +440,13 @@ export async function updatesFor(items, actor, fetch, { legacy, force = false, f
       // hand: the Ki options find their pool by name.
       const rn = RENAMED_FEATURES[uuid];
       if (rn && [rn[0]].flat().includes(i.name) && !i.flags?.[SYS]?.keepCustom) upd.name = rn[1];
+      // A monster's copy carries its frequency ("Time Stop (1/day)"): it keeps it (HB 0.10.110's renamed spells).
+      else if (rn && i.type === "spell" && !i.flags?.[SYS]?.keepCustom) {
+        const m = String(i.name).match(/^(.*?)(\s*\((?:at will|\d+\/day)\))$/i);
+        if (m && [rn[0]].flat().includes(m[1])) upd.name = rn[1] + m[2];
+      }
       if (i.type === "kit") Object.assign(upd, kitFill(i, src));
+      if (i.type === "spell") Object.assign(upd, spellFieldsFill(i, src));
       // The features a kit granted follow the kit as it will be: the compendium's list if the kit takes it, or the
       // kit's own list if it keeps an edit (or is left as it was).
       if (i.type === "kit") kitFeatures.set(i.id, clone(upd["system.features"] ?? (i._source?.system ?? i.system)?.features ?? []));
@@ -759,7 +767,21 @@ async function askLegacy(n, actors, version) {
  * v0.10.89, the class rebuild: level cap 20, Renown at 10th and 15th, new 13th and 17th features, features moved from
  * 21st to 24th down to 20th and below). A world coming from before it runs `classRework` once.
  */
-export const CLASS_REWORK = "0.10.147";   // HB v0.10.108: the Chain's Unbroken Chain (9th) and Two servants (15th) swap places. Before: 0.10.146, Deadly Shot at 5th; 0.10.143, the Swashbuckler and Archer rebuilt, the Chain's Arrival kit entries
+/** HB 0.10.110 (R-S56): spells whose level, concentration, range or area the books changed. The refresh doesn't copy
+ * those fields, so world copies (on characters and monsters) take them once, unless Keep my edits is ticked:
+ * Dispel Illusion, Dispel Magic, Feeblemind, Greater Phantasmal Force, Displaced Image, Veil. */
+export const SPELL_FIELDS_0210 = new Set(["PhMkojxFFzsctTL6", "1Cb6U9s3sOq0u5Mp", "teHIr9w7eqL9Po3G", "EuxBJLZa7X31h7rz", "9Y4JhamjGL6foZwt", "yTisRd2rHKaPAIp4"]);
+export function spellFieldsFill(item, src) {
+  if (item?.type !== "spell" || !src || item.flags?.[SYS]?.keepCustom || item.flags?.[SYS]?.spells0210) return {};
+  const id = String(item._stats?.compendiumSource ?? item.flags?.core?.sourceId ?? "").split(".").pop();
+  if (!SPELL_FIELDS_0210.has(id)) return {};
+  const s = item._source?.system ?? item.system ?? {}, o = src.system ?? {};
+  const upd = { [`flags.${SYS}.spells0210`]: true };
+  for (const k of ["level", "concentration", "range", "area"]) if (o[k] !== undefined && JSON.stringify(s[k]) !== JSON.stringify(o[k])) upd[`system.${k}`] = clone(o[k]);
+  return upd;
+}
+
+export const CLASS_REWORK = "0.10.148";   // HB v0.10.110: Illusionist and Wizard slot tables (15th to 18th), the Illusionist's always-prepared spells, the Glamourwright's Charisma. Before: 0.10.147, HB v0.10.108: the Chain's Unbroken Chain (9th) and Two servants (15th) swap places. Before: 0.10.146, Deadly Shot at 5th; 0.10.143, the Swashbuckler and Archer rebuilt, the Chain's Arrival kit entries
 
 /** The Shifter's lineage rework (books v0.10.37, K39), and the rules it replaces that the system set before. */
 export const SHIFT_REWORK = "0.10.79";
@@ -940,6 +962,26 @@ export const RENAMED_FEATURES = Object.fromEntries([
 ].map(([id, from, to]) => [`Compendium.${SYS}.class-features.Item.${id}`, [from, to]]));
 // Books v0.10.41 (K49): the Warlock's Hex spell is Malediction (the Witch's Hex feature keeps its name).
 RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.0zqPnCOdDm0Tb4IW`] = ["Hex", "Malediction"];
+// HB 0.10.110 (R-S56): R131's wizards' names, Major Image and the Greater spells (build/data/spell_renames.json).
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.AQrHYMRn6oDA17KZ`] = ["Magic Missile", "Jorhim's Magic Missile"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.7HR2PiOVhrNBSQMq`] = ["Arcane Eye", "Talithaln's Arcane Eye"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.VdasPug6iHfrOl21`] = ["Mislead", "Odile's Mislead"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.5hER9G7OSUDbnEfc`] = ["Wall of Force", "Halvard's Wall of Force"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.kU2XAL9NNqNtyJ7S`] = ["Globe of Invulnerability", "Kas'zin's Globe of Invulnerability"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.plviZS0VEOdMNLkC`] = ["Disintegrate", "Orrin's Disintegrate"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.K5yC38tndzb5KEst`] = ["Chain Lightning", "Zolaeir's Chain Lightning"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.SAtF0LNwzwEv6Wrg`] = ["Delayed Blast Fireball", "Hoshiro's Delayed Blast Fireball"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.Cmj74cHCLZMh8sB7`] = ["Power Word Stun", "Kavya's Power Word Stun"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.ElpO9rmFfdh2PjKr`] = ["Sequester", "Zylan's Sequester"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.35OfUCQegJFuZ6eJ`] = ["Maze", "Venaran's Maze"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.VMC963NO1k180xwT`] = ["Prismatic Wall", "Lyarin's Prismatic Wall"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.Jfoz0POJfUxp55qa`] = ["Teleportation Circle", "Elnora's Teleportation Circle"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.1Irpo4tQMGtAtIZP`] = ["Gate", "Theodore's Gate"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.zniMPWasYRhIIVoa`] = ["Shapechange", "Nora's Shapechange"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.iUWzlYMevPeoGOU9`] = ["Time Stop", "Atreus's Time Stop"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.BqnljtarRPIIaAdQ`] = ["Spectral Force", "Major Image"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.WYEqhPNiYURpK2iR`] = ["Improved Invisibility", "Greater Invisibility"];
+RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.EuxBJLZa7X31h7rz`] = ["Improved Phantasmal Force", "Greater Phantasmal Force"];
 // Books v0.10.55 (R-B54, K77): the Magus is the Spellblade, its class and Kits renamed in place (same documents).
 RENAMED_FEATURES[`Compendium.${SYS}.classes.Item.LvKwCIHxnmqy9ycn`] = ["Magus", "Spellblade"];
 // Books v0.10.56 to v0.10.58 (R-B59 to R-B64): kits renamed for their style ("Gladiator, The Pit-Forged" is
@@ -1265,6 +1307,9 @@ export async function classRework(actors, fetch, grant, notes, { kitBefore = new
         await cls.update({ "system.features": merged, ...slotTableFrom(cls, src), [`flags.${SYS}.featuresBefore`]: clone(old), [`flags.${SYS}.featuresBeforeFor`]: CLASS_REWORK }, { arneyanMigration: true });
         const added = only.size ? await grant.cls(actor, cls, only) : [];
         if (added?.length) (notes.classAdded[actor.name] ??= []).push(...added);
+        // Spells its features keep prepared (HB 0.10.110), for a class whose features didn't change too.
+        const spells = !only.size && grant.spells ? await grant.spells(actor, cls) : [];
+        if (spells?.length) (notes.classAdded[actor.name] ??= []).push(...spells);
         // Features already here that now come earlier take their new level.
         const moves = featureLevelMoves(actor.items, list, level, cls.id);
         const lower = moves.lower.map(m => ({ _id: m.id, "system.level": m.level }));
@@ -1387,7 +1432,8 @@ export async function runMigration({ force = false, legacy = null } = {}) {
     const P = await import("./progression.mjs");
     const opts = { arneyanGrant: true };
     await classRework(only ? game.actors.filter(a => only.actors.has(a.id)) : game.actors, fetch,
-      { cls: (actor, cls, ids) => P.syncClassFeatures(actor, cls, opts, { only: ids }), kit: (actor, kit, ids) => P.syncKitFeatures(actor, kit, opts, { only: ids }) },
+      { cls: (actor, cls, ids) => P.syncClassFeatures(actor, cls, opts, { only: ids }), kit: (actor, kit, ids) => P.syncKitFeatures(actor, kit, opts, { only: ids }),
+        spells: (actor, cls) => P.syncGrantedSpells(actor, cls, opts) },
       notes, { kitBefore, kitNamesBefore, worldItems: only ? [] : (game.items?.contents ?? []), classOf: P.classForKit });
   }
   // 0.10.81 (books v0.10.40, K47): Legendary Resistance leaves the game; the Bestiary's line comes off solos in the world.

@@ -60,7 +60,7 @@ def rounds_of(head):
 
 # Spells whose "radius" or "cube" is a light, an object or a wall, not an area to place.
 NOT_AREAS = {"Daylight", "Produce Flame", "Secret Page", "Wall of Iron", "Detect Poison", "Polymorph Any Object",
-             "Sequester", "Stone Tell", "Antipathy"}
+             "Zylan's Sequester", "Stone Tell", "Antipathy"}
 
 # Spells whose duration is on the creatures, not the area: the area is cleared like an instant one.
 ON_CREATURES = {"Fear (Mass)"}

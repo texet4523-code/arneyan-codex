@@ -21,13 +21,13 @@
      },
      {
       "key": "immune",
-      "value": "spell:Magic Missile",
+      "value": "spell:Jorhim's Magic Missile",
       "label": "Shield"
      }
     ]
    }
   ],
-  "summary": "+2 AC (+4 against ranged attacks, as a reminder) and immune to Magic Missile, for 1 round per level. Approved by Kieran in chat, 19 Oct 2026.",
+  "summary": "+2 AC (+4 against ranged attacks, as a reminder) and immune to Jorhim's Magic Missile, for 1 round per level. Approved by Kieran in chat, 19 Oct 2026.",
   "manual": "The +4 vs ranged is a reminder only.",
   "confidence": "medium"
  },
@@ -8093,12 +8093,12 @@
   "confidence": "medium"
  },
  "spells/WYEqhPNiYURpK2iR": {
-  "name": "Improved Invisibility",
+  "name": "Greater Invisibility",
   "from": "Spell L4",
   "container": "applies",
   "applies": [
    {
-    "name": "Improved Invisibility",
+    "name": "Greater Invisibility",
     "target": "target",
     "rounds": "10*@cl",
     "statuses": [
@@ -8425,12 +8425,12 @@
   "confidence": "medium"
  },
  "spells/VdasPug6iHfrOl21": {
-  "name": "Mislead",
+  "name": "Odile's Mislead",
   "from": "Spell L5",
   "container": "applies",
   "applies": [
    {
-    "name": "Mislead",
+    "name": "Odile's Mislead",
     "target": "self",
     "rounds": "@cl",
     "statuses": [
@@ -8725,7 +8725,7 @@
   "confidence": "high"
  },
  "spells/Cmj74cHCLZMh8sB7": {
-  "name": "Power Word Stun",
+  "name": "Kavya's Power Word Stun",
   "from": "Spell L7",
   "container": "applies",
   "applies": [
@@ -8795,7 +8795,7 @@
   "confidence": "high"
  },
  "spells/ElpO9rmFfdh2PjKr": {
-  "name": "Sequester",
+  "name": "Zylan's Sequester",
   "from": "Spell L7",
   "container": "applies",
   "applies": [
@@ -9081,7 +9081,7 @@
   "confidence": "high"
  },
  "spells/VMC963NO1k180xwT": {
-  "name": "Prismatic Wall",
+  "name": "Lyarin's Prismatic Wall",
   "from": "Spell L8",
   "container": "applies",
   "applies": [
@@ -10453,7 +10453,7 @@
   "rules": [
    {
     "key": "note.damage",
-    "value": "Half-Real: your Illusion spells' damage to a creature that believes them is real (it can drop it to 0 HP and doesn't fade); half-damage illusions (Shadow Monsters) deal full."
+    "value": "Half-Real: damage your Illusion spells deal can drop a creature to 0 HP, even nonlethal damage (Phantasmal Force); Shadow Monsters deals full damage to creatures that haven't seen through it, half to those that have."
    }
   ],
   "summary": "A reminder on damage cards.",

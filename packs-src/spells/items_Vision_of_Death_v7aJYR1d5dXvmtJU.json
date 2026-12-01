@@ -1,0 +1,54 @@
+{
+ "_id": "v7aJYR1d5dXvmtJU",
+ "_key": "!items!v7aJYR1d5dXvmtJU",
+ "name": "Vision of Death",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-domino-mask.svg",
+ "system": {
+  "description": "<p><strong>Range 60ft</strong>; one creature sees its own death. <strong>Will negates</strong>.</p><ul><li>On a failure it makes a <strong>Fortitude save</strong>: on a failure it drops to <strong>0 HP</strong> from fright (a player character is unconscious but stable; a monster dies, as at <strong>0 HP</strong>); on a success it takes <strong>1d6</strong> psychic damage per level (maximum <strong>15d6</strong>) and is <strong>Frightened</strong> of you for <strong>1 round</strong>.</li><li>Mindless creatures and creatures immune to fear are unaffected.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Illusionist, Necromancer, Warlock</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/vision-of-death"
+  },
+  "level": 6,
+  "className": "",
+  "classes": [
+   "Illusionist",
+   "Necromancer",
+   "Warlock"
+  ],
+  "school": "Illusion",
+  "castingTime": "1 action",
+  "range": "Range 60ft",
+  "duration": "",
+  "area": "",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "will",
+  "saveEffect": "Negates (on a failure it makes a Fortitude save: failure drops it to 0 HP, success takes the damage and is Frightened of you for 1 round)",
+  "damage": "(min(@cl, 15))d6",
+  "damageType": "psychic",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "QXlHSuL0zo9FjlxT",
+ "sort": 345,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

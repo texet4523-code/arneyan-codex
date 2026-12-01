@@ -49,13 +49,37 @@ export function classLevelFor(item, classes, actor, level) {
   return cls?.system?.levels ?? level;
 }
 
+/**
+ * The attribute a class casts with on this character: a kit of that class can swap it (HB 0.10.110: the Glamourwright
+ * Illusionist casts with Charisma, "for everything Intelligence does in this class"). Blank for a non-caster.
+ */
+export function castingAbilityOf(cls) {
+  const own = cls?.system?.castingAbility || "";
+  if (!own) return "";
+  const n = String(cls.name ?? "").toLowerCase();
+  const kit = [...(cls.parent?.items ?? [])].find(i => i.type === "kit" && i.system?.castingAbility
+    && (String(i.system.className ?? "").toLowerCase() === n || n.startsWith(`${String(i.system.className ?? "").toLowerCase()} `)));
+  return kit?.system?.castingAbility || own;
+}
+
+/** The best magic bonus among the melee weapons in hand (the Swashbuckler's Parry adds it, HB 0.10.110). */
+export function meleeMagicOf(actor) {
+  let best = 0;
+  try {
+    for (const i of actor?.items ?? []) if (i.type === "weapon" && i.system?.equipped && !i.system?.ranged) best = Math.max(best, Number(i.system.magic) || 0);
+  } catch { /* none */ }
+  return best;
+}
+
 /** What a uses formula can read: attribute modifiers (@dex.mod), @level, @half and @casting.mod. */
 function usesBase(s, classes) {
   const ab = Object.fromEntries(Object.entries(s.abilities ?? {}).map(([k, v]) => [k, { value: v.total ?? v.value, mod: v.mod ?? ARNEYAN.abilityMod(v.total ?? v.value) }]));
   // "Your casting-stat modifier": the best among the casting classes.
-  const casting = classes.filter(c => c.system.castingAbility && ab[c.system.castingAbility]).map(c => ab[c.system.castingAbility].mod);
+  const casting = classes.filter(c => ab[castingAbilityOf(c)]).map(c => ab[castingAbilityOf(c)].mod);
   const level = s.level ?? Math.max(1, classes.reduce((t, c) => t + (c.system.levels || 0), 0));
-  return { ...ab, abilities: ab, level, half: ARNEYAN.halfLevel(level), casting: { mod: casting.length ? Math.max(...casting) : 0 } };
+  // Each casting class's own modifier too (@casting.illusionist: the Glamourwright's Charisma, the others' Intelligence).
+  const byClass = Object.fromEntries(classes.filter(c => ab[castingAbilityOf(c)]).map(c => [String(c.name).toLowerCase().replace(/[^a-z]+/g, ""), ab[castingAbilityOf(c)].mod]));
+  return { ...ab, abilities: ab, level, half: ARNEYAN.halfLevel(level), casting: { mod: casting.length ? Math.max(...casting) : 0, ...byClass } };
 }
 
 /** The rule key for extra uses of a feature: "uses.extra.wild-shape" for Wild Shape. */
@@ -300,8 +324,9 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
     s.casters = classes.filter(c => c.system.castingAbility && c.system.levels >= 1).map((c, ci) => {
       const lvl = Math.clamp(c.system.levels, 1, 24);
       const row = c.system.slotTable?.[lvl - 1] ?? [];
-      const score = s.abilities[c.system.castingAbility].total;
-      const mod = s.abilities[c.system.castingAbility].mod;
+      const ability = castingAbilityOf(c) || c.system.castingAbility;
+      const score = s.abilities[ability].total;
+      const mod = s.abilities[ability].mod;
       const slots = Array.from({ length: 10 }, (_, n) => {
         const table = row[n] ?? 0;
         const bonus = (table > 0 && c.name !== "Sorcerer" && ((n === 1 && score >= 13) || (n === 2 && score >= 16) || (n === 3 && score >= 18))) ? 1 : 0;
@@ -318,9 +343,9 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
         top.used = Math.min(top.total, c.system.slotsUsed?.[top.level] ?? 0);
         top.left = top.total - top.used;
       }
-      const dcParts = [{ label: "Base", value: 10 }, { label: "Half class level", value: ARNEYAN.halfLevel(c.system.levels) }, { label: ARNEYAN.abilityAbbr[c.system.castingAbility], value: mod }, ...mods.parts("spell.dc")];
+      const dcParts = [{ label: "Base", value: 10 }, { label: "Half class level", value: ARNEYAN.halfLevel(c.system.levels) }, { label: ARNEYAN.abilityAbbr[ability], value: mod }, ...mods.parts("spell.dc")];
       return {
-        id: c.id, name: c.name, ability: c.system.castingAbility, mod, classLevel: c.system.levels,
+        id: c.id, name: c.name, ability, mod, classLevel: c.system.levels,
         dc: dcParts.reduce((t, p) => t + p.value, 0), dcParts, slots,
         // An ancestry's cantrip at creation (High Elf, Tiefling, Mindryath, Genasi) is one more known, on the first casting class.
         cantrips: (row[0] ?? 0) + (ci === 0 && (row[0] ?? 0) > 0 ? mods.sum("cantrips.extra") : 0)
@@ -341,7 +366,9 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
     const book = first ? (ARNEYAN.classKeys?.[first.name] ?? []) : [];
     const own = first?.system?.keyAbility || "";
     const keys = (first ? (book.length ? (own && !book.includes(own) ? [own, ...book.slice(1)] : book) : [own || "str"]) : []).filter(k => s.abilities[k]);
-    const dcKey = first ? ARNEYAN.classDCKey?.[first.name] : null;
+    // A kit that swaps the casting attribute "for everything it does in this class" swaps the Class Save DC's too.
+    const kitCast = first && castingAbilityOf(first) !== (first.system?.castingAbility || "") ? castingAbilityOf(first) : null;
+    const dcKey = first ? (kitCast ?? ARNEYAN.classDCKey?.[first.name]) : null;
     const best = dcKey && s.abilities[dcKey] ? s.abilities[dcKey].mod : keys.length ? Math.max(...keys.map(k => s.abilities[k].mod)) : 0;
     s.classDC = first ? 10 + ARNEYAN.halfLevel(first.system.levels) + best + mods.sum("class.dc") : null;
     s.martialDC = first ? 10 + ARNEYAN.halfLevel(first.system.levels) + Math.max(s.abilities.str.mod, s.abilities.dex.mod) + mods.sum("class.dc") : null;
@@ -431,8 +458,9 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
   getRollData() {
     const ab = {};
     for (const [k, v] of Object.entries(this.abilities)) ab[k] = { value: v.total ?? v.value, mod: v.mod };
+    const meleeMagic = meleeMagicOf(this.parent);
     return { ...ab, abilities: ab, level: this.level, half: ARNEYAN.halfLevel(this.level), bth: this.bth, luck: this.luck.value, cl: this.level,
-      classDC: this.classDC ?? 0, martialDC: this.martialDC ?? 0 };
+      classDC: this.classDC ?? 0, martialDC: this.martialDC ?? 0, meleeMagic };
   }
 }
 
@@ -565,7 +593,7 @@ export class NpcData extends foundry.abstract.TypeDataModel {
   getRollData() {
     const ab = {};
     for (const [k, v] of Object.entries(this.abilities)) ab[k] = { value: v.total ?? v.value, mod: v.mod };
-    return { ...ab, abilities: ab, level: this.level, half: ARNEYAN.halfLevel(this.level), bth: this.bth, cl: this.level };
+    return { ...ab, abilities: ab, level: this.level, half: ARNEYAN.halfLevel(this.level), bth: this.bth, cl: this.level, meleeMagic: meleeMagicOf(this.parent) };
   }
 }
 

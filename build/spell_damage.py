@@ -88,7 +88,7 @@ BY_HAND = {"Teleport", "Ethereal Jaunt", "Meld into Stone", "Reverse Gravity", "
 # Damage the parser cannot read, or reads short, written out from the text. (formula, type, note for the card)
 EXPLICIT = {
     # "missiles ... each dealing 1d4+1 force damage. 1 missile per two levels (min 1, max 5)"
-    "Magic Missile": ("(max(1, min(floor(@cl/2), 5)))d4 + max(1, min(floor(@cl/2), 5))", "force",
+    "Jorhim's Magic Missile": ("(max(1, min(floor(@cl/2), 5)))d4 + max(1, min(floor(@cl/2), 5))", "force",
                       "The damage button rolls every missile at one target. Split between targets, each missile deals 1d4+1."),
     # "1 meteor per level (max 10) ... Each target takes 1d4 fire damage per meteor assigned"
     "Melf's Minute Meteors": ("(min(@cl, 10))d4", "fire",
@@ -133,7 +133,7 @@ NOTES = {
 }
 
 # Mixed damage typed as its first type (half fire, half radiant and so on).
-TYPE = {"Fire Shield": "fire", "Chain Lightning": "lightning", "Flame Strike": "fire"}
+TYPE = {"Fire Shield": "fire", "Zolaeir's Chain Lightning": "lightning", "Flame Strike": "fire"}
 
 
 def for_spell(name, text):

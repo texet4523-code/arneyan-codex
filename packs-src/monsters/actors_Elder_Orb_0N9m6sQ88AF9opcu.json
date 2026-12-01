@@ -56,7 +56,7 @@
     4,
     3,
     2,
-    3,
+    2,
     2
    ],
    "used": []
@@ -324,13 +324,13 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-magic-shield.svg",
    "system": {
-    "description": "<p><strong>Range 120ft</strong>; one creature, object or <strong>20ft</strong>-radius area.</p><ul><li>Each ongoing spell effect there ends automatically if the spell's level is 3 or lower; for a higher level, make a casting check (<strong>d20</strong> + casting-stat modifier + half your level (minimum 1)) vs <strong>DC 10</strong> + the spell's level.</li><li>A magic item in the area is suppressed for <strong>1d4</strong> rounds if you succeed on a casting check against <strong>DC 10</strong> + its rarity (Uncommon 1, Rare 3, Very Rare 5); a worn or carried item uses its bearer's <strong>Will save</strong> instead.</li><li>Artefacts and Uniques are unaffected.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Cleric, Warlock, Bard, Paladin, Spellblade, Witch</p>",
+    "description": "<p><strong>Range 120ft</strong>; one creature, object or <strong>20ft</strong>-radius area.</p><ul><li>Each ongoing spell effect there ends automatically if the spell's level is 4th or lower; for a higher level, make a casting check (<strong>d20</strong> + casting-stat modifier + half your level (minimum 1)) vs <strong>DC 10</strong> + the spell's level.</li><li>A magic item in the area is suppressed for <strong>1d4</strong> rounds if you succeed on a casting check against <strong>DC 10</strong> + its rarity (Uncommon 1, Rare 3, Very Rare 5); a worn or carried item uses its bearer's <strong>Will save</strong> instead.</li><li>Artefacts and Uniques are unaffected.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Cleric, Warlock, Bard, Paladin, Spellblade, Witch</p>",
     "source": {
      "book": "phb",
      "page": 0,
      "url": "https://arneyan-wiki.pages.dev/#/rules/spells/dispel-magic"
     },
-    "level": 3,
+    "level": 4,
     "className": "",
     "classes": [
      "Wizard",
@@ -386,7 +386,7 @@
    "folder": null
   },
   {
-   "name": "Wall of Force",
+   "name": "Halvard's Wall of Force",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
    "system": {
@@ -394,7 +394,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/wall-of-force"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/halvards-wall-of-force"
     },
     "level": 5,
     "className": "",
@@ -437,8 +437,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.5hER9G7OSUDbnEfc"
    },
-   "_id": "wwAuCMZZ768IP2ts",
-   "_key": "!actors.items!0N9m6sQ88AF9opcu.wwAuCMZZ768IP2ts",
+   "_id": "lvGYlZ0CDGH2quNy",
+   "_key": "!actors.items!0N9m6sQ88AF9opcu.lvGYlZ0CDGH2quNy",
    "sort": 600,
    "ownership": {
     "default": 0
@@ -446,7 +446,7 @@
    "folder": null
   },
   {
-   "name": "Globe of Invulnerability",
+   "name": "Kas'zin's Globe of Invulnerability",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-magic-shield.svg",
    "system": {
@@ -454,7 +454,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/globe-of-invulnerability"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/kaszins-globe-of-invulnerability"
     },
     "level": 6,
     "className": "",
@@ -497,8 +497,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.kU2XAL9NNqNtyJ7S"
    },
-   "_id": "1lvfgZEClpfv9UPs",
-   "_key": "!actors.items!0N9m6sQ88AF9opcu.1lvfgZEClpfv9UPs",
+   "_id": "yjKkQ1wuyFKJv2Xu",
+   "_key": "!actors.items!0N9m6sQ88AF9opcu.yjKkQ1wuyFKJv2Xu",
    "sort": 700,
    "ownership": {
     "default": 0
@@ -506,7 +506,7 @@
    "folder": null
   },
   {
-   "name": "Maze",
+   "name": "Venaran's Maze",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-magic-portal.svg",
    "system": {
@@ -514,7 +514,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/maze"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/venarans-maze"
     },
     "level": 8,
     "className": "Wizard",
@@ -556,8 +556,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.35OfUCQegJFuZ6eJ"
    },
-   "_id": "I6dno2W3Cz6DNYs8",
-   "_key": "!actors.items!0N9m6sQ88AF9opcu.I6dno2W3Cz6DNYs8",
+   "_id": "74j2nfT5DV0WC5Nw",
+   "_key": "!actors.items!0N9m6sQ88AF9opcu.74j2nfT5DV0WC5Nw",
    "sort": 800,
    "ownership": {
     "default": 0
@@ -565,7 +565,7 @@
    "folder": null
   },
   {
-   "name": "Time Stop",
+   "name": "Atreus's Time Stop",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-transform.svg",
    "system": {
@@ -573,7 +573,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/time-stop"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/atreuss-time-stop"
     },
     "level": 9,
     "className": "Wizard",
@@ -615,8 +615,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.iUWzlYMevPeoGOU9"
    },
-   "_id": "UeMWeQnLPvrGl8nq",
-   "_key": "!actors.items!0N9m6sQ88AF9opcu.UeMWeQnLPvrGl8nq",
+   "_id": "uW567FTVJRCZ3B4g",
+   "_key": "!actors.items!0N9m6sQ88AF9opcu.uW567FTVJRCZ3B4g",
    "sort": 900,
    "ownership": {
     "default": 0

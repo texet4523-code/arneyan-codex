@@ -5,6 +5,7 @@
  * Creation (Recovering Luck).
  */
 import { priceText } from "./money.mjs";
+import { SPELL_ALIASES } from "./spell-aliases.mjs";
 import { areaButton } from "./areas.mjs";
 import { TOUCH_ATTACK, TOUCH_OLD_NAMES, TOUCH_THEN_SAVE } from "./touch.mjs";
 import { ARNEYAN } from "./config.mjs";
@@ -551,7 +552,9 @@ export async function castSpellCard(actor, sp, { cl, dc, from }) {
 /** An Arneyan spell by name, from the Spells compendium. */
 export async function spellByName(name) {
   const pack = game.packs.get(`${SYS}.spells`);
-  const idx = (await pack?.getIndex())?.find(e => e.name.toLowerCase() === String(name).toLowerCase());
+  const want = String(name).toLowerCase(), now = SPELL_ALIASES[want] ?? null;
+  const index = await pack?.getIndex();
+  const idx = index?.find(e => e.name.toLowerCase() === want) ?? (now ? index?.find(e => e.name === now) : null);
   return idx ? pack.getDocument(idx._id) : null;
 }
 

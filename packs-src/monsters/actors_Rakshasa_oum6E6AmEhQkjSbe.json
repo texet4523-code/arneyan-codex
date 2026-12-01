@@ -267,7 +267,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-devil-mask.svg",
    "system": {
-    "description": "<p>Spell <strong>DC 20</strong>. At will: @UUID[Compendium.arneyan.spells.Item.PpAtDk4AIVhXWvjF]{Detect Thoughts}, @UUID[Compendium.arneyan.spells.Item.do2FllQRU9sJuZsq]{Change Self}, @UUID[Compendium.arneyan.spells.Item.AFRtgCyQ4YRadGrg]{Mage Hand}, @UUID[Compendium.arneyan.spells.Item.TpjKnDEP9HP4TDTM]{Silent Image}. <strong>3/day</strong> each: @UUID[Compendium.arneyan.spells.Item.5BabqoPlgFsjgySK]{Charm Person} (@Check[will|dc:20]{Will DC 20}), @UUID[Compendium.arneyan.spells.Item.xEH8tQjB58AOW3JT]{Detect Magic}, @UUID[Compendium.arneyan.spells.Item.46zEhtoX4b0YgM31]{Invisibility}, @UUID[Compendium.arneyan.spells.Item.BqnljtarRPIIaAdQ]{Spectral Force}, @UUID[Compendium.arneyan.spells.Item.oPVEvNFAtDMvupX1]{Suggestion} (@Check[will|dc:20]{Will DC 20}). <strong>1/day</strong> each: @UUID[Compendium.arneyan.spells.Item.sPNYzzVBNaySeweE]{Dominate Person} (@Check[will|dc:20]{Will DC 20}), @UUID[Compendium.arneyan.spells.Item.rBcnhLiT5w4NlZTl]{Fly}, @UUID[Compendium.arneyan.spells.Item.FNsHVVVbhe3VWRhc]{Plane Shift}, @UUID[Compendium.arneyan.spells.Item.VxbCRNTnzPCp7Aug]{True Seeing}.</p>",
+    "description": "<p>Spell <strong>DC 20</strong>. At will: @UUID[Compendium.arneyan.spells.Item.PpAtDk4AIVhXWvjF]{Detect Thoughts}, @UUID[Compendium.arneyan.spells.Item.do2FllQRU9sJuZsq]{Change Self}, @UUID[Compendium.arneyan.spells.Item.AFRtgCyQ4YRadGrg]{Mage Hand}, @UUID[Compendium.arneyan.spells.Item.TpjKnDEP9HP4TDTM]{Silent Image}. <strong>3/day</strong> each: @UUID[Compendium.arneyan.spells.Item.5BabqoPlgFsjgySK]{Charm Person} (@Check[will|dc:20]{Will DC 20}), @UUID[Compendium.arneyan.spells.Item.xEH8tQjB58AOW3JT]{Detect Magic}, @UUID[Compendium.arneyan.spells.Item.46zEhtoX4b0YgM31]{Invisibility}, @UUID[Compendium.arneyan.spells.Item.BqnljtarRPIIaAdQ]{Major Image}, @UUID[Compendium.arneyan.spells.Item.oPVEvNFAtDMvupX1]{Suggestion} (@Check[will|dc:20]{Will DC 20}). <strong>1/day</strong> each: @UUID[Compendium.arneyan.spells.Item.sPNYzzVBNaySeweE]{Dominate Person} (@Check[will|dc:20]{Will DC 20}), @UUID[Compendium.arneyan.spells.Item.rBcnhLiT5w4NlZTl]{Fly}, @UUID[Compendium.arneyan.spells.Item.FNsHVVVbhe3VWRhc]{Plane Shift}, @UUID[Compendium.arneyan.spells.Item.VxbCRNTnzPCp7Aug]{True Seeing}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -766,7 +766,7 @@
    "folder": null
   },
   {
-   "name": "Spectral Force (3/day)",
+   "name": "Major Image (3/day)",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-domino-mask.svg",
    "system": {
@@ -774,7 +774,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/spectral-force"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/major-image"
     },
     "level": 3,
     "className": "",
@@ -817,8 +817,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.BqnljtarRPIIaAdQ"
    },
-   "_id": "kxBoho3aao5SWnJ6",
-   "_key": "!actors.items!oum6E6AmEhQkjSbe.kxBoho3aao5SWnJ6",
+   "_id": "y2u8QSEOXucNKDtc",
+   "_key": "!actors.items!oum6E6AmEhQkjSbe.y2u8QSEOXucNKDtc",
    "sort": 1300,
    "ownership": {
     "default": 0

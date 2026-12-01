@@ -1,6 +1,16 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.147 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.148 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.148
+
+- **Player's Handbook v0.10.110 and Monsters & Treasure v0.10.98.** Your world updates itself when you load it.
+- **Wizards' names on iconic spells.** Sixteen spells carry the names of Arneyan's wizards (Jorhim's Magic Missile, Atreus's Time Stop, Hoshiro's Delayed Blast Fireball and the rest), Spectral Force is Major Image, and the Improved spells are Greater. They are the same spells: your characters' and monsters' copies are renamed, and the old names still find them (wands, scrolls, imports, Shield against Magic Missile).
+- **Illusions.** Phantasmal Killer no longer kills: damage, and Frightened on a failed save. The new Vision of Death (6th) does. Greater Phantasmal Force, Displaced Image, Veil and Shadow Monsters follow their new text; Dispel Illusion is 2nd level and Dispel Magic 4th. The Illusionist's list loses Slow, Wraithform, Reverse Gravity, Vision, Sunburst and Astral Projection and gains Sleep.
+- **The Illusionist.** Change Self (1st), Shadow Magic (9th) and Shadow Monsters (15th) are always prepared and arrive on the sheet by themselves. A Glamourwright casts with Charisma: spell DC, bonus slots, Glamour and the Class Save DC. The Spells Per Day rows at 15th, 16th and 18th are fixed (the Wizard's too).
+- **The Swashbuckler's Parry** adds the magic bonus of the best melee weapon in hand.
+- **Doubling Up:** Master training in a skill counts as the first Advantage, so a feature that gives Advantage on it adds +2.
+- **Feat groups:** "Full casters" is now "Casters".
 
 ## What's new in 0.10.147
 

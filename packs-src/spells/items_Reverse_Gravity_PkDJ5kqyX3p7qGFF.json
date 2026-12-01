@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-transform.svg",
  "system": {
-  "description": "<p><strong>Range 90ft</strong>; <strong>30ft</strong> square, <strong>40ft</strong> high; <strong>1 round per level</strong>.</p><ul><li>Creatures and unattended objects fall upward and hit the top for <strong>1d6</strong> damage per <strong>10ft</strong>; Reflex lets a creature grab a fixed object and stay put, taking no damage.</li><li>When it ends, they fall back and take normal fall damage.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Sorcerer</p>",
+  "description": "<p><strong>Range 90ft</strong>; <strong>30ft</strong> square, <strong>40ft</strong> high; <strong>1 round per level</strong>.</p><ul><li>Creatures and unattended objects fall upward and hit the top for <strong>1d6</strong> damage per <strong>10ft</strong>; Reflex lets a creature grab a fixed object and stay put, taking no damage.</li><li>When it ends, they fall back and take normal fall damage.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -15,7 +15,6 @@
   "className": "",
   "classes": [
    "Wizard",
-   "Illusionist",
    "Sorcerer"
   ],
   "school": "Transmutation",
@@ -46,7 +45,7 @@
  },
  "effects": [],
  "folder": "Omw1ZY3EWjgKvwBc",
- "sort": 372,
+ "sort": 373,
  "ownership": {
   "default": 0
  },

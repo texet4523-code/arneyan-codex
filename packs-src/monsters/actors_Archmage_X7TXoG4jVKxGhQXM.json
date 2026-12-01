@@ -56,7 +56,7 @@
     4,
     3,
     2,
-    3,
+    2,
     2
    ],
    "used": []
@@ -257,7 +257,7 @@
        },
        {
         "key": "immune",
-        "value": "spell:Magic Missile",
+        "value": "spell:Jorhim's Magic Missile",
         "when": "",
         "label": "Shield"
        }
@@ -606,7 +606,7 @@
    "folder": null
   },
   {
-   "name": "Wall of Force",
+   "name": "Halvard's Wall of Force",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
    "system": {
@@ -614,7 +614,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/wall-of-force"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/halvards-wall-of-force"
     },
     "level": 5,
     "className": "",
@@ -657,8 +657,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.5hER9G7OSUDbnEfc"
    },
-   "_id": "OuhQevrptrs4psfg",
-   "_key": "!actors.items!X7TXoG4jVKxGhQXM.OuhQevrptrs4psfg",
+   "_id": "6OYqOi92y6sBLl0Y",
+   "_key": "!actors.items!X7TXoG4jVKxGhQXM.6OYqOi92y6sBLl0Y",
    "sort": 900,
    "ownership": {
     "default": 0
@@ -726,7 +726,7 @@
    "folder": null
   },
   {
-   "name": "Globe of Invulnerability",
+   "name": "Kas'zin's Globe of Invulnerability",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-magic-shield.svg",
    "system": {
@@ -734,7 +734,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/globe-of-invulnerability"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/kaszins-globe-of-invulnerability"
     },
     "level": 6,
     "className": "",
@@ -777,8 +777,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.kU2XAL9NNqNtyJ7S"
    },
-   "_id": "54w4GTpNTUhJBi6P",
-   "_key": "!actors.items!X7TXoG4jVKxGhQXM.54w4GTpNTUhJBi6P",
+   "_id": "wXZfAwiE4bFsTkre",
+   "_key": "!actors.items!X7TXoG4jVKxGhQXM.wXZfAwiE4bFsTkre",
    "sort": 1100,
    "ownership": {
     "default": 0
@@ -935,7 +935,7 @@
    "folder": null
   },
   {
-   "name": "Time Stop",
+   "name": "Atreus's Time Stop",
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-transform.svg",
    "system": {
@@ -943,7 +943,7 @@
     "source": {
      "book": "phb",
      "page": 0,
-     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/time-stop"
+     "url": "https://arneyan-wiki.pages.dev/#/rules/spells/atreuss-time-stop"
     },
     "level": 9,
     "className": "Wizard",
@@ -985,8 +985,8 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.spells.Item.iUWzlYMevPeoGOU9"
    },
-   "_id": "vF8jyizQzvp9UoIF",
-   "_key": "!actors.items!X7TXoG4jVKxGhQXM.vF8jyizQzvp9UoIF",
+   "_id": "rONRymroYOno7eSs",
+   "_key": "!actors.items!X7TXoG4jVKxGhQXM.rONRymroYOno7eSs",
    "sort": 1400,
    "ownership": {
     "default": 0

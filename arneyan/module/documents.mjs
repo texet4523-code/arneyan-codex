@@ -1,4 +1,5 @@
 import { endHiding, rollHide } from "./stealth.mjs";
+import { SPELL_ALIASES } from "./spell-aliases.mjs";
 import { areaButton } from "./areas.mjs";
 import { isTouchAttack, touchLabel, touchParts, touchApplies, CURES, REVERSED_ONLY, TOUCH_THEN_SAVE, RANGED_TOUCH, thenSaveName } from "./touch.mjs";
 import { ARNEYAN } from "./config.mjs";
@@ -620,7 +621,7 @@ export class ArneyanActor extends Actor {
     // Perception (a monster's, or a character's) also takes Advantage on noticing (adv.awareness).
     const keys = /^perception$/i.test(String(item.name).trim()) && !advKeys.includes("adv.awareness") ? [...advKeys, "adv.awareness"] : advKeys;
     const advSkill = m?.adv("adv.check", `adv.check.${ab}`, "adv.skill", ...keys) ?? NONE;
-    parts.push(...doublingUpParts(advSkill));
+    parts.push(...doublingUpParts(advSkill, master ? ["Master training"] : []));
     const { mode, why } = advFrom(event, masterSrc, advSkill, ...(auto ? [AUTO] : []));
     const fail = m?.has(`fail.check.${ab}`) ? m.sources(`fail.check.${ab}`).join(", ") : "";
     return d20Roll({
@@ -1007,8 +1008,10 @@ export class ArneyanActor extends Actor {
       return { text: `${this.name} heals ${value - before} HP (now ${value}/${maxHp})${subText}`, line: `${this.name} is healed for ${value - before} HP${subText}` };
     }
     const t = this.system.traits ?? { resist: [], immune: [], vuln: [] };
-    // Immune to a particular spell (Shield stops Magic Missile): nothing gets through.
-    if (spell && (t.immune ?? []).some(x => String(x).toLowerCase() === `spell:${String(spell).toLowerCase()}`)) {
+    // Immune to a particular spell (Shield stops Magic Missile): nothing gets through. A renamed spell's old name
+    // still names it (HB 0.10.110: Jorhim's Magic Missile).
+    const spellKey = n => { const l = String(n).toLowerCase().replace(/\s*\((?:at will|\d+\/day)\)$/, ""); return (SPELL_ALIASES[l] ?? l).toLowerCase(); };
+    if (spell && (t.immune ?? []).some(x => /^spell:/i.test(String(x)) && spellKey(String(x).slice(6)) === spellKey(spell))) {
       const text = `${this.name} is immune to ${spell}: no damage`;
       return { text, line: text };
     }
@@ -1807,7 +1810,12 @@ export class ArneyanItem extends Item {
     // Forest Vigour and the like (heal.reroll): a healing spell's dice at or below N are rerolled once.
     const healReroll = heal && this.type === "spell" ? (actor?.mods?.reroll("heal.reroll") ?? { value: 0, labels: [] }) : { value: 0, labels: [] };
     const base = wounded?.formula ?? this.system.damage;
+    // A spell whose damage the book calls nonlethal (Greater Phantasmal Force) deals subdual damage, unless the caster
+    // has Half-Real (the Illusionist's 15th level: it can drop a creature to 0 HP).
+    const nonlethal = !heal && this.type === "spell" && /\bnonlethal\b/i.test(String(this.system.description ?? "").replace(/<[^>]+>/g, " "))
+      && !(actor?.items ?? []).some(i => i.type === "ability" && i.name === "Half-Real");
     return damageRoll({
+      subdual: nonlethal,
       actor, item: this, title: `${this.name}: ${heal ? "Healing" : as === "reversed" ? "Damage (reversed)" : as === "undead" ? "Damage to the undead" : "Damage"}`,
       formula: healReroll.value ? rerollDice(base, healReroll.value) : base, damageType, terms, rollData: this.damageRollData(), hits, misses, crit,
       notes: heal ? (healReroll.value ? [rerollNote(healReroll.labels, healReroll.value).replace("the weapon's damage dice", "the healing dice")] : [])

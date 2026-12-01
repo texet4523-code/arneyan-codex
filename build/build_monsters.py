@@ -246,6 +246,11 @@ def load_spells():
         d = json.load(open(f))
         SPELLS[d["name"].lower()] = d["_id"]
         SPELL_DOCS[d["name"].lower()] = d
+    # A renamed spell's old name still finds it (HB 0.10.110: Magic Missile is Jorhim's Magic Missile).
+    for new, old in json.load(open(os.path.join(os.path.dirname(__file__), "data", "spell_renames.json")))["renames"].items():
+        if new.lower() in SPELL_DOCS:
+            SPELLS.setdefault(old.lower(), SPELLS[new.lower()])
+            SPELL_DOCS.setdefault(old.lower(), SPELL_DOCS[new.lower()])
 
 
 def spell_items(text):
@@ -313,7 +318,9 @@ def link_spells(text):
     The name as the compendium spells it is tried first, so a word of the prose before the list ("It can command
     undead. Typical spells: Command") is not taken for the spell; any other case is tried only if that finds nothing."""
     ids = {it["_stats"]["compendiumSource"].rsplit(".", 1)[-1] for it in spell_items(text)}
-    spells = sorted(((d["name"], d["_id"]) for d in SPELL_DOCS.values() if d["_id"] in ids), key=lambda x: -len(x[0]))
+    # Every name that finds the spell: its own, and a renamed spell's old one (the M&T text's "Wall of Force").
+    spells = sorted({(d["name"], d["_id"]) for d in SPELL_DOCS.values() if d["_id"] in ids}
+                    | {(k, d["_id"]) for k, d in SPELL_DOCS.items() if d["_id"] in ids and k != d["name"].lower()}, key=lambda x: -len(x[0]))
     held = []
     for n, sid in spells:
         def hold(m, sid=sid):
