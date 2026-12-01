@@ -77,6 +77,20 @@ assert.equal(T.touchLabel({ name: "Doom Mark" }), "Spell attack");
 // The Wizard's familiar preset looks for the new name.
 assert.equal(C.COMPANION_PRESETS.wizardFamiliar.spell, "Find Familiar");
 
+// The world update names the copies: an actor's, a token's own (not those it inherits), the Items directory's.
+const fogId = `Compendium.arneyan.spells.Item.${R.mergedIds["Obscuring Mist"]}`;
+const copy = { _stats: { compendiumSource: fogId } };
+const lines = M.goneCopies([{ name: "Mage", items: [copy] }],
+  [{ name: "Mage", delta: { items: [] } }, { name: "Cultist", delta: { items: [copy] } }], [copy], M.GONE_0214);
+assert.deepEqual(lines, ["Mage: Obscuring Mist (now part of Fog Cloud)", "Cultist (token): Obscuring Mist (now part of Fog Cloud)", "Items directory: Obscuring Mist (now part of Fog Cloud)"]);
+assert.deepEqual(M.goneCopies([{ name: "Rogue", items: [{ _stats: { compendiumSource: "Compendium.arneyan.spells.Item.x" } }] }], [], [], M.GONE_0214), []);
+
+// Copies kept under an old name still work.
+assert.ok(T.isTouchAttack({ type: "spell", name: "Remove Blindness or Deafness" }));
+assert.ok(S.ATTACKER_OLD_NAMES.includes("Bigby's Crushing Hand"));
+assert.ok(C.presetsFor({ items: [{ type: "spell", name: "Summon Familiar" }] }).some(p => p.key === "wizardFamiliar"), "an old Summon Familiar copy still offers the familiar");
+assert.ok(C.presetsFor({ items: [{ type: "spell", name: "Find Familiar" }] }).some(p => p.key === "wizardFamiliar"));
+
 // Pregens carry the new names.
 for (const f of ["broken_anvil_act1", "broken_anvil_act3", "jacobs_well", "jacobs_well_first"]) {
   const t = fs.readFileSync(new URL(`../build/pregens/${f}.json`, import.meta.url), "utf8");

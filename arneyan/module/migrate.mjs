@@ -931,6 +931,18 @@ export const GONE_0195 = new Map([["Compendium.arneyan.spells.Item.UtjRPPHpnuJ81
 /** HB 0.10.112 to 0.10.114 (R-S58, R-S59): spells folded into another (build/data/spell_renames.json "merged"). Their
  * world copies are named for the GM, not deleted; the old name still finds the spell they joined. */
 export const SPELLS_0214 = "0.10.149";
+/**
+ * Lines naming the world's copies of items the books dropped (pure, for tests): `gone` maps a compendium uuid to its line.
+ * An unlinked token counts only the items of its own (its delta's), not those it inherits from its actor, which the
+ * actor's line already names.
+ */
+export function goneCopies(actors = [], tokens = [], items = [], gone = new Map()) {
+  const out = [];
+  for (const a of actors ?? []) for (const i of a.items ?? []) if (gone.has(compendiumSourceOf(i))) out.push(`${a.name}: ${gone.get(compendiumSourceOf(i))}`);
+  for (const t of tokens ?? []) for (const i of t.delta?.items ?? []) if (gone.has(compendiumSourceOf(i))) out.push(`${t.name} (token): ${gone.get(compendiumSourceOf(i))}`);
+  for (const i of items ?? []) if (gone.has(compendiumSourceOf(i))) out.push(`Items directory: ${gone.get(compendiumSourceOf(i))}`);
+  return [...new Set(out)];
+}
 export const GONE_0214 = new Map([["Compendium.arneyan.spells.Item.ZFhwUhijKSXifKDv", "Obscuring Mist (now part of Fog Cloud)"], ["Compendium.arneyan.spells.Item.XrmsybBWPBZqdXgI", "Wraithform (now part of Gaseous Form)"], ["Compendium.arneyan.spells.Item.jJVzFOCcwnam91Vg", "Detect Neutrality (now part of Detect Alignment)"], ["Compendium.arneyan.spells.Item.KPQcsntSmUxX7swM", "Bigby's Clenched Fist (now part of Bigby's Hand)"], ["Compendium.arneyan.spells.Item.iNAM5iNqmZOQBlWw", "Bigby's Crushing Hand (now part of Bigby's Hand)"]]);
 
 /**
@@ -1624,9 +1636,8 @@ export async function runMigration({ force = false, legacy = null } = {}) {
   // HB 0.10.112 to 0.10.114: name the copies of spells folded into another (Obscuring Mist into Fog Cloud).
   if (due && newerThan(SPELLS_0214, from) && !newerThan(SPELLS_0214, version)) {
     try {
-      const holders = [...game.actors, ...[...(game.scenes ?? [])].flatMap(s => [...(s.tokens ?? [])].filter(t => !t.actorLink && t.actor).map(t => t.actor))];
-      for (const actor of holders) for (const i of actor.items ?? []) if (GONE_0214.has(sourceOf(i))) (notes.gone ??= []).push(`${actor.isToken ? `${actor.name} (token)` : actor.name}: ${GONE_0214.get(sourceOf(i))}`);
-      for (const i of game.items ?? []) if (GONE_0214.has(sourceOf(i))) (notes.gone ??= []).push(`Items directory: ${GONE_0214.get(sourceOf(i))}`);
+      const tokens = [...(game.scenes ?? [])].flatMap(s => [...(s.tokens ?? [])].filter(t => !t.actorLink));
+      (notes.gone ??= []).push(...goneCopies(game.actors, tokens, game.items, GONE_0214));
     } catch (err) {
       console.warn("Arneyan | HB 0.10.114 step", err);
     }
@@ -1664,7 +1675,7 @@ export async function runMigration({ force = false, legacy = null } = {}) {
       + (classLater.length ? `<p><strong>Now at a higher level</strong> (Handbook changes): these features now come later than these characters' level. Remove them until the character reaches it:</p><ul>${classLater.slice(0, 40).map(([who, names]) => `<li><strong>${esc(who)}:</strong> ${esc(nameList([...new Set(names)]))}</li>`).join("")}</ul>` : "")
       + (levels.length ? `<p><strong>New Levels</strong> (Monsters &amp; Treasure v0.10.90; their saves follow the Level, other stats unchanged): ${esc(nameList(levels))}.</p>` : "")
       + (sight.length ? `<p><strong>Low-Light Vision</strong> (Handbook v0.10.95: Aasimar, Automaton, Changeling, Dragonborn, Firbolg, Genasi, Gnome, Goliath, Lizardfolk, Mindryath and Minotaur no longer have darkvision): ${esc(nameList(sight))}. Their ancestry, and their senses line where it still said Darkvision 60ft, now give Low-Light Vision.</p>` : "")
-      + (gone.length ? `<p><strong>No longer in the books</strong> (Handbook v0.10.95, Monsters &amp; Treasure v0.10.89). Left where they are: delete them, or keep them as your own rules.</p><ul>${gone.slice(0, 40).map(g => `<li>${esc(g)}</li>`).join("")}${gone.length > 40 ? `<li>and ${gone.length - 40} more</li>` : ""}</ul>` : "")
+      + (gone.length ? `<p><strong>No longer in the books</strong> (cut, or folded into another, by a Handbook or Monsters &amp; Treasure update). Left where they are: delete them, or keep them as your own rules.</p><ul>${gone.slice(0, 40).map(g => `<li>${esc(g)}</li>`).join("")}${gone.length > 40 ? `<li>and ${gone.length - 40} more</li>` : ""}</ul>` : "")
       + (overCap.length ? `<p><strong>Above 20th level</strong> (the Handbook's cap since v0.10.86): ${esc(nameList(overCap))}. Their sheets are left as they are; level them down to 20th, or keep them as they are.</p>` : "")
       + (classGone.length ? `<p><strong>No longer in the books</strong> (cut, or folded into another feature, by a Handbook change since this world last updated its classes). Delete them, or they count twice:</p><ul>${classGone.slice(0, 40).map(([who, names]) => `<li><strong>${esc(who)}:</strong> ${esc(nameList([...new Set(names)]))}</li>`).join("")}</ul>` : "")
       + (auto.length ? `<p><strong>Now automatic</strong> (if you added a bonus by hand for any of these, take it off, or it counts twice):</p><ul>${autoList}</ul>` : "")

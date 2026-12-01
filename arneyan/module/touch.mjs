@@ -44,7 +44,7 @@ export function thenSaveName(item, saveTypes = {}) {
 }
 
 /** Names the books have since changed: a copy already on a character keeps working (HB v0.10.74: Cause Light Wounds). */
-export const TOUCH_OLD_NAMES = new Set(["Inflict Light Wounds"]);
+export const TOUCH_OLD_NAMES = new Set(["Inflict Light Wounds", "Remove Blindness or Deafness"]);   // HB v0.10.112: Remove Blindness/Deafness
 
 export const isTouchAttack = item => {
   const n = String(item?.name ?? "").trim();

@@ -100,6 +100,7 @@ EFFECT = {
     "Phantasmal Treasure": "Fascinated until the end of its turn only",
     "Planar Collision": "Half damage and no push",
     "Puppet Strings": "Not Slowed or controlled; Unbalanced for 1 round",
+    "Wall of Flesh": "Not Restrained (Arms only; the Mouths' bite uses your spell attack)",
     "Ravenous Darkness": "Negates (the teeth don't latch on)",
     "Modify Memory": "Negates (it notices nothing)",
     "Seal Fate": "The weakness lasts 1 round only",

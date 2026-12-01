@@ -6455,10 +6455,9 @@
     ]
    }
   ],
-  "summary": "Enlarge: +2 Str, -2 Dex; Reduce: -2 Str, +2 Dex; 1 round per level.",
+  "summary": "Enlarge: +2 Str, -2 Dex; Reduce: -2 Str, +2 Dex; 1 minute per level.",
   "manual": "Size change.",
-  "confidence": "high",
-  "why": ""
+  "confidence": "high"
  },
  "spells/fMGUN32mdJNL0v5F": {
   "name": "Entangle",
@@ -6541,10 +6540,9 @@
     ]
    }
   ],
-  "summary": "+2d4 Cha for 1 round per level.",
+  "summary": "+2d4 Cha for 1 minute per level.",
   "manual": "Hostility afterwards.",
-  "confidence": "high",
-  "why": ""
+  "confidence": "high"
  },
  "spells/dskce5RsFnSPXooa": {
   "name": "Grease",
@@ -6675,10 +6673,9 @@
     ]
    }
   ],
-  "summary": "+1 attack and damage reminders with the weapon for 1 round per level.",
+  "summary": "+1 attack and damage reminders with the weapon for 1 minute per level.",
   "manual": "Better placed on the weapon item; magical for resistance.",
-  "confidence": "medium",
-  "why": ""
+  "confidence": "medium"
  },
  "spells/A91JjCEXBT93e1Bu": {
   "name": "Protection from Alignment",
@@ -7611,10 +7608,9 @@
     ]
    }
   ],
-  "summary": "Allies: first-attack Advantage, +1 damage and saves; enemies: the reverse; 1 round per level.",
+  "summary": "Allies: first-attack Advantage, +1 damage and saves; enemies: the reverse; 1 minute.",
   "manual": "Area-based (40ft).",
-  "confidence": "high",
-  "why": ""
+  "confidence": "high"
  },
  "spells/PjD8kUhW711tqkw0": {
   "name": "Remove Blindness/Deafness",
@@ -8067,10 +8063,9 @@
     "rules": []
    }
   ],
-  "summary": "Invisible for 1 minute per level, even when attacking.",
+  "summary": "Invisible for 1 round per level, even when attacking.",
   "manual": "",
-  "confidence": "high",
-  "why": ""
+  "confidence": "high"
  },
  "spells/SBAwUFa06hBtyvex": {
   "name": "Neutralise Poison",
@@ -8512,6 +8507,25 @@
   "manual": "",
   "confidence": "high"
  },
+ "spells/QVzdNF6DNXCpICzW": {
+  "name": "Bigby's Hand",
+  "from": "Spell L5",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Grasping Hand",
+    "target": "target",
+    "rounds": 0,
+    "statuses": [
+     "restrained"
+    ],
+    "rules": []
+   }
+  ],
+  "summary": "Grasping Hand option: Restrained until a Strength check against your spell DC succeeds.",
+  "manual": "Choose the hand's use each round; the held creature's 2d6 + casting modifier each of your turns; the shove and the Interposing Hand.",
+  "confidence": "medium"
+ },
  "spells/md6Ex6KcSy37pRN9": {
   "name": "Eyebite",
   "from": "Spell L6",
@@ -8780,7 +8794,7 @@
   "container": "applies",
   "applies": [
    {
-    "name": "Antipathy/Sympathy",
+    "name": "Antipathy",
     "target": "target",
     "rounds": "600*@cl",
     "statuses": [
@@ -9147,7 +9161,7 @@
   "container": "applies",
   "applies": [
    {
-    "name": "Dreaming: Nightmare",
+    "name": "Greater Dream: Nightmare",
     "target": "target",
     "rounds": 0,
     "statuses": [],
@@ -9696,7 +9710,7 @@
     },
     {
      "name": "Mask of Many Faces",
-     "text": "Cast Change Self at will. (Defence and utility, from 6th level)",
+     "text": "Cast Disguise Self at will. (Defence and utility, from 6th level)",
      "rules": []
     },
     {
@@ -11437,24 +11451,5 @@
   "summary": "Firearm attacks crit on 19-20 (18-20 from 9th, 17-20 from 15th; a crit below 20 still has to hit). From 9th, Dexterity added to firearm damage again, and a firearm critical adds the weapon's dice again, exploding (documents.mjs deadlyShotDice). HB 0.10.106 (R-S51).",
   "manual": "",
   "confidence": "high"
- },
- "spells/QVzdNF6DNXCpICzW": {
-  "name": "Bigby's Hand",
-  "from": "Spell L5",
-  "container": "applies",
-  "applies": [
-   {
-    "name": "Grasping Hand",
-    "target": "target",
-    "rounds": 0,
-    "statuses": [
-     "restrained"
-    ],
-    "rules": []
-   }
-  ],
-  "summary": "Grasping Hand option: Restrained until a Strength check against your spell DC succeeds.",
-  "manual": "Choose the hand's use each round; the held creature's 2d6 + casting modifier each of your turns; the shove and the Interposing Hand.",
-  "confidence": "medium"
  }
 }

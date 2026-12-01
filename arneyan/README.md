@@ -9,7 +9,7 @@ Version 0.10.149 · Foundry v13 and v14 · **Playtest release**
 - **Five spells joined others.** Obscuring Mist is now part of Fog Cloud, Wraithform of Gaseous Form, Detect Neutrality of Detect Alignment, and Bigby's Clenched Fist and Crushing Hand of Bigby's Hand. Copies of the old spells on characters, monsters and in the Items directory stay where they are, and the world update lists them for the GM to swap.
 - **Bigby's Hand** is one spell with four uses (Clenched Fist, Forceful Hand, Grasping Hand, Interposing Hand) and needs concentration. Its card rolls the fist's damage (Reflex halves) and can apply Restrained for the Grasping Hand.
 - **New spells:** Phantom Steed (3rd, ritual) and Mirage Arcane (7th).
-- **Durations:** Greater Invisibility lasts 1 round per level; Enlarge/Reduce, Friends and Magic Weapon 1 minute per level; Prayer 1 minute. Project Image no longer needs concentration. Fog Cloud is placed at range (centred on you is the option).
+- **Durations:** Greater Invisibility lasts 1 round per level; Enlarge/Reduce, Friends and Magic Weapon 1 minute per level; Prayer 1 minute. Project Image lasts 1 minute per level, with no concentration. Fog Cloud is placed at range (centred on you is the option).
 - **Spell attacks:** Doom Mark's roll is now called a spell attack.
 - **Class lists** follow the books, and the Illusionist's always-prepared spell is Disguise Self.
 

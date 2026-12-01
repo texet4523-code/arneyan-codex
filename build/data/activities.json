@@ -1480,7 +1480,7 @@
    {
     "name": "Mask of Many Faces",
     "kind": "note",
-    "text": "Cast Change Self at will.",
+    "text": "Cast Disguise Self at will.",
     "minLevel": 0,
     "cost": 0,
     "per": "",
@@ -4130,7 +4130,7 @@
     "minLevel": 10
    },
    {
-    "name": "Change Self (fools touch)",
+    "name": "Disguise Self (fools touch)",
     "kind": "note",
     "cost": 1,
     "target": "self",
@@ -4139,7 +4139,7 @@
    }
   ],
   "confidence": "high",
-  "why": "HB v0.10.86: Disguise is part of Eye for the False; Change Self at will and the once-a-day version from 10th.",
+  "why": "HB v0.10.86: Disguise is part of Eye for the False; Disguise Self at will and the once-a-day version from 10th.",
   "uses": {
    "max": 1,
    "per": "day"

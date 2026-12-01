@@ -70,6 +70,8 @@ export const SUMMON_SPELLS = {
 
 /** Spell-made attackers with no creature to place (Spellcasting in Arneyan): casting one still ends the last summon. */
 export const ATTACKER_SPELLS = ["Spiritual Weapon", "Mordenkainen's Sword", "Mordenkainen's Faithful Hound", "Bigby's Hand", "Shadow Monsters", "Changestaff"];
+/** Old names a GM may keep on a sheet (HB v0.10.114: the three Bigby's hands are one Bigby's Hand). */
+export const ATTACKER_OLD_NAMES = ["Bigby's Interposing Hand", "Bigby's Clenched Fist", "Bigby's Crushing Hand"];
 
 /**
  * The Warlock's patron paths (Book III, Shared Summons, HB v0.10.103; built into pact-data.mjs): each path's patrons
@@ -782,7 +784,7 @@ export function registerSummons() {
   Hooks.on("createChatMessage", message => {
     if (!game.users.activeGM?.isSelf || message.flags?.[SYS]?.kind) return;
     const item = chatItem(message);
-    if (item?.type !== "spell" || !item.actor || !(ATTACKER_SPELLS.includes(item.name) || SUMMON_SPELLS[item.name])) return;
+    if (item?.type !== "spell" || !item.actor || !(ATTACKER_SPELLS.includes(item.name) || ATTACKER_OLD_NAMES.includes(item.name) || SUMMON_SPELLS[item.name])) return;
     if (!/Cast as|Concentrating/.test(message.content ?? "") && item.actor.type !== "npc") return;
     if (item.actor.getFlag(SYS, "summon")) endSummon(item.actor, "attacker");
   });
