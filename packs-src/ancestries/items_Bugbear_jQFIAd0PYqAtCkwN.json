@@ -5,7 +5,7 @@
  "type": "ancestry",
  "img": "systems/arneyan/assets/icons/ancestry-person.svg",
  "system": {
-  "description": "<p><strong>Size Medium • Speed 30ft • Darkvision 60ft • +2 Str / +1 Dex, −1 Int</strong></p><p><strong><em>Traits</em></strong></p><ul><li><strong>+5ft</strong> reach on melee attacks.</li><li><strong>Once</strong> per encounter, bonus damage = character level vs a creature that hasn't acted yet (1 Luck for a second trigger per encounter).</li><li><strong>Advantage</strong> on Stealth checks despite size.</li><li><strong>Weapon training:</strong> Morningstar; Javelin; Crossbow, Light; Club, Great.</li><li><strong>Armour training:</strong> light, medium.</li></ul>",
+  "description": "<p>Size Medium • Speed <strong>30ft</strong> • Low-Light Vision (not true darkvision) • +2 Str / +1 Dex, −1 Int</p><p><strong><em>Traits</em></strong></p><ul><li><strong>+5ft</strong> reach on melee attacks.</li><li><strong>Once</strong> per encounter, bonus damage = character level vs a creature that hasn't acted yet (1 Luck for a second trigger per encounter).</li><li><strong>Advantage</strong> on Stealth checks despite size.</li><li><strong>Weapon training:</strong> Morningstar; Javelin; Crossbow, Light; Club, Great.</li><li><strong>Armour training:</strong> light, medium.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -13,7 +13,7 @@
   },
   "size": "medium",
   "speed": 30,
-  "vision": "Darkvision 60ft",
+  "vision": "Low-Light",
   "attributes": "+2 Str / +1 Dex, −1 Int",
   "bonuses": {
    "str": 2,

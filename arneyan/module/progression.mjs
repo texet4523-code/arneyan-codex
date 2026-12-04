@@ -1042,6 +1042,21 @@ export async function placeOverflow(actor, after, over) {
 }
 
 /** The ancestries compendium as picker entries: grouped by size, the attribute changes under each name. */
+/**
+ * A Tiefling sees as its family's people do (HB v0.10.117): the family ancestry's vision, as a sense rule on the
+ * Family feature (none for a family with no special vision).
+ */
+export async function familyVisionRules(family) {
+  if (!family) return [];
+  const idx = await game.packs.get(`${SYS}.ancestries`)?.getIndex({ fields: ["system.vision"] });
+  const base = n => String(n ?? "").replace(/\s*\(.*\)$/, "").trim().toLowerCase();
+  const e = idx?.find(x => x.name === family) ?? idx?.find(x => base(x.name) === base(family));
+  const v = String(e?.system?.vision ?? "").trim();
+  return v ? [{ key: "sense", value: v, when: "", label: "Family" }] : [];
+}
+/** The Family feature's words. */
+export const familyText = family => `Born into a ${family} family: you speak its language, its people treat you as one of their own once they look past the marks, and you see as they do.`;
+
 async function ancestryEntries(filter = () => true) {
   const sizes = Object.keys(ARNEYAN.sizes);
   const rank = s => { const n = sizes.indexOf(s); return n < 0 ? 99 : n; };
@@ -1247,7 +1262,7 @@ export async function ancestrySetup(actor, anc, { step = "", replacing = false }
     { ...(o.toggle ? { toggle: true, active: false } : {}), ...(o.uses ? { uses: { ...o.uses } } : {}),
       // Its own pick (Beasthide's resisted type, books v0.10.38): asked when it arrives.
       ...(o.optionChoice ? { optionChoice: foundry.utils.deepClone(o.optionChoice) } : {}) }));
-  if (res.family) create.unshift(grant(`Family: ${res.family}`, `Born into a ${res.family} family: you speak its language, and its people treat you as one of their own once they look past the marks.`));
+  if (res.family) create.unshift(grant(`Family: ${res.family}`, familyText(res.family), await familyVisionRules(res.family)));
   if (create.length) await actor.createEmbeddedDocuments("Item", create, { arneyanGrant: true });
 
   // Attribute changes.

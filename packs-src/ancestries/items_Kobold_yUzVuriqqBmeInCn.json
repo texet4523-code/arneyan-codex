@@ -5,7 +5,7 @@
  "type": "ancestry",
  "img": "systems/arneyan/assets/icons/ancestry-person.svg",
  "system": {
-  "description": "<p><strong>Size Small • Speed 30ft • Darkvision 90ft • +2 Dex / +1 Int, −1 Str</strong></p><p><strong><em>Traits</em></strong></p><ul><li><strong>Pack Loyalty:</strong> <strong>Advantage</strong> on your first melee attack each round vs a creature an ally has damaged since your last turn.</li><li><strong>Advantage</strong> on hide/squeeze/tactical-use-of-small-size checks.</li><li><strong>Trapwise:</strong> <strong>Advantage</strong> on building/identifying/disarming/avoiding mechanical traps.</li><li><strong>Disadvantage</strong> on attack rolls and sight-based Perception checks in direct sunlight.</li><li><strong>Advantage</strong> on identifying dragon/dragon-kin lineage and on Charisma checks towards true dragons/other dragon-kin.</li></ul><p><strong><em>Subtypes</em></strong></p><ul><li><strong>Deteron-born (currently bonded):</strong> <strong>Advantage</strong> on mining/tunnel-maintenance/serving-clan-customs checks; <strong>Advantage</strong> on saves vs compulsion or charm effects imposed by their own bonded dragon/clan (resisting the hand that holds the leash); <strong>Disadvantage</strong> on Charisma checks against their own bonded dragon/clan while in active service.</li><li><strong>Komodo Isle (free-born or escaped):</strong> <strong>Advantage</strong> on Survival/navigation in jungle or island terrain; <strong>Advantage</strong> on saves vs charmed/dominated/compelled.</li></ul>",
+  "description": "<p><strong>Size Small • Speed 30ft • Darkvision 60ft • +2 Dex / +1 Int, −1 Str</strong></p><p><strong><em>Traits</em></strong></p><ul><li><strong>Pack Loyalty:</strong> <strong>Advantage</strong> on your first melee attack each round vs a creature an ally has damaged since your last turn.</li><li><strong>Advantage</strong> on hide/squeeze/tactical-use-of-small-size checks.</li><li><strong>Trapwise:</strong> <strong>Advantage</strong> on building/identifying/disarming/avoiding mechanical traps.</li><li><strong>Mild Sunlight Sensitivity:</strong> <strong>Disadvantage</strong> on checks that rely on sight in direct sunlight (see Vision &amp; Light in the Codex).</li><li><strong>Advantage</strong> on identifying dragon/dragon-kin lineage and on Charisma checks towards true dragons/other dragon-kin.</li></ul><p><strong><em>Subtypes</em></strong></p><ul><li><strong>Deteron-born (currently bonded):</strong> <strong>Advantage</strong> on mining/tunnel-maintenance/serving-clan-customs checks; <strong>Advantage</strong> on saves vs compulsion or charm effects imposed by their own bonded dragon/clan (resisting the hand that holds the leash); <strong>Disadvantage</strong> on Charisma checks against their own bonded dragon/clan while in active service.</li><li><strong>Komodo Isle (free-born or escaped):</strong> <strong>Advantage</strong> on Survival/navigation in jungle or island terrain; <strong>Advantage</strong> on saves vs charmed/dominated/compelled.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -13,7 +13,7 @@
   },
   "size": "small",
   "speed": 30,
-  "vision": "Darkvision 90ft",
+  "vision": "Darkvision 60ft",
   "attributes": "+2 Dex / +1 Int, −1 Str",
   "bonuses": {
    "dex": 2,
@@ -36,8 +36,8 @@
     "text": "Advantage on building/identifying/disarming/avoiding mechanical traps."
    },
    {
-    "name": "Disadvantage on attack rolls and sight-based…",
-    "text": "Disadvantage on attack rolls and sight-based Perception checks in direct sunlight."
+    "name": "Mild Sunlight Sensitivity",
+    "text": "Disadvantage on checks that rely on sight in direct sunlight (see Vision & Light in the Codex)."
    },
    {
     "name": "Advantage on identifying dragon/dragon-kin…",
@@ -81,21 +81,21 @@
     "label": ""
    },
    {
-    "key": "adv.attack",
+    "key": "adv.check",
     "value": "-1",
-    "when": "in direct sunlight",
-    "label": ""
-   },
-   {
-    "key": "adv.skill",
-    "value": "-1",
-    "when": "sight-based Perception in direct sunlight",
+    "when": "checks that rely on sight, in direct sunlight (Mild Sunlight Sensitivity)",
     "label": ""
    },
    {
     "key": "adv.check.cha",
     "value": "1",
     "when": "towards true dragons and dragon-kin; identifying dragon lineage",
+    "label": ""
+   },
+   {
+    "key": "adv.skill",
+    "value": "-1",
+    "when": "Perception in darkness, seeing by darkvision (no colour or fine detail; light washes it out)",
     "label": ""
    }
   ],

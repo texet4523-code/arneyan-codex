@@ -1298,7 +1298,7 @@
    "type": "ancestry",
    "img": "systems/arneyan/assets/icons/ancestry-person.svg",
    "system": {
-    "description": "<p><strong>Size Medium • Speed 30ft • Darkvision 120ft • +2 Dex / +1 Int, −1 Wis</strong></p><p><strong><em>Traits</em></strong></p><ul><li><strong>Immune</strong> to magical sleep.</li><li><strong>Advantage</strong> on saves vs charm.</li><li><strong>Trance</strong> (4hr rest).</li><li><strong>Advantage on Perception</strong> (sight/hearing) in low light or darkness.</li><li><strong>Innate</strong> Dancing Lights at will; Darkness or Faerie Fire, <strong>1/day</strong> (choose one when cast; Faerie Fire allows a <strong>Reflex save</strong>, Ancestry Save DC, Charisma).</li><li><strong>Weapon training:</strong> Crossbow, Hand; Sword, Short; Sword, Rapier.</li><li><strong>Armour training:</strong> light.</li><li><strong>Sunlight Sensitivity varies by faith:</strong> Nu'Dravi who worship Eilistraee are exempt entirely.</li><li><strong>Nu'Dravi</strong> of no faith or a neutral faith get a lesser version (<strong>Disadvantage</strong> only in the first hour of direct sunlight exposure per day).</li><li><strong>Drow</strong> who worship Lolth keep full Sunlight Sensitivity (<strong>Disadvantage</strong> on attack rolls and sight-based Perception checks in direct sunlight).</li></ul>",
+    "description": "<p><strong>Size Medium • Speed 30ft • Deep darkvision 120ft • +2 Dex / +1 Int, −1 Wis</strong></p><p><strong><em>Traits</em></strong></p><ul><li><strong>Immune</strong> to magical sleep.</li><li><strong>Advantage</strong> on saves vs charm.</li><li><strong>Trance</strong> (4hr rest).</li><li><strong>Advantage on Perception</strong> (sight/hearing) in low light or darkness.</li><li><strong>Innate</strong> Dancing Lights at will; Darkness or Faerie Fire, <strong>1/day</strong> (choose one when cast; Faerie Fire allows a <strong>Reflex save</strong>, Ancestry Save DC, Charisma).</li><li><strong>Weapon training:</strong> Crossbow, Hand; Sword, Short; Sword, Rapier.</li><li><strong>Armour training:</strong> light.</li><li><strong>Sunlight:</strong> Nu'Dravi have no Sunlight Sensitivity. Drow, those who keep Lolth's faith, have Severe Sunlight Sensitivity (see Vision &amp; Light in the Codex).</li></ul>",
     "source": {
      "book": "phb",
      "page": 0,
@@ -1306,7 +1306,7 @@
     },
     "size": "medium",
     "speed": 30,
-    "vision": "Darkvision 120ft",
+    "vision": "Deep darkvision 120ft",
     "attributes": "+2 Dex / +1 Int, −1 Wis",
     "bonuses": {
      "dex": 2,
@@ -1345,16 +1345,8 @@
       "text": "light."
      },
      {
-      "name": "Sunlight Sensitivity varies by faith",
-      "text": "Nu'Dravi who worship Eilistraee are exempt entirely."
-     },
-     {
-      "name": "Nu'Dravi of no faith or a neutral faith get…",
-      "text": "Nu'Dravi of no faith or a neutral faith get a lesser version (Disadvantage only in the first hour of direct sunlight exposure per day)."
-     },
-     {
-      "name": "Drow who worship Lolth keep full Sunlight…",
-      "text": "Drow who worship Lolth keep full Sunlight Sensitivity (Disadvantage on attack rolls and sight-based Perception checks in direct sunlight)."
+      "name": "Sunlight",
+      "text": "Nu'Dravi have no Sunlight Sensitivity. Drow, those who keep Lolth's faith, have Severe Sunlight Sensitivity (see Vision & Light in the Codex)."
      }
     ],
     "choice": null,
@@ -1380,7 +1372,13 @@
      {
       "key": "adv.attack",
       "value": "-1",
-      "when": "in direct sunlight (Lolth: always; no or neutral faith: first hour each day; Eilistraee: never)",
+      "when": "in direct sunlight, if you keep Lolth's faith (Severe Sunlight Sensitivity; not while wearing Sun Goggles)",
+      "label": ""
+     },
+     {
+      "key": "adv.check",
+      "value": "-1",
+      "when": "checks that rely on sight, in direct sunlight, if you keep Lolth's faith (Severe Sunlight Sensitivity)",
       "label": ""
      }
     ],
@@ -1554,12 +1552,12 @@
   {
    "_id": "we7RKeeCc7tZJYCj",
    "_key": "!actors.items!6PsjDVWSGTlQVzqd.we7RKeeCc7tZJYCj",
-   "name": "Sunlight Sensitivity varies by faith",
+   "name": "Sunlight",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/ancestry-person.svg",
    "effects": [],
    "system": {
-    "description": "<p>Nu&#x27;Dravi who worship Eilistraee are exempt entirely.</p>",
+    "description": "<p>Nu&#x27;Dravi have no Sunlight Sensitivity. Drow, those who keep Lolth&#x27;s faith, have Severe Sunlight Sensitivity (see Vision &amp; Light in the Codex).</p>",
     "kind": "ancestry",
     "level": 1,
     "className": "Nu'Dravi (Drow)",
@@ -1568,49 +1566,7 @@
    "flags": {
     "arneyan": {
      "grantedBy": "CRmrJOc3amOpXFul",
-     "source": "CRmrJOc3amOpXFul.Sunlight Sensitivity varies by faith"
-    }
-   }
-  },
-  {
-   "_id": "JZtqxmhfjTvYzkGy",
-   "_key": "!actors.items!6PsjDVWSGTlQVzqd.JZtqxmhfjTvYzkGy",
-   "name": "Nu'Dravi of no faith or a neutral faith get…",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/ancestry-person.svg",
-   "effects": [],
-   "system": {
-    "description": "<p>Nu&#x27;Dravi of no faith or a neutral faith get a lesser version (<strong>Disadvantage</strong> only in the first hour of direct sunlight exposure per day).</p>",
-    "kind": "ancestry",
-    "level": 1,
-    "className": "Nu'Dravi (Drow)",
-    "rules": []
-   },
-   "flags": {
-    "arneyan": {
-     "grantedBy": "CRmrJOc3amOpXFul",
-     "source": "CRmrJOc3amOpXFul.Nu'Dravi of no faith or a neutral faith get…"
-    }
-   }
-  },
-  {
-   "_id": "gON4teBRlCRgg6uK",
-   "_key": "!actors.items!6PsjDVWSGTlQVzqd.gON4teBRlCRgg6uK",
-   "name": "Drow who worship Lolth keep full Sunlight…",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/ancestry-person.svg",
-   "effects": [],
-   "system": {
-    "description": "<p>Drow who worship Lolth keep full Sunlight Sensitivity (<strong>Disadvantage</strong> on attack rolls and sight-based Perception checks in direct sunlight).</p>",
-    "kind": "ancestry",
-    "level": 1,
-    "className": "Nu'Dravi (Drow)",
-    "rules": []
-   },
-   "flags": {
-    "arneyan": {
-     "grantedBy": "CRmrJOc3amOpXFul",
-     "source": "CRmrJOc3amOpXFul.Drow who worship Lolth keep full Sunlight…"
+     "source": "CRmrJOc3amOpXFul.Sunlight"
     }
    }
   },

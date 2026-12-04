@@ -25,8 +25,10 @@ export function sensesRange(senses) {
 
 /**
  * What a creature's tokens should see: { range, mode, detect }.
- * Darkvision N: "darkvision" mode out to N. Low-Light Vision: "lightAmplification" (sees dim light as bright, needs light).
- * Truesight, Blindsight and Tremorsense: detection modes with their ranges.
+ * Darkvision N (Codex, HB v0.10.116): "darkvision" mode out to N, grey, as if in dim light. Deep darkvision N:
+ * "deepDarkvision", grey but as bright as normal light. Low-Light Vision: "lowLight" (dim light counts as bright,
+ * which also takes each light's bright edge out to its dim one; no sight in darkness). Truesight, Blindsight and
+ * Tremorsense: detection modes with their ranges.
  */
 export function visionFrom(senses) {
   const range = sensesRange(senses);
@@ -36,8 +38,33 @@ export function visionFrom(senses) {
     const m = text.match(new RegExp(`\\b${word}\\s*(\\d+)`, "i"));
     if (m) detect.push({ id, range: Number(m[1]), enabled: true });
   }
-  const mode = range ? "darkvision" : /low[- ]?light/i.test(text) ? "lightAmplification" : "basic";
+  const mode = range ? (/\bdeep\s+darkvision\s*\d/i.test(text) ? "deepDarkvision" : "darkvision") : /low[- ]?light/i.test(text) ? "lowLight" : "basic";
   return { range, mode, detect };
+}
+
+/** A mode this Foundry hasn't got (the system's own failed to register) falls back to the nearest core one. */
+export const MODE_FALLBACK = { deepDarkvision: "darkvision", lowLight: "lightAmplification" };
+export function usableMode(mode, modes = CONFIG.Canvas?.visionModes ?? {}) {
+  return modes[mode] || !MODE_FALLBACK[mode] ? mode : MODE_FALLBACK[mode];
+}
+
+/**
+ * The Codex's two vision modes (HB v0.10.116), made from Foundry's own: Deep darkvision is darkvision brighter (sees
+ * darkness as normal light, still without colour); Low-light vision is basic sight in which dim light counts as bright
+ * (no green tint). Called at init; a failure leaves the core modes, which usableMode falls back to.
+ */
+export function registerVisionModes(modes = CONFIG.Canvas?.visionModes) {
+  try {
+    const dv = modes?.darkvision, basic = modes?.basic;
+    const VM = dv?.constructor ?? basic?.constructor;
+    if (!VM) return;
+    const L = VM.LIGHTING_LEVELS ?? CONST.LIGHTING_LEVELS;
+    const merge = (base, over) => foundry.utils.mergeObject(base.toObject(false), over, { inplace: false });
+    if (dv && !modes.deepDarkvision) modes.deepDarkvision = new VM(merge(dv, { id: "deepDarkvision", label: "Deep darkvision",
+      canvas: { uniforms: { brightness: 0.25 } }, vision: { defaults: { brightness: 0.25 } } }));
+    if (basic && !modes.lowLight && L) modes.lowLight = new VM(merge(basic, { id: "lowLight", label: "Low-light vision", tokenConfig: true,
+      lighting: { levels: { [L.DIM]: L.BRIGHT } } }));
+  } catch (err) { console.warn("Arneyan | vision modes", err); }
 }
 
 /** One member's sight for the party token: what the senses give, or a longer range set by hand. */
@@ -146,6 +173,7 @@ export function visionTokenClass(Base) {
         if (party && this.parent && travelOn(this)) { travelSight(this, this.parent); return; }
         if (!autoOn()) return;
         const want = visionFor(actor);
+        want.mode = usableMode(want.mode);
         const defaults = CONFIG.Canvas?.visionModes?.[want.mode]?.vision?.defaults ?? {};
         applyVision(this, want, savedSight(this), defaults);
       } catch (err) { console.warn("Arneyan | token vision", err); }
@@ -351,13 +379,14 @@ function scheduleNumbering(scene) {
 }
 
 export function registerTokens() {
+  registerVisionModes();
   game.settings.register(SYS, "numberDuplicates", {
     name: "Number duplicate monsters", hint: "When a scene has two or more of the same monster, their tokens are named Goblin (1), Goblin (2) and so on, in the order they were placed. A token you rename yourself is left alone.",
     scope: "world", config: true, type: Boolean, default: true
   });
   Hooks.on("createToken", token => scheduleNumbering(token.parent));
   game.settings.register(SYS, "autoVision", {
-    name: "Token vision follows senses", hint: "Tokens see in the dark as far as the creature's Darkvision (or Truesight), and get Low-Light Vision, Blindsight, Tremorsense and Truesight from its senses. The party token sees as far as its best-sighted member. Turn this off to set every token's vision by hand.",
+    name: "Token vision follows senses", hint: "Tokens see in the dark as far as the creature's Darkvision (grey, as in dim light), Deep darkvision (grey, as in normal light) or Truesight, and get Low-Light Vision (dim light counts as bright), Blindsight, Tremorsense and Truesight from its senses. Light washing out darkvision is by hand. The party token sees as far as its best-sighted member. Turn this off to set every token's vision by hand.",
     scope: "world", config: true, type: Boolean, default: true, onChange: () => schedule("all")
   });
   game.settings.register(SYS, "autoTokenSize", {

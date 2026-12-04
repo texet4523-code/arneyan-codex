@@ -368,7 +368,7 @@ assert.equal(goblinDoc.prototypeToken.sight.range, 60); assert.equal(goblinDoc.p
 const { visionFrom } = await import("../arneyan/module/tokens.mjs");
 let vf = visionFrom(["Darkvision 60ft", "Tremorsense 30ft"]);
 assert.equal(vf.mode, "darkvision"); assert.equal(vf.range, 60); assert.deepEqual(vf.detect, [{ id: "feelTremor", range: 30, enabled: true }]);
-assert.equal(visionFrom(["Low-Light"]).mode, "lightAmplification");
+assert.equal(visionFrom(["Low-Light"]).mode, "lowLight");   // HB v0.10.116 (was Foundry's lightAmplification)
 assert.equal(visionFrom(["Truesight 120ft"]).detect[0].id, "seeAll");
 // Vision is put on the prepared token: Foundry 13 lists detection modes, Foundry 14 keys them by id.
 const { applyVision } = await import("../arneyan/module/tokens.mjs");

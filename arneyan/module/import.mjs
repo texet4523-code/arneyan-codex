@@ -12,7 +12,7 @@
 import { SPELL_ALIASES } from "./spell-aliases.mjs";
 import { ARNEYAN } from "./config.mjs";
 import { weaponKey, groupsOfWeapons } from "./effects.mjs";
-import { syncClassFeatures, syncKitFeatures } from "./progression.mjs";
+import { syncClassFeatures, syncKitFeatures, familyVisionRules, familyText } from "./progression.mjs";
 import { bestiarySource } from "./refresh.mjs";
 import { unset } from "./compat.mjs";
 
@@ -431,7 +431,7 @@ async function ancestryGrants(actor, anc, { choice = "", family = "" } = {}) {
     { ...(o.toggle ? { toggle: true, active: false } : {}), ...(o.uses ? { uses: { ...o.uses } } : {}),
       // Its own pick (Beasthide's resisted type, books v0.10.38): asked when it arrives.
       ...(o.optionChoice ? { optionChoice: foundry.utils.deepClone(o.optionChoice) } : {}) }));
-  if (family && s.family) create.unshift(grant(`Family: ${family}`, `Born into a ${family} family: you speak its language, and its people treat you as one of their own once they look past the marks.`));
+  if (family && s.family) create.unshift(grant(`Family: ${family}`, familyText(family), await familyVisionRules(family)));
   if (create.length) await actor.createEmbeddedDocuments("Item", create, quiet());
   await anc.update({ name: label, [`flags.${SYS}.ancestry`]: { choice: o?.name ?? "", family: s.family ? family : "", applied: {}, moved: {} } }, quiet());
   await actor.update({ "system.attributes.speed": s.speed, "system.details.size": s.size, "system.details.senses": s.vision ?? "", [`flags.${SYS}.hadAncestry`]: true });

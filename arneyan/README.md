@@ -1,6 +1,18 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.150 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.151 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.151
+
+- **Player's Handbook v0.10.116 to v0.10.118: vision.** Your world updates itself when you load it.
+- **Token vision follows the new Codex rules:**
+  - **Darkvision:** in darkness the token sees in grey, as if in dim light. Its sheet reminds you of the Disadvantage on Perception checks while seeing by darkvision.
+  - **Deep darkvision** (Drow, Duergar, Deep Gnomes): grey, but as bright as normal light, with no Perception penalty.
+  - **Low-light vision:** dim light counts as bright, so each light's bright edge reaches out to its dim one. No green tint any more, and no sight in total darkness.
+  - Light washing out darkvision (while a creature stands in a light's glow) is by hand.
+- **Ancestries' vision lines:** Kobolds have Darkvision 60ft; Bugbears, Half-Orcs, Hobgoblins and Orcs Low-Light Vision; Aasimar, Automatons, Changelings, Dragonborn, Firbolgs, Genasi, Goliaths, Lizardfolk and Minotaurs no special vision; Water Genasi Low-Light Vision (on the Caste feature); a Tiefling sees as its family's people do (on the Family feature). Characters already made take the change on their ancestry and senses line, unless you'd changed the line yourself.
+- **Sunlight Sensitivity:** Severe for Duergar (and Drow who keep Lolth's faith): Disadvantage on attacks and on checks that rely on sight in direct sunlight. Mild for Kobolds: sight checks only. Both are reminders on the rolls.
+- **Sun Goggles** (5 sp) in the Catalogue.
 
 ## What's new in 0.10.150
 

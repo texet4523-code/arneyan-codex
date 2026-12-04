@@ -895,6 +895,12 @@
       "value": "1",
       "when": "Craft skill chosen at creation",
       "label": ""
+     },
+     {
+      "key": "adv.skill",
+      "value": "-1",
+      "when": "Perception in darkness, seeing by darkvision (no colour or fine detail; light washes it out)",
+      "label": ""
      }
     ],
     "toggle": false,

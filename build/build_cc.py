@@ -23,13 +23,13 @@ def build(icon):
             sizes = sm.group(1).lower()
             size = "small" if sizes.strip() == "small" else "large" if sizes.strip() == "large" else "medium"
         spd = re.search(r"Speed\s+(\d+)", sline)
-        vis = re.search(r"(Darkvision \d+ft|Low-light|Normal vision|Superior darkvision \d+ft)", sline, re.I)
+        vis = re.search(r"(No special vision|Deep darkvision \d+ft|Darkvision \d+ft|Low-light|Normal vision|Superior darkvision \d+ft)", sline, re.I)
         attrs = sline.split("•")[-1].strip() if "•" in sline else ""
         item("ancestries", plain(name), "ancestry", {
             "description": md_to_html(body),
             "source": {"book": "phb", "page": 0, "url": __import__("booksite").url("ancestry", plain(name))},
             "size": size, "speed": int(spd.group(1)) if spd else 30,
-            "vision": vis.group(1) if vis else "", "attributes": attrs
+            "vision": vis.group(1) if vis and not re.match(r"No special vision", vis.group(1), re.I) else "", "attributes": attrs
         }, icon("ancestry", name), sort=i)
 
     # ---------------- Feats

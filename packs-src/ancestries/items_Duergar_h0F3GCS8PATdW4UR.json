@@ -5,7 +5,7 @@
  "type": "ancestry",
  "img": "systems/arneyan/assets/icons/ancestry-person.svg",
  "system": {
-  "description": "<p>Size Medium • Speed <strong>25ft</strong> (not reduced by armour or encumbrance) • Darkvision <strong>120ft</strong> • +2 Con / +1 Wis, −1 Cha</p><p><strong><em>Traits</em></strong></p><ul><li><strong>Disadvantage</strong> on attack rolls and sight-based Perception checks in direct sunlight.</li><li><strong>Advantage</strong> on saves vs illusion, charm, and paralysis.</li><li><strong>Advantage</strong> on stonework/underground construction/unusual-stonework checks.</li><li><strong>Innate</strong> Invisibility, <strong>1/day</strong>, until you attack or cast, or up to <strong>1 minute</strong> (1 Luck for a second use, or to cast Enlarge/Reduce instead).</li><li><strong>Weapon training:</strong> Hammer, War; Axe, Hand/Throwing; Crossbow, Light; Pick, Heavy.</li><li><strong>Armour training:</strong> light, medium.</li></ul>",
+  "description": "<p>Size Medium • Speed <strong>25ft</strong> (not reduced by armour or encumbrance) • Deep darkvision <strong>120ft</strong> • +2 Con / +1 Wis, −1 Cha</p><p><strong><em>Traits</em></strong></p><ul><li><strong>Severe Sunlight Sensitivity:</strong> <strong>Disadvantage</strong> on attack rolls and checks that rely on sight in direct sunlight (see Vision &amp; Light in the Codex).</li><li><strong>Advantage</strong> on saves vs illusion, charm, and paralysis.</li><li><strong>Advantage</strong> on stonework/underground construction/unusual-stonework checks.</li><li><strong>Innate</strong> Invisibility, <strong>1/day</strong>, until you attack or cast, or up to <strong>1 minute</strong> (1 Luck for a second use, or to cast Enlarge/Reduce instead).</li><li><strong>Weapon training:</strong> Hammer, War; Axe, Hand/Throwing; Crossbow, Light; Pick, Heavy.</li><li><strong>Armour training:</strong> light, medium.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -13,7 +13,7 @@
   },
   "size": "medium",
   "speed": 25,
-  "vision": "Darkvision 120ft",
+  "vision": "Deep darkvision 120ft",
   "attributes": "+2 Con / +1 Wis, −1 Cha",
   "bonuses": {
    "con": 2,
@@ -24,8 +24,8 @@
   "family": false,
   "traitList": [
    {
-    "name": "Disadvantage on attack rolls and sight-based…",
-    "text": "Disadvantage on attack rolls and sight-based Perception checks in direct sunlight."
+    "name": "Severe Sunlight Sensitivity",
+    "text": "Disadvantage on attack rolls and checks that rely on sight in direct sunlight (see Vision & Light in the Codex)."
    },
    {
     "name": "Advantage on saves vs illusion",
@@ -53,13 +53,13 @@
    {
     "key": "adv.attack",
     "value": "-1",
-    "when": "in direct sunlight",
+    "when": "in direct sunlight (Severe Sunlight Sensitivity; not while wearing Sun Goggles)",
     "label": ""
    },
    {
-    "key": "adv.skill",
+    "key": "adv.check",
     "value": "-1",
-    "when": "sight-based Perception in direct sunlight",
+    "when": "checks that rely on sight, in direct sunlight (Severe Sunlight Sensitivity)",
     "label": ""
    },
    {

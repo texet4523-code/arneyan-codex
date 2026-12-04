@@ -181,12 +181,12 @@
    {
     "key": "adv.attack",
     "value": -1,
-    "when": "in direct sunlight"
+    "when": "in direct sunlight (Severe Sunlight Sensitivity; not while wearing Sun Goggles)"
    },
    {
-    "key": "adv.skill",
+    "key": "adv.check",
     "value": -1,
-    "when": "sight-based Perception in direct sunlight"
+    "when": "checks that rely on sight, in direct sunlight (Severe Sunlight Sensitivity)"
    },
    {
     "key": "adv.save",
@@ -199,7 +199,7 @@
     "when": "stonework, underground construction or unusual stonework"
    }
   ],
-  "summary": "Sunlight Disadvantage reminders; Advantage reminders on saves vs illusion/charm/paralysis and stonework.",
+  "summary": "Severe Sunlight Sensitivity reminders; Advantage reminders on saves vs illusion/charm/paralysis and stonework.",
   "manual": "Innate Invisibility; speed not reduced by armour.",
   "confidence": "high",
   "approved": "Kieran in chat, 19 Oct 2026: \"make the ancestry traits and stuff apply\" (ancestries only)"
@@ -227,6 +227,11 @@
     "key": "adv.skill",
     "value": 1,
     "when": "Craft skill chosen at creation"
+   },
+   {
+    "key": "adv.skill",
+    "value": -1,
+    "when": "Perception in darkness, seeing by darkvision (no colour or fine detail; light washes it out)"
    }
   ],
   "summary": "Resistance 5 to poison; Advantage reminders on saves vs poison, stonework and the chosen Craft.",
@@ -338,6 +343,11 @@
     "key": "adv.skill",
     "value": 1,
     "when": "skill chosen at creation"
+   },
+   {
+    "key": "adv.skill",
+    "value": -1,
+    "when": "Perception in darkness, seeing by darkvision (no colour or fine detail; light washes it out)"
    }
   ],
   "summary": "Mob Tactics reminder (no Attacks of Opportunity from a mobbed creature, move through its space); +level damage reminder vs larger creatures; chosen skill.",
@@ -504,22 +514,22 @@
     "when": "building, identifying, disarming or avoiding mechanical traps"
    },
    {
-    "key": "adv.attack",
+    "key": "adv.check",
     "value": -1,
-    "when": "in direct sunlight"
-   },
-   {
-    "key": "adv.skill",
-    "value": -1,
-    "when": "sight-based Perception in direct sunlight"
+    "when": "checks that rely on sight, in direct sunlight (Mild Sunlight Sensitivity)"
    },
    {
     "key": "adv.check.cha",
     "value": 1,
     "when": "towards true dragons and dragon-kin; identifying dragon lineage"
+   },
+   {
+    "key": "adv.skill",
+    "value": -1,
+    "when": "Perception in darkness, seeing by darkvision (no colour or fine detail; light washes it out)"
    }
   ],
-  "summary": "Pack Loyalty, Trapwise, small-size and dragon Advantage reminders; sunlight Disadvantage reminders.",
+  "summary": "Pack Loyalty, Trapwise, small-size and dragon Advantage reminders; Mild Sunlight Sensitivity reminder; Perception in darkness by darkvision.",
   "manual": "Subtype benefits by hand.",
   "confidence": "high",
   "approved": "Kieran in chat, 19 Oct 2026: \"make the ancestry traits and stuff apply\" (ancestries only)"
@@ -617,11 +627,16 @@
    {
     "key": "adv.attack",
     "value": -1,
-    "when": "in direct sunlight (Lolth: always; no or neutral faith: first hour each day; Eilistraee: never)"
+    "when": "in direct sunlight, if you keep Lolth's faith (Severe Sunlight Sensitivity; not while wearing Sun Goggles)"
+   },
+   {
+    "key": "adv.check",
+    "value": -1,
+    "when": "checks that rely on sight, in direct sunlight, if you keep Lolth's faith (Severe Sunlight Sensitivity)"
    }
   ],
-  "summary": "Reminders: sleep immunity, saves vs charm, Perception in darkness, sunlight Disadvantage by faith.",
-  "manual": "Sight-based Perception penalty in sunlight; innate spells.",
+  "summary": "Reminders: sleep immunity, saves vs charm, Perception in darkness, Severe Sunlight Sensitivity for Drow of Lolth's faith (Codex).",
+  "manual": "Innate spells; whether a Drow keeps Lolth's faith.",
   "confidence": "medium",
   "approved": "Kieran in chat, 19 Oct 2026: \"make the ancestry traits and stuff apply\" (ancestries only)"
  },
@@ -663,6 +678,11 @@
     "key": "adv.check",
     "value": 1,
     "when": "navigating tunnels, sewers and confined underground spaces"
+   },
+   {
+    "key": "adv.skill",
+    "value": -1,
+    "when": "Perception in darkness, seeing by darkvision (no colour or fine detail; light washes it out)"
    }
   ],
   "summary": "Advantage reminders on Perception by smell/hearing and tunnel navigation.",

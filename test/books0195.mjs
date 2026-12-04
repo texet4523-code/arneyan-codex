@@ -115,8 +115,9 @@ const M = await import("../arneyan/module/migrate.mjs");
 assert.equal(M.LOW_LIGHT_ANCESTRIES.size, 11);
 for (const a of pack.ancestries) {
   const low = M.LOW_LIGHT_ANCESTRIES.has(`Compendium.arneyan.ancestries.Item.${a._id}`);
-  if (low) assert.equal(a.system.vision, "Low-Light", a.name);
-  else if (["Dwarf", "Duergar", "Kobold", "Goblin", "Tiefling", "Orc"].includes(a.name)) assert.match(a.system.vision, /Darkvision/, a.name);
+  // HB v0.10.117 moved these again (books0217): Gnome and Mindryath keep Low-Light; the rest have no special vision.
+  if (low) assert.equal(a.system.vision, ["Gnome", "Mindryath"].includes(a.name) ? "Low-Light" : "", a.name);
+  else if (["Dwarf", "Duergar", "Kobold", "Goblin"].includes(a.name)) assert.match(a.system.vision, /Darkvision/i, a.name);
 }
 assert.match(one("ancestries", "Mindryath").system.traitList.find(t => /Feywild/.test(t.text)).text, /matching point/);
 const gnome = { type: "ancestry", id: "a1", _stats: { compendiumSource: "Compendium.arneyan.ancestries.Item.6EcXJH1hl7Chebhv" }, system: { vision: "Darkvision 60ft" } };

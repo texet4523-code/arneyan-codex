@@ -876,6 +876,62 @@ export const BOOKS_0195 = "0.10.136";   // the version the step ran at (kept: wo
 export const LOW_LIGHT_ANCESTRIES = new Set(["8fDt6G3CKfEi2FFE", "QHcNshKXNlrHuPdc", "O4k3ieeKKu0n1cSg", "iPA3up5l6ictxIjK", "8qbjLEguWipsGDW8",
   "GncQZ7IeG92sBKW9", "6EcXJH1hl7Chebhv", "vzNzVYJRsNgCtMGN", "zNisi9VgUGbBth7H", "PtJo8m3MpGc3d8vQ", "EgSikDGm7KbLndot"].map(id => `Compendium.arneyan.ancestries.Item.${id}`));
 const OLD_SIGHT = /^\s*Darkvision 60\s*ft\.?\s*$/i;
+/**
+ * HB v0.10.116 to 0.10.118 (R-S61 to R-S63): the ancestries' vision lines. As BOOKS_0195: a world copy of an ancestry
+ * still on its old vision takes the new one, and so does the character's senses line where it is still that old vision
+ * (set when the ancestry was applied); anything else there is the GM's. Water Genasi get Low-Light Vision on their
+ * Caste feature, and a Tiefling's Family feature its family's vision (the Tiefling has none of its own now).
+ */
+export const VISION_0217 = "0.10.151";
+export const VISION_MOVES = new Map([
+  ["8fDt6G3CKfEi2FFE", ["Low-Light", ""]],   // Aasimar
+  ["QHcNshKXNlrHuPdc", ["Low-Light", ""]],   // Automaton
+  ["jQFIAd0PYqAtCkwN", ["Darkvision 60ft", "Low-Light"]],   // Bugbear
+  ["O4k3ieeKKu0n1cSg", ["Low-Light", ""]],   // Changeling
+  ["agzKBkfci3I3olPw", ["Darkvision 120ft", "Deep darkvision 120ft"]],   // Deep Gnomes (Svirfneblin)
+  ["iPA3up5l6ictxIjK", ["Low-Light", ""]],   // Dragonborn
+  ["h0F3GCS8PATdW4UR", ["Darkvision 120ft", "Deep darkvision 120ft"]],   // Duergar
+  ["8qbjLEguWipsGDW8", ["Low-Light", ""]],   // Firbolg
+  ["GncQZ7IeG92sBKW9", ["Low-Light", ""]],   // Genasi
+  ["vzNzVYJRsNgCtMGN", ["Low-Light", ""]],   // Goliath
+  ["5fIRaLesUzrS5qrF", ["Darkvision 60ft", "Low-Light"]],   // Half-Orc
+  ["hmLro81fkNsv3NaX", ["Darkvision 60ft", "Low-Light"]],   // Hobgoblin
+  ["yUzVuriqqBmeInCn", ["Darkvision 90ft", "Darkvision 60ft"]],   // Kobold
+  ["zNisi9VgUGbBth7H", ["Low-Light", ""]],   // Lizardfolk
+  ["EgSikDGm7KbLndot", ["Low-Light", ""]],   // Minotaur
+  ["mHBMnpKV78NL7K2s", ["Darkvision 120ft", "Deep darkvision 120ft"]],   // Nu'Dravi (Drow)
+  ["JJjvnYFZ270EHrCL", ["Darkvision 60ft", "Low-Light"]],   // Orc
+  ["llnGaa0xA8flx67x", ["Darkvision 60ft", ""]]   // Tiefling
+].map(([id, v]) => [`Compendium.arneyan.ancestries.Item.${id}`, v]));
+const sameSight = (a, b) => String(a ?? "").trim().toLowerCase().replace(/\s*ft\.?$/, "ft") === String(b ?? "").trim().toLowerCase().replace(/\s*ft\.?$/, "ft");
+/** { update, items } for one actor (or null; actor null for the Items directory): the senses line and the ancestry items. */
+export function visionFix(actor, items = actor?.items ?? []) {
+  const its = [];
+  let update = {};
+  for (const i of [...items].filter(i => i.type === "ancestry" && VISION_MOVES.has(sourceOf(i)))) {
+    const [was, now] = VISION_MOVES.get(sourceOf(i));
+    if (sameSight((i._source?.system ?? i.system)?.vision, was)) its.push({ _id: i.id, "system.vision": now });
+    if (actor && sameSight((actor._source?.system ?? actor.system)?.details?.senses, was)) update = { "system.details.senses": now };
+  }
+  return its.length || Object.keys(update).length ? { update, items: its } : null;
+}
+/**
+ * The ancestry features that gain a sense: a Water Genasi's "Caste: Water" (Low-Light) and a Tiefling's "Family: X"
+ * (rulesFor(X), the family's vision). [{ _id, "system.rules" }], only for features without a sense rule yet.
+ */
+export function senseFeatureFixes(items, rulesFor = () => []) {
+  const out = [];
+  for (const i of items ?? []) {
+    if (i.type !== "ability" || i.system?.kind !== "ancestry") continue;
+    const rules = (i._source?.system ?? i.system)?.rules ?? [];
+    if (rules.some(r => r?.key === "sense")) continue;
+    let add = [];
+    if (/^Caste:\s*Water\b/i.test(i.name)) add = [{ key: "sense", value: "Low-Light", when: "", label: "Water" }];
+    else { const m = /^Family:\s*(.+)$/.exec(i.name); if (m) add = rulesFor(m[1].trim()) ?? []; }
+    if (add.length) out.push({ _id: i.id, "system.rules": [...rules, ...add] });
+  }
+  return out;
+}
 /** { update, items } for one actor (or null): the senses line and the ancestry items to change. */
 export function lowLightFix(actor, items = actor?.items ?? []) {
   const anc = [...items].filter(i => i.type === "ancestry" && LOW_LIGHT_ANCESTRIES.has(sourceOf(i)));
@@ -1633,6 +1689,31 @@ export async function runMigration({ force = false, legacy = null } = {}) {
       console.warn("Arneyan | HB 0.10.95 step", err);
     }
   }
+  // HB 0.10.116 to 0.10.118 (R-S61 to R-S63): the ancestries' vision lines; Water Genasi and Tieflings' families.
+  if (due && newerThan(VISION_0217, from) && !newerThan(VISION_0217, version)) {
+    try {
+      const { familyVisionRules } = await import("./progression.mjs");
+      const families = new Map();
+      for (const a of game.actors) for (const i of a.items) { const m = i.type === "ability" && /^Family:\s*(.+)$/.exec(i.name); if (m && !families.has(m[1].trim())) families.set(m[1].trim(), await familyVisionRules(m[1].trim())); }
+      const holders = [...game.actors, ...[...(game.scenes ?? [])].flatMap(s => [...(s.tokens ?? [])].filter(t => !t.actorLink && t.actor).map(t => t.actor))];
+      for (const actor of holders) {
+        try {
+          const r = visionFix(actor);
+          const feats = senseFeatureFixes(actor.items, f => families.get(f) ?? []);
+          const its = [...(r?.items ?? []), ...feats];
+          if (its.length) await actor.updateEmbeddedDocuments("Item", its, { arneyanMigration: true });
+          if (r && Object.keys(r.update).length) await actor.update(r.update, { arneyanMigration: true });
+          if ((r || feats.length) && !actor.isToken) (notes.vision ??= []).push(actor.name);
+        } catch (err) {
+          console.warn(`Arneyan | vision lines: ${actor.name}`, err);
+        }
+      }
+      const loose = visionFix(null, game.items ?? []);
+      if (loose?.items.length) await Item.implementation.updateDocuments(loose.items, { arneyanMigration: true });
+    } catch (err) {
+      console.warn("Arneyan | HB 0.10.117 step", err);
+    }
+  }
   // HB 0.10.112 to 0.10.114: name the copies of spells folded into another (Obscuring Mist into Fog Cloud).
   if (due && newerThan(SPELLS_0214, from) && !newerThan(SPELLS_0214, version)) {
     try {
@@ -1655,8 +1736,9 @@ export async function runMigration({ force = false, legacy = null } = {}) {
   const phased = [...new Set(notes.phase ?? [])];
   const kkSolo = [...new Set(notes.kkSolo ?? [])];
   const overCap = [...new Set(notes.overCap ?? [])];
+  const vision = [...new Set(notes.vision ?? [])];
   const sight = [...new Set(notes.sight ?? [])], gone = [...new Set(notes.gone ?? [])], levels = [...new Set(notes.levels ?? [])];
-  if (levels.length || sight.length || gone.length || overCap.length || res.items || res.world || notes.kept.length || left || notes.failed.length || scored.length || classAdded.length || classGone.length || classLater.length || thief.length || phased.length || kkSolo.length) {
+  if (vision.length || levels.length || sight.length || gone.length || overCap.length || res.items || res.world || notes.kept.length || left || notes.failed.length || scored.length || classAdded.length || classGone.length || classLater.length || thief.length || phased.length || kkSolo.length) {
     const gms = game.users.filter(u => u.isGM).map(u => u.id);
     const extra = res.world ? ` and ${res.world} in the Items directory` : "";
     const keptList = notes.kept.slice(0, 40).map(k => `<li>${esc(k.label)} (${esc(k.fields.join(", "))})</li>`).join("") + (notes.kept.length > 40 ? `<li>and ${notes.kept.length - 40} more</li>` : "");
@@ -1674,6 +1756,7 @@ export async function runMigration({ force = false, legacy = null } = {}) {
       + (thief.length ? `<p><strong>Thief Skills</strong> (books v0.10.49): added to ${esc(nameList(thief))} (a Rogue: Lockpicking, Traps, Pick Pocket and Climb; an Assassin: Traps). Mountaineering is now Climb. The Rogue's old Open Locks, Pick Pocket, Find/Disable/Set Trap and Climb checks are now these skills.</p>` : "")
       + (classLater.length ? `<p><strong>Now at a higher level</strong> (Handbook changes): these features now come later than these characters' level. Remove them until the character reaches it:</p><ul>${classLater.slice(0, 40).map(([who, names]) => `<li><strong>${esc(who)}:</strong> ${esc(nameList([...new Set(names)]))}</li>`).join("")}</ul>` : "")
       + (levels.length ? `<p><strong>New Levels</strong> (Monsters &amp; Treasure v0.10.90; their saves follow the Level, other stats unchanged): ${esc(nameList(levels))}.</p>` : "")
+      + (vision.length ? `<p><strong>Vision</strong> (Handbook v0.10.117: Drow, Duergar and Deep Gnomes have Deep darkvision; Bugbears, Half-Orcs, Hobgoblins and Orcs Low-Light Vision; Kobolds Darkvision 60ft; several peoples no special vision; Water Genasi Low-Light Vision; Tieflings see as their family does): ${esc(nameList(vision))}. Their ancestry, and their senses line where it still said the old vision, now match the book.</p>` : "")
       + (sight.length ? `<p><strong>Low-Light Vision</strong> (Handbook v0.10.95: Aasimar, Automaton, Changeling, Dragonborn, Firbolg, Genasi, Gnome, Goliath, Lizardfolk, Mindryath and Minotaur no longer have darkvision): ${esc(nameList(sight))}. Their ancestry, and their senses line where it still said Darkvision 60ft, now give Low-Light Vision.</p>` : "")
       + (gone.length ? `<p><strong>No longer in the books</strong> (cut, or folded into another, by a Handbook or Monsters &amp; Treasure update). Left where they are: delete them, or keep them as your own rules.</p><ul>${gone.slice(0, 40).map(g => `<li>${esc(g)}</li>`).join("")}${gone.length > 40 ? `<li>and ${gone.length - 40} more</li>` : ""}</ul>` : "")
       + (overCap.length ? `<p><strong>Above 20th level</strong> (the Handbook's cap since v0.10.86): ${esc(nameList(overCap))}. Their sheets are left as they are; level them down to 20th, or keep them as they are.</p>` : "")
