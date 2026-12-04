@@ -1041,7 +1041,6 @@ export async function placeOverflow(actor, after, over) {
   return { moved, lines, lost };
 }
 
-/** The ancestries compendium as picker entries: grouped by size, the attribute changes under each name. */
 /**
  * A Tiefling sees as its family's people do (HB v0.10.117): the family ancestry's vision, as a sense rule on the
  * Family feature (none for a family with no special vision).
@@ -1049,11 +1048,19 @@ export async function placeOverflow(actor, after, over) {
 export async function familyVisionRules(family) {
   if (!family) return [];
   const idx = await game.packs.get(`${SYS}.ancestries`)?.getIndex({ fields: ["system.vision"] });
-  const base = n => String(n ?? "").replace(/\s*\(.*\)$/, "").trim().toLowerCase();
-  const e = idx?.find(x => x.name === family) ?? idx?.find(x => base(x.name) === base(family));
+  const e = [...(idx ?? [])].find(x => ancestryNameMatches(x.name, family));
   const v = String(e?.system?.vision ?? "").trim();
-  return v ? [{ key: "sense", value: v, when: "", label: "Family" }] : [];
+  // Labelled as the ancestry's own vision, so it never counts twice with it for Doubling Up.
+  return v ? [{ key: "sense", value: v, when: "", label: "Ancestry" }] : [];
 }
+/** "Nu'Dravi (Drow)" answers to itself, "Nu'Dravi" and "Drow"; "Deep Gnomes (Svirfneblin)" to "Deep Gnome" too. */
+export function ancestryNameMatches(name, wanted) {
+  const n = s => String(s ?? "").trim().toLowerCase().replace(/[’']/g, "'").replace(/s$/, "");
+  const full = String(name ?? ""), m = /^(.*?)\s*\((.*)\)\s*$/.exec(full);
+  return [full, m?.[1], m?.[2]].filter(Boolean).some(c => n(c) === n(wanted));
+}
+
+/** The ancestries compendium as picker entries: grouped by size, the attribute changes under each name. */
 /** The Family feature's words. */
 export const familyText = family => `Born into a ${family} family: you speak its language, its people treat you as one of their own once they look past the marks, and you see as they do.`;
 

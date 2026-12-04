@@ -704,7 +704,7 @@ export function doubledSenses(list) {
   const out = [];
   for (const [key, g] of groups) {
     const more = Math.max(0, [...g.labels].filter(Boolean).length - 1);
-    if (/^low-light(?: vision)?$/.test(key) && more > 0 && !groups.has("darkvision")) out.push("Darkvision 30ft");
+    if (/^low-light(?: vision)?$/.test(key) && more > 0 && ![...groups.keys()].some(k => /darkvision$/.test(k))) out.push("Darkvision 30ft");
     else if (g.feet === null) out.push(g.text);
     else out.push(`${g.text} ${g.feet + 30 * more}ft`);
   }

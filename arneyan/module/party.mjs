@@ -161,7 +161,8 @@ async function partySight(party) {
   const { visionFor } = await import("./tokens.mjs");
   const v = visionFor(party);
   const names = { seeAll: "Truesight", senseAll: "Blindsight", feelTremor: "Tremorsense" };
-  const base = v.mode === "darkvision" ? `Darkvision ${v.range}ft` : v.mode === "lightAmplification" ? "Low-Light Vision" : "Normal sight";
+  const base = v.mode === "darkvision" ? `Darkvision ${v.range}ft` : v.mode === "deepDarkvision" ? `Deep darkvision ${v.range}ft`
+    : ["lowLight", "lightAmplification"].includes(v.mode) ? "Low-Light Vision" : "Normal sight";
   const extra = (v.detect ?? []).map(d => `${names[d.id] ?? d.id} ${d.range}ft`);
   return { label: [base, ...extra].join(", "), from: v.from ?? "" };
 }

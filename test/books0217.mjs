@@ -55,6 +55,8 @@ assert.deepEqual(M.visionFix({ system: { details: { senses: "Darkvision 60ft" } 
   { update: { "system.details.senses": "Low-Light" }, items: [{ _id: "o1", "system.vision": "Low-Light" }] });
 const drow = { _id: "d1", id: "d1", type: "ancestry", ...src(anc["Nu'Dravi (Drow)"]._id), system: { vision: "Darkvision 120ft" } };
 assert.deepEqual(M.visionFix({ system: { details: { senses: "Darkvision 120ft, Truesight 30ft" } }, items: [drow] }),
+  { update: { "system.details.senses": "Deep darkvision 120ft, Truesight 30ft" }, items: [{ _id: "d1", "system.vision": "Deep darkvision 120ft" }] });
+assert.deepEqual(M.visionFix({ system: { details: { senses: "Darkvision 90ft" } }, items: [drow] }),
   { update: {}, items: [{ _id: "d1", "system.vision": "Deep darkvision 120ft" }] }, "a senses line the GM changed stays");
 assert.equal(M.visionFix({ system: { details: { senses: "Low-Light" } }, items: [{ ...orc, system: { vision: "Low-Light" } }] }), null, "already done");
 const feats = [
@@ -63,8 +65,22 @@ const feats = [
   { id: "h", type: "ability", name: "Family: Human", system: { kind: "ancestry", rules: [] } },
   { id: "x", type: "ability", name: "Caste: Water", system: { kind: "ancestry", rules: [{ key: "sense", value: "Low-Light" }] } }
 ];
+assert.deepEqual(M.visionFix({ system: { details: { senses: "Darkvision 90 ft, Tremorsense 10ft" } }, items: [{ ...orc, ...src(anc.Kobold._id), system: { vision: "Darkvision 90ft" } }] }),
+  { update: { "system.details.senses": "Darkvision 60ft, Tremorsense 10ft" }, items: [{ _id: "o1", "system.vision": "Darkvision 60ft" }] }, "only the old vision in a longer line");
+const tief = { _id: "t1", id: "t1", type: "ancestry", ...src(anc.Tiefling._id), system: { vision: "Darkvision 60" } };
+assert.deepEqual(M.visionFix({ system: { details: { senses: "Darkvision 60, Fly 30ft" } }, items: [tief] }),
+  { update: { "system.details.senses": "Fly 30ft" }, items: [{ _id: "t1", "system.vision": "" }] }, "dropped, written without ft");
 const fam = n => (n === "Dwarf" ? [{ key: "sense", value: "Darkvision 60ft", when: "", label: "Family" }] : []);
 assert.deepEqual(M.senseFeatureFixes(feats, fam).map(f => [f._id, f["system.rules"].map(r => r.value)]), [["w", ["Low-Light"]], ["f", ["Darkvision 60ft"]]]);
+
+const P = await import("../arneyan/module/progression.mjs");
+assert.ok(P.ancestryNameMatches("Nu'Dravi (Drow)", "Drow"));
+assert.ok(P.ancestryNameMatches("Deep Gnomes (Svirfneblin)", "Deep Gnome"));
+assert.ok(P.ancestryNameMatches("Deep Gnomes (Svirfneblin)", "svirfneblin"));
+assert.ok(!P.ancestryNameMatches("Half-Elf", "Elf"));
+const { doubledSenses } = await import("../arneyan/module/effects.mjs");
+assert.deepEqual(doubledSenses([{ value: "Deep darkvision 120ft", label: "Ancestry" }, { value: "Low-Light", label: "A" }, { value: "Low-Light", label: "B" }]), ["Deep darkvision 120ft", "Low-Light"], "no extra Darkvision 30ft beside Deep darkvision");
+assert.deepEqual(doubledSenses([{ value: "", label: "Ancestry" }, { value: "Darkvision 60ft", label: "Ancestry" }]), ["Darkvision 60ft"], "a Tiefling's family vision never doubles with its ancestry's");
 
 // Sunlight Sensitivity (R-S63) and the darkvision Perception reminder.
 const rules = n => approved[`ancestries/${anc[n]._id}`].rules;

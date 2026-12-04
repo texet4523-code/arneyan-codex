@@ -2,8 +2,9 @@
  * Tokens follow the sheet, PF2e style:
  * - Size: changing a creature's size sets its token's width and height (Tiny ½, Small and Medium 1,
  *   Large 2, Huge 3, Gargantuan 4).
- * - Vision: tokens see what the creature's senses say. Darkvision 60ft gives 60ft darkvision, Low-Light Vision
- *   light amplification, and Truesight, Blindsight and Tremorsense their detection modes. The party token sees
+ * - Vision: tokens see what the creature's senses say. Darkvision 60ft gives 60ft darkvision (grey, as dim light),
+ *   Deep darkvision the system's brighter grey mode, Low-Light Vision the system's low-light mode (dim counts as bright),
+ *   and Truesight, Blindsight and Tremorsense their detection modes. The party token sees
  *   as far as the best-sighted member and shares every member's special senses.
  * Vision is worked out each time a token is prepared (nothing is saved), so it suits Foundry 13 and 14 alike and
  * covers monsters imported before senses were added. A longer range typed into a token's settings still wins.
@@ -51,7 +52,8 @@ export function usableMode(mode, modes = CONFIG.Canvas?.visionModes ?? {}) {
 /**
  * The Codex's two vision modes (HB v0.10.116), made from Foundry's own: Deep darkvision is darkvision brighter (sees
  * darkness as normal light, still without colour); Low-light vision is basic sight in which dim light counts as bright
- * (no green tint). Called at init; a failure leaves the core modes, which usableMode falls back to.
+ * (no green tint; the Codex's "every light illuminates twice as far" is by hand). Called at init; a failure leaves the
+ * core modes, which usableMode falls back to.
  */
 export function registerVisionModes(modes = CONFIG.Canvas?.visionModes) {
   try {
@@ -63,7 +65,7 @@ export function registerVisionModes(modes = CONFIG.Canvas?.visionModes) {
     if (dv && !modes.deepDarkvision) modes.deepDarkvision = new VM(merge(dv, { id: "deepDarkvision", label: "Deep darkvision",
       canvas: { uniforms: { brightness: 0.25 } }, vision: { defaults: { brightness: 0.25 } } }));
     if (basic && !modes.lowLight && L) modes.lowLight = new VM(merge(basic, { id: "lowLight", label: "Low-light vision", tokenConfig: true,
-      lighting: { levels: { [L.DIM]: L.BRIGHT } } }));
+      lighting: { levels: { [L.DIM]: L.BRIGHT } }, vision: { preferred: false } }));
   } catch (err) { console.warn("Arneyan | vision modes", err); }
 }
 
@@ -84,7 +86,9 @@ export function visionFor(actor) {
     const detect = new Map();
     for (const m of partyMembers()) {
       const v = memberVision(m);
-      if (v.range > best.range || (best.mode === "basic" && v.mode !== "basic" && v.range >= best.range)) best = { range: v.range, mode: v.mode, detect: [], from: m.name };
+      // At the same range Deep darkvision beats plain darkvision.
+      if (v.range > best.range || (best.mode === "basic" && v.mode !== "basic" && v.range >= best.range)
+        || (v.range === best.range && v.mode === "deepDarkvision" && best.mode === "darkvision")) best = { range: v.range, mode: v.mode, detect: [], from: m.name };
       for (const d of v.detect) if ((detect.get(d.id) ?? 0) < d.range) detect.set(d.id, d.range);
     }
     best.detect = [...detect].map(([id, range]) => ({ id, range, enabled: true }));

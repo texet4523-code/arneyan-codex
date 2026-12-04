@@ -903,15 +903,26 @@ export const VISION_MOVES = new Map([
   ["JJjvnYFZ270EHrCL", ["Darkvision 60ft", "Low-Light"]],   // Orc
   ["llnGaa0xA8flx67x", ["Darkvision 60ft", ""]]   // Tiefling
 ].map(([id, v]) => [`Compendium.arneyan.ancestries.Item.${id}`, v]));
-const sameSight = (a, b) => String(a ?? "").trim().toLowerCase().replace(/\s*ft\.?$/, "ft") === String(b ?? "").trim().toLowerCase().replace(/\s*ft\.?$/, "ft");
-/** { update, items } for one actor (or null; actor null for the Items directory): the senses line and the ancestry items. */
+/** One sense as written, for comparing: "Darkvision 60 ft." and "darkvision 60" match, as do "Low-Light Vision" and "Low-Light". */
+export const sightKey = s => String(s ?? "").trim().toLowerCase().replace(/\s+/g, " ").replace(/\s*(?:ft\.?|feet|foot)$/, "").replace(/^low[- ]light(?: vision)?$/, "low-light");
+/**
+ * { update, items } for one actor (or null; actor null for the Items directory): the senses line and the ancestry items.
+ * In a senses line of several senses ("Darkvision 90ft, Tremorsense 10ft") only the old vision is swapped (or dropped).
+ */
 export function visionFix(actor, items = actor?.items ?? []) {
   const its = [];
   let update = {};
+  let line = actor ? String((actor._source?.system ?? actor.system)?.details?.senses ?? "") : "";
   for (const i of [...items].filter(i => i.type === "ancestry" && VISION_MOVES.has(sourceOf(i)))) {
     const [was, now] = VISION_MOVES.get(sourceOf(i));
-    if (sameSight((i._source?.system ?? i.system)?.vision, was)) its.push({ _id: i.id, "system.vision": now });
-    if (actor && sameSight((actor._source?.system ?? actor.system)?.details?.senses, was)) update = { "system.details.senses": now };
+    if (sightKey((i._source?.system ?? i.system)?.vision) === sightKey(was)) its.push({ _id: i.id, "system.vision": now });
+    if (!actor) continue;
+    const parts = line.split(",").map(s => s.trim()).filter(Boolean);
+    const at = parts.findIndex(p => sightKey(p) === sightKey(was));
+    if (at < 0) continue;
+    if (now) parts[at] = now; else parts.splice(at, 1);
+    line = parts.join(", ");
+    update = { "system.details.senses": line };
   }
   return its.length || Object.keys(update).length ? { update, items: its } : null;
 }
@@ -926,7 +937,7 @@ export function senseFeatureFixes(items, rulesFor = () => []) {
     const rules = (i._source?.system ?? i.system)?.rules ?? [];
     if (rules.some(r => r?.key === "sense")) continue;
     let add = [];
-    if (/^Caste:\s*Water\b/i.test(i.name)) add = [{ key: "sense", value: "Low-Light", when: "", label: "Water" }];
+    if (/^Caste:\s*Water\b/i.test(i.name)) add = [{ key: "sense", value: "Low-Light", when: "", label: "Ancestry" }];
     else { const m = /^Family:\s*(.+)$/.exec(i.name); if (m) add = rulesFor(m[1].trim()) ?? []; }
     if (add.length) out.push({ _id: i.id, "system.rules": [...rules, ...add] });
   }
@@ -1756,7 +1767,7 @@ export async function runMigration({ force = false, legacy = null } = {}) {
       + (thief.length ? `<p><strong>Thief Skills</strong> (books v0.10.49): added to ${esc(nameList(thief))} (a Rogue: Lockpicking, Traps, Pick Pocket and Climb; an Assassin: Traps). Mountaineering is now Climb. The Rogue's old Open Locks, Pick Pocket, Find/Disable/Set Trap and Climb checks are now these skills.</p>` : "")
       + (classLater.length ? `<p><strong>Now at a higher level</strong> (Handbook changes): these features now come later than these characters' level. Remove them until the character reaches it:</p><ul>${classLater.slice(0, 40).map(([who, names]) => `<li><strong>${esc(who)}:</strong> ${esc(nameList([...new Set(names)]))}</li>`).join("")}</ul>` : "")
       + (levels.length ? `<p><strong>New Levels</strong> (Monsters &amp; Treasure v0.10.90; their saves follow the Level, other stats unchanged): ${esc(nameList(levels))}.</p>` : "")
-      + (vision.length ? `<p><strong>Vision</strong> (Handbook v0.10.117: Drow, Duergar and Deep Gnomes have Deep darkvision; Bugbears, Half-Orcs, Hobgoblins and Orcs Low-Light Vision; Kobolds Darkvision 60ft; several peoples no special vision; Water Genasi Low-Light Vision; Tieflings see as their family does): ${esc(nameList(vision))}. Their ancestry, and their senses line where it still said the old vision, now match the book.</p>` : "")
+      + (vision.length ? `<p><strong>Vision</strong> (Handbook v0.10.117: Drow, Duergar and Deep Gnomes have Deep darkvision; Bugbears, Half-Orcs, Hobgoblins and Orcs Low-Light Vision; Kobolds Darkvision 60ft; several peoples no special vision; Water Genasi Low-Light Vision; Tieflings see as their family does): ${esc(nameList(vision))}. Their ancestry, and their senses line where it still said the old vision, now match the book. Ancestry traits already on their sheets (the old sunlight lines) keep their old words: apply the ancestry again to refresh them.</p>` : "")
       + (sight.length ? `<p><strong>Low-Light Vision</strong> (Handbook v0.10.95: Aasimar, Automaton, Changeling, Dragonborn, Firbolg, Genasi, Gnome, Goliath, Lizardfolk, Mindryath and Minotaur no longer have darkvision): ${esc(nameList(sight))}. Their ancestry, and their senses line where it still said Darkvision 60ft, now give Low-Light Vision.</p>` : "")
       + (gone.length ? `<p><strong>No longer in the books</strong> (cut, or folded into another, by a Handbook or Monsters &amp; Treasure update). Left where they are: delete them, or keep them as your own rules.</p><ul>${gone.slice(0, 40).map(g => `<li>${esc(g)}</li>`).join("")}${gone.length > 40 ? `<li>and ${gone.length - 40} more</li>` : ""}</ul>` : "")
       + (overCap.length ? `<p><strong>Above 20th level</strong> (the Handbook's cap since v0.10.86): ${esc(nameList(overCap))}. Their sheets are left as they are; level them down to 20th, or keep them as they are.</p>` : "")

@@ -131,7 +131,7 @@ def build():
             # HB v0.10.117: "No special vision (Water Genasi: Low-Light Vision)": the Water caste sees in low light.
             for o in choice["options"]:
                 if re.search(r"\bWater\b", o["name"]):
-                    o["rules"] = [r for r in o["rules"] if r.get("key") != "sense"] + [{"key": "sense", "value": "Low-Light", "when": "", "label": ""}]
+                    o["rules"] = [r for r in o["rules"] if r.get("key") != "sense"] + [{"key": "sense", "value": "Low-Light", "when": "", "label": "Ancestry"}]
         if d["name"] == "Dragonborn":
             types = ["fire", "cold", "lightning", "poison", "acid"]
             choice = {"label": "Draconic type", "options": [{"name": t.capitalize(), "text": f"Resistance 5 to {t}; your breath weapon deals {t} damage.",
