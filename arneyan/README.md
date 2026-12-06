@@ -1,6 +1,11 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.164 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.165 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.165
+
+- **Choices offer only what your level opens:** a Warlock's Path gifts (the 8th-level ones wait until 8th), Eldritch Invocations marked "from 6th level" and the like, and an Archer's 9th- and 15th-tier arrows. A pick you already have stays listed.
+- **Blade invocations** are offered only with the Pact of the Blade (Life Drinker with any Pact).
 
 ## What's new in 0.10.164
 

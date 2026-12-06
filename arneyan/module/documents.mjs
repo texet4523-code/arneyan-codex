@@ -365,12 +365,34 @@ export async function promptWeaponChoice(item) {
   return value;
 }
 
+/**
+ * The level an option opens at, read from its text: a Path gift's "Path of the Fey, 8th level (1 Favour)", an
+ * invocation's "(Shapes, from 6th level)", an arrow's "9th tier (2 of the pool)". 1 when it names none. Pure.
+ */
+export function optionMinLevel(o) {
+  const t = String(o?.text ?? "");
+  const m = t.match(/^Path of [^,]+,\s*(\d+)(?:st|nd|rd|th) level/i) ?? t.match(/\bfrom (\d+)(?:st|nd|rd|th) level\)\s*$/i) ?? t.match(/^(\d+)(?:st|nd|rd|th) tier\b/i);
+  return m ? Number(m[1]) : 1;
+}
+
+/** May this option be picked at this level? Blade invocations ("(Blade, ...)") need the Pact of the Blade, except "any Pact". Pure. */
+export function optionOpen(o, level, { blade = true, invocation = false } = {}) {
+  if (optionMinLevel(o) > (Number(level) || 1)) return false;
+  if (invocation && !blade) {
+    const cat = String(o?.text ?? "").match(/\(([^()]*)\)\s*$/)?.[1] ?? "";
+    if (/^Blade\b/i.test(cat) && !/any Pact/i.test(cat)) return false;
+  }
+  return true;
+}
+
 /** An item whose options of the player's choice (Elemental Mastery, Eldritch Invocations) have room for a pick. */
 export function needsOptionChoice(item) {
   const c = item?.system?.optionChoice;
   if (!(c?.options?.length)) return false;
-  const max = optionPickMax(item.system, featureLevel(item.actor ?? null, item));
-  return optionPicks(item.system).length < Math.min(max, c.options.length);
+  const level = featureLevel(item.actor ?? null, item);
+  const max = optionPickMax(item.system, level);
+  const open = c.options.filter(o => optionMinLevel(o) <= (Number(level) || 1)).length;
+  return optionPicks(item.system).length < Math.min(max, open);
 }
 
 /** Ask which options an item's choice takes (ticked up to the number allowed at this level), and store them. */
@@ -396,8 +418,14 @@ async function askOptions(item, c) {
     const path = PACT_PATHS[pactPath((actor?.items ?? []).filter(i => i.type === "kit").map(i => i.name))]?.label;
     if (path) c = { ...c, options: c.options.filter(o => String(o.text ?? "").startsWith(`${path},`)) };
   }
-  const max = Math.min(optionPickMax(item.system, featureLevel(actor, item)), c.options.length);
+  const level = featureLevel(actor, item);
   const have = new Set(optionPicks(item.system));
+  // Only what this level opens (a Path gift's "8th level", an invocation's "from 9th level", an arrow's "9th tier"), and
+  // Blade invocations only with the Pact of the Blade (Life Drinker with any Pact). A pick already made stays listed.
+  const kitNames = (actor?.items ?? []).filter(i => i.type === "kit").map(i => i.name);
+  const blade = kitNames.some(n => /^pact of the blade\b/i.test(n)) || (actor?.items ?? []).some(i => i.type === "class" && /pact of the blade/i.test(i.name));
+  c = { ...c, options: c.options.filter(o => have.has(o.name) || optionOpen(o, level, { blade, invocation: item.name === "Eldritch Invocations" })) };
+  const max = Math.min(optionPickMax(item.system, level), c.options.length);
   const label = c.label || "option";
   const text = o => String(o?.text ?? "");
   const content = `<p>${esc(item.name)}${actor?.name ? ` (${esc(actor.name)})` : ""}: choose ${max === 1 ? `one ${esc(label.toLowerCase())}` : `up to ${max} (${esc(label.toLowerCase())}s)`}.</p>
