@@ -173,7 +173,8 @@ export async function undyingLegion(item) {
   for (const a of fallen) {
     const half = Math.max(1, Math.floor((Number(a.system.attributes.hp.max) || 1) / 2));
     await a.update({ "system.attributes.hp.value": half, [`flags.${SYS}.-=downIn`]: null });
-    for (const t of a.getActiveTokens?.(false, true) ?? []) await t.actor?.toggleStatusEffect?.("dead", { active: false }).catch?.(() => null);
+    // Only where something marked it dead (the system doesn't on its own); toggling off an absent status logs an error.
+    if (a.statuses?.has?.("dead")) await a.toggleStatusEffect?.("dead", { active: false }).catch?.(() => null);
   }
   return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: master }), content: `<div class="arn-card"><p><i class="fa-solid fa-skull"></i> Undying Legion: ${esc(fallen.map(a => a.name.replace(/\s*\(.*\)\s*$/, "")).join(", "))} rise again at half HP.</p><p class="arn-card-meta">Put any whose token is gone back on the scene from ${esc(master.name)}'s sheet.</p></div>` });
 }
