@@ -1628,7 +1628,10 @@ export async function runMigration({ force = false, legacy = null } = {}) {
         const names = kitReplacedNames(actor);
         if (names.length) (notes.kitReplaced ??= {})[actor.name] = names;
         // A Witch with Patron's Change from before: its natural weapon (QoL Batch E).
-        const claws = (await import("./qol.mjs")).patronClaws(actor);
+        // (Not for a Patron's Change this run just granted: its own hook adds the claws.)
+        const pc = actor.items.find(i => i.type === "ability" && i.name === "Patron's Change");
+        const fresh = pc && Date.now() - (Number(pc._stats?.createdTime) || 0) < 120000;
+        const claws = fresh ? null : (await import("./qol.mjs")).patronClaws(actor);
         if (claws) await actor.createEmbeddedDocuments("Item", [claws], { arneyanMigration: true }).catch(err => console.warn(`Arneyan | ${actor.name}`, err));
       }
     } catch (err) { console.warn("Arneyan | kit replaces step", err); }

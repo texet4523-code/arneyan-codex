@@ -1149,7 +1149,7 @@ export class ArneyanActor extends Actor {
       const gl = Number(this.items.find(i => i.type === "class" && /^gunslinger/i.test(i.name))?.system?.levels) || 0;
       let back = 1;
       if (stubborn) { try { back = Math.max(1, (await new Roll(gl >= 9 ? "2d6" : "1d6").evaluate()).total); } catch { back = 1; } }
-      value = back;
+      value = Math.min(back, maxHp);
       await grit.update({ "system.uses.value": Math.max(0, (Number(grit.system.uses.value) || 0) - 1) });
       lines.push(stubborn ? `Grit (Stubborn): recovers to ${back} HP instead` : "Grit: stays at 1 HP instead");
     }

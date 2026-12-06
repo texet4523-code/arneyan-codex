@@ -230,7 +230,7 @@ export async function turnHints(actor, item, targets, { opposite = () => false }
     if (has(actor, "Dead Eye")) {
       out.notes.push(info.moved > patient ? `Dead Eye: no benefit: you have moved ${info.moved}ft this turn${patient ? " (Patient Aim allows 5ft)" : ""}.`
         : info.attacked ? "Dead Eye: you haven't moved; it explodes only your first ranged attack this turn, so if you have made one it doesn't apply here; you stay rooted until the end of your turn."
-          : `Dead Eye applies: you haven't moved this turn${info.moved > 0 ? ` more than 5ft (Patient Aim)` : ""}, so this attack's damage dice explode on their two highest numbers. You can't move again this turn.`);
+          : `Dead Eye applies: you haven't moved ${info.moved > 0 ? "more than 5ft (Patient Aim) " : ""}this turn, so this attack's damage dice explode on their two highest numbers. You can't move again this turn.`);
       if (has(actor, "Steady Shot") && info.moved <= patient) out.notes.push("Steady Shot: Dead Eye applies, so the first hit this round adds +1d6.");
     }
     if (has(actor, "Dead Aim") && !info.attacked) {

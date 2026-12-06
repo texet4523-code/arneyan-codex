@@ -40,6 +40,9 @@ export function evalRadius(value, cl = 1) {
 
 /** The level an item's aura scales with: its class's level, else the creature's. */
 function levelFor(actor, item) {
+  // A kit's feature names its kit ("Fey Warden (Druid)"): the item works out the kit's class level itself.
+  const own = Number(item?.featureLevel);
+  if (item?.type === "ability" && own > 0) return own;
   const cls = item?.system?.className ? actor.items.find(i => i.type === "class" && i.name.replace(/\s*\(.*$/, "") === String(item.system.className).replace(/\s*\(.*$/, "")) : null;
   return cls?.system?.levels ?? actor.system?.level ?? 1;
 }

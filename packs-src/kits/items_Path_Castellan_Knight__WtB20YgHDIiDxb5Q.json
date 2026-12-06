@@ -145,9 +145,9 @@
     "save": "",
     "rules": [
      {
-      "key": "adv.check",
-      "value": "1",
-      "when": "with garrisons, watch-houses and border forts",
+      "key": "note.check",
+      "value": "Keeper of the Gate: garrisons, watch-houses and border forts treat you as one of their own (a bed, a hearing with the commander, the wall's news).",
+      "when": "",
       "label": ""
      }
     ],

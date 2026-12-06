@@ -68,6 +68,8 @@ After a long rest:
 
 Against this creature (when it is the target):
 - `adv.against` (+1: attacks against it have Advantage; -1: Disadvantage), `adv.against.melee`, `adv.against.ranged`
+- `adv.contest`, `adv.contest.<kind>` (grapple, trip, disarm, dirty, overbear, escape): Advantage (+1) on this creature's own manoeuvre contests (Dirty Fighting).
+- `contest.dex.<kind>` (1: Dexterity may be used for that contest as the attacker: Dirty Fighting's Disarm).
 - `adv.resist`, `adv.resist.<kind>` (grapple, trip, disarm, dirty, overbear): Advantage (+1) on the check to resist that manoeuvre (Expert in Arms, Hold the Wall)
 - `adv.against.first` (-1: the first attack against it each round has Disadvantage; books v0.10.26, K15), `adv.against.first.melee`
   (the first melee attack); with a number rule `against.first.count` (2: the first two attacks)

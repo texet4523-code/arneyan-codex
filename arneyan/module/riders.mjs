@@ -177,7 +177,7 @@ export function ridersFor(actor, weapon, target, { melee = !weapon?.system?.rang
   }
   // Swashbuckler, Disarming Strike (4th; the Black Street's Anything Goes from 1st, for held items other than weapons).
   const ds = feature(actor, "Disarming Strike"), ag = feature(actor, "Anything Goes");
-  if (melee && (ds || ag)) out.push({ key: "disarming-strike", label: "Disarming Strike", text: `It makes a Fortitude save against your Class Save DC or drops one ${ds ? "item" : "held item other than a weapon (a flask, key, document or pouch)"} it holds; you can knock it up to 10ft away.`, save: "fort", item: ds ?? ag });
+  if (melee && (ds || ag)) out.push({ key: "disarming-strike", label: "Disarming Strike", text: `It makes a Fortitude save against your Class Save DC or drops one ${ds ? "item" : "held item other than a weapon (a flask, key, document or pouch)"} it holds; you can knock it up to 10ft away.${ag ? " Anything Goes: no save if your attack roll beat its AC by 10 or more and it is no more than one size larger than you." : ""}`, save: "fort", item: ds ?? ag });
   // Rogue: Dirty Fighting's Dirty Trick and Snatch, when Exploit hits a creature within 5ft (the player's call); the
   // Guild Robin's Guild Contract marks it for the next ally's attack.
   const exf = feature(actor, "Exploit");
@@ -192,12 +192,19 @@ export function ridersFor(actor, weapon, target, { melee = !weapon?.system?.rang
   }
   const gc = feature(actor, "Guild Contract");
   const gci = (gc?.system?.applies ?? []).findIndex(e => e.name === "Guild Mark");
-  if (gc && gci >= 0 && target) out.push({ key: "guild-contract", label: "Guild Contract: Guild Mark", text: "When your Exploit hits: the next ally to attack it before your next turn has Advantage (every ally's first attack from 9th).", applyIdx: gci, item: gc, free: true });
+  if (gc && gci >= 0 && target) out.push({ key: "guild-contract", label: "Guild Contract: Guild Mark", text: `When your Exploit hits: the next ally to attack it before your next turn has Advantage.${levelIn(actor, "Rogue") >= 9 ? " From 9th every ally's first attack has it: give Advantage by hand after the first." : ""}`, applyIdx: gci, item: gc, free: true });
   // Watchman, Precision Placement: once per round, a firearm hit becomes a Called Shot (Leg; Arm too from 9th).
   const pp = feature(actor, "Precision Placement"), cs = feature(actor, "Called Shot");
-  if (pp && cs && isFirearm(weapon)) {
+  if (pp && isFirearm(weapon)) {
     const parts = levelIn(actor, "Gunslinger") >= 9 ? ["Leg", "Arm"] : ["Leg"];
-    for (const p of parts) { const a = actOf(cs, p); if (a) out.push({ key: "called-shot", label: `Precision Placement: Called Shot (${p})`, text: `This hit becomes a Called Shot (${p}), undeclared and without Disadvantage: your one called shot this round. ${a.text ?? ""}`, act: a, item: cs }); }
+    // Before the Called Shot feature (4th), from 1st: the save on a plain card (the Codex's Called Shot: Leg).
+    const LEG = "Leg: it makes a Fortitude save against your Class Save DC or its speed is halved for 1 round (see Called Shot in the Codex).";
+    for (const p of parts) {
+      const a = actOf(cs, p);
+      const text = `This hit becomes a Called Shot (${p}), undeclared and without Disadvantage: your one called shot this round. ${a?.text ?? (p === "Leg" ? LEG : "")}`;
+      out.push(a ? { key: "called-shot", label: `Precision Placement: Called Shot (${p})`, text, act: a, item: cs }
+        : { key: "called-shot", label: `Precision Placement: Called Shot (${p})`, text, save: "fort", item: pp });
+    }
   }
   // Duellist, Counterstroke: the next hit on a creature that missed you in melee (or an ally within your reach, from 9th).
   const cst = feature(actor, "Counterstroke");

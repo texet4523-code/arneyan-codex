@@ -232,7 +232,7 @@ export const TURN_START = [
   { item: "Shield of the Wall", apply: "Ward", text: "Ward: target an ally within 30ft that hasn't moved since the start of its last turn; the first attack against it before your next turn has Disadvantage." },
   // The Rogue's movement tricks (QoL Batch E): a line only.
   { item: "Cunning Step", text: "Cunning Step: once this round, you may move away from a creature in melee reach without provoking." },
-  { item: "Fleet Shadow", text: "Fleet Shadow: once this round, you may Hide as part of your movement if you end it unseen (behind full cover or in heavy obscurement); running doesn't hinder Hide or Move Silently." },
+  { item: "Fleet Shadow", text: "Fleet Shadow: once this round, you may Hide as part of your movement if you end it unseen (behind full cover or in heavy obscurement); running or charging doesn't hinder Hide or Move Silently." },
   // The Monk's Body of Iron (9th): only while a condition it can end is on the Monk.
   { item: "Ki: Body of Iron", act: "Body of Iron", when: a => [...(a.statuses ?? [])].some(id => BODY_OF_IRON.has(id)), text: "Body of Iron: spend 2 ki to end one condition on you (no action, even while incapacitated)." },
   { item: "Ki: Body of Iron", act: "Body of Iron Made Whole", when: a => [...(a.statuses ?? [])].some(id => BODY_OF_IRON.has(id)), text: "Body of Iron (15th): spend 2 ki to end every condition on you and heal 4d8 HP." }
@@ -370,11 +370,16 @@ export function patronClaws(actor) {
 }
 
 export function registerQol() {
-  // Patron's Change: its natural weapon arrives with it.
+  // Patron's Change: its natural weapon arrives with it, and goes with it.
   Hooks.on("createItem", (item, options, userId) => {
     if (userId !== game.user.id || item.type !== "ability" || item.name !== "Patron's Change" || !item.actor) return;
     const w = patronClaws(item.actor);
     if (w) item.actor.createEmbeddedDocuments("Item", [w]).catch(err => console.warn("Arneyan | Patron's Change", err));
+  });
+  Hooks.on("deleteItem", (item, options, userId) => {
+    if (userId !== game.user.id || item.type !== "ability" || item.name !== "Patron's Change" || !item.actor) return;
+    const claws = item.actor.items.filter(i => i.type === "weapon" && i.flags?.[SYS]?.patronChange && i.flags[SYS].grantedBy === item.id).map(i => i.id);
+    if (claws.length) item.actor.deleteEmbeddedDocuments("Item", claws).catch(err => console.warn("Arneyan | Patron's Change", err));
   });
   game.settings.register(SYS, "floatingNumbers", {
     name: "Floating damage and healing numbers", hint: "Applying damage or healing pops the number over the token (red for damage, green for healing).",
