@@ -430,11 +430,11 @@ function send(msg) {
 }
 
 /** Dismiss a caster's summon (anyone who controls the caster). */
-export function dismissSummon(actor) {
+export function dismissSummon(actor, key = "summon") {
   if (!actor?.isOwner) return;
-  if (game.users.activeGM?.isSelf) return endSummon(actor, "dismissed");
+  if (game.users.activeGM?.isSelf) return endSummon(actor, "dismissed", key);
   if (!game.users.activeGM) return ui.notifications.warn("Dismissing a summon needs the GM online.");
-  game.socket.emit(SOCKET, { action: "world.dismissSummon", casterUuid: actor.uuid });
+  game.socket.emit(SOCKET, { action: "world.dismissSummon", casterUuid: actor.uuid, key });
 }
 
 /* -------------------------------------------- */
@@ -623,11 +623,14 @@ export function arrivalHtml(a) {
 
 /** Make the creatures, put them on the map and in the combat, and remember them on the caster. */
 async function placeSummon(caster, token, plan, now) {
-  // Two servants (Pact of the Chain, 15th): a second pact servant at least one tier lower than the first (or the first
-  // lower than it) joins the first instead of replacing it. Each keeps its own time.
-  const before = caster.getFlag(SYS, "summon");
+  // The Shaman's spirit is a class companion, not a spell-made attacker: its own record ("spirit"), so a summoning
+  // spell and the spirit don't replace each other.
+  const key = recKey(plan.kind);
+  // Two servants (Pact of the Chain, 15th): a second pact servant at least one tier lower than the first joins the
+  // first instead of replacing it. Each keeps its own time.
+  const before = caster.getFlag(SYS, key);
   const second = secondServant(caster, before, plan);
-  if (!second) await endSummon(caster, "replaced");
+  if (!second) await endSummon(caster, "replaced", key);
   const scene = token.parent;
   const folder = await summonedFolder();
   const owners = Object.fromEntries(game.users.filter(u => !u.isGM && caster.testUserPermission(u, "OWNER")).map(u => [u.id, CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER]));
@@ -645,7 +648,7 @@ async function placeSummon(caster, token, plan, now) {
     data.folder = folder?.id ?? null;
     data.ownership = { default: CONST.DOCUMENT_OWNERSHIP_LEVELS.NONE, ...owners };
     data.prototypeToken = { ...(data.prototypeToken ?? {}), actorLink: false, disposition: token.disposition ?? 1 };
-    foundry.utils.setProperty(data, `flags.${SYS}.summoned`, { casterUuid: caster.uuid, source: plan.name });
+    foundry.utils.setProperty(data, `flags.${SYS}.summoned`, { casterUuid: caster.uuid, source: plan.name, ...(key !== "summon" ? { key } : {}) });
     if (p.entry) foundry.utils.setProperty(data, `flags.${SYS}.bestiary`, p.entry.uuid);
     if (plan.kind === "pact") pactPowers(data);
     if (plan.double) {
@@ -694,7 +697,7 @@ async function placeSummon(caster, token, plan, now) {
     endsAt: now + plan.seconds, expires, concentration: plan.concentration, ...(plan.chain ? { chain: true } : {})
   };
   if (second) rec = mergeServants(before, rec);
-  await caster.update({ [`flags.${SYS}.summon`]: rec });
+  await caster.update({ [`flags.${SYS}.${key}`]: rec });
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: caster }),
     content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-dragon"></i> <span>${esc(caster.name)} summons ${esc(rec.name)}</span></header>
@@ -750,11 +753,15 @@ export function servantGifts(caster, plan) {
   return out;
 }
 
-/** End a caster's summon: tokens, combatants and the summoned actors go. GM only. */
-export async function endSummon(caster, reason = "ended") {
-  const rec = caster?.getFlag?.(SYS, "summon");
+/** Where a summoning's record lives on its caster: "spirit" for the Shaman's ancestor spirit, else "summon". Pure. */
+export const recKey = kind => (kind === "spirit" ? "spirit" : "summon");
+const REC_KEYS = ["summon", "spirit"];
+
+/** End a caster's summon (or spirit): tokens, combatants and the summoned actors go. GM only. */
+export async function endSummon(caster, reason = "ended", key = "summon") {
+  const rec = caster?.getFlag?.(SYS, key);
   if (!rec || !game.users.activeGM?.isSelf) return;
-  await caster.unsetFlag(SYS, "summon");
+  await caster.unsetFlag(SYS, key);
   const scene = game.scenes.get(rec.sceneId);
   const ids = new Set(rec.tokenIds ?? []);
   for (const combat of game.combats) {
@@ -778,18 +785,18 @@ export async function endSummon(caster, reason = "ended") {
 }
 
 /** Actors (world and unlinked tokens) holding a summon record. */
-function summoners() {
-  const out = game.actors.filter(a => a.flags?.[SYS]?.summon);
-  for (const s of game.scenes) for (const t of s.tokens) if (!t.actorLink && t.actor?.flags?.[SYS]?.summon) out.push(t.actor);
+function summoners(key = "summon") {
+  const out = game.actors.filter(a => a.flags?.[SYS]?.[key]);
+  for (const s of game.scenes) for (const t of s.tokens) if (!t.actorLink && t.actor?.flags?.[SYS]?.[key]) out.push(t.actor);
   return out;
 }
 
 async function checkTimes() {
   if (!game.users.activeGM?.isSelf) return;
   const now = game.time.worldTime;
-  for (const a of summoners()) {
-    const rec = a.getFlag(SYS, "summon");
-    if (summonOver(rec, now, game.combats)) { await endSummon(a, "time"); continue; }
+  for (const key of REC_KEYS) for (const a of summoners(key)) {
+    const rec = a.getFlag(SYS, key);
+    if (summonOver(rec, now, game.combats)) { await endSummon(a, "time", key); continue; }
     // Two servants: the one whose time is up goes, the other stays.
     const done = (rec?.parts ?? []).filter(p => summonOver(p, now, game.combats));
     if (done.length) await endPart(a, rec, done);
@@ -806,9 +813,15 @@ async function endPart(caster, rec, done) {
   }
   const tokens = scene ? [...ids].filter(id => scene.tokens.has(id)) : [];
   if (tokens.length) await scene.deleteEmbeddedDocuments("Token", tokens).catch(() => null);
+  // The departed servant's actor goes too (as endSummon does).
+  for (const id of done.flatMap(p => p.actorIds ?? [])) {
+    const a = game.actors.get(id);
+    if (a && !game.scenes.some(sc => sc.tokens.some(t => t.actorId === id))) await a.delete({ arneyanForce: true }).catch(() => null);
+  }
   const keep = rec.parts.filter(p => !done.includes(p));
   const only = keep[0];
   await caster.setFlag(SYS, "summon", { ...rec, name: only.name, tier: only.tier, tokenIds: only.tokenIds, actorIds: only.actorIds, endsAt: only.endsAt, expires: only.expires, parts: null });
+  if (!tokens.length) return;
   await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: caster }), content: `<div class="arn-card"><p><i class="fa-solid fa-dragon"></i> ${esc(caster.name)}'s ${esc(done.map(p => p.name).join(" and "))} departs: its time is up.</p></div>` });
 }
 
@@ -825,7 +838,8 @@ async function vanishOnce(tokenDoc) {
   const info = tokenDoc.actor.flags?.[SYS]?.summoned;
   if (!info || (tokenDoc.actor.system?.attributes?.hp?.value ?? 1) > 0) return;
   const caster = await fromUuid(info.casterUuid).catch(() => null);
-  const rec = caster?.getFlag(SYS, "summon");
+  const key = info.key === "spirit" ? "spirit" : "summon";
+  const rec = caster?.getFlag(SYS, key);
   if (!rec?.tokenIds?.includes(tokenDoc.id)) return;
   // Unbroken Chain (Pact of the Chain, 9th): once an encounter, a servant that drops rises again at half its HP.
   const unbroken = rec.chain ? caster.items.find(i => i.type === "ability" && i.name === "Unbroken Chain" && (Number(i.system.uses?.value) || 0) > 0) : null;
@@ -836,12 +850,20 @@ async function vanishOnce(tokenDoc) {
     return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: caster }), content: `<div class="arn-card"><p><i class="fa-solid fa-link"></i> Unbroken Chain: ${esc(tokenDoc.name)} rises again at half its HP (${Math.max(1, Math.floor(max / 2))}).</p></div>` });
   }
   const left = rec.tokenIds.filter(id => id !== tokenDoc.id && tokenDoc.parent.tokens.has(id));
-  if (!left.length) return endSummon(caster, "slain");
+  if (!left.length) return endSummon(caster, "slain", key);
   for (const combat of game.combats) {
     const gone = combat.combatants.filter(c => c.tokenId === tokenDoc.id).map(c => c.id);
     if (gone.length) await combat.deleteEmbeddedDocuments("Combatant", gone).catch(() => null);
   }
-  await caster.setFlag(SYS, "summon", { ...rec, tokenIds: left, ...(rec.parts ? { parts: rec.parts.map(p => ({ ...p, tokenIds: (p.tokenIds ?? []).filter(id => id !== tokenDoc.id) })) } : {}) });
+  let next = { ...rec, tokenIds: left };
+  if (rec.parts) {
+    // Two servants: a servant whose last token drops is gone (its actor too); the record keeps the other.
+    const parts = rec.parts.map(p => ({ ...p, tokenIds: (p.tokenIds ?? []).filter(id => id !== tokenDoc.id) }));
+    const gone = parts.filter(p => !p.tokenIds.length), kept = parts.filter(p => p.tokenIds.length);
+    next = kept.length === 1 ? { ...rec, name: kept[0].name, tier: kept[0].tier, tokenIds: kept[0].tokenIds, actorIds: kept[0].actorIds, endsAt: kept[0].endsAt, expires: kept[0].expires, parts: null } : { ...next, parts };
+    if (gone.length) setTimeout(() => gone.flatMap(p => p.actorIds ?? []).forEach(id => { const a = game.actors.get(id); if (a && !game.scenes.some(sc => sc.tokens.some(t => t.actorId === id))) a.delete({ arneyanForce: true }).catch(() => null); }), 500);
+  }
+  await caster.setFlag(SYS, key, next);
   await tokenDoc.delete().catch(() => null);
 }
 
@@ -852,7 +874,7 @@ async function onSocket(msg, senderId) {
     else if (msg.action === "world.dismissSummon") {
       const sender = game.users.get(senderId);
       const caster = await fromUuid(String(msg.casterUuid ?? "")).catch(() => null);
-      if (caster instanceof Actor && sender && caster.testUserPermission(sender, "OWNER")) await endSummon(caster, "dismissed");
+      if (caster instanceof Actor && sender && caster.testUserPermission(sender, "OWNER")) await endSummon(caster, "dismissed", msg.key === "spirit" ? "spirit" : "summon");
     }
   } catch (err) {
     console.warn("Arneyan | summon", err);
@@ -862,12 +884,14 @@ async function onSocket(msg, senderId) {
 
 /** The summon on an actor for its sheet: name, source and time left. */
 export function summonSummary(actor) {
-  const rec = actor?.flags?.[SYS]?.summon;
+  // A spell or Pact summons first; else the Shaman's ancestor spirit.
+  const key = actor?.flags?.[SYS]?.summon ? "summon" : "spirit";
+  const rec = actor?.flags?.[SYS]?.[key];
   if (!rec) return null;
   const now = globalThis.game?.time?.worldTime ?? 0;
   const c = rec.expires?.combat ? globalThis.game?.combats?.get?.(rec.expires.combat) : null;
   const left = c?.started ? `${Math.max(0, rec.expires.round - c.round)} rounds left` : Number.isFinite(rec.endsAt) ? `${formatSpan(rec.endsAt - now)} left` : "";
-  return { name: rec.name, source: rec.source, left, concentration: !!rec.concentration };
+  return { name: rec.name, source: rec.source, left, concentration: !!rec.concentration, key };
 }
 
 /* -------------------------------------------- */

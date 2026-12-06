@@ -54,7 +54,7 @@ export const WORLD_SHEET_ACTIONS = {
   companionPlace(event, target) { return placeCompanion(companionFrom(target)); },
   companionRelease(event, target) { return releaseCompanion(companionFrom(target)); },
   companionMaster(event, target) { return globalThis.game.actors.get(target.dataset.masterId)?.sheet.render(true); },
-  summonDismiss() { return dismissSummon(this.document); },
+  summonDismiss() { return dismissSummon(this.document, summonSummary(this.document)?.key ?? "summon"); },
   downtimeNew() { return newDowntime(this.document); },
   downtimeDelete(event, target) { return deleteDowntime(this.document, target.closest("[data-entry-id]")?.dataset.entryId); },
   downtimeEdit(event, target) { return editDowntime(this.document, target.closest("[data-entry-id]")?.dataset.entryId); }

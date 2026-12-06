@@ -119,8 +119,9 @@ export async function useBlast(item, event, { strike = false, target = null } = 
   if (cost > favourLeft) { ui.notifications.warn(`${actor.name} has ${favourLeft} Patron Favour; that blast costs ${cost}.`); return null; }
   // Pay: the free source's use, then the Favour.
   const freeItem = { sculpt: k.sculpt, hand: k.hand, blade: k.bladeFree }[pick.free] ?? null;
-  if (freeItem && !(await freeItem._spendUses(1))) return null;
+  // The Favour first (it may ask about Luck and be cancelled), then the free source (checked above to have a use).
   if (cost && !(await k.favour._spendUses(cost))) return null;
+  if (freeItem && !(await freeItem._spendUses(1))) return null;
   // Siphon gives a Favour back once an encounter (its button on the card).
   return blastCard(actor, item, { ...pick, marks, cost, strike, target, k });
 }
@@ -150,10 +151,12 @@ async function blastCard(actor, item, { signature, shape, marks, cost, free, dis
   if (marks.some(m => MARKS[m]?.fullOnSave)) lines.push("Agonising: a creature that saves still takes full damage (use Apply damage, not half).");
   const buttons = [];
   if (strike) buttons.push(`<p class="arn-card-meta">${esc(target?.name ?? "The branded foe")} takes the blast's damage with no save${marks.length ? `, and saves against ${marks.length > 1 ? "its Marks" : "its Mark"} (Reflex DC ${dc})` : ""}.</p>`);
-  if (!strike || marks.length) buttons.push(`<button type="button" class="arn-save-btn" data-save="ref" data-dc="${dc}" data-source="Eldritch Blast"><i class="fa-solid fa-shield-halved"></i> Reflex save DC ${dc}</button>`);
+  const area = !!(shape && SHAPES[shape]?.area);
+  if (strike && area) buttons.push(`<p class="arn-card-meta">Other creatures in the ${esc(shape)} save as normal.</p>`);
+  if (!strike || marks.length || area) buttons.push(`<button type="button" class="arn-save-btn" data-save="ref" data-dc="${dc}" data-source="Eldritch Blast"><i class="fa-solid fa-shield-halved"></i> Reflex save DC ${dc}</button>`);
   buttons.push(`<button type="button" class="arn-inline arn-inline-damage" data-formula="${esc(formula)}" data-type="${esc(type)}" data-spell="Eldritch Blast"><i class="fa-solid fa-burst"></i> Roll damage: ${esc(formula)} ${esc(ARNEYAN.damageTypes[type] ?? type)}</button>`);
   if (shape && SHAPES[shape]?.area) {
-    const pseudo = { name: `Eldritch Blast (${shape})`, system: { template: SHAPES[shape].area, save: strike ? "" : "ref", damageType: type, saveEffect: marks.some(m => MARKS[m]?.fullOnSave) ? "" : "Half damage" } };
+    const pseudo = { name: `Eldritch Blast (${shape})`, system: { template: SHAPES[shape].area, save: "ref", damageType: type, saveEffect: marks.some(m => MARKS[m]?.fullOnSave) ? "" : "Half damage" } };
     buttons.push(areaButton(pseudo, { actor, dc, cl, formula, itemUuid: item.uuid }));
   }
   (item.system.applies ?? []).forEach((e, i) => {
@@ -173,22 +176,14 @@ async function siphon(actor) {
   const k = blastKit(actor);
   const fav = k.favour;
   if (!fav?.usesCount) return ui.notifications.warn(`${actor.name} has no Patron Favour feature.`);
-  const fight = combatFor(actor);
-  const stamp = fight?.id ?? "none";
-  if (actor.getFlag(SYS, "siphonIn") === stamp) return ui.notifications.info("Siphon works only once an encounter.");
+  // Once an encounter: out of an encounter there's nothing to count against.
+  const stamp = combatFor(actor)?.id ?? "";
+  if (stamp && actor.getFlag(SYS, "siphonIn") === stamp) return ui.notifications.info("Siphon works only once an encounter.");
   const { value, max } = fav.usesCount;
   if (value >= max) return ui.notifications.info(`${actor.name}'s Patron Favour is already full.`);
-  await actor.setFlag(SYS, "siphonIn", stamp);
+  if (stamp) await actor.setFlag(SYS, "siphonIn", stamp);
   await fav.update({ "system.uses.value": value + 1 });
   return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>${esc(actor.name)} regains 1 Patron Favour (Siphon): ${value + 1} of ${max}.</p>` });
-}
-
-/**
- * The Pact Deepens (Warlock 15th): a Path gift that deals damage rolls half as many dice again, rounded down ("3d6"
- * reads "4d6", "1d8" stays). Pure.
- */
-export function deepenDice(formula) {
-  return String(formula ?? "").replace(/(\d+)d(\d+)/gi, (_, n, f) => `${Number(n) + Math.floor(Number(n) / 2)}d${f}`);
 }
 
 export function registerBlast() {

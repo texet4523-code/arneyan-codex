@@ -309,7 +309,9 @@ async function createCompanion(master, presetKey, { creatureUuid = "", chassis =
   data.folder = alliesFolder()?.id ?? null;
   data.ownership = foundry.utils.deepClone(master._source?.ownership ?? master.ownership ?? {});
   data.prototypeToken = { ...(data.prototypeToken ?? {}), name: data.name.replace(/\s*\(.*\)$/, ""), actorLink: true, disposition: 1, sight: { ...(data.prototypeToken?.sight ?? {}), enabled: true } };
-  foundry.utils.setProperty(data, `flags.${SYS}.companion`, { master: master.id, preset: presetKey, kind: preset.kind, chassis: chassis || "" });
+  // A raised undead keeps its stat block's Max HP, so Necrotic Aura's HP is always added to that (never to itself).
+  const baseHp = presetKey === "raisedUndead" ? Number(data.system?.attributes?.hp?.max) || 1 : 0;
+  foundry.utils.setProperty(data, `flags.${SYS}.companion`, { master: master.id, preset: presetKey, kind: preset.kind, chassis: chassis || "", ...(baseHp ? { baseHp } : {}) });
   for (const [k, v] of Object.entries(companionStats(presetKey, master, data.system, { attributes: { hp: { value: 0, max: 0 } } }))) foundry.utils.setProperty(data, k, v);
   if (presetKey === "raisedUndead" && classLevel(master, "Necromancer") >= 6) data.items = [...(data.items ?? []).filter(i => i.name !== AURA_NAME), auraItem(master)];
   const made = await Actor.create(data, { arneyanGrant: true });
@@ -370,8 +372,14 @@ export async function syncCompanions(master) {
   for (const c of companionsOf(master)) {
     if (!c.isOwner) continue;
     const info = c.flags[SYS].companion;
-    const base = ["rangerCompanion", "divineMount", "raisedUndead"].includes(info.preset) ? await baseStats(c) : c.system;
-    const upd = companionStats(info.preset, master, base, c._source.system);
+    let base = ["rangerCompanion", "divineMount"].includes(info.preset) ? await baseStats(c) : c.system;
+    if (info.preset === "raisedUndead") {
+      // Its stat block's Max HP: kept from when it was raised, else its Bestiary block's; with neither, leave HP alone.
+      const src = info.baseHp ? null : (c.getFlag(SYS, "bestiary") ? await baseStats(c) : null);
+      const own = Number(info.baseHp) || Number(src?.attributes?.hp?.max) || 0;
+      base = own ? { attributes: { hp: { max: own } } } : null;
+    }
+    const upd = base ? companionStats(info.preset, master, base, c._source.system) : {};
     const changed = Object.fromEntries(Object.entries(upd).filter(([k, v]) => foundry.utils.getProperty(c._source, k) !== v));
     if (Object.keys(changed).length) await c.update(changed);
     if (info.preset === "raisedUndead") {

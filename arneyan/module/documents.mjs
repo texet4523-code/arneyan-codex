@@ -2210,11 +2210,6 @@ export class ArneyanItem extends Item {
       const gone = actor.effects.filter(e => [...(e.statuses ?? [])].some(s => ARNEYAN.conditions[s] && !["dead", "concentrating"].includes(s)));
       if (gone.length) await actor.deleteEmbeddedDocuments("ActiveEffect", gone.map(e => e.id));
     }
-    // The Pact Deepens (Warlock 15th): a Path gift that deals damage rolls half as many dice again.
-    if (act.kind === "damage" && act.formula && this.name === "Path, Patron and Pact" && actor?.items.some(i => i.type === "ability" && i.name === "The Pact Deepens")) {
-      const { deepenDice } = await import("./blast.mjs");
-      act = { ...act, formula: deepenDice(act.formula), text: `${act.text ?? ""} The Pact Deepens: half as many dice again.`.trim() };
-    }
     if (["heal", "temp", "damage"].includes(act.kind) && act.formula) {
       const heal = act.kind !== "damage";
       const notes = [act.text, left, onSelf, act.kind === "temp" ? "Temporary HP: use the Temp HP button." : "", act.target === "self" ? `On ${actor?.name ?? "yourself"}: select your token (no targets), then Apply.` : ""].filter(Boolean);

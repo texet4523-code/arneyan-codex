@@ -14,7 +14,6 @@ Summoners and the Warlock's signature blast, the second batch from the QoL revie
   - Unbroken Chain raises a servant that drops at half its HP, once an encounter.
   - Two servants at 15th: a lower-tier second servant joins the first, each with its own time.
   - Living Shield is offered when you're hit with your servant beside you.
-- **The Pact Deepens:** Path gifts that deal damage roll half as many dice again.
 - **Your creatures** (Token tools, paw icon): your summons and companions with HP and AC, a button to find each one's token, and their attacks. Several identical summoned creatures get a **group attack**: one card with every roll against your target and one damage button for the hits.
 - **Necromancers:**
   - Raise several undead at once from the companion dialog.

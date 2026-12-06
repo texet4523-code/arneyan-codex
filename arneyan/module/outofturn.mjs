@@ -35,7 +35,7 @@ export const PROMPTS = [
   { item: "Parrying Stance", act: "Parrying Stance", on: "hit", who: "self", melee: true, text: "Add your Wisdom modifier to your AC against this attack (unarmed and unarmoured)." },
   { item: "Bone Shield", on: "hit", who: "self", need: "undeadNear", text: "One of your undead within 5ft takes the hit instead." },
   // Living Shield (an invocation; free for the Pact of the Chain): once a round, your servant within 5ft takes the hit.
-  { item: ["Eldritch Invocations", "Free invocations"], on: "hit", who: "self", need: "livingShield", text: "Living Shield (once a round): your servant within 5ft takes the hit instead." },
+  { item: ["Eldritch Invocations", "Free invocations"], label: "Living Shield", card: true, on: "hit", who: "self", need: "livingShield", text: "Living Shield (once a round): your servant within 5ft takes the hit instead." },
   { item: "Shield Brother", on: "hit", who: "ally", range: 5, text: "You take the hit instead (an ally beside you)." },
   { item: "Scapegoat", on: "hit", who: "either", range: 60, need: "hexed", text: "Pass the damage to a creature under your Hex: it makes a Will save, and on a failure takes it instead." },
   { item: "Knight's Riposte", on: "attack", who: "ally", range: "reach", need: "challenger", text: "Your Challenged foe attacked an ally within your reach: one melee attack against it." },
@@ -99,7 +99,7 @@ export function optionsFor(actor, ev, tests = {}) {
     const luck = item.luckUseLeft > 0;
     if (cost > 0 && count && count.value < cost && !(cost === 1 && luck)) continue;
     if (!act && item.system?.uses?.max > 0 && count && count.value < 1 && !luck) continue;
-    out.push({ item, act, text: p.text, key: `${p.item}|${p.act ?? ""}`, ...(p.reduce ? { reduce: p.reduce } : {}) });
+    out.push({ item, act, text: p.text, key: `${[p.item].flat().join("/")}|${p.act ?? p.label ?? ""}`, ...(p.reduce ? { reduce: p.reduce } : {}), ...(p.label ? { label: p.label } : {}), ...(p.card ? { card: true } : {}) });
   }
   // One button per option (Misdirect for yourself and for an ally is one option).
   return out.filter((o, i) => out.findIndex(x => x.key === o.key) === i);
@@ -116,8 +116,8 @@ function readers(actor) {
 }
 
 export function promptHtml(actor, what, options) {
-  const rows = options.map(o => `<div class="arn-oot-row"><button type="button" class="arn-oot-use" data-actor-uuid="${esc(actor.uuid)}" data-item-id="${esc(o.item.id)}" data-act="${esc(o.act?.name ?? "")}"${o.reduce ? ` data-reduce="${esc(o.reduce)}" data-cap="${Number(o.cap) || 0}" data-after="${Number(o.after) || 0}"` : ""}>`
-    + `<i class="fa-solid fa-bolt"></i> ${esc(o.act?.name ?? o.item.name)}</button> <span class="arn-tiny">${esc(o.text)}</span></div>`).join("");
+  const rows = options.map(o => `<div class="arn-oot-row"><button type="button" class="arn-oot-use" data-actor-uuid="${esc(actor.uuid)}" data-item-id="${esc(o.item.id)}" data-act="${esc(o.act?.name ?? "")}"${o.card ? ` data-card="${esc(o.label ?? "")}" data-text="${esc(o.text)}"` : ""}${o.reduce ? ` data-reduce="${esc(o.reduce)}" data-cap="${Number(o.cap) || 0}" data-after="${Number(o.after) || 0}"` : ""}>`
+    + `<i class="fa-solid fa-bolt"></i> ${esc(o.act?.name ?? o.label ?? o.item.name)}</button> <span class="arn-tiny">${esc(o.text)}</span></div>`).join("");
   return `<div class="arn-card arn-oot"><header class="arn-card-title"><i class="fa-solid fa-hand"></i> <span>${esc(actor.name)}: out of turn?</span></header>
     <p>${esc(what)}</p>${rows}<p class="arn-card-meta">Only if you want it, and only one out-of-turn use a round unless a feature says otherwise.</p></div>`;
 }
@@ -352,6 +352,11 @@ export function registerOutOfTurn() {
         if (after < 0 && after + back <= 0) await actor.update({ "system.attributes.hp.value": after + back });
         else await actor.applyDamage(after < 0 ? after + back : back, { mult: -1 });
         return roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(item.img)}" alt=""> <span>${esc(item.name)}</span></header><p>The hit is reduced by ${roll.total}: ${esc(actor.name)} gets ${back} HP back${back < roll.total ? ` (all the hit took)` : ""}.</p></div>` });
+      }
+      // An option that is part of a bigger feature (Living Shield, one of the Eldritch Invocations): a card saying it's used.
+      if (btn.dataset.card) {
+        btn.disabled = true;
+        return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(item.img)}" alt=""> <span>${esc(btn.dataset.card)}</span></header><p>${esc(btn.dataset.text)}</p></div>` });
       }
       const act = btn.dataset.act ? (item.availableActivities ?? []).find(a => a.name === btn.dataset.act) : null;
       if (btn.dataset.act && !act) return ui.notifications.warn(`${item.name}: ${btn.dataset.act} isn't available.`);

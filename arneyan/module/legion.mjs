@@ -44,19 +44,24 @@ export function roundKey(actor) {
 /*  Squads                                      */
 /* -------------------------------------------- */
 
-/** A raised undead's kind: its Bestiary stat block (skeletons and zombies are one kind). Pure. */
+/** A raised undead's kind: its stat block (the plain Skeleton and Zombie are one kind together). Pure. */
 export function squadKind(actor) {
   const base = String(actor?.name ?? "").replace(/\s*\(.*\)\s*$/, "").replace(/\s+\d+$/, "").trim();
-  if (/^(skeleton|zombie)\b/i.test(base)) return "Skeletons and zombies";
+  if (/^(skeleton|zombie)$/i.test(base)) return "Skeletons and zombies";
   return actor?.flags?.[SYS]?.bestiary || base;
 }
 
 /** The label a squad goes by. Pure. */
 export const squadLabel = (kind, members) => (kind === "Skeletons and zombies" ? kind : String(members[0]?.name ?? kind).replace(/\s*\(.*\)\s*$/, "").replace(/\s+\d+$/, ""));
 
-/** A Necromancer's raised undead still standing, as squads: [{ kind, label, members }]. Pure apart from the world. */
+/**
+ * A Necromancer's raised undead still standing, as squads: [{ kind, label, members }]. Only the ones here: with a token
+ * on the scene being looked at (`list` given: those). Pure apart from the world.
+ */
 export function squadsOf(master, list = null) {
-  const undead = (list ?? game.actors.filter(a => a.flags?.[SYS]?.companion?.master === master?.id))
+  const scene = globalThis.canvas?.scene;
+  const here = a => !scene || scene.tokens.some(t => t.actorId === a.id);
+  const undead = (list ?? game.actors.filter(a => a.flags?.[SYS]?.companion?.master === master?.id && here(a)))
     .filter(a => a.flags?.[SYS]?.companion?.preset === "raisedUndead" && (Number(a.system?.attributes?.hp?.value) || 0) > 0);
   const by = new Map();
   for (const a of undead) {
@@ -132,7 +137,8 @@ export function masterAdvantage(attacker, target, { name = "" } = {}) {
   if (!info || !target) return out;
   const master = game.actors?.get(info.master);
   if (!master) return out;
-  const stamp = roundKey(attacker);
+  // Companions aren't always in the encounter themselves: the round is their master's.
+  const stamp = roundKey(attacker) || roundKey(master);
   if (info.preset === "rangerCompanion" && feature(master, "Pack Tactics") && markedBy(target, master, "Marked Prey")) {
     out.notes.push(`Pack Tactics: once a round, one hit on ${name || target.name} can carry ${master.name}'s Hunter's Trick in place of one of theirs.`);
     if (!stamp || attacker.getFlag(SYS, "packFirst") !== stamp) {
@@ -159,8 +165,9 @@ export function masterAdvantage(attacker, target, { name = "" } = {}) {
 export async function undyingLegion(item) {
   const master = item.actor;
   const c = combatFor(master);
+  if (!c) return ui.notifications.info("Undying Legion works in an encounter: on the undead destroyed in it.");
   const fallen = game.actors.filter(a => a.flags?.[SYS]?.companion?.master === master.id && a.flags[SYS].companion.preset === "raisedUndead"
-    && (Number(a.system?.attributes?.hp?.value) || 0) <= 0 && (!c || a.getFlag(SYS, "downIn") === c.id));
+    && (Number(a.system?.attributes?.hp?.value) || 0) <= 0 && a.getFlag(SYS, "downIn") === c.id);
   if (!fallen.length) return ui.notifications.info(`None of ${master.name}'s undead has been destroyed this encounter.`);
   if (!(await item._spendUses(1))) return;
   for (const a of fallen) {
@@ -199,14 +206,16 @@ async function soulSnareCard(binder, fallen) {
 /** The characters this user plays (all of them for the GM) that have creatures. */
 function masters() {
   const mine = game.actors.filter(a => a.type === "character" && (game.user.isGM || a.isOwner));
-  return mine.filter(a => a.getFlag(SYS, "summon")?.tokenIds?.length || game.actors.some(c => c.flags?.[SYS]?.companion?.master === a.id));
+  return mine.filter(a => a.getFlag(SYS, "summon")?.tokenIds?.length || a.getFlag(SYS, "spirit")?.tokenIds?.length || game.actors.some(c => c.flags?.[SYS]?.companion?.master === a.id));
 }
 
 /** A master's creatures here: [{ actor, token, kind }] (summons by token, companions by actor). */
 export function creaturesOf(master, scene = canvas?.scene) {
   const out = [];
-  const rec = master.getFlag(SYS, "summon");
-  if (rec?.sceneId === scene?.id) for (const id of rec.tokenIds ?? []) { const t = scene.tokens.get(id); if (t?.actor) out.push({ actor: t.actor, token: t, kind: "summon", source: rec.source }); }
+  for (const key of ["summon", "spirit"]) {
+    const rec = master.getFlag(SYS, key);
+    if (rec?.sceneId === scene?.id) for (const id of rec.tokenIds ?? []) { const t = scene.tokens.get(id); if (t?.actor) out.push({ actor: t.actor, token: t, kind: key, source: rec.source }); }
+  }
   for (const c of game.actors.filter(a => a.flags?.[SYS]?.companion?.master === master.id)) out.push({ actor: c, token: scene?.tokens?.find(t => t.actorId === c.id) ?? null, kind: c.flags[SYS].companion.preset });
   return out;
 }
@@ -354,8 +363,11 @@ export function registerLegion() {
     const hp = foundry.utils.getProperty(changed, "system.attributes.hp.value");
     const was = Number(options?.arneyanPrevHp?.[actor.id]);
     if (hp === undefined || !Number.isFinite(was) || !(was > 0 && Number(hp) <= 0) || !isActiveGM()) return;
-    const c = combatFor(actor);
-    if (actor.flags?.[SYS]?.companion?.preset === "raisedUndead" && c) actor.setFlag(SYS, "downIn", c.id).catch(() => null);
+    const info = actor.flags?.[SYS]?.companion;
+    if (info?.preset === "raisedUndead") {
+      const c = combatFor(actor) ?? combatFor(game.actors.get(info.master));
+      if (c) actor.setFlag(SYS, "downIn", c.id).catch(() => null);
+    }
     for (const b of soulBinders(actor)) soulSnareCard(b, actor).catch(err => console.warn("Arneyan | soul snare", err));
   });
   Hooks.on("renderChatMessageHTML", (message, html) => {

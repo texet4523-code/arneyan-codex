@@ -20,8 +20,8 @@ assert.equal(B.blastCost({ signature: true }), 1);
 assert.equal(B.blastCost({ signature: true, free: "sculpt" }), 0, "a free source pays the signature blast");
 assert.equal(B.blastCost({ signature: true, disadvantage: true }), 2);
 assert.equal(B.blastCost({}), 0, "a plain blast is free");
-assert.equal(B.deepenDice("2d6+3"), "3d6+3", "The Pact Deepens: half as many dice again, rounded down");
-assert.equal(B.deepenDice("1d8"), "1d8");
+assert.equal(B.deepenDice, undefined, "The Pact Deepens is already in the Path gifts' formulas (15th step): nothing adds it again");
+assert.doesNotMatch(src("documents.mjs"), /deepenDice/);
 assert.equal(B.PATH_MARKS.infernal, "Hellfire");
 assert.ok(!B.SHAPES.Long.area && B.SHAPES.Lance.area.type === "line");
 // Its Marks are effects on the feature, one per Mark that puts a condition on.
@@ -69,7 +69,8 @@ assert.equal(S.servantGifts(chainLock(11, ["Honed Servant"]), { chain: false }).
 assert.match(S.servantGifts(chainLock(15), { chain: true })[0].system.description, /one of them each round/, "Two servants: one of your choice each round");
 assert.match(src("summons.mjs"), /Unbroken Chain[\s\S]{0,400}half its HP/);
 const O = await import("../arneyan/module/outofturn.mjs");
-assert.ok(O.PROMPTS.some(p => [p.item].flat().includes("Free invocations") && p.need === "livingShield"), "Living Shield's prompt");
+const ls = O.PROMPTS.find(p => [p.item].flat().includes("Free invocations") && p.need === "livingShield");
+assert.ok(ls && ls.label === "Living Shield" && ls.card, "Living Shield's prompt: its own name, and a card rather than the whole invocations list");
 
 // The Shaman's ancestor spirit.
 const caster = { name: "Oma", system: { bth: 3, abilities: { wis: { mod: 3 } }, saves: { fort: { value: 4 }, ref: { value: 2 }, will: { value: 6 } } } };
@@ -83,6 +84,9 @@ assert.equal(sp.items[0].system.damageType, "force");
 assert.equal(S.spiritData(caster, 9).items[0].system.damage, "2d8+3", "9th: 2d8");
 assert.equal(sp.system.saves.will, 6, "the Druid's saves");
 assert.match(src("documents.mjs"), /"Ancestor's Call"[\s\S]{0,200}openSummon/);
+assert.equal(S.recKey("spirit"), "spirit", "the spirit is a class companion: its own record, apart from spell summons");
+assert.equal(S.recKey("spell"), "summon");
+assert.equal(S.recKey("pact"), "summon");
 
 // Squads, Legion's Command, group attacks.
 const L = await import("../arneyan/module/legion.mjs");
@@ -90,6 +94,7 @@ const und = (name, hp = 5, bestiary = "") => ({ name: `${name} (Mort's undead)`,
 const sq = L.squadsOf({ id: "m" }, [und("Skeleton 1"), und("Zombie 2"), und("Skeleton 3", 0), und("Ghoul 1", 5, "G"), und("Ghoul 2", 5, "G")]);
 assert.deepEqual(sq.map(s => [s.label, s.members.length]), [["Skeletons and zombies", 2], ["Ghoul", 2]], "skeletons and zombies form one squad; the destroyed don't count");
 assert.equal(L.squadBonus(4), 3, "+1 for each other creature");
+assert.notEqual(L.squadKind(und("Zombie Ogre 1")), L.squadKind(und("Zombie 1")), "a kind is one stat block: a Zombie Ogre isn't a zombie's squad");
 assert.equal(L.squadBonus(1), 0);
 assert.deepEqual(L.groupHits([20, 1, 12, 9], 3, 14).map(r => r.hit), [true, false, true, false]);
 assert.equal(L.groupDamage("1d6+2", 3, 1), "(1d6+2) + (1d6+2) + (2d6+2)");
@@ -106,6 +111,6 @@ assert.equal(C.companionStats("raisedUndead", necro(5), { attributes: { hp: { ma
 assert.equal(C.auraItem(necro(6)).system.rules[0].key, "damage");
 assert.match(src("companions.mjs"), /name="count"/, "raise several at once");
 
-// Pack Hunter (Chain, 7th) and Pact Deepens, in the documents.
+// Pack Hunter (Chain, 7th), in the documents.
 assert.match(src("documents.mjs"), /Pack Hunter \(no Advantage cancels it\)/);
 console.log("books0219 ok");
