@@ -55,6 +55,8 @@ assert.deepEqual(P.bladePoison(venom.name, venom.system.description), { name: "B
 assert.deepEqual(P.bladePoison(deadly.name, deadly.system.description), { name: "Deadly Venom", dc: 15, damage: "3d6", half: true, poisoned: false });
 assert.equal(P.bladePoison("Potion of Poison", eq.find(i => i.name === "Potion of Poison").system.description), null, "drunk, not on a blade");
 assert.ok(P.coatsWeapon({ type: "equipment", ...venom }));
+const oil = eq.find(i => i.name === "Oil of Elemental Edge");
+assert.equal(P.bladePoison(oil.name, oil.system.description), null, "an oil that coats a weapon isn't a poison");
 const edge = { items: [{ type: "ability", name: "Poisoner's Edge" }] };
 assert.deepEqual(P.coatFor(edge, { name: "x" }, 100), { name: "x", hits: 3, edge: true, until: 160 }, "Poisoner's Edge: 3 hits, Disadvantage");
 assert.deepEqual(P.coatFor({ items: [] }, { name: "x" }, 0), { name: "x", hits: 1, edge: false, until: 60 }, "one hit or 1 minute");
@@ -118,7 +120,8 @@ const lb = feat("Land's Blessing").system;
 assert.equal(lb.optionChoice.options.length, 8);
 assert.equal(lb.activities.length, 8, "one use per country");
 for (const o of lb.optionChoice.options) assert.ok(lb.activities.some(a => a.name.startsWith(`${o.name}: `)), `${o.name}'s use follows its pick`);
-assert.ok(lb.activities.filter(a => a.kind === "save").every(a => a.formula === "@spellDC" && a.per === "encounter"));
+assert.ok(lb.activities.filter(a => a.kind === "save").every(a => a.formula === "@spellDC" && Number(a.cost) === 1));
+assert.deepEqual([lb.uses.max, lb.uses.per], [1, "encounter"], "one use an encounter, whichever country");
 assert.match(src("data/actor-models.mjs"), /spellDC: this\.spellDC \?\? 0/);
 assert.ok(feat("Hierophant").system.rules.some(r => r.key === "immune" && /condition:poisoned/.test(r.value)));
 
@@ -130,5 +133,21 @@ assert.equal(kf("Ironhide (Barbarian)", "Dragon-kin Resilience").rules.length, 0
 assert.match(src("documents.mjs"), /formula: ironhide \? "3\*@cl" : act\.formula/);
 // A kit feature's option pick comes with it when granted (Reinforced Frame, Dragon Line).
 assert.match(src("progression.mjs"), /optionChoice: \{ \.\.\.foundry\.utils\.deepClone\(f\.optionChoice\), value: \[\] \}/);
+
+/* Review fixes */
+assert.match(src("sheets.mjs"), /during: row\.querySelector\("\[data-r=during\]"\)/, "editing a rule keeps its gates");
+assert.match(fs.readFileSync(new URL("../arneyan/templates/item/rules-editor.hbs", import.meta.url), "utf8"), /data-r="armour"/);
+assert.equal(kf("War Barbarian (Barbarian)", "Armoured Fury").replaces, "Thick Hide");
+assert.equal(kf("Wall Guard (Fighter)", "Hold the Line").replaces, "Combat Reflexes");
+assert.equal(kf("Survivor (Monk)", "Hard to Kill").replaces, "Parrying Stance");
+const Mi = await import("../arneyan/module/migrate.mjs");
+const wb = { items: [
+  { type: "class", id: "c1", name: "Barbarian", system: { levels: 3 } },
+  { type: "kit", name: "War Barbarian (Barbarian)", system: { className: "Barbarian", features: [{ name: "Armoured Fury", level: 1, replaces: "Thick Hide" }, { name: "Great", level: 9, replaces: "Rage" }] } },
+  { type: "ability", name: "Thick Hide", flags: { arneyan: { grantedBy: "c1" } } },
+  { type: "ability", name: "Rage", flags: { arneyan: { grantedBy: "c1" } } }] };
+assert.deepEqual(Mi.kitReplacedNames(wb), ["Thick Hide"], "only what the kit replaces at its level");
+assert.match(src("riders.mjs"), /message\.updateSource\(\{ \[`flags\.\$\{SYS\}\.coat`\]: coat/, "the hit card keeps the coat");
+assert.match(src("chat.mjs"), /already used\./, "Signature Style checked again when clicked");
 
 console.log("books0221 ok");

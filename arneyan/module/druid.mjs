@@ -66,7 +66,8 @@ export function registerDruid() {
       if (!(game.users?.activeGM?.isSelf ?? game.user?.isGM) || !(Number(dt) > 0)) return;
       const { daylight } = await import("./realtime.mjs");
       if (!dawnsBetween(worldTime - dt, worldTime, daylight().dawn)) return;
-      for (const a of game.actors?.filter?.(x => x.type === "character" && feature(x, "Turn of Seasons")) ?? []) await chooseSeason(a);
+      // Player characters only (a GM's spare Druid isn't asked every dawn).
+      for (const a of game.actors?.filter?.(x => x.type === "character" && x.hasPlayerOwner && feature(x, "Turn of Seasons")) ?? []) await chooseSeason(a);
     } catch (err) { console.warn("Arneyan | Turn of Seasons", err); }
   });
   Hooks.on("renderChatMessageHTML", (message, html) => {

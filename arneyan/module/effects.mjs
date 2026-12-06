@@ -365,6 +365,7 @@ export function scopeText(rule) {
  * A rule with neither always counts. Pure; never throws.
  */
 export function ruleGateOpen(actor, r) {
+  if (!r?.during && !r?.armour) return true;
   try {
     const items = [...(actor?.items ?? [])];
     const during = String(r?.during ?? "").trim().toLowerCase();

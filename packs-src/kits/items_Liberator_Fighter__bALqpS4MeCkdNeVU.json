@@ -28,6 +28,7 @@
     "name": "Guardian's Reach",
     "level": 1,
     "description": "<p>Once per round, out of turn, when an ally you can see within <strong>30ft</strong> of you drops below half its HP, you can move up to half your speed towards it without provoking Attacks of Opportunity. If you end next to it, attacks against it have <strong>Disadvantage</strong> until the start of your next turn.</p><p>9th level: Guardian's Reach also triggers when an ally you can see within <strong>30ft</strong> of you is knocked <strong>Prone</strong>, and you may move your full speed.</p>",
+    "replaces": "Combat Reflexes",
     "uses": {
      "value": 0,
      "max": 0,

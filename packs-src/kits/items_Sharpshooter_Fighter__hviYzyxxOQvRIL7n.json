@@ -28,6 +28,7 @@
     "name": "Dead Reckoning",
     "level": 1,
     "description": "<p>Your bow and crossbow attacks ignore half cover (not three-quarters cover), and score a critical hit on a 19 or 20 against a target with no cover or an unaware one.</p><p>9th level: a creature you hit with Pinning Fire has <strong>Disadvantage</strong> on every attack roll it makes before the end of its next turn.</p>",
+    "replaces": "Combat Reflexes",
     "uses": {
      "value": 0,
      "max": 0,

@@ -78,7 +78,7 @@ export async function throwGrappled(actor, event) {
     content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(feature(actor, "Lift and Throw")?.img ?? "")}" alt=""> <span>Lift and Throw: ${esc(victim.name)} thrown</span></header>
       <p>In place of one of your blows: throw it into a space within 5ft${far ? " (or up to 10ft into another creature: both take the damage and fall Prone)" : ""}. The grapple ends, it takes your primary unarmed damage and falls Prone.</p></div>`
   });
-  await primaryUnarmed(actor, victim, "Lift and Throw: the thrown creature takes your primary unarmed damage and falls Prone.");
+  await primaryUnarmed(actor, victim);
   const { toggleCondition } = await import("./effects.mjs");
   const grip = victim.effects.filter(e => e.flags?.[SYS]?.grappledBy === actor.uuid);
   if (victim.isOwner) {
@@ -125,7 +125,7 @@ function openingBlow(message, html) {
     const btn = ev.currentTarget;
     if (btn.disabled) return;
     btn.disabled = true;
-    const done = await primaryUnarmed(actor, target, "Opening Blow (once per round).");
+    const done = await primaryUnarmed(actor, target);
     if (!done) { btn.disabled = false; return; }
     const stamp = stampOf(actor);
     if (stamp) { const u = usedThisRound(actor); u["opening-blow"] = (u["opening-blow"] ?? 0) + 1; await actor.setFlag(SYS, "riders", { stamp, used: u }).catch(() => null); }
@@ -154,7 +154,9 @@ export function hardToKillChange(actor, changed) {
 /** A Hermit (9th) who ends its turn where it started: the first attack against it before its next turn has Disadvantage. */
 export async function afterTurnEnd(combat, combatant, ended) {
   const actor = combatant?.actor;
-  if (!actor || !ended || Number(ended.moved) > 0) return;
+  if (!actor || !ended || Number(ended.moved) > 0 || combatant.defeated) return;
+  // A turn it couldn't act (Incapacitated, Stunned, Paralysed, Unconscious) isn't a turn spent standing its ground.
+  if ([...(actor.statuses ?? [])].some(s => ["incapacitated", "stunned", "paralysed", "unconscious", "petrified"].includes(s))) return;
   const mc = feature(actor, "Mountain Communion");
   if (!mc || levelIn(actor, "Monk") < 9) return;
   const idx = (mc.system?.applies ?? []).findIndex(e => e.name === "Mountain Communion");
@@ -187,7 +189,7 @@ export function registerMonk() {
       const target = await fromUuid(btn.dataset.targetUuid).catch(() => null);
       if (!actor?.isOwner) return ui.notifications.warn(`Only ${actor?.name ?? "its"} owner can roll it.`);
       btn.disabled = true;
-      try { await primaryUnarmed(actor, target, btn.dataset.note ?? ""); } finally { btn.disabled = false; }
+      try { await primaryUnarmed(actor, target); } finally { btn.disabled = false; }
     }));
   });
 }

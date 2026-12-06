@@ -3151,7 +3151,7 @@
     "kind": "note",
     "cost": 2,
     "target": "self",
-    "maxLevel": 19,
+    "maxLevel": 14,
     "text": "At the start of your turn, spend 2 ki to end one condition affecting you (stunned, paralysed, poisoned, frightened, charmed and the like), with no action needed, even while incapacitated."
    },
    {
@@ -4709,8 +4709,7 @@
     "kind": "save",
     "save": "ref",
     "formula": "@spellDC",
-    "cost": 0,
-    "per": "encounter",
+    "cost": 1,
     "target": "one",
     "effect": "Restrained by roots",
     "text": "Once per encounter, when you cast a spell of 1st level or higher: one creature within 60ft makes a Reflex save against your spell DC or is Restrained by roots until the end of its next turn."
@@ -4720,8 +4719,7 @@
     "kind": "save",
     "save": "fort",
     "formula": "@spellDC",
-    "cost": 0,
-    "per": "encounter",
+    "cost": 1,
     "target": "one",
     "effect": "Prone",
     "text": "Once per encounter, a creature your spell of 1st level or higher damages makes a Fortitude save against your spell DC or falls Prone."
@@ -4731,8 +4729,7 @@
     "kind": "save",
     "save": "fort",
     "formula": "@spellDC",
-    "cost": 0,
-    "per": "encounter",
+    "cost": 1,
     "target": "one",
     "effect": "Poisoned (Land's Blessing)",
     "text": "Once per encounter, a creature your spell of 1st level or higher damages makes a Fortitude save against your spell DC or is Poisoned until the end of its next turn."
@@ -4740,8 +4737,7 @@
    {
     "name": "Plains: Wind Step",
     "kind": "note",
-    "cost": 0,
-    "per": "encounter",
+    "cost": 1,
     "target": "self",
     "text": "Once per encounter, right after you cast a spell of 1st level or higher: move up to 30ft; this movement provokes no Attacks of Opportunity."
    },
@@ -4750,8 +4746,7 @@
     "kind": "save",
     "save": "fort",
     "formula": "@spellDC",
-    "cost": 0,
-    "per": "encounter",
+    "cost": 1,
     "target": "one",
     "effect": "Prone",
     "text": "Once per encounter, a creature your spell of 1st level or higher damages makes a Fortitude save against your spell DC or is pushed 15ft and knocked Prone."
@@ -4761,8 +4756,7 @@
     "kind": "save",
     "save": "ref",
     "formula": "@spellDC",
-    "cost": 0,
-    "per": "encounter",
+    "cost": 1,
     "target": "one",
     "effect": "Blinded by sand",
     "text": "Once per encounter, a creature your spell of 1st level or higher damages makes a Reflex save against your spell DC or is Blinded by sand until the end of its next turn."
@@ -4772,8 +4766,7 @@
     "kind": "save",
     "save": "fort",
     "formula": "@spellDC",
-    "cost": 0,
-    "per": "encounter",
+    "cost": 1,
     "target": "one",
     "effect": "Frozen (Land's Blessing)",
     "text": "Once per encounter, a creature your spell of 1st level or higher damages makes a Fortitude save against your spell DC or has its speed halved and can't act out of turn until the end of its next turn."
@@ -4781,14 +4774,17 @@
    {
     "name": "Underdark: Shadow Veil",
     "kind": "note",
-    "cost": 0,
-    "per": "encounter",
+    "cost": 1,
     "target": "self",
     "text": "Once per encounter, right after you cast a spell of 1st level or higher: Hide as part of the same action, even in plain sight, if you are in dim light or darkness."
    }
   ],
   "confidence": "high",
-  "why": "Land's Blessing (QoL Batch D): its option's once-an-encounter use, against your spell DC."
+  "why": "Land's Blessing (QoL Batch D): its option's once-an-encounter use, against your spell DC.",
+  "uses": {
+   "max": 1,
+   "per": "encounter"
+  }
  },
  "Thousand Hands|Monk": {
   "activities": [

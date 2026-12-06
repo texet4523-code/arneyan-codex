@@ -21,9 +21,11 @@ const has = (actor, name) => features(actor).some(i => i.name === name);
  */
 export function bladePoison(name, text) {
   const t = strip(text);
-  if (!/coats? one weapon/i.test(t)) return null;
+  // A poison, not an oil that also coats a weapon (Oil of Elemental Edge): it names poison and has a save or damage.
+  if (!/coats? one weapon/i.test(t) || !/poison/i.test(t)) return null;
   const dc = Number(t.match(/\bDC\s*(\d+)/i)?.[1]) || 0;
   const damage = t.match(/(\d+d\d+)\s*poison damage/i)?.[1] ?? "";
+  if (!dc && !damage) return null;
   return {
     name: String(name ?? "Poison"), dc, damage,
     half: /success,?\s*half damage/i.test(t),
@@ -97,13 +99,18 @@ export function poisonCardHtml(p, target = null) {
   return `<p>${esc(what || "The poison's effect")}.${cond}</p><div class="arn-card-buttons">${save}${dmg}</div>`;
 }
 
-/** Post the poison's card for a hit with this weapon and count the hit (the last one takes the coat off). */
-export async function poisonHit(actor, weapon, target) {
-  const p = poisonOn(weapon);
+/**
+ * Post the poison's card for a hit (`coat`: the poison as it was when the attack was made) and count the hit on the
+ * weapon, if the same coat is still there (the last one takes it off).
+ */
+export async function poisonHit(actor, weapon, target, coat = null) {
+  const now = poisonOn(weapon);
+  const p = coat ?? now;
   if (!p) { ui.notifications.warn(`${weapon?.name ?? "The weapon"} isn't coated any more.`); return false; }
-  const left = Number(p.hits) - 1;
-  if (weapon.isOwner) {
-    if (left > 0) await weapon.setFlag(SYS, "poison", { ...p, hits: left });
+  const same = now && now.name === p.name;
+  const left = same ? Number(now.hits) - 1 : 0;
+  if (same && weapon.isOwner) {
+    if (left > 0) await weapon.setFlag(SYS, "poison", { ...now, hits: left });
     else await weapon.unsetFlag(SYS, "poison");
   }
   const html = await foundry.applications.ux.TextEditor.implementation.enrichHTML(poisonCardHtml(p, target));

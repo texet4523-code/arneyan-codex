@@ -1302,7 +1302,10 @@ export class ArneyanItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       when: row.querySelector("[data-r=when]").value.trim(),
       label: "",
       // Not edited here, but kept: a rule for some weapons only stays so when another rule changes.
-      weapon: row.querySelector("[data-r=weapon]")?.value.trim() ?? ""
+      weapon: row.querySelector("[data-r=weapon]")?.value.trim() ?? "",
+      // The same for a rule's gates (0.10.156): only while a switch is on, or in some armour.
+      during: row.querySelector("[data-r=during]")?.value.trim() ?? "",
+      armour: row.querySelector("[data-r=armour]")?.value.trim() ?? ""
     }));
   }
 

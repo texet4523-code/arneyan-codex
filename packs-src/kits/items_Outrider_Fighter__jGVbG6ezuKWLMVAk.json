@@ -28,6 +28,7 @@
     "name": "Cavalry Strike",
     "level": 1,
     "description": "<p>While mounted, you can split your mount's movement before and after your attack, and you have Ride-By, as a Knight (see Horsemanship). Your mount has <strong>Advantage</strong> on saves against fear while you ride it.</p><p>9th level: when you hit a target no larger than your mount with a melee attack after your mount moved at least <strong>20ft</strong> this turn, the target makes a <strong>Fortitude save</strong> against your Class Save DC or is knocked <strong>Prone</strong>.</p>",
+    "replaces": "Combat Reflexes",
     "uses": {
      "value": 0,
      "max": 0,

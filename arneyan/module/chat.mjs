@@ -581,7 +581,11 @@ function onRender(message, html) {
     // A once-an-encounter Disadvantage (Signature Style) is spent by the button that uses it.
     if (btn.dataset.edgeFlag && btn.dataset.edgeActor) {
       const by = await fromUuid(btn.dataset.edgeActor).catch(() => null);
-      if (by?.isOwner) await (await import("./edges.mjs")).spendEdge(by, btn.dataset.edgeFlag);
+      const E = await import("./edges.mjs");
+      // Already used this encounter (another card, or a second click): not again.
+      if (by?.getFlag?.(SYS, btn.dataset.edgeFlag) === E.fightKey()) return ui.notifications.warn(`${btn.dataset.dis}: already used.`);
+      if (!by?.isOwner) return ui.notifications.warn(`Only ${by?.name ?? "its"} owner can use ${btn.dataset.dis}.`);
+      await E.spendEdge(by, btn.dataset.edgeFlag);
     }
     // data-dis: the creature that forced the save gives it Disadvantage (Poisoner's Edge, Marked for Death), naming why.
     await rollSavesFor(actors, { save: btn.dataset.save, dc, concentration, disrupted: !!btn.dataset.disrupted, source: btn.dataset.source ?? "", event: ev, dis: btn.dataset.dis ?? "" });

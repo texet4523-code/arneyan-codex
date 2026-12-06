@@ -28,6 +28,7 @@
     "name": "Armoured Fury",
     "level": 1,
     "description": "<p>You are trained in medium and heavy armour, and Primeval Instincts and the wilderness abilities work in medium armour. While you rage in medium or heavy armour, the first attack against you each round has <strong>Disadvantage</strong>.</p><p>9th level: while you rage in medium or heavy armour, you also have <strong>Advantage</strong> on saves and contests against being knocked <strong>Prone</strong> or pushed.</p>",
+    "replaces": "Thick Hide",
     "uses": {
      "value": 0,
      "max": 0,

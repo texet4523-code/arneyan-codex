@@ -45,7 +45,7 @@ export const GROUP_MANOEUVRE = {
  * per ("round" or "encounter"), times (a round), joins (keys it combines with on one hit), and what it does: act
  * (an item's activity), use (an item used as itself), contest, save, damage ({ formula, type, crit }), or note }.
  */
-export function ridersFor(actor, weapon, target, { melee = !weapon?.system?.ranged } = {}) {
+export function ridersFor(actor, weapon, target, { melee = !weapon?.system?.ranged, coat = null, lethalFree = false } = {}) {
   const out = [];
   if (actor?.type !== "character" || weapon?.type !== "weapon") return out;
   // Fighter: the group manoeuvre of your Weapon Specialisation group, with that group's weapons.
@@ -143,23 +143,25 @@ export function ridersFor(actor, weapon, target, { melee = !weapon?.system?.rang
   const sa = feature(actor, "Sneak Attack"), saa = actOf(sa, "Sneak Attack damage");
   // A Sneak Attack and the extra dice that go with it (one family: any of them can land on the same hit).
   const saJoins = key => SA_FAMILY.filter(k => k !== key);
-  if (saa) out.push({ key: "sneak-attack", label: "Sneak Attack dice", text: saa.text || "Sneak Attack's extra dice.", damage: { formula: saa.formula, type: saa.damageType || weapon.system.damageType || "", sure: !!feature(actor, "Cold Blood") }, item: sa, joins: saJoins("sneak-attack") });
+  // Cold Blood (15th): every Sneak Attack die ignores Resistance to physical damage (not immunity).
+  const cold = !!feature(actor, "Cold Blood");
+  if (saa) out.push({ key: "sneak-attack", label: "Sneak Attack dice", text: saa.text || "Sneak Attack's extra dice.", damage: { formula: saa.formula, type: saa.damageType || weapon.system.damageType || "", sure: cold }, item: sa, joins: saJoins("sneak-attack") });
   const fb = feature(actor, "First Blood"), fba = acts(fb)[0];
-  if (fba && target) out.push({ key: "first-blood", label: "First Blood die", text: fba.text || "First Blood: one extra Sneak Attack die against a creature that hasn't acted yet.", damage: { formula: fba.formula, type: fba.damageType || weapon.system.damageType || "" }, item: fb, joins: saJoins("first-blood") });
+  if (fba && target) out.push({ key: "first-blood", label: "First Blood die", text: fba.text || "First Blood: one extra Sneak Attack die against a creature that hasn't acted yet.", damage: { formula: fba.formula, type: fba.damageType || weapon.system.damageType || "", sure: cold }, item: fb, joins: saJoins("first-blood") });
   if (saa) {
     const al = levelIn(actor, "Assassin");
     // Finishing Blow (10th): against a creature at half its HP or less.
     const fin = feature(actor, "Finishing Blow");
     const hp = target?.system?.attributes?.hp;
     if (fin && hp && Number(hp.max) > 0 && Number(hp.value) <= Number(hp.max) / 2)
-      out.push({ key: "finishing-blow", label: "Finishing Blow die (1d6)", text: "Finishing Blow: a Sneak Attack against a creature at half its HP or less deals one extra Sneak Attack die.", damage: { formula: "1d6", type: weapon.system.damageType || "" }, item: fin, joins: saJoins("finishing-blow") });
+      out.push({ key: "finishing-blow", label: "Finishing Blow die (1d6)", text: "Finishing Blow: a Sneak Attack against a creature at half its HP or less deals one extra Sneak Attack die.", damage: { formula: "1d6", type: weapon.system.damageType || "", sure: cold }, item: fin, joins: saJoins("finishing-blow") });
     // Guild Crow, Sanctioned Strike (9th): the first Sneak Attack each encounter against a contract target (a Dossier).
     const sst = feature(actor, "Sanctioned Strike");
     if (sst && al >= 9 && target && markedBy(target, actor, "Dossier") && actor.getFlag?.(SYS, "sanctioned") !== fightKey())
-      out.push({ key: "sanctioned-strike", label: "Sanctioned Strike die (1d6)", text: "Sanctioned Strike: your first Sneak Attack each encounter against a contract target deals one extra Sneak Attack die.", damage: { formula: "1d6", type: weapon.system.damageType || "" }, item: sst, perFight: "sanctioned", joins: saJoins("sanctioned-strike") });
+      out.push({ key: "sanctioned-strike", label: "Sanctioned Strike die (1d6)", text: "Sanctioned Strike: your first Sneak Attack each encounter against a contract target deals one extra Sneak Attack die.", damage: { formula: "1d6", type: weapon.system.damageType || "", sure: cold }, item: sst, perFight: "sanctioned", joins: saJoins("sanctioned-strike") });
     // Veiled Operative, Clean Hands (9th): after a Hide that succeeded, the next Sneak Attack on a creature that can't see you.
     const ch = feature(actor, "Clean Hands");
-    if (ch && al >= 9) out.push({ key: "clean-hands", label: "Clean Hands die (1d6)", text: "Only if the Hide you made after a Sneak Attack succeeded, and this creature can't see you: one extra Sneak Attack die.", damage: { formula: "1d6", type: weapon.system.damageType || "" }, item: ch, joins: saJoins("clean-hands") });
+    if (ch && al >= 9) out.push({ key: "clean-hands", label: "Clean Hands die (1d6)", text: "Only if the Hide you made after a Sneak Attack succeeded, and this creature can't see you: one extra Sneak Attack die.", damage: { formula: "1d6", type: weapon.system.damageType || "", sure: cold }, item: ch, joins: saJoins("clean-hands") });
   }
   // Perfect Study (15th): study as part of an attack. Not a rider: it never takes the hit's rider.
   const ps = feature(actor, "Perfect Study"), study = actOf(feature(actor, "Study"), "Study");
@@ -173,11 +175,11 @@ export function ridersFor(actor, weapon, target, { melee = !weapon?.system?.rang
     const die = String(actor.ownDice?.(weapon) ?? weapon.system.damage ?? "").match(/d\d+/i)?.[0] ?? "d4";
     out.push({ key: "hard-to-kill", label: `Hard to Kill die (1${die})`, text: "Hard to Kill: your first unarmed hit since you dropped below half HP this encounter deals an extra unarmed damage die.", damage: { formula: `1${die}`, type: weapon.system.damageType || "bludgeoning" }, item: htk, free: true, clears: "hardToKill" });
   }
-  // Poison on the weapon (poisons.mjs), and Lethal Dose's first poisoned hit each encounter: not riders either.
-  const coat = poisonOn(weapon);
+  // Poison on the weapon when this attack was made (poisons.mjs; the card keeps it), and Lethal Dose's first poisoned
+  // hit each encounter: not riders either.
   if (coat) {
-    out.push({ key: "poison", label: `${coat.name} (${coat.hits} hit${Number(coat.hits) === 1 ? "" : "s"} left)`, text: `Poisoned weapon: ${coat.name}'s save${coat.damage ? `, ${coat.damage} poison damage` : ""}${coat.poisoned ? " and Poisoned" : ""}. Counts this hit.`, poison: true, free: true, times: 99 });
-    if (lethalDoseFree(actor)) out.push({ key: "lethal-dose", label: "Lethal Dose (+1d6 poison)", text: "The first hit each encounter with a poisoned weapon also deals +1d6 poison damage (a Fortitude save against your Class Save DC negates it).", lethal: true, free: true });
+    out.push({ key: "poison", label: `${coat.name}`, text: `Poisoned weapon: ${coat.name}'s save${coat.damage ? `, ${coat.damage} poison damage` : ""}${coat.poisoned ? " and Poisoned" : ""}. Counts this hit.`, poison: coat, free: true, times: 99 });
+    if (lethalFree && lethalDoseFree(actor)) out.push({ key: "lethal-dose", label: "Lethal Dose (+1d6 poison)", text: "The first hit each encounter with a poisoned weapon also deals +1d6 poison damage (a Fortitude save against your Class Save DC negates it).", lethal: true, free: true });
   }
   return out;
 }
@@ -288,7 +290,7 @@ async function useRider(message, actor, weapon, target, r, ev) {
     if (done) await r.spend._spendUses(1);
   } else if (r.act) { done = await r.item._useActivity(r.act, ev); if (Array.isArray(done)) done = done.length > 0; }
   else if (r.use) done = await r.use.use(ev);
-  else if (r.poison) done = await poisonHit(actor, weapon, target);
+  else if (r.poison) done = await poisonHit(actor, weapon, target, r.poison);
   else if (r.lethal) done = await lethalDose(actor, target);
   else if (r.contest) {
     // Counted once the contest's card is posted (a refusal, such as a size limit, posts none).
@@ -355,6 +357,17 @@ function favourForAllies(message, html, f, attacker, weapon, target) {
 }
 
 export function registerRiders() {
+  // An attack with a poisoned weapon: the card keeps the coat as it was (so its buttons don't change as the coat is used).
+  Hooks.on("preCreateChatMessage", (message) => {
+    try {
+      const f = message.flags?.[SYS];
+      if (f?.kind !== "attack" || !f.itemId) return;
+      const actor = f.actorUuid ? fromUuidSync(f.actorUuid) : ChatMessage.getSpeakerActor(message.speaker);
+      const weapon = actor?.items?.get?.(f.itemId);
+      const coat = weapon ? poisonOn(weapon) : null;
+      if (coat) message.updateSource({ [`flags.${SYS}.coat`]: coat, [`flags.${SYS}.lethalFree`]: lethalDoseFree(actor) });
+    } catch (err) { console.warn("Arneyan | poison on the card", err); }
+  });
   // An ally's hit: Knight's Favour from a Knight you play.
   Hooks.on("renderChatMessageHTML", (message, html) => {
     const f = message.flags?.[SYS];
@@ -382,7 +395,7 @@ export function registerRiders() {
     if (!weapon || !hit) return;
     let target = null;
     try { target = t?.uuid ? fromUuidSync(t.uuid) : null; } catch { target = null; }
-    const list = ridersFor(actor, weapon, target, { melee: f.melee !== undefined ? !!f.melee : !weapon.system.ranged });
+    const list = ridersFor(actor, weapon, target, { melee: f.melee !== undefined ? !!f.melee : !weapon.system.ranged, coat: f.coat ?? null, lethalFree: !!f.lethalFree });
     if (!list.length) return;
     const free = freeRiders(list, usedThisRound(actor), f.rider ?? null, f.ridersFree ?? []);
     const box = document.createElement("div");

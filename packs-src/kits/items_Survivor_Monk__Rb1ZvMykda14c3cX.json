@@ -28,6 +28,7 @@
     "name": "Hard to Kill",
     "level": 1,
     "description": "<p>The first time each encounter you drop below half HP, your next unarmed hit deals an extra unarmed damage die.</p><p>9th level, Pit-Forged Fury: when you use your action to attack, your primary unarmed attack can target up to 2 creatures within <strong>5ft</strong> (one roll against each).</p>",
+    "replaces": "Parrying Stance",
     "uses": {
      "value": 0,
      "max": 0,

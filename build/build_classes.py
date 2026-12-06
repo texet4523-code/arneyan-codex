@@ -417,6 +417,20 @@ def build(icon_for_class):
             for kf in kfeats:
                 if kf.get("name") in own_names and not kf.get("replaces"):
                     kf["replaces"] = kf["name"]
+            # A kit's Reshapes line that names the swap ("Armoured Fury takes Thick Hide's place", "Hold the Line
+            # replaces Combat Reflexes"): that kit feature replaces that class feature (QoL Batch D review).
+            names = {kf.get("name") for kf in kfeats}
+            for kf in kfeats:
+                if kf.get("name") != "Reshapes":
+                    continue
+                text = re.sub(r"<[^>]+>", "", kf.get("description", ""))
+                for m in re.finditer(r"([A-Z][\w' ]*?) (?:takes ([A-Z][\w' ]*?)'s place|replaces ([A-Z][\w' ]*?))(?=[.,;]|$)", text):
+                    new, old = m.group(1).strip(), (m.group(2) or m.group(3)).strip()
+                    new = next((n for n in names if n and new.endswith(n)), None)
+                    if new and old in own_names:
+                        for x in kfeats:
+                            if x.get("name") == new and not x.get("replaces"):
+                                x["replaces"] = old
         for i, (kname, kb, kfeats) in enumerate(kits):
             # A kit that casts with another attribute (HB 0.10.110, the Glamourwright's Showman's Casting: "You use
             # Charisma in place of Intelligence for everything Intelligence does in this class").

@@ -35,7 +35,7 @@ export const PROMPTS = [
   { item: "Parrying Stance", act: "Parrying Stance", on: "hit", who: "self", melee: true, text: "Add your Wisdom modifier to your AC against this attack (unarmed and unarmoured)." },
   // Ascendant Dragon, Dragon's Reflex: a natural roll that beats any attack roll.
   { item: "Dragon's Reflex", act: "Dragon's Reflex (Parrying Stance)", on: "hit", who: "self", melee: true, text: "Dragon's Reflex: with Parrying Stance, roll a d20; on a natural 18 or higher (17 from 9th) the attack misses." },
-  { item: "Dragon's Reflex", on: "hit", who: "self", need: "deflect", text: "Dragon's Reflex: your Deflect succeeds on a natural 15 or higher (13 from 9th), whatever the attack roll." },
+  { item: "Dragon's Reflex", label: "Dragon's Reflex (Deflect)", card: true, on: "hit", who: "self", need: "deflect", text: "Dragon's Reflex: your Deflect succeeds on a natural 15 or higher (13 from 9th), whatever the attack roll." },
   { item: "Bone Shield", on: "hit", who: "self", need: "undeadNear", text: "One of your undead within 5ft takes the hit instead." },
   // Living Shield (an invocation; free for the Pact of the Chain): once a round, your servant within 5ft takes the hit.
   { item: ["Eldritch Invocations", "Free invocations"], label: "Living Shield", card: true, on: "hit", who: "self", need: "livingShield", text: "Living Shield (once a round): your servant within 5ft takes the hit instead." },

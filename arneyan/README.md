@@ -29,7 +29,9 @@ Poisons, the Assassin, Monk kits, the Druid's seasons and the Barbarian's rage: 
   - **Iron Sinews:** your hits count as magic, deal +1 (+2) damage, and from 15th ignore physical Resistance.
   - **Combat Sense:** attack cards no longer suggest flanking against you.
   - **Drake's Fury** and **Cheap Shot** are riders in place of Brutal and Terrifying. **Break the Line** adds its step to Brutal. Ironhide's **Dragon Line** is a pick, and its Primeval Will gives three times your level.
-- **Fixes:** a kit feature with a pick (the Armourer's Reinforced Frame) now arrives with its pick when granted (found in T181).
+- **Kit swaps as the books say:** a kit whose Reshapes line swaps a class feature now replaces it: the War Barbarian's Armoured Fury replaces Thick Hide, the Survivor's Hard to Kill replaces Parrying Stance, and the Wall Guard, Liberator, Sharpshooter and Outrider features replace Combat Reflexes. New characters get the swap. For existing characters, the world update lists the features to delete.
+- **Rule editing:** editing a rule on an item keeps its "while raging" or armour condition.
+- **Fixes:** a kit feature with a pick (the Armourer's Reinforced Frame) now arrives with its pick when granted (found in T181). Body of Iron's 15th-level version replaces the plain one, rather than both showing.
 
 ## What's new in 0.10.155
 

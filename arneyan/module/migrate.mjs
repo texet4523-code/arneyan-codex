@@ -787,6 +787,28 @@ export function spellFieldsFill(item, src) {
 }
 
 export const CLASS_REWORK = "0.10.148";   // HB v0.10.110: Illusionist and Wizard slot tables (15th to 18th), the Illusionist's always-prepared spells, the Glamourwright's Charisma. Before: 0.10.147, HB v0.10.108: the Chain's Unbroken Chain (9th) and Two servants (15th) swap places. Before: 0.10.146, Deadly Shot at 5th; 0.10.143, the Swashbuckler and Archer rebuilt, the Chain's Arrival kit entries
+/** 0.10.156: a kit's Reshapes line that swaps a class feature ("Armoured Fury takes Thick Hide's place") now replaces it. */
+export const KIT_REPLACES = "0.10.156";
+
+/**
+ * The class features a character still has that one of its kits now replaces (QoL Batch D review): names, for the
+ * world update's card (the GM deletes them; nothing is taken away by itself). A kit's feature counts from its level.
+ */
+export function kitReplacedNames(actor) {
+  const items = [...(actor?.items ?? [])];
+  const out = new Set();
+  for (const kit of items.filter(i => i.type === "kit")) {
+    const kc = String(kit.system?.className ?? "").toLowerCase();
+    const cls = items.find(i => i.type === "class" && kc && i.name.toLowerCase().startsWith(kc));
+    if (!cls) continue;
+    const lvl = Number(cls.system?.levels) || 0;
+    for (const f of kit.system?.features ?? []) {
+      if (!f?.replaces || f.replaces === f.name || (Number(f.level) || 1) > lvl) continue;
+      if (items.some(i => i.type === "ability" && i.name === f.replaces && i.flags?.[SYS]?.grantedBy === cls.id)) out.add(f.replaces);
+    }
+  }
+  return [...out];
+}
 
 /** The Shifter's lineage rework (books v0.10.37, K39), and the rules it replaces that the system set before. */
 export const SHIFT_REWORK = "0.10.79";
@@ -1599,6 +1621,15 @@ export async function runMigration({ force = false, legacy = null } = {}) {
         spells: (actor, cls) => P.syncGrantedSpells(actor, cls, opts) },
       notes, { kitBefore, kitNamesBefore, worldItems: only ? [] : (game.items?.contents ?? []), classOf: P.classForKit });
   }
+  // 0.10.156: class features a kit now replaces, listed for the GM (after the refresh brought the kits' features up to date).
+  if (due && newerThan(KIT_REPLACES, from) && !newerThan(KIT_REPLACES, version)) {
+    try {
+      for (const actor of game.actors.filter(a => a.type === "character" && (!only || only.actors.has(a.id)))) {
+        const names = kitReplacedNames(actor);
+        if (names.length) (notes.kitReplaced ??= {})[actor.name] = names;
+      }
+    } catch (err) { console.warn("Arneyan | kit replaces step", err); }
+  }
   // 0.10.81 (books v0.10.40, K47): Legendary Resistance leaves the game; the Bestiary's line comes off solos in the world.
   if (due && newerThan(SOLO_REWORK, from) && !newerThan(SOLO_REWORK, version)) {
     // World monsters, then unlinked tokens on scenes (a token whose copy changed keeps its own items). game.scenes is
@@ -1822,6 +1853,7 @@ export async function runMigration({ force = false, legacy = null } = {}) {
   const auto = Object.entries(notes.automatic);
   const scored = [...new Map(notes.scored.map(x => [x.id, x.name])).values()];
   const classAdded = Object.entries(notes.classAdded), classGone = Object.entries(notes.classGone), classLater = Object.entries(notes.classLater ?? {});
+  const kitReplaced = Object.entries(notes.kitReplaced ?? {});
   const thief = notes.thief ?? [];
   const phased = [...new Set(notes.phase ?? [])];
   const kkSolo = [...new Set(notes.kkSolo ?? [])];
@@ -1829,7 +1861,7 @@ export async function runMigration({ force = false, legacy = null } = {}) {
   const vision = [...new Set(notes.vision ?? [])];
   const ancestry = [...new Set(notes.ancestry ?? [])];
   const sight = [...new Set(notes.sight ?? [])], gone = [...new Set(notes.gone ?? [])], levels = [...new Set(notes.levels ?? [])];
-  if (ancestry.length || vision.length || levels.length || sight.length || gone.length || overCap.length || res.items || res.world || notes.kept.length || left || notes.failed.length || scored.length || classAdded.length || classGone.length || classLater.length || thief.length || phased.length || kkSolo.length) {
+  if (ancestry.length || vision.length || levels.length || sight.length || gone.length || overCap.length || res.items || res.world || notes.kept.length || left || notes.failed.length || scored.length || classAdded.length || classGone.length || classLater.length || kitReplaced.length || thief.length || phased.length || kkSolo.length) {
     const gms = game.users.filter(u => u.isGM).map(u => u.id);
     const extra = res.world ? ` and ${res.world} in the Items directory` : "";
     const keptList = notes.kept.slice(0, 40).map(k => `<li>${esc(k.label)} (${esc(k.fields.join(", "))})</li>`).join("") + (notes.kept.length > 40 ? `<li>and ${notes.kept.length - 40} more</li>` : "");
@@ -1853,6 +1885,7 @@ export async function runMigration({ force = false, legacy = null } = {}) {
       + (gone.length ? `<p><strong>No longer in the books</strong> (cut, or folded into another, by a Handbook or Monsters &amp; Treasure update). Left where they are: delete them, or keep them as your own rules.</p><ul>${gone.slice(0, 40).map(g => `<li>${esc(g)}</li>`).join("")}${gone.length > 40 ? `<li>and ${gone.length - 40} more</li>` : ""}</ul>` : "")
       + (overCap.length ? `<p><strong>Above 20th level</strong> (the Handbook's cap since v0.10.86): ${esc(nameList(overCap))}. Their sheets are left as they are; level them down to 20th, or keep them as they are.</p>` : "")
       + (classGone.length ? `<p><strong>No longer in the books</strong> (cut, or folded into another feature, by a Handbook change since this world last updated its classes). Delete them, or they count twice:</p><ul>${classGone.slice(0, 40).map(([who, names]) => `<li><strong>${esc(who)}:</strong> ${esc(nameList([...new Set(names)]))}</li>`).join("")}</ul>` : "")
+      + (kitReplaced.length ? `<p><strong>Replaced by a kit's feature</strong> (the kit's Reshapes line: Armoured Fury takes Thick Hide's place, Hold the Line replaces Combat Reflexes). Delete them, or they count twice:</p><ul>${kitReplaced.slice(0, 40).map(([who, names]) => `<li><strong>${esc(who)}:</strong> ${esc(nameList(names))}</li>`).join("")}</ul>` : "")
       + (auto.length ? `<p><strong>Now automatic</strong> (if you added a bonus by hand for any of these, take it off, or it counts twice):</p><ul>${autoList}</ul>` : "")
       + (notes.kept.length ? `<p><strong>Your edits kept</strong> on ${notes.kept.length} item${notes.kept.length === 1 ? "" : "s"} (the compendium changed these too):</p><ul>${keptList}</ul><button type="button" class="arn-migrate-force"><i class="fa-solid fa-arrows-rotate"></i> Update these anyway</button>` : "")
       + (left ? `<p>${left} older item${left === 1 ? "" : "s"} left as ${left === 1 ? "it was" : "they were"}; you'll be asked again after the next update.</p>` : "")

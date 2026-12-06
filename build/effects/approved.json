@@ -10193,7 +10193,7 @@
     "value": "Cold Blood: your Sneak Attack dice ignore resistance to physical damage (not immunity)."
    }
   ],
-  "summary": "A reminder on damage cards. Updated for books v0.10.58 (R-B59 to R-B64).",
+  "summary": "Your Sneak Attack dice (and the extra dice that go with them) ignore Resistance to physical damage when their card is applied (not immunity). QoL Batch D.",
   "manual": "Your Studied target has Disadvantage on its first save against you each encounter, other than a Death Attack save (HB v0.10.70).",
   "confidence": "high",
   "from": "Assassin"
@@ -11976,7 +11976,7 @@
     "value": "15:1"
    }
   ],
-  "summary": "Your weapon attacks count as magic (non-magical Resistances don't stop them); +1 damage from 7th, +2 from 15th; from 15th they ignore Resistance to slashing, piercing and bludgeoning (the damage card says so). QoL Batch D.",
+  "summary": "Your weapon attacks count as magic (non-magical Resistances don't stop them); +1 damage from 7th, +2 from 15th; from 15th Resistance to slashing, piercing and bludgeoning doesn't reduce their damage when it's applied. QoL Batch D.",
   "confidence": "high",
   "manual": ""
  },
