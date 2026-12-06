@@ -763,6 +763,7 @@ const { rangeOf, feetBetween, spellRange } = await import("../arneyan/module/qol
 assert.deepEqual(rangeOf({ system: { traits: "", range: "" } }), { reach: 5, normal: 0, long: 0 });
 assert.deepEqual(rangeOf({ system: { traits: "Reach, Heavy", range: "" } }).reach, 10);
 assert.deepEqual(rangeOf({ system: { ranged: true, range: "60–200 ft" } }), { reach: 0, normal: 60, long: 200 });
+assert.deepEqual(rangeOf({ system: { ranged: true, range: "80–300ft" } }), { reach: 0, normal: 80, long: 300 });
 assert.deepEqual(rangeOf({ system: { traits: "Thrown", range: "20 ft" } }), { reach: 5, normal: 20, long: 40 });
 const scene = { grid: { size: 100, distance: 5 } };
 assert.equal(feetBetween({ x: 0, y: 0, width: 1, height: 1, parent: scene }, { x: 300, y: 100, width: 1, height: 1, parent: scene }), 15);

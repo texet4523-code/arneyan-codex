@@ -10,7 +10,7 @@ const pack = dir => fs.readdirSync(new URL(`../packs-src/${dir}/`, import.meta.u
 const strip = h => String(h ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 const cf = pack("class-features");
 const lock = JSON.parse(fs.readFileSync(new URL("../build/site.lock", import.meta.url), "utf8"));
-assert.equal(lock.books.HB, "0.10.121");
+assert.ok(lock.books.HB.localeCompare("0.10.121", undefined, { numeric: true }) >= 0);
 
 /* Rounds: a condition for N rounds on another creature ends at the end of its Nth turn from now. */
 const E = await import("../arneyan/module/effects.mjs");

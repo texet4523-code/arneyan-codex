@@ -768,7 +768,7 @@ export async function startContest(actor, kind, event = null, { target: given = 
   // Pit Fighter, Opening Blow (9th): a creature its Monk grapples has Disadvantage on checks to escape.
   if (kind === "escape" && target.items?.some?.(i => ["ability", "feat"].includes(i.type) && i.name === "Opening Blow")
     && (Number(target.items.find(i => i.type === "class" && /^monk/i.test(i.name))?.system?.levels) || 0) >= 9) extraAdv.push({ values: [-1], adv: [], dis: [`${target.name}'s Opening Blow`] });
-  if (kind === "dirty") notes.push("A creature only falls for your Dirty Trick once per fight.");
+  if (kind === "dirty") notes.push("A creature only falls for your Dirty Trick once per encounter.");
   // A feature that lets Dexterity do it (Dirty Fighting: rule "contest.dex.disarm").
   const att = !cfg.att.includes("dex") && (Number(actor.system?.mods?.sum?.(`contest.dex.${kind}`)) || 0) > 0 ? [...cfg.att, "dex"] : cfg.att;
   const ab = bestChoice(actor, att, kind);

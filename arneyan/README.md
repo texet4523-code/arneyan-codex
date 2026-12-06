@@ -1,6 +1,14 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.158 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.159 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.159
+
+The Player's Handbook 0.10.122: the Codex reworded to the house style. Wording only; nothing plays differently.
+
+- **Actions:** Break Free, Called Shot, Delay, Dirty Trick, Fighting Defensively, Shield Blow and Taunt carry the new wording. Dirty Trick and Taunt now say once per encounter, and the Dirty Trick card says the same.
+- **Firearms:** the Musket, Rifle and Long Rifle list their ranges as written in the Catalogue (40–80ft); attacks still read the normal and long range from them.
+- **Rule books:** Book I (Core Rules) and Book V (the Catalogue) follow the books.
 
 ## What's new in 0.10.158
 

@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/action-shield-bash.svg",
  "system": {
-  "description": "<p>While you carry a shield, make one melee attack with <strong>Disadvantage</strong> (<strong>Advantage</strong> never cancels it); it replaces all your attacks this round and deals no damage. On a hit, the target makes a <strong>Fortitude save</strong> or is <strong>Stunned</strong> for <strong>1 round</strong>.</p><p class=\"arn-note\"><strong>Combat Manoeuvres, Manoeuvre:</strong> replaces one attack.</p><p>The save DC is 10 + half your level (minimum 1) + your Strength modifier. A creature that saves against your Shield Blow is immune to it for the rest of the fight.</p><p class=\"arn-note\">Switch it on from the Actions tab while it applies; the sheet adds the <strong>Advantage</strong> or <strong>Disadvantage</strong>.</p>",
+  "description": "<p>While you carry a shield, make one melee attack with <strong>Disadvantage</strong>, which <strong>Advantage</strong> never cancels; it replaces all your attacks this round and deals no damage. On a hit, the target makes a <strong>Fortitude save</strong> or is <strong>Stunned</strong> for <strong>1 round</strong>.</p><p class=\"arn-note\"><strong>Combat Manoeuvres, Manoeuvre:</strong> replaces one attack.</p><p>The save DC is 10 + half your level (minimum 1) + your Strength modifier. A creature that saves against your Shield Blow is immune to it for the rest of the fight.</p><p class=\"arn-note\">Switch it on from the Actions tab while it applies; the sheet adds the <strong>Advantage</strong> or <strong>Disadvantage</strong>.</p>",
   "source": {
    "book": "phb",
    "page": 0
