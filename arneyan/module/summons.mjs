@@ -861,10 +861,17 @@ async function vanishOnce(tokenDoc) {
     const parts = rec.parts.map(p => ({ ...p, tokenIds: (p.tokenIds ?? []).filter(id => id !== tokenDoc.id) }));
     const gone = parts.filter(p => !p.tokenIds.length), kept = parts.filter(p => p.tokenIds.length);
     next = kept.length === 1 ? { ...rec, name: kept[0].name, tier: kept[0].tier, tokenIds: kept[0].tokenIds, actorIds: kept[0].actorIds, endsAt: kept[0].endsAt, expires: kept[0].expires, parts: null } : { ...next, parts };
-    if (gone.length) setTimeout(() => gone.flatMap(p => p.actorIds ?? []).forEach(id => { const a = game.actors.get(id); if (a && !game.scenes.some(sc => sc.tokens.some(t => t.actorId === id))) a.delete({ arneyanForce: true }).catch(() => null); }), 500);
+    next.goneActors = gone.flatMap(p => p.actorIds ?? []);
   }
+  const goneActors = next.goneActors ?? [];
+  delete next.goneActors;
   await caster.setFlag(SYS, key, next);
   await tokenDoc.delete().catch(() => null);
+  // Two servants: the departed servant's actor goes once its last token has.
+  for (const id of goneActors) {
+    const a = game.actors.get(id);
+    if (a && !game.scenes.some(sc => sc.tokens.some(t => t.actorId === id))) await a.delete({ arneyanForce: true }).catch(() => null);
+  }
 }
 
 async function onSocket(msg, senderId) {
