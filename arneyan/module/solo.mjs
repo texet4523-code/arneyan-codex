@@ -22,6 +22,7 @@
 import { ARNEYAN } from "./config.mjs";
 import { unset } from "./compat.mjs";
 import { statusesOf } from "./effects.mjs";
+import { stampRunOut } from "./fight.mjs";
 import { combatFor, isCombatantOf } from "./fight.mjs";
 
 const SYS = "arneyan";
@@ -80,7 +81,7 @@ export function controlOn(actor, { combat = null, form = false } = {}) {
     const v = Number(e.flags?.[SYS]?.value) || 0;
     if (v === 1) return true;
     const x = e.flags?.[SYS]?.expires;
-    return !!(now && x && x.combat === combat.id && (now.round > x.round || (now.round === x.round && now.turn >= x.turn)));
+    return !!(now && x && stampRunOut(combat, x));
   };
   const has = id => fx.some(e => (e.statuses?.has?.(id) || e.statuses?.includes?.(id)) && !ending(e));
   const st = statusesOf(actor);

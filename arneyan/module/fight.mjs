@@ -72,3 +72,33 @@ export async function confirmRestInFight(actors) {
   });
   return go === "rest";
 }
+
+/* -------------------------------------------- */
+/*  Durations in rounds (the Codex's Rounds line, HB 0.10.119)                                                        */
+/* -------------------------------------------- */
+
+/**
+ * The turn an effect's `expires` stamp counts to: the combatant it names (`cid`: the affected creature's own turn,
+ * found where it stands now, so a summon added mid-round doesn't shift it), else the stored place in the order.
+ */
+export function expiryIndex(combat, x) {
+  if (x?.cid) {
+    const i = Array.from(combat?.turns ?? []).findIndex(c => c.id === x.cid);
+    if (i >= 0) return i;
+  }
+  return Number(x?.turn) || 0;
+}
+
+/** Has this stamp run out at the encounter's current turn? `after`: at the end of that turn; else at its start. */
+export function stampRunOut(combat, x) {
+  if (!combat || !x || x.combat !== combat.id) return false;
+  const round = Number(combat.round) || 0, turn = Number(combat.turn) || 0, at = expiryIndex(combat, x);
+  return round > x.round || (round === x.round && (x.after ? turn > at : turn >= at));
+}
+
+/** Rounds left on a stamp, as the badge and the sheet show them (an `after` one still to come this round counts it). */
+export function roundsLeftOf(combat, x) {
+  if (!combat || !x) return 0;
+  const base = x.round - (Number(combat.round) || 0);
+  return Math.max(0, x.after && (Number(combat.turn) || 0) <= expiryIndex(combat, x) ? base + 1 : base);
+}

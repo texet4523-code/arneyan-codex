@@ -15,7 +15,7 @@ import { ammoFor, toggleLight, toggleMode, writeScroll, luckForDeed, castFromIte
 import { bestiarySource, refreshFromBestiary } from "./refresh.mjs";
 import { compendiumSourceOf } from "./migrate.mjs";
 import { combatSheetContext, combatSheetActions, isLight } from "./combat.mjs";
-import { combatById } from "./fight.mjs";
+import { combatById, roundsLeftOf } from "./fight.mjs";
 import { itemFacts, bindItemWindows, itemToChat, hiddenFromPlayer } from "./expand.mjs";
 import { tidyDescription } from "./text.mjs";
 import { isTouchAttack, TOUCH_THEN_SAVE } from "./touch.mjs";
@@ -431,7 +431,7 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
     const effects = actor.effects.contents.filter(e => !hasStatuses(e) || e.flags?.[SYS]?.rules?.length || e.flags?.[SYS]?.concentration).map(e => {
       const f = e.flags?.[SYS] ?? {};
       const fx = f.expires ? combatById(f.expires.combat) : null;
-      const rounds = fx ? Math.max(0, f.expires.round - fx.round) : null;
+      const rounds = fx ? roundsLeftOf(fx, f.expires) : null;
       return {
         id: e.id, name: e.name, img: e.img, disabled: e.disabled, concentration: !!f.concentration,
         source: f.sourceName ?? "", summary: (f.rules ?? []).map(r => `${r.key} ${r.value}${r.when ? ` (${r.when})` : ""}`).join(", "),

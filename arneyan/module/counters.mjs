@@ -13,7 +13,7 @@
  * Left-click a condition on the token HUD or the effects panel: +1. Right-click: −1, and it goes at 0.
  */
 import { ARNEYAN } from "./config.mjs";
-import { combatById } from "./fight.mjs";
+import { combatById, roundsLeftOf } from "./fight.mjs";
 
 const SYS = "arneyan";
 /** A damaging poison's start-of-turn damage (Codex Conditions, books v0.10.25: flat, no longer rising). */
@@ -51,7 +51,7 @@ function roundsLeft(effect) {
   // The encounter the duration was stamped in, whichever one this client's tracker shows.
   const combat = combatById(x?.combat);
   if (!x || !combat) return 0;
-  return Math.max(0, x.round - combat.round);
+  return roundsLeftOf(combat, x);
 }
 
 /** What to show on the icon: the number, else a spell duration's rounds left. */

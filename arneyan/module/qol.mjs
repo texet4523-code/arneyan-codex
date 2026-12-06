@@ -9,6 +9,7 @@
 import { turnDamageFor } from "./counters.mjs";
 import { regenFor, regenStep } from "./regen.mjs";
 import { unset } from "./compat.mjs";
+import { expiryIndex } from "./fight.mjs";
 const SYS = "arneyan";
 const isGM = () => !!game.users?.activeGM?.isSelf;
 
@@ -276,7 +277,7 @@ export async function turnReminder(combat, c = combat.combatant) {
     if (!x || x.combat !== combat.id) continue;
     const left = x.round - combat.round;
     // A condition to the end of this creature's turn (Codex, Rounds): it ends as this turn ends.
-    if (x.after && x.round === combat.round && x.turn === (combat.turn ?? 0)) lines.push(`${e.name} ends at the end of this turn.`);
+    if (x.after && x.round === combat.round && expiryIndex(combat, x) === (combat.turn ?? 0)) lines.push(`${e.name} ends at the end of this turn.`);
     else if (!x.after && left === 1) lines.push(`${e.name} ends at the start of its next turn.`);
   }
   // A solo's regeneration and ongoing damage come at the start of its first turn only (M&T v0.10.41).

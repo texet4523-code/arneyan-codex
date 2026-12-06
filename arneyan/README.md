@@ -6,8 +6,12 @@ Version 0.10.158 · Foundry v13 and v14 · **Playtest release**
 
 The Player's Handbook 0.10.119 to 0.10.121.
 
-- **Rounds (Codex):** a condition that lasts 1 round now lasts until the end of the affected creature's next turn (N rounds: the end of its Nth turn). This applies when another creature puts the condition on it; the turn card says when it ends. Something you make for N rounds still lasts until the start of your Nth turn after.
-- **Swashbuckler:** Duel's Rhythm's reworded lines, and Cut Off now triggers on any attack roll, weapon or spell.
+- **Rounds (Codex):** a condition (or a Warlock's Mark) that lasts 1 round now lasts until the end of the affected creature's next turn (N rounds: the end of its Nth turn).
+  - The turn card says when it ends, and the count follows the creature even if summons join the order.
+  - A solo counts its next turn after now.
+  - Entries that say otherwise keep their own timing: Stinking Cloud's retching ends at the start of the creature's next turn, and Withering and Beacon at the end of yours.
+  - Something you make for N rounds, and "until your next turn" effects on yourself, still last until the start of your Nth turn after.
+- **Swashbuckler:** Duel's Rhythm's reworded lines, and Cut Off now triggers on any attack roll, weapon or spell (its button and prompt say so).
 - **Warlock:**
   - The Eye of Bolothamogg fires as it appears and on your next two turns.
   - Sculpted Space spares creatures in any Shape that covers an area.

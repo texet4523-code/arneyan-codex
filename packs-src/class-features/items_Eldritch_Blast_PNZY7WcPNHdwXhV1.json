@@ -92,7 +92,8 @@
       "when": "its next save against one of the Warlock's spells (not one that kills outright)",
       "label": ""
      }
-    ]
+    ],
+    "ends": "mine"
    },
    {
     "name": "Mark: Venom",
@@ -192,7 +193,8 @@
       "when": "",
       "label": ""
      }
-    ]
+    ],
+    "ends": "mine"
    },
    {
     "name": "Mark: Mirror",

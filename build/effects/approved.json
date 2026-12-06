@@ -7829,7 +7829,8 @@
     "statuses": [
      "incapacitated"
     ],
-    "rules": []
+    "rules": [],
+    "ends": "start"
    }
   ],
   "summary": "Incapacitated until the start of its next turn on a failed Fortitude save.",
@@ -11008,7 +11009,8 @@
       "value": -1,
       "when": "its next save against one of the Warlock's spells (not one that kills outright)"
      }
-    ]
+    ],
+    "ends": "mine"
    },
    {
     "name": "Mark: Venom",
@@ -11092,7 +11094,8 @@
       "key": "note.save",
       "value": "Beacon: it can't benefit from being Invisible or hidden."
      }
-    ]
+    ],
+    "ends": "mine"
    },
    {
     "name": "Mark: Mirror",

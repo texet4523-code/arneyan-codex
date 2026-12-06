@@ -58,6 +58,8 @@ function plainRules(v) {
   if ("key" in out && "value" in out && out.weapon === "") delete out.weapon;
   // The same for the rule gates added in 0.10.156 (`during`, `armour`): blank reads as no field.
   if ("key" in out && "value" in out) for (const k of ["during", "armour"]) if (out[k] === "") delete out[k];
+  // And an applies entry's `ends` (0.10.158).
+  if ("target" in out && "statuses" in out && out.ends === "") delete out.ends;
   return out;
 }
 /**

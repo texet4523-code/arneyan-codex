@@ -40,7 +40,9 @@ export function effectFields() {
       statuses: new ArrayField(new StringField({ required: true, blank: false })),
       rules: new ArrayField(ruleField()),
       /** What ends it early on the creature that has it: "attack", "cast" or both ("attack, cast"; Invisibility). */
-      endsOn: str()
+      endsOn: str(),
+      /** How its rounds count down, where the entry says other than the Codex (effects.mjs roundsRule): "start", "mine". */
+      ends: str()
     })),
     /** Auras this grants (see module/auras.mjs): radius, who, rules for those inside, what happens at their turn. */
     auras: new ArrayField(new ObjectField()),

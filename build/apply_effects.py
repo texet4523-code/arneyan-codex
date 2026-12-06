@@ -29,6 +29,8 @@ def applies(a):
         "rules": [rule(r) for r in a.get("rules", [])],
         # What ends it early ("attack, cast": Invisibility); left out when nothing does.
         **({"endsOn": str(a["endsOn"])} if a.get("endsOn") else {}),
+        # How its rounds count down where it says other than the Codex's Rounds line ("start", "mine").
+        **({"ends": str(a["ends"])} if a.get("ends") else {}),
     }
 
 

@@ -27,7 +27,7 @@ export const PROMPTS = [
   { item: "Flourish Manoeuvres", act: "Parry", on: "hit", who: "self", melee: true, text: "Parry: a Parry roll (d20 + BtH + Dexterity + your weapon's magic bonus) against the attack roll; meet or beat it and the attack misses." },
   { item: "Flourish Manoeuvres", act: "Riposte", on: "miss", who: "self", melee: true, need: "inReach", text: "Riposte: one melee attack against it." },
   { item: "Flourish Manoeuvres", act: "Acrobatic Escape", on: "hit", who: "self", text: "Acrobatic Escape: halve this attack's damage, then move up to 10ft without provoking." },
-  { item: "Flourish Manoeuvres", act: "Cut Off", on: "attack", who: "ally", need: "bravado", text: "Cut Off: it failed its save against your Bravado and attacked an ally within your reach: one melee attack against it." },
+  { item: "Flourish Manoeuvres", act: "Cut Off", on: "attack", who: "ally", need: "bravado", text: "Cut Off: it failed its save against your Bravado this round or last and made an attack roll (weapon or spell) against an ally within your reach: one melee attack against it." },
   { item: "Uncanny Dodge", act: "Uncanny Dodge", on: "hit", who: "self", text: "Halve the damage (an attacker you can see)." },
   // Swashbuckler: Perfect Parry (15th) and The Last Word (20th, once per encounter).
   { item: "Perfect Parry", label: "Perfect Parry", card: true, on: "hit", who: "self", melee: true, text: "Perfect Parry: if your Parry roll is a natural 16 or higher, it succeeds whatever the attack roll was, and you also Riposte, at no cost." },
