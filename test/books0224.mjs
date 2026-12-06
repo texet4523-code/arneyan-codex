@@ -30,4 +30,7 @@ assert.match(combat, /Dirty Trick once per encounter\./);
 assert.doesNotMatch(combat, /Dirty Trick (once per|this) fight/);
 const config = fs.readFileSync(new URL("../arneyan/module/config.mjs", import.meta.url), "utf8");
 assert.match(config, /You can use the Cleave manoeuvre with this weapon/);
+/* No general immunity (Codex): Stun Attack's note no longer says a saving creature is immune. */
+const appr = fs.readFileSync(new URL("../build/effects/approved.json", import.meta.url), "utf8");
+assert.doesNotMatch(appr, /general rule for non-damaging effects/);
 console.log("books0224 ok");
