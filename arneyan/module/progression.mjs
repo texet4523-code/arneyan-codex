@@ -6,6 +6,7 @@ import { ARNEYAN } from "./config.mjs";
 import { startingWealth } from "./starting.mjs";
 import { scoresWindowFor, abilityScores } from "./chargen.mjs";
 import { pickFromList, stepTitle } from "./picker.mjs";
+import { PACT_DATA } from "./pact-data.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 const FLAG = "arneyan";
@@ -761,6 +762,23 @@ const reEsc = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /** Classes that take a Path and a Kit (books v0.10.56): two steps at 1st level. */
 const PATH_AND_KIT = new Set(["Ranger"]);
 
+/**
+ * A Warlock's kit list split in two (Book III, Core Chassis: "a Path, a patron within it (your kit) and a Pact"):
+ * `patrons` grouped under their Path (PACT_DATA), and `pacts`. The Pact of the Blade only for the class
+ * "Warlock (Pact of the Blade)", and only it there. { } for any other class. Pure, for tests.
+ */
+export function warlockKits(base, className, kits = []) {
+  if (base !== "Warlock") return {};
+  const isPact = e => /^Pact of the /i.test(e.name);
+  const blade = /pact of the blade/i.test(String(className));
+  const pathOf = name => Object.values(PACT_DATA).find(p => (p.kits ?? []).includes(name))?.label ?? "Other patrons";
+  const order = Object.values(PACT_DATA).map(p => p.label);
+  const patrons = kits.filter(e => !isPact(e)).map(e => ({ ...e, group: pathOf(e.name) }))
+    .sort((x, y) => (order.indexOf(x.group) + 1 || 99) - (order.indexOf(y.group) + 1 || 99) || x.name.localeCompare(y.name));
+  const pacts = kits.filter(isPact).filter(e => blade === /blade/i.test(e.name)).map(e => ({ ...e, group: "Pacts" }));
+  return { patrons, pacts, blade };
+}
+
 /** The lists for the 1st-level steps, as picker entries. */
 async function firstLevelLists(actor, cls) {
   const base = cls.name.replace(/\s*\(.*\)$/, "");
@@ -781,8 +799,12 @@ async function firstLevelLists(actor, cls) {
   const skills = (await packOptions("skills", e => !ownedSkills.has(e.name)))
     .sort((x, y) => order(x.system?.ability) - order(y.system?.ability) || x.name.localeCompare(y.name))
     .map(e => ({ value: e.uuid, uuid: e.uuid, name: e.name, img: e.img, group: ARNEYAN.abilities[e.system?.ability] ?? "Other" }));
+  // The Knack can be any skill, one already on the sheet included (a Rogue's Thief Skills, one added by hand).
+  const allSkills = (await packOptions("skills", () => true))
+    .sort((x, y) => order(x.system?.ability) - order(y.system?.ability) || x.name.localeCompare(y.name))
+    .map(e => ({ value: e.uuid, uuid: e.uuid, name: e.name, img: e.img, group: ARNEYAN.abilities[e.system?.ability] ?? "Other" }));
   const ancestries = actor.items.some(i => i.type === "ancestry") ? [] : await ancestryEntries();
-  return { base, kits, feats, skills, ancestries };
+  return { base, kits, feats, skills, allSkills, ancestries };
 }
 
 /**
@@ -816,14 +838,20 @@ async function setUpFirstLevel(actor, cls) {
   try { await scoresWindowFor(actor); } catch { /* closed either way */ }
   const lists = await firstLevelLists(actor, cls);
   const { base, feats, skills, ancestries } = lists;
+  const allSkills = lists.allSkills ?? skills;
   // Paths (books v0.10.56): a Ranger takes a Path and a Kit, each its own step; a Knight's list is all Paths and a
   // Spellblade's has the Battle Caster Path among its Kits, one step either way.
   const paths = PATH_AND_KIT.has(base) ? lists.kits.filter(e => e.group === "Path") : [];
-  const kits = paths.length ? lists.kits.filter(e => e.group !== "Path") : lists.kits;
-  const kitWord = kits.length && kits.every(e => e.group === "Path") ? "Path" : kits.some(e => e.group === "Path") ? "Kit or Path" : "Kit";
+  let kits = paths.length ? lists.kits.filter(e => e.group !== "Path") : lists.kits;
+  // A Warlock takes a patron (its kit, under its Path) and a Pact, each its own step (Book III, Core Chassis, Path &
+  // Kit). The Pact of the Blade goes with the class "Warlock (Pact of the Blade)" (its Hit Die, BtH and training).
+  const split = warlockKits(base, cls.name, kits);
+  kits = split.patrons ?? kits;
+  const pacts = split.pacts ?? [];
+  const kitWord = split.patrons ? "Patron" : kits.length && kits.every(e => e.group === "Path") ? "Path" : kits.some(e => e.group === "Path") ? "Kit or Path" : "Kit";
   // The ancestry's extra Feat and Knack are steps too; known once the ancestry is (step 1, or already on the sheet).
   let extras = ancestryExtras(actor);
-  const stepList = () => [ancestries.length && "ancestry", paths.length && "path", kits.length && "kit", feats.length && "feat", extras.bonusFeat && feats.length && "bonusFeat",
+  const stepList = () => [ancestries.length && "ancestry", paths.length && "path", kits.length && "kit", pacts.length && "pact", feats.length && "feat", extras.bonusFeat && feats.length && "bonusFeat",
     skills.length && "skills", extras.knack && skills.length && "knack", "finish"].filter(Boolean);
   let steps = stepList();
   const stepOf = key => (steps.length > 1 ? `Step ${steps.indexOf(key) + 1} of ${steps.length}` : "");
@@ -847,11 +875,12 @@ async function setUpFirstLevel(actor, cls) {
   if (stop === "close") return null;
 
   // Chosen so far: added at the end (Apply or Skip), nothing if a window is closed.
-  const chosen = { path: "", kit: "", feat: "", bonusFeat: "", skills: [], knack: "" };
-  const nameOf = new Map([...paths, ...kits, ...feats, ...skills].map(e => [e.value, e.name]));
+  const chosen = { path: "", kit: "", pact: "", feat: "", bonusFeat: "", skills: [], knack: "" };
+  const nameOf = new Map([...paths, ...kits, ...pacts, ...feats, ...allSkills].map(e => [e.value, e.name]));
   const finish = async luck => {
     if (chosen.path) await addFromUuid(actor, chosen.path);
     if (chosen.kit) await addFromUuid(actor, chosen.kit);
+    if (chosen.pact) await addFromUuid(actor, chosen.pact);
     if (chosen.feat) await addFromUuid(actor, chosen.feat, { levelTaken: 1 });
     if (chosen.bonusFeat && chosen.bonusFeat !== chosen.feat) await addFromUuid(actor, chosen.bonusFeat, { levelTaken: 1 });
     // One at a time, so each skill goes through the slot check.
@@ -899,9 +928,15 @@ async function setUpFirstLevel(actor, cls) {
       intro: intro(`<p>Choose your Path: its 1st-level features go on the sheet, and it grows at 5th and 10th. Your Kit comes next. Click one to read it.</p>`)
     }), set: v => { chosen.path = v; } },
     kits.length && { key: "kit", ask: () => pickFromList({
-      title: `${actor.name}: ${base} ${kitWord}`, step: stepOf("kit"), entries: kits, takeLabel: `Take ${kitWord === "Path" ? "Path" : "Kit"}`, skipLabel: "Skip",
-      intro: intro(`<p>Choose your ${kitWord}: its 1st-level features go on the sheet. Click one to read it.</p>`)
+      title: `${actor.name}: ${base} ${kitWord}`, step: stepOf("kit"), entries: kits, takeLabel: `Take ${kitWord === "Path" ? "Path" : kitWord === "Patron" ? "Patron" : "Kit"}`, skipLabel: "Skip",
+      intro: intro(kitWord === "Patron"
+        ? `<p>Choose your patron (your kit), listed under its Path: the Path gives your passive, spells, servants and gifts, the patron an out-of-combat boon. Your Pact comes next. Click one to read it.</p>`
+        : `<p>Choose your ${kitWord}: its 1st-level features go on the sheet. Click one to read it.</p>`)
     }), set: v => { chosen.kit = v; } },
+    pacts.length && { key: "pact", ask: () => pickFromList({
+      title: `${actor.name}: ${base} Pact`, step: stepOf("pact"), entries: pacts, takeLabel: "Take Pact", skipLabel: "Skip",
+      intro: intro(`<p>Choose your Pact: your way of fighting (its frame, core feature and two invocations).${split.blade ? "" : " The Pact of the Blade comes with the class <strong>Warlock (Pact of the Blade)</strong> (its Hit Die, BtH and training): to take it, use that class instead."} Click one to read it.</p>`)
+    }), set: v => { chosen.pact = v; } },
     feats.length && { key: "feat", ask: () => pickFromList({
       title: `${actor.name}: 1st-level Feat`, step: stepOf("feat"), entries: feats, takeLabel: "Take Feat", skipLabel: "Skip",
       intro: intro(`<p>Choose your 1st-level Feat. Open to you: ${[...featPaths(actor)].map(esc).join(", ")}. Click one to read it.</p>`)
@@ -917,12 +952,12 @@ async function setUpFirstLevel(actor, cls) {
     }), set: v => { chosen.skills = Array.isArray(v) ? v : [v]; } },
     extras.knack && skills.length && { key: "knack", ask: () => {
       const k = extras.knack;
-      const fits = skills.filter(e => k.abilities.some(a => e.group === ARNEYAN.abilities[a]) || k.names?.includes(e.name));
+      const fits = allSkills.filter(e => k.abilities.some(a => e.group === ARNEYAN.abilities[a]) || k.names?.includes(e.name));
       const narrowed = k.abilities.length || k.names?.length;
       const which = k.what ? `one ${esc(k.what)} skill` : "one skill";
       return pickFromList({
-        title: `${actor.name}: Knack`, step: stepOf("knack"), entries: narrowed && fits.length ? fits : skills, takeLabel: "Take Knack", skipLabel: "Skip",
-        intro: intro(`<p>Your ancestry lets you choose ${which}: you have Advantage on checks with it. It isn't a Proficiency tier and isn't one of your 3 starting skills. It can be one of the skills you just chose.${k.what && !narrowed ? " The GM checks it counts as the kind your ancestry names." : ""}</p>`)
+        title: `${actor.name}: Knack`, step: stepOf("knack"), entries: narrowed && fits.length ? fits : allSkills, takeLabel: "Take Knack", skipLabel: "Skip",
+        intro: intro(`<p>Your ancestry lets you choose ${which}: you have Advantage on checks with it. It isn't a Proficiency tier and isn't one of your 3 starting skills. It can be one of the skills you just chose, or one already on your sheet.${k.what && !narrowed ? " The GM checks it counts as the kind your ancestry names." : ""}</p>`)
       });
     }, set: v => { chosen.knack = v; } }
   ].filter(Boolean);
@@ -935,7 +970,8 @@ async function setUpFirstLevel(actor, cls) {
 
   // Last step: what was chosen, and the Starting Luck roll.
   const lines = [chosen.path && `<li><strong>Path:</strong> ${esc(nameOf.get(chosen.path) ?? "")}</li>`,
-    chosen.kit && `<li><strong>${kitWord === "Path" ? "Path" : "Kit"}:</strong> ${esc(nameOf.get(chosen.kit) ?? "")}</li>`,
+    chosen.kit && `<li><strong>${kitWord === "Path" ? "Path" : kitWord === "Patron" ? "Patron" : "Kit"}:</strong> ${esc(nameOf.get(chosen.kit) ?? "")}</li>`,
+    chosen.pact && `<li><strong>Pact:</strong> ${esc(nameOf.get(chosen.pact) ?? "")}</li>`,
     chosen.feat && `<li><strong>Feat:</strong> ${esc(nameOf.get(chosen.feat) ?? "")}</li>`,
     chosen.bonusFeat && `<li><strong>Ancestry Feat:</strong> ${esc(nameOf.get(chosen.bonusFeat) ?? "")}</li>`,
     chosen.skills.length && `<li><strong>Skills:</strong> ${chosen.skills.map(s => esc(nameOf.get(s) ?? "")).join(", ")}</li>`,

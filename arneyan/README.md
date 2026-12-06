@@ -1,6 +1,13 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.163 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.164 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.164
+
+Character creation fixes (Kieran's playtest, 6 Dec).
+
+- **Warlock:** creation now asks for a **patron** (your kit, listed under its Path: Infernal, Abyss, Fey or Great Old One) and then a **Pact**, as the book says, instead of one kit for either. The Pact of the Blade goes with the class *Warlock (Pact of the Blade)*, which carries its Hit Die, BtH and training; the plain *Warlock* class offers the Chain and the Sculptor.
+- **Knack (Half-Elf, Human, Dwarf and others):** the skill your ancestry gives Advantage on can now be any skill, including one already on your sheet (a Rogue's Thief Skills, or one of the three you just chose).
 
 ## What's new in 0.10.163
 
