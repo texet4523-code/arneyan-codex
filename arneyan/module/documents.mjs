@@ -1140,9 +1140,22 @@ export class ArneyanActor extends Actor {
       await relentless.update({ "system.uses.value": Math.max(0, (Number(relentless.system.uses.value) || 0) - 1) });
       lines.push("Relentless Endurance: drops to 1 HP instead");
     }
+    // The Gunslinger's Grit (once a day): reduced to 0 HP or below, it stays at 1 HP (the Freelance kit's Stubborn: it
+    // recovers 1d6 HP instead, 2d6 from 9th). Not optional in the book, so it happens by itself while a use is left.
+    const grit = !relentless && this.type === "character" && value <= 0 && before > 0 && !subdual
+      ? this.items.find(i => i.type === "ability" && i.name === "Grit" && (Number(i.system.uses?.value) || 0) > 0) : null;
+    if (grit) {
+      const stubborn = this.items.some(i => i.type === "ability" && i.name === "Stubborn");
+      const gl = Number(this.items.find(i => i.type === "class" && /^gunslinger/i.test(i.name))?.system?.levels) || 0;
+      let back = 1;
+      if (stubborn) { try { back = Math.max(1, (await new Roll(gl >= 9 ? "2d6" : "1d6").evaluate()).total); } catch { back = 1; } }
+      value = back;
+      await grit.update({ "system.uses.value": Math.max(0, (Number(grit.system.uses.value) || 0) - 1) });
+      lines.push(stubborn ? `Grit (Stubborn): recovers to ${back} HP instead` : "Grit: stays at 1 HP instead");
+    }
     // The Armourer's Great Work, The Walking Fortress (20th): once per encounter, dropping to 0 HP, the suit keeps you
     // standing at 1 HP (not optional: it happens by itself).
-    const fortressFight = !relentless && this.type === "character" && value <= 0 && before > 0 && !subdual
+    const fortressFight = !relentless && !grit && this.type === "character" && value <= 0 && before > 0 && !subdual
       && this.items.some(i => i.type === "kit" && /^armourer/i.test(i.name)) && this.items.some(i => i.type === "ability" && i.name === "Great Work")
       && (Number(this.items.find(i => i.type === "class" && /^artificer/i.test(i.name))?.system?.levels) || 0) >= 20 ? (game.combat?.started ? game.combat.id : "none") : null;
     if (fortressFight && this.getFlag(SYS, "fortressIn") !== fortressFight) {

@@ -21,7 +21,17 @@
   "dc": null,
   "damage": "",
   "level": 7,
-  "className": "Swashbuckler"
+  "className": "Swashbuckler",
+  "rules": [
+   {
+    "key": "note.attack",
+    "value": "Balestra: on this turn your speed is {1:10ft, 15:20ft} more, and no creature you attacked this turn can make an Attack of Opportunity against you.",
+    "when": "",
+    "label": ""
+   }
+  ],
+  "toggle": false,
+  "active": false
  },
  "effects": [],
  "folder": "izulQ2PeBRinttAY",

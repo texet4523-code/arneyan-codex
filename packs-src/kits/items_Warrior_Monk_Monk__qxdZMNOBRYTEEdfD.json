@@ -33,7 +33,17 @@
      "max": 0,
      "per": ""
     },
-    "save": ""
+    "save": "",
+    "rules": [
+     {
+      "key": "note.attack",
+      "value": "Spear Discipline: Stun Attack and Deflect work with a spear, staff or polearm you wield, as if unarmed.",
+      "when": "",
+      "label": ""
+     }
+    ],
+    "toggle": false,
+    "active": false
    },
    {
     "name": "Armoured Discipline",

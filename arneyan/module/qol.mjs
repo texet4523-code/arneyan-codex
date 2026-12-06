@@ -230,6 +230,9 @@ function reachRing(token) {
  */
 export const TURN_START = [
   { item: "Shield of the Wall", apply: "Ward", text: "Ward: target an ally within 30ft that hasn't moved since the start of its last turn; the first attack against it before your next turn has Disadvantage." },
+  // The Rogue's movement tricks (QoL Batch E): a line only.
+  { item: "Cunning Step", text: "Cunning Step: once this round, you may move away from a creature in melee reach without provoking." },
+  { item: "Fleet Shadow", text: "Fleet Shadow: once this round, you may Hide as part of your movement if you end it unseen (behind full cover or in heavy obscurement); running doesn't hinder Hide or Move Silently." },
   // The Monk's Body of Iron (9th): only while a condition it can end is on the Monk.
   { item: "Ki: Body of Iron", act: "Body of Iron", when: a => [...(a.statuses ?? [])].some(id => BODY_OF_IRON.has(id)), text: "Body of Iron: spend 2 ki to end one condition on you (no action, even while incapacitated)." },
   { item: "Ki: Body of Iron", act: "Body of Iron Made Whole", when: a => [...(a.statuses ?? [])].some(id => BODY_OF_IRON.has(id)), text: "Body of Iron (15th): spend 2 ki to end every condition on you and heal 4d8 HP." }
@@ -350,7 +353,29 @@ export function combatClass(Base) {
   };
 }
 
+/**
+ * The Witch's Patron's Change (7th) gives a natural weapon: claws, 1d6, lethal (unless the Patron says otherwise; the
+ * player can rename it). The weapon to add, or null when the creature has no Patron's Change or already has it. Pure.
+ */
+export function patronClaws(actor) {
+  const items = [...(actor?.items ?? [])];
+  const pc = items.find(i => i.type === "ability" && i.name === "Patron's Change");
+  if (!pc || items.some(i => i.type === "weapon" && i.flags?.[SYS]?.patronChange)) return null;
+  return {
+    name: "Claws (Patron's Change)", type: "weapon", img: "systems/arneyan/assets/icons/action-fist.svg",
+    system: { damage: "1d6", damageType: "slashing", ability: "str", ranged: false, traits: "", equipped: true, slots: 0,
+      description: "<p>Your Patron's Physical Change gives you a natural weapon: claws unless your Patron says otherwise (rename it to match), 1d6, lethal.</p>" },
+    flags: { [SYS]: { patronChange: true, grantedBy: pc.id } }
+  };
+}
+
 export function registerQol() {
+  // Patron's Change: its natural weapon arrives with it.
+  Hooks.on("createItem", (item, options, userId) => {
+    if (userId !== game.user.id || item.type !== "ability" || item.name !== "Patron's Change" || !item.actor) return;
+    const w = patronClaws(item.actor);
+    if (w) item.actor.createEmbeddedDocuments("Item", [w]).catch(err => console.warn("Arneyan | Patron's Change", err));
+  });
   game.settings.register(SYS, "floatingNumbers", {
     name: "Floating damage and healing numbers", hint: "Applying damage or healing pops the number over the token (red for damage, green for healing).",
     scope: "world", config: true, type: Boolean, default: true

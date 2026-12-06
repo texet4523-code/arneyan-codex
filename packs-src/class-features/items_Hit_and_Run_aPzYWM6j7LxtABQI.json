@@ -21,7 +21,17 @@
   "dc": null,
   "damage": "",
   "level": 2,
-  "className": "Rogue"
+  "className": "Rogue",
+  "rules": [
+   {
+    "key": "note.attack",
+    "value": "Hit and Run: on this turn your speed is {1:10ft, 15:20ft} more, and once this round you may move through one enemy's space without provoking.",
+    "when": "",
+    "label": ""
+   }
+  ],
+  "toggle": false,
+  "active": false
  },
  "effects": [],
  "folder": "mpjthAeSZRrS7A4C",

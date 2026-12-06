@@ -29,6 +29,11 @@ export const PROMPTS = [
   { item: "Flourish Manoeuvres", act: "Acrobatic Escape", on: "hit", who: "self", text: "Acrobatic Escape: halve this attack's damage, then move up to 10ft without provoking." },
   { item: "Flourish Manoeuvres", act: "Cut Off", on: "attack", who: "ally", need: "bravado", text: "Cut Off: it failed its save against your Bravado and attacked an ally within your reach: one melee attack against it." },
   { item: "Uncanny Dodge", act: "Uncanny Dodge", on: "hit", who: "self", text: "Halve the damage (an attacker you can see)." },
+  // Swashbuckler: Perfect Parry (15th) and The Last Word (20th, once per encounter).
+  { item: "Perfect Parry", label: "Perfect Parry", card: true, on: "hit", who: "self", melee: true, text: "Perfect Parry: if your Parry roll is a natural 16 or higher, it succeeds whatever the attack roll was, and you also Riposte, at no cost." },
+  { item: "The Last Word", on: "hit", who: "self", text: "The Last Word (once per encounter): this hit misses instead, no roll and no Flourish Manoeuvre. A melee attack: Riposte it if you have a Flourish Manoeuvre left this round (a critical hit if it hits)." },
+  // Zindel of Mournas's Granted Power (once a day): take an ally's hit (a Paladin's reduced by its Charisma modifier).
+  { item: "Granted Power (Zindel of Mournas)", on: "hit", who: "ally", range: 30, text: "Once a day: you take this hit's damage instead (a Paladin takes it reduced by its Charisma modifier)." },
   { item: "Glamour", act: "Misdirect", on: "hit", who: "self", need: "glamour", text: "Misdirect (1 Glamour): it makes a Will save; on a failure the hit lands on a double and misses." },
   { item: "Glamour", act: "Misdirect", on: "hit", who: "ally", range: 30, level: ["Illusionist", 5], need: "glamour", text: "Misdirect (1 Glamour, an ally within 30ft): it makes a Will save; on a failure the hit lands on a double and misses." },
   { item: "Deflect (Dexterity)", act: "Deflect", on: "hit", who: "self", need: "deflect", text: "Deflect: a Dexterity check against the attack roll; on a success it does no damage." },

@@ -230,7 +230,19 @@
     "rules": [
      {
       "key": "note.attack",
-      "value": "Exhorted: once each round, reroll one attack roll or save.",
+      "value": "Exhorted: once each round, reroll one attack roll or save (keep the new roll).",
+      "when": "",
+      "label": ""
+     },
+     {
+      "key": "note.save",
+      "value": "Exhorted: once each round, reroll one attack roll or save (keep the new roll).",
+      "when": "",
+      "label": ""
+     },
+     {
+      "key": "hp.temp",
+      "value": "2*@target.level",
       "when": "",
       "label": ""
      }

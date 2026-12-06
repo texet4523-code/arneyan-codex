@@ -44,7 +44,29 @@
      "max": 0,
      "per": ""
     },
-    "save": ""
+    "save": "",
+    "rules": [
+     {
+      "key": "adv.skill",
+      "value": "1",
+      "when": "Hide in natural terrain",
+      "label": ""
+     },
+     {
+      "key": "adv.init",
+      "value": "1",
+      "when": "in natural terrain",
+      "label": ""
+     },
+     {
+      "key": "adv.check",
+      "value": "1",
+      "when": "finding paths through old forest and dealing with druids",
+      "label": ""
+     }
+    ],
+    "toggle": false,
+    "active": false
    },
    {
     "name": "Warden's Lore",

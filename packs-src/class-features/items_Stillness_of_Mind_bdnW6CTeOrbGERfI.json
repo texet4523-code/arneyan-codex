@@ -21,7 +21,17 @@
   "dc": null,
   "damage": "",
   "level": 17,
-  "className": "Monk"
+  "className": "Monk",
+  "rules": [
+   {
+    "key": "adv.skill",
+    "value": "1",
+    "when": "Insight against lies",
+    "label": ""
+   }
+  ],
+  "toggle": false,
+  "active": false
  },
  "effects": [],
  "folder": "F4ugkKNsZhwE5mHp",

@@ -788,7 +788,7 @@ export function spellFieldsFill(item, src) {
 
 export const CLASS_REWORK = "0.10.148";   // HB v0.10.110: Illusionist and Wizard slot tables (15th to 18th), the Illusionist's always-prepared spells, the Glamourwright's Charisma. Before: 0.10.147, HB v0.10.108: the Chain's Unbroken Chain (9th) and Two servants (15th) swap places. Before: 0.10.146, Deadly Shot at 5th; 0.10.143, the Swashbuckler and Archer rebuilt, the Chain's Arrival kit entries
 /** 0.10.156: a kit's Reshapes line that swaps a class feature ("Armoured Fury takes Thick Hide's place") now replaces it. */
-export const KIT_REPLACES = "0.10.156";
+export const KIT_REPLACES = "0.10.157";   // 0.10.156: kit swaps listed; 0.10.157: Patron's Change claws added too (runs once more for both)
 
 /**
  * The class features a character still has that one of its kits now replaces (QoL Batch D review): names, for the
@@ -1627,6 +1627,9 @@ export async function runMigration({ force = false, legacy = null } = {}) {
       for (const actor of game.actors.filter(a => a.type === "character" && (!only || only.actors.has(a.id)))) {
         const names = kitReplacedNames(actor);
         if (names.length) (notes.kitReplaced ??= {})[actor.name] = names;
+        // A Witch with Patron's Change from before: its natural weapon (QoL Batch E).
+        const claws = (await import("./qol.mjs")).patronClaws(actor);
+        if (claws) await actor.createEmbeddedDocuments("Item", [claws], { arneyanMigration: true }).catch(err => console.warn(`Arneyan | ${actor.name}`, err));
       }
     } catch (err) { console.warn("Arneyan | kit replaces step", err); }
   }

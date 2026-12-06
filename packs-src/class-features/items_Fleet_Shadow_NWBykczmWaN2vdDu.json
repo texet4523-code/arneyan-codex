@@ -21,7 +21,17 @@
   "dc": null,
   "damage": "",
   "level": 10,
-  "className": "Rogue"
+  "className": "Rogue",
+  "rules": [
+   {
+    "key": "adv.skill",
+    "value": "15:1",
+    "when": "Hide and Move Silently, at any speed (Unseen Stride)",
+    "label": ""
+   }
+  ],
+  "toggle": false,
+  "active": false
  },
  "effects": [],
  "folder": "mpjthAeSZRrS7A4C",

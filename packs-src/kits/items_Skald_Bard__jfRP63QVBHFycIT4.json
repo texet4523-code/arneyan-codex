@@ -33,7 +33,41 @@
      "max": 0,
      "per": ""
     },
-    "save": ""
+    "save": "",
+    "applies": [
+     {
+      "name": "Exalted (War Poem)",
+      "target": "target",
+      "rounds": "encounter",
+      "statuses": [],
+      "rules": [
+       {
+        "key": "adv.check",
+        "value": "1",
+        "when": "",
+        "label": ""
+       },
+       {
+        "key": "adv.save",
+        "value": "1",
+        "when": "",
+        "label": ""
+       },
+       {
+        "key": "damage.reroll",
+        "value": "9:1",
+        "when": "",
+        "label": ""
+       },
+       {
+        "key": "note.damage",
+        "value": "{1:War Poem: once per round, reroll 1s on one weapon hit's damage dice., 9:}",
+        "when": "",
+        "label": ""
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Oral Historian",

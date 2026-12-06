@@ -42,6 +42,14 @@ BY_NAME = {
                   {"key": "adv.resist.grapple", "value": "1", "label": "Expert in Arms"},
                   {"key": "adv.resist.trip", "value": "1", "label": "Expert in Arms"},
                   {"key": "adv.resist.disarm", "value": "1", "label": "Expert in Arms"}]}],
+    # Court Mage, Watchful (QoL Batch E): allies within 10ft have Advantage on checks to avoid surprise.
+    ("kit-features", "Watchful"): [{
+        "key": "watchful", "name": "Watchful", "radius": 10, "who": "allies", "includeSelf": False,
+        "rules": [{"key": "adv.surprise", "value": "1", "label": "Watchful"}]}],
+    # Fey Warden, Fey Warding (9th): allies within 10ft share its Advantage on saves against charm and fey magic.
+    ("kit-features", "Fey Warding"): [{
+        "key": "fey-warding", "name": "Fey Warding", "minLevel": 9, "radius": 10, "who": "allies", "includeSelf": False,
+        "rules": [{"key": "adv.save", "value": "1", "when": "vs charm, enchantment and fey magic", "label": "Fey Warding"}]}],
     ("class-features", "Divine Monolith"): [{
         "key": "monolith", "name": "Divine Monolith", "radius": [[1, 10], [22, 20]], "who": "allies", "includeSelf": False,
         "rules": [{"key": "adv.save.will", "value": "1", "label": "Divine Monolith"}, {"key": "adv.save", "value": "22:1", "label": "Divine Monolith"},
@@ -73,11 +81,29 @@ def put(pack, fn):
     return n
 
 
+def put_kit_features():
+    """A kit's feature with an aura (QoL Batch E: Watchful, Fey Warding): on the feature, granted with it."""
+    n = 0
+    for f in glob.glob(os.path.join(OUT, "kits", "*.json")):
+        d = json.load(open(f))
+        feats = d.get("system", {}).get("features") or []
+        hit = False
+        for ft in feats:
+            auras = BY_NAME.get(("kit-features", ft.get("name")))
+            if auras:
+                ft["auras"] = auras
+                hit = True
+                n += 1
+        if hit:
+            json.dump(d, open(f, "w"), ensure_ascii=False, indent=1)
+    return n
+
+
 def before_monsters():
     n = 0
-    for pack in ("class-features", "spells", "feats"):  # kits keep effects per feature
+    for pack in ("class-features", "spells", "feats"):
         n += put(pack, lambda d, p=pack: BY_NAME.get((p, d["name"])))
-    return n
+    return n + put_kit_features()
 
 
 SAVE = {"will": "will", "fortitude": "fort", "reflex": "ref"}

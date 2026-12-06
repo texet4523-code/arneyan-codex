@@ -4851,5 +4851,40 @@
   },
   "confidence": "high",
   "why": "QoL Batch D: a daily count."
+ },
+ "Fan the Hammer|Gunslinger": {
+  "activities": [
+   {
+    "name": "Fan the Hammer",
+    "kind": "note",
+    "cost": 1,
+    "target": "self",
+    "text": "Once per encounter, as your action: fire every loaded firearm you carry, one shot each, at one or more targets in range (use each one's attack). None of these shots takes Two-Gun Shot's Disadvantage."
+   }
+  ],
+  "uses": {
+   "max": 1,
+   "per": "encounter"
+  },
+  "confidence": "high",
+  "why": "QoL Batch E: a button for the once-an-encounter use."
+ },
+ "Legendary Shot|Gunslinger": {
+  "activities": [
+   {
+    "name": "Legendary Shot",
+    "kind": "attacks",
+    "count": "1",
+    "weapons": "ranged",
+    "cost": 1,
+    "text": "Once per encounter: a single ranged attack against any target in line of sight, regardless of range, with no distance penalties. Every damage die of it explodes once, whatever it rolled (roll each die again and add it)."
+   }
+  ],
+  "uses": {
+   "max": 1,
+   "per": "encounter"
+  },
+  "confidence": "high",
+  "why": "QoL Batch E: the attack from the use."
  }
 }

@@ -33,7 +33,17 @@
      "max": 0,
      "per": ""
     },
-    "save": ""
+    "save": "",
+    "rules": [
+     {
+      "key": "note.check",
+      "value": "Hostile Crowd: your Fascinate (and Sway Crowd) works on a wary or hostile audience outside combat if you perform for 1 round uninterrupted first.",
+      "when": "",
+      "label": ""
+     }
+    ],
+    "toggle": false,
+    "active": false
    },
    {
     "name": "Underground Voice",

@@ -9,7 +9,7 @@
  *
  * Only the attacker's owner sees the row; it is drawn when the card is shown, so it follows what is left.
  */
-import { weaponGroup, featureLevel } from "./effects.mjs";
+import { weaponGroup, featureLevel, isFirearm } from "./effects.mjs";
 import { outcomeFor, damageRoll } from "./rolls.mjs";
 import { combatFor } from "./fight.mjs";
 import { markedBy } from "./turns.mjs";
@@ -175,6 +175,36 @@ export function ridersFor(actor, weapon, target, { melee = !weapon?.system?.rang
     const die = String(actor.ownDice?.(weapon) ?? weapon.system.damage ?? "").match(/d\d+/i)?.[0] ?? "d4";
     out.push({ key: "hard-to-kill", label: `Hard to Kill die (1${die})`, text: "Hard to Kill: your first unarmed hit since you dropped below half HP this encounter deals an extra unarmed damage die.", damage: { formula: `1${die}`, type: weapon.system.damageType || "bludgeoning" }, item: htk, free: true, clears: "hardToKill" });
   }
+  // Swashbuckler, Disarming Strike (4th; the Black Street's Anything Goes from 1st, for held items other than weapons).
+  const ds = feature(actor, "Disarming Strike"), ag = feature(actor, "Anything Goes");
+  if (melee && (ds || ag)) out.push({ key: "disarming-strike", label: "Disarming Strike", text: `It makes a Fortitude save against your Class Save DC or drops one ${ds ? "item" : "held item other than a weapon (a flask, key, document or pouch)"} it holds; you can knock it up to 10ft away.`, save: "fort", item: ds ?? ag });
+  // Rogue: Dirty Fighting's Dirty Trick and Snatch, when Exploit hits a creature within 5ft (the player's call); the
+  // Guild Robin's Guild Contract marks it for the next ally's attack.
+  const exf = feature(actor, "Exploit");
+  if (exf && melee) {
+    const df = feature(actor, "Dirty Fighting");
+    if (df) out.push({ key: "dirty-fighting", label: "Dirty Fighting: Dirty Trick", text: "When your Exploit hits a creature within 5ft: a Dirty Trick contest against it as part of the hit (once per round).", contest: "dirty", item: df, joins: ["exploit", "guild-contract"] });
+    const sn = feature(actor, "Snatch");
+    if (sn) {
+      const tl = Number(target?.system?.level ?? target?.system?.details?.level) || 0;
+      out.push({ key: "exploit", label: "Snatch (instead of the Exploit die)", text: `When your Exploit hits a creature within 5ft: in place of the Exploit's damage die, take one unsecured item (a pouch, potion, scroll or wand) with a Pick Pocket check${target ? ` against DC ${10 + Math.floor(tl / 2)} (10 + half its Level)` : " against 10 + half its Level"}.`, item: sn, note: true, joins: ["dirty-fighting", "guild-contract"] });
+    }
+  }
+  const gc = feature(actor, "Guild Contract");
+  const gci = (gc?.system?.applies ?? []).findIndex(e => e.name === "Guild Mark");
+  if (gc && gci >= 0 && target) out.push({ key: "guild-contract", label: "Guild Contract: Guild Mark", text: "When your Exploit hits: the next ally to attack it before your next turn has Advantage (every ally's first attack from 9th).", applyIdx: gci, item: gc, free: true });
+  // Watchman, Precision Placement: once per round, a firearm hit becomes a Called Shot (Leg; Arm too from 9th).
+  const pp = feature(actor, "Precision Placement"), cs = feature(actor, "Called Shot");
+  if (pp && cs && isFirearm(weapon)) {
+    const parts = levelIn(actor, "Gunslinger") >= 9 ? ["Leg", "Arm"] : ["Leg"];
+    for (const p of parts) { const a = actOf(cs, p); if (a) out.push({ key: "called-shot", label: `Precision Placement: Called Shot (${p})`, text: `This hit becomes a Called Shot (${p}), undeclared and without Disadvantage: your one called shot this round. ${a.text ?? ""}`, act: a, item: cs }); }
+  }
+  // Duellist, Counterstroke: the next hit on a creature that missed you in melee (or an ally within your reach, from 9th).
+  const cst = feature(actor, "Counterstroke");
+  if (cst && weaponDiceOf(weapon)) {
+    const die = weaponDiceOf(weapon).match(/d\d+/i)?.[0] ?? "d6";
+    out.push({ key: "counterstroke", label: `Counterstroke die (1${die})`, text: `Only if it missed ${levelIn(actor, "Fighter") >= 9 ? "you, or an ally within your reach," : "you"} with a melee attack since the start of your last turn: one extra weapon damage die.`, damage: { formula: `1${die}`, type: weapon.system.damageType ?? "" }, item: cst, free: true });
+  }
   // Poison on the weapon when this attack was made (poisons.mjs; the card keeps it), and Lethal Dose's first poisoned
   // hit each encounter: not riders either.
   if (coat) {
@@ -291,6 +321,12 @@ async function useRider(message, actor, weapon, target, r, ev) {
   } else if (r.act) { done = await r.item._useActivity(r.act, ev); if (Array.isArray(done)) done = done.length > 0; }
   else if (r.use) done = await r.use.use(ev);
   else if (r.poison) done = await poisonHit(actor, weapon, target, r.poison);
+  else if (r.applyIdx !== undefined) {
+    if (!target) { ui.notifications.warn(`${r.label}: target the creature first.`); return false; }
+    const { applyItemEffect } = await import("./chat.mjs");
+    await applyItemEffect(r.item, r.applyIdx, featureLevel(actor, r.item), [target]);
+    done = true;
+  }
   else if (r.lethal) done = await lethalDose(actor, target);
   else if (r.contest) {
     // Counted once the contest's card is posted (a refusal, such as a size limit, posts none).

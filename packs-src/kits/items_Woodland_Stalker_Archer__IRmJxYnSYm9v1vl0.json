@@ -33,7 +33,18 @@
      "max": 0,
      "per": ""
     },
-    "save": ""
+    "save": "",
+    "rules": [
+     {
+      "key": "note.attack",
+      "value": "Vanishing Shot: after a bow attack on a turn you moved{1:, 9: (or didn't)}, you can Hide as part of your movement if you end it within 5ft of cover or foliage (the Hide check still applies).",
+      "when": "",
+      "label": "",
+      "weapon": "bow"
+     }
+    ],
+    "toggle": false,
+    "active": false
    },
    {
     "name": "Forest Kin",

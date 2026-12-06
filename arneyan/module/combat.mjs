@@ -769,7 +769,9 @@ export async function startContest(actor, kind, event = null, { target: given = 
   if (kind === "escape" && target.items?.some?.(i => ["ability", "feat"].includes(i.type) && i.name === "Opening Blow")
     && (Number(target.items.find(i => i.type === "class" && /^monk/i.test(i.name))?.system?.levels) || 0) >= 9) extraAdv.push({ values: [-1], adv: [], dis: [`${target.name}'s Opening Blow`] });
   if (kind === "dirty") notes.push("A creature only falls for your Dirty Trick once per fight.");
-  const ab = bestChoice(actor, cfg.att, kind);
+  // A feature that lets Dexterity do it (Dirty Fighting: rule "contest.dex.disarm").
+  const att = !cfg.att.includes("dex") && (Number(actor.system?.mods?.sum?.(`contest.dex.${kind}`)) || 0) > 0 ? [...cfg.att, "dex"] : cfg.att;
+  const ab = bestChoice(actor, att, kind);
   const msg = await contestRoll(actor, ab, { kind, role: "attacker", vs: target.name, extraAdv, event, notes,
     extra: { contest: { kind, targetUuid: target.uuid, attackerUuid: actor.uuid, combat: fight?.started ? fight.id : "" } } });
   if (!msg) return;

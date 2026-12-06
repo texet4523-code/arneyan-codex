@@ -54,7 +54,17 @@
      "max": 0,
      "per": ""
     },
-    "save": ""
+    "save": "",
+    "rules": [
+     {
+      "key": "adv.check.cha",
+      "value": "1",
+      "when": "with nobles and knights who follow the tourneys",
+      "label": ""
+     }
+    ],
+    "toggle": false,
+    "active": false
    },
    {
     "name": "Twice Challenged",

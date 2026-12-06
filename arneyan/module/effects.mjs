@@ -867,7 +867,8 @@ export async function applyEffectTo(actors, data) {
     const upd = {};
     const cl = data.flags?.[SYS]?.cl ?? 1;
     for (const r of once) {
-      const n = Math.floor(evalNumber(r.value, { cl, level: cl }));
+      // @target.level: the creature it lands on (Exhort Greatness: temporary HP twice its Level).
+      const n = Math.floor(evalNumber(r.value, { cl, level: cl, target: { level: Number(actor.system?.level ?? actor.system?.details?.level) || 1 } }));
       if (r.key === "hp.temp") upd["system.attributes.hp.temp"] = Math.max(actor.system.attributes.hp.temp ?? 0, n);
       if (r.key === "exhaustion" && actor.type === "character") upd["system.attributes.exhaustion"] = Math.clamp((actor.system.attributes.exhaustion ?? 0) + n, 0, 6);
     }

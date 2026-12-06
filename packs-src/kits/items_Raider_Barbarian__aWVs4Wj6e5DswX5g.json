@@ -55,7 +55,17 @@
      "max": 0,
      "per": ""
     },
-    "save": ""
+    "save": "",
+    "rules": [
+     {
+      "key": "adv.skill",
+      "value": "1",
+      "when": "Survival in harsh terrain; reading tribal markings and the signs of a raid",
+      "label": ""
+     }
+    ],
+    "toggle": false,
+    "active": false
    }
   ]
  },

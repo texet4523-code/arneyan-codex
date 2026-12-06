@@ -44,7 +44,17 @@
      "max": 0,
      "per": ""
     },
-    "save": ""
+    "save": "",
+    "rules": [
+     {
+      "key": "adv.skill",
+      "value": "1",
+      "when": "Stealth to keep a Spellstrike unseen and unheard by anyone but its target",
+      "label": ""
+     }
+    ],
+    "toggle": false,
+    "active": false
    }
   ]
  },

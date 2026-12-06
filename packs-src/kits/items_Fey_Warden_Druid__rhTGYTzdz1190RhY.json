@@ -43,7 +43,25 @@
      }
     ],
     "toggle": false,
-    "active": false
+    "active": false,
+    "auras": [
+     {
+      "key": "fey-warding",
+      "name": "Fey Warding",
+      "minLevel": 9,
+      "radius": 10,
+      "who": "allies",
+      "includeSelf": false,
+      "rules": [
+       {
+        "key": "adv.save",
+        "value": "1",
+        "when": "vs charm, enchantment and fey magic",
+        "label": "Fey Warding"
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Warden's Kin",

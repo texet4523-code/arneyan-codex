@@ -33,7 +33,17 @@
      "max": 0,
      "per": ""
     },
-    "save": ""
+    "save": "",
+    "rules": [
+     {
+      "key": "note.check",
+      "value": "Sea Shanty: aboard a ship or in a harsh environment, an Exalt you begin for travel lasts until the next rest, and allies within {1:60ft, 9:120ft} have Advantage on saves against exhaustion.",
+      "when": "",
+      "label": ""
+     }
+    ],
+    "toggle": false,
+    "active": false
    },
    {
     "name": "Maritime Voice",

@@ -60,7 +60,17 @@
      "max": 0,
      "per": ""
     },
-    "save": ""
+    "save": "",
+    "rules": [
+     {
+      "key": "adv.check",
+      "value": "1",
+      "when": "with wizards and mages' guilds, and recalling arcane lore",
+      "label": ""
+     }
+    ],
+    "toggle": false,
+    "active": false
    }
   ]
  },

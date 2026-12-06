@@ -145,6 +145,8 @@ export async function syncKitFeatures(actor, kit, options = { arneyanGrant: true
         ...(f.abilityChoice?.options?.length ? { abilityChoice: foundry.utils.deepClone(f.abilityChoice) } : {}),
         // A weapon pick (as Weapon Specialisation's) goes with it, so the new feature asks which weapon.
         ...(String(f.weaponChoice?.max ?? "").trim() ? { weaponChoice: foundry.utils.deepClone(f.weaponChoice) } : {}),
+        // An aura it gives (Watchful, Fey Warding: QoL Batch E).
+        ...(f.auras?.length ? { auras: foundry.utils.deepClone(f.auras) } : {}),
         // Options to pick (Reinforced Frame's damage type, Dragon Line), nothing picked yet: the sheet asks.
         ...(f.optionChoice?.options?.length ? { optionChoice: { ...foundry.utils.deepClone(f.optionChoice), value: [] } } : {}) },
       flags: { [FLAG]: { grantedBy: kit.id, source, ...(f.replaces ? { replaces: f.replaces } : {}) } }

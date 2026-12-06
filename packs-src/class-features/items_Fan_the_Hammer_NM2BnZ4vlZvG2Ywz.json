@@ -15,13 +15,43 @@
   "uses": {
    "value": 1,
    "max": 1,
-   "per": "encounter"
+   "per": "encounter",
+   "formula": ""
   },
   "save": "",
   "dc": null,
   "damage": "",
   "level": 10,
-  "className": "Gunslinger"
+  "className": "Gunslinger",
+  "activities": [
+   {
+    "name": "Fan the Hammer",
+    "kind": "note",
+    "formula": "",
+    "damageType": "",
+    "ability": "",
+    "save": "",
+    "text": "Once per encounter, as your action: fire every loaded firearm you carry, one shot each, at one or more targets in range (use each one's attack). None of these shots takes Two-Gun Shot's Disadvantage.",
+    "minLevel": 0,
+    "maxLevel": 0,
+    "cost": 1,
+    "per": "",
+    "target": "self",
+    "removeConditions": false,
+    "bonus": "",
+    "count": "",
+    "weapons": "",
+    "disadvantage": "",
+    "disUntil": 0,
+    "damageBonus": "",
+    "noStack": "",
+    "targetLevel": "",
+    "reaction": false,
+    "noDamage": false,
+    "effect": "",
+    "spendAny": false
+   }
+  ]
  },
  "effects": [],
  "folder": "CQq9CSkBWcsx4eIg",

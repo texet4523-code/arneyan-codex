@@ -44,7 +44,17 @@
      "max": 0,
      "per": ""
     },
-    "save": ""
+    "save": "",
+    "rules": [
+     {
+      "key": "adv.check",
+      "value": "1",
+      "when": "about ruins, tombs, vaults and the people who built them",
+      "label": ""
+     }
+    ],
+    "toggle": false,
+    "active": false
    }
   ]
  },

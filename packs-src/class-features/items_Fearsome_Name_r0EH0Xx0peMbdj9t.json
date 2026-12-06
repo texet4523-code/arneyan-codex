@@ -21,7 +21,17 @@
   "dc": null,
   "damage": "",
   "level": 17,
-  "className": "Barbarian"
+  "className": "Barbarian",
+  "rules": [
+   {
+    "key": "adv.skill",
+    "value": "1",
+    "when": "Intimidation outside a fight",
+    "label": ""
+   }
+  ],
+  "toggle": false,
+  "active": false
  },
  "effects": [],
  "folder": "RN91L6Q7BHJcBlKX",

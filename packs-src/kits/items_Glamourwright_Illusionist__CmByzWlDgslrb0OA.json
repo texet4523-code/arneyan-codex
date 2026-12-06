@@ -55,7 +55,17 @@
      "max": 0,
      "per": ""
     },
-    "save": ""
+    "save": "",
+    "rules": [
+     {
+      "key": "adv.check",
+      "value": "1",
+      "when": "appraising, identifying or haggling over magic items; passing off a mundane item as magical or a magic one as mundane",
+      "label": ""
+     }
+    ],
+    "toggle": false,
+    "active": false
    }
   ],
   "castingAbility": "cha"

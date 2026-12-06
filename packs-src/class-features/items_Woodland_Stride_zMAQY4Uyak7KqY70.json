@@ -21,7 +21,17 @@
   "dc": null,
   "damage": "",
   "level": 3,
-  "className": "Druid"
+  "className": "Druid",
+  "rules": [
+   {
+    "key": "note.check",
+    "value": "Woodland Stride: natural difficult terrain (thorns, briars, overgrowth) doesn't slow or harm you, and you leave no trail; magically manipulated terrain still does.",
+    "when": "",
+    "label": ""
+   }
+  ],
+  "toggle": false,
+  "active": false
  },
  "effects": [],
  "folder": "ZG8DQdeeseEzUuh9",

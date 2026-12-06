@@ -44,7 +44,26 @@
      "max": 0,
      "per": ""
     },
-    "save": ""
+    "save": "",
+    "rules": [],
+    "toggle": false,
+    "active": false,
+    "auras": [
+     {
+      "key": "watchful",
+      "name": "Watchful",
+      "radius": 10,
+      "who": "allies",
+      "includeSelf": false,
+      "rules": [
+       {
+        "key": "adv.surprise",
+        "value": "1",
+        "label": "Watchful"
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Practised at Court",

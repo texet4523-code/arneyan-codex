@@ -5565,8 +5565,17 @@
   "name": "Deckhand's Footing",
   "from": "Smuggler (Rogue)",
   "container": "passive",
-  "rules": [],
-  "summary": "Footing at sea, climbing and swimming at full speed. Updated for HB v0.10.72 (R-B94).",
+  "rules": [
+   {
+    "key": "note.check",
+    "value": "Deckhand's Footing: on a ship, a pier, rigging or a cliff path you never fall Prone from footing or motion, and you climb and swim at full speed without a check."
+   },
+   {
+    "key": "note.attack",
+    "value": "{1:, 9:Deckhand's Footing: the first creature you attack after a drop, swing or leap of 10ft or more this turn counts as unable to see you for your Exploit.}"
+   }
+  ],
+  "summary": "Reminders on your checks and (from 9th) attack cards. QoL Batch E.",
   "manual": "Never Prone from footing or motion on a ship, pier, rigging or cliff path; climb and swim at full speed. 9th level: the first creature you attack after a drop, swing or leap of 10ft or more that turn counts as unable to see you.",
   "confidence": "high"
  },
@@ -10116,7 +10125,15 @@
     "rules": [
      {
       "key": "note.attack",
-      "value": "Exhorted: once each round, reroll one attack roll or save."
+      "value": "Exhorted: once each round, reroll one attack roll or save (keep the new roll)."
+     },
+     {
+      "key": "note.save",
+      "value": "Exhorted: once each round, reroll one attack roll or save (keep the new roll)."
+     },
+     {
+      "key": "hp.temp",
+      "value": "2*@target.level"
      }
     ]
    },
@@ -10132,7 +10149,7 @@
    }
   ],
   "summary": "The Performance pool. Each option offers only its own effect: Exalted (Advantage on checks and saves, not attacks, for the encounter), Discord (its next hit deals half damage, failed Will save), Exhorted (one reroll of an attack or save each round, for the encounter), Words of Power (Shaken and Slowed until the end of its next turn, failed Will save).",
-  "manual": "Exhort Greatness' temporary HP (twice the creature's Level, once per encounter); Rally's re-saves; Words of Power's Stun from 17th; one Performance a round.",
+  "manual": "Exhort Greatness' temporary HP come once per encounter (inspiring it again renews the reroll only; take any extra off); Rally's re-saves; Words of Power's Stun from 17th; one Performance a round.",
   "confidence": "high"
  },
  "class-features/SITkRcsV0orjWqI4": {
@@ -12588,5 +12605,451 @@
   "summary": "In light armour or with a shield, AC is 10 + armour + shield + half the Monk table's AC bonus, with no Dexterity (the sheet works it out). QoL Batch D.",
   "confidence": "high",
   "manual": ""
+ },
+ "class-features/aPzYWM6j7LxtABQI": {
+  "name": "Hit and Run",
+  "from": "Rogue",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "note.attack",
+    "value": "Hit and Run: on this turn your speed is {1:10ft, 15:20ft} more, and once this round you may move through one enemy's space without provoking."
+   }
+  ],
+  "summary": "The reminder on your attack cards. QoL Batch E.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "class-features/IMWfhs3PpgxSfFeB": {
+  "name": "Balestra",
+  "from": "Swashbuckler",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "note.attack",
+    "value": "Balestra: on this turn your speed is {1:10ft, 15:20ft} more, and no creature you attacked this turn can make an Attack of Opportunity against you."
+   }
+  ],
+  "summary": "The reminder on your attack cards. QoL Batch E.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "class-features/NrIvLcAy6GNior9L": {
+  "name": "Dirty Fighting",
+  "from": "Rogue",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.contest.dirty",
+    "value": 1
+   },
+   {
+    "key": "adv.contest.disarm",
+    "value": 1
+   },
+   {
+    "key": "adv.contest.trip",
+    "value": 1
+   },
+   {
+    "key": "contest.dex.disarm",
+    "value": 1
+   }
+  ],
+  "summary": "Advantage on your Dirty Trick, Disarm and Trip contests (applied by the contest), Dexterity allowed for all three, and a Dirty Trick button under a hit when your Exploit hits within 5ft. QoL Batch E.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "class-features/MHmKNyPlRcfqIiMR": {
+  "name": "Cunning Step",
+  "from": "Rogue",
+  "container": "passive",
+  "rules": [],
+  "summary": "A line on your turn card. QoL Batch E.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "class-features/NWBykczmWaN2vdDu": {
+  "name": "Fleet Shadow",
+  "from": "Rogue",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.skill",
+    "value": "15:1",
+    "when": "Hide and Move Silently, at any speed (Unseen Stride)"
+   }
+  ],
+  "summary": "A line on your turn card; from 15th, the Advantage reminder on Hide and Move Silently. QoL Batch E.",
+  "manual": "Running or charging no longer gives Disadvantage on Hide or Move Silently: don't take it.",
+  "confidence": "high"
+ },
+ "class-features/zMAQY4Uyak7KqY70": {
+  "name": "Woodland Stride",
+  "from": "Druid",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "note.check",
+    "value": "Woodland Stride: natural difficult terrain (thorns, briars, overgrowth) doesn't slow or harm you, and you leave no trail; magically manipulated terrain still does."
+   }
+  ],
+  "summary": "The reminder on your checks. QoL Batch E.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "class-features/bdnW6CTeOrbGERfI": {
+  "name": "Stillness of Mind",
+  "from": "Monk",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.skill",
+    "value": 1,
+    "when": "Insight against lies"
+   }
+  ],
+  "summary": "The Advantage reminder on Insight. QoL Batch E.",
+  "manual": "An hour's meditation recalls anything you have seen or heard, word for word.",
+  "confidence": "high"
+ },
+ "class-features/r0EH0Xx0peMbdj9t": {
+  "name": "Fearsome Name",
+  "from": "Barbarian",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.skill",
+    "value": 1,
+    "when": "Intimidation outside a fight"
+   }
+  ],
+  "summary": "The Advantage reminder on Intimidation. QoL Batch E.",
+  "manual": "Lesser foes who know your name may parley or flee before a fight (the GM decides).",
+  "confidence": "high"
+ },
+ "kits/DyqJzay9ToOTiIKD#0": {
+  "name": "Tomb-Wise",
+  "from": "Trapsmith (Rogue)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.check",
+    "value": 1,
+    "when": "about ruins, tombs, vaults and the people who built them"
+   }
+  ],
+  "summary": "The reminder on the right rolls. QoL Batch E.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "kits/lo7VFmTRPD7VpKro#0": {
+  "name": "Lone Hunter",
+  "from": "Hunter (Ranger)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.skill",
+    "value": 1,
+    "when": "Survival when you hunt or travel alone or with one companion; reading a creature's size, number and wounds from its tracks"
+   }
+  ],
+  "summary": "The reminder on the right rolls. QoL Batch E.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "kits/5aNain0gSDVHlnRe#1": {
+  "name": "New Face, New Town",
+  "from": "Mountebank (Illusionist)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.check",
+    "value": 1,
+    "when": "setting up a false identity in a new town; lore about travelling performers and carnivals"
+   }
+  ],
+  "summary": "The reminder on the right rolls. QoL Batch E.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "kits/aWVs4Wj6e5DswX5g#0": {
+  "name": "Raider's Eye",
+  "from": "Raider (Barbarian)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.skill",
+    "value": 1,
+    "when": "Survival in harsh terrain; reading tribal markings and the signs of a raid"
+   }
+  ],
+  "summary": "The reminder on the right rolls. QoL Batch E.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "kits/WtB20YgHDIiDxb5Q#3": {
+  "name": "Keeper of the Gate",
+  "from": "Path: Castellan (Knight)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.check",
+    "value": 1,
+    "when": "with garrisons, watch-houses and border forts"
+   }
+  ],
+  "summary": "The reminder on the right rolls. QoL Batch E.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "kits/dyinyq8LEyIkfGqO#1": {
+  "name": "Tourney Renown",
+  "from": "Path: Champion (Knight)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.check.cha",
+    "value": 1,
+    "when": "with nobles and knights who follow the tourneys"
+   }
+  ],
+  "summary": "The reminder on the right rolls. QoL Batch E.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "kits/br5JCSRGfkQYXHY2#0": {
+  "name": "Quiet Blade",
+  "from": "Shadow Edge (Spellblade)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.skill",
+    "value": 1,
+    "when": "Stealth to keep a Spellstrike unseen and unheard by anyone but its target"
+   }
+  ],
+  "summary": "The reminder on the right rolls. QoL Batch E.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "kits/o15Vvrk1VosCMHlq#1": {
+  "name": "Scholar's Standing",
+  "from": "Battle Caster (Spellblade)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.check",
+    "value": 1,
+    "when": "with wizards and mages' guilds, and recalling arcane lore"
+   }
+  ],
+  "summary": "The reminder on the right rolls. QoL Batch E.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "kits/CmByzWlDgslrb0OA#0": {
+  "name": "Trader's Eye",
+  "from": "Glamourwright (Illusionist)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.check",
+    "value": 1,
+    "when": "appraising, identifying or haggling over magic items; passing off a mundane item as magical or a magic one as mundane"
+   }
+  ],
+  "summary": "The reminder on the right rolls. QoL Batch E.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "kits/3YaX8paRQg69pYsP#0": {
+  "name": "Old Growth",
+  "from": "Wild Warden (Ranger)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.skill",
+    "value": 1,
+    "when": "Hide in natural terrain"
+   },
+   {
+    "key": "adv.init",
+    "value": 1,
+    "when": "in natural terrain"
+   },
+   {
+    "key": "adv.check",
+    "value": 1,
+    "when": "finding paths through old forest and dealing with druids"
+   }
+  ],
+  "summary": "The reminder on the right rolls. QoL Batch E.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "kits/IRmJxYnSYm9v1vl0#0": {
+  "name": "Vanishing Shot",
+  "from": "Woodland Stalker (Archer)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "note.attack",
+    "value": "Vanishing Shot: after a bow attack on a turn you moved{1:, 9: (or didn't)}, you can Hide as part of your movement if you end it within 5ft of cover or foliage (the Hide check still applies).",
+    "weapon": "bow"
+   }
+  ],
+  "summary": "The reminder on the right rolls. QoL Batch E.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "kits/YouyZrX1hyfoLMUS#0": {
+  "name": "Hostile Crowd",
+  "from": "Street Poet (Bard)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "note.check",
+    "value": "Hostile Crowd: your Fascinate (and Sway Crowd) works on a wary or hostile audience outside combat if you perform for 1 round uninterrupted first."
+   }
+  ],
+  "summary": "The reminder on the right rolls. QoL Batch E.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "kits/qxdZMNOBRYTEEdfD#1": {
+  "name": "Spear Discipline",
+  "from": "Warrior Monk (Monk)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "note.attack",
+    "value": "Spear Discipline: Stun Attack and Deflect work with a spear, staff or polearm you wield, as if unarmed."
+   }
+  ],
+  "summary": "The reminder on the right rolls. QoL Batch E.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "kits/j7eZxpvFKIZmwacA#0": {
+  "name": "Precision Placement",
+  "from": "Watchman (Gunslinger)",
+  "container": "passive",
+  "rules": [],
+  "summary": "Under a firearm hit: make it a Called Shot (Leg; Arm too from 9th), once per round. QoL Batch E.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "kits/jfRP63QVBHFycIT4#0": {
+  "name": "War Poem",
+  "from": "Skald (Bard)",
+  "container": "applies",
+  "rules": [],
+  "applies": [
+   {
+    "name": "Exalted (War Poem)",
+    "target": "target",
+    "rounds": "encounter",
+    "statuses": [],
+    "rules": [
+     {
+      "key": "adv.check",
+      "value": 1
+     },
+     {
+      "key": "adv.save",
+      "value": 1
+     },
+     {
+      "key": "damage.reroll",
+      "value": "9:1"
+     },
+     {
+      "key": "note.damage",
+      "value": "{1:War Poem: once per round, reroll 1s on one weapon hit's damage dice., 9:}"
+     }
+    ]
+   }
+  ],
+  "summary": "Exalt's card offers Exalted (War Poem) in its place: from 9th the 1s on its weapon damage dice are rerolled on every hit; before that, a reminder (once per round). QoL Batch E.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "kits/gCvz9fRgu84Qy71E#0": {
+  "name": "Counterstroke",
+  "from": "Duellist (Fighter)",
+  "container": "passive",
+  "rules": [],
+  "summary": "Under a hit: Counterstroke's extra weapon die (only if it missed you, or from 9th an ally within your reach, since your last turn). QoL Batch E.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "kits/VzoYyTKhNgBr58NG#0": {
+  "name": "Anything Goes",
+  "from": "The Black Street (Swashbuckler)",
+  "container": "passive",
+  "rules": [],
+  "summary": "Disarming Strike from 1st level (a rider under a melee hit), for held items other than weapons until 4th. QoL Batch E.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "kits/GARmKRgAYwPXPANC#0": {
+  "name": "Sea Shanty",
+  "from": "Shanty-Master (Bard)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "note.check",
+    "value": "Sea Shanty: aboard a ship or in a harsh environment, an Exalt you begin for travel lasts until the next rest, and allies within {1:60ft, 9:120ft} have Advantage on saves against exhaustion."
+   }
+  ],
+  "summary": "The reminder on your checks. QoL Batch E.",
+  "manual": "Apply Exalted for the travel by hand; it lasts until the next rest.",
+  "confidence": "high"
+ },
+ "kits/d4dE6lsDguQT2COi#0": {
+  "name": "Patient Aim",
+  "from": "Sentinel (Gunslinger)",
+  "container": "passive",
+  "rules": [],
+  "summary": "Your attack cards' Dead Eye line allows 5ft of movement (and Dead Aim from 9th, 5ft last turn). QoL Batch E.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "kits/6I1hdJYStjf9OLbD#0": {
+  "name": "Watchful",
+  "from": "Court Mage (Wizard)",
+  "container": "passive",
+  "rules": [],
+  "summary": "An aura: allies within 10ft have Advantage on checks to avoid surprise. QoL Batch E.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "kits/X6VhKo8j6GufXbbe#0": {
+  "name": "Rote Learning",
+  "from": "Apprentice (Wizard)",
+  "container": "passive",
+  "rules": [],
+  "summary": "By hand. QoL Batch E.",
+  "manual": "Mark your drilled spell(s) prepared; they don't count against your total. When damage makes you lose a spell, keep its slot.",
+  "confidence": "high"
+ },
+ "class-features/6XQnUwFrvWPmB9rZ": {
+  "name": "Twin Hex",
+  "from": "Witch",
+  "container": "passive",
+  "rules": [],
+  "summary": "Target two creatures (three from 15th) before you use Hex: its save button and its Apply button work on all of them, each saving on its own. QoL Batch E.",
+  "manual": "A creature still under your Hex that you keep makes no new save: leave it out of the save.",
+  "confidence": "high"
+ },
+ "class-features/YESPAWcnRkGYcr4F": {
+  "name": "Spell Mastery",
+  "from": "Wizard",
+  "container": "passive",
+  "rules": [],
+  "summary": "By hand. QoL Batch E.",
+  "manual": "Mark the spell prepared (it doesn't count against your total) and don't mark a slot when you cast it.",
+  "confidence": "high"
  }
 }

@@ -223,16 +223,20 @@ export async function turnHints(actor, item, targets, { opposite = () => false }
   }
   // Dead Eye and Dead Aim (Gunslinger): ranged attacks on your own turn.
   if (ranged && info?.mine) {
+    // Sentinel, Patient Aim: Dead Eye still works after moving 5ft or less (and Dead Aim, from 9th, after 5ft last turn).
+    const patient = has(actor, "Patient Aim") ? 5 : 0;
+    const gs = Number([...(actor?.items ?? [])].find(i => i.type === "class" && /^gunslinger/i.test(i.name))?.system?.levels) || 0;
+    const patientLast = patient && gs >= 9 ? 5 : 0;
     if (has(actor, "Dead Eye")) {
-      out.notes.push(info.moved > 0 ? `Dead Eye: no benefit: you have moved ${info.moved}ft this turn.`
+      out.notes.push(info.moved > patient ? `Dead Eye: no benefit: you have moved ${info.moved}ft this turn${patient ? " (Patient Aim allows 5ft)" : ""}.`
         : info.attacked ? "Dead Eye: you haven't moved; it explodes only your first ranged attack this turn, so if you have made one it doesn't apply here; you stay rooted until the end of your turn."
-          : "Dead Eye applies: you haven't moved this turn, so this attack's damage dice explode on their two highest numbers. You can't move again this turn.");
-      if (has(actor, "Steady Shot") && info.moved === 0) out.notes.push("Steady Shot: Dead Eye applies, so the first hit this round adds +1d6.");
+          : `Dead Eye applies: you haven't moved this turn${info.moved > 0 ? ` more than 5ft (Patient Aim)` : ""}, so this attack's damage dice explode on their two highest numbers. You can't move again this turn.`);
+      if (has(actor, "Steady Shot") && info.moved <= patient) out.notes.push("Steady Shot: Dead Eye applies, so the first hit this round adds +1d6.");
     }
     if (has(actor, "Dead Aim") && !info.attacked) {
       const last = info.last;
       if (!last) out.notes.push("Dead Aim: no last turn on record in this encounter, so it's your call.");
-      else if (!last.moved && !last.attacked) out.maybe.push([1, "Dead Aim (you neither moved nor attacked last turn; its extra damage die too)"]);
+      else if (!(Number(last.moved) > patientLast) && !last.attacked) out.maybe.push([1, `Dead Aim (you neither ${last.moved ? "moved more than 5ft" : "moved"} nor attacked last turn; its extra damage die too)`]);
       else out.notes.push(`Dead Aim doesn't apply: last turn you ${[last.moved ? "moved" : "", last.attacked ? "attacked" : ""].filter(Boolean).join(" and ")}.`);
     }
   }

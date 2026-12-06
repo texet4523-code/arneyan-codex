@@ -34,7 +34,20 @@
      "per": ""
     },
     "save": "",
-    "rules": [],
+    "rules": [
+     {
+      "key": "note.check",
+      "value": "Deckhand's Footing: on a ship, a pier, rigging or a cliff path you never fall Prone from footing or motion, and you climb and swim at full speed without a check.",
+      "when": "",
+      "label": ""
+     },
+     {
+      "key": "note.attack",
+      "value": "{1:, 9:Deckhand's Footing: the first creature you attack after a drop, swing or leap of 10ft or more this turn counts as unable to see you for your Exploit.}",
+      "when": "",
+      "label": ""
+     }
+    ],
     "toggle": false,
     "active": false
    },

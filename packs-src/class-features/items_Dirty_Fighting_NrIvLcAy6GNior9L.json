@@ -21,7 +21,35 @@
   "dc": null,
   "damage": "",
   "level": 3,
-  "className": "Rogue"
+  "className": "Rogue",
+  "rules": [
+   {
+    "key": "adv.contest.dirty",
+    "value": "1",
+    "when": "",
+    "label": ""
+   },
+   {
+    "key": "adv.contest.disarm",
+    "value": "1",
+    "when": "",
+    "label": ""
+   },
+   {
+    "key": "adv.contest.trip",
+    "value": "1",
+    "when": "",
+    "label": ""
+   },
+   {
+    "key": "contest.dex.disarm",
+    "value": "1",
+    "when": "",
+    "label": ""
+   }
+  ],
+  "toggle": false,
+  "active": false
  },
  "effects": [],
  "folder": "mpjthAeSZRrS7A4C",
