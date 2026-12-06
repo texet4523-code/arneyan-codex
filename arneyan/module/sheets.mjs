@@ -1313,7 +1313,10 @@ export class ArneyanItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     const root = this.element.querySelector(".arn-rules-editor");
     if (!root) return {};
     const rules = this.#readRules(root.querySelector(".arn-rule-list.passive"));
-    const applies = [...root.querySelectorAll(".arn-apply-entry")].map(box => ({
+    // Merged over what's stored, so fields the sheet doesn't show (endsOn, ends) stay.
+    const storedApplies = this.document._source.system.applies ?? [];
+    const applies = [...root.querySelectorAll(".arn-apply-entry")].map((box, i) => ({
+      ...(storedApplies[i] ?? {}),
       name: box.querySelector("[data-r=aname]").value.trim(),
       target: box.querySelector("[data-r=atarget]").value,
       rounds: box.querySelector("[data-r=arounds]").value.trim(),

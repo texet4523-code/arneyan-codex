@@ -22,8 +22,7 @@
 import { ARNEYAN } from "./config.mjs";
 import { unset } from "./compat.mjs";
 import { statusesOf } from "./effects.mjs";
-import { stampRunOut } from "./fight.mjs";
-import { combatFor, isCombatantOf } from "./fight.mjs";
+import { combatFor, isCombatantOf, stampRunOut } from "./fight.mjs";
 
 const SYS = "arneyan";
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
