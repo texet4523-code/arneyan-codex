@@ -49,7 +49,7 @@ export const PROMPTS = [
   { item: "Brace and Fire", on: "charge", who: "self", text: "If it charged you: one ranged attack against it before it reaches you (Dead Eye applies)." },
   // Ancestry traits (Character Creation).
   { item: "Stonebraced", on: "hit", who: "self", need: "crit", text: "Stonebraced (once a day): treat this critical hit as a normal hit." },
-  { item: "Mountain Endurance", on: "hurt", who: "self", text: "Mountain Endurance (once a day, when hit): reduce the damage by 1d12 + your Constitution modifier (the button rolls it as healing)." }
+  { item: "Mountain Endurance", on: "hurt", who: "self", reduce: "1d12 + @con.mod", text: "Mountain Endurance (once a day, when hit): reduce the damage by 1d12 + your Constitution modifier (never more than the hit did)." }
 ];
 
 /* -------------------------------------------- */
@@ -96,7 +96,7 @@ export function optionsFor(actor, ev, tests = {}) {
     const luck = item.luckUseLeft > 0;
     if (cost > 0 && count && count.value < cost && !(cost === 1 && luck)) continue;
     if (!act && item.system?.uses?.max > 0 && count && count.value < 1 && !luck) continue;
-    out.push({ item, act, text: p.text, key: `${p.item}|${p.act ?? ""}` });
+    out.push({ item, act, text: p.text, key: `${p.item}|${p.act ?? ""}`, ...(p.reduce ? { reduce: p.reduce } : {}) });
   }
   // One button per option (Misdirect for yourself and for an ally is one option).
   return out.filter((o, i) => out.findIndex(x => x.key === o.key) === i);
@@ -113,7 +113,7 @@ function readers(actor) {
 }
 
 export function promptHtml(actor, what, options) {
-  const rows = options.map(o => `<div class="arn-oot-row"><button type="button" class="arn-oot-use" data-actor-uuid="${esc(actor.uuid)}" data-item-id="${esc(o.item.id)}" data-act="${esc(o.act?.name ?? "")}">`
+  const rows = options.map(o => `<div class="arn-oot-row"><button type="button" class="arn-oot-use" data-actor-uuid="${esc(actor.uuid)}" data-item-id="${esc(o.item.id)}" data-act="${esc(o.act?.name ?? "")}"${o.reduce ? ` data-reduce="${esc(o.reduce)}" data-cap="${Number(o.cap) || 0}"` : ""}>`
     + `<i class="fa-solid fa-bolt"></i> ${esc(o.act?.name ?? o.item.name)}</button> <span class="arn-tiny">${esc(o.text)}</span></div>`).join("");
   return `<div class="arn-card arn-oot"><header class="arn-card-title"><i class="fa-solid fa-hand"></i> <span>${esc(actor.name)}: out of turn?</span></header>
     <p>${esc(what)}</p>${rows}<p class="arn-card-meta">Only if you want it, and only one out-of-turn use a round unless a feature says otherwise.</p></div>`;
@@ -241,7 +241,8 @@ export async function onHurt(actor, { before, after, max }) {
   // Primeval Will: "to half your HP or less"; Guardian's Reach: "below half HP".
   const ons = (self) => [self ? "hurt" : null, self && before > half && after <= half ? "half" : null, !self && before >= half && after < half ? "belowHalf" : null, !self && before > 0 && after <= 0 ? "down" : null].filter(Boolean);
   if (actor.type === "character") {
-    const options = ons(true).flatMap(on => optionsFor(actor, { on, self: true }, TESTS));
+    // A reduction (Mountain Endurance) is never more than this hit took.
+    const options = ons(true).flatMap(on => optionsFor(actor, { on, self: true }, TESTS)).map(o => (o.reduce ? { ...o, cap: before - after } : o));
     if (options.length) { await post(actor, `You took ${before - after} damage (${after} HP left).`, options); posted++; }
   }
   if (!me) return posted;
@@ -326,6 +327,16 @@ export function registerOutOfTurn() {
       const item = actor?.items?.get(btn.dataset.itemId);
       if (!item) return ui.notifications.warn("That feature is no longer on the sheet.");
       if (!actor.isOwner) return ui.notifications.warn(`Only ${actor.name}'s owner can use it.`);
+      // Damage taken back (Mountain Endurance): its use spent, then its roll, healed up to what the hit took.
+      if (btn.dataset.reduce) {
+        btn.disabled = true;
+        if (!(await item._spendUses(1))) { btn.disabled = false; return; }
+        const { resolveFormula } = await import("./rolls.mjs");
+        const roll = await new Roll(resolveFormula(btn.dataset.reduce, actor.getRollData?.() ?? {})).evaluate();
+        const back = Math.min(roll.total, Number(btn.dataset.cap) || 0);
+        await actor.applyDamage(back, { mult: -1 });
+        return roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(item.img)}" alt=""> <span>${esc(item.name)}</span></header><p>The hit is reduced by ${roll.total}: ${esc(actor.name)} gets ${back} HP back${back < roll.total ? ` (all the hit took)` : ""}.</p></div>` });
+      }
       const act = btn.dataset.act ? (item.availableActivities ?? []).find(a => a.name === btn.dataset.act) : null;
       if (btn.dataset.act && !act) return ui.notifications.warn(`${item.name}: ${btn.dataset.act} isn't available.`);
       btn.disabled = true;

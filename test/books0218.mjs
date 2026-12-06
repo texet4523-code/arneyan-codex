@@ -53,6 +53,8 @@ assert.equal(drow[2].ability, "cha");
 assert.equal(trait("Deep Gnomes (Svirfneblin)", /^Innate Blindness/).activities[0].ability, "con");
 const duergar = trait("Duergar", /^Innate Invisibility/);
 assert.equal(duergar.activities[1].luck, 1, "Enlarge/Reduce for 1 Luck");
+assert.equal(duergar.activities[1].ability, "con");
+assert.equal(trait("Firbolg", /^Speech/).applies[0].rounds, "1", "until the end of your next turn, as elsewhere");
 assert.equal(duergar.applies[0].endsOn, "attack, cast");
 assert.equal(trait("Firbolg", /^Speech/).applies[0].endsOn, "attack, cast");
 // Natural weapons; Bugbear's reach; Brutal Strikes; Onslaught; a Shifter's saves while shifted.
@@ -103,6 +105,9 @@ assert.ok(!R.sourceFits(src2("Clever Fallback"), { kind: "check", ability: "wis"
 assert.ok(R.sourceFits(src2("Sea Legs"), { kind: "save", save: "ref", natural: 5, total: 7, target: 12 }));
 assert.ok(!R.sourceFits(src2("Sea Legs"), { kind: "save", save: "fort", natural: 5, total: 7, target: 12 }));
 assert.ok(!R.sourceFits(src2("Dual Heritage"), { kind: "save", natural: 5, total: 7, target: 12, rerolled: ["Dual Heritage"] }), "once a card");
+assert.ok(!R.sourceFits(src2("Lucky (feat)"), { kind: "check", natural: 1, total: 3, target: 12, rerolled: ["Lucky"] }), "the new roll stands: no second Lucky");
+const tok = d => ({ getActiveTokens: () => [{ document: { disposition: d } }] });
+assert.ok(R.allies(tok(1), tok(1)) && !R.allies(tok(1), tok(-1)) && !R.allies(tok(0), tok(0)), "Fortune's Favour: allies only");
 assert.equal(src2("Fortune's Favour").ally, 30);
 assert.match(src("rolls.mjs"), /export async function rerollD20/);
 assert.match(src("skills.mjs".replace("skills", "documents")), /skill: item\.name, ability: ab/);
@@ -131,7 +136,7 @@ assert.deepEqual(K.onDropOptions(ranger, "Marked Prey"), [], "a new mark from 5t
 ranger.items[1].system.levels = 5;
 assert.deepEqual(K.onDropOptions(ranger, "Marked Prey").map(o => o.key), ["prey-again"]);
 const q = K.quarryText({ system: { saveList: [{ label: "Fortitude", total: 6 }, { label: "Will", total: 1 }], traits: { resist: ["fire 5"], immune: [], vuln: ["cold"] } } });
-assert.deepEqual(q, ["Weakest save: Will (+1)", "Resistances: fire 5", "Immunities: none", "Vulnerabilities: cold"]);
+assert.deepEqual(q, ["Weakest save: Will (+1)", "Resistances: fire 5", "Vulnerabilities: cold"], "the book: weakest save, Resistances and vulnerabilities");
 const C = await import("../arneyan/module/combat.mjs");
 const ogre = { effects: [{ origin: "Actor.w.Item.b", name: "Hex Brand", disabled: false, flags: { arneyan: { rules: [{ key: "damage.against.mine", value: "+1d6 necrotic" }, { key: "crit.against.mine", value: "19" }] } } }] };
 assert.deepEqual(C.mineOn({ uuid: "Actor.w" }, ogre, "crit.against.mine"), [{ value: "19", label: "Hex Brand" }]);
@@ -174,6 +179,11 @@ assert.equal(r.items[0]["system.save"], "fort");
 assert.equal(r.items[0]["system.uses"].per, "day");
 assert.deepEqual(r.create.map(c => c.name), ["Bite"]);
 assert.equal(M.ancestryPowerFixes({ items: [ancItem, { ...grip, system: { ...grip.system, ...r.items[0] } }, { type: "weapon", name: "Bite" }] }, anc.Lizardfolk, P.traitExtras, P.naturalWeapon)?.create?.length ?? 0, 0, "no second Bite");
+// Only this update's rules come back: one taken off on purpose stays off.
+const wings = { id: "w1", type: "ability", name: "Celestial Wings (1st)", system: { kind: "ancestry", rules: [] }, flags: { arneyan: { grantedBy: "a3" } } };
+const res = { id: "r1", type: "ability", name: "Resistance 5 to necrotic & radiant", system: { kind: "ancestry", rules: [], activities: [{ name: "x" }], applies: [{ name: "x" }] }, flags: { arneyan: { grantedBy: "a3" } } };
+const aas = M.ancestryPowerFixes({ items: [{ id: "a3", type: "ancestry", name: "Aasimar", flags: {} }, wings, res] }, anc.Aasimar, P.traitExtras, P.naturalWeapon);
+assert.deepEqual(aas.items.map(u => [u._id, (u["system.rules"] ?? []).map(r => r.key)]), [["w1", ["speed.fly"]]]);
 // A player's own uses stay.
 const own = { ...grip, system: { ...grip.system, uses: { max: 2, value: 1, per: "day" }, save: "will" } };
 const r2 = M.ancestryPowerFixes({ items: [ancItem, own, { type: "weapon", name: "Bite" }] }, anc.Lizardfolk, P.traitExtras, P.naturalWeapon);

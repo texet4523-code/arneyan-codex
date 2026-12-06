@@ -44,6 +44,8 @@ export function rollFailed(f) {
 export function sourceFits(src, f) {
   if (!f || !src.kinds.includes(f.kind) || f.autoFail) return false;
   if ((f.rerolled ?? []).includes(src.label)) return false;
+  // "Reroll and must take the new result": once either Lucky has rerolled a card, neither rerolls it again.
+  if (src.when === "nat1" && (f.rerolled ?? []).some(l => /^Lucky\b/.test(l))) return false;
   if (src.ability && f.ability !== src.ability) return false;
   if (src.save && f.save !== src.save) return false;
   if (src.when === "nat1") return Number(f.natural) === 1;
@@ -69,8 +71,8 @@ export function rerollsFor(message, user = game.user) {
   const out = [];
   for (const src of REROLLS) {
     if (!sourceFits(src, f)) continue;
-    // Your own roll, or (Fortune's Favour) an ally's within range.
-    const who = src.ally ? mine.filter(a => a === roller || a.id === roller.id || nearEnough(a, roller, src.ally)) : mine.filter(a => a === roller || a.id === roller.id);
+    // Your own roll, or (Fortune's Favour) an ally's within range: on your side, never an enemy's.
+    const who = src.ally ? mine.filter(a => a === roller || a.id === roller.id || (allies(a, roller) && nearEnough(a, roller, src.ally))) : mine.filter(a => a === roller || a.id === roller.id);
     for (const actor of who) {
       const item = actor.items.find(src.find);
       if (!item) continue;
@@ -83,6 +85,13 @@ export function rerollsFor(message, user = game.user) {
   return out;
 }
 
+/** On the same side: their tokens' dispositions match (and aren't neutral). */
+export function allies(a, b) {
+  const da = (a.getActiveTokens?.()?.[0]?.document ?? a.prototypeToken)?.disposition ?? 0;
+  const db = (b.token ?? b.getActiveTokens?.()?.[0]?.document ?? b.prototypeToken)?.disposition ?? 0;
+  return da !== 0 && da === db;
+}
+
 /** Two creatures within `feet` of each other on the scene being viewed (an ally's roll for Fortune's Favour). */
 function nearEnough(a, b, feet) {
   const ta = a.getActiveTokens?.()?.[0]?.document, tb = b.token ?? b.getActiveTokens?.()?.[0]?.document;
@@ -92,12 +101,14 @@ function nearEnough(a, b, feet) {
 
 /** Spend the use (or Luck, asked), then reroll the card here or on the GM's client. */
 async function useReroll(message, { src, actor, item, act }) {
+  // Already rerolled by this (the card changed since it was drawn): nothing is spent.
+  if (!sourceFits(src, game.messages?.get?.(message.id)?.flags?.[SYS] ?? message.flags?.[SYS])) return false;
   if (act) {
     if (!(await item._spendFor(act))) return false;
   } else if (!(await item._spendUses(1))) return false;
-  const label = actor.id === (ChatMessage.getSpeakerActor(message.speaker)?.id) ? src.label : `${src.label}, ${actor.name}`;
-  if (message.canUserModify(game.user, "update")) await rerollD20(message, label);
-  else if (game.users?.activeGM) game.socket.emit(SOCKET, { action: "rerollCard", messageId: message.id, label, actorUuid: actor.uuid, itemId: item.id });
+  const by = actor.id === (ChatMessage.getSpeakerActor(message.speaker)?.id) ? "" : actor.name;
+  if (message.canUserModify(game.user, "update")) await rerollD20(message, src.label, by);
+  else if (game.users?.activeGM) game.socket.emit(SOCKET, { action: "rerollCard", messageId: message.id, source: REROLLS.indexOf(src), actorUuid: actor.uuid, itemId: item.id });
   else { ui.notifications.warn("No GM is here to change that card: the use is spent, so roll the d20 again by hand."); return true; }
   return true;
 }
@@ -108,9 +119,13 @@ export async function rerollFor(msg, senderId) {
   const message = game.messages.get(String(msg.messageId ?? ""));
   const actor = await fromUuid(String(msg.actorUuid ?? "")).catch(() => null);
   if (!sender || !message || !actor?.testUserPermission(sender, "OWNER")) return null;
-  const src = REROLLS.find(r => String(msg.label ?? "").startsWith(r.label));
+  const src = REROLLS[Number(msg.source)];
   if (!src || !actor.items.get(String(msg.itemId ?? "")) || !sourceFits(src, message.flags?.[SYS])) return null;
-  return rerollD20(message, String(msg.label).slice(0, 80));
+  // Fortune's Favour for someone else: an ally's roll only.
+  let roller = null;
+  try { roller = ChatMessage.getSpeakerActor(message.speaker); } catch { roller = null; }
+  if (src.ally && roller && roller.id !== actor.id && !allies(actor, roller)) return null;
+  return rerollD20(message, src.label, roller && roller.id !== actor.id ? actor.name : "");
 }
 
 export function registerRerolls() {

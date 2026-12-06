@@ -135,14 +135,14 @@ async function onDropped(actor) {
 /*  Read the Quarry                             */
 /* -------------------------------------------- */
 
-/** What a Hunter learns of a creature it marks: its weakest save and what it resists, shrugs off or fears. Pure. */
+/** What a Hunter learns of a creature it marks: its weakest save, and any Resistance or vulnerability (the book's words). Pure. */
 export function quarryText(target) {
   const saves = target?.system?.saveList ?? [];
   const weakest = saves.length ? saves.reduce((a, b) => ((b.total ?? 0) < (a.total ?? 0) ? b : a)) : null;
   const t = target?.system?.traits ?? {};
   const list = xs => (xs ?? []).map(x => String(x)).filter(Boolean).join(", ");
   return [weakest ? `Weakest save: ${weakest.label} (${weakest.total >= 0 ? "+" : ""}${weakest.total})` : "",
-    `Resistances: ${list(t.resist) || "none"}`, `Immunities: ${list(t.immune) || "none"}`, `Vulnerabilities: ${list(t.vuln) || "none"}`].filter(Boolean);
+    `Resistances: ${list(t.resist) || "none"}`, `Vulnerabilities: ${list(t.vuln) || "none"}`].filter(Boolean);
 }
 
 async function readTheQuarry(effect) {
@@ -197,6 +197,10 @@ export function registerMarks() {
       if (!actor.isOwner) return ui.notifications.warn(`Only ${actor.name}'s owner can use it.`);
       btn.disabled = true;
       if (btn.dataset.heal) {
+        // Once a card, even after a reload (the card is the GM's, so the character keeps the record).
+        const done = actor.getFlag(SYS, "markHealed") ?? [];
+        if (done.includes(message.id)) return ui.notifications.info(`${actor.name} has already taken that HP.`);
+        await actor.setFlag(SYS, "markHealed", [...done.slice(-20), message.id]);
         await actor.applyDamage(Number(btn.dataset.heal) || 0, { mult: -1 });
         return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>${esc(actor.name)} regains ${Number(btn.dataset.heal) || 0} HP (${esc(item.name)}).</p>` });
       }

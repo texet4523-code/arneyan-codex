@@ -26,12 +26,12 @@
    {
     "name": "Cowed",
     "target": "target",
-    "rounds": "10",
+    "rounds": "encounter",
     "statuses": [],
     "rules": [
      {
       "key": "note.save",
-      "value": "Cowed: while it can see the Knight, its speed is halved when it moves away from the Knight.",
+      "value": "Cowed: while it can see the Knight, its speed is halved when it moves towards or away from the Knight.",
       "when": "",
       "label": ""
      }

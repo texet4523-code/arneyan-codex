@@ -124,7 +124,8 @@ export async function d20Roll({ actor, title, parts = [], mode = 0, why = null, 
   // worked out again when a button is pressed (the arneyanRollChanged hook, redo.mjs).
   const second = SECOND_KINDS.includes(kind) && !autoFail && !extra.noSecond && (manualAdvantage() && !why?.auto ? true : chosenDis || !(why?.adv?.length && why?.dis?.length)) && !fixedDis;
   if (second) { flags.mode = mode; flags.dice = (roll.dice?.[0]?.results ?? []).map(r => r.result); }
-  if (second && typeof footer === "function") {
+  // Kept for every d20 roll whose result can change afterwards (a second die, a reroll: a natural 1 Lucky turns into a hit).
+  if (SECOND_KINDS.includes(kind) && !autoFail && typeof footer === "function") {
     flags.footers = {
       nat1: footer({ natural: 1, crit: false, outcome: "nat1", synthetic: true }), crit: footer({ natural: 20, crit: true, outcome: "nat20", synthetic: true }),
       hit: footer({ natural: 10, crit: false, outcome: "success", synthetic: true }), miss: footer({ natural: 10, crit: false, outcome: "failure", synthetic: true }),
@@ -287,12 +288,24 @@ export async function secondDie(message, dir) {
  * Fallback, Fortune's Favour, Sea Legs; the Lucky feat). `label` names what rerolled it; each source once a card. Run by
  * whoever may rewrite the card (the roller or the GM). Returns the updated message, or null.
  */
-export async function rerollD20(message, label) {
+export async function rerollD20(message, label, by = "") {
   const flags = message?.flags?.[SYS];
   if (!flags || !SECOND_KINDS.includes(flags.kind) || flags.autoFail || flags.kind === "contest") return null;
-  if ((flags.rerolled ?? []).includes(label) || !message.canUserModify(game.user, "update")) return null;
+  if ((flags.rerolled ?? []).includes(label) || !message.canUserModify(game.user, "update") || message._arnReroll) return null;
+  message._arnReroll = true;  // one at a time: two quick clicks reroll once
+  try {
+    return await rerollOnce(message, label, by);
+  } finally {
+    message._arnReroll = false;
+  }
+}
+
+async function rerollOnce(message, label, by = "") {
   const roll = await new Roll("1d20").evaluate();
   await Promise.resolve(game.dice3d?.showForRoll?.(roll, game.user, true, message.whisper?.length ? [...message.whisper] : null, !!message.blind)).catch(() => null);
+  // Someone else (the GM, the player) rerolled it while the dice rolled.
+  const flags = game.messages?.get?.(message.id)?.flags?.[SYS] ?? message.flags[SYS];
+  if ((flags.rerolled ?? []).includes(label)) return null;
   const first = Number(flags.natural) || 0, kept = roll.total;
   const total = flags.total - first + kept, burned = flags.luckBurned || 0, shown = total + burned;
   const critAt = flags.critAt ?? 20;
@@ -335,7 +348,7 @@ export async function rerollD20(message, label) {
   let notes = html.querySelector(".arn-notes");
   if (!notes) { notes = html.createElement("ul"); notes.className = "arn-notes"; (html.querySelector(".arn-footer") ?? html.querySelector(".arn-card"))?.before(notes); }
   const li = html.createElement("li");
-  li.textContent = `Rerolled (${label}): ${kept} replaces ${first}, and stands.`;
+  li.textContent = `Rerolled (${label}${by ? `, ${by}` : ""}): ${kept} replaces ${first}, and stands.`;
   notes.append(li);
   const update = { content: html.body.innerHTML, [`flags.${SYS}.natural`]: kept, [`flags.${SYS}.total`]: total, [`flags.${SYS}.rerolled`]: [...(flags.rerolled ?? []), label],
     ...(Array.isArray(flags.dice) ? { [`flags.${SYS}.dice`]: [kept] } : {}), ...(flags.kind === "attack" ? { [`flags.${SYS}.crit`]: crit } : {}) };

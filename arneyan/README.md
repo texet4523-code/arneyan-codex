@@ -9,9 +9,9 @@ Ancestry powers and marks, the first batch from the QoL review. Your world updat
 - **Ancestry powers have buttons and counts.** Every once-a-day (or once-an-encounter) power has its own uses on the sheet. Where the book allows "1 Luck for a second use", a use with none left asks to spend 1 Luck. The powers:
   - Dragonborn breath weapon: Reflex save card at your Ancestry Save DC, and your draconic type's damage (character level).
   - Tiefling Fiendish Retort: your bloodline's damage, twice a day from 11th.
-  - Innate spells cast at your level: Drow Dancing Lights, Darkness and Faerie Fire; Deep Gnome Blindness/Deafness; Duergar Enlarge/Reduce for 1 Luck.
+  - Innate spells cast at your level: Drow Dancing Lights, Darkness and Faerie Fire; Deep Gnome Blindness/Deafness; Duergar Enlarge/Reduce for 1 Luck, in place of a second Invisibility.
   - Duergar and Firbolg vanishing: Invisible, ending when you attack or cast.
-  - Goliath Mountain Endurance and Dwarf Stonebraced: offered privately when they apply (when hurt; on a critical hit).
+  - Goliath Mountain Endurance and Dwarf Stonebraced: offered privately when they apply (when hurt, giving back up to what the hit took; on a critical hit).
   - Bugbear and Goblin bonus damage, Lizardfolk Swamp's Grip (Fortitude save, then Restrained), Changeling, Mindryath, Wood Elf and Automaton powers, an Aasimar's light, wings (fly speed from 3rd) and Ascension (5th).
   - Half-Orc Onslaught: one more attack for 1 Luck.
 - **Rules that now apply themselves:** a Half-Orc's Brutal Strikes (one more weapon die on a critical), an Orc's two-handed reroll of 1s, a Bugbear's longer reach, Dwarves and Duergar keeping their speed when over the inventory limit, a Beasthide Shifter's temporary HP each time it shifts, and Half-Orc and Orc Relentless Endurance (dropping to 1 HP instead of 0, once a day).

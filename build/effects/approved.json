@@ -457,7 +457,7 @@
    }
   ],
   "summary": "Advantage reminders on farming and foraging checks and on saves against fear (Brave Heart, always on).",
-  "manual": "Lucky rerolls; Nimble.",
+  "manual": "Nimble (moving through a larger creature's space).",
   "confidence": "high",
   "approved": "Kieran in chat, 19 Oct 2026: \"make the ancestry traits and stuff apply\" (ancestries only)"
  },
@@ -698,7 +698,7 @@
    }
   ],
   "summary": "Advantage reminders on Perception by smell/hearing and tunnel navigation.",
-  "manual": "Bite; Nimble Escape; Cheek Pouch.",
+  "manual": "Nimble Escape; Cheek Pouch.",
   "confidence": "high",
   "approved": "Kieran in chat, 19 Oct 2026: \"make the ancestry traits and stuff apply\" (ancestries only)"
  },
@@ -2133,12 +2133,12 @@
    {
     "name": "Cowed",
     "target": "target",
-    "rounds": 10,
+    "rounds": "encounter",
     "statuses": [],
     "rules": [
      {
       "key": "note.save",
-      "value": "Cowed: while it can see the Knight, its speed is halved when it moves away from the Knight."
+      "value": "Cowed: while it can see the Knight, its speed is halved when it moves towards or away from the Knight."
      }
     ]
    }

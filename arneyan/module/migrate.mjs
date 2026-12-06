@@ -886,6 +886,8 @@ export const VISION_0217 = "0.10.151";
 
 /** Batch A of the QoL review (F-R20): ancestry traits' uses and buttons, natural weapons. */
 export const ANCESTRY_0218 = "0.10.152";
+/** The trait rule keys 0.10.152 brought (the migration adds only these). */
+const NEW_TRAIT_RULES = new Set(["switch.temp", "reach", "crit.dice", "speed.fly"]);
 
 /**
  * What an older character's ancestry traits lack that the ancestry now gives them (build_ancestry_choices.py POWERS):
@@ -917,14 +919,17 @@ export function ancestryPowerFixes(actor, packAnc, extras, weapon) {
     }
     if (Object.keys(u).length) items.push({ _id: item.id, ...u });
   };
+  // Only the rules this update brought (a rule taken off on purpose before stays off).
+  const fresh = rs => rs.filter(r => NEW_TRAIT_RULES.has(r.key) || (r.key === "adv.save" && r.label === "1st Generation"));
   for (const item of mine) {
     const t = (s.traitList ?? []).find(x => x.name === item.name);
-    if (t) { fill(item, extras(t, o), t.rules ?? []); continue; }
-    if (o && item.name === `${s.choice.label}: ${o.name}`) { fill(item, extras(o, o), (o.rules ?? []).map(r => ({ ...r, label: r.label || o.name.replace(/\s*\(.*\)$/, "") }))); continue; }
+    if (t) { fill(item, extras(t, o), fresh(t.rules ?? [])); continue; }
+    if (o && item.name === `${s.choice.label}: ${o.name}`) { fill(item, extras(o, o), fresh(o.rules ?? []).map(r => ({ ...r, label: r.label || o.name.replace(/\s*\(.*\)$/, "") }))); continue; }
     // HB v0.10.118: a Genasi's caste lines were given to every Genasi as traits of their own (Earth, Water, Air).
     if (packAnc.name === "Genasi" && /^(Fire|Earth|Water|Air)$/.test(item.name)) stray.push(item.name);
   }
-  for (const t of s.traitList ?? []) if (t.weapon && ![...actor.items].some(i => i.type === "weapon" && i.name === t.weapon.name)) create.push(weapon(t.weapon, anc));
+  // Natural weapons on a world character only (an unlinked token's copy follows its actor).
+  if (!actor.isToken) for (const t of s.traitList ?? []) if (t.weapon && ![...actor.items].some(i => i.type === "weapon" && (i.name === t.weapon.name || i.flags?.[SYS]?.source === `${anc.id}.${t.weapon.name}`))) create.push(weapon(t.weapon, anc));
   return items.length || create.length || stray.length ? { items, create, stray } : null;
 }
 export const VISION_MOVES = new Map([

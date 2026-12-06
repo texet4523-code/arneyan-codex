@@ -177,6 +177,8 @@ export function openings(actor, target, { me, them, allies = [], opposite = () =
   if (assassin) {
     if (!hasActed(target)) why.push("it hasn't acted yet this encounter");
     if (markedBy(target, actor, "Studied")) why.push("it is your Studied target");
+    // A Dossier makes it your Studied target from the start of your next fight with it (Assassin, 6th).
+    else if (markedBy(target, actor, "Dossier")) why.push("you have a Dossier on it (your Studied target)");
     return why;
   }
   if (st.has("restrained")) why.push("it is Restrained");

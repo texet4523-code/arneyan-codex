@@ -11,7 +11,7 @@ import { TOUCH_ATTACK, TOUCH_OLD_NAMES, TOUCH_THEN_SAVE } from "./touch.mjs";
 import { ARNEYAN } from "./config.mjs";
 import { publicName } from "./expand.mjs";
 import { damageRoll, resolveFormula } from "./rolls.mjs";
-import { effectDataFor, applyEffectTo, startConcentration } from "./effects.mjs";
+import { effectDataFor, applyEffectTo, startConcentration, endOnAction } from "./effects.mjs";
 import { tagDamage, show3d } from "./dsn.mjs";
 
 const { DialogV2 } = foundry.applications.api;
@@ -514,6 +514,8 @@ export async function readScroll(item, event) {
  * damage and effect buttons, then the effects on the caster and concentration.
  */
 export async function castSpellCard(actor, sp, { cl, dc, from }) {
+  // Casting ends what ends on a cast (Invisibility), from a scroll, a wand or an innate spell alike.
+  await endOnAction(actor, "cast").catch(() => null);
   const data = { cl, level: actor.system.level ?? cl };
   const s = sp.system ?? {};
   const out = [`<p class="arn-card-meta">From ${esc(from)} · caster level ${cl}${s.save ? ` · DC ${dc}` : ""}</p>`];

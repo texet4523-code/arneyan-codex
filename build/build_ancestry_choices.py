@@ -81,7 +81,8 @@ POWERS = {
     "Duergar": {
         r"^Innate Invisibility": {"uses": DAY(1), "activities": [
             {"name": "Invisibility", "kind": "note", "cost": 1, "effect": "Invisible (innate)", "text": "You turn Invisible until you attack or cast, or up to 1 minute."},
-            {"name": "Enlarge/Reduce (1 Luck)", "kind": "spell", "formula": "Enlarge/Reduce", "cost": 0, "luck": 1, "text": "For 1 Luck, cast Enlarge/Reduce instead."}],
+            {"name": "Enlarge/Reduce (1 Luck)", "kind": "spell", "formula": "Enlarge/Reduce", "ability": "con", "cost": 0, "luck": 1,
+             "text": "For 1 Luck, cast Enlarge/Reduce instead of a second Invisibility (once a day: the use 1 Luck buys)."}],
             "applies": [{"name": "Invisible (innate)", "target": "self", "rounds": "10", "statuses": ["invisible"], "rules": [], "endsOn": "attack, cast"}]},
     },
     "Dwarf": {
@@ -90,7 +91,7 @@ POWERS = {
     "Firbolg": {
         r"^Speech of Beast and Leaf": {"uses": DAY(1), "activities": [{"name": "Vanish", "kind": "note", "cost": 1, "effect": "Invisible (Firbolg)",
             "text": "As part of your movement: invisible until you attack or cast, or until the end of your next turn."}],
-            "applies": [{"name": "Invisible (Firbolg)", "target": "self", "rounds": "2", "statuses": ["invisible"], "rules": [], "endsOn": "attack, cast"}]},
+            "applies": [{"name": "Invisible (Firbolg)", "target": "self", "rounds": "1", "statuses": ["invisible"], "rules": [], "endsOn": "attack, cast"}]},
     },
     "Gnome": {r"^Clever Fallback": {"uses": DAY(1)}},
     "Goblin": {
@@ -99,7 +100,7 @@ POWERS = {
     },
     "Goliath": {
         r"^Mountain Endurance": {"uses": DAY(1), "activities": [{"name": "Mountain Endurance", "kind": "heal", "formula": "1d12 + @con.mod", "target": "self", "cost": 1,
-            "text": "When hit: reduce the damage by 1d12 + your Constitution modifier (apply this as healing to take it back off)."}]},
+            "text": "When hit: reduce the damage by 1d12 + your Constitution modifier (apply it as healing, no more than the hit took; the private card when you're hurt does this for you)."}]},
     },
     "Half-Elf": {r"^Dual Heritage": {"uses": DAY(1)}},
     "Half-Orc": {
@@ -112,7 +113,7 @@ POWERS = {
     "Hobgoblin": {r"^Fortune's Favour": {"uses": DAY(1)}},
     "Lizardfolk": {
         r"^Bite": {"weapon": {"name": "Bite", "damage": "1d4", "damageType": "piercing"}},
-        r"^Swamp's Grip": {"uses": DAY(), "save": "fort", "applies": [{"name": "Restrained (Swamp's Grip)", "target": "target", "rounds": "1", "statuses": ["restrained"], "rules": []}]},
+        r"^Swamp's Grip": {"uses": DAY(), "save": "fort", "applies": [{"name": "Grappled and Restrained (Swamp's Grip)", "target": "target", "rounds": "1", "statuses": ["restrained"], "rules": []}]},
     },
     "Mindryath": {r"^Roving Grace": {"uses": DAY(), "activities": [{"name": "Roving Grace", "kind": "note", "cost": 1,
         "text": "Cross between the Feywild and the material plane without a portal or ritual, arriving at the matching point on the other plane (no passengers)."}]}},

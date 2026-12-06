@@ -57,9 +57,10 @@
       "name": "Enlarge/Reduce (1 Luck)",
       "kind": "spell",
       "formula": "Enlarge/Reduce",
+      "ability": "con",
       "cost": 0,
       "luck": 1,
-      "text": "For 1 Luck, cast Enlarge/Reduce instead."
+      "text": "For 1 Luck, cast Enlarge/Reduce instead of a second Invisibility (once a day: the use 1 Luck buys)."
      }
     ],
     "applies": [

@@ -1706,7 +1706,6 @@ export class ArneyanItem extends Item {
     if (actor?.system.noCast) return ui.notifications.warn(`${actor.name} cannot cast spells right now (${actor.mods.sources("no.cast").join(", ")}).`);
     if (this._forsakenBlocked()) return null;
     if (actor && canvas?.scene) (await import("./qol.mjs")).warnSpellRange(actor, this);
-    if (actor) await endOnAction(actor, "cast").catch(() => null);
     if (actor?.type === "character") {
       caster = this.caster;
       if (caster && sys.level > 0) {
@@ -1738,6 +1737,7 @@ export class ArneyanItem extends Item {
     }
     // Casting ends hiding (once the spell is really cast: slots and uses checked).
     if (actor) await endHiding(actor, "casts a spell").catch(() => null);
+    if (actor) await endOnAction(actor, "cast").catch(() => null);
     const cl = caster?.classLevel ?? actor?.system.spellcasting?.level ?? actor?.system.level ?? 1;
     const self = await this._applySelf(cl);
     const lines = [];
@@ -1958,7 +1958,7 @@ export class ArneyanItem extends Item {
    * Are there `cost` uses to spend (its own or its pool's)? Warns when not. A pool the character doesn't have (a class
    * the GM keeps as edited, so the update didn't add Patron Favour) doesn't block the power: it's used, uncounted.
    */
-  _canSpend(cost = 1, { quiet = false } = {}) {
+  _canSpend(cost = 1) {
     if (!(cost > 0)) return true;
     const pool = String(this.system.uses?.pool ?? "").trim();
     if (pool && !this.usesStore) { ui.notifications.warn(`${this.name} spends ${pool}, which ${this.actor?.name ?? "this character"} doesn't have: not counted. Add the ${pool} feature to track it.`); return true; }
@@ -1966,7 +1966,7 @@ export class ArneyanItem extends Item {
     if (c && c.value < cost) {
       // Out of uses, but 1 Luck buys another ("1 Luck for a second use"): asked when it's spent.
       if (this.luckUseLeft > 0 && cost === 1) return true;
-      if (!quiet) ui.notifications.warn(c.item === this ? `${this.name} has no uses left.` : `No ${c.label} left for ${this.name}.`);
+      ui.notifications.warn(c.item === this ? `${this.name} has no uses left.` : `No ${c.label} left for ${this.name}.`);
       return false;
     }
     return true;
@@ -2004,12 +2004,18 @@ export class ArneyanItem extends Item {
   }
 
   /** An option's own Luck cost (Onslaught, a Duergar's Enlarge/Reduce): spent now; false when there isn't enough. */
-  async _spendActLuck(act) {
+  async _spendActLuck(act, { check = false } = {}) {
     const n = Number(act?.luck) || 0;
     if (!n || !this.actor) return true;
     const luck = Number(this.actor.system?.luck?.value) || 0;
     if (luck < n) { ui.notifications.warn(`${act.name || this.name} costs ${n} Luck; ${this.actor.name} has ${luck}.`); return false; }
+    // On a feature whose uses Luck can add to (a Duergar's Invisibility: "1 Luck for a second use, or to cast
+    // Enlarge/Reduce instead"), the option is that Luck-bought use: one a period, shared with a second use.
+    const bought = Number(this.system.uses?.luck) > 0;
+    if (bought && !(this.luckUseLeft > 0)) { ui.notifications.warn(`${this.name}: the use 1 Luck buys is already spent ${this.system.uses?.per === "encounter" ? "this encounter" : "today"}.`); return false; }
+    if (check) return true;
     await this.actor.update({ "system.luck.value": luck - n });
+    if (bought) await this.update({ [`flags.${SYS}.luckBought`]: (Number(this.flags?.[SYS]?.luckBought) || 0) + 1 });
     return true;
   }
 
@@ -2143,6 +2149,8 @@ export class ArneyanItem extends Item {
       if (spent === null) return null;
       act = { ...act, cost: spent };
     }
+    // An innate spell that can't be cast now (Paralysed, silenced; not in the compendium) spends nothing.
+    if (act.kind === "spell" && !(await this._innateReady(act))) return null;
     if (!(await this._spendFor(act))) return null;
     if (!(await this._spendActLuck(act))) return null;
     // An option with its own daily (weekly, monthly) count and no use of the item's (Animate Dead's free corpses,
@@ -2225,14 +2233,22 @@ export class ArneyanItem extends Item {
    */
   async _castInnate(act, left = "") {
     const actor = this.actor;
-    if (actor.system?.noCast) { ui.notifications.warn(`${actor.name} cannot cast spells right now.`); return null; }
     const { spellByName, castSpellCard } = await import("./gear.mjs");
     const sp = await spellByName(act.formula);
-    if (!sp) { ui.notifications.warn(`${act.formula} isn't in the Spells compendium.`); return null; }
+    if (!sp) return null;
     const level = Number(actor.system?.level) || 1;
     const dc = actor.getRollData?.()?.ancDC?.[act.ability] ?? 10 + ARNEYAN.halfLevel(level);
-    await endOnAction(actor, "cast").catch(() => null);
     return castSpellCard(actor, sp.toObject(), { cl: level, dc, from: `${this.name}${left ? `, ${left}` : ""}` });
+  }
+
+  /** Can this innate spell be cast now (not barred from casting, and in the Spells compendium)? Warns when not. */
+  async _innateReady(act) {
+    const actor = this.actor;
+    if (!actor) return false;
+    if (actor.system?.noCast) { ui.notifications.warn(`${actor.name} cannot cast spells right now.`); return false; }
+    const { spellByName } = await import("./gear.mjs");
+    if (!(await spellByName(act.formula))) { ui.notifications.warn(`${act.formula} isn't in the Spells compendium.`); return false; }
+    return true;
   }
 
   /**
@@ -2276,7 +2292,7 @@ export class ArneyanItem extends Item {
     // Enough uses for it? Spent only once an attack has actually rolled. Luck it costs (Onslaught): spent now.
     const cost = Number(act.cost ?? 1);
     if (!this._canSpend(cost)) return null;
-    if (!(await this._spendActLuck(act))) return null;
+    if (!(await this._spendActLuck(act, { check: true }))) return null;
     const notes = [];
     if (act.text) notes.push(`${this.name}: ${act.text}`);
     if (cost > 0 && this.usesCount) notes.push(ArneyanItem.usesLeftText(this.usesCount, cost));
@@ -2315,6 +2331,7 @@ export class ArneyanItem extends Item {
       // The first attack that rolls spends the use (and notes a feature used out of turn in chat), once.
       if (!out.length) {
         await this._spendUses(cost);
+        await this._spendActLuck(act);
         await this._reacted(act);
         await this._selfForActivity(lvl, act);
       }

@@ -979,7 +979,7 @@
         "formula": "1d12 + @con.mod",
         "target": "self",
         "cost": 1,
-        "text": "When hit: reduce the damage by 1d12 + your Constitution modifier (apply this as healing to take it back off)."
+        "text": "When hit: reduce the damage by 1d12 + your Constitution modifier (apply it as healing, no more than the hit took; the private card when you're hurt does this for you)."
        }
       ]
      },
@@ -1135,7 +1135,7 @@
       "formula": "1d12 + @con.mod",
       "target": "self",
       "cost": 1,
-      "text": "When hit: reduce the damage by 1d12 + your Constitution modifier (apply this as healing to take it back off)."
+      "text": "When hit: reduce the damage by 1d12 + your Constitution modifier (apply it as healing, no more than the hit took; the private card when you're hurt does this for you)."
      }
     ]
    },
