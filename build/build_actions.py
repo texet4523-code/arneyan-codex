@@ -191,7 +191,7 @@ def build(_icon=None):
             if "Contest" in effect:
                 html += contest
             if name == "Shield Blow":
-                html += "<p>The save DC is 10 + half your level (minimum 1) + your Strength modifier. A creature that saves against your Shield Blow is immune to it for the rest of the fight.</p>"
+                html += "<p>The save is against your Class Save DC, using Strength or Dexterity, whichever is higher.</p>"
             ability(name, html, manoeuvres, n * 10)
             group[name] = label
             n += 1

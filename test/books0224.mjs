@@ -22,7 +22,12 @@ const act = Object.fromEntries(pack("actions").map(d => [d.name, strip(d.system.
 assert.match(act["Dirty Trick"], /once per encounter/);
 assert.match(act["Taunt"], /once per encounter/);
 assert.match(act["Delay"], /you can Delay/);
+assert.match(act["Called Shot"], /never cancels this Disadvantage/);
+assert.match(act["Shield Blow"], /Class Save DC, using Strength or Dexterity/);
+assert.doesNotMatch(act["Shield Blow"], /immune to it|10 \+ half your level/);
 const combat = fs.readFileSync(new URL("../arneyan/module/combat.mjs", import.meta.url), "utf8");
 assert.match(combat, /Dirty Trick once per encounter\./);
-assert.doesNotMatch(combat, /Dirty Trick once per fight/);
+assert.doesNotMatch(combat, /Dirty Trick (once per|this) fight/);
+const config = fs.readFileSync(new URL("../arneyan/module/config.mjs", import.meta.url), "utf8");
+assert.match(config, /You can use the Cleave manoeuvre with this weapon/);
 console.log("books0224 ok");

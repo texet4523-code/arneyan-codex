@@ -752,7 +752,7 @@ export async function startContest(actor, kind, event = null, { target: given = 
   if (kind === "escape" && !mst.has("restrained")) return ui.notifications.warn(`${actor.name} isn't Restrained.`);
   const fight = combatFor(actor);
   if (kind === "dirty" && fight?.started && (target.flags?.[SYS]?.dirtyTricked ?? []).includes(`${fight.id}:${actor.uuid}`)) {
-    return ui.notifications.warn(`${target.name} has already fallen for ${actor.name}'s Dirty Trick this fight.`);
+    return ui.notifications.warn(`${target.name} has already fallen for ${actor.name}'s Dirty Trick this encounter.`);
   }
   // Weapon traits: Entangling (Trip and Grapple) and Sunder (Disarm) give Advantage when the attempt is made with it.
   const extraAdv = [];

@@ -7,6 +7,8 @@ Version 0.10.159 · Foundry v13 and v14 · **Playtest release**
 The Player's Handbook 0.10.122: the Codex reworded to the house style. Wording only; nothing plays differently.
 
 - **Actions:** Break Free, Called Shot, Delay, Dirty Trick, Fighting Defensively, Shield Blow and Taunt carry the new wording. Dirty Trick and Taunt now say once per encounter, and the Dirty Trick card says the same.
+- **Shield Blow** drops an old note the book no longer has: its save is against your Class Save DC (Strength or Dexterity, whichever is higher), and a creature that saves is not immune to the next one.
+- **Cleaving** (weapon trait) reads "You can" as in the Codex.
 - **Firearms:** the Musket, Rifle and Long Rifle list their ranges as written in the Catalogue (40–80ft); attacks still read the normal and long range from them.
 - **Rule books:** Book I (Core Rules) and Book V (the Catalogue) follow the books.
 

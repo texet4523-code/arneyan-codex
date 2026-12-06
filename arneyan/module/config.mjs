@@ -133,7 +133,7 @@ ARNEYAN.weaponTraits = {
   "Versatile": { text: "The damage die steps up one size when wielded two-handed (d6 to d8, d8 to d10, d10 to d12, 2d4 to 2d6).", auto: "The damage card offers the two-handed roll." },
   "Heavy": { text: "Disadvantage on the attack roll unless your Strength score is 13 or higher.", auto: "Disadvantage applied (Small creatures always; Large never)." },
   "Armour Piercing": { text: "Ignores 2 points of the target's AC from armour specifically (not Dexterity or Feats).", auto: "Reminder on the attack card." },
-  "Cleaving": { text: "You may use the Cleave manoeuvre with this weapon up to twice per turn instead of once." },
+  "Cleaving": { text: "You can use the Cleave manoeuvre with this weapon up to twice per turn instead of once." },
   "Brace": { text: "Advantage on the attack roll against a charging enemy (stacks with Receiving Charge).", auto: "Reminder on the attack card." },
   "Sunder": { text: "Advantage on Disarm attempts and on checks to break objects." },
   "Finesse": { text: "Use Dexterity instead of Strength for attack and damage.", auto: "Uses the better of Strength and Dexterity." },

@@ -227,7 +227,7 @@ assert.deepEqual(actions["Hide"].system.activities.map(a => [a.kind, a.ability])
 assert.equal(actions["Break Free"].flags.arneyan?.contest, "escape", "Break Free uses the break-free contest");
 assert.ok(C.CONTESTS[actions["Break Free"].flags.arneyan.contest], "a contest combat.mjs knows");
 assert.ok(actions["Guard"].system.description.replace(/<\/?strong>/g, "").includes("attacks against that ally have Disadvantage"));
-assert.ok(actions["Shield Blow"].system.description.includes("10 + half your level"), "Shield Blow states its DC");
+assert.ok(actions["Shield Blow"].system.description.includes("Class Save DC, using Strength or Dexterity"), "Shield Blow states its DC as the Codex does");
 
 /* Sheet: combat tools, off-hand button, non-lethal track; damage card buttons. */
 const render = hbs(root);
