@@ -1,6 +1,30 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.156 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.157 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.157
+
+The smaller riders and buttons for the remaining classes: the last batch from the QoL review.
+
+- **Under a hit:**
+  - **Disarming Strike** (and the Black Street's Anything Goes from 1st).
+  - The Rogue's **Dirty Fighting** Dirty Trick, and **Snatch** in place of the Exploit die (with its Pick Pocket DC).
+  - The Guild Robin's **Guild Contract** mark.
+  - The Watchman's **Precision Placement** Called Shot.
+  - The Duellist's **Counterstroke** die.
+- **Contests:** Dirty Fighting's Advantage on Dirty Trick, Disarm and Trip applies by itself, and Dexterity can be used for Disarm.
+- **Out-of-turn card:** Perfect Parry, The Last Word, and Zindel of Mournas's once-a-day take-the-hit.
+- **Turn card:** the Rogue's Cunning Step and Fleet Shadow.
+- **Gunslinger:**
+  - **Grit** keeps you at 1 HP by itself when you would drop, once a day (the Freelance's Stubborn rolls the HP back instead).
+  - The Sentinel's **Patient Aim** allows 5ft of movement for Dead Eye (and Dead Aim from 9th).
+  - **Legendary Shot** and **Fan the Hammer** are buttons.
+- **Bard:**
+  - **Exhort Greatness** gives its temporary HP (twice the creature's Level).
+  - The Skald's Exalt is offered as **Exalted (War Poem)**, with its rerolled 1s from 9th.
+- **Auras from kits:** the Court Mage's **Watchful** (allies within 10ft, Advantage against surprise) and the Fey Warden's **Fey Warding** at 9th.
+- **Witch:** **Patron's Change** brings its claws (1d6, lethal). Existing Witches get them in the world update.
+- **Reminders where there were none:** Hit and Run, Balestra, Woodland Stride, Stillness of Mind, Fearsome Name, Vanishing Shot, Spear Discipline, Sea Shanty, Hostile Crowd, Deckhand's Footing, and the kits' Advantage on checks (Tomb-Wise, Lone Hunter, Raider's Eye, Old Growth and others).
 
 ## What's new in 0.10.156
 
