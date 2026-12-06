@@ -2314,7 +2314,7 @@
   "activities": [],
   "confidence": "high",
   "why": "Once/day lightning strike: 3d6, Reflex save for half. HB 0.10.127: the count tracks the once-per-day lightning strike (twice from 9th); the once-per-encounter push is by hand. Daily dice gain one at 5th, 11th and 17th.",
-  "damage": "(3+floor((@cl+1)/6))d6",
+  "damage": "(3+min(3, floor((@cl+1)/6)))d6",
   "damageType": "lightning",
   "save": "ref",
   "uses": {
@@ -2326,23 +2326,23 @@
  "Granted Power (Akadi)|Deity: Akadi (Paladin)": {
   "activities": [],
   "confidence": "high",
-  "why": "Once/day lightning strike: 3d6, Reflex save for half.",
-  "damage": "(3+floor((@cl+1)/6))d6",
+  "why": "HB 0.10.127: once per day, when your Smite hits, lightning strikes the target for +3d6 lightning damage (no save); one more die at 5th, 11th and 17th, twice a day from 9th.",
+  "damage": "(3+min(3, floor((@cl+1)/6)))d6",
   "damageType": "lightning",
-  "save": "ref"
+  "save": ""
  },
  "Granted Power (Bahamut)|Deity: Bahamut (Cleric)": {
   "activities": [],
   "confidence": "high",
   "why": "Once/day 15ft cone of the chosen type: 2d6, Reflex half (type left to the player).",
-  "damage": "(2+floor((@cl+1)/6))d6",
+  "damage": "(2+min(3, floor((@cl+1)/6)))d6",
   "save": "ref"
  },
  "Granted Power (Kossuth)|Deity: Kossuth (Cleric)": {
   "activities": [],
   "confidence": "high",
   "why": "Once/day 15ft cone of fire: 2d6, Reflex half.",
-  "damage": "(2+floor((@cl+1)/6))d6",
+  "damage": "(2+min(3, floor((@cl+1)/6)))d6",
   "damageType": "fire",
   "save": "ref"
  },
@@ -2350,7 +2350,7 @@
   "activities": [],
   "confidence": "high",
   "why": "Once/day 15ft cone of the chosen type: 2d6, Reflex half (type left to the player).",
-  "damage": "(2+floor((@cl+1)/6))d6",
+  "damage": "(2+min(3, floor((@cl+1)/6)))d6",
   "save": "ref"
  },
  "Bloodline Awakening|Void-blooded (Sorcerer)": {

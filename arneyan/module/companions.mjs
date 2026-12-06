@@ -414,7 +414,8 @@ export async function syncCompanions(master) {
 async function baseStats(c) {
   const uuid = c.getFlag(SYS, "bestiary");
   const src = uuid ? await fromUuid(uuid).catch(() => null) : null;
-  return src?.system ?? c.system;
+  // No Bestiary block to read: its own stored data (never the prepared data, which carries effects' HP changes).
+  return src?.system ?? c._source?.system ?? c.system;
 }
 
 /* -------------------------------------------- */

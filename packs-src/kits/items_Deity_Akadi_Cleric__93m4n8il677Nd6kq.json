@@ -24,7 +24,7 @@
      "formula": "1:1, 9:2"
     },
     "save": "ref",
-    "damage": "(3+floor((@cl+1)/6))d6",
+    "damage": "(3+min(3, floor((@cl+1)/6)))d6",
     "damageType": "lightning",
     "rules": [
      {
