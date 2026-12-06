@@ -56,7 +56,7 @@ export const PROMPTS = [
   { item: "Guardian's Reach", on: "belowHalf", who: "ally", range: "reach", text: "Move up to half your speed to stand beside it, without provoking; attacks against it have Disadvantage until the start of your next turn." },
   { item: "Combat Reflexes", act: "Attack of Opportunity", orItem: true, on: "leave", who: "self", text: "Attack of Opportunity: one melee attack (it left your reach; moving past or through it counts too, and Disengage prevents it)." },
   { item: "Run Them Down", on: "leave", who: "self", need: "raging", text: "Move up to half your speed after it; if you end beside it, attack it once." },
-  { item: "Hold Ground", on: "endNear", who: "self", text: "Move 5ft without provoking; its first attack before your next turn has Disadvantage if you're now next to an ally." },
+  { item: "Hold Ground", on: "endNear", who: "self", text: "Move 5ft without provoking. If you end that move next to an ally, its first attack before your next turn has Disadvantage." },
   { item: "Hold the Line", on: "moveNear", who: "self", text: "It makes a Reflex save against your Class Save DC or its movement ends." },
   { item: "Brace and Fire", on: "charge", who: "self", text: "If it charged you: one ranged attack against it before it reaches you (Dead Eye applies)." },
   // Ancestry traits (Character Creation).

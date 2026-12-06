@@ -84,13 +84,13 @@ export function ridersFor(actor, weapon, target, { melee = !weapon?.system?.rang
     const drake = feature(actor, "Drake's Fury"), cheap = feature(actor, "Cheap Shot");
     // Wall-Breaker, Break the Line: a Brutal shove lets you step into the space it left (15ft shoves from 9th).
     const btl = feature(actor, "Break the Line");
-    const btlText = btl ? ` Break the Line: when you shove it, you may step into the space it left as part of the same attack, provoking no Attacks of Opportunity${bl >= 9 ? "; your shoves move it 15ft" : ""}.` : "";
+    const btlText = btl ? ` Break the Line: when you shove it, you can step into the space it left as part of the same attack, provoking no Attacks of Opportunity${bl >= 9 ? "; your shoves move it 15ft" : ""}.` : "";
     if (brutal && !drake && (!target || sizeIdx(target) <= sizeIdx(actor) + 1)) out.push({ key: "brutal", label: "Brutal", text: `${brutal.text}${btlText}`, act: brutal, item: rs, times: bl >= 8 ? 2 : 1 });
     if (drake) for (const [kind, label] of [["trip", "Trip"], ["grapple", "Grapple"]])
-      out.push({ key: "drakes-fury", label: `Drake's Fury: ${label}`, text: `Drake's Fury (once a round while raging): a ${label} contest against the creature you hit, with Advantage.`, contest: kind, adv: "Drake's Fury", item: drake });
+      out.push({ key: "drakes-fury", label: `Drake's Fury: ${label}`, text: `Drake's Fury (while raging, once per round): a ${label} contest against the creature you hit, with Advantage.`, contest: kind, adv: "Drake's Fury", item: drake });
     const intim = feature(actor, "Intimidate");
     if (actOf(rs, "Terrifying") && intim && !cheap) out.push({ key: "terrifying", label: "Terrifying", text: actOf(rs, "Terrifying").text, use: intim, item: rs });
-    if (cheap) out.push({ key: "cheap-shot", label: "Cheap Shot: Dirty Trick", text: `Cheap Shot (once a round while raging): a Dirty Trick against the creature you hit${bl >= 9 ? ", with Advantage" : ""}.`, contest: "dirty", adv: bl >= 9 ? "Cheap Shot" : "", item: cheap });
+    if (cheap) out.push({ key: "cheap-shot", label: "Cheap Shot: Dirty Trick", text: `Cheap Shot (while raging, once per round): a Dirty Trick against the creature you hit${bl >= 9 ? ", with Advantage" : ""}.`, contest: "dirty", adv: bl >= 9 ? "Cheap Shot" : "", item: cheap });
     const cf = feature(actor, "Cleaving Fury");
     if (cf && melee && weaponDiceOf(weapon)) {
       // From 15th it adds your Rage bonus (+4 from 15th).
@@ -130,7 +130,7 @@ export function ridersFor(actor, weapon, target, { melee = !weapon?.system?.rang
   const kf = feature(actor, "Knight's Favour");
   if (kf && weaponDiceOf(weapon)) {
     const die = weaponDiceOf(weapon).match(/d\d+/i)?.[0] ?? "d6";
-    out.push({ key: "knights-favour", label: "Knight's Favour die", text: `Knight's Favour: one extra weapon damage die (1${die}), once a round (yours or an ally's hit). It can land on the same hit as Inspire's extra die.`, damage: { formula: `1${die}`, type: weapon.system.damageType ?? "" }, item: kf, joins: ["champions-blow", "honour-doubled"] });
+    out.push({ key: "knights-favour", label: "Knight's Favour die", text: `Knight's Favour: one extra weapon damage die (1${die}), once per round (yours or an ally's hit). It can land on the same hit as Inspire's extra die.`, damage: { formula: `1${die}`, type: weapon.system.damageType ?? "" }, item: kf, joins: ["champions-blow", "honour-doubled"] });
   }
   const challenged = target && markedBy(target, actor, "Challenged");
   const cb = feature(actor, "Champion's Blow");
@@ -389,11 +389,11 @@ function favourForAllies(message, html, f, attacker, weapon, target) {
   row.querySelectorAll("button").forEach(btn => btn.addEventListener("click", async ev => {
     ev.preventDefault();
     const k = knights[Number(btn.dataset.index)];
-    if (!k || usedThisRound(k)["knights-favour"] >= 1) return ui.notifications.warn("Knight's Favour: once a round.");
+    if (!k || usedThisRound(k)["knights-favour"] >= 1) return ui.notifications.warn("Knight's Favour: once per round.");
     btn.disabled = true;
     const kf = feature(k, "Knight's Favour");
     await damageRoll({ actor: k, item: kf, title: `Knight's Favour on ${attacker.name}'s hit`, formula: `1${die}`, damageType: weapon.system.damageType || "", crit: false,
-      notes: ["Knight's Favour: one extra weapon damage die on an ally's hit (once a round)."], hits: target ? [{ name: target.name, uuid: target.uuid }] : null });
+      notes: ["Knight's Favour: one extra weapon damage die on an ally's hit (once per round)."], hits: target ? [{ name: target.name, uuid: target.uuid }] : null });
     const stamp = stampOf(k);
     if (stamp) { const used = usedThisRound(k); used["knights-favour"] = (used["knights-favour"] ?? 0) + 1; await k.setFlag(SYS, "riders", { stamp, used }).catch(() => null); }
   }));

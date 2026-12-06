@@ -420,7 +420,7 @@
     "name": "Primeval Will",
     "kind": "temp",
     "formula": "2*@cl",
-    "text": "Once per day, when damage takes you to half your HP or less, you may gain temporary HP equal to twice your Barbarian level until the encounter ends. If that damage would take you to 0 HP or below, the temporary HP apply to it first.",
+    "text": "Once per day, when damage takes you to half your HP or less, you can gain temporary HP equal to twice your Barbarian level until the encounter ends. If that damage would take you to 0 HP or below, the temporary HP apply to it first.",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -563,7 +563,7 @@
    {
     "name": "Unbroken",
     "kind": "note",
-    "text": "Once per day, when reduced to 0 HP or below, immediately stand at 1 HP. No save, no check.",
+    "text": "Once per day, when you are reduced to 0 HP or below, you drop to 1 HP instead and stay on your feet. No save or check is needed.",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -877,7 +877,7 @@
    {
     "name": "Parrying Stance",
     "kind": "note",
-    "text": "Out of turn, when a melee attack would hit you while you are unarmed and unarmoured: add your Wisdom modifier to your AC against that attack, after the attacker rolls. Up to {1:1, 6:2, 11:3, 16:4, 20:5} a round (from 5th, as many as your Deflect attempts).{1:, 7: Once per round, when this turns a melee hit into a miss, you may hold the weapon (the attacker takes it back with a Strength contest).}",
+    "text": "Out of turn, when a melee attack would hit you while you are unarmed and unarmoured: add your Wisdom modifier to your AC against that attack, after the attacker rolls. Up to {1:1, 6:2, 11:3, 16:4, 20:5} a round (from 5th, as many as your Deflect attempts).{1:, 7: Once per round, when this turns a melee hit into a miss, you can hold the weapon. The attacker can take it back with a Strength contest.}",
     "minLevel": 0,
     "cost": 0,
     "per": "round",
@@ -3133,7 +3133,7 @@
     "cost": 1,
     "target": "one",
     "effect": "Stunned",
-    "text": "The default. Declare before the attack roll; use it once the attack hits (a miss costs nothing): 1 ki, and the target makes a Fortitude save against your Class Save DC or is Stunned for 1 round (1d4 rounds from 10th level). Once per round; it must be a primary attack."
+    "text": "The default. Declare before the attack roll; use it once the attack hits (a miss costs nothing): 1 ki, and the target makes a Fortitude save against your Class Save DC or is Stunned for 1 round (1d4 rounds from 10th level). Once per round; it must be a primary unarmed attack."
    }
   ],
   "uses": {
@@ -3152,7 +3152,7 @@
     "cost": 2,
     "target": "self",
     "maxLevel": 14,
-    "text": "At the start of your turn, spend 2 ki to end one condition affecting you (stunned, paralysed, poisoned, frightened, charmed and the like), with no action needed, even while incapacitated."
+    "text": "At the start of your turn, spend 2 ki to end one condition affecting you, such as Stunned, Paralysed, Poisoned, Frightened or Charmed. It costs no action and works even while you are Incapacitated."
    },
    {
     "name": "Body of Iron Made Whole",
@@ -3180,7 +3180,7 @@
     "save": "fort",
     "cost": 4,
     "target": "one",
-    "text": "Declare before the attack roll; use it once a hit deals damage: 4 ki, and the target (Level no more than half your Monk level) makes a Fortitude save against your Class Save DC or dies. From 12th you may delay the death up to rounds equal to your Monk level. No effect on undead, oozes or elementals."
+    "text": "Declare before the attack roll; use it once a hit deals damage: 4 ki, and the target (Level no more than half your Monk level) makes a Fortitude save against your Class Save DC or dies. From 15th you can delay the death: it dies at any point you choose within rounds equal to your Monk level, or you can release the sentence with a successful touch attack. No effect on undead, oozes or elementals."
    }
   ],
   "uses": {
@@ -3256,14 +3256,14 @@
     "count": "2",
     "disadvantage": "extra",
     "cost": 0,
-    "text": "One additional weapon attack as part of your attack action, with Disadvantage that no Advantage cancels. After it, one Trip, Disarm or Dirty Trick contest against its target if it is within your reach (30ft for a Sharpshooter's bow or crossbow), hit or miss; or, if it hit, one Fighter Manoeuvre on it instead. On top of any rider, and it doesn't use up a once-per-round use."
+    "text": "One additional weapon attack as part of your attack action, with Disadvantage that no Advantage cancels. After it, one Trip, Disarm or Dirty Trick contest against its target if it is within your reach (30ft for a Sharpshooter's bow or crossbow), hit or miss; or, if it hit, one Fighter Manoeuvre on it instead. In addition to any rider, and it doesn't use up a once-per-round use."
    },
    {
     "name": "Press On (first attack hit)",
     "kind": "attacks",
     "count": "1",
     "cost": 0,
-    "text": "Your first attack hit: the extra attack has no Disadvantage. After it, one Trip, Disarm or Dirty Trick contest against its target if it is within your reach (30ft for a Sharpshooter's bow or crossbow), hit or miss; or, if it hit, one Fighter Manoeuvre on it instead. On top of any rider, and it doesn't use up a once-per-round use."
+    "text": "Your first attack hit: the extra attack has no Disadvantage. After it, one Trip, Disarm or Dirty Trick contest against its target if it is within your reach (30ft for a Sharpshooter's bow or crossbow), hit or miss; or, if it hit, one Fighter Manoeuvre on it instead. In addition to any rider, and it doesn't use up a once-per-round use."
    }
   ],
   "confidence": "high",
@@ -4502,7 +4502,7 @@
    {
     "name": "Brutal",
     "kind": "save",
-    "text": "Brutal style, while raging: when you hit a creature no more than one size larger than you, shove it 10ft or knock it Prone, your choice, never both (a Fortitude save against your Class Save DC). {1:Once per round., 8:On two hits each round; choose for each.}",
+    "text": "Brutal style, while raging: when you hit a creature no more than one size larger than you, it makes a Fortitude save against your Class Save DC. On a failure, you shove it 10ft or knock it Prone (your choice, never both). {1:Once per round., 8:On two hits each round; choose for each.}",
     "minLevel": 0,
     "cost": 0,
     "per": "round",

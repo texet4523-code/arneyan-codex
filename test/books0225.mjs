@@ -50,4 +50,13 @@ assert.match(anc["Ysoki"], /when you Disengage, you can also Hide/);
 assert.match(anc["Changeling"], /as your action, change your appearance/);
 const pa = pack("feats").find(d => d.name === "Power Attack");
 assert.match(strip(pa.system.description), /you can make an attack with/);
+/* Review of 0.10.160: texts as the book words them, and Hand-to-Hand Combat's Advantage on its contests. */
+const cf = Object.fromEntries(pack("class-features").map(d => [d.name, d]));
+const acts = n => (cf[n].system.activities ?? []).map(a => a.text).join(" ");
+assert.match(acts("Ki: Death Strike"), /From 15th you can delay the death/);
+assert.match(acts("Unbroken"), /you drop to 1 HP instead and stay on your feet/);
+assert.match(acts("Primeval Will"), /you can gain temporary HP/);
+assert.deepEqual(cf["Hand-to-Hand Combat"].system.rules.filter(r => /^adv\./.test(r.key)).map(r => r.key), ["adv.contest.grapple", "adv.contest.overbear"]);
+const ootSrc = fs.readFileSync(new URL("../arneyan/module/outofturn.mjs", import.meta.url), "utf8");
+assert.match(ootSrc, /If you end that move next to an ally, its first attack before your next turn has Disadvantage/);
 console.log("books0225 ok");

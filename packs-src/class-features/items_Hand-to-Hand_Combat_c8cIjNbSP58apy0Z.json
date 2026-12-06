@@ -53,9 +53,15 @@
   ],
   "rules": [
    {
-    "key": "adv.attack",
+    "key": "adv.contest.grapple",
     "value": "1",
-    "when": "overbearing and grappling attacks",
+    "when": "",
+    "label": ""
+   },
+   {
+    "key": "adv.contest.overbear",
+    "value": "1",
+    "when": "",
     "label": ""
    },
    {

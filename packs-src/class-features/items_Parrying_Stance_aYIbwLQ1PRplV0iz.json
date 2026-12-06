@@ -30,7 +30,7 @@
     "damageType": "",
     "ability": "",
     "save": "",
-    "text": "Out of turn, when a melee attack would hit you while you are unarmed and unarmoured: add your Wisdom modifier to your AC against that attack, after the attacker rolls. Up to {1:1, 6:2, 11:3, 16:4, 20:5} a round (from 5th, as many as your Deflect attempts).{1:, 7: Once per round, when this turns a melee hit into a miss, you may hold the weapon (the attacker takes it back with a Strength contest).}",
+    "text": "Out of turn, when a melee attack would hit you while you are unarmed and unarmoured: add your Wisdom modifier to your AC against that attack, after the attacker rolls. Up to {1:1, 6:2, 11:3, 16:4, 20:5} a round (from 5th, as many as your Deflect attempts).{1:, 7: Once per round, when this turns a melee hit into a miss, you can hold the weapon. The attacker can take it back with a Strength contest.}",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 0,

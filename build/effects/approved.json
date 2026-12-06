@@ -1886,7 +1886,7 @@
    },
    {
     "key": "note.damage",
-    "value": "Battle Space: {15:a Flank Attack also pushes the target 5ft and deals +1 damage die}."
+    "value": "Battle Space: {15:a Flank Attack also pushes the target 5ft and deals an extra weapon damage die}."
    }
   ],
   "summary": "Flank Attack reminder (you flank whenever an ally is also in melee with the target); from 15th +1 AC unless two-handed, and a Flank Attack pushes 5ft and deals +1 damage die. HB v0.10.86 (class rebuild, level cap 20): steps moved.",
@@ -2197,9 +2197,12 @@
   "container": "passive",
   "rules": [
    {
-    "key": "adv.attack",
-    "value": 1,
-    "when": "overbearing and grappling attacks"
+    "key": "adv.contest.grapple",
+    "value": 1
+   },
+   {
+    "key": "adv.contest.overbear",
+    "value": 1
    },
    {
     "key": "unarmed.dice",
@@ -2207,7 +2210,7 @@
     "label": "Monk Progression Table"
    }
   ],
-  "summary": "Advantage reminder on overbearing and grappling.",
+  "summary": "Advantage on Overbear and Grapple contests (applied by the contest roll).",
   "manual": "Unarmed damage table and extra unarmed attacks. Until 9th level all your blows in a turn go at the same creature (HB v0.10.71).",
   "confidence": "high"
  },
