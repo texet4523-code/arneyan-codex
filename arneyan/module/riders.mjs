@@ -196,7 +196,7 @@ export function ridersFor(actor, weapon, target, { melee = !weapon?.system?.rang
   // Watchman, Precision Placement: once per round, a firearm hit becomes a Called Shot (Leg; Arm too from 9th).
   const pp = feature(actor, "Precision Placement"), cs = feature(actor, "Called Shot");
   if (pp && isFirearm(weapon)) {
-    const parts = levelIn(actor, "Gunslinger") >= 9 ? ["Leg", "Arm"] : ["Leg"];
+    const parts = levelIn(actor, "Gunslinger") >= 9 && cs ? ["Leg", "Arm"] : ["Leg"];
     // Before the Called Shot feature (4th), from 1st: the save on a plain card (the Codex's Called Shot: Leg).
     const LEG = "Leg: it makes a Fortitude save against your Class Save DC or its speed is halved for 1 round (see Called Shot in the Codex).";
     for (const p of parts) {

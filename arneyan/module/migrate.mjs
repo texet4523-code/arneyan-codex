@@ -1630,7 +1630,7 @@ export async function runMigration({ force = false, legacy = null } = {}) {
         // A Witch with Patron's Change from before: its natural weapon (QoL Batch E).
         // (Not for a Patron's Change this run just granted: its own hook adds the claws.)
         const pc = actor.items.find(i => i.type === "ability" && i.name === "Patron's Change");
-        const fresh = pc && Date.now() - (Number(pc._stats?.createdTime) || 0) < 120000;
+        const fresh = pc && (Number(game.time?.serverTime) || Date.now()) - (Number(pc._stats?.createdTime) || 0) < 120000;
         const claws = fresh ? null : (await import("./qol.mjs")).patronClaws(actor);
         if (claws) await actor.createEmbeddedDocuments("Item", [claws], { arneyanMigration: true }).catch(err => console.warn(`Arneyan | ${actor.name}`, err));
       }

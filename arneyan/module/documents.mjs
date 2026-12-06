@@ -1151,7 +1151,7 @@ export class ArneyanActor extends Actor {
       if (stubborn) { try { back = Math.max(1, (await new Roll(gl >= 9 ? "2d6" : "1d6").evaluate()).total); } catch { back = 1; } }
       value = Math.min(back, maxHp);
       await grit.update({ "system.uses.value": Math.max(0, (Number(grit.system.uses.value) || 0) - 1) });
-      lines.push(stubborn ? `Grit (Stubborn): recovers to ${back} HP instead` : "Grit: stays at 1 HP instead");
+      lines.push(stubborn ? `Grit (Stubborn): recovers to ${value} HP instead` : "Grit: stays at 1 HP instead");
     }
     // The Armourer's Great Work, The Walking Fortress (20th): once per encounter, dropping to 0 HP, the suit keeps you
     // standing at 1 HP (not optional: it happens by itself).
