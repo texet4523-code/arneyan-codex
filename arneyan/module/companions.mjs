@@ -6,7 +6,7 @@
  *   Witch, Familiar            1 HP per two Witch levels (minimum 1), AC 14; from 6th (Bonded Familiar) 1 HP per level, AC 16
  *   Wizard, Summon Familiar    half the caster's maximum HP
  *   Ranger (Beast Master)      Level half the Ranger level, rounded up (HB v0.10.76)
- *   Paladin, Divine Mount      Warhorse, Light (or Warpony), with maximum HP
+ *   Paladin, Divine Mount      Warhorse, Light (or Warpony), 24 HP plus twice the Paladin level
  *   Knight, Birthright Mount   Warhorse, Light (15 HP + 2 × Knight level)
  *   Artificer (Construct Engineer), Construct Companion: d8 Hit Dice equal to Artificer level, AC 14 +1 per four
  *     levels, attack as Martial BtH for its Hit Dice, saves half level (minimum +1), +1 damage per four levels

@@ -1,6 +1,10 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.162 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.163 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.163
+
+The Player's Handbook 0.10.131 (text only): the Divine Mount's description no longer says "with maximum HP" (either mount has 24 HP plus twice your Paladin level, as built since 0.10.161), and the Cleric and Paladin 9th-level deity line says a god's own 9th-level line comes in addition to the second daily use, unless it says it replaces it (Selûne's). Nothing plays differently.
 
 ## What's new in 0.10.162
 
