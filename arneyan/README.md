@@ -1,6 +1,10 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.153 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.154 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.154
+
+- **Fixed:** Dwarves and Duergar now really keep their speed when over the inventory limit (found testing 0.10.152).
 
 ## What's new in 0.10.153
 

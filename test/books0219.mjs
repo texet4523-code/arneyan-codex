@@ -114,3 +114,11 @@ assert.match(src("companions.mjs"), /name="count"/, "raise several at once");
 // Pack Hunter (Chain, 7th), in the documents.
 assert.match(src("documents.mjs"), /Pack Hunter \(no Advantage cancels it\)/);
 console.log("books0219 ok");
+
+// TAC test of 0.10.152 (6 Dec): a Dwarf's speed.steady is a number rule, so it's read with sum(), not has().
+const E = await import("../arneyan/module/effects.mjs");
+const ms = new E.ModSet();
+ms.add({ key: "speed.steady", value: "1", when: "", label: "Dwarf" });
+assert.equal(ms.sum("speed.steady"), 1);
+assert.match(fs.readFileSync(new URL("../arneyan/module/data/actor-models.mjs", import.meta.url), "utf8"), /over && !\(mods\.sum\("speed\.steady"\) > 0\)/);
+console.log("books0219 speed.steady ok");

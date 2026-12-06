@@ -425,7 +425,7 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
     // Speed −10ft over the limit, and another −10ft for every full 5 slots over (1-4 over: −10, 5-9: −20...).
     s.inventory.overBy = s.inventory.over ? Math.round((s.inventory.used - s.inventory.max) * 100) / 100 : 0;
     // A Dwarf's or Duergar's speed isn't reduced by encumbrance (speed.steady).
-    s.inventory.speedPenalty = s.inventory.over && !mods.has("speed.steady") ? 10 * (1 + Math.floor(s.inventory.overBy / 5)) : 0;
+    s.inventory.speedPenalty = s.inventory.over && !(mods.sum("speed.steady") > 0) ? 10 * (1 + Math.floor(s.inventory.overBy / 5)) : 0;
     if (s.inventory.over) {
       const label = "Over the inventory limit";
       mods.add({ key: "adv.check.dex", value: -1, label, when: "", data: base });
