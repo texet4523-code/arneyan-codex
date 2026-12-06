@@ -32,6 +32,7 @@ import { registerIntegrations } from "./integrations.mjs";
 import { registerGmTools } from "./gmtools.mjs";
 import { registerPeriodicUses } from "./periodic.mjs";
 import { registerStairs } from "./stairs.mjs";
+import { registerTokenizer } from "./tokenizer.mjs";
 import { registerWorld } from "./world.mjs";
 import { registerArt } from "./art.mjs";
 import { registerBulkSelect } from "./bulkselect.mjs";
@@ -118,6 +119,7 @@ Hooks.once("init", () => {
   registerGmTools();
   registerPeriodicUses();
   registerStairs();
+  registerTokenizer();
   registerWorld();
   registerArt();
   registerRedo();

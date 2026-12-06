@@ -1,6 +1,10 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.165 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.166 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.166
+
+- **Make a token:** a simple built-in tokenizer. Open it from the round button at the top of a character or creature sheet, or right-click an actor in the Actors list. Choose a picture from the server or your computer (or drop a picture file, or one from Foundry's file browser, on the frame), drag it to frame it, zoom with the slider or the mouse wheel, pick a round or square token, a border colour and width, and a background. *Save token* saves a 400px picture in your world's *tokens* folder and sets it as the token (linked tokens already on maps change too). Tick *Also use the picture as the portrait* to set the sheet's picture as well. Players need the "Upload New Files" permission.
 
 ## What's new in 0.10.165
 

@@ -130,6 +130,7 @@
       <div class="arn-head-top">
         {{#if editMode}}<input class="arn-name" type="text" name="name" value="{{actor.name}}" placeholder="Name">{{else}}<h1 class="arn-name">{{actor.name}}</h1>{{/if}}
         {{#if isGM}}{{#if isNpc}}{{#if editable}}<a class="arn-shape-btn" data-action="randomArt" data-tooltip="Random art: another picture of this monster from your art packs ({{#if actor.isToken}}this token only{{else}}the token it places{{/if}})"><i class="fa-solid fa-dice"></i></a>{{/if}}{{/if}}{{/if}}
+        {{#if editable}}<a class="arn-shape-btn" data-action="makeToken" data-tooltip="Make a token: frame a picture as a round or square token"><i class="fa-solid fa-circle-user"></i></a>{{/if}}
         {{#if fromBestiary}}<a class="arn-shape-btn" data-action="refreshMonster" data-tooltip="Update from the Bestiary (after a system update)"><i class="fa-solid fa-rotate"></i></a>{{/if}}
         {{#if editable}}{{#unless transformed}}{{#unless shapeOut}}<a class="arn-shape-btn" data-action="changeShape" data-tooltip="Change shape: a harmless creature or an object (or drag any creature onto this sheet)"><i class="fa-solid fa-paw"></i></a>{{/unless}}{{/unless}}{{/if}}
         {{#if editMode}}{{#if isGM}}{{#unless transformed}}<a class="arn-shape-btn" data-action="importSheet" data-tooltip="Import: fill this sheet from an import block a chat wrote (replaces what's on it)"><i class="fa-solid fa-file-import"></i></a>{{/unless}}{{/if}}{{/if}}

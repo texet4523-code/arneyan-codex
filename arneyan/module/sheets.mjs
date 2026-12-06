@@ -215,6 +215,7 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
       lastChance: ArneyanActorSheet.#lastChance,
       revertShape: ArneyanActorSheet.#revertShape,
       randomArt: ArneyanActorSheet.#randomArt,
+      makeToken: ArneyanActorSheet.#makeToken,
       openShape: ArneyanActorSheet.#openShape,
       revertShapeOut: ArneyanActorSheet.#revertShapeOut,
       ...combatSheetActions,
@@ -700,6 +701,11 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
   }
   static #lastChance(event) { return this.document.lastChance(event); }
   static #revertShape() { return revertTransform(this.document); }
+  static async #makeToken() {
+    const { openTokenizer } = await import("./tokenizer.mjs");
+    await openTokenizer(this.document);
+  }
+
   static async #randomArt() {
     const { randomArt } = await import("./art.mjs");
     if (await randomArt(this.document)) this.render();
