@@ -45,12 +45,79 @@
      {
       "key": "adv.check.cha",
       "value": "1",
-      "when": "vs dragons and dragon-blooded creatures",
+      "when": "to awe or intimidate a creature of lower Level than you",
       "label": ""
      }
     ],
     "toggle": false,
-    "active": false
+    "active": false,
+    "optionChoice": {
+     "label": "Dragon type",
+     "max": "1",
+     "options": [
+      {
+       "name": "Fire",
+       "text": "Resistance 5 to fire.",
+       "rules": [
+        {
+         "key": "resist",
+         "value": "fire 5",
+         "when": "",
+         "label": "Bloodline Ability"
+        }
+       ]
+      },
+      {
+       "name": "Cold",
+       "text": "Resistance 5 to cold.",
+       "rules": [
+        {
+         "key": "resist",
+         "value": "cold 5",
+         "when": "",
+         "label": "Bloodline Ability"
+        }
+       ]
+      },
+      {
+       "name": "Lightning",
+       "text": "Resistance 5 to lightning.",
+       "rules": [
+        {
+         "key": "resist",
+         "value": "lightning 5",
+         "when": "",
+         "label": "Bloodline Ability"
+        }
+       ]
+      },
+      {
+       "name": "Acid",
+       "text": "Resistance 5 to acid.",
+       "rules": [
+        {
+         "key": "resist",
+         "value": "acid 5",
+         "when": "",
+         "label": "Bloodline Ability"
+        }
+       ]
+      },
+      {
+       "name": "Poison",
+       "text": "Resistance 5 to poison.",
+       "rules": [
+        {
+         "key": "resist",
+         "value": "poison 5",
+         "when": "",
+         "label": "Bloodline Ability"
+        }
+       ]
+      }
+     ],
+     "value": []
+    }
    },
    {
     "name": "Bloodline Awakening",

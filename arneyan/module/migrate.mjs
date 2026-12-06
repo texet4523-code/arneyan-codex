@@ -788,7 +788,9 @@ export function spellFieldsFill(item, src) {
   return upd;
 }
 
-export const CLASS_REWORK = "0.10.160";   // HB v0.10.124: Drake's Followers splits Drake's Instincts from Drake's Fury. Before: 0.10.148, HB v0.10.110: Illusionist and Wizard slot tables (15th to 18th), the Illusionist's always-prepared spells, the Glamourwright's Charisma. Before: 0.10.147, HB v0.10.108: the Chain's Unbroken Chain (9th) and Two servants (15th) swap places. Before: 0.10.146, Deadly Shot at 5th; 0.10.143, the Swashbuckler and Archer rebuilt, the Chain's Arrival kit entries
+export const CLASS_REWORK = "0.10.167";   // 0.10.167: a Warlock's Eldritch Invocations at 1st (its Pact's two invocations, F-R29). Before: 0.10.160, HB v0.10.124: Drake's Followers splits Drake's Instincts from Drake's Fury. Before: 0.10.148, HB v0.10.110: Illusionist and Wizard slot tables (15th to 18th), the Illusionist's always-prepared spells, the Glamourwright's Charisma. Before: 0.10.147, HB v0.10.108: the Chain's Unbroken Chain (9th) and Two servants (15th) swap places. Before: 0.10.146, Deadly Shot at 5th; 0.10.143, the Swashbuckler and Archer rebuilt, the Chain's Arrival kit entries
+/** 0.10.167: an ancestry's weapon of choice (Half-Elf, Human) gets its pick on the sheet. */
+export const TRAIT_WEAPONS = "0.10.167";
 /** 0.10.156: a kit's Reshapes line that swaps a class feature ("Armoured Fury takes Thick Hide's place") now replaces it. */
 export const KIT_REPLACES = "0.10.157";   // 0.10.156: kit swaps listed; 0.10.157: Patron's Change claws added too (runs once more for both)
 
@@ -1617,11 +1619,24 @@ export async function runMigration({ force = false, legacy = null } = {}) {
   }
   if (rework) {
     const P = await import("./progression.mjs");
-    const opts = { arneyanGrant: true };
+    // The world update adds them for the GM: a feature with a choice (Eldritch Invocations) shows its Choose button on the
+    // sheet for the player, instead of asking the GM.
+    const opts = { arneyanGrant: true, arneyanNoChoice: true };
     await classRework(only ? game.actors.filter(a => only.actors.has(a.id)) : game.actors, fetch,
       { cls: (actor, cls, ids) => P.syncClassFeatures(actor, cls, opts, { only: ids }), kit: (actor, kit, ids) => P.syncKitFeatures(actor, kit, opts, { only: ids }),
         spells: (actor, cls) => P.syncGrantedSpells(actor, cls, opts) },
       notes, { kitBefore, kitNamesBefore, worldItems: only ? [] : (game.items?.contents ?? []), classOf: P.classForKit });
+  }
+  // 0.10.167: the weapon training an ancestry leaves to the player (Half-Elf, Human) shows its Choose weapon button.
+  if (due && newerThan(TRAIT_WEAPONS, from) && !newerThan(TRAIT_WEAPONS, version)) {
+    try {
+      const { traitWeaponPicks } = await import("./progression.mjs");
+      for (const actor of game.actors.filter(a => a.type === "character" && (!only || only.actors.has(a.id)))) {
+        const ups = actor.items.filter(i => /^weapon training$/i.test(i.name) && !i.system?.weaponChoice?.max && traitWeaponPicks(i.system?.description))
+          .map(i => ({ _id: i.id, "system.weaponChoice": { max: String(traitWeaponPicks(i.system.description)), value: [] } }));
+        if (ups.length) await actor.updateEmbeddedDocuments("Item", ups, { arneyanMigration: true }).catch(err => console.warn(`Arneyan | ${actor.name}`, err));
+      }
+    } catch (err) { console.warn("Arneyan | ancestry weapon step", err); }
   }
   // 0.10.156: class features a kit now replaces, listed for the GM (after the refresh brought the kits' features up to date).
   if (due && newerThan(KIT_REPLACES, from) && !newerThan(KIT_REPLACES, version)) {

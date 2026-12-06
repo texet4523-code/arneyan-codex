@@ -21,7 +21,57 @@
   "dc": null,
   "damage": "",
   "level": 1,
-  "className": "Wizard"
+  "className": "Wizard",
+  "rules": [],
+  "toggle": false,
+  "active": false,
+  "optionChoice": {
+   "label": "School",
+   "max": "1:1, 10:2",
+   "options": [
+    {
+     "name": "Abjuration",
+     "text": "Abjuration: wards and protection.",
+     "rules": []
+    },
+    {
+     "name": "Conjuration",
+     "text": "Conjuration: summoning, creation and travel.",
+     "rules": []
+    },
+    {
+     "name": "Divination",
+     "text": "Divination: knowledge and sight.",
+     "rules": []
+    },
+    {
+     "name": "Enchantment",
+     "text": "Enchantment: charm and compulsion.",
+     "rules": []
+    },
+    {
+     "name": "Evocation",
+     "text": "Evocation: raw energy and force.",
+     "rules": []
+    },
+    {
+     "name": "Illusion",
+     "text": "Illusion: false senses.",
+     "rules": []
+    },
+    {
+     "name": "Necromancy",
+     "text": "Necromancy: death, life and the undead.",
+     "rules": []
+    },
+    {
+     "name": "Transmutation",
+     "text": "Transmutation: changing the nature of things.",
+     "rules": []
+    }
+   ],
+   "value": []
+  }
  },
  "effects": [],
  "folder": "ZIH0gIdHjvUp1Jp5",

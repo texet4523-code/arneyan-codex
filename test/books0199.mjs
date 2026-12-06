@@ -23,7 +23,7 @@ for (const [name, cls, id, old] of [["Master of the Dead", "Necromancer", "wUDfI
 const sc = read("spells").find(s => s.name === "Stumbling Curse");
 assert.ok(sc && !read("spells").some(s => s.name === "Hex of Stumbling"));
 assert.deepEqual(M.RENAMED_FEATURES[`Compendium.arneyan.spells.Item.${sc._id}`], [["Hex of Stumbling"], "Stumbling Curse"]);
-assert.equal(M.CLASS_REWORK, "0.10.160");
+assert.equal(M.CLASS_REWORK, "0.10.167");
 
 // Levels: War Magic at 2nd (K327 F11); Hag's Vigour stays at 1st (the Hit Die gives it; its heading sits under 8th).
 assert.equal(feat("War Magic", "Spellblade").system.level, 2);

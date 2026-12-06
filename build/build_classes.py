@@ -156,6 +156,10 @@ def slot_table(rows):
     return out
 
 BULLET_FEATURES = {"Fighter"}
+# Features the sheet needs earlier than the book's heading puts them (F-R29): the Warlock's Pact gives two invocations
+# at 1st ("Path & Kit"; "two invocations free at 1st"), and they are picked on Eldritch Invocations, so it comes at 1st
+# holding just those two; its own pick still comes at 2nd (its max is 1:2, 2:3, ...).
+FEATURE_LEVEL = {("Warlock", "Eldritch Invocations"): 1}
 STANDALONE = re.compile(r"^(?:(?:Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma|Attribute) Bonus|Renown: .+)$")
 
 
@@ -362,6 +366,7 @@ def build(icon_for_class):
             if not body.strip():
                 continue
             n = seen[f.name] = seen.get(f.name, -1) + 1
+            f.level = FEATURE_LEVEL.get((name, f.name), f.level)
             known = FEATURE_IDS.get(f"{name}|{f.name}", [])
             fdoc = item("class-features", f.name, "ability", {
                 "description": body, "source": {"book": "phb", "page": 0, "url": booksite.url("class", name)}, "kind": "class",

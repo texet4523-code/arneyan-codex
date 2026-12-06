@@ -1,0 +1,2021 @@
+{
+ "_id": "Drlbkgx1Rzm8GJrR",
+ "_key": "!actors!Drlbkgx1Rzm8GJrR",
+ "name": "Bimble Starspangle",
+ "type": "character",
+ "img": "systems/arneyan/assets/classes/Rogue.webp",
+ "folder": "ZbDWss82itrb7PS8",
+ "sort": 100,
+ "system": {
+  "abilities": {
+   "str": {
+    "value": 8
+   },
+   "dex": {
+    "value": 17
+   },
+   "con": {
+    "value": 13
+   },
+   "int": {
+    "value": 12
+   },
+   "wis": {
+    "value": 10
+   },
+   "cha": {
+    "value": 16
+   }
+  },
+  "luck": {
+   "value": 12,
+   "start": 12,
+   "max": 20
+  },
+  "attributes": {
+   "hp": {
+    "value": 7,
+    "max": 7,
+    "temp": 0
+   },
+   "speed": 30
+  },
+  "currency": {
+   "pp": 0,
+   "gp": 0,
+   "sp": 4,
+   "cp": 0
+  },
+  "details": {
+   "alignment": "Chaotic Neutral",
+   "deity": "",
+   "size": "small",
+   "languages": "Common, Goblin, Thieves' Cant",
+   "biography": "<p><em>Ready-made characters · Skirmisher and face</em></p><p>A goblin clown in a pointed star-spangled hat with red bobbles, a ruff as big as a cartwheel and a painted red nose. Bimble never stops performing: juggling, tumbling, pulling faces, bowing to applause that hasn&#x27;t started yet. Every crowd is an audience, and every audience has pockets. Bimble laughs loudest at the jokes nobody else gets, and keeps the hand crossbow up one frilly sleeve for when the show goes badly.</p><p><strong>Hook:</strong> Bimble&#x27;s old troupe, the Merry Ruin Players, left town owing money to everyone, and the creditors are sure the clown knows where they went.</p><h3>In a fight</h3><p>Stab whatever an ally is fighting: Exploit gives Advantage and +1d6. Shooting into a melee loses the Advantage, so save the hand crossbow for a foe on its own within 30ft. Feint in place of an attack for Advantage on your next one, or tumble away. In a crowd, pick a pocket, then vanish among the onlookers.</p>",
+   "backgroundStory": "<h3>Abilities</h3><p><strong>Exploit.</strong> Once per round, when you attack a creature within 5ft of one of your allies, Restrained, Prone or unable to see you: Advantage on the attack and +1d6 damage on a hit. Works at range within 30ft and needs no Hide check. It can&#x27;t combine with Backstab.</p><p><strong>Backstab.</strong> Once per round, when you hit a creature that can&#x27;t see you with a Light or Finesse melee weapon (your knives), double the weapon&#x27;s damage dice. It counts as an Exploit for Snatch and your kit.</p><p><strong>Snatch.</strong> Once per round, when your Exploit hits a creature within 5ft, you can take one item from it instead of the Exploit die: a Pick Pocket check against 10 + half its Level. As a Cutpurse, any item not held in a hand or worn as armour.</p><p><strong>Precise Strikes.</strong> +1 damage on every weapon hit (included above).</p><p><strong>Hide and Move Silently.</strong> Half speed or less: Advantage. Normal speed: a normal roll. Running or charging: Disadvantage. You can do both at once, and count as Hidden while lightly obscured even on a 12 to 14.</p><p><strong>Thief Skills.</strong> Trained in Lockpicking, Traps, Pick Pocket and Climb (Climb with Dexterity, at full speed with a hand free), on top of your 3 starting skills; Master in all four from 5th. You know Thieves&#x27; Cant.</p><p><strong>Lost in the Crowd (Cutpurse).</strong> Right after a Pick Pocket in a crowd, success or not, you can Hide at once even while watched, and a crowd of 10 or more counts as cover for you.</p><p><strong>Back Alley Economics (Cutpurse).</strong> Advantage on checks to fence stolen goods, value loot on the black market, and find a city&#x27;s back streets and shortcuts.</p><p><strong>Feint (1st, Specialist).</strong> Once per round, in place of one attack, make a Charisma (Deception) or Dexterity check against the target&#x27;s Wisdom check. On a success, choose one: it has Disadvantage on its next attack against you, or you have Advantage on your next attack against it.</p><p><strong>Skills.</strong> Tumbling and Juggling (Dexterity), and Disguise (Charisma). Knack: Tightrope Walking, with Advantage (not one of your 3 starting skills).</p><p><strong>Goblin.</strong> Small, speed 30ft, darkvision 60ft. Mob Tactics: a creature with two or more of your allies next to it can&#x27;t make Attacks of Opportunity against you, and you can move through its space. Once a day, bonus damage equal to your Level when you hurt a larger creature (1 Luck for another use).</p><p><strong>Made to order.</strong> The GM chose this gear rather than it being bought from starting money (a Rogue&#x27;s 2d6 gp wouldn&#x27;t stretch to the hand crossbow and the rest).</p><p><strong>Armour Class on the sheet:</strong> 10 + 2 (Leather Armour, light) + 2 (Dex) = 14</p>"
+  }
+ },
+ "items": [
+  {
+   "_id": "yQxkC1MT7rhHQFFN",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.yQxkC1MT7rhHQFFN",
+   "name": "Rogue",
+   "type": "class",
+   "img": "systems/arneyan/assets/classes/Rogue.webp",
+   "system": {
+    "description": "<table class=\"arn-table\"><thead><tr><th>Trait</th><th>Detail</th></tr></thead><tbody><tr><td>Key Attribute</td><td>Dexterity / Intelligence</td></tr><tr><td>Hit Die</td><td><strong>d6</strong></td></tr><tr><td>HP beyond 10th</td><td>+<strong>2 HP</strong> per level, plus your Constitution modifier</td></tr><tr><td>Complexity</td><td>★☆☆☆☆ Simple</td></tr><tr><td>Weapons</td><td>Blowpipe, broadsword, cat-o-nine-tails, cestus, club, dagger, dart, light hammer, hand axe, hand crossbow, javelin, knife, light crossbow, longsword, mace, main gauche, staff, rapier, sap, shortbow, short sword, sickle, sleeve tangler, spiked gauntlet, sling, whip</td></tr><tr><td>Armour</td><td>Light armour. Shields and heavier armour only through training, like any class.</td></tr><tr><td>BtH</td><td>+1 per 4 levels to 8th (+1), then +3 at 9th, +4 at 11th and +5 at 12th; the Knight track from 13th (+7 at 13th, +12 at 20th)</td></tr><tr><td>Identity</td><td>A skill expert and opportunist: locks, traps, scouting and talk, then a vicious strike from behind when the moment comes.</td></tr></tbody></table><h2>Rogue Progression Table</h2><p><em>These values apply from the listed level until the next row. Exploit's dice stay smaller than the Assassin's Sneak Attack because its trigger is easier to meet.</em></p><table class=\"arn-table\"><thead><tr><th>Lvl</th><th>Backstab multiplier</th><th>Exploit damage</th></tr></thead><tbody><tr><td>1</td><td>x2</td><td><strong>1d6</strong></td></tr><tr><td>5</td><td>x3</td><td><strong>2d6</strong></td></tr><tr><td>9</td><td>x4</td><td><strong>2d6</strong></td></tr><tr><td>13</td><td>x4</td><td><strong>3d6</strong></td></tr><tr><td>14</td><td>x5</td><td><strong>3d6</strong></td></tr><tr><td>17</td><td>x5</td><td><strong>4d6</strong></td></tr><tr><td>20</td><td>x6</td><td><strong>4d6</strong></td></tr></tbody></table><h2>Level by Level at a Glance</h2><p><em>What you gain and when. Full details are under Class Abilities.</em></p><table class=\"arn-table\"><thead><tr><th>Lvl</th><th>You gain</th></tr></thead><tbody><tr><td>1</td><td>Thieves' Cant, Thief Skills, Backstab, Exploit, Snatch, Precise Strikes, Hide and Move Silently, kit, feat</td></tr><tr><td>2</td><td>Cunning Step, Hit and Run</td></tr><tr><td>3</td><td>Dirty Fighting, Detect Secret/Concealed Doors, feat</td></tr><tr><td>4</td><td>Evasive Manoeuvre</td></tr><tr><td>5</td><td>Cut and Run (Extra Attack), Thief Skills (Master), Exploit <strong>2d6</strong></td></tr><tr><td>6</td><td>Skill Mastery, Uncanny Dodge, feat</td></tr><tr><td>7</td><td>Evasion, Precise Strikes +2</td></tr><tr><td>8</td><td>Sixth Sense</td></tr><tr><td>9</td><td>Kit improves, feat</td></tr><tr><td>10</td><td>Fleet Shadow, Renown: Name</td></tr><tr><td>12</td><td>Feat</td></tr><tr><td>13</td><td>Underworld Contacts, Exploit <strong>3d6</strong>, Knight attack track</td></tr><tr><td>15</td><td>Hit and Run, Precise Strikes, Evasive Manoeuvre and Fleet Shadow improve, +1 Dexterity, Renown: Holding</td></tr><tr><td>16</td><td>Feat</td></tr><tr><td>17</td><td>Safecracker, Exploit <strong>4d6</strong></td></tr><tr><td>20</td><td>Perfect Timing (capstone), Renown: Guild House, feat</td></tr></tbody></table><h2>Class Abilities</h2><h3 class=\"arn-level\">1st Level</h3><ul><li><strong>Thieves' Cant:</strong> you know the coded slang and signs thieves use to talk in plain sight.</li><li><strong>Thief Skills:</strong> You are Trained in Lockpicking, Traps, Pick Pocket and Climb (see Character Creation), in addition to your 3 starting skills, and Master in all four from 5th level. Your versions are better than anyone else's:<ul><li><strong>Lockpicking:</strong> you can try a lock you failed again after <strong>1 minute</strong>; the one-attempt-per-level limit doesn't apply to you. From 5th level, you pick a lock in <strong>one round</strong>.</li><li><strong>Traps:</strong> you disarm a trap in <strong>one round</strong>, not a minute, and a failure sets it off only on a natural 1. You can re-arm a trap you disarmed, or carry a small one away and set it elsewhere.</li><li><strong>Pick Pocket:</strong> your DC is 10 + half the target's Level, and a failure by less than 5 goes unnoticed.</li><li><strong>Climb:</strong> you roll Dexterity and climb at full speed with a hand free. From 5th level, you can climb sheer walls and overhangs, with <strong>Disadvantage</strong>.</li></ul></li></ul><h4>Backstab</h4><ul><li><strong>Effect:</strong> Once per round, when you hit a creature with a Light or Finesse melee weapon and it can't see you, multiply the weapon's damage dice (double at 1st level, rising to sextuple at 20th: see the Rogue Progression Table). A Backstab counts as an Exploit for Snatch, Dirty Fighting and your kit.</li></ul><h4>Exploit</h4><ul><li><strong>Effect:</strong> Once per round, when you attack a creature that is within <strong>5ft</strong> of one of your allies, <strong>Restrained</strong>, <strong>Prone</strong> or unable to see you, you have <strong>Advantage</strong> on the attack roll, and on a hit it deals an extra Exploit die (<strong>1d6</strong> at 1st level, rising to <strong>4d6</strong> at 17th: see the Rogue Progression Table). It works at range against a creature within <strong>30ft</strong>, needs no Hide check first, and can't combine with Backstab.</li></ul><h4>Snatch</h4><ul><li><strong>Effect:</strong> Once per round, when your Exploit hits a creature within <strong>5ft</strong> of you, you can take one unsecured item from it (a pouch, potion, scroll or wand) instead of the Exploit's damage die: make a Pick Pocket check against your Pick Pocket DC for it (10 + half its Level), and on a success the item is yours.</li></ul><h4>Precise Strikes</h4><ul><li><strong>Effect:</strong> Your weapon attacks deal +1 damage. This applies to every hit, not only Exploits. Improves to +2 at 7th level and +3 at 15th.</li></ul><h4>Hide and Move Silently</h4><ul><li><strong>Effect:</strong> Your pace sets the roll. Half speed or less: <strong>Advantage</strong>. Normal speed: a normal roll. Running or charging: <strong>Disadvantage</strong>. Other characters can't try at all at that pace.</li><li><strong>Together:</strong> you can Hide and Move Silently at once, at your pace, with no extra penalty.</li><li><strong>Lightly obscured:</strong> you count as Hidden while lightly obscured even on a result of 12 to 14.</li><li><strong>Listen:</strong> you ignore the <strong>Disadvantage</strong> for listening through a solid barrier (see Disengage &amp; Hide in The Arneyan Codex), and you follow whispered speech through a door as if you were in the room.</li></ul><h3 class=\"arn-level\">2nd Level</h3><h4>Cunning Step</h4><ul><li><strong>Effect:</strong> Once per round, you can move away from a creature in melee reach without provoking Attacks of Opportunity.</li></ul><h4>Hit and Run</h4><ul><li><strong>Effect:</strong> On a turn you make an attack, your speed increases by <strong>10ft</strong> (<strong>20ft</strong> from 15th level). Once per round, you can move through one enemy's space. Moving through that space doesn't provoke Attacks of Opportunity.</li></ul><h3 class=\"arn-level\">3rd Level</h3><h4>Detect Secret/Concealed Doors</h4><ul><li><strong>Effect:</strong> <strong>Advantage</strong> on checks to find secret or concealed doors, plus a free check whenever you pass within <strong>10ft</strong> of one.</li></ul><h4>Dirty Fighting</h4><ul><li><strong>Effect:</strong> <strong>Advantage</strong> on Dirty Trick, Disarm and Trip contests (see Combat Manoeuvres in The Arneyan Codex), and you can use Dexterity for all three. Once per round, when your Exploit hits a creature within <strong>5ft</strong> of you, you can make a Dirty Trick contest against it as part of the hit.</li></ul><h3 class=\"arn-level\">4th Level</h3><h4>Evasive Manoeuvre</h4><ul><li><strong>Effect:</strong> The first melee attack against you each round has <strong>Disadvantage</strong>. It doesn't work while you are surprised.</li><li>15th level: the first two melee attacks against you each round have <strong>Disadvantage</strong>.</li></ul><h3 class=\"arn-level\">5th Level</h3><h4>Cut and Run</h4><ul><li><strong>Effect:</strong> When you use your action to attack, make one additional weapon attack as part of it. It has <strong>Disadvantage</strong> (see Extra attacks in The Arneyan Codex) unless its target is next to one of your allies.</li><li><strong>Slip away:</strong> if that attack hits, your movement this turn doesn't provoke Attacks of Opportunity from that creature.</li><li><strong>Exploit:</strong> still applies to only one attack per round.</li></ul><h3 class=\"arn-level\">6th Level</h3><h4>Skill Mastery</h4><ul><li><strong>Effect:</strong> Treat any <strong>d20</strong> roll of 9 or lower as a 10 on Thief Skills, Hide, Move Silently and Listen. A natural 1 still counts as a natural 1.</li></ul><h4>Uncanny Dodge</h4><ul><li><strong>Effect:</strong> Once per round, when an attacker you can see hits you, halve the damage.</li></ul><h3 class=\"arn-level\">7th Level</h3><h4>Evasion</h4><ul><li><strong>Effect:</strong> When you succeed on a <strong>Reflex save</strong> against an effect that deals half damage on a success, you take none. If you fail, you take half.</li></ul><h3 class=\"arn-level\">8th Level</h3><ul><li><strong>Sixth Sense:</strong> <strong>Advantage</strong> on checks to avoid being surprised.</li></ul><h3 class=\"arn-level\">10th Level</h3><ul><li><strong>Fleet Shadow:</strong> running or charging no longer gives <strong>Disadvantage</strong> on Hide or Move Silently, and <strong>once per round</strong> you can Hide as part of your movement if you end it where no one watching can see you: behind full cover or in heavy obscurement.<ul><li>15th level, Unseen Stride: Hide and Move Silently have <strong>Advantage</strong> at any speed, even while running or charging.</li></ul></li><li><strong>Renown: Name:</strong> your deeds are known. Title: A street name. Thieves' guilds in any city let you work their streets without paying their cut. Your first follower, a young pickpocket, joins you.</li></ul><h3 class=\"arn-level\">13th Level</h3><ul><li><strong>Underworld Contacts:</strong> in any city, a day's asking finds you a fence, an informant and a safe house.</li></ul><h3 class=\"arn-level\">15th Level</h3><ul><li><strong>Dexterity Bonus:</strong> permanent +1 Dexterity. It can take the score past 20, to 22 at most (see The Mortal Limit in Character Creation).</li><li><strong>Renown: Holding:</strong> you can found a hideout as your Holding (see Your Holding (15th) in Keeps &amp; Kingdoms).</li><li>Hit and Run, Precise Strikes, Evasive Manoeuvre and Fleet Shadow improve, as their entries say.</li></ul><h3 class=\"arn-level\">17th Level</h3><ul><li><strong>Safecracker:</strong> given an hour and no interruption, you open any lock or vault without a check, magic locks included.</li></ul><h3 class=\"arn-level\">20th Level</h3><h4>Perfect Timing</h4><ul><li><strong>Effect:</strong> Once per encounter, at the start of a round, you can take your turn first, whatever the initiative order.</li></ul><h4>Renown: Guild House</h4><ul><li><strong>Effect:</strong> Your stronghold becomes your guild house (see Renown in The Arneyan Codex); each season <strong>1d6</strong> apprentice thieves and a fence join it. While you hold it, you have <strong>Advantage</strong> on checks to gather information in its city.</li></ul><h2>Kits: Arneyan Thief Cultures</h2><p class=\"arn-note\">Each kit is an item in the <strong>Kits</strong> compendium, in the Rogue folder. Drag one onto your character.</p><p>Each Rogue Kit is built on one thief skill and makes you better still at it, in addition to the Rogue's own edge: it reshapes one of your 1st-level features, as its Reshapes line says, and improves at 9th level. The peoples, orders and places a kit names are examples, not the only ones: a kit suits anyone from a tradition like it.</p>",
+    "source": {
+     "book": "phb",
+     "page": 0,
+     "url": "https://arneyan-wiki.pages.dev/#/rules/classes/rogue"
+    },
+    "levels": 1,
+    "hitDie": "d6",
+    "hpBeyond10": 2,
+    "bthProgression": "rogue",
+    "keyAbility": "dex",
+    "castingAbility": "",
+    "xpRate": 10,
+    "weapons": "Blowpipe, broadsword, cat-o-nine-tails, cestus, club, dagger, dart, light hammer, hand axe, hand crossbow, javelin, knife, light crossbow, longsword, mace, main gauche, staff, rapier, sap, shortbow, short sword, sickle, sleeve tangler, spiked gauntlet, sling, whip",
+    "armour": "Light armour. Shields and heavier armour only through training, like any class.",
+    "slotTable": [],
+    "featLevels": [
+     1,
+     3,
+     6,
+     9,
+     12,
+     16,
+     20
+    ],
+    "featPaths": [
+     "General Path",
+     "Martial Path",
+     "Specialist Path"
+    ],
+    "features": [
+     {
+      "level": 1,
+      "name": "Thieves' Cant",
+      "uuid": "Compendium.arneyan.class-features.Item.YGCVjC9mUfm0216U"
+     },
+     {
+      "level": 1,
+      "name": "Thief Skills",
+      "uuid": "Compendium.arneyan.class-features.Item.4qutyFrumdgwutNr"
+     },
+     {
+      "level": 1,
+      "name": "Backstab",
+      "uuid": "Compendium.arneyan.class-features.Item.8qIgZFStG8JBG61j"
+     },
+     {
+      "level": 1,
+      "name": "Exploit",
+      "uuid": "Compendium.arneyan.class-features.Item.ksFXEzB68ifNtFcY"
+     },
+     {
+      "level": 1,
+      "name": "Snatch",
+      "uuid": "Compendium.arneyan.class-features.Item.eGMSxhNvkxbTXyK0"
+     },
+     {
+      "level": 1,
+      "name": "Precise Strikes",
+      "uuid": "Compendium.arneyan.class-features.Item.rYGfw4Teqi4GyXr5"
+     },
+     {
+      "level": 1,
+      "name": "Hide and Move Silently",
+      "uuid": "Compendium.arneyan.class-features.Item.MhqaSk5FKMBNxEHj"
+     },
+     {
+      "level": 2,
+      "name": "Cunning Step",
+      "uuid": "Compendium.arneyan.class-features.Item.MHmKNyPlRcfqIiMR"
+     },
+     {
+      "level": 2,
+      "name": "Hit and Run",
+      "uuid": "Compendium.arneyan.class-features.Item.aPzYWM6j7LxtABQI"
+     },
+     {
+      "level": 3,
+      "name": "Detect Secret/Concealed Doors",
+      "uuid": "Compendium.arneyan.class-features.Item.dZzFTzBtz2HPwZYr"
+     },
+     {
+      "level": 3,
+      "name": "Dirty Fighting",
+      "uuid": "Compendium.arneyan.class-features.Item.NrIvLcAy6GNior9L"
+     },
+     {
+      "level": 4,
+      "name": "Evasive Manoeuvre",
+      "uuid": "Compendium.arneyan.class-features.Item.bThOBmOv1Dz4qCYE"
+     },
+     {
+      "level": 5,
+      "name": "Cut and Run",
+      "uuid": "Compendium.arneyan.class-features.Item.wMRvnl9bZQO0tb4l"
+     },
+     {
+      "level": 6,
+      "name": "Skill Mastery",
+      "uuid": "Compendium.arneyan.class-features.Item.mvhTxYNCGTrOcZc1"
+     },
+     {
+      "level": 6,
+      "name": "Uncanny Dodge",
+      "uuid": "Compendium.arneyan.class-features.Item.vka3ovKtrcrLBBJQ"
+     },
+     {
+      "level": 7,
+      "name": "Evasion",
+      "uuid": "Compendium.arneyan.class-features.Item.nOp0AU9bIH8n7Zb8"
+     },
+     {
+      "level": 8,
+      "name": "Sixth Sense",
+      "uuid": "Compendium.arneyan.class-features.Item.7XIiXrDzlNKX9E9m"
+     },
+     {
+      "level": 10,
+      "name": "Fleet Shadow",
+      "uuid": "Compendium.arneyan.class-features.Item.NWBykczmWaN2vdDu"
+     },
+     {
+      "level": 10,
+      "name": "Renown: Name",
+      "uuid": "Compendium.arneyan.class-features.Item.afukNf6u0O4zBm80"
+     },
+     {
+      "level": 13,
+      "name": "Underworld Contacts",
+      "uuid": "Compendium.arneyan.class-features.Item.utHdMTwmDX9gop8h"
+     },
+     {
+      "level": 15,
+      "name": "Dexterity Bonus",
+      "uuid": "Compendium.arneyan.class-features.Item.HujGiQgXFA7cniaj"
+     },
+     {
+      "level": 15,
+      "name": "Renown: Holding",
+      "uuid": "Compendium.arneyan.class-features.Item.E2E92JQOeml50uG3"
+     },
+     {
+      "level": 17,
+      "name": "Safecracker",
+      "uuid": "Compendium.arneyan.class-features.Item.VY7WtYLTPFGowT9E"
+     },
+     {
+      "level": 20,
+      "name": "Perfect Timing",
+      "uuid": "Compendium.arneyan.class-features.Item.mUljAWFviDMM2z02"
+     },
+     {
+      "level": 20,
+      "name": "Renown: Guild House",
+      "uuid": "Compendium.arneyan.class-features.Item.9ORlbeiBIXTuHFWE"
+     }
+    ]
+   },
+   "effects": [],
+   "ownership": {
+    "default": 0
+   },
+   "flags": {},
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.classes.Item.dbKDFjMxWQAb4iPL"
+   }
+  },
+  {
+   "_id": "IyQYV71PJb5GlYFJ",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.IyQYV71PJb5GlYFJ",
+   "name": "Thieves' Cant",
+   "type": "ability",
+   "img": "systems/arneyan/assets/icons/kit-cloak-dagger.svg",
+   "system": {
+    "description": "<p>you know the coded slang and signs thieves use to talk in plain sight.</p>",
+    "source": {
+     "book": "phb",
+     "page": 0,
+     "url": "https://arneyan-wiki.pages.dev/#/rules/classes/rogue"
+    },
+    "kind": "class",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": "",
+    "dc": null,
+    "damage": "",
+    "level": 1,
+    "className": "Rogue"
+   },
+   "effects": [],
+   "ownership": {
+    "default": 0
+   },
+   "flags": {
+    "arneyan": {
+     "grantedBy": "yQxkC1MT7rhHQFFN",
+     "source": "Compendium.arneyan.class-features.Item.YGCVjC9mUfm0216U"
+    }
+   },
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.class-features.Item.YGCVjC9mUfm0216U"
+   }
+  },
+  {
+   "_id": "tlbshRaT3CKIq2GA",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.tlbshRaT3CKIq2GA",
+   "name": "Thief Skills",
+   "type": "ability",
+   "img": "systems/arneyan/assets/icons/kit-cloak-dagger.svg",
+   "system": {
+    "description": "<p>You are Trained in Lockpicking, Traps, Pick Pocket and Climb (see Character Creation), in addition to your 3 starting skills, and Master in all four from 5th level. Your versions are better than anyone else's:</p><ul><li><ul><li><strong>Lockpicking:</strong> you can try a lock you failed again after <strong>1 minute</strong>; the one-attempt-per-level limit doesn't apply to you. From 5th level, you pick a lock in <strong>one round</strong>.</li><li><strong>Traps:</strong> you disarm a trap in <strong>one round</strong>, not a minute, and a failure sets it off only on a natural 1. You can re-arm a trap you disarmed, or carry a small one away and set it elsewhere.</li><li><strong>Pick Pocket:</strong> your DC is 10 + half the target's Level, and a failure by less than 5 goes unnoticed.</li><li><strong>Climb:</strong> you roll Dexterity and climb at full speed with a hand free. From 5th level, you can climb sheer walls and overhangs, with <strong>Disadvantage</strong>.</li></ul></li></ul>",
+    "source": {
+     "book": "phb",
+     "page": 0,
+     "url": "https://arneyan-wiki.pages.dev/#/rules/classes/rogue"
+    },
+    "kind": "class",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": "",
+    "dc": null,
+    "damage": "",
+    "level": 1,
+    "className": "Rogue"
+   },
+   "effects": [],
+   "ownership": {
+    "default": 0
+   },
+   "flags": {
+    "arneyan": {
+     "grantedBy": "yQxkC1MT7rhHQFFN",
+     "source": "Compendium.arneyan.class-features.Item.4qutyFrumdgwutNr"
+    }
+   },
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.class-features.Item.4qutyFrumdgwutNr"
+   }
+  },
+  {
+   "_id": "RxytDf6ZcXd9ulvF",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.RxytDf6ZcXd9ulvF",
+   "name": "Backstab",
+   "type": "ability",
+   "img": "systems/arneyan/assets/icons/kit-cloak-dagger.svg",
+   "system": {
+    "description": "<ul><li><strong>Effect:</strong> Once per round, when you hit a creature with a Light or Finesse melee weapon and it can't see you, multiply the weapon's damage dice (double at 1st level, rising to sextuple at 20th: see the Rogue Progression Table). A Backstab counts as an Exploit for Snatch, Dirty Fighting and your kit.</li></ul>",
+    "source": {
+     "book": "phb",
+     "page": 0,
+     "url": "https://arneyan-wiki.pages.dev/#/rules/classes/rogue"
+    },
+    "kind": "class",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": "",
+    "dc": null,
+    "damage": "",
+    "level": 1,
+    "className": "Rogue",
+    "activities": [
+     {
+      "name": "Backstab",
+      "kind": "note",
+      "formula": "",
+      "damageType": "",
+      "ability": "",
+      "save": "",
+      "text": "Once per round, when you hit a creature with a Light or Finesse melee weapon and it can't see you, multiply the weapon's damage dice by {1:2, 5:3, 9:4, 14:5, 20:6}. A Backstab counts as an Exploit for Snatch, Dirty Fighting and your kit.",
+      "minLevel": 0,
+      "maxLevel": 0,
+      "cost": 0,
+      "per": "round",
+      "target": "one",
+      "removeConditions": false,
+      "bonus": "",
+      "count": "",
+      "weapons": "",
+      "disadvantage": "",
+      "disUntil": 0,
+      "damageBonus": "",
+      "noStack": "",
+      "targetLevel": "",
+      "reaction": false,
+      "noDamage": false,
+      "effect": "",
+      "spendAny": false
+     }
+    ],
+    "rules": [
+     {
+      "key": "note.damage",
+      "value": "Backstab: multiply the weapon's damage dice by {1:2, 5:3, 9:4, 14:5, 20:6}.",
+      "when": "",
+      "label": ""
+     }
+    ],
+    "toggle": false,
+    "active": false
+   },
+   "effects": [],
+   "ownership": {
+    "default": 0
+   },
+   "flags": {
+    "arneyan": {
+     "grantedBy": "yQxkC1MT7rhHQFFN",
+     "source": "Compendium.arneyan.class-features.Item.8qIgZFStG8JBG61j"
+    }
+   },
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.class-features.Item.8qIgZFStG8JBG61j"
+   }
+  },
+  {
+   "_id": "iK8AwZrejWP3NshD",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.iK8AwZrejWP3NshD",
+   "name": "Exploit",
+   "type": "ability",
+   "img": "systems/arneyan/assets/icons/kit-cloak-dagger.svg",
+   "system": {
+    "description": "<ul><li><strong>Effect:</strong> Once per round, when you attack a creature that is within <strong>5ft</strong> of one of your allies, <strong>Restrained</strong>, <strong>Prone</strong> or unable to see you, you have <strong>Advantage</strong> on the attack roll, and on a hit it deals an extra Exploit die (<strong>1d6</strong> at 1st level, rising to <strong>4d6</strong> at 17th: see the Rogue Progression Table). It works at range against a creature within <strong>30ft</strong>, needs no Hide check first, and can't combine with Backstab.</li></ul>",
+    "source": {
+     "book": "phb",
+     "page": 0,
+     "url": "https://arneyan-wiki.pages.dev/#/rules/classes/rogue"
+    },
+    "kind": "class",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": "",
+    "dc": null,
+    "damage": "",
+    "level": 1,
+    "className": "Rogue",
+    "activities": [
+     {
+      "name": "Exploit",
+      "kind": "note",
+      "formula": "",
+      "damageType": "",
+      "ability": "",
+      "save": "",
+      "text": "Gain Advantage and add {1:1d6, 5:2d6, 13:3d6, 17:4d6} against a creature within 30ft that is within 5ft of one of your allies, Restrained, Prone or can't see you, once per round.",
+      "minLevel": 0,
+      "maxLevel": 0,
+      "cost": 0,
+      "per": "round",
+      "target": "one",
+      "removeConditions": false,
+      "bonus": "",
+      "count": "",
+      "weapons": "",
+      "disadvantage": "",
+      "disUntil": 0,
+      "damageBonus": "",
+      "noStack": "",
+      "targetLevel": "",
+      "reaction": false,
+      "noDamage": false,
+      "effect": "",
+      "spendAny": false
+     },
+     {
+      "name": "Exploit damage",
+      "kind": "damage",
+      "formula": "1:1d6, 5:2d6, 13:3d6, 17:4d6",
+      "damageType": "",
+      "ability": "",
+      "save": "",
+      "text": "Add to the weapon's damage on a hit, once per round.",
+      "minLevel": 0,
+      "maxLevel": 0,
+      "cost": 0,
+      "per": "round",
+      "target": "one",
+      "removeConditions": false,
+      "bonus": "",
+      "count": "",
+      "weapons": "",
+      "disadvantage": "",
+      "disUntil": 0,
+      "damageBonus": "",
+      "noStack": "",
+      "targetLevel": "",
+      "reaction": false,
+      "noDamage": false,
+      "effect": "",
+      "spendAny": false
+     }
+    ],
+    "rules": [
+     {
+      "key": "adv.attack",
+      "value": "1",
+      "when": "Exploit vs a creature within 5ft of one of your allies, Restrained, Prone, or that can't see you (within 30ft)",
+      "label": ""
+     },
+     {
+      "key": "note.damage",
+      "value": "Exploit: add {1:1d6, 5:2d6, 13:3d6, 17:4d6} (once per round).",
+      "when": "",
+      "label": ""
+     }
+    ],
+    "toggle": false,
+    "active": false
+   },
+   "effects": [],
+   "ownership": {
+    "default": 0
+   },
+   "flags": {
+    "arneyan": {
+     "grantedBy": "yQxkC1MT7rhHQFFN",
+     "source": "Compendium.arneyan.class-features.Item.ksFXEzB68ifNtFcY"
+    }
+   },
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.class-features.Item.ksFXEzB68ifNtFcY"
+   }
+  },
+  {
+   "_id": "XAdeKnktBfOikgOC",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.XAdeKnktBfOikgOC",
+   "name": "Snatch",
+   "type": "ability",
+   "img": "systems/arneyan/assets/icons/kit-cloak-dagger.svg",
+   "system": {
+    "description": "<ul><li><strong>Effect:</strong> Once per round, when your Exploit hits a creature within <strong>5ft</strong> of you, you can take one unsecured item from it (a pouch, potion, scroll or wand) instead of the Exploit's damage die: make a Pick Pocket check against your Pick Pocket DC for it (10 + half its Level), and on a success the item is yours.</li></ul>",
+    "source": {
+     "book": "phb",
+     "page": 0,
+     "url": "https://arneyan-wiki.pages.dev/#/rules/classes/rogue"
+    },
+    "kind": "class",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": "",
+    "dc": null,
+    "damage": "",
+    "level": 1,
+    "className": "Rogue"
+   },
+   "effects": [],
+   "ownership": {
+    "default": 0
+   },
+   "flags": {
+    "arneyan": {
+     "grantedBy": "yQxkC1MT7rhHQFFN",
+     "source": "Compendium.arneyan.class-features.Item.eGMSxhNvkxbTXyK0"
+    }
+   },
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.class-features.Item.eGMSxhNvkxbTXyK0"
+   }
+  },
+  {
+   "_id": "fGrtBltRZN7B4oVC",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.fGrtBltRZN7B4oVC",
+   "name": "Precise Strikes",
+   "type": "ability",
+   "img": "systems/arneyan/assets/icons/kit-cloak-dagger.svg",
+   "system": {
+    "description": "<ul><li><strong>Effect:</strong> Your weapon attacks deal +1 damage. This applies to every hit, not only Exploits. Improves to +2 at 7th level and +3 at 15th.</li></ul>",
+    "source": {
+     "book": "phb",
+     "page": 0,
+     "url": "https://arneyan-wiki.pages.dev/#/rules/classes/rogue"
+    },
+    "kind": "class",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": "",
+    "dc": null,
+    "damage": "",
+    "level": 1,
+    "className": "Rogue",
+    "rules": [
+     {
+      "key": "damage",
+      "value": "1:1, 7:2, 15:3",
+      "when": "",
+      "label": ""
+     }
+    ],
+    "toggle": false,
+    "active": false
+   },
+   "effects": [],
+   "ownership": {
+    "default": 0
+   },
+   "flags": {
+    "arneyan": {
+     "grantedBy": "yQxkC1MT7rhHQFFN",
+     "source": "Compendium.arneyan.class-features.Item.rYGfw4Teqi4GyXr5"
+    }
+   },
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.class-features.Item.rYGfw4Teqi4GyXr5"
+   }
+  },
+  {
+   "_id": "yba6ZauH1k6RJVJW",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.yba6ZauH1k6RJVJW",
+   "name": "Hide and Move Silently",
+   "type": "ability",
+   "img": "systems/arneyan/assets/icons/kit-cloak-dagger.svg",
+   "system": {
+    "description": "<ul><li><strong>Effect:</strong> Your pace sets the roll. Half speed or less: <strong>Advantage</strong>. Normal speed: a normal roll. Running or charging: <strong>Disadvantage</strong>. Other characters can't try at all at that pace.</li><li><strong>Together:</strong> you can Hide and Move Silently at once, at your pace, with no extra penalty.</li><li><strong>Lightly obscured:</strong> you count as Hidden while lightly obscured even on a result of 12 to 14.</li><li><strong>Listen:</strong> you ignore the <strong>Disadvantage</strong> for listening through a solid barrier (see Disengage &amp; Hide in The Arneyan Codex), and you follow whispered speech through a door as if you were in the room.</li></ul>",
+    "source": {
+     "book": "phb",
+     "page": 0,
+     "url": "https://arneyan-wiki.pages.dev/#/rules/classes/rogue"
+    },
+    "kind": "class",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": "",
+    "dc": null,
+    "damage": "",
+    "level": 1,
+    "className": "Rogue",
+    "activities": [
+     {
+      "name": "Hide",
+      "kind": "check",
+      "formula": "",
+      "damageType": "",
+      "ability": "dex",
+      "save": "",
+      "text": "Conceal yourself; you count as Hidden while lightly obscured even on 12 to 14. Your pace sets the roll: half speed or less, Advantage; normal speed, a normal roll; running or charging, Disadvantage. You can Hide and Move Silently at once, at your pace, with no extra penalty.",
+      "minLevel": 0,
+      "maxLevel": 0,
+      "cost": 0,
+      "per": "",
+      "target": "",
+      "removeConditions": false,
+      "bonus": "",
+      "count": "",
+      "weapons": "",
+      "disadvantage": "",
+      "disUntil": 0,
+      "damageBonus": "",
+      "noStack": "",
+      "targetLevel": "",
+      "reaction": false,
+      "noDamage": false,
+      "effect": "",
+      "spendAny": false
+     },
+     {
+      "name": "Move Silently",
+      "kind": "check",
+      "formula": "",
+      "damageType": "",
+      "ability": "dex",
+      "save": "",
+      "text": "Move without sound. Your pace sets the roll: half speed or less, Advantage; normal speed, a normal roll; running or charging, Disadvantage.",
+      "minLevel": 0,
+      "maxLevel": 0,
+      "cost": 0,
+      "per": "",
+      "target": "",
+      "removeConditions": false,
+      "bonus": "",
+      "count": "",
+      "weapons": "",
+      "disadvantage": "",
+      "disUntil": 0,
+      "damageBonus": "",
+      "noStack": "",
+      "targetLevel": "",
+      "reaction": false,
+      "noDamage": false,
+      "effect": "",
+      "spendAny": false
+     },
+     {
+      "name": "Listen",
+      "kind": "check",
+      "formula": "",
+      "damageType": "",
+      "ability": "wis",
+      "save": "",
+      "text": "Listen for sounds. You ignore the Disadvantage for listening through a solid barrier, and follow whispered speech through a door as if you were in the room.",
+      "minLevel": 0,
+      "maxLevel": 0,
+      "cost": 0,
+      "per": "",
+      "target": "",
+      "removeConditions": false,
+      "bonus": "",
+      "count": "",
+      "weapons": "",
+      "disadvantage": "",
+      "disUntil": 0,
+      "damageBonus": "",
+      "noStack": "",
+      "targetLevel": "",
+      "reaction": false,
+      "noDamage": false,
+      "effect": "",
+      "spendAny": false
+     }
+    ]
+   },
+   "effects": [],
+   "ownership": {
+    "default": 0
+   },
+   "flags": {
+    "arneyan": {
+     "grantedBy": "yQxkC1MT7rhHQFFN",
+     "source": "Compendium.arneyan.class-features.Item.MhqaSk5FKMBNxEHj"
+    }
+   },
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.class-features.Item.MhqaSk5FKMBNxEHj"
+   }
+  },
+  {
+   "_id": "E5lgFH9eYkk9LzjL",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.E5lgFH9eYkk9LzjL",
+   "name": "Goblin",
+   "type": "ancestry",
+   "img": "systems/arneyan/assets/icons/ancestry-person.svg",
+   "system": {
+    "description": "<p><strong>Size Small • Speed 30ft • Darkvision 60ft • +2 Dex / +1 Con, −1 Wis</strong></p><p><strong><em>Traits</em></strong></p><ul><li><strong>Mob Tactics:</strong> a creature with two or more of your allies adjacent to it can't make Attacks of Opportunity against you, and you can move through its space. Once per day, bonus damage = character level when damaging a larger creature (1 Luck for extra use).</li><li>Choose one skill at creation; you have <strong>Advantage</strong> on checks with it. This is not a Proficiency tier and is not one of your 3 starting skills.</li><li><strong>Weapon training:</strong> Sword, Short; Bow, Short; Sling; Dagger.</li><li><strong>Armour training:</strong> light.</li></ul>",
+    "source": {
+     "book": "phb",
+     "page": 0,
+     "url": "https://arneyan-wiki.pages.dev/#/rules/book/HB/character-creation/goblin"
+    },
+    "size": "small",
+    "speed": 30,
+    "vision": "Darkvision 60ft",
+    "attributes": "+2 Dex / +1 Con, −1 Wis",
+    "bonuses": {
+     "dex": 2,
+     "con": 1,
+     "wis": -1
+    },
+    "pickTwo": false,
+    "family": false,
+    "traitList": [
+     {
+      "name": "Mob Tactics",
+      "text": "a creature with two or more of your allies adjacent to it can't make Attacks of Opportunity against you, and you can move through its space. Once per day, bonus damage = character level when damaging a larger creature (1 Luck for extra use).",
+      "uses": {
+       "max": 1,
+       "value": 1,
+       "per": "day",
+       "formula": "",
+       "luck": 1
+      },
+      "activities": [
+       {
+        "name": "Bonus damage",
+        "kind": "damage",
+        "formula": "@level",
+        "cost": 1,
+        "text": "Bonus damage equal to your character level when you damage a larger creature."
+       }
+      ]
+     },
+     {
+      "name": "Choose one skill at creation",
+      "text": "Choose one skill at creation; you have Advantage on checks with it. This is not a Proficiency tier and is not one of your 3 starting skills."
+     },
+     {
+      "name": "Weapon training",
+      "text": "Sword, Short; Bow, Short; Sling; Dagger."
+     },
+     {
+      "name": "Armour training",
+      "text": "light."
+     }
+    ],
+    "choice": null,
+    "rules": [
+     {
+      "key": "note.attack",
+      "value": "Mob Tactics: a creature with two or more of your allies adjacent to it can't make Attacks of Opportunity against you, and you can move through its space.",
+      "when": "",
+      "label": ""
+     },
+     {
+      "key": "damage",
+      "value": "+@level",
+      "when": "once per day, damaging a larger creature",
+      "label": ""
+     },
+     {
+      "key": "adv.skill",
+      "value": "1",
+      "when": "skill chosen at creation",
+      "label": ""
+     },
+     {
+      "key": "adv.skill",
+      "value": "-1",
+      "when": "Perception in darkness, seeing by darkvision (no colour or fine detail; light washes it out)",
+      "label": ""
+     }
+    ],
+    "toggle": false,
+    "active": false
+   },
+   "effects": [],
+   "ownership": {
+    "default": 0
+   },
+   "flags": {
+    "arneyan": {
+     "ancestry": {
+      "choice": "",
+      "family": "",
+      "applied": {}
+     }
+    }
+   },
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.ancestries.Item.wrhhMod3pcQQeeQA"
+   }
+  },
+  {
+   "_id": "YvFDPISHFIDAlG9k",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.YvFDPISHFIDAlG9k",
+   "name": "Mob Tactics",
+   "type": "ability",
+   "img": "systems/arneyan/assets/icons/ancestry-person.svg",
+   "effects": [],
+   "system": {
+    "description": "<p>a creature with two or more of your allies adjacent to it can&#x27;t make Attacks of Opportunity against you, and you can move through its space. Once per day, bonus damage = character level when damaging a larger creature (1 Luck for extra use).</p>",
+    "kind": "ancestry",
+    "level": 1,
+    "className": "Goblin",
+    "rules": [],
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "",
+     "luck": 1
+    },
+    "activities": [
+     {
+      "name": "Bonus damage",
+      "kind": "damage",
+      "formula": "@level",
+      "cost": 1,
+      "text": "Bonus damage equal to your character level when you damage a larger creature."
+     }
+    ]
+   },
+   "flags": {
+    "arneyan": {
+     "grantedBy": "E5lgFH9eYkk9LzjL",
+     "source": "E5lgFH9eYkk9LzjL.Mob Tactics"
+    }
+   }
+  },
+  {
+   "_id": "H6ms8LvOzLYWPfM9",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.H6ms8LvOzLYWPfM9",
+   "name": "Choose one skill at creation",
+   "type": "ability",
+   "img": "systems/arneyan/assets/icons/ancestry-person.svg",
+   "effects": [],
+   "system": {
+    "description": "<p>Choose one skill at creation; you have <strong>Advantage</strong> on checks with it. This is not a Proficiency tier and is not one of your 3 starting skills.</p>",
+    "kind": "ancestry",
+    "level": 1,
+    "className": "Goblin",
+    "rules": []
+   },
+   "flags": {
+    "arneyan": {
+     "grantedBy": "E5lgFH9eYkk9LzjL",
+     "source": "E5lgFH9eYkk9LzjL.Choose one skill at creation"
+    }
+   }
+  },
+  {
+   "_id": "CwCVTAxSSBovTfJc",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.CwCVTAxSSBovTfJc",
+   "name": "Weapon training",
+   "type": "ability",
+   "img": "systems/arneyan/assets/icons/ancestry-person.svg",
+   "effects": [],
+   "system": {
+    "description": "<p>Sword, Short; Bow, Short; Sling; Dagger.</p>",
+    "kind": "ancestry",
+    "level": 1,
+    "className": "Goblin",
+    "rules": []
+   },
+   "flags": {
+    "arneyan": {
+     "grantedBy": "E5lgFH9eYkk9LzjL",
+     "source": "E5lgFH9eYkk9LzjL.Weapon training"
+    }
+   }
+  },
+  {
+   "_id": "e9WIuooz20521eTq",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.e9WIuooz20521eTq",
+   "name": "Armour training",
+   "type": "ability",
+   "img": "systems/arneyan/assets/icons/ancestry-person.svg",
+   "effects": [],
+   "system": {
+    "description": "<p>light.</p>",
+    "kind": "ancestry",
+    "level": 1,
+    "className": "Goblin",
+    "rules": []
+   },
+   "flags": {
+    "arneyan": {
+     "grantedBy": "E5lgFH9eYkk9LzjL",
+     "source": "E5lgFH9eYkk9LzjL.Armour training"
+    }
+   }
+  },
+  {
+   "_id": "hDBlJ5lmvyK46RjW",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.hDBlJ5lmvyK46RjW",
+   "name": "Cutpurse (Rogue)",
+   "type": "kit",
+   "img": "systems/arneyan/assets/icons/kit-cloak-dagger.svg",
+   "system": {
+    "description": "<p>The pickpockets of Mournas's lower districts, Opal's markets and any crowded city: not a guild member, just someone who learned the city's pockets before learning to read.</p><ul><li><strong>Reshapes:</strong> Pick Pocket and Snatch.</li><li><strong>Lost in the Crowd:</strong> right after a Pick Pocket in a crowd, success or not, you can Hide at once even while watched, and a crowd of 10 or more counts as cover for you. Your Snatch can take any item that isn't held in a hand or worn as armour.<ul><li>9th level: once per encounter, your Snatch can take an item held in a hand.</li></ul></li><li><strong>Back Alley Economics:</strong> <strong>Advantage</strong> on checks to fence stolen goods, value loot on the black market, and find a city's back streets and shortcuts.</li></ul>",
+    "source": {
+     "book": "phb",
+     "page": 0,
+     "url": "https://arneyan-wiki.pages.dev/#/rules/classes/rogue"
+    },
+    "className": "Rogue",
+    "features": [
+     {
+      "name": "Reshapes",
+      "level": 1,
+      "description": "<p>Pick Pocket and Snatch.</p>",
+      "uses": {
+       "value": 0,
+       "max": 0,
+       "per": ""
+      },
+      "save": ""
+     },
+     {
+      "name": "Lost in the Crowd",
+      "level": 1,
+      "description": "<p>Right after a Pick Pocket in a crowd, success or not, you can Hide at once even while watched, and a crowd of 10 or more counts as cover for you. Your Snatch can take any item that isn't held in a hand or worn as armour.</p><p>9th level: once per encounter, your Snatch can take an item held in a hand.</p>",
+      "uses": {
+       "value": 1,
+       "max": 1,
+       "per": "encounter"
+      },
+      "save": "",
+      "rules": [],
+      "toggle": false,
+      "active": false
+     },
+     {
+      "name": "Back Alley Economics",
+      "level": 1,
+      "description": "<p><strong>Advantage</strong> on checks to fence stolen goods, value loot on the black market, and find a city's back streets and shortcuts.</p>",
+      "uses": {
+       "value": 0,
+       "max": 0,
+       "per": ""
+      },
+      "save": "",
+      "rules": [
+       {
+        "key": "adv.check",
+        "value": "1",
+        "when": "to fence stolen goods, value loot on the black market, and find a city's back streets and shortcuts",
+        "label": ""
+       }
+      ],
+      "toggle": false,
+      "active": false
+     }
+    ]
+   },
+   "effects": [],
+   "ownership": {
+    "default": 0
+   },
+   "flags": {},
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.kits.Item.LGxAbADMr1tfUcIr"
+   }
+  },
+  {
+   "_id": "eVVl9rnz4guxHs8p",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.eVVl9rnz4guxHs8p",
+   "name": "Reshapes",
+   "type": "ability",
+   "img": "systems/arneyan/assets/icons/kit-cloak-dagger.svg",
+   "effects": [],
+   "system": {
+    "description": "<p>Pick Pocket and Snatch.</p>",
+    "kind": "class",
+    "level": 1,
+    "className": "Cutpurse (Rogue)",
+    "rules": [],
+    "toggle": false,
+    "active": false,
+    "applies": [],
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    }
+   },
+   "flags": {
+    "arneyan": {
+     "grantedBy": "hDBlJ5lmvyK46RjW",
+     "source": "hDBlJ5lmvyK46RjW.0"
+    }
+   }
+  },
+  {
+   "_id": "CM79lXPhip0adtg7",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.CM79lXPhip0adtg7",
+   "name": "Lost in the Crowd",
+   "type": "ability",
+   "img": "systems/arneyan/assets/icons/kit-cloak-dagger.svg",
+   "effects": [],
+   "system": {
+    "description": "<p>Right after a Pick Pocket in a crowd, success or not, you can Hide at once even while watched, and a crowd of 10 or more counts as cover for you. Your Snatch can take any item that isn't held in a hand or worn as armour.</p><p>9th level: once per encounter, your Snatch can take an item held in a hand.</p>",
+    "kind": "class",
+    "level": 1,
+    "className": "Cutpurse (Rogue)",
+    "rules": [],
+    "toggle": false,
+    "active": false,
+    "applies": [],
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "encounter"
+    }
+   },
+   "flags": {
+    "arneyan": {
+     "grantedBy": "hDBlJ5lmvyK46RjW",
+     "source": "hDBlJ5lmvyK46RjW.1"
+    }
+   }
+  },
+  {
+   "_id": "nvgHBFDsE7SBSETO",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.nvgHBFDsE7SBSETO",
+   "name": "Back Alley Economics",
+   "type": "ability",
+   "img": "systems/arneyan/assets/icons/kit-cloak-dagger.svg",
+   "effects": [],
+   "system": {
+    "description": "<p><strong>Advantage</strong> on checks to fence stolen goods, value loot on the black market, and find a city's back streets and shortcuts.</p>",
+    "kind": "class",
+    "level": 1,
+    "className": "Cutpurse (Rogue)",
+    "rules": [
+     {
+      "key": "adv.check",
+      "value": "1",
+      "when": "to fence stolen goods, value loot on the black market, and find a city's back streets and shortcuts",
+      "label": ""
+     }
+    ],
+    "toggle": false,
+    "active": false,
+    "applies": [],
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    }
+   },
+   "flags": {
+    "arneyan": {
+     "grantedBy": "hDBlJ5lmvyK46RjW",
+     "source": "hDBlJ5lmvyK46RjW.2"
+    }
+   }
+  },
+  {
+   "_id": "LxPEIpsRwcJfguSW",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.LxPEIpsRwcJfguSW",
+   "name": "Feint",
+   "type": "feat",
+   "img": "systems/arneyan/assets/icons/feat-target-arrows.svg",
+   "system": {
+    "description": "<p>Once per round, in place of one attack, make a Charisma (Deception) or Dexterity check against the target's Wisdom check. On a success, choose one: the target has <strong>Disadvantage</strong> on its next attack against you, or you have <strong>Advantage</strong> on your next attack against it.</p><p class=\"arn-note\">Available to: Rogues, Assassins, Rangers, Monks, Archers, Gunslingers, Swashbucklers, Artificers, Bards, and Illusionists.</p>",
+    "source": {
+     "book": "phb",
+     "page": 0
+    },
+    "path": "Specialist Path",
+    "alsoPaths": [],
+    "levelTaken": 1,
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "activities": [
+     {
+      "name": "Charisma (Deception)",
+      "kind": "check",
+      "formula": "",
+      "damageType": "",
+      "ability": "cha",
+      "save": "",
+      "text": "In place of one attack, against the target's Wisdom check. On a success, choose: it has Disadvantage on its next attack against you, or you have Advantage on your next attack against it.",
+      "minLevel": 0,
+      "maxLevel": 0,
+      "cost": 0,
+      "per": "round",
+      "target": "",
+      "removeConditions": false,
+      "bonus": "",
+      "count": "",
+      "weapons": "",
+      "disadvantage": "",
+      "disUntil": 0,
+      "damageBonus": "",
+      "noStack": "",
+      "targetLevel": "",
+      "reaction": false,
+      "noDamage": false,
+      "effect": "",
+      "spendAny": false
+     },
+     {
+      "name": "Dexterity",
+      "kind": "check",
+      "formula": "",
+      "damageType": "",
+      "ability": "dex",
+      "save": "",
+      "text": "In place of one attack, against the target's Wisdom check. On a success, choose: it has Disadvantage on its next attack against you, or you have Advantage on your next attack against it.",
+      "minLevel": 0,
+      "maxLevel": 0,
+      "cost": 0,
+      "per": "round",
+      "target": "",
+      "removeConditions": false,
+      "bonus": "",
+      "count": "",
+      "weapons": "",
+      "disadvantage": "",
+      "disUntil": 0,
+      "damageBonus": "",
+      "noStack": "",
+      "targetLevel": "",
+      "reaction": false,
+      "noDamage": false,
+      "effect": "",
+      "spendAny": false
+     }
+    ]
+   },
+   "effects": [],
+   "ownership": {
+    "default": 0
+   },
+   "flags": {},
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.feats.Item.KrRAyK5FVh2I5tKK"
+   }
+  },
+  {
+   "_id": "ZcwMe0ukBH9ZMMwM",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.ZcwMe0ukBH9ZMMwM",
+   "name": "Tumbling",
+   "type": "skill",
+   "img": "systems/arneyan/assets/icons/skill-juggler.svg",
+   "system": {
+    "description": "<p>Acrobatic falls and rolls</p>",
+    "source": {
+     "book": "phb",
+     "page": 0
+    },
+    "ability": "dex",
+    "tier": "trained"
+   },
+   "effects": [],
+   "ownership": {
+    "default": 0
+   },
+   "flags": {},
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.skills.Item.hrKjoAlrY54Vpjc0"
+   }
+  },
+  {
+   "_id": "0cxNyUk5byaEz92l",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.0cxNyUk5byaEz92l",
+   "name": "Juggling",
+   "type": "skill",
+   "img": "systems/arneyan/assets/icons/skill-juggler.svg",
+   "system": {
+    "description": "<p>Keeping several objects in the air at once</p>",
+    "source": {
+     "book": "phb",
+     "page": 0
+    },
+    "ability": "dex",
+    "tier": "trained"
+   },
+   "effects": [],
+   "ownership": {
+    "default": 0
+   },
+   "flags": {},
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.skills.Item.q0Sd29wDBtuiH8Ha"
+   }
+  },
+  {
+   "_id": "AQSFSpi9yBfutctz",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.AQSFSpi9yBfutctz",
+   "name": "Disguise",
+   "type": "skill",
+   "img": "systems/arneyan/assets/icons/skill-drama-masks.svg",
+   "system": {
+    "description": "<p>Altering your appearance to pass as someone else</p>",
+    "source": {
+     "book": "phb",
+     "page": 0
+    },
+    "ability": "cha",
+    "tier": "trained"
+   },
+   "effects": [],
+   "ownership": {
+    "default": 0
+   },
+   "flags": {},
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.skills.Item.o5PwyS6PtH99ZZjw"
+   }
+  },
+  {
+   "_id": "J6lCeJbIoN18oRQh",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.J6lCeJbIoN18oRQh",
+   "name": "Tightrope Walking",
+   "type": "skill",
+   "img": "systems/arneyan/assets/icons/skill-juggler.svg",
+   "system": {
+    "description": "<p>Balancing along a rope or beam</p>",
+    "source": {
+     "book": "phb",
+     "page": 0
+    },
+    "ability": "dex",
+    "tier": "knack"
+   },
+   "effects": [],
+   "ownership": {
+    "default": 0
+   },
+   "flags": {},
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.skills.Item.wnsfAW9VZUjlgdAK"
+   }
+  },
+  {
+   "_id": "agaZG58hyyQ38Ac1",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.agaZG58hyyQ38Ac1",
+   "name": "Lockpicking",
+   "type": "skill",
+   "img": "systems/arneyan/assets/icons/skill-juggler.svg",
+   "system": {
+    "description": "<p>Opening locks with thieves' tools (see Thief Skills)</p>",
+    "source": {
+     "book": "phb",
+     "page": 0
+    },
+    "ability": "dex",
+    "tier": "trained"
+   },
+   "effects": [],
+   "ownership": {
+    "default": 0
+   },
+   "flags": {
+    "arneyan": {
+     "thiefSkill": true
+    }
+   },
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.skills.Item.3X9vU83ksrAx4UeC"
+   }
+  },
+  {
+   "_id": "YbVokREsVZx92SP9",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.YbVokREsVZx92SP9",
+   "name": "Traps",
+   "type": "skill",
+   "img": "systems/arneyan/assets/icons/skill-brain.svg",
+   "system": {
+    "description": "<p>Finding, disarming and setting traps (see Thief Skills)</p>",
+    "source": {
+     "book": "phb",
+     "page": 0
+    },
+    "ability": "int",
+    "tier": "trained"
+   },
+   "effects": [],
+   "ownership": {
+    "default": 0
+   },
+   "flags": {
+    "arneyan": {
+     "thiefSkill": true
+    }
+   },
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.skills.Item.oNcKaqwN6G3EumUk"
+   }
+  },
+  {
+   "_id": "nOuN8CNvnBoGUEir",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.nOuN8CNvnBoGUEir",
+   "name": "Pick Pocket",
+   "type": "skill",
+   "img": "systems/arneyan/assets/icons/skill-juggler.svg",
+   "system": {
+    "description": "<p>Lifting or planting small items unseen (see Thief Skills)</p>",
+    "source": {
+     "book": "phb",
+     "page": 0
+    },
+    "ability": "dex",
+    "tier": "trained"
+   },
+   "effects": [],
+   "ownership": {
+    "default": 0
+   },
+   "flags": {
+    "arneyan": {
+     "thiefSkill": true
+    }
+   },
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.skills.Item.2VurALwtaV6ky4b4"
+   }
+  },
+  {
+   "_id": "9QKQVJy5VlWmmssT",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.9QKQVJy5VlWmmssT",
+   "name": "Climb",
+   "type": "skill",
+   "img": "systems/arneyan/assets/icons/skill-biceps.svg",
+   "system": {
+    "description": "<p>Walls, cliffs and mountains; climb at normal speed (see Thief Skills)</p>",
+    "source": {
+     "book": "phb",
+     "page": 0
+    },
+    "ability": "dex",
+    "tier": "trained"
+   },
+   "effects": [],
+   "ownership": {
+    "default": 0
+   },
+   "flags": {
+    "arneyan": {
+     "thiefSkill": true
+    }
+   },
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.skills.Item.QwBrDsUjGQiCN3qz"
+   }
+  },
+  {
+   "_id": "BwdeiQzHwI1J0gqK",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.BwdeiQzHwI1J0gqK",
+   "name": "Crossbow, Hand",
+   "type": "weapon",
+   "img": "systems/arneyan/assets/icons/weapon-crossbow.svg",
+   "system": {
+    "description": "<p>Light, Concealable, Armour Piercing</p>",
+    "source": {
+     "book": "phb",
+     "page": 0
+    },
+    "quantity": 1,
+    "slots": 1.0,
+    "price": "10 gp",
+    "equipped": true,
+    "damage": "1d4",
+    "damageType": "piercing",
+    "ability": "dex",
+    "ranged": true,
+    "range": "30ft",
+    "magic": 0,
+    "attackBonus": 0,
+    "traits": "Light, Concealable, Armour Piercing",
+    "group": "pinning fire",
+    "bundle": 0,
+    "ammoType": "bolt",
+    "ammoId": ""
+   },
+   "effects": [],
+   "ownership": {
+    "default": 0
+   },
+   "flags": {},
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.equipment.Item.tWftsiP9kkZ6bhZe"
+   }
+  },
+  {
+   "_id": "k5xdk9G0wsCnf7N4",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.k5xdk9G0wsCnf7N4",
+   "name": "Knife",
+   "type": "weapon",
+   "img": "systems/arneyan/assets/icons/weapon-plain-dagger.svg",
+   "system": {
+    "description": "<p>Finesse, Light, Concealable, Thrown</p>",
+    "source": {
+     "book": "phb",
+     "page": 0
+    },
+    "quantity": 5,
+    "slots": 1.0,
+    "price": "3 cp",
+    "equipped": true,
+    "damage": "1d2",
+    "damageType": "piercing",
+    "ability": "finesse",
+    "ranged": false,
+    "range": "20ft",
+    "magic": 0,
+    "attackBonus": 0,
+    "traits": "Finesse, Light, Concealable, Thrown",
+    "group": "bind",
+    "bundle": 5,
+    "ammoType": "",
+    "ammoId": ""
+   },
+   "effects": [],
+   "ownership": {
+    "default": 0
+   },
+   "flags": {},
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.equipment.Item.oeSYEswuRDg9SaDA"
+   }
+  },
+  {
+   "_id": "d0kEXQFjnqXy7BrJ",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.d0kEXQFjnqXy7BrJ",
+   "name": "Leather Armour",
+   "type": "armour",
+   "img": "systems/arneyan/assets/icons/armour-leather-armor.svg",
+   "system": {
+    "description": "<p><strong>Light armour.</strong> Flexible, Insulated</p>",
+    "source": {
+     "book": "phb",
+     "page": 0
+    },
+    "quantity": 1,
+    "slots": 1.0,
+    "price": "1 gp",
+    "equipped": true,
+    "category": "light",
+    "ac": 2,
+    "magic": 0,
+    "traits": "Flexible, Insulated",
+    "bundle": 0
+   },
+   "effects": [],
+   "ownership": {
+    "default": 0
+   },
+   "flags": {},
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.equipment.Item.HE1mO1TmwMmEBZps"
+   }
+  },
+  {
+   "_id": "kGQ9UFkNOy2w1Vbe",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.kGQ9UFkNOy2w1Vbe",
+   "name": "Backpack",
+   "type": "equipment",
+   "img": "systems/arneyan/assets/icons/gear-knapsack.svg",
+   "system": {
+    "description": "<p></p>",
+    "source": {
+     "book": "phb",
+     "page": 0
+    },
+    "quantity": 1,
+    "slots": 0,
+    "price": "2 sp",
+    "equipped": false,
+    "bundle": 0,
+    "ammoType": "",
+    "container": {
+     "holds": true,
+     "capacity": 0,
+     "weightless": false,
+     "extradimensional": false
+    },
+    "consumable": {
+     "use": false,
+     "heal": ""
+    },
+    "charges": {
+     "value": 0,
+     "max": 0,
+     "recharge": "",
+     "crumble": false
+    },
+    "light": {
+     "bright": 0,
+     "dim": 0,
+     "hours": 0,
+     "lit": false,
+     "litAt": 0,
+     "angle": 360
+    },
+    "scroll": {
+     "spell": null,
+     "cl": 0,
+     "dc": 0
+    },
+    "itemSpells": [],
+    "castLevel": 0,
+    "nonCasterCl": 0,
+    "nonCasterDc": 0
+   },
+   "effects": [],
+   "ownership": {
+    "default": 0
+   },
+   "flags": {},
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.equipment.Item.ZOp7yqKhunXC0Pxf"
+   }
+  },
+  {
+   "_id": "a2mbc094UdyfpFOv",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.a2mbc094UdyfpFOv",
+   "name": "Bolts",
+   "type": "equipment",
+   "img": "systems/arneyan/assets/icons/ammo-arrow-cluster.svg",
+   "ownership": {
+    "default": 0
+   },
+   "flags": {},
+   "effects": [],
+   "system": {
+    "description": "<p>Ammunition, 30 to a slot. 1 sp for 12.</p>",
+    "source": {
+     "book": "phb",
+     "page": 0
+    },
+    "quantity": 24,
+    "slots": 1,
+    "bundle": 30,
+    "price": "1 sp for 12",
+    "equipped": false,
+    "inside": "",
+    "identified": true,
+    "unidentifiedName": "",
+    "unidentifiedDescription": "",
+    "ammoType": "bolt",
+    "container": {
+     "holds": false,
+     "capacity": 0,
+     "weightless": false,
+     "extradimensional": false
+    },
+    "consumable": {
+     "use": false,
+     "heal": ""
+    },
+    "charges": {
+     "value": 0,
+     "max": 0,
+     "recharge": "",
+     "crumble": false
+    },
+    "light": {
+     "bright": 0,
+     "dim": 0,
+     "hours": 0,
+     "lit": false,
+     "litAt": 0,
+     "angle": 360
+    },
+    "scroll": {
+     "spell": null,
+     "cl": 0,
+     "dc": 0
+    },
+    "itemSpells": [],
+    "castLevel": 0,
+    "nonCasterCl": 0,
+    "nonCasterDc": 0,
+    "rules": [],
+    "toggle": false,
+    "active": false,
+    "applies": []
+   },
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.equipment.Item.FIVVWxi7FHED2pj1"
+   }
+  },
+  {
+   "_id": "lE5QrIfD5SnR9uo0",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.lE5QrIfD5SnR9uo0",
+   "name": "Thieves' Tools",
+   "type": "equipment",
+   "img": "systems/arneyan/assets/icons/gear-lockpicks.svg",
+   "system": {
+    "description": "<p>Picks, a tension wrench, a probe and a small mirror in a leather roll; needed for Lockpicking and Traps (1 gp)</p><p class=\"arn-note\"><strong>Slots:</strong> 1</p>",
+    "source": {
+     "book": "phb",
+     "page": 0
+    },
+    "quantity": 1,
+    "slots": 1.0,
+    "price": "1 gp",
+    "equipped": false,
+    "bundle": 0,
+    "ammoType": "",
+    "container": {
+     "holds": false,
+     "capacity": 0,
+     "weightless": false,
+     "extradimensional": false
+    },
+    "consumable": {
+     "use": false,
+     "heal": ""
+    },
+    "charges": {
+     "value": 0,
+     "max": 0,
+     "recharge": "",
+     "crumble": false
+    },
+    "light": {
+     "bright": 0,
+     "dim": 0,
+     "hours": 0,
+     "lit": false,
+     "litAt": 0,
+     "angle": 360
+    },
+    "scroll": {
+     "spell": null,
+     "cl": 0,
+     "dc": 0
+    },
+    "itemSpells": [],
+    "castLevel": 0,
+    "nonCasterCl": 0,
+    "nonCasterDc": 0
+   },
+   "effects": [],
+   "ownership": {
+    "default": 0
+   },
+   "flags": {},
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.equipment.Item.tB9n6k0XF65na5Km"
+   }
+  },
+  {
+   "_id": "Xcuqo1CUIdzSR0eN",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.Xcuqo1CUIdzSR0eN",
+   "name": "Disguise Costume Kit",
+   "type": "equipment",
+   "img": "systems/arneyan/assets/icons/gear-lockpicks.svg",
+   "system": {
+    "description": "<p>Tree sap, goat-hair moustache/beard, felt hat, linen coif, coal pad, chalk stick, skin putty (2 gp)</p><p class=\"arn-note\"><strong>Slots:</strong> 2</p>",
+    "source": {
+     "book": "phb",
+     "page": 0
+    },
+    "quantity": 1,
+    "slots": 2.0,
+    "price": "2 gp",
+    "equipped": false,
+    "bundle": 0,
+    "ammoType": "",
+    "container": {
+     "holds": false,
+     "capacity": 0,
+     "weightless": false,
+     "extradimensional": false
+    },
+    "consumable": {
+     "use": false,
+     "heal": ""
+    },
+    "charges": {
+     "value": 0,
+     "max": 0,
+     "recharge": "",
+     "crumble": false
+    },
+    "light": {
+     "bright": 0,
+     "dim": 0,
+     "hours": 0,
+     "lit": false,
+     "litAt": 0,
+     "angle": 360
+    },
+    "scroll": {
+     "spell": null,
+     "cl": 0,
+     "dc": 0
+    },
+    "itemSpells": [],
+    "castLevel": 0,
+    "nonCasterCl": 0,
+    "nonCasterDc": 0
+   },
+   "effects": [],
+   "ownership": {
+    "default": 0
+   },
+   "flags": {},
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.equipment.Item.zfehhJjjuZqgxGsJ"
+   }
+  },
+  {
+   "_id": "QbZB6socbdu9pgST",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.QbZB6socbdu9pgST",
+   "name": "Leather Balls",
+   "type": "equipment",
+   "img": "systems/arneyan/assets/icons/gear-dice-six-faces-five.svg",
+   "system": {
+    "description": "<p>2\" juggling (1 cp), 4\" handball (2 cp), 12\" soft child ball (2 sp)</p><p class=\"arn-note\"><strong>Slots:</strong> 1</p>",
+    "source": {
+     "book": "phb",
+     "page": 0
+    },
+    "quantity": 1,
+    "slots": 1.0,
+    "price": "",
+    "equipped": false,
+    "bundle": 0,
+    "ammoType": "",
+    "container": {
+     "holds": false,
+     "capacity": 0,
+     "weightless": false,
+     "extradimensional": false
+    },
+    "consumable": {
+     "use": false,
+     "heal": ""
+    },
+    "charges": {
+     "value": 0,
+     "max": 0,
+     "recharge": "",
+     "crumble": false
+    },
+    "light": {
+     "bright": 0,
+     "dim": 0,
+     "hours": 0,
+     "lit": false,
+     "litAt": 0,
+     "angle": 360
+    },
+    "scroll": {
+     "spell": null,
+     "cl": 0,
+     "dc": 0
+    },
+    "itemSpells": [],
+    "castLevel": 0,
+    "nonCasterCl": 0,
+    "nonCasterDc": 0
+   },
+   "effects": [],
+   "ownership": {
+    "default": 0
+   },
+   "flags": {},
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.equipment.Item.s6iu5YBVq6HMk2dQ"
+   }
+  },
+  {
+   "_id": "ZgyaN02oZGzYgcX8",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.ZgyaN02oZGzYgcX8",
+   "name": "Bedroll",
+   "type": "equipment",
+   "img": "systems/arneyan/assets/icons/gear-camping-tent.svg",
+   "system": {
+    "description": "<p>Waterproof leather, wool padding, cotton lining, eyehooks (2 cp); thinner warm-climate variant (1 cp)</p><p class=\"arn-note\"><strong>Slots:</strong> 1</p>",
+    "source": {
+     "book": "phb",
+     "page": 0
+    },
+    "quantity": 1,
+    "slots": 1.0,
+    "price": "2 cp",
+    "equipped": false,
+    "bundle": 0,
+    "ammoType": "",
+    "container": {
+     "holds": false,
+     "capacity": 0,
+     "weightless": false,
+     "extradimensional": false
+    },
+    "consumable": {
+     "use": false,
+     "heal": ""
+    },
+    "charges": {
+     "value": 0,
+     "max": 0,
+     "recharge": "",
+     "crumble": false
+    },
+    "light": {
+     "bright": 0,
+     "dim": 0,
+     "hours": 0,
+     "lit": false,
+     "litAt": 0,
+     "angle": 360
+    },
+    "scroll": {
+     "spell": null,
+     "cl": 0,
+     "dc": 0
+    },
+    "itemSpells": [],
+    "castLevel": 0,
+    "nonCasterCl": 0,
+    "nonCasterDc": 0
+   },
+   "effects": [],
+   "ownership": {
+    "default": 0
+   },
+   "flags": {},
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.equipment.Item.lHiXZDAPe8E3q8Yk"
+   }
+  },
+  {
+   "_id": "jZXR4Hby9ECbgnRf",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.jZXR4Hby9ECbgnRf",
+   "name": "Week's Rations",
+   "type": "equipment",
+   "img": "systems/arneyan/assets/icons/gear-bread.svg",
+   "system": {
+    "description": "<p>Seven days of meals for one person, in one pack (4 sp)</p><p class=\"arn-note\"><strong>Slots:</strong> 1</p>",
+    "source": {
+     "book": "phb",
+     "page": 0
+    },
+    "quantity": 1,
+    "slots": 1.0,
+    "price": "4 sp",
+    "equipped": false,
+    "bundle": 0,
+    "ammoType": "",
+    "container": {
+     "holds": false,
+     "capacity": 0,
+     "weightless": false,
+     "extradimensional": false
+    },
+    "consumable": {
+     "use": false,
+     "heal": ""
+    },
+    "charges": {
+     "value": 0,
+     "max": 0,
+     "recharge": "",
+     "crumble": false
+    },
+    "light": {
+     "bright": 0,
+     "dim": 0,
+     "hours": 0,
+     "lit": false,
+     "litAt": 0,
+     "angle": 360
+    },
+    "scroll": {
+     "spell": null,
+     "cl": 0,
+     "dc": 0
+    },
+    "itemSpells": [],
+    "castLevel": 0,
+    "nonCasterCl": 0,
+    "nonCasterDc": 0
+   },
+   "effects": [],
+   "ownership": {
+    "default": 0
+   },
+   "flags": {},
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.equipment.Item.ORHAv07onuaG4mE4"
+   }
+  },
+  {
+   "_id": "8ZUes00437dg2K8i",
+   "_key": "!actors.items!Drlbkgx1Rzm8GJrR.8ZUes00437dg2K8i",
+   "name": "Tinderbox",
+   "type": "equipment",
+   "img": "systems/arneyan/assets/icons/gear-lantern-flame.svg",
+   "system": {
+    "description": "<p>Flint block, steel bars, tinder, charred cloth (15 cp); flint and steel alone (5 cp)</p><p class=\"arn-note\"><strong>Slots:</strong> 1</p>",
+    "source": {
+     "book": "phb",
+     "page": 0
+    },
+    "quantity": 1,
+    "slots": 1.0,
+    "price": "",
+    "equipped": false,
+    "bundle": 0,
+    "ammoType": "",
+    "container": {
+     "holds": false,
+     "capacity": 0,
+     "weightless": false,
+     "extradimensional": false
+    },
+    "consumable": {
+     "use": false,
+     "heal": ""
+    },
+    "charges": {
+     "value": 0,
+     "max": 0,
+     "recharge": "",
+     "crumble": false
+    },
+    "light": {
+     "bright": 0,
+     "dim": 0,
+     "hours": 0,
+     "lit": false,
+     "litAt": 0,
+     "angle": 360
+    },
+    "scroll": {
+     "spell": null,
+     "cl": 0,
+     "dc": 0
+    },
+    "itemSpells": [],
+    "castLevel": 0,
+    "nonCasterCl": 0,
+    "nonCasterDc": 0
+   },
+   "effects": [],
+   "ownership": {
+    "default": 0
+   },
+   "flags": {},
+   "_stats": {
+    "compendiumSource": "Compendium.arneyan.equipment.Item.5k1Jk2O2RmCETeya"
+   }
+  }
+ ],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Bimble Starspangle",
+  "actorLink": true,
+  "disposition": 1,
+  "texture": {
+   "src": "systems/arneyan/assets/classes/Rogue.webp"
+  },
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "attributes.hp"
+  },
+  "sight": {
+   "enabled": true,
+   "range": 0,
+   "visionMode": "basic"
+  },
+  "width": 1,
+  "height": 1
+ },
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "arneyan": {
+   "pregen": {
+    "adventure": "Ready-made characters",
+    "seat": 1,
+    "role": "Skirmisher and face",
+    "sheet": {
+     "ac": 14,
+     "saves": {
+      "fort": 2,
+      "ref": 3,
+      "will": 1
+     },
+     "bth": 0,
+     "hp": 7
+    }
+   }
+  }
+ }
+}

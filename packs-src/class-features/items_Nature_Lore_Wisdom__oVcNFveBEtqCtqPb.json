@@ -50,7 +50,57 @@
     "effect": "",
     "spendAny": false
    }
-  ]
+  ],
+  "rules": [],
+  "toggle": false,
+  "active": false,
+  "optionChoice": {
+   "label": "Country",
+   "max": "1:1, 5:2, 9:3, 13:4",
+   "options": [
+    {
+     "name": "Forest",
+     "text": "Nature Lore is automatic here; elsewhere a Moderate Wisdom check.",
+     "rules": []
+    },
+    {
+     "name": "Hills and mountains",
+     "text": "Nature Lore is automatic here; elsewhere a Moderate Wisdom check.",
+     "rules": []
+    },
+    {
+     "name": "Marsh",
+     "text": "Nature Lore is automatic here; elsewhere a Moderate Wisdom check.",
+     "rules": []
+    },
+    {
+     "name": "Plains",
+     "text": "Nature Lore is automatic here; elsewhere a Moderate Wisdom check.",
+     "rules": []
+    },
+    {
+     "name": "Coast",
+     "text": "Nature Lore is automatic here; elsewhere a Moderate Wisdom check.",
+     "rules": []
+    },
+    {
+     "name": "Desert",
+     "text": "Nature Lore is automatic here; elsewhere a Moderate Wisdom check.",
+     "rules": []
+    },
+    {
+     "name": "Frozen north",
+     "text": "Nature Lore is automatic here; elsewhere a Moderate Wisdom check.",
+     "rules": []
+    },
+    {
+     "name": "Underdark",
+     "text": "Nature Lore is automatic here; elsewhere a Moderate Wisdom check.",
+     "rules": []
+    }
+   ],
+   "value": []
+  }
  },
  "effects": [],
  "folder": "ZG8DQdeeseEzUuh9",

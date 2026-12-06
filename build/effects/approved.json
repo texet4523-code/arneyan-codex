@@ -5739,12 +5739,73 @@
    {
     "key": "adv.check.cha",
     "value": 1,
-    "when": "vs dragons and dragon-blooded creatures"
+    "when": "to awe or intimidate a creature of lower Level than you"
    }
   ],
-  "summary": "+1 AC; Advantage reminder on Cha checks vs dragons.",
-  "manual": "Resistance 5 to the chosen dragon type: add a resist rule in the \"fire 5\" form once chosen.",
-  "confidence": "medium"
+  "summary": "+1 AC; pick your dragon type for Resistance 5 to it; Advantage reminder on Charisma checks to awe or intimidate a creature of lower Level.",
+  "manual": "You speak and understand Draconic: add it to your languages.",
+  "confidence": "medium",
+  "optionChoice": {
+   "label": "Dragon type",
+   "max": "1",
+   "options": [
+    {
+     "name": "Fire",
+     "text": "Resistance 5 to fire.",
+     "rules": [
+      {
+       "key": "resist",
+       "value": "fire 5",
+       "label": "Bloodline Ability"
+      }
+     ]
+    },
+    {
+     "name": "Cold",
+     "text": "Resistance 5 to cold.",
+     "rules": [
+      {
+       "key": "resist",
+       "value": "cold 5",
+       "label": "Bloodline Ability"
+      }
+     ]
+    },
+    {
+     "name": "Lightning",
+     "text": "Resistance 5 to lightning.",
+     "rules": [
+      {
+       "key": "resist",
+       "value": "lightning 5",
+       "label": "Bloodline Ability"
+      }
+     ]
+    },
+    {
+     "name": "Acid",
+     "text": "Resistance 5 to acid.",
+     "rules": [
+      {
+       "key": "resist",
+       "value": "acid 5",
+       "label": "Bloodline Ability"
+      }
+     ]
+    },
+    {
+     "name": "Poison",
+     "text": "Resistance 5 to poison.",
+     "rules": [
+      {
+       "key": "resist",
+       "value": "poison 5",
+       "label": "Bloodline Ability"
+      }
+     ]
+    }
+   ]
+  }
  },
  "kits/B99NPKhtWz5QenfQ#1": {
   "name": "Bloodline Ability",
@@ -9547,7 +9608,7 @@
   "from": "Warlock",
   "container": "passive",
   "rules": [],
-  "summary": "Pick your invocations (two from your Pact at 1st, one at 2nd, then 4th, 6th, 9th, 12th and 15th): Shapes and Marks for the signature blast, defence, summons, patron and Blade ones. Armour of Shadows' AC, Eldritch Mind and Life Drinker are on the sheet; Servant's Vigour and Lasting Summons apply to Pact Summons. HB v0.10.103.",
+  "summary": "Pick your invocations: at 1st your Pact's two (the Chain's Living Shield and Shared Senses, the Sculptor's two Marks, the Blade's two Blade invocations), then one at 2nd, 4th, 6th, 9th, 12th and 15th: Shapes and Marks for the signature blast, defence, summons, patron and Blade ones. Armour of Shadows' AC, Eldritch Mind and Life Drinker are on the sheet; Servant's Vigour and Lasting Summons apply to Pact Summons. HB v0.10.103.",
   "manual": "Shapes and Marks apply when you spend Patron Favour on a signature blast (the Sculptor knows every Shape it has the level for, and its Path's Mark is free); Blade invocations are for the Pact of the Blade (Life Drinker for any Pact).",
   "confidence": "high",
   "optionChoice": {
@@ -13065,5 +13126,125 @@
   "summary": "Primeval Instincts covers every physical check (Advantage on Strength, Dexterity and Constitution checks, shown as reminders). HB 0.10.124 split it from Drake's Fury.",
   "manual": "9th level: a creature you Trip or Grapple while raging also takes your Rage damage bonus, by hand.",
   "confidence": "high"
+ },
+ "class-features/oVcNFveBEtqCtqPb": {
+  "name": "Nature Lore (Wisdom)",
+  "from": "Druid",
+  "container": "passive",
+  "rules": [],
+  "summary": "Pick the kind of country you were trained in (1st level, creation choice; a second at 5th, a third at 9th, a fourth at 13th): there Nature Lore is automatic, elsewhere a Moderate Wisdom check.",
+  "manual": "The GM may allow another kind of country: type it in as a note if so. Swapping one takes a Downtime Phase living in the new country.",
+  "confidence": "high",
+  "optionChoice": {
+   "label": "Country",
+   "max": "1:1, 5:2, 9:3, 13:4",
+   "options": [
+    {
+     "name": "Forest",
+     "text": "Nature Lore is automatic here; elsewhere a Moderate Wisdom check.",
+     "rules": []
+    },
+    {
+     "name": "Hills and mountains",
+     "text": "Nature Lore is automatic here; elsewhere a Moderate Wisdom check.",
+     "rules": []
+    },
+    {
+     "name": "Marsh",
+     "text": "Nature Lore is automatic here; elsewhere a Moderate Wisdom check.",
+     "rules": []
+    },
+    {
+     "name": "Plains",
+     "text": "Nature Lore is automatic here; elsewhere a Moderate Wisdom check.",
+     "rules": []
+    },
+    {
+     "name": "Coast",
+     "text": "Nature Lore is automatic here; elsewhere a Moderate Wisdom check.",
+     "rules": []
+    },
+    {
+     "name": "Desert",
+     "text": "Nature Lore is automatic here; elsewhere a Moderate Wisdom check.",
+     "rules": []
+    },
+    {
+     "name": "Frozen north",
+     "text": "Nature Lore is automatic here; elsewhere a Moderate Wisdom check.",
+     "rules": []
+    },
+    {
+     "name": "Underdark",
+     "text": "Nature Lore is automatic here; elsewhere a Moderate Wisdom check.",
+     "rules": []
+    }
+   ]
+  }
+ },
+ "class-features/OveV0NnyNyjJrScz": {
+  "name": "School Focus",
+  "from": "Wizard",
+  "container": "passive",
+  "rules": [],
+  "summary": "Pick your school of magic (1st level, permanent; a second at 10th, Second School): you prepare one extra spell of it, with its own slot.",
+  "manual": "The extra prepared spell and its slot are kept by hand. The first school picked is your first School Focus school.",
+  "confidence": "high",
+  "optionChoice": {
+   "label": "School",
+   "max": "1:1, 10:2",
+   "options": [
+    {
+     "name": "Abjuration",
+     "text": "Abjuration: wards and protection.",
+     "rules": []
+    },
+    {
+     "name": "Conjuration",
+     "text": "Conjuration: summoning, creation and travel.",
+     "rules": []
+    },
+    {
+     "name": "Divination",
+     "text": "Divination: knowledge and sight.",
+     "rules": []
+    },
+    {
+     "name": "Enchantment",
+     "text": "Enchantment: charm and compulsion.",
+     "rules": []
+    },
+    {
+     "name": "Evocation",
+     "text": "Evocation: raw energy and force.",
+     "rules": []
+    },
+    {
+     "name": "Illusion",
+     "text": "Illusion: false senses.",
+     "rules": []
+    },
+    {
+     "name": "Necromancy",
+     "text": "Necromancy: death, life and the undead.",
+     "rules": []
+    },
+    {
+     "name": "Transmutation",
+     "text": "Transmutation: changing the nature of things.",
+     "rules": []
+    }
+   ]
+  }
+ },
+ "class-features/iqd63jC0EB7VJ8P0": {
+  "name": "Spellstrike",
+  "from": "Spellblade",
+  "container": "passive",
+  "rules": [],
+  "summary": "Records your bonded weapon type (one martial melee weapon type, chosen at creation). The attack card doesn't check it.",
+  "manual": "Delivering a spell through a hit is done by hand.",
+  "confidence": "high",
+  "weaponChoice": "1"
  }
 }

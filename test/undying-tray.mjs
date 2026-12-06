@@ -27,6 +27,7 @@ assert.ok(main.includes("registerUndying();") && main.includes("registerDiceTray
 const css = fs.readFileSync(new URL("../arneyan/styles/arneyan.css", import.meta.url), "utf8");
 assert.ok(/\.arneyan \.arn-portrait \{[^}]*object-position: center top/.test(css));
 
-// Jacob's Well's pregens no longer ship.
-assert.ok(!fs.existsSync(new URL("../packs-src/pregens/", import.meta.url)));
+// Jacob's Well's pregens no longer ship; the pack is back (0.10.167) with the ready-made characters only.
+const pregens = fs.readdirSync(new URL("../packs-src/pregens/", import.meta.url)).filter(f => f.startsWith("actors_"));
+assert.ok(pregens.length && pregens.every(f => !/Haldor|Wick_Tallow|Kavra|Fenna/.test(f)));
 console.log("OK undying and tray");

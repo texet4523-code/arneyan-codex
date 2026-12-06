@@ -1,0 +1,162 @@
+[
+ {
+  "adventure": "Ready-made characters",
+  "folder": "",
+  "seat": 1,
+  "role": "Skirmisher and face",
+  "name": "Bimble Starspangle",
+  "ancestry": "Goblin",
+  "ancestryNote": "",
+  "class": "Rogue",
+  "classNote": "",
+  "level": 1,
+  "kit": "Cutpurse",
+  "alignment": "Chaotic Neutral",
+  "attributes": {
+   "str": 8,
+   "dex": 17,
+   "con": 13,
+   "int": 12,
+   "wis": 10,
+   "cha": 16
+  },
+  "luck": 12,
+  "hpMax": 7,
+  "ac": 14,
+  "acBreakdown": "10 + 2 (Leather Armour, light) + 2 (Dex) = 14",
+  "saves": {
+   "fort": 2,
+   "ref": 3,
+   "will": 1
+  },
+  "bth": 0,
+  "initiative": 2,
+  "speed": 30,
+  "slotsMax": 18,
+  "skills": [
+   {
+    "name": "Tumbling",
+    "tier": "trained"
+   },
+   {
+    "name": "Juggling",
+    "tier": "trained"
+   },
+   {
+    "name": "Disguise",
+    "tier": "trained"
+   },
+   {
+    "name": "Tightrope Walking",
+    "tier": "knack"
+   }
+  ],
+  "languages": [
+   "Common",
+   "Goblin",
+   "Thieves' Cant"
+  ],
+  "feats": [
+   {
+    "name": "Feint",
+    "note": "1st, Specialist"
+   }
+  ],
+  "classFeatures": [
+   "Thieves' Cant",
+   "Thief Skills",
+   "Backstab",
+   "Exploit",
+   "Snatch",
+   "Precise Strikes",
+   "Hide and Move Silently",
+   "Lost in the Crowd (kit)",
+   "Back Alley Economics (kit)"
+  ],
+  "weapons": [
+   {
+    "name": "Crossbow, Hand",
+    "qty": 1,
+    "magic": 0,
+    "attack": "+2",
+    "damage": "1d4+3",
+    "range": "30ft",
+    "notes": "Light, Concealable, Armour Piercing. Fires once a round. Exploit works with it against a creature within 30ft, but shooting into a melee has Disadvantage, which cancels Exploit's Advantage (the +1d6 still lands). Hidden up a frilly sleeve."
+   },
+   {
+    "name": "Knife",
+    "qty": 5,
+    "magic": 0,
+    "attack": "+2",
+    "damage": "1d2+3",
+    "range": "Melee (5ft); thrown 20ft",
+    "notes": "Finesse, Light, Thrown, Concealable. Five juggling knives, one slot together. Backstab doubles the dice (2d2+3)."
+   }
+  ],
+  "armour": [
+   {
+    "name": "Leather Armour",
+    "magic": 0,
+    "category": "light",
+    "acBonus": 2,
+    "slots": 1,
+    "notes": "Stitched into a star-spangled motley."
+   }
+  ],
+  "gear": [
+   {
+    "name": "Backpack",
+    "qty": 1,
+    "slots": 0
+   },
+   {
+    "name": "Bolts",
+    "qty": 24,
+    "slots": 1
+   },
+   {
+    "name": "Thieves' Tools",
+    "qty": 1,
+    "slots": 1
+   },
+   {
+    "name": "Disguise Costume Kit",
+    "qty": 1,
+    "slots": 2
+   },
+   {
+    "name": "Leather Balls",
+    "qty": 1,
+    "slots": 1
+   },
+   {
+    "name": "Bedroll",
+    "qty": 1,
+    "slots": 1
+   },
+   {
+    "name": "Ration pack, 1 week",
+    "qty": 1,
+    "slots": 1
+   },
+   {
+    "name": "Tinderbox",
+    "qty": 1,
+    "slots": 1
+   }
+  ],
+  "coins": {
+   "pp": 0,
+   "gp": 0,
+   "sp": 4,
+   "cp": 0
+  },
+  "spells": null,
+  "personality": "A goblin clown in a pointed star-spangled hat with red bobbles, a ruff as big as a cartwheel and a painted red nose. Bimble never stops performing: juggling, tumbling, pulling faces, bowing to applause that hasn't started yet. Every crowd is an audience, and every audience has pockets. Bimble laughs loudest at the jokes nobody else gets, and keeps the hand crossbow up one frilly sleeve for when the show goes badly.",
+  "inAFight": "Stab whatever an ally is fighting: Exploit gives Advantage and +1d6. Shooting into a melee loses the Advantage, so save the hand crossbow for a foe on its own within 30ft. Feint in place of an attack for Advantage on your next one, or tumble away. In a crowd, pick a pocket, then vanish among the onlookers.",
+  "abilitiesText": "**Exploit.** Once per round, when you attack a creature within 5ft of one of your allies, Restrained, Prone or unable to see you: Advantage on the attack and +1d6 damage on a hit. Works at range within 30ft and needs no Hide check. It can't combine with Backstab.\n\n**Backstab.** Once per round, when you hit a creature that can't see you with a Light or Finesse melee weapon (your knives), double the weapon's damage dice. It counts as an Exploit for Snatch and your kit.\n\n**Snatch.** Once per round, when your Exploit hits a creature within 5ft, you can take one item from it instead of the Exploit die: a Pick Pocket check against 10 + half its Level. As a Cutpurse, any item not held in a hand or worn as armour.\n\n**Precise Strikes.** +1 damage on every weapon hit (included above).\n\n**Hide and Move Silently.** Half speed or less: Advantage. Normal speed: a normal roll. Running or charging: Disadvantage. You can do both at once, and count as Hidden while lightly obscured even on a 12 to 14.\n\n**Thief Skills.** Trained in Lockpicking, Traps, Pick Pocket and Climb (Climb with Dexterity, at full speed with a hand free), on top of your 3 starting skills; Master in all four from 5th. You know Thieves' Cant.\n\n**Lost in the Crowd (Cutpurse).** Right after a Pick Pocket in a crowd, success or not, you can Hide at once even while watched, and a crowd of 10 or more counts as cover for you.\n\n**Back Alley Economics (Cutpurse).** Advantage on checks to fence stolen goods, value loot on the black market, and find a city's back streets and shortcuts.\n\n**Feint (1st, Specialist).** Once per round, in place of one attack, make a Charisma (Deception) or Dexterity check against the target's Wisdom check. On a success, choose one: it has Disadvantage on its next attack against you, or you have Advantage on your next attack against it.\n\n**Skills.** Tumbling and Juggling (Dexterity), and Disguise (Charisma). Knack: Tightrope Walking, with Advantage (not one of your 3 starting skills).\n\n**Goblin.** Small, speed 30ft, darkvision 60ft. Mob Tactics: a creature with two or more of your allies next to it can't make Attacks of Opportunity against you, and you can move through its space. Once a day, bonus damage equal to your Level when you hurt a larger creature (1 Luck for another use).\n\n**Made to order.** The GM chose this gear rather than it being bought from starting money (a Rogue's 2d6 gp wouldn't stretch to the hand crossbow and the rest).",
+  "hook": "Bimble's old troupe, the Merry Ruin Players, left town owing money to everyone, and the creditors are sure the clown knows where they went.",
+  "unsure": [],
+  "silverStandard": true
+ }
+]

@@ -84,12 +84,14 @@ for (const k of [...witch, ...art]) assert.ok(folders && k.folder, `${k.name} ha
 // No em dashes in names we made.
 for (const d of [...witch, ...art, ...sp]) for (const f of d.system.features ?? []) assert.ok(!f.name.includes("—"), `em dash in ${f.name}`);
 
-// ---- 3. The pregens find them. Since 0.10.96 (Kieran, 9 Nov 2026) Jacob's Well is out of Foundry: no Pregenerated
-// Characters pack ships (its manifest entry waits in build/held-back-packs.json); its six are test fixtures.
+// ---- 3. The pregens find them. Since 0.10.96 (Kieran, 9 Nov 2026) Jacob's Well is out of Foundry; its six are test
+// fixtures. From 0.10.167 the Pregenerated Characters pack ships again with the ready-made characters (Bimble).
 {
   const sj = JSON.parse(fs.readFileSync(new URL("../arneyan/system.json", import.meta.url), "utf8"));
-  assert.ok(!sj.packs.some(p => p.name === "pregens") && !sj.packFolders.some(f => f.packs.includes("pregens")), "no pregens pack ships");
-  assert.ok(JSON.parse(fs.readFileSync(new URL("../build/held-back-packs.json", import.meta.url), "utf8")).packs.some(p => p.name === "pregens"));
+  assert.ok(sj.packs.some(p => p.name === "pregens") && sj.packFolders.some(f => f.packs.includes("pregens")), "the pregens pack ships");
+  assert.ok(!JSON.parse(fs.readFileSync(new URL("../build/held-back-packs.json", import.meta.url), "utf8")).packs.some(p => p.name === "pregens"));
+  const ready = pack("../packs-src/pregens").filter(d => d.type === "character").map(d => d.name);
+  assert.deepEqual(ready, ["Bimble Starspangle"]);
 }
 const pregens = pack("../test/fixtures/pregens-jw").filter(d => d.type === "character");
 // The Journeymen (Maud the Witch, Tibbet the Alchemist) were cut (K26), and the Recruits rebuilt around the class art

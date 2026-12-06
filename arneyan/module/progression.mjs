@@ -1211,12 +1211,24 @@ export async function pickAncestry(actor, { step = "", entries = null, skip = fa
 
 
 /**
+ * How many weapons an ancestry's weapon training leaves to the player: the Half-Elf's "plus one martial weapon of
+ * choice", the Human's "any two martial weapons of choice". 0 when it names them all. Pure.
+ */
+export function traitWeaponPicks(text) {
+  const m = String(text ?? "").replace(/<[^>]+>/g, " ").match(/\b(one|two|three|a|an)\s+(?:[a-z]+\s+)?weapons?\s+of\s+(?:your\s+)?choice\b/i);
+  return m ? ({ one: 1, a: 1, an: 1, two: 2, three: 3 })[m[1].toLowerCase()] : 0;
+}
+
+/**
  * What an ancestry trait (or choice) brings to its feature beyond its text and rules (build_ancestry_choices.py POWERS):
  * uses (with what 1 Luck buys), buttons, its save and damage, and effects it puts on. "@choice" as a damage type is the
  * type the character's choice gives (a Dragonborn's draconic type, a Tiefling's bloodline). Pure, for tests.
  */
 export function traitExtras(t, choice = null) {
   const out = {};
+  // A weapon of the player's choice (Kieran's table, 6 Dec: a Half-Elf couldn't pick its martial weapon): the sheet asks.
+  const picks = /^weapon training$/i.test(String(t.name ?? "")) ? traitWeaponPicks(t.text) : 0;
+  if (picks) out.weaponChoice = { max: String(picks), value: [] };
   const type = v => (v === "@choice" ? (choice?.damageType ?? "") : v);
   if (t.uses) out.uses = { value: Number(t.uses.max) || 0, max: Number(t.uses.max) || 0, per: t.uses.per ?? "", formula: t.uses.formula ?? "", luck: Number(t.uses.luck) || 0 };
   if (t.activities?.length) out.activities = t.activities.map(a => ({ ...a, ...(a.damageType ? { damageType: type(a.damageType) } : {}) }));

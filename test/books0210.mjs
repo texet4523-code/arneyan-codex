@@ -113,5 +113,5 @@ assert.deepEqual(E.doublingUpParts({ feat: ["Keen Eye"], dis: [] }), []);
 // Spells Per Day at 15th and 16th; worlds take them.
 const cls = n => pack("classes").find(c => c.name === n);
 for (const n of ["Illusionist", "Wizard"]) assert.deepEqual(cls(n).system.slotTable.slice(14, 16), [[6, 6, 5, 5, 4, 4, 3, 2, 1, 0], [7, 6, 5, 5, 4, 4, 3, 2, 2, 0]], n);
-assert.equal(M.CLASS_REWORK, "0.10.160");
+assert.equal(M.CLASS_REWORK, "0.10.167");
 console.log("OK books 0210");

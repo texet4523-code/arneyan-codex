@@ -185,7 +185,14 @@
     "effect": "",
     "spendAny": false
    }
-  ]
+  ],
+  "rules": [],
+  "toggle": false,
+  "active": false,
+  "weaponChoice": {
+   "max": "1",
+   "value": []
+  }
  },
  "effects": [],
  "folder": "UWcluhxFPVLtUddM",

@@ -6,9 +6,9 @@ import { compilePack } from "@foundryvtt/foundryvtt-cli";
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const src = path.join(root, "packs-src");
 const out = path.join(root, "arneyan", "packs");
-// Packs built but not shipped (their manifest entries wait in build/held-back-packs.json): the pregens, empty since
-// Jacob's Well came out of Foundry (Kieran, 9 Nov 2026), until the next one-shot's are made.
-const HELD_BACK = new Set(["pregens"]);
+// Packs built but not shipped (their manifest entries wait in build/held-back-packs.json). The pregens were held back
+// from 0.10.96 (Jacob's Well came out of Foundry) to 0.10.167, when the ready-made characters brought them back.
+const HELD_BACK = new Set([]);
 fs.rmSync(out, { recursive: true, force: true });
 for (const name of fs.readdirSync(src).filter(n => fs.statSync(path.join(src, n)).isDirectory())) {
   if (HELD_BACK.has(name)) { console.log("held back", name); continue; }

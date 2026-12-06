@@ -1,6 +1,15 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.166 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.167 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.167
+
+Creation choices for the classes and ancestries that have their own (Kieran, 6 Dec), and a ready-made character.
+
+- **Warlock:** a 1st-level Warlock now picks the two invocations its Pact gives, on *Eldritch Invocations*: the Chain's Living Shield and Shared Senses, the Sculptor's two Marks, or the Blade's two Blade invocations. Your own pick still comes at 2nd level. A 1st-level Warlock made before this gets the feature with the world update: use its *Choose Invocation* button on the sheet.
+- **Wizard:** School Focus asks for your school (a second at 10th). **Druid:** Nature Lore asks for the country you were trained in (another at 5th, 9th and 13th). **Spellblade:** Spellstrike asks for your bonded weapon type. **Draconic Sorcerer:** the Bloodline Ability asks for your dragon type and gives its Resistance 5. A character who already has one of these shows a *Choose* button on it.
+- **Half-Elf and Human:** the weapon training's martial weapon of choice (one for a Half-Elf, two for a Human) is asked for at creation. A character made before this gets a *Choose weapon* button on its Weapon training trait with the world update.
+- **Pregenerated Characters** is back in the compendiums, with **Bimble Starspangle**: a 1st-level goblin clown Rogue (Cutpurse), with a hand crossbow, five juggling knives and Tumbling, Juggling and Disguise (Knack: Tightrope Walking).
 
 ## What's new in 0.10.166
 

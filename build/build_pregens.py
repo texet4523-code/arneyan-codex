@@ -51,6 +51,8 @@ FOLDERS = [  # (adventure, sub-folder, colour); order is the sidebar order
     ("The Broken Anvil", "Level 9 - The Veterans", "#5a2a1a"),
     ("Jacob's Well", "", "#2a3a4a"),
     ("Jacob's Well (first Keepers)", "", "#2a3a4a"),
+    # Kieran, 6 Dec 2026: characters made to order, ready to hand to a player (Bimble the clown).
+    ("Ready-made characters", "", "#6a3a7a"),
 ]
 
 # Sheet names that the Catalogue spells differently.
@@ -648,11 +650,13 @@ def build():
                                 r.pop("when")
 
             # Biography: the printed sheet's own words.
+            # A ready-made character (Kieran, 6 Dec 2026) has no seat at a one-shot: its role, and a Hook, not "Tonight".
+            ready = c["adventure"] == "Ready-made characters"
             head = f"<p><em>{html.escape(c['adventure'])}" + (f" · {html.escape(c['folder'])}" if c.get("folder") else "") + \
-                   f" · Seat {c['seat']}, {html.escape(c.get('role', ''))}</em></p>"
+                   (f" · {html.escape(c.get('role', ''))}" if ready else f" · Seat {c['seat']}, {html.escape(c.get('role', ''))}") + "</em></p>"
             bio = head + para(c.get("personality"))
             if c.get("hook"):
-                bio += f"<p><strong>Tonight:</strong> {html.escape(c['hook'])}</p>"
+                bio += f"<p><strong>{'Hook' if ready else 'Tonight'}:</strong> {html.escape(c['hook'])}</p>"
             if c.get("inAFight"):
                 bio += f"<h3>In a fight</h3>{para(c['inAFight'])}"
             # Kept to the rules as they stand (8 Nov 2026, Jacob's Well prep), not to the old printed sheet.
@@ -689,7 +693,8 @@ def build():
                     "luck": {"value": int(c.get("luck", 12)), "start": int(c.get("luck", 12)), "max": 20},
                     "attributes": {"hp": {"value": int(c["hpMax"]), "max": hp_max, "temp": 0},
                                    "speed": int(c.get("speed") or (anc or {}).get("system", {}).get("speed", 30))},
-                    "currency": silver_standard({k: int((c.get("coins") or {}).get(k, 0) or 0) for k in ("pp", "gp", "sp", "cp")}),
+                    # Sheets written before the silver standard convert; a sheet written since says so ("silverStandard").
+                    "currency": (lambda cur: cur if c.get("silverStandard") else silver_standard(cur))({k: int((c.get("coins") or {}).get(k, 0) or 0) for k in ("pp", "gp", "sp", "cp")}),
                     "details": {"alignment": c.get("alignment", ""), "deity": c.get("classNote", "") if base_cls in ("Cleric", "Paladin") else "",
                                 "size": size, "languages": ", ".join(c.get("languages", [])), "biography": bio, "backgroundStory": story},
                 },

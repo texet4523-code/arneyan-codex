@@ -385,6 +385,26 @@ export function optionOpen(o, level, { blade = true, invocation = false } = {}) 
   return true;
 }
 
+/**
+ * A Warlock's 1st-level invocations are the two its Pact gives (HB, Pacts): the Chain's Living Shield and Shared
+ * Senses, the Sculptor's two Marks, the Blade's two Blade invocations. Which options those are. Pure.
+ */
+export function pactFreeInvocations(options, pact) {
+  const cat = o => String(o?.text ?? "").match(/\(([^()]*)\)\s*$/)?.[1] ?? "";
+  if (pact === "Chain") return options.filter(o => ["Living Shield", "Shared Senses"].includes(o.name));
+  if (pact === "Sculptor") return options.filter(o => /^Marks\b/i.test(cat(o)));
+  if (pact === "Blade") return options.filter(o => /^Blade\b/i.test(cat(o)));
+  return options;
+}
+
+/** The Pact a character has: "Chain", "Sculptor" or "Blade" (a kit, or the class Warlock (Pact of the Blade)), else "". */
+export function pactOf(actor) {
+  const items = [...(actor?.items ?? [])];
+  const kit = items.find(i => i.type === "kit" && /^pact of the (chain|sculptor|blade)\b/i.test(i.name));
+  if (kit) { const w = kit.name.match(/^pact of the (\w+)/i)[1].toLowerCase(); return w[0].toUpperCase() + w.slice(1); }
+  return items.some(i => i.type === "class" && /pact of the blade/i.test(i.name)) ? "Blade" : "";
+}
+
 /** An item whose options of the player's choice (Elemental Mastery, Eldritch Invocations) have room for a pick. */
 export function needsOptionChoice(item) {
   const c = item?.system?.optionChoice;
@@ -425,10 +445,22 @@ async function askOptions(item, c) {
   const kitNames = (actor?.items ?? []).filter(i => i.type === "kit").map(i => i.name);
   const blade = kitNames.some(n => /^pact of the blade\b/i.test(n)) || (actor?.items ?? []).some(i => i.type === "class" && /pact of the blade/i.test(i.name));
   c = { ...c, options: c.options.filter(o => have.has(o.name) || optionOpen(o, level, { blade, invocation: item.name === "Eldritch Invocations" })) };
+  // At 1st level a Warlock's two invocations are its Pact's (its own pick comes at 2nd).
+  const firstLevel = item.name === "Eldritch Invocations" && (Number(level) || 1) < 2 && actor?.items?.some?.(i => i.type === "class" && /^warlock\b/i.test(i.name));
+  const pact = firstLevel ? pactOf(actor) : "";
+  if (firstLevel && !pact) {
+    ui.notifications.info(`${actor.name}: take your Pact first (drag a "Pact of the ..." kit from the Kits compendium onto the sheet), then choose the two invocations it gives.`);
+    return null;
+  }
+  if (pact) {
+    const free = pactFreeInvocations(c.options, pact);
+    c = { ...c, options: c.options.filter(o => have.has(o.name) || free.includes(o)) };
+  }
   const max = Math.min(optionPickMax(item.system, level), c.options.length);
   const label = c.label || "option";
   const text = o => String(o?.text ?? "");
-  const content = `<p>${esc(item.name)}${actor?.name ? ` (${esc(actor.name)})` : ""}: choose ${max === 1 ? `one ${esc(label.toLowerCase())}` : `up to ${max} (${esc(label.toLowerCase())}s)`}.</p>
+  const pactNote = pact ? `<p>At 1st level, pick the two your Pact of the ${esc(pact)} gives${pact === "Chain" ? "" : pact === "Sculptor" ? " (two Marks)" : " (any two Blade invocations)"}; your own pick comes at 2nd level.</p>` : "";
+  const content = `${pactNote}<p>${esc(item.name)}${actor?.name ? ` (${esc(actor.name)})` : ""}: choose ${max === 1 ? `one ${esc(label.toLowerCase())}` : `up to ${max} (${esc(label.toLowerCase())}s)`}.</p>
     <div class="arn-acts">${c.options.map((o, i) => `<label class="arn-act"><input type="${max === 1 ? "radio" : "checkbox"}" name="pick" value="${esc(o.name)}" ${have.has(o.name) || (max === 1 && !have.size && i === 0 && !pathGifts) ? "checked" : ""}> <strong>${esc(o.name)}</strong>${text(o) ? `<br><small>${esc(text(o))}</small>` : ""}</label>`).join("")}</div>`;
   const picked = await DialogV2.wait({ window: { title: item.name, icon: "fa-solid fa-list-check" }, classes: ["arneyan"], position: { width: 460 }, content,
     buttons: [{ action: "ok", label: "Choose", default: true, callback: (ev, btn) => [...btn.form.querySelectorAll("input[name=pick]:checked")].map(i => i.value) },
