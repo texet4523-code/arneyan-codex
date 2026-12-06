@@ -84,11 +84,22 @@ export function seat(mountDoc, riderDoc, grid) {
 
 const EFFECT = { rider: "Mounted", mount: "Ridden" };
 
-async function setEffect(actor, name, rules, img) {
-  const old = actor.effects.filter(e => e.flags?.[SYS]?.mounted === name);
-  if (old.length) await actor.deleteEmbeddedDocuments("ActiveEffect", old.map(e => e.id));
-  if (!rules.length) return;
-  await actor.createEmbeddedDocuments("ActiveEffect", [{ name, img, flags: { [SYS]: { mounted: name, rules } } }]);
+/**
+ * Put (or take off) the "Mounted"/"Ridden" effect: one at a time per creature (queued), updated in place when it's there,
+ * so two changes arriving together never leave two.
+ */
+const queues = new Map();
+function setEffect(actor, name, rules, img) {
+  const key = `${actor.uuid}|${name}`;
+  const run = (queues.get(key) ?? Promise.resolve()).catch(() => null).then(async () => {
+    const old = actor.effects.filter(e => e.flags?.[SYS]?.mounted === name);
+    if (!rules.length) { if (old.length) await actor.deleteEmbeddedDocuments("ActiveEffect", old.map(e => e.id)); return; }
+    if (old.length > 1) await actor.deleteEmbeddedDocuments("ActiveEffect", old.slice(1).map(e => e.id));
+    if (old.length) await old[0].update({ [`flags.${SYS}.rules`]: rules });
+    else await actor.createEmbeddedDocuments("ActiveEffect", [{ name, img, flags: { [SYS]: { mounted: name, rules } } }]);
+  });
+  queues.set(key, run);
+  return run;
 }
 
 /** Switch a lance's Mounted mode (one-handed from the saddle) on or off. */

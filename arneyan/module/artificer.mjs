@@ -43,11 +43,11 @@ const intMod = actor => Number(actor?.system?.abilities?.int?.mod) || 0;
 export const INFUSIONS = {
   Flametongue: { on: "weapon", damage: { formula: "1d6", type: "fire" }, text: "+1d6 fire on a hit; ignites flammables." },
   Frostbrand: { on: "weapon", damage: { formula: "1d6", type: "cold" }, text: "+1d6 cold on a hit; once a round the target's speed is halved for 1 round.",
-    rules: [{ key: "note.damage", value: "Frostbrand: once a round, the target's speed is halved for 1 round.", scoped: true }] },
+    rules: [{ key: "note.damage", value: "once a round, the target's speed is halved for 1 round.", scoped: true }] },
   Shockgrip: { on: "weapon", damage: { formula: "1d6", type: "lightning" }, text: "+1d6 lightning on a hit." },
   "Guardian Plating": { on: "armour", ac: 2, text: "+2 AC." },
   Featherweight: { on: "any", text: "Half the slots (round up); worn armour's Strength requirement waived." },
-  "Returning Throw": { on: "thrown", text: "A thrown weapon flies back to your hand after the attack.", rules: [{ key: "note.attack", value: "Returning Throw: it flies back to your hand.", scoped: true }] },
+  "Returning Throw": { on: "thrown", text: "A thrown weapon flies back to your hand after the attack.", rules: [{ key: "note.attack", value: "it flies back to your hand.", scoped: true }] },
   "Ward-Etched": { on: "shield", save: 1, text: "+1 to all saving throws." },
   "Glowing Ward": { on: "any", text: "Light in a 30ft radius; Advantage on saves vs fear.", rules: [{ key: "adv.save", value: "1", when: "vs fear" }] },
   "Silent Step": { on: "armourOrBoots", text: "Advantage on checks to move silently.", rules: [{ key: "adv.skill", value: "1", when: "Stealth, to move silently" }] },
@@ -185,8 +185,10 @@ export function infusionChanges(item, name, def, kind = "infusion", entryId = ""
     record.bonus = b;
   }
   // "An infused weapon counts as magic while the infusion lasts."
-  if (item.type === "weapon" && kind === "infusion" && !/(?<!non-)\bmagic(al)?\b/i.test(sys.traits ?? "") && !(magic > 0) && !(item.flags?.[SYS]?.infusions ?? []).some(r => r.magical)) {
+  // The item remembers that an infusion put "magical" there (flags.arneyan.infusionMagic), so it comes off with the last.
+  if (item.type === "weapon" && kind === "infusion" && !/(?<!non-)\bmagic(al)?\b/i.test(sys.traits ?? "") && !(magic > 0) && !item.flags?.[SYS]?.infusionMagic) {
     upd["system.traits"] = [String(sys.traits ?? "").trim(), "magical"].filter(Boolean).join(", ");
+    upd[`flags.${SYS}.infusionMagic`] = true;
     record.magical = true;
   }
   upd[`flags.${SYS}.infusions`] = [...(item.flags?.[SYS]?.infusions ?? []), record];
@@ -211,7 +213,10 @@ export function infusionRemoval(item, entryId) {
   }
   if (bonus.length !== (sys.bonusDamage ?? []).length) upd["system.bonusDamage"] = bonus;
   // "magical" comes off only once no infusion is left on it (and only if an infusion put it there).
-  if (list.some(r => r.magical) && !left.some(r => r.kind === "infusion")) upd["system.traits"] = String(sys.traits ?? "").split(",").map(t => t.trim()).filter(t => t && t.toLowerCase() !== "magical").join(", ");
+  if ((item.flags?.[SYS]?.infusionMagic || list.some(r => r.magical)) && !left.some(r => r.kind === "infusion")) {
+    upd["system.traits"] = String(sys.traits ?? "").split(",").map(t => t.trim()).filter(t => t && t.toLowerCase() !== "magical").join(", ");
+    upd[`flags.${SYS}.infusionMagic`] = false;
+  }
   return upd;
 }
 

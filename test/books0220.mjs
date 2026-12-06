@@ -125,4 +125,15 @@ const gone = A.infusionRemoval(both, "L");
 assert.deepEqual([gone["system.bonusDamage"].length, gone["system.rules"].length, gone["system.traits"], gone["flags.arneyan.infusions"].length], [0, 0, "finesse", 0]);
 assert.match(src("documents.mjs"), /\/ \\\(\[\^\(\)\]\+\\\)\$\//, "only the last bracket is stripped");
 assert.match(src("mounted.mjs"), /world\.clearMount/);
+// The item remembers that an infusion made it magical: Layered (e1) then Shockgrip (e2), each crossed off in turn.
+let w = { ...sword, flags: {} };
+const apply = (u) => { w = { ...w, system: { ...w.system, ...(u["system.bonusDamage"] ? { bonusDamage: u["system.bonusDamage"] } : {}), ...(u["system.traits"] !== undefined ? { traits: u["system.traits"] } : {}), ...(u["system.rules"] ? { rules: u["system.rules"] } : {}) },
+  flags: { arneyan: { ...w.flags.arneyan, ...(u["flags.arneyan.infusions"] ? { infusions: u["flags.arneyan.infusions"] } : {}), ...(u["flags.arneyan.infusionMagic"] !== undefined ? { infusionMagic: u["flags.arneyan.infusionMagic"] } : {}) } } }; };
+apply(A.infusionChanges(w, "Flametongue", A.INFUSIONS.Flametongue, "infusion", "e1"));
+apply(A.infusionChanges(w, "Frostbrand", A.INFUSIONS.Frostbrand, "infusion", "e1"));
+apply(A.infusionChanges(w, "Shockgrip", A.INFUSIONS.Shockgrip, "infusion", "e2"));
+apply(A.infusionRemoval(w, "e1"));
+assert.equal(w.system.traits, "finesse, magical", "still infused: still magic");
+apply(A.infusionRemoval(w, "e2"));
+assert.equal(w.system.traits, "finesse", "the last one off: not magic any more");
 console.log("books0220 ok");
