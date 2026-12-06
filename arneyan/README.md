@@ -5,6 +5,8 @@ Version 0.10.168 · Foundry v13 and v14 · **Playtest release**
 ## What's new in 0.10.168
 
 - **The tokenizer opens from the portrait:** click a character's or creature's picture on its sheet to change it and make its token in one go (*Also use the picture as the portrait* starts ticked). **Portrait only** changes the picture without making a token. Shift-click the portrait for Foundry's plain file browser. Someone who can only view the sheet sees the picture full size.
+- **The tokenizer's picture frame works:** in 0.10.166 and 0.10.167 the frame stayed empty and a picture from your computer seemed to do nothing (Foundry's dialog cleaning removed the frame).
+- **Eldritch Blast** is no longer in the Spells compendium as a cantrip: it is the Warlock's class feature (the book: "not a spell on the Warlock list"), so it showed twice. Cast it from the feature.
 
 ## What's new in 0.10.167
 

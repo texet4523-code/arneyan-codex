@@ -134,14 +134,8 @@ def build(icon):
         for name, lvl, text, school, comps in class_only(cls):
             s = spells.setdefault(name, {"level": lvl, "text": text, "classes": [], "home": cls, "notes": [], "school": school, "components": comps})
             s["classes"].append(cls)
-    # Eldritch Blast (Warlock, 1st level): an at-will cantrip in the book's words.
-    spells["Eldritch Blast"] = {
-        "level": 0, "home": "Warlock", "classes": ["Warlock"], "notes": [],
-        "text": "Range 60ft; one creature (V, S). At will, as your action. The target makes a Reflex save against your Class Save "
-                "DC, taking force damage on a failure or half on a success. No slot required. The damage is 1d8, 2d8 at 5th "
-                "level, 3d8 at 11th and 4d8 at 17th, with no ability bonus. Eldritch Blast is a class feature, not a spell on "
-                "the Warlock list; spend Patron Favour on it as the Warlock's Eldritch Blast feature says (HB v0.10.89).",
-        "damage": ELDRITCH_BLAST, "damageType": "force", "save": ("ref", "Half")}
+    # Eldritch Blast is a class feature, not a spell on the Warlock list (HB v0.10.89): no cantrip in the Spells
+    # compendium (Kieran, 6 Dec: it showed as a cantrip as well as the class's ability). The feature casts it.
     for name, lvl, text, path in warlock_path_spells():
         bare = re.sub(r"\s*\(.*?\)", "", name).strip()  # "Cause Fear (the reverse of Remove Fear)"
         if bare in spells:

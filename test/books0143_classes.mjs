@@ -20,8 +20,8 @@ const dice = (formula, cl) => {
   return out.join(" + ");
 };
 
-/* Eldritch Blast (HB v0.10.86): 1d8, 2d8 at 5th, 3d8 at 11th, 4d8 at 17th (feature and class-only spell). */
-for (const f of [feat("Eldritch Blast", "Warlock").damage, spell("Eldritch Blast").damage]) {
+/* Eldritch Blast (HB v0.10.86): 1d8, 2d8 at 5th, 3d8 at 11th, 4d8 at 17th (the feature; no cantrip since 0.10.168). */
+for (const f of [feat("Eldritch Blast", "Warlock").damage]) {
   assert.deepEqual([1, 5, 10, 11, 16, 17, 20].map(l => dice(f, l)), ["1d8", "2d8", "2d8", "3d8", "3d8", "4d8", "4d8"]);
 }
 /* The Spark Caster keeps the old dice: 2d8 at 13th, 3d6 at 17th, 3d8 at 24th. */

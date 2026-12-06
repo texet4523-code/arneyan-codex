@@ -57,7 +57,7 @@ for (const s of siteSpells) {
 // Spells only in the class chapters of Book III (necromancy, hexes, the Warlock's blast), not in Book IV's list.
 const FOUNDRY_ONLY = ["Animate Dead (Greater)", "Bestow Curse (Greater)", "Bind Undead", "Bind Wound", "Bone Armour",
   "Cause Fear", "Cause Light Wounds", "Contagion", "Control Undead", "Create Greater Undead", "Disrupt Undead",
-  "Eldritch Blast", "Enervation", "Enslave", "Evil Eye", "False Life", "Fear (Mass)", "Feign Death", "Gentle Repose",
+  "Enervation", "Enslave", "Evil Eye", "False Life", "Fear (Mass)", "Feign Death", "Gentle Repose",
   "Ghoul Touch", "Halt Undead", "Harm", "Stumbling Curse", "Horrid Wilting", "Ill Omen", "Ray of Exhaustion",
   "Slay Living", "Symbol of Death", "Symbol of Pain", "Touch of Fatigue", "Vile Blight", "Wither Limb", "Withering Curse",
   "Withering Glance"];

@@ -210,8 +210,10 @@ export async function openTokenizer(actor, { fromPortrait = false } = {}) {
   if (go === "portrait") {
     try {
       const portrait = local ? await upload(local, tokenFileName(`${actor.name} portrait`, Date.now(), imageExt(local.type, local.name))) : src;
-      if (portrait && portrait !== actor.img) await actor.update({ img: portrait });
-      ui.notifications.info(`${actor.name}: portrait changed.`);
+      if (portrait && portrait !== actor.img) {
+        await actor.update({ img: portrait });
+        ui.notifications.info(`${actor.name}: portrait changed.`);
+      } else ui.notifications.info(`${actor.name}: portrait unchanged.`);
       return portrait;
     } catch (err) {
       console.warn("Arneyan | tokenizer portrait", err);

@@ -37,7 +37,9 @@ for (const n of ["Ill Omen", "Stumbling Curse", "Bind Wound", "Evil Eye", "Conta
 for (const n of ["Disrupt Undead", "Touch of Fatigue", "Cause Fear", "Cause Light Wounds", "Ghoul Touch", "Halt Undead", "Enervation", "Fear (Mass)", "Harm", "Horrid Wilting", "Vile Blight", "Create Greater Undead"]) {
   assert.ok(byName[n]?.system.classes.includes("Necromancer"), `Necromancer spell ${n} missing`);
 }
-for (const n of ["Eldritch Blast", "Enslave", "Slay Living"]) assert.ok(byName[n]?.system.classes.includes("Warlock"), `Warlock spell ${n} missing`);
+for (const n of ["Enslave", "Slay Living"]) assert.ok(byName[n]?.system.classes.includes("Warlock"), `Warlock spell ${n} missing`);
+// Eldritch Blast is a class feature, not a spell (HB v0.10.89; Kieran, 6 Dec: it showed as a cantrip too). 0.10.168.
+assert.ok(!byName["Eldritch Blast"], "no Eldritch Blast cantrip");
 assert.deepEqual(byName.Contagion.system.classes, ["Witch", "Necromancer"]);
 assert.ok(byName["Cause Fear"].system.classes.includes("Warlock"), "Cause Fear is the Abyssal Path's 1st-level spell too");
 const s = n => byName[n].system;
@@ -52,12 +54,7 @@ assert.equal(s("Ill Omen").level, 0); assert.equal(s("Withering Curse").level, 8
 assert.equal(s("Create Greater Undead").costly, true);
 assert.equal(s("Disrupt Undead").damage, "(1 + min(3, floor((@cl + 1) / 6)))d6");   // +1 die at 5th, 11th and 17th since HB v0.10.74
 
-// Eldritch Blast (HB v0.10.86): 1d8, 2d8 at 5th, 3d8 at 11th, 4d8 at 17th.
-const eb = s("Eldritch Blast");
-assert.equal(eb.save, "ref"); assert.equal(eb.damageType, "force"); assert.equal(eb.level, 0);
 const tidy = f => f.replace(/\s*\+?\s*0d\d+/g, "").replace(/^\s*\+\s*/, "").replace(/\s+/g, "").trim();
-const want = { 1: "1d8", 4: "1d8", 5: "2d8", 10: "2d8", 11: "3d8", 16: "3d8", 17: "4d8", 20: "4d8" };
-for (const [cl, w] of Object.entries(want)) assert.equal(tidy(resolveFormula(eb.damage, { cl: Number(cl) })), w, `Eldritch Blast at ${cl}`);
 
 // ---- 2. Witch Patrons and Artificer Kits.
 const kits = pack("kits").filter(d => d.type === "kit");
@@ -104,8 +101,8 @@ const ilvaeth = pack("../test/fixtures/pregens").find(p => p.name === "Ilvaeth D
 assert.ok(ilvaeth.items.some(i => i.type === "kit" && i.name === "The Queen of Air and Darkness (Warlock)"), "her patron kit");
 const kitFeats = ilvaeth.items.filter(i => i.type === "ability" && i.system.className === "The Queen of Air and Darkness (Warlock)").map(i => i.name);
 assert.ok(kitFeats.includes("Patron boon"), "the patron's boon (HB v0.10.86: a patron gives one boon)");
-const blast = ilvaeth.items.find(i => i.type === "spell" && i.name === "Eldritch Blast");
-assert.ok(blast?.system.prepared && blast._stats?.compendiumSource?.startsWith("Compendium.arneyan.spells."), "Eldritch Blast is a real prepared spell");
+// Eldritch Blast is her class feature (0.10.168: no cantrip of that name).
+assert.ok(ilvaeth.items.some(i => i.type === "ability" && i.name === "Eldritch Blast"), "Eldritch Blast is her class feature");
 
 // ---- 4. Dice So Nice: damage dice carry their type as flavour, without touching a flavour already set.
 const fakeRoll = () => ({ dice: [{ options: {} }, { options: { flavor: "fire" } }] });
