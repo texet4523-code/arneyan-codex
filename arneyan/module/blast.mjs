@@ -103,7 +103,7 @@ export async function useBlast(item, event, { strike = false, target = null } = 
     ${k.twoMarks ? `<label class="arn-field">Second Mark (Sculpted Space) <select name="mark2">${opt(k.marks, "None")}</select></label>` : ""}
     ${free.length ? `<label class="arn-field">Pay for it with <select name="free"><option value="">Patron Favour</option>${free.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("")}</select></label>` : ""}
     ${strike ? "" : `<label class="arn-field"><input type="checkbox" name="dis"> One target saves with Disadvantage (1 Patron Favour)</label>`}
-    ${k.honed ? `<p class="arn-tiny arn-muted">Honed Blast: your Charisma modifier is in the damage.${k.lvl >= 7 ? " Twin Bolt: a plain blast may target two creatures, each saving on its own." : ""}${k.twoMarks ? " Sculpted Space: spare creatures you choose in a Burst or Lance." : ""}</p>` : ""}
+    ${k.honed ? `<p class="arn-tiny arn-muted">Honed Blast: your Charisma modifier is in the damage.${k.lvl >= 7 ? " Twin Bolt: a plain blast may target two creatures, each saving on its own." : ""}${k.twoMarks ? " Sculpted Space: spare creatures you choose in any Shape that covers an area (Lance, Burst, Cone, Comet or Wall)." : ""}</p>` : ""}
   </div>`;
   const pick = await DialogV2.wait({ window: { title: strike ? "Eldritch Strike" : "Eldritch Blast", icon: "fa-solid fa-meteor" }, classes: ["arneyan"], position: { width: 440 }, content,
     buttons: [{ action: "ok", label: strike ? "Strike" : "Blast", default: true, callback: (ev, btn) => {

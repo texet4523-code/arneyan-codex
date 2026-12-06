@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-pentacle.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Choose one 7th-level Wizard spell. Once per day you can cast it without a slot; you take <strong>7d6</strong> damage that nothing can reduce.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Choose one 7th-level Wizard spell. Once per day you can cast it without spending a slot. When you do, you take <strong>7d6</strong> damage that nothing can reduce.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

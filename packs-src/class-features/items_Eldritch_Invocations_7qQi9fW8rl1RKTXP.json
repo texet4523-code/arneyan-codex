@@ -132,7 +132,7 @@
     },
     {
      "name": "Beam",
-     "text": "The blast is a beam on one creature within 60ft. On each of your next two turns, as your action, you can hold the beam on the same creature with no Favour, and it saves again. Each turn you hold it, the damage rises by one die (+2 dice at most). It ends if you do anything else with your action, or the creature leaves your sight. (Shapes, from 9th level)",
+     "text": "The blast is a beam on one creature within 60ft. On each of your next two turns, as your action, you can hold the beam on the same creature with no Favour, and it saves again. Each turn you hold it, the damage rises by one die (to a maximum of two extra dice). It ends if you do anything else with your action, or the creature leaves your sight. (Shapes, from 9th level)",
      "rules": []
     },
     {
@@ -142,7 +142,7 @@
     },
     {
      "name": "Agonising",
-     "text": "The blast deals your Charisma modifier twice more damage, and the target takes full damage even if it saves. (Marks)",
+     "text": "The blast deals extra damage equal to twice your Charisma modifier. Unlike the other Marks, it works even if the target saves: the target takes the blast's full damage either way. (Marks)",
      "rules": []
     },
     {
@@ -184,7 +184,7 @@
     },
     {
      "name": "Withering",
-     "text": "It has Disadvantage on its next save against one of your spells before the end of your next turn. This doesn't apply to a spell that kills outright. (Marks)",
+     "text": "It has Disadvantage on its next save against one of your spells before the end of your next turn. This doesn't apply to a spell that kills outright, such as Disintegrate or Finger of Death. (Marks)",
      "rules": []
     },
     {
@@ -214,7 +214,7 @@
     },
     {
      "name": "Puppeteer",
-     "text": "You move it up to 10ft in a direction you choose, along the ground. Its own movement can't undo it until its next turn. (Marks)",
+     "text": "You move it up to 10ft in a direction you choose, along the ground. (Marks)",
      "rules": []
     },
     {
@@ -415,7 +415,7 @@
     },
     {
      "name": "Warded Pact",
-     "text": "While you carry a shield, +1 AC. Once per round, out of turn, when an ally within 5ft of you is hit, cut that hit's damage by your Charisma modifier. (Blade, sword and board)",
+     "text": "While you carry a shield, +1 AC. Once per round, out of turn, when an ally within 5ft of you is hit, reduce that hit's damage by your Charisma modifier. (Blade, sword and board)",
      "rules": []
     },
     {

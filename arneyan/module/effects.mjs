@@ -8,7 +8,7 @@
 import { ARNEYAN } from "./config.mjs";
 import { servantOf, lostToForsaken } from "./favour.mjs";
 import { reapply } from "./counters.mjs";
-import { combatFor, combatOnScene } from "./fight.mjs";
+import { combatFor, combatOnScene, isCombatantOf } from "./fight.mjs";
 import { durationData } from "./duration.mjs";
 import { unset } from "./compat.mjs";
 import { WEAPON_GROUPS } from "./data/weapon-groups.mjs";
@@ -845,6 +845,17 @@ export async function effectDataFor(entry, item, { cl = 1, caster = null } = {})
   return data;
 }
 
+/**
+ * When a condition that lasts N rounds ends on the creature it's on (the Codex's Rounds line, HB 0.10.119): at the end
+ * of that creature's Nth turn from now. `turnIndex` is its place in the turn order, `round`/`turn` the encounter's now.
+ * Returns { round, turn, after: true }: it goes once the encounter has moved past that turn. Pure.
+ */
+export function endOfTurnExpiry(turnIndex, round, turn, rounds) {
+  const n = Math.max(1, Math.floor(Number(rounds) || 1));
+  const first = turnIndex > turn ? round : round + 1;
+  return { round: first + n - 1, turn: turnIndex, after: true };
+}
+
 /** Create an effect on each actor. Players can only affect actors they own; the GM affects anyone. */
 export async function applyEffectTo(actors, data) {
   const done = [];
@@ -864,6 +875,17 @@ export async function applyEffectTo(actors, data) {
     const keep = (data.flags?.[SYS]?.rules ?? []).filter(r => !once.includes(r));
     const effData = foundry.utils.deepClone({ ...data, statuses });
     effData.flags[SYS].rules = keep;
+    // A condition another creature puts on it for N rounds lasts to the end of its own Nth turn (Codex, Rounds). Something
+    // its own feature puts on it (Arcane Cascade, "until your next turn") keeps the start of its maker's turn.
+    try {
+      const x = effData.flags[SYS].expires;
+      const caster = effData.flags[SYS].casterUuid;
+      if (x && statuses.length && caster && caster !== actor.uuid) {
+        const combat = game.combats?.get?.(x.combat);
+        const idx = (combat?.turns ?? []).findIndex(c => isCombatantOf(c, actor));
+        if (combat && idx >= 0) effData.flags[SYS].expires = { combat: x.combat, ...endOfTurnExpiry(idx, combat.round, combat.turn ?? 0, effData.flags[SYS].rounds) };
+      }
+    } catch (err) { console.warn("Arneyan | condition rounds", err); }
     const upd = {};
     const cl = data.flags?.[SYS]?.cl ?? 1;
     for (const r of once) {
@@ -1027,6 +1049,8 @@ export async function expireEffects(combat) {
     const gone = actor.effects.filter(e => {
       const x = e.flags?.[SYS]?.expires;
       if (!x || x.combat !== combat.id) return false;
+      // `after`: to the end of that turn (a condition on another creature); else the start of it.
+      if (x.after) return combat.round > x.round || (combat.round === x.round && (combat.turn ?? 0) > x.turn);
       return combat.round > x.round || (combat.round === x.round && (combat.turn ?? 0) >= x.turn);
     });
     if (!gone.length) continue;

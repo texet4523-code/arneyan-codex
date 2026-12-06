@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-sparkling-sabre.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> You learn a new Flourish Manoeuvre, Cut Off: when a creature within your reach attacks one of your allies, and it failed its save against your Bravado this round or last, make one melee weapon attack against it.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> You learn a new Flourish Manoeuvre, Cut Off: when a creature within your reach makes an attack roll (weapon or spell) against one of your allies, and it failed its save against your Bravado this round or last, make one melee weapon attack against it.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

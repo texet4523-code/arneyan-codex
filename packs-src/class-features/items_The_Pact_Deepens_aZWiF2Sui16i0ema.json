@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-pentacle.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> A Path gift that deals damage rolls half as many dice again (round down). This doesn't change Eldritch Blast or its Marks.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> When a Path gift deals damage, roll its damage as normal, then roll half that many dice again (round down) and add them. This doesn't change Eldritch Blast or its Marks.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

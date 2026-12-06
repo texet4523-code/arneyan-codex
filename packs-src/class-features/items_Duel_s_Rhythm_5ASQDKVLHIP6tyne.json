@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-sparkling-sabre.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> While exactly one enemy is within your reach, after each attack you make against it you may move <strong>10ft</strong>, on top of your speed, without provoking Attacks of Opportunity from it, and you have <strong>Advantage</strong> on saves against its spells and abilities.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> This works only while exactly one enemy is within your reach.<ul><li>After you attack that enemy, you may move up to <strong>10ft</strong> without using your speed. This movement doesn't provoke Attacks of Opportunity from it.</li><li>You have <strong>Advantage</strong> on saves against its spells and abilities.</li></ul></li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -25,7 +25,7 @@
   "rules": [
    {
     "key": "note.attack",
-    "value": "Duel's Rhythm: while exactly one enemy is within your reach, after each attack against it you may move 10ft (on top of your speed) without provoking Attacks of Opportunity from it.",
+    "value": "Duel's Rhythm: while exactly one enemy is within your reach, after you attack it you may move up to 10ft without using your speed; this movement doesn't provoke Attacks of Opportunity from it.",
     "when": "",
     "label": ""
    },

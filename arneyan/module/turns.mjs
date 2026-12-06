@@ -246,7 +246,7 @@ export async function turnHints(actor, item, targets, { opposite = () => false }
   if (has(actor, "Duel's Rhythm")) {
     const reach = reachFeet(actor, item);
     const foes = living().filter(o => o.id !== me.id && hostile(o, me) && feetBetween(me.document, o.document) <= reach);
-    if (foes.length === 1 && (!them || foes[0].id === them.id)) out.notes.push(`Duel's Rhythm applies: ${foes[0].name} is the only enemy within your reach. After this attack you may move 10ft without provoking it, and you have Advantage on saves against it.`);
+    if (foes.length === 1 && (!them || foes[0].id === them.id)) out.notes.push(`Duel's Rhythm applies: ${foes[0].name} is the only enemy within your reach. After you attack it you may move up to 10ft without using your speed or provoking it, and you have Advantage on saves against its spells and abilities.`);
     else if (foes.length > 1) out.notes.push(`Duel's Rhythm is off: ${foes.length} enemies within your reach.`);
   }
   if (!them || !t?.actor) return out;

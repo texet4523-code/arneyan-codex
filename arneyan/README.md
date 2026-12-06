@@ -1,6 +1,19 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.157 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.158 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.158
+
+The Player's Handbook 0.10.119 to 0.10.121.
+
+- **Rounds (Codex):** a condition that lasts 1 round now lasts until the end of the affected creature's next turn (N rounds: the end of its Nth turn). This applies when another creature puts the condition on it; the turn card says when it ends. Something you make for N rounds still lasts until the start of your Nth turn after.
+- **Swashbuckler:** Duel's Rhythm's reworded lines, and Cut Off now triggers on any attack roll, weapon or spell.
+- **Warlock:**
+  - The Eye of Bolothamogg fires as it appears and on your next two turns.
+  - Sculpted Space spares creatures in any Shape that covers an area.
+  - Puppeteer loses its last sentence.
+  - Agonising, Withering, Beam, Warded Pact, The Pact Deepens, Patron Surge, Telepathic Awareness, and the Demogorgon and Graz'zt boons are reworded as in the book.
+  - The familiar from Find Familiar has no Arrival.
 
 ## What's new in 0.10.157
 

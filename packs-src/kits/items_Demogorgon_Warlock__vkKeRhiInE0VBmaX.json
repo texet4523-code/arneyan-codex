@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-pentacle.svg",
  "system": {
-  "description": "<p>Two heads in permanent conflict. Madness, the deep ocean, and the terror at the bottom of the dark.</p><ul><li><strong>Patron boon:</strong> Once a day, a creature that meets your eyes does something erratic and harmless (<strong>Will save</strong> negates).</li></ul><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Evil, the patron's alignment. <strong>Lore:</strong> <a href=\"https://app.kanka.io/w/198952/entities/7526683\">Demogorgon</a> in the World of Arneyan wiki.</p>",
+  "description": "<p>Two heads in permanent conflict. Madness, the deep ocean, and the terror at the bottom of the dark.</p><ul><li><strong>Patron boon:</strong> Once a day, you can make a creature that meets your eyes do something erratic and harmless (<strong>Will save</strong> negates).</li></ul><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Evil, the patron's alignment. <strong>Lore:</strong> <a href=\"https://app.kanka.io/w/198952/entities/7526683\">Demogorgon</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,7 +16,7 @@
    {
     "name": "Patron boon",
     "level": 1,
-    "description": "<p>Once a day, a creature that meets your eyes does something erratic and harmless (<strong>Will save</strong> negates).</p>",
+    "description": "<p>Once a day, you can make a creature that meets your eyes do something erratic and harmless (<strong>Will save</strong> negates).</p>",
     "uses": {
      "value": 1,
      "max": 1,

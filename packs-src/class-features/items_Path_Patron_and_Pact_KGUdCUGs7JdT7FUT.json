@@ -572,7 +572,7 @@
     "damageType": "",
     "ability": "",
     "save": "",
-    "text": "Great Old One (8th, 1 Favour). An eye (AC 15, 30 HP) appears within 60ft for 3 rounds. On each of your turns it fires a ray at a creature it can see (below). A creature it kills is disintegrated.",
+    "text": "Great Old One (8th, 1 Favour). An eye (AC 15, 30 HP) appears within 60ft. It fires a ray at a creature it can see as it appears, and again on each of your next two turns, then vanishes (below). A creature it kills is disintegrated.",
     "minLevel": 8,
     "maxLevel": 0,
     "cost": 1,
@@ -599,7 +599,7 @@
     "damageType": "force",
     "ability": "",
     "save": "",
-    "text": "The eye's ray, once on each of your turns (Reflex halves).",
+    "text": "The eye's ray, as it appears and on each of your next two turns (Reflex halves).",
     "minLevel": 8,
     "maxLevel": 0,
     "cost": 0,
@@ -704,7 +704,7 @@
     },
     {
      "name": "Eye of Bolothamogg",
-     "text": "Path of the Great Old One, 8th level (1 Favour): An eye (AC 15, 30 HP) appears within 60ft for 3 rounds. On each of your turns it fires a ray at a creature it can see: 4d6 force damage, Reflex halves. A creature it kills is disintegrated.",
+     "text": "Path of the Great Old One, 8th level (1 Favour): An eye (AC 15, 30 HP) appears within 60ft. It fires a ray at a creature it can see as it appears, and again on each of your next two turns, then vanishes: 4d6 force damage, Reflex halves. A creature it kills is disintegrated.",
      "rules": []
     }
    ],
