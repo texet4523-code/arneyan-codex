@@ -10,6 +10,7 @@ import { stampOnCreate, stampOf, tracked } from "./migrate.mjs";
 import { usesMax, effectDataFor, applyEffectTo, startConcentration, endConcentration, statusesOf, toggleCondition, immuneTo, fearEitherOr, weaponKey, weaponPickMax, featureLevel, rerollDice, rerollNote, chosenRules, levelText, optionPickMax, optionPicks, doublingUpParts, firearmForGunslinger, endOnAction } from "./effects.mjs";
 import { useEquipment, spendAmmo, rechargeAtDawn, putOutData, ammoFor } from "./gear.mjs";
 import { attackSituation, firstAgainst, markedFirst, mineOn, targetAC, combatUse, isSubdualWeapon, subdualUpdate, syncSubdual, isReactionFeature, firearmOf } from "./combat.mjs";
+import { masterAdvantage } from "./legion.mjs";
 import { formulaUsesFor } from "./data/actor-models.mjs";
 import { metamagicHtml } from "./metamagic.mjs";
 import { combatFor, combatantsOf, confirmRestInFight } from "./fight.mjs";
@@ -167,6 +168,15 @@ export function byLevel(spec, level, data = {}) {
   // Bracketed, so a sum with no dice works out to one number ("10 + 3 + 2" is 15).
   const v = Number(resolveFormula(`(${s})`, { ...data, cl: level }));
   return Number.isFinite(v) ? v : 0;
+}
+
+/** Is this creature a Pact of the Chain servant whose Warlock has Pack Hunter (7th)? */
+export function packHunter(actor) {
+  const info = actor?.flags?.[SYS]?.summoned;
+  if (!info?.casterUuid) return false;
+  let caster = null;
+  try { caster = fromUuidSync(info.casterUuid); } catch { caster = null; }
+  return !!caster?.items?.some?.(i => i.type === "ability" && i.name === "Pack Hunter") && caster?.getFlag?.(SYS, "summon")?.chain === true;
 }
 
 /**
@@ -772,7 +782,10 @@ export class ArneyanActor extends Actor {
         // The first attack (or first few) against it (K15: Shield, Evasive Manoeuvre, Arcane Cascade), from the chat.
         const fa = firstAgainst(targets[0].actor, { ranged, name: targets[0].name });
         const mk = markedFirst(this, targets[0].actor, { name: targets[0].name });
-        against = { values: [...against.values, ...fa.values, ...mk.values], adv: [...against.adv, ...fa.adv, ...mk.adv], dis: [...against.dis, ...fa.dis, ...mk.dis] };
+        // Pack Tactics and Legion's Command's focus: Advantage from the creature's master (legion.mjs).
+        const ma = masterAdvantage(this, targets[0].actor, { name: targets[0].name });
+        notes.push(...ma.notes);
+        against = { values: [...against.values, ...fa.values, ...mk.values, ...ma.values], adv: [...against.adv, ...fa.adv, ...mk.adv, ...ma.adv], dis: [...against.dis, ...fa.dis, ...mk.dis, ...ma.dis] };
         if (!ranged && tm.has("crit.against.close")) notes.push(`${targets[0].name} (${tm.sources("crit.against.close").join(", ")}): a melee hit from within 5ft is a critical hit`);
       }
     }
@@ -1601,13 +1614,15 @@ export class ArneyanItem extends Item {
       case "weapon": {
         // A monster's "Claw ×2" (or "2 attacks"): every attack in one click, each its own card. Alt rolls just one.
         const n = attacksOf(this);
-        if (!actor || n <= 1 || actor.type !== "npc" || event?.altKey) return actor?.rollAttack(this, event);
+        if (!actor || actor.type !== "npc" || event?.altKey || (n <= 1 && !packHunter(actor))) return actor?.rollAttack(this, event);
         let last = null;
         for (let k = 1; k <= n; k++) {
-          const msg = await actor.rollAttack(this, event, { label: `Attack ${k} of ${n}` });
+          const msg = await actor.rollAttack(this, event, n > 1 ? { label: `Attack ${k} of ${n}` } : {});
           if (!msg) break;
           last = msg;
         }
+        // Pack Hunter (Pact of the Chain, 7th): the servant makes one more attack, with a Disadvantage nothing cancels.
+        if (last && packHunter(actor)) last = await actor.rollAttack(this, event, { label: "Pack Hunter (one more)", adv: { values: [-2], adv: [], dis: ["Pack Hunter (no Advantage cancels it)"] } }) ?? last;
         return last;
       }
       case "skill": return actor?.rollSkill(this, event);
@@ -1983,6 +1998,15 @@ export class ArneyanItem extends Item {
 
   /** Spend `cost` uses from this feature or its pool; false (with a warning) when there aren't enough. */
   async _spendUses(cost = 1) {
+    // Patron's Hand (Warlock 10th): once an encounter, one Path gift costs no Patron Favour.
+    if (cost > 0 && this.system.uses?.pool === "Patron Favour" && this.actor) {
+      const hand = this.actor.items.find(i => i.type === "ability" && i.name === "Patron's Hand");
+      if (hand && (Number(hand.system.uses?.value) || 0) > 0) {
+        const free = await DialogV2.confirm({ window: { title: this.name, icon: "fa-solid fa-hand-sparkles" }, classes: ["arneyan"],
+          content: `<p>Use Patron's Hand, so ${esc(this.name)} costs no Patron Favour (once an encounter)?</p>`, rejectClose: false }).catch(() => false);
+        if (free) return hand._spendUses(1);
+      }
+    }
     if (!this._canSpend(cost)) return false;
     const c = this.usesCount;
     if (cost > 0 && c && c.value < cost) return this._buyUseWithLuck();
@@ -2186,6 +2210,11 @@ export class ArneyanItem extends Item {
       const gone = actor.effects.filter(e => [...(e.statuses ?? [])].some(s => ARNEYAN.conditions[s] && !["dead", "concentrating"].includes(s)));
       if (gone.length) await actor.deleteEmbeddedDocuments("ActiveEffect", gone.map(e => e.id));
     }
+    // The Pact Deepens (Warlock 15th): a Path gift that deals damage rolls half as many dice again.
+    if (act.kind === "damage" && act.formula && this.name === "Path, Patron and Pact" && actor?.items.some(i => i.type === "ability" && i.name === "The Pact Deepens")) {
+      const { deepenDice } = await import("./blast.mjs");
+      act = { ...act, formula: deepenDice(act.formula), text: `${act.text ?? ""} The Pact Deepens: half as many dice again.`.trim() };
+    }
     if (["heal", "temp", "damage"].includes(act.kind) && act.formula) {
       const heal = act.kind !== "damage";
       const notes = [act.text, left, onSelf, act.kind === "temp" ? "Temporary HP: use the Temp HP button." : "", act.target === "self" ? `On ${actor?.name ?? "yourself"}: select your token (no targets), then Apply.` : ""].filter(Boolean);
@@ -2344,6 +2373,21 @@ export class ArneyanItem extends Item {
   async _useAbility(event) {
     const sys = this.system;
     const actor = this.actor;
+    // Eldritch Blast: plain or signature, its Shape and Mark, and Patron Favour (blast.mjs).
+    if (this.name === "Eldritch Blast" && actor?.type === "character" && actor.items.some(i => i.type === "class" && /^warlock/i.test(i.name))) {
+      const { useBlast } = await import("./blast.mjs");
+      return useBlast(this, event);
+    }
+    // Ancestor's Call (Druid, Shaman): the spirit, from the Druid's stats, paid with a use of Wild Shape (summons.mjs).
+    if (this.name === "Ancestor's Call" && actor?.type === "character") {
+      const { openSummon } = await import("./summons.mjs");
+      return openSummon(this);
+    }
+    // Undying Legion (Necromancer, 10th): once a day, the undead destroyed this encounter rise at half HP (legion.mjs).
+    if (this.name === "Undying Legion" && actor?.type === "character") {
+      const { undyingLegion } = await import("./legion.mjs");
+      return undyingLegion(this);
+    }
     // Wild Shape: pick the beast to become (transform.mjs).
     if (this.name === "Wild Shape" && actor && ["character", "npc"].includes(actor.type)) {
       const { wildShape } = await import("./transform.mjs");

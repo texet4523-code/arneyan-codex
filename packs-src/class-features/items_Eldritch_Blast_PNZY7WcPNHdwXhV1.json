@@ -25,7 +25,199 @@
   "className": "Warlock",
   "rules": [],
   "toggle": false,
-  "active": false
+  "active": false,
+  "applies": [
+   {
+    "name": "Mark: Hellfire",
+    "target": "target",
+    "rounds": "encounter",
+    "statuses": [
+     "burning"
+    ],
+    "rules": [
+     {
+      "key": "note.init",
+      "value": "Hellfire: 1d6 fire at the start of each of its turns (2d6 from the Warlock's 11th level: Burning 2). Ends when it or a creature beside it spends an action to put it out, or when the encounter ends.",
+      "when": "",
+      "label": ""
+     }
+    ]
+   },
+   {
+    "name": "Mark: Grasping",
+    "target": "target",
+    "rounds": "1",
+    "statuses": [],
+    "rules": [
+     {
+      "key": "speed.mult",
+      "value": "0",
+      "when": "",
+      "label": ""
+     }
+    ]
+   },
+   {
+    "name": "Mark: Dread",
+    "target": "target",
+    "rounds": "1",
+    "statuses": [
+     "frightened"
+    ],
+    "rules": []
+   },
+   {
+    "name": "Mark: Binding",
+    "target": "target",
+    "rounds": "1",
+    "statuses": [],
+    "rules": [
+     {
+      "key": "note.save",
+      "value": "Binding: until the end of its next turn it can't teleport, turn invisible or change shape; an invisible creature becomes visible.",
+      "when": "",
+      "label": ""
+     }
+    ]
+   },
+   {
+    "name": "Mark: Withering",
+    "target": "target",
+    "rounds": "1",
+    "statuses": [],
+    "rules": [
+     {
+      "key": "adv.save",
+      "value": "-1",
+      "when": "its next save against one of the Warlock's spells (not one that kills outright)",
+      "label": ""
+     }
+    ]
+   },
+   {
+    "name": "Mark: Venom",
+    "target": "target",
+    "rounds": "1",
+    "statuses": [
+     "poisoned"
+    ],
+    "rules": [
+     {
+      "key": "note.init",
+      "value": "Venom: 1d6 poison at the start of its next turn (2d6 from the Warlock's 11th level).",
+      "when": "",
+      "label": ""
+     }
+    ]
+   },
+   {
+    "name": "Mark: Rot",
+    "target": "target",
+    "rounds": "1",
+    "statuses": [],
+    "rules": [
+     {
+      "key": "note.save",
+      "value": "Rot: it can't regain HP until the end of its next turn.",
+      "when": "",
+      "label": ""
+     }
+    ]
+   },
+   {
+    "name": "Mark: Sapping",
+    "target": "target",
+    "rounds": "1",
+    "statuses": [],
+    "rules": [
+     {
+      "key": "adv.check.str",
+      "value": "-1",
+      "when": "",
+      "label": ""
+     },
+     {
+      "key": "adv.save.fort",
+      "value": "-1",
+      "when": "",
+      "label": ""
+     },
+     {
+      "key": "damage",
+      "value": "-2",
+      "when": "",
+      "label": ""
+     }
+    ]
+   },
+   {
+    "name": "Mark: Thunderclap",
+    "target": "target",
+    "rounds": "1",
+    "statuses": [
+     "deafened"
+    ],
+    "rules": []
+   },
+   {
+    "name": "Mark: Gravity",
+    "target": "target",
+    "rounds": "",
+    "statuses": [
+     "prone"
+    ],
+    "rules": []
+   },
+   {
+    "name": "Mark: Beacon",
+    "target": "target",
+    "rounds": "1",
+    "statuses": [],
+    "rules": [
+     {
+      "key": "adv.against.first",
+      "value": "1",
+      "when": "",
+      "label": ""
+     },
+     {
+      "key": "light.bright",
+      "value": "10",
+      "when": "",
+      "label": ""
+     },
+     {
+      "key": "note.save",
+      "value": "Beacon: it can't benefit from being Invisible or hidden.",
+      "when": "",
+      "label": ""
+     }
+    ]
+   },
+   {
+    "name": "Mark: Mirror",
+    "target": "target",
+    "rounds": "1",
+    "statuses": [],
+    "rules": [
+     {
+      "key": "note.attack",
+      "value": "Mirror: the next time it deals damage before the end of its next turn, it takes half that damage too.",
+      "when": "",
+      "label": ""
+     }
+    ]
+   },
+   {
+    "name": "Mark: Blinding",
+    "target": "target",
+    "rounds": "1",
+    "statuses": [
+     "blinded"
+    ],
+    "rules": []
+   }
+  ]
  },
  "effects": [],
  "folder": "T3ndcZaUyzMXclDX",

@@ -4640,5 +4640,15 @@
   ],
   "confidence": "high",
   "why": "A mark to apply (QoL review, F-R20)."
+ },
+ "Signature Sculpt|Pact of the Sculptor (Warlock)": {
+  "activities": [],
+  "uses": {
+   "max": 1,
+   "per": "encounter",
+   "formula": "1:1, 15:2"
+  },
+  "confidence": "high",
+  "why": "HB Pact of the Sculptor: a free signature blast once per encounter, twice from 15th (Pact improves). The Eldritch Blast dialog spends it (blast.mjs)."
  }
 }

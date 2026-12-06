@@ -286,6 +286,12 @@ export async function openSummon(item, { mode = "" } = {}) {
   if (!token) return ui.notifications.warn(`Put ${actor.name}'s token on the scene first: summoned creatures appear beside it.`);
   const req = { action: "world.summon", casterUuid: actor.uuid, sceneId: token.parent?.id, tokenId: token.id, itemId: item.id };
   if (/^pact summons/i.test(item.name)) return pickPact(actor, item, req, mode);
+  // Ancestor's Call (Druid, Shaman): one spirit, built from the Druid's stats; a use of Wild Shape pays for it.
+  if (item.name === "Ancestor's Call") {
+    const ws = actor.items.find(i => i.name === "Wild Shape" && ["ability", "feat"].includes(i.type));
+    if (ws?.usesCount && ws.usesCount.value < 1) return ui.notifications.warn(`${actor.name} has no Wild Shape use left.`);
+    return send({ ...req, kind: "spirit" });
+  }
   const spec = SUMMON_SPELLS[item.name];
   if (!spec) return;
   return pickSpell(actor, item, spec, req);
@@ -509,8 +515,40 @@ export async function doSummonRequest(msg, senderId) {
       double: pactDoubled(t.tier, servant.level), servant, vigour: vigour ? lvl : 0, chain: pact === "chain",
       arrival: pact === "chain" && modeKey !== "ritual" ? { ...servant.arrival, greater: lvl >= 15, dc: caster.system.classDC ?? null } : null,
       note: notes.join(" ") };
+  } else if (msg.kind === "spirit") {
+    if (item.name !== "Ancestor's Call") throw new Error("Not Ancestor's Call.");
+    const lvl = Number(caster.items.find(i => i.type === "class" && /^druid/i.test(i.name))?.system?.levels) || 0;
+    if (!lvl) throw new Error("Ancestor's Call is a Druid's.");
+    const ws = caster.items.find(i => i.name === "Wild Shape" && ["ability", "feat"].includes(i.type));
+    if (!ws || (ws.usesCount && ws.usesCount.value < 1)) throw new Error("No Wild Shape use left.");
+    await ws.update({ "system.uses.value": Math.max(0, (Number(ws.system.uses?.value) || 0) - 1) });
+    plan = { name: "Ancestor's Call", kind: "spirit", picks: [{ data: spiritData(caster, lvl), count: 1 }], seconds: MINUTE, concentration: false,
+      note: "Wild Shape use spent. It acts right after you and obeys you freely. It can't be healed, and goes at 0 HP, after 1 minute, when you call another, or if you are Incapacitated." };
   } else throw new Error("Unknown summoning.");
   return placeSummon(caster, token, plan, now);
+}
+
+/**
+ * The Shaman's ancestor spirit (Ancestor's Call): AC 12 + Wisdom modifier, HP three times the Druid level (minimum 10),
+ * the Druid's saves, fly 30ft, and a magical melee attack (reach 5ft) at Base to Hit + Wisdom modifier for 1d8 (2d8
+ * from 9th) + Wisdom modifier force damage. Actor data, pure apart from reading the Druid.
+ */
+export function spiritData(caster, lvl) {
+  const wis = Number(caster.system?.abilities?.wis?.mod) || 0;
+  const bth = Number(caster.system?.bth) || 0;
+  const hp = Math.max(10, 3 * lvl);
+  const save = k => Number(caster.system?.saves?.[k]?.value) || 0;
+  const text = `An ancestor spirit called by ${caster.name}. It is a spirit, not undead, and can't be Turned; it is a class companion, not a spell-made attacker. It can't be healed.${lvl >= 9 ? " Allies within 10ft of it have Advantage on saves against fear." : ""}`;
+  return {
+    name: "Ancestor Spirit", type: "npc", img: "icons/svg/aura.svg",
+    system: { abilities: {}, level: lvl, hd: "", attributes: { hp: { value: hp, max: hp }, ac: 12 + wis, speed: "fly 30ft", attack: bth + wis, morale: 12 },
+      saves: { fort: save("fort"), ref: save("ref"), will: save("will") },
+      details: { type: "spirit", size: "medium", description: `<p>${esc(text)}</p>` } },
+    items: [{ name: "Spirit Strike", type: "weapon", img: "icons/svg/aura.svg",
+      system: { damage: `${lvl >= 9 ? "2d8" : "1d8"}${wis ? `${wis > 0 ? "+" : ""}${wis}` : ""}`, damageType: "force", magic: 0, traits: "magical, reach 5ft", ability: "str", quantity: 1, slots: 0, equipped: true } },
+    { name: "Spirit", type: "ability", img: "icons/svg/aura.svg", system: { description: `<p>${esc(text)}</p>`, kind: "monster", rules: [{ key: "note.save", value: "Ancestor spirit: it can't be healed.", when: "", label: "" }] } }],
+    prototypeToken: { name: "Ancestor Spirit", width: 1, height: 1 }
+  };
 }
 
 /**
@@ -585,7 +623,11 @@ export function arrivalHtml(a) {
 
 /** Make the creatures, put them on the map and in the combat, and remember them on the caster. */
 async function placeSummon(caster, token, plan, now) {
-  await endSummon(caster, "replaced");
+  // Two servants (Pact of the Chain, 15th): a second pact servant at least one tier lower than the first (or the first
+  // lower than it) joins the first instead of replacing it. Each keeps its own time.
+  const before = caster.getFlag(SYS, "summon");
+  const second = secondServant(caster, before, plan);
+  if (!second) await endSummon(caster, "replaced");
   const scene = token.parent;
   const folder = await summonedFolder();
   const owners = Object.fromEntries(game.users.filter(u => !u.isGM && caster.testUserPermission(u, "OWNER")).map(u => [u.id, CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER]));
@@ -595,15 +637,16 @@ async function placeSummon(caster, token, plan, now) {
   const tokenData = [];
   const names = [];
   for (const p of plan.picks) {
-    const src = await fromUuid(p.entry.uuid);
-    if (!src) continue;
-    const data = src.toObject();
+    // A creature from the Bestiary, or one built from its caster's stats (the Shaman's ancestor spirit).
+    const src = p.data ? null : await fromUuid(p.entry.uuid);
+    if (!p.data && !src) continue;
+    const data = p.data ? foundry.utils.deepClone(p.data) : src.toObject();
     delete data._id;
     data.folder = folder?.id ?? null;
     data.ownership = { default: CONST.DOCUMENT_OWNERSHIP_LEVELS.NONE, ...owners };
     data.prototypeToken = { ...(data.prototypeToken ?? {}), actorLink: false, disposition: token.disposition ?? 1 };
     foundry.utils.setProperty(data, `flags.${SYS}.summoned`, { casterUuid: caster.uuid, source: plan.name });
-    foundry.utils.setProperty(data, `flags.${SYS}.bestiary`, p.entry.uuid);
+    if (p.entry) foundry.utils.setProperty(data, `flags.${SYS}.bestiary`, p.entry.uuid);
     if (plan.kind === "pact") pactPowers(data);
     if (plan.double) {
       for (const it of data.items ?? []) {
@@ -616,6 +659,8 @@ async function placeSummon(caster, token, plan, now) {
     if (plan.servant) {
       // How many times each attack is made follows the table too (HB v0.10.105: the Spined Devil throws one tail spine).
       applyServantAttacks(data.items, plan.servant.stats);
+      // What the Warlock's Pact and invocations give it (Bound Command, Servant's Fury, Honed Servant, Feeding Bond).
+      data.items = [...(data.items ?? []), ...servantGifts(caster, plan)];
       const hp = data.system.attributes.hp;
       hp.max = plan.servant.hp; hp.value = hp.max;
       data.system.attributes.ac = plan.servant.ac + (plan.vigour ? 1 : 0);
@@ -625,7 +670,8 @@ async function placeSummon(caster, token, plan, now) {
     actorIds.push(actor.id);
     const w = Math.max(1, Math.round(data.prototypeToken.width ?? 1)), h = Math.max(1, Math.round(data.prototypeToken.height ?? 1));
     const spots = freeSpots(Math.round(token.x / grid), Math.round(token.y / grid), Math.max(1, Math.round(token.width)), Math.max(1, Math.round(token.height)), w, h, taken, p.count);
-    names.push(spots.length > 1 ? `${p.entry.name} × ${spots.length}` : p.entry.name);
+    const label = p.entry?.name ?? data.name;
+    names.push(spots.length > 1 ? `${label} × ${spots.length}` : label);
     for (const s of spots) {
       taken.push({ x: s.x, y: s.y, w, h });
       const doc = await actor.getTokenDocument({ x: s.x * grid, y: s.y * grid, disposition: token.disposition ?? 1, actorLink: false }, { parent: scene });
@@ -642,11 +688,12 @@ async function placeSummon(caster, token, plan, now) {
     await combat.createEmbeddedDocuments("Combatant", made.map(t => ({ tokenId: t.id, sceneId: scene.id, actorId: t.actorId, initiative: init, flags: { [SYS]: { summonedBy: cb?.id ?? "" } } })), { arneyanSummon: true });
     if (combat.started) expires = { combat: combat.id, round: combat.round + Math.ceil(plan.seconds / roundSeconds()), turn: combat.turn ?? 0 };
   }
-  const rec = {
+  let rec = {
     id: foundry.utils.randomID(), name: names.join(", "),
     source: plan.name, kind: plan.kind, tier: plan.tier ?? 0, sceneId: scene.id, tokenIds: made.map(t => t.id), actorIds,
     endsAt: now + plan.seconds, expires, concentration: plan.concentration, ...(plan.chain ? { chain: true } : {})
   };
+  if (second) rec = mergeServants(before, rec);
   await caster.update({ [`flags.${SYS}.summon`]: rec });
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: caster }),
@@ -655,6 +702,52 @@ async function placeSummon(caster, token, plan, now) {
       ${plan.note ? `<p class="arn-card-meta">${esc(plan.note)}</p>` : ""}${plan.arrival ? arrivalHtml(plan.arrival) : ""}</div>`
   });
   return rec;
+}
+
+/**
+ * Two servants (Pact of the Chain, 15th: "the second at least one tier lower"): may this pact summons join the one
+ * already there? Only a Chain Warlock of 15th, with one servant out (not two), and the new one lower. Pure.
+ */
+export function secondServant(caster, rec, plan) {
+  if (!rec || rec.kind !== "pact" || plan?.kind !== "pact" || !plan.chain || (rec.parts?.length ?? 1) >= 2) return false;
+  const lvl = Number(caster?.items?.find?.(i => i.type === "class" && /^warlock/i.test(i.name))?.system?.levels) || 0;
+  if (lvl < 15 || !caster.items.some(i => i.type === "ability" && i.name === "Two servants")) return false;
+  // "The second at least one tier lower": a second servant of the same or a higher tier replaces the first instead.
+  return Number(plan.tier) < Number(rec.tier);
+}
+
+/** One record for two servants: each one's tokens and time kept as a part; the record lasts while either does. Pure. */
+export function mergeServants(first, second) {
+  const part = r => ({ name: r.name, tier: r.tier, tokenIds: r.tokenIds, actorIds: r.actorIds, endsAt: r.endsAt, expires: r.expires });
+  const parts = [...(first.parts ?? [part(first)]), part(second)];
+  const later = (a, b) => (!a ? b : !b ? a : (b.round > a.round ? b : a));
+  return { ...first, name: parts.map(p => p.name).join(" and "), tier: Math.max(...parts.map(p => Number(p.tier) || 0)),
+    tokenIds: parts.flatMap(p => p.tokenIds), actorIds: parts.flatMap(p => p.actorIds), parts,
+    endsAt: Math.max(...parts.map(p => Number(p.endsAt) || 0)), expires: parts.map(p => p.expires).reduce(later, null) };
+}
+
+/**
+ * What a Warlock's servant gets from the Pact and the invocations, as features on its sheet: Bound Command (Chain:
+ * your Charisma modifier on its attack rolls, and on one hit's damage a round), Servant's Fury (+1d6 of your Path's kind
+ * on one hit a round), Honed Servant (12th: critical on 19 or 20), Feeding Bond (HP back when it drops a creature).
+ */
+export function servantGifts(caster, plan) {
+  const invs = invocationsOf(caster);
+  const lvl = Number(warlockOf(caster)?.system?.levels) || 0;
+  const cha = Number(caster.system?.abilities?.cha?.mod) || 0;
+  const kits = caster.items.filter(i => i.type === "kit").map(i => i.name);
+  const path = pactPath(kits);
+  const fury = { infernal: "fire", abyss: "acid", fey: "cold", goo: "psychic" }[path] ?? "";
+  const out = [];
+  // Two servants (15th): Bound Command, Pack Hunter and the Summons invocations go to one servant of your choice each round.
+  const two = lvl >= 15 && caster.items.some(i => i.type === "ability" && i.name === "Two servants");
+  const gift = (name, text, rules) => out.push({ name, type: "ability", img: "icons/svg/aura.svg", system: { description: `<p>${esc(text)}${two ? " With two servants out, this applies to one of them each round (your choice)." : ""}</p>`, kind: "monster", rules } });
+  if (plan.chain) gift("Bound Command", `From ${caster.name}'s Pact of the Chain: +${cha} (Charisma) to its attack rolls, and +${cha} to the damage of one hit each round.`,
+    [{ key: "attack", value: String(cha), when: "", label: "Bound Command" }, { key: "note.damage", value: `Bound Command: +${cha} to the damage of one hit this round.`, when: "", label: "" }]);
+  if (invs.has("Servant's Fury") && fury) gift("Servant's Fury", `One of its hits each round deals +1d6 ${fury} damage.`, [{ key: "note.damage", value: `Servant's Fury: +1d6 ${fury} on one hit this round.`, when: "", label: "" }]);
+  if (invs.has("Honed Servant") && lvl >= 12) gift("Honed Servant", "Its attacks score a critical hit on a 19 or 20.", [{ key: "crit.range", value: "19", when: "", label: "Honed Servant" }]);
+  if (invs.has("Feeding Bond")) gift("Feeding Bond", `When it drops a creature, it regains ${lvl} HP (${caster.name}'s Warlock level).`, [{ key: "note.attack", value: `Feeding Bond: when it drops a creature, it regains ${lvl} HP.`, when: "", label: "" }]);
+  return out;
 }
 
 /** End a caster's summon: tokens, combatants and the summoned actors go. GM only. */
@@ -694,7 +787,29 @@ function summoners() {
 async function checkTimes() {
   if (!game.users.activeGM?.isSelf) return;
   const now = game.time.worldTime;
-  for (const a of summoners()) if (summonOver(a.getFlag(SYS, "summon"), now, game.combats)) await endSummon(a, "time");
+  for (const a of summoners()) {
+    const rec = a.getFlag(SYS, "summon");
+    if (summonOver(rec, now, game.combats)) { await endSummon(a, "time"); continue; }
+    // Two servants: the one whose time is up goes, the other stays.
+    const done = (rec?.parts ?? []).filter(p => summonOver(p, now, game.combats));
+    if (done.length) await endPart(a, rec, done);
+  }
+}
+
+/** Two servants: one of them goes (its time is up); the record keeps the other. GM only. */
+async function endPart(caster, rec, done) {
+  const scene = game.scenes.get(rec.sceneId);
+  const ids = new Set(done.flatMap(p => p.tokenIds ?? []));
+  for (const combat of game.combats) {
+    const gone = combat.combatants.filter(c => ids.has(c.tokenId)).map(c => c.id);
+    if (gone.length) await combat.deleteEmbeddedDocuments("Combatant", gone).catch(() => null);
+  }
+  const tokens = scene ? [...ids].filter(id => scene.tokens.has(id)) : [];
+  if (tokens.length) await scene.deleteEmbeddedDocuments("Token", tokens).catch(() => null);
+  const keep = rec.parts.filter(p => !done.includes(p));
+  const only = keep[0];
+  await caster.setFlag(SYS, "summon", { ...rec, name: only.name, tier: only.tier, tokenIds: only.tokenIds, actorIds: only.actorIds, endsAt: only.endsAt, expires: only.expires, parts: null });
+  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: caster }), content: `<div class="arn-card"><p><i class="fa-solid fa-dragon"></i> ${esc(caster.name)}'s ${esc(done.map(p => p.name).join(" and "))} departs: its time is up.</p></div>` });
 }
 
 /** A summoned creature at 0 HP vanishes; when the last of a summoning goes, the summon ends. */
@@ -712,13 +827,21 @@ async function vanishOnce(tokenDoc) {
   const caster = await fromUuid(info.casterUuid).catch(() => null);
   const rec = caster?.getFlag(SYS, "summon");
   if (!rec?.tokenIds?.includes(tokenDoc.id)) return;
+  // Unbroken Chain (Pact of the Chain, 9th): once an encounter, a servant that drops rises again at half its HP.
+  const unbroken = rec.chain ? caster.items.find(i => i.type === "ability" && i.name === "Unbroken Chain" && (Number(i.system.uses?.value) || 0) > 0) : null;
+  if (unbroken) {
+    const max = Number(tokenDoc.actor.system?.attributes?.hp?.max) || 1;
+    await unbroken.update({ "system.uses.value": Math.max(0, (Number(unbroken.system.uses.value) || 0) - 1) });
+    await tokenDoc.actor.update({ "system.attributes.hp.value": Math.max(1, Math.floor(max / 2)) });
+    return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: caster }), content: `<div class="arn-card"><p><i class="fa-solid fa-link"></i> Unbroken Chain: ${esc(tokenDoc.name)} rises again at half its HP (${Math.max(1, Math.floor(max / 2))}).</p></div>` });
+  }
   const left = rec.tokenIds.filter(id => id !== tokenDoc.id && tokenDoc.parent.tokens.has(id));
   if (!left.length) return endSummon(caster, "slain");
   for (const combat of game.combats) {
     const gone = combat.combatants.filter(c => c.tokenId === tokenDoc.id).map(c => c.id);
     if (gone.length) await combat.deleteEmbeddedDocuments("Combatant", gone).catch(() => null);
   }
-  await caster.setFlag(SYS, "summon", { ...rec, tokenIds: left });
+  await caster.setFlag(SYS, "summon", { ...rec, tokenIds: left, ...(rec.parts ? { parts: rec.parts.map(p => ({ ...p, tokenIds: (p.tokenIds ?? []).filter(id => id !== tokenDoc.id) })) } : {}) });
   await tokenDoc.delete().catch(() => null);
 }
 

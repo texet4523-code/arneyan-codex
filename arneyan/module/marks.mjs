@@ -11,6 +11,9 @@
  * - A Hunter's Read the Quarry: marking a creature whispers its weakest save and its Resistances, immunities and
  *   vulnerabilities to the Ranger's player.
  *
+ * - Eldritch Strike (Pact of the Blade): on a weapon hit against your Hex-Branded foe, once a round, a button that
+ *   opens the signature blast (blast.mjs) through the blade.
+ *
  * Nothing is rolled or applied without a click, except Read the Quarry's whisper (the book: "you learn").
  */
 import { cardHit } from "./riders.mjs";
@@ -18,6 +21,7 @@ import { markedBy } from "./turns.mjs";
 import { applyItemEffect } from "./chat.mjs";
 import { combatFor } from "./fight.mjs";
 import { featureLevel } from "./effects.mjs";
+import { useBlast, blastItem } from "./blast.mjs";
 
 const SYS = "arneyan";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -40,13 +44,27 @@ function challengedThisFight(actor) {
  * The mark buttons for an attack card: [{ key, label, text, item, mark, target }]. `hit`: the card hit `target`.
  * Pure apart from reading the actor and target, for tests.
  */
-export function markOptions(actor, target, { hit = false } = {}) {
+/** This round of the attacker's encounter, as a key ("" out of combat). */
+function roundKey(actor) {
+  const c = combatFor(actor);
+  return c ? `${c.id}.${c.round}` : "";
+}
+
+export function markOptions(actor, target, { hit = false, weapon = false } = {}) {
   const out = [];
   if (actor?.type !== "character" || !target) return out;
   const brand = feature(actor, "Hex Brand");
   if (brand && hit && !markedBy(target, actor, "Hex Brand") && usable(brand)) {
     out.push({ key: "hex-brand", label: `Hex Brand ${target.name}`, item: brand, mark: "Hex Brand", target,
       text: "As part of this hit, brand it for the encounter: your hits on it deal +1d6 necrotic and are critical on a 19 or 20, and you regain HP equal to your Warlock level when it drops." });
+  }
+  // Eldritch Strike (Pact of the Blade): once a round, a weapon hit on your Hex-Branded foe releases your signature
+  // blast through the blade (1 Patron Favour, or free once an encounter from 9th). The foe must already be branded.
+  const strike = feature(actor, "Eldritch Strike");
+  if (strike && hit && weapon && markedBy(target, actor, "Hex Brand") && blastItem(actor)
+    && !(roundKey(actor) && actor.getFlag?.(SYS, "strikeRound") === roundKey(actor))) {
+    out.push({ key: "eldritch-strike", label: `Eldritch Strike ${target.name}`, item: strike, target,
+      text: "Release your signature blast through the blade: it takes the blast's damage with no save, and saves against its Mark as usual (once a round, 1 Patron Favour)." });
   }
   const ch = feature(actor, "Challenge");
   if (ch && !markedBy(target, actor, "Challenged") && usable(ch)) {
@@ -59,6 +77,11 @@ export function markOptions(actor, target, { hit = false } = {}) {
 
 /** Use a mark button: spend the feature's use (or Luck), put the mark on the creature, and post what follows. */
 async function useMark(actor, o) {
+  if (o.key === "eldritch-strike") {
+    const card = await useBlast(blastItem(actor), null, { strike: true, target: o.target });
+    if (card && roundKey(actor)) await actor.setFlag(SYS, "strikeRound", roundKey(actor)).catch(() => null);
+    return !!card;
+  }
   const idx = appliesIndex(o.item, o.mark);
   if (idx < 0) { ui.notifications.warn(`${o.item.name} has no ${o.mark} to put on.`); return false; }
   if (!(await o.item._spendUses(1))) return false;
@@ -171,7 +194,8 @@ export function registerMarks() {
     const { hit, target: t } = cardHit(f);
     let target = null;
     try { target = fromUuidSync((t ?? f.targets[0]).uuid); } catch { target = null; }
-    const list = markOptions(actor, target, { hit });
+    const weapon = actor.items.get(f.itemId)?.type === "weapon";
+    const list = markOptions(actor, target, { hit, weapon });
     if (!list.length) return;
     const row = document.createElement("div");
     row.className = "arn-marks";

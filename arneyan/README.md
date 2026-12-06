@@ -1,6 +1,30 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.152 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.153 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.153
+
+Summoners and the Warlock's signature blast, the second batch from the QoL review.
+
+- **Eldritch Blast asks how you want it.** Plain or signature, a Shape and a Mark (two with Sculpted Space), and what pays for it: Patron Favour, Signature Sculpt's free blast (twice an encounter from 15th), Patron's Hand or the Blade's free Eldritch Strike. The card has the save, the damage, the area to place, the Mark's effect to apply on a failed save, Thunderclap's splash and Siphon's Favour back.
+- **Eldritch Strike** (Pact of the Blade): once a round, a weapon hit on your Hex-Branded foe has a button that releases your signature blast through the blade.
+- **Pact of the Chain servants:**
+  - Bound Command, Servant's Fury, Honed Servant and Feeding Bond are features on the servant's sheet, so its rolls add them.
+  - Pack Hunter's extra attack is rolled with the servant's attack.
+  - Unbroken Chain raises a servant that drops at half its HP, once an encounter.
+  - Two servants at 15th: a lower-tier second servant joins the first, each with its own time.
+  - Living Shield is offered when you're hit with your servant beside you.
+- **The Pact Deepens:** Path gifts that deal damage roll half as many dice again.
+- **Your creatures** (Token tools, paw icon): your summons and companions with HP and AC, a button to find each one's token, and their attacks. Several identical summoned creatures get a **group attack**: one card with every roll against your target and one damage button for the hits.
+- **Necromancers:**
+  - Raise several undead at once from the companion dialog.
+  - **Squad attacks** from the creatures panel: one roll, one creature's damage +1 for each other one. Skeletons and zombies share a squad.
+  - **Legion's Command:** the squad's extra attack and a focus target (the first undead to attack it each round has Advantage).
+  - **Undying Legion** raises the undead destroyed this encounter at half HP.
+  - **Necrotic Aura** gives your undead their HP and +1 damage from 6th.
+  - **Soul Snare** is offered when a foe drops.
+- **Shaman: Ancestor's Call** places the ancestor spirit beside you, built from your stats, and spends a use of Wild Shape. It goes after 1 minute or at 0 HP.
+- **Beast Master: Pack Tactics** gives the companion Advantage on its first attack each round against your marked prey, with a reminder about the Hunter's Trick.
 
 ## What's new in 0.10.152
 

@@ -153,6 +153,13 @@ export function companionStats(preset, master, base = {}, current = base) {
       });
       break;
     }
+    case "raisedUndead": {
+      // Necrotic Aura (Necromancer, 6th): +2 Max HP per Necromancer level on top of the stat block's.
+      const nl = classLevel(master, "Necromancer");
+      const own = Number(base.attributes?.hp?.max) || 1;
+      out["system.attributes.hp.max"] = own + (nl >= 6 ? 2 * nl : 0);
+      break;
+    }
     default: break;
   }
   // HP follows a new maximum: full stays full, otherwise it's capped.
@@ -164,6 +171,13 @@ export function companionStats(preset, master, base = {}, current = base) {
     out["system.attributes.hp.value"] = val >= oldMax ? newMax : Math.min(val, newMax);
   }
   return out;
+}
+
+/** Necrotic Aura's +1 damage on a raised undead's hits, as a feature on its sheet (from the Necromancer's 6th level). */
+export const AURA_NAME = "Necrotic Aura";
+export function auraItem(master) {
+  return { name: AURA_NAME, type: "ability", img: "icons/svg/skull.svg",
+    system: { description: `<p>From ${esc(master.name)}'s Necrotic Aura: +1 damage on a hit, and +2 Max HP per Necromancer level.</p>`, kind: "monster", rules: [{ key: "damage", value: "1", when: "", label: "Necrotic Aura" }] } };
 }
 
 /** The construct's own attack: its chassis weapon, +1 damage per four Artificer levels. */
@@ -206,21 +220,23 @@ export async function addCompanion(master, dropped = null) {
   };
   const content = `<div class="arn-comp-dialog"><fieldset>${presetRows}</fieldset>
     <label>Creature <select name="creature"></select></label>
+    <label class="arn-comp-count">How many (raised undead: one corpse each) <input type="number" name="count" value="1" min="1" max="20"></label>
     <p class="arn-muted">Or drag any creature from the Bestiary onto the Companions box on the sheet.</p></div>`;
   const pick = await foundry.applications.api.DialogV2.wait({
     window: { title: `${master.name}: new companion`, icon: "fa-solid fa-paw" }, classes: ["arneyan", "arn-comp-app"], position: { width: 480 }, content,
-    buttons: [{ action: "go", label: "Add", icon: "fa-solid fa-paw", default: true, callback: (ev, btn) => ({ preset: btn.form.querySelector("input[name=preset]:checked")?.value, creature: btn.form.elements.creature?.value }) }, { action: "cancel", label: "Cancel" }],
+    buttons: [{ action: "go", label: "Add", icon: "fa-solid fa-paw", default: true, callback: (ev, btn) => ({ preset: btn.form.querySelector("input[name=preset]:checked")?.value, creature: btn.form.elements.creature?.value, count: Number(btn.form.elements.count?.value) || 1 }) }, { action: "cancel", label: "Cancel" }],
     rejectClose: false,
     render: (event, dialog) => {
       const root = dialog?.element ?? event?.target?.element;
       const sel = root?.querySelector("select[name=creature]");
-      const fill = () => { const key = root.querySelector("input[name=preset]:checked")?.value; const p = COMPANION_PRESETS[key]; if (sel && p) sel.innerHTML = options(p); };
+      const count = root?.querySelector(".arn-comp-count");
+      const fill = () => { const key = root.querySelector("input[name=preset]:checked")?.value; const p = COMPANION_PRESETS[key]; if (sel && p) sel.innerHTML = options(p); if (count) count.hidden = !p?.undead; };
       root?.querySelectorAll("input[name=preset]").forEach(r => r.addEventListener("change", fill));
       if (root) fill();
     }
   });
   if (!pick || typeof pick !== "object" || !pick.preset || !pick.creature) return;
-  const msg = { action: "world.companion", masterUuid: master.uuid, preset: pick.preset };
+  const msg = { action: "world.companion", masterUuid: master.uuid, preset: pick.preset, count: COMPANION_PRESETS[pick.preset]?.undead ? Math.min(20, Math.max(1, Math.floor(pick.count) || 1)) : 1 };
   if (pick.creature.startsWith("chassis:")) msg.chassis = pick.creature.slice(8);
   else msg.creatureUuid = pick.creature;
   return sendCompanion(msg);
@@ -295,6 +311,7 @@ async function createCompanion(master, presetKey, { creatureUuid = "", chassis =
   data.prototypeToken = { ...(data.prototypeToken ?? {}), name: data.name.replace(/\s*\(.*\)$/, ""), actorLink: true, disposition: 1, sight: { ...(data.prototypeToken?.sight ?? {}), enabled: true } };
   foundry.utils.setProperty(data, `flags.${SYS}.companion`, { master: master.id, preset: presetKey, kind: preset.kind, chassis: chassis || "" });
   for (const [k, v] of Object.entries(companionStats(presetKey, master, data.system, { attributes: { hp: { value: 0, max: 0 } } }))) foundry.utils.setProperty(data, k, v);
+  if (presetKey === "raisedUndead" && classLevel(master, "Necromancer") >= 6) data.items = [...(data.items ?? []).filter(i => i.name !== AURA_NAME), auraItem(master)];
   const made = await Actor.create(data, { arneyanGrant: true });
   ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: master }), content: `<div class="arn-card"><p><i class="fa-solid fa-paw"></i> ${esc(master.name)} gains ${esc(made.name)}: ${esc(preset.label)}.</p></div>` });
   return made;
@@ -314,7 +331,9 @@ async function onSocket(msg, senderId) {
         const a = await fromUuid(String(msg.creatureUuid)).catch(() => null);
         if (!(a instanceof Actor) || !a.testUserPermission(sender, "OBSERVER")) throw new Error("You can't see that creature.");
       }
-      await createCompanion(master, key, { creatureUuid: msg.creatureUuid, chassis: String(msg.chassis ?? "") });
+      // Raised undead, several at once (each still one corpse, and each checked against Undead Mastery).
+      const n = COMPANION_PRESETS[key]?.undead ? Math.min(20, Math.max(1, Math.floor(Number(msg.count)) || 1)) : 1;
+      for (let i = 0; i < n; i++) await createCompanion(master, key, { creatureUuid: msg.creatureUuid, chassis: String(msg.chassis ?? "") });
     } else if (msg.action === "world.placeCompanion") {
       const comp = game.actors.get(String(msg.companionId ?? ""));
       const scene = game.scenes.get(String(msg.sceneId ?? ""));
@@ -351,10 +370,16 @@ export async function syncCompanions(master) {
   for (const c of companionsOf(master)) {
     if (!c.isOwner) continue;
     const info = c.flags[SYS].companion;
-    const base = info.preset === "rangerCompanion" || info.preset === "divineMount" ? await baseStats(c) : c.system;
+    const base = ["rangerCompanion", "divineMount", "raisedUndead"].includes(info.preset) ? await baseStats(c) : c.system;
     const upd = companionStats(info.preset, master, base, c._source.system);
     const changed = Object.fromEntries(Object.entries(upd).filter(([k, v]) => foundry.utils.getProperty(c._source, k) !== v));
     if (Object.keys(changed).length) await c.update(changed);
+    if (info.preset === "raisedUndead") {
+      const want = classLevel(master, "Necromancer") >= 6;
+      const has = c.items.find(i => i.name === AURA_NAME && i.type === "ability");
+      if (want && !has) await c.createEmbeddedDocuments("Item", [auraItem(master)]);
+      else if (!want && has) await has.delete();
+    }
     if (info.preset === "construct") {
       const w = c.items.find(i => i.type === "weapon");
       const want = constructWeapon(info.chassis, classLevel(master, "Artificer")).system.damage;

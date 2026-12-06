@@ -1,7 +1,7 @@
 /**
  * Out-of-turn prompts (R-F50, K213 and K221). When a character is hit, missed, hurt or charged, or an enemy moves
  * through its reach, a card goes privately to its player with a button for each thing it could use right now:
- * Parry, Riposte, Acrobatic Escape, Cut Off, Uncanny Dodge, Misdirect, Deflect, Bone Shield, Heaven's Answer, Hold
+ * Parry, Riposte, Acrobatic Escape, Cut Off, Uncanny Dodge, Misdirect, Deflect, Bone Shield, Living Shield, Heaven's Answer, Hold
  * Ground, Brace and Fire, Knight's Riposte, Primeval Will, Scapegoat and the rest below. Nothing fires by itself: the button uses the feature as its own
  * sheet button would (its use spent, its roll made). It only takes away the remembering.
  *
@@ -34,6 +34,8 @@ export const PROMPTS = [
   { item: "Deflect (Dexterity)", act: "Deflect", on: "hit", who: "self", need: "deflect", text: "Deflect: a Dexterity check against the attack roll; on a success it does no damage." },
   { item: "Parrying Stance", act: "Parrying Stance", on: "hit", who: "self", melee: true, text: "Add your Wisdom modifier to your AC against this attack (unarmed and unarmoured)." },
   { item: "Bone Shield", on: "hit", who: "self", need: "undeadNear", text: "One of your undead within 5ft takes the hit instead." },
+  // Living Shield (an invocation; free for the Pact of the Chain): once a round, your servant within 5ft takes the hit.
+  { item: ["Eldritch Invocations", "Free invocations"], on: "hit", who: "self", need: "livingShield", text: "Living Shield (once a round): your servant within 5ft takes the hit instead." },
   { item: "Shield Brother", on: "hit", who: "ally", range: 5, text: "You take the hit instead (an ally beside you)." },
   { item: "Scapegoat", on: "hit", who: "either", range: 60, need: "hexed", text: "Pass the damage to a creature under your Hex: it makes a Will save, and on a failure takes it instead." },
   { item: "Knight's Riposte", on: "attack", who: "ally", range: "reach", need: "challenger", text: "Your Challenged foe attacked an ally within your reach: one melee attack against it." },
@@ -80,7 +82,8 @@ export function optionsFor(actor, ev, tests = {}) {
       const range = p.range === "reach" ? reachFeet(actor) : p.range === "aura" ? auraFeet(levelIn(actor, "Paladin")) : p.range;
       if (!(ev.feet <= range)) continue;
     }
-    const item = features(actor).find(i => i.name === p.item);
+    const names = [p.item].flat();
+    const item = features(actor).find(i => names.includes(i.name));
     if (!item) continue;
     let act = null;
     if (p.act) {
@@ -158,6 +161,16 @@ export const TESTS = {
     return !me || !them || feetBetween(me, them) <= reachFeet(actor);
   },
   raging: actor => features(actor).some(i => i.system?.toggle && i.system.active && /^rage$/i.test(i.name)),
+  // Living Shield: you have it (picked, or the Pact of the Chain's free one) and a servant of yours is within 5ft.
+  livingShield: actor => {
+    const picked = features(actor).find(i => i.name === "Eldritch Invocations")?.system?.optionChoice?.value ?? [];
+    const has = (Array.isArray(picked) && picked.includes("Living Shield")) || features(actor).some(i => i.name === "Free invocations" && /Living Shield/.test(i.system?.description ?? ""));
+    const rec = actor?.flags?.[SYS]?.summon;
+    if (!has || rec?.kind !== "pact" || !rec.tokenIds?.length) return false;
+    const scene = sceneOf(actor), me = tokenIn(scene, actor);
+    if (!me || scene?.id !== rec.sceneId) return !!me ? false : true;
+    return rec.tokenIds.some(id => { const t = scene.tokens.get(id); return t && feetBetween(me, t) <= 5; });
+  },
   // The hit was a critical (Stonebraced).
   crit: (actor, ev) => !!ev.crit
 };
