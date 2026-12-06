@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-bow-arrow.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Once per day, when you use Marked Prey, for the encounter your marked prey has <strong>Disadvantage</strong> on Hide checks against you, its speed is halved while it moves away from you, and you know where it is while it's within <strong>60ft</strong>, and you have no <strong>Disadvantage</strong> on attack rolls against it for being unable to see it.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Once per day, when you use Marked Prey, for the encounter your marked prey has <strong>Disadvantage</strong> on Hide checks against you, and its speed is halved while it moves away from you. While it is within <strong>60ft</strong>, you know where it is, and you have no <strong>Disadvantage</strong> on attack rolls against it for being unable to see it.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

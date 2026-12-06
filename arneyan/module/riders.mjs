@@ -256,7 +256,7 @@ async function afterSpellstrike(actor) {
     lines.push(`Warding Strike: ${sl >= 9 ? "every ally" : "one ally"} within 10ft of you: the first attack against ${sl >= 9 ? "each" : "it"} before your next turn has Disadvantage.`);
     buttons.push(`<button type="button" class="arn-apply-effect" data-item-uuid="${ws.uuid}" data-index="${wi}" data-cl="${featureLevel(actor, ws)}"><i class="fa-solid fa-shield"></i> Warding Strike: apply to the targeted ${sl >= 9 ? "allies" : "ally"}</button>`);
   }
-  if (feature(actor, "Drift Step")) lines.push("Drift Step: you may move up to 10ft now, on top of your movement, without provoking Attacks of Opportunity.");
+  if (feature(actor, "Drift Step")) lines.push("Drift Step: you can move up to 10ft now, in addition to your movement, without provoking Attacks of Opportunity.");
   if (!lines.length) return null;
   return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-wand-sparkles"></i> <span>Spellstrike hit</span></header><p>${lines.map(esc).join("</p><p>")}</p>${buttons.join("")}</div>` });
 }

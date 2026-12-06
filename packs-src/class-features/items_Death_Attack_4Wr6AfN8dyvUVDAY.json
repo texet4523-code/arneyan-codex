@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-hood.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Once per encounter against each Studied target, the first Sneak Attack that hits it and deals damage, once you have studied it twice (once from 7th level), is a Death Attack: the target makes a <strong>Fortitude save</strong> against your Class Save DC or dies instantly.</li><li>Death Attack works only on a target whose Level does not exceed your Assassin level plus 2.</li><li>Against a solo, a failed save is a kill effect: it deals damage equal to the solo's current HP instead (see Solo Creatures, Book IV).</li><li>Later hits on it that encounter are normal Sneak Attacks.</li><li><strong>Save succeeds:</strong> attack deals the maximum on its Sneak Attack dice instead</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Once per encounter against each Studied target, the first Sneak Attack that hits it and deals damage, once you have studied it twice (once from 7th level), is a Death Attack: the target makes a <strong>Fortitude save</strong> against your Class Save DC or dies instantly.</li><li>Death Attack works only on a target whose Level does not exceed your Assassin level plus 2.</li><li>Against a solo, a failed save is a kill effect: it deals damage equal to the solo's current HP instead (see Solo Creatures in Spellcasting in Arneyan).</li><li>Later hits on it that encounter are normal Sneak Attacks.</li><li><strong>On a success:</strong> the attack's Sneak Attack dice deal their maximum instead.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

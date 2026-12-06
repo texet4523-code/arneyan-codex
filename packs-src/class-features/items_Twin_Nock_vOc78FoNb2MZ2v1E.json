@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-bowman.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> When you use your action to attack with a bow, you can fire two arrows instead of one. Extra Attack, an off-hand weapon, Haste and Flowing Strikes add nothing to it.<ul><li>The second arrow has <strong>Disadvantage</strong> until 10th level (<strong>Advantage</strong> never cancels it).</li><li>You can split the arrows between two targets in range.</li><li>If both arrows hit one creature, it is Shaken until the end of its next turn.</li><li>Each arrow gets your Bow Mastery bonus.</li><li>Running Shot's <strong>Advantage</strong> applies to the first arrow.</li></ul></li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> When you use your action to attack with a bow, you can fire two arrows instead of one. Extra Attack, an off-hand weapon, Haste and Flowing Strikes add nothing to it.<ul><li>The second arrow has <strong>Disadvantage</strong> until 10th level, and <strong>Advantage</strong> never cancels it.</li><li>You can split the arrows between two targets in range.</li><li>If both arrows hit one creature, it is Shaken until the end of its next turn.</li><li>Each arrow gets your Bow Mastery bonus.</li><li>Running Shot's <strong>Advantage</strong> applies to the first arrow.</li></ul></li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

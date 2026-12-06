@@ -250,12 +250,12 @@
    "options": [
     {
      "name": "Fire Arrow",
-     "text": "+1d6 fire damage on a hit (2d6 from 9th, 3d6 from 17th); can ignite flammable material.",
+     "text": "+1d6 fire damage on a hit (+2d6 from 9th level, +3d6 from 15th); can ignite flammable material.",
      "rules": []
     },
     {
      "name": "Whistling Arrow",
-     "text": "No damage; heard up to 500ft; a creature unfamiliar with it makes a Will save or is Shaken for 1 round.",
+     "text": "No damage; audible up to 500ft and usable as a signal; a creature unfamiliar with the sound makes a Will save against your Class Save DC or is Shaken for 1 round.",
      "rules": []
     },
     {
@@ -265,7 +265,7 @@
     },
     {
      "name": "Broadhead Arrow",
-     "text": "Reduces the armour bonus to the target's AC by 2.",
+     "text": "Has the Armour Piercing trait, no other bonus.",
      "rules": []
     },
     {
@@ -275,17 +275,17 @@
     },
     {
      "name": "Net Arrow",
-     "text": "9th tier (2 of the pool): on a hit, a Large or smaller target makes a Reflex save or is Restrained until it spends an action to break free.",
+     "text": "9th tier (2 of the pool): on a hit, a Large or smaller target makes a Reflex save against your Class Save DC or is Restrained until it spends an action to break free.",
      "rules": []
     },
     {
      "name": "Exploding Arrow",
-     "text": "13th tier (3 of the pool): bursts on a hit or at a point; each creature within 10ft makes a Reflex save, 4d6 thunder, half on a success.",
+     "text": "15th tier (3 of the pool): bursts on a hit or at a point within range; each creature within 10ft makes a Reflex save against your Class Save DC, taking 4d6 thunder damage, or half on a success.",
      "rules": []
     },
     {
      "name": "Lightning Arrow",
-     "text": "13th tier (3 of the pool): on a hit, +6d6 lightning damage to the target.",
+     "text": "15th tier (3 of the pool): on a hit, +6d6 lightning damage to the target.",
      "rules": []
     }
    ],

@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Flail, Light</p><p><strong>Granted power:</strong> Smite deals additional +<strong>1d6</strong> fire damage. Once/day: create a <strong>15ft cone</strong> of fire (<strong>2d6</strong>, <strong>Reflex save</strong> for half). <strong>Advantage</strong> on saves vs cold.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> True Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7455721\">Kossuth</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> burn away one named rot in the world (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Favoured weapon:</strong> Flail, Light</p><p><strong>Granted power:</strong> Smite deals additional +<strong>1d6</strong> fire damage. Once per day: create a <strong>15ft cone</strong> of fire (<strong>2d6</strong>, <strong>Reflex save</strong> for half). <strong>Advantage</strong> on saves vs cold.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> True Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7455721\">Kossuth</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> burn away one named rot in the world (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,11 +16,12 @@
    {
     "name": "Granted Power (Kossuth)",
     "level": 1,
-    "description": "<p>Smite deals additional +<strong>1d6</strong> fire damage. Once/day: create a <strong>15ft cone</strong> of fire (<strong>2d6</strong>, <strong>Reflex save</strong> for half). <strong>Advantage</strong> on saves vs cold.</p><p><strong>Favoured weapon:</strong> Flail, Light</p>",
+    "description": "<p>Smite deals additional +<strong>1d6</strong> fire damage. Once per day: create a <strong>15ft cone</strong> of fire (<strong>2d6</strong>, <strong>Reflex save</strong> for half). <strong>Advantage</strong> on saves vs cold.</p><p><strong>Favoured weapon:</strong> Flail, Light</p>",
     "uses": {
      "value": 1,
      "max": 1,
-     "per": "day"
+     "per": "day",
+     "formula": "1:1, 9:2"
     },
     "save": "ref",
     "activities": [
@@ -52,13 +53,13 @@
       "spendAny": false
      },
      {
-      "name": "Cone of fire (2d6)",
+      "name": "Cone of fire",
       "kind": "damage",
-      "formula": "2d6",
+      "formula": "{1:2, 5:3, 11:4, 17:5}d6",
       "damageType": "fire",
       "ability": "",
       "save": "",
-      "text": "Once a day: a 15ft cone of fire, Reflex save for half.",
+      "text": "Once per day: a 15ft cone of fire, Reflex save for half (one more die at 5th, 11th and 17th level).",
       "minLevel": 0,
       "maxLevel": 0,
       "cost": 1,

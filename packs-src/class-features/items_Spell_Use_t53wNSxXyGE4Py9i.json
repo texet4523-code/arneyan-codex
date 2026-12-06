@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Begins casting divine spells per the Paladin Spells Per Day table. Charisma is your casting stat; your spell save DC is your Class Save DC.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> You cast divine spells as the Paladin Spells Per Day table shows. Charisma is your casting stat, and your spell DC is your Class Save DC.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

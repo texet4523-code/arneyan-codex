@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-hood.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> A Sneak Attack against a creature at half its HP or less deals one extra Sneak Attack die (a Sneak Attack die, so a Death Attack the target saves against deals it at maximum too).</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> A Sneak Attack against a creature at half its HP or less deals one extra Sneak Attack die. Like the others, it deals its maximum when the target succeeds on its save against your Death Attack.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

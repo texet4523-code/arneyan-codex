@@ -5,7 +5,7 @@
  * let it go. Its stats follow the class text, and follow the master's level as it changes:
  *   Witch, Familiar            1 HP per two Witch levels (minimum 1), AC 14; from 6th (Bonded Familiar) 1 HP per level, AC 16
  *   Wizard, Summon Familiar    half the caster's maximum HP
- *   Ranger (Beast Master)      Hit Dice equal to half the Ranger level, rounded up
+ *   Ranger (Beast Master)      Level half the Ranger level, rounded up (HB v0.10.76)
  *   Paladin, Divine Mount      Warhorse, Light (or Warpony), with maximum HP
  *   Knight, Birthright Mount   Warhorse, Light (15 HP + 2 × Knight level)
  *   Artificer (Construct Engineer), Construct Companion: d8 Hit Dice equal to Artificer level, AC 14 +1 per four
@@ -37,10 +37,10 @@ export const COMPANION_PRESETS = {
     text: "Half your maximum HP. It acts on your turn; you can see through its eyes and speak to it within 1 mile while you concentrate. If it dies, you can summon another after 1 week." },
   rangerCompanion: { label: "Bonded Companion (Beast Master)", kind: "companion", feature: "Bonded Companion", beasts: true,
     suggest: ["Wolf", "Hawk", "Boar", "Mastiff"],
-    text: "Hit Dice equal to half your Ranger level (rounded up). It acts on its own initiative and defends itself or you when threatened; directing it costs your action." },
+    text: "Its Level is half your Ranger level (round up; ½ at 1st and 2nd level): pick the block of an animal of that Level or lower. It acts straight after your turn, and you control it fully at no cost to your own action. If it is slain, a replacement can be found after one Downtime Phase of searching." },
   divineMount: { label: "Divine Mount (Paladin)", kind: "mount", feature: "Divine Mount",
     suggest: ["Warhorse, Light", "Warpony"],
-    text: "A warhorse (or a war pony for a small Paladin) with maximum HP. If it dies, a year and a day must pass before another can be called." },
+    text: "A warhorse (or a war pony for a Small Paladin) with 24 HP plus twice your Paladin level; it uses your saves when they are better and obeys you with no check. If it dies, you can call another after a month." },
   birthrightMount: { label: "Birthright Mount (Knight)", kind: "mount", feature: "Birthright Mount",
     suggest: ["Warhorse, Light"],
     text: "A fully outfitted light warhorse with 15 HP plus twice your Knight level (HB v0.10.98)." },
@@ -95,6 +95,12 @@ export function presetsFor(actor, { all = false } = {}) {
   }).map(([key, p]) => ({ key, ...p }));
 }
 
+/** The highest Level a Beast Master's companion can be: half the Ranger level, rounded up; ½ at 1st and 2nd. */
+export function companionLevelCap(rangerLevel) {
+  const rl = Number(rangerLevel) || 0;
+  return rl <= 2 ? 0.5 : Math.ceil(rl / 2);
+}
+
 /** Average HP for Hit Dice like "3d8" or "2d8+4" (as the Bestiary works them out). */
 export function averageHp(hd) {
   const m = String(hd ?? "").match(/(\d+)d(\d+)\s*([+-]\s*\d+)?/i);
@@ -126,22 +132,18 @@ export function companionStats(preset, master, base = {}, current = base) {
     case "wizardFamiliar":
       out["system.attributes.hp.max"] = Math.max(1, Math.floor((ms.attributes?.hp?.max ?? 2) / 2));
       break;
-    case "rangerCompanion": {
-      const n = Math.max(1, Math.ceil(classLevel(master, "Ranger") / 2));
-      const die = Number(String(base.hd ?? "").match(/d(\d+)/i)?.[1]) || 8;
-      out["system.hd"] = `${n}d${die}`;
-      out["system.attributes.hp.max"] = averageHp(`${n}d${die}`);
+    case "rangerCompanion":
+      // HB v0.10.76 on: its Level is half the Ranger level (round up; ½ at 1st and 2nd), and it uses the block of an
+      // animal of that Level or lower as it stands (companionLevelCap), so nothing on the block changes.
       break;
-    }
     case "birthrightMount":
       // HB v0.10.98 (K326 F6): HP 15 plus twice the Knight's level.
       out["system.attributes.hp.max"] = 15 + 2 * Math.max(1, classLevel(master, "Knight"));
       break;
-    case "divineMount": {
-      const m = maxHp(base.hd);
-      if (m) out["system.attributes.hp.max"] = m;
+    case "divineMount":
+      // HB 0.10.127: 24 HP plus twice the Paladin level.
+      out["system.attributes.hp.max"] = 24 + 2 * Math.max(1, classLevel(master, "Paladin"));
       break;
-    }
     case "construct": {
       const lvl = Math.max(1, classLevel(master, "Artificer"));
       const save = Math.max(1, Math.floor(lvl / 2));
@@ -291,6 +293,11 @@ async function createCompanion(master, presetKey, { creatureUuid = "", chassis =
     const src = await fromUuid(String(creatureUuid)).catch(() => null);
     if (!(src instanceof Actor) || src.type !== "npc") throw new Error("Pick a creature from the Bestiary.");
     if (preset.beasts && !String(src.system.details?.type ?? "").toLowerCase().startsWith("beast")) throw new Error("A Bonded Companion is a beast.");
+    if (preset.beasts) {
+      const cap = companionLevelCap(classLevel(master, "Ranger"));
+      const lvl = Number(src.system?.level) || 0;
+      if (lvl > cap) throw new Error(`${master.name}'s Bonded Companion can be Level ${cap === 0.5 ? "½" : cap} or lower: ${src.name} is Level ${lvl}.`);
+    }
     if (preset.undead && !/undead/i.test(String(src.system.details?.type ?? ""))) throw new Error("Raised dead are undead: pick a skeleton, zombie or other undead.");
     if (preset.undead) {
       const nl = classLevel(master, "Necromancer");

@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-hood.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> When you use your action to attack, make one additional weapon attack as part of it, with <strong>Disadvantage</strong> (see Extra attacks in The Arneyan Codex).</li><li>No <strong>Disadvantage</strong> against a <strong>Poisoned</strong> creature.</li><li>If both attacks hit one creature, it can't regain Hit Points until the end of its next turn.</li><li>Sneak Attack still applies to only one attack per round.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> When you use your action to attack, make one additional weapon attack as part of it.</li><li>It has <strong>Disadvantage</strong> (see Extra attacks in The Arneyan Codex) unless its target is <strong>Poisoned</strong>.</li><li>If both attacks hit one creature, it can't regain HP until the end of its next turn.</li><li>Sneak Attack still applies to only one attack per round.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

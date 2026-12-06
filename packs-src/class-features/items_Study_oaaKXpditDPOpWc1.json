@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-hood.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> As your action, study one creature you can see.</li><li>From the start of your next turn it is your Studied target until the encounter ends.</li><li>You can have any number of Studied targets.</li><li>You may study before a fight.</li><li>Studying a creature before a fight, or having a Dossier on it, counts as all the study a Death Attack needs.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> As your action, study one creature you can see.</li><li>From the start of your next turn it is your Studied target until the encounter ends.</li><li>You can have any number of Studied targets, and you can study a creature before a fight.</li><li>Studying a creature before a fight, or having a Dossier on it, counts as all the study a Death Attack needs.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

@@ -25,13 +25,13 @@
     "save": "",
     "activities": [
      {
-      "name": "Smite: cold (1d6)",
+      "name": "Smite: cold",
       "kind": "damage",
-      "formula": "1d6",
+      "formula": "{1:1, 9:2}d6",
       "damageType": "cold",
       "ability": "",
       "save": "",
-      "text": "With your Smite: +1d6 cold, and the target's movement speed is halved for 1 round.",
+      "text": "With your Smite: +1d6 cold (+2d6 from 9th level), and the target's movement speed is halved for 1 round.",
       "minLevel": 0,
       "maxLevel": 0,
       "cost": 0,

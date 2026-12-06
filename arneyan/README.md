@@ -1,6 +1,22 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.160 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.161 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.161
+
+The Player's Handbook 0.10.125 to 0.10.127: Crushing Blow and Overlapping Shields clarified, and the skirmish and specialist classes (Archer, Ranger, Gunslinger, Swashbuckler, Rogue, Assassin, Bard, Spellblade, Paladin) reworded to the house style. A check of every button and card against the new text also put right some older mismatches.
+
+- **Deity powers (Cleric and Paladin):**
+  - A once-per-day Granted Power works twice per day from 9th level (still only once per encounter, by hand). Selûne's dream reaches two sleepers instead, as her row says.
+  - Daily powers that roll dice gain one more die at 5th, 11th and 17th level (Ilmater's healing, Auril's and Gruumsh's strikes, Kossuth's cone).
+  - Bahamut's, Tiamat's and Auril's Smite die is +2d6 from 9th level.
+  - The Cleric's Selûne, Silvanus and Asmodeus riders trigger when a creature fails a save against your spell (no new save), and Brigh's tempering when you cast a spell.
+- **Divine Mount:** 24 HP plus twice your Paladin level; if it dies, you can call another after a month.
+- **Beast Master:** the companion keeps its own stat block, of an animal of Level half your Ranger level (round up; ½ at 1st and 2nd). The companion window refuses a beast above that Level.
+- **Archer:** Perfect Loose improves at 15th (Bent Path's 10th-level effect). The arrow options read as the Arrows table: Fire Arrow +3d6 from 15th, Broadhead has Armour Piercing, Exploding and Lightning are 15th tier.
+- **Rogue:** Evasive Manoeuvre's second attack from 15th.
+- **Gunslinger:** Stubborn is a note now (Grit rolls the HP for you, so the old button would have healed twice). Brace and Fire's card names the Fortitude save that stops the charge. Close Quarters' note says ranged attacks *for* an enemy within 5ft.
+- **Wording:** buttons, turn cards and out-of-turn cards say "you can", "once per day" and "once per round" as the books do; Bravado says once-per-encounter; the Veiled Gatherer's Decipher Script is "Decipher Script (Intelligence)".
 
 ## What's new in 0.10.160
 

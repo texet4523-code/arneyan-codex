@@ -124,7 +124,7 @@ export function onDropOptions(maker, effectName) {
   }
   if (effectName === "Marked Prey" && levelIn(maker, "Ranger") >= 5) {
     const mp = feature(maker, "Marked Prey");
-    if (mp) out.push({ key: "prey-again", label: "Mark a new creature (target it; no use spent)", text: "Marked Prey (5th): your marked prey dropped, so you may mark a new creature you can see at once, without spending a use.", item: mp, mark: "Marked Prey" });
+    if (mp) out.push({ key: "prey-again", label: "Mark a new creature (target it; no use spent)", text: "Marked Prey (5th): your marked prey dropped, so you can mark a new creature you can see at once, without spending a use.", item: mp, mark: "Marked Prey" });
   }
   if (effectName === "Challenged") {
     const ch = feature(maker, "Challenge");

@@ -153,13 +153,14 @@ const cf = name => docs("class-features").find(d => d.name === name);
 assert.ok(strip(cf("Familiar").system.description).includes("1 HP per two Witch levels (minimum 1), AC 14"));
 assert.ok(strip(cf("Divine Mount").system.description).includes("Warhorse, Light"));
 assert.ok(strip(cf("Birthright Mount").system.description).includes("HP 15 plus twice your Knight level"));
-assert.ok(strip(docs("kits").find(d => d.name === "Beast Master (Ranger)").system.description).includes("Its Level is half your Ranger level (rounded up)"), "HB v0.10.76: Level, not HD");
+assert.ok(strip(docs("kits").find(d => d.name === "Beast Master (Ranger)").system.description).includes("Its Level is half your Ranger level (round up)"), "HB v0.10.76: Level, not HD");
 for (const p of Object.values(C.COMPANION_PRESETS)) for (const n of p.suggest ?? []) assert.ok(byName.has(n), `${n} is in the Bestiary`);
 // Books v0.10.0: warhorses have Hit Dice (2d10+4, typically 15 HP; a Divine Mount gets the maximum, 24).
 const wh = monsters.find(d => d.name === "Warhorse, Light").system;
 assert.equal(wh.attributes.hp.max, 15); assert.equal(wh.hd, "2d10+4");
-assert.equal(C.companionStats("divineMount", null, wh)["system.attributes.hp.max"], 24);
-assert.equal(C.companionStats("divineMount", null, monsters.find(d => d.name === "Warpony").system)["system.attributes.hp.max"], 18);
+// HB 0.10.127: a Divine Mount has 24 HP plus twice the Paladin level (24 + 2 below a Paladin level to read).
+assert.equal(C.companionStats("divineMount", null, wh)["system.attributes.hp.max"], 26);
+assert.equal(C.companionStats("divineMount", makeActor(CharacterData, "character", {}, [makeItem(IM.ClassData, "class", "Paladin", { levels: 4 })]), wh)["system.attributes.hp.max"], 32);
 const cls = (name, levels) => makeItem(IM.ClassData, "class", name, { levels });
 const ab = name => makeItem(IM.AbilityData, "ability", name, {});
 const witch = makeActor(CharacterData, "character", { attributes: { hp: { value: 20, max: 20 } } }, [cls("Witch", 5), ab("Familiar")]);
@@ -176,9 +177,9 @@ assert.deepEqual([st["system.attributes.hp.max"], st["system.attributes.ac"]], [
 assert.equal(C.companionStats("wizardFamiliar", witch)["system.attributes.hp.max"], 10, "half the caster's maximum HP");
 const ranger = makeActor(CharacterData, "character", {}, [cls("Ranger", 5), ab("Bonded Companion")]);
 assert.ok(C.presetsFor(ranger).some(p => p.key === "rangerCompanion") && !C.presetsFor(ranger).some(p => p.key === "witchFamiliar"));
-st = C.companionStats("rangerCompanion", ranger, { hd: "2d8" });
-assert.equal(st["system.hd"], "3d8"); assert.equal(st["system.attributes.hp.max"], 13);
-assert.equal(C.companionStats("rangerCompanion", ranger, { hd: "—" })["system.hd"], "3d8", "a d8 when the stat block gives no Hit Die");
+// HB v0.10.76 on: the companion keeps its own block (an animal of Level half the Ranger's, rounded up; ½ at 1st and 2nd).
+assert.deepEqual(C.companionStats("rangerCompanion", ranger, { hd: "2d8" }), {});
+assert.deepEqual([1, 2, 3, 5, 6, 20].map(C.companionLevelCap), [0.5, 0.5, 2, 3, 3, 10]);
 assert.equal(C.averageHp("2d8"), 9); assert.equal(C.averageHp("10d12+50"), 115); assert.equal(C.maxHp("3d8+2"), 26); assert.equal(C.maxHp("—"), 0);
 const art = makeActor(CharacterData, "character", {}, [cls("Artificer", 8), ab("Construct Companion")]);
 st = C.companionStats("construct", art);

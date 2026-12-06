@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-cloak-dagger.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Once per round, when your Exploit hits a creature within <strong>5ft</strong> of you, you may take one unsecured item from it (a pouch, potion, scroll or wand) instead of the Exploit's damage die: make a Pick Pocket check against your Pick Pocket DC for it (10 + half its Level), and on a success the item is yours.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Once per round, when your Exploit hits a creature within <strong>5ft</strong> of you, you can take one unsecured item from it (a pouch, potion, scroll or wand) instead of the Exploit's damage die: make a Pick Pocket check against your Pick Pocket DC for it (10 + half its Level), and on a success the item is yours.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

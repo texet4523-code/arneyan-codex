@@ -180,7 +180,7 @@
    {
     "name": "Perfect Loose",
     "kind": "note",
-    "text": "Declared before rolling, your next shot deals maximum damage: the weapon's own dice only, not a special arrow's extra dice. From 20th level it also gains Bent Path's improved effect if used, and covers every arrow of a Twin Nock.",
+    "text": "Once per day, declare it before you roll a bow attack. If it hits, the weapon's own damage dice deal their maximum (a special arrow's extra dice are rolled as normal); with a Twin Nock, one arrow of the volley. From 15th level it also applies Bent Path's 10th-level effect, and covers every arrow of a Twin Nock.",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -1162,7 +1162,7 @@
     "name": "Hide",
     "kind": "check",
     "ability": "dex",
-    "text": "Conceal yourself; you count as Hidden while lightly obscured even on 12 to 14. Your pace sets the roll: half speed or less, Advantage; normal speed, a normal roll; running or charging, Disadvantage. You may Hide and Move Silently at once, at your pace, with no extra penalty.",
+    "text": "Conceal yourself; you count as Hidden while lightly obscured even on 12 to 14. Your pace sets the roll: half speed or less, Advantage; normal speed, a normal roll; running or charging, Disadvantage. You can Hide and Move Silently at once, at your pace, with no extra penalty.",
     "minLevel": 0,
     "cost": 0,
     "per": "",
@@ -1217,7 +1217,7 @@
    {
     "name": "Evasive Manoeuvre",
     "kind": "note",
-    "text": "The first melee attack against you each round has Disadvantage (the first two from 20th). Not while you are surprised. Switch on the Evasive Manoeuvre toggle.",
+    "text": "The first melee attack against you each round has Disadvantage (the first two from 15th). Not while you are surprised. Switch on the Evasive Manoeuvre toggle.",
     "minLevel": 0,
     "cost": 0,
     "per": "round",
@@ -1333,7 +1333,7 @@
    {
     "name": "Overchannel",
     "kind": "burn",
-    "text": "Cast a spell with no slot of its level left: burn points from your Strength, Dexterity or Constitution equal to the spell's level, split between them as you like. After the spell you take 1d6 damage per spell level; temporary HP absorb it first, but Resistance and other reductions don't apply. You may add a Metamagic option, paid for as usual.",
+    "text": "Cast a spell with no slot of its level left: burn points from your Strength, Dexterity or Constitution equal to the spell's level, split between them as you like. After the spell you take 1d6 damage per spell level; temporary HP absorb it first, but Resistance and other reductions don't apply. You can add a Metamagic option, paid for as usual.",
     "minLevel": 0,
     "cost": 0,
     "per": "",
@@ -1446,7 +1446,7 @@
     "text": "Once per encounter, when you attack with Dazzling Combo: one more melee weapon attack as part of the same action, with Disadvantage."
    },
    {
-    "name": "Flèche (once a round)",
+    "name": "Flèche (once per round)",
     "kind": "attacks",
     "count": "1",
     "weapons": "melee",
@@ -1516,7 +1516,7 @@
    {
     "name": "Bound Servant",
     "kind": "note",
-    "text": "Once a day (twice from 10th; one more for the Pact of the Chain), a combat summons of your highest tier costs no slot.",
+    "text": "Once per day (twice from 10th; one more for the Pact of the Chain), a combat summons of your highest tier costs no slot.",
     "minLevel": 3,
     "cost": 0,
     "per": "",
@@ -1583,7 +1583,7 @@
     "name": "Hex: Attacks",
     "kind": "save",
     "save": "will",
-    "text": "A creature within {1:30ft, 10:60ft} (or within 30ft of your familiar from 10th) saves or has Disadvantage on attack rolls for the encounter, repeating the save each turn. {1:, 2:When a hexed creature drops to 0 HP, you may at once pass the Hex to another you can see within its range (no action; Passing Hex).} {1:, 5:Twin Hex: you may name a second creature in range; each saves on its own., 15:Twin Hex: you may name a second and a third creature in range; each saves on its own.} {1:, 15:A creature makes its first save against your Hex with Disadvantage.}",
+    "text": "A creature within {1:30ft, 10:60ft} (or within 30ft of your familiar from 10th) saves or has Disadvantage on attack rolls for the encounter, repeating the save each turn. {1:, 2:When a hexed creature drops to 0 HP, you can at once pass the Hex to another you can see within its range (no action; Passing Hex).} {1:, 5:Twin Hex: you can name a second creature in range; each saves on its own., 15:Twin Hex: you can name a second and a third creature in range; each saves on its own.} {1:, 15:A creature makes its first save against your Hex with Disadvantage.}",
     "minLevel": 0,
     "cost": 0,
     "per": "",
@@ -1594,7 +1594,7 @@
     "name": "Hex: Saves",
     "kind": "save",
     "save": "will",
-    "text": "A creature within {1:30ft, 10:60ft} (or within 30ft of your familiar from 10th) saves or has Disadvantage on saving throws of one kind (Fortitude or Reflex or Will: your choice) for the encounter, repeating the save each turn. {1:, 2:When a hexed creature drops to 0 HP, you may at once pass the Hex to another you can see within its range (no action; Passing Hex).} {1:, 5:Twin Hex: you may name a second creature in range; each saves on its own., 15:Twin Hex: you may name a second and a third creature in range; each saves on its own.} {1:, 15:A creature makes its first save against your Hex with Disadvantage.}",
+    "text": "A creature within {1:30ft, 10:60ft} (or within 30ft of your familiar from 10th) saves or has Disadvantage on saving throws of one kind (Fortitude or Reflex or Will: your choice) for the encounter, repeating the save each turn. {1:, 2:When a hexed creature drops to 0 HP, you can at once pass the Hex to another you can see within its range (no action; Passing Hex).} {1:, 5:Twin Hex: you can name a second creature in range; each saves on its own., 15:Twin Hex: you can name a second and a third creature in range; each saves on its own.} {1:, 15:A creature makes its first save against your Hex with Disadvantage.}",
     "minLevel": 0,
     "cost": 0,
     "per": "",
@@ -1605,7 +1605,7 @@
     "name": "Hex: Checks",
     "kind": "save",
     "save": "will",
-    "text": "A creature within {1:30ft, 10:60ft} (or within 30ft of your familiar from 10th) saves or has Disadvantage on attribute checks for the encounter, repeating the save each turn. {1:, 2:When a hexed creature drops to 0 HP, you may at once pass the Hex to another you can see within its range (no action; Passing Hex).} {1:, 5:Twin Hex: you may name a second creature in range; each saves on its own., 15:Twin Hex: you may name a second and a third creature in range; each saves on its own.} {1:, 15:A creature makes its first save against your Hex with Disadvantage.}",
+    "text": "A creature within {1:30ft, 10:60ft} (or within 30ft of your familiar from 10th) saves or has Disadvantage on attribute checks for the encounter, repeating the save each turn. {1:, 2:When a hexed creature drops to 0 HP, you can at once pass the Hex to another you can see within its range (no action; Passing Hex).} {1:, 5:Twin Hex: you can name a second creature in range; each saves on its own., 15:Twin Hex: you can name a second and a third creature in range; each saves on its own.} {1:, 15:A creature makes its first save against your Hex with Disadvantage.}",
     "minLevel": 0,
     "cost": 0,
     "per": "",
@@ -1755,7 +1755,7 @@
     "count": "2",
     "disadvantage": "extra",
     "cost": 0,
-    "text": "One additional attack with your bonded weapon type, with Disadvantage that no Advantage cancels. Spellstrike may be delivered through either attack, but still rides only one attack a round."
+    "text": "One additional attack with your bonded weapon type, with Disadvantage that no Advantage cancels. You can deliver your Spellstrike through either attack, still only one per round."
    }
   ],
   "confidence": "high",
@@ -1979,8 +1979,8 @@
    {
     "name": "Healing",
     "kind": "heal",
-    "formula": "2d8 + @wis.mod",
-    "text": "Heal a creature."
+    "formula": "{1:2, 5:3, 11:4, 17:5}d8 + @wis.mod",
+    "text": "Heal a creature for 2d8 + your Wisdom modifier (one more die at 5th, 11th and 17th level)."
    }
   ],
   "confidence": "high",
@@ -1991,9 +1991,9 @@
    {
     "name": "Cold strike",
     "kind": "damage",
-    "formula": "1d6",
+    "formula": "{1:1, 5:2, 11:3, 17:4}d6",
     "damageType": "cold",
-    "text": "On a weapon attack: +1d6 cold, and the target's speed is halved."
+    "text": "On a weapon attack: +1d6 cold (one more die at 5th, 11th and 17th level), and the target's speed is halved for 1 round."
    }
   ],
   "confidence": "high",
@@ -2002,12 +2002,12 @@
  "Granted Power (Auril)|Deity: Auril (Paladin)": {
   "activities": [
    {
-    "name": "Smite: cold (1d6)",
+    "name": "Smite: cold",
     "kind": "damage",
-    "formula": "1d6",
+    "formula": "{1:1, 9:2}d6",
     "damageType": "cold",
     "cost": 0,
-    "text": "With your Smite: +1d6 cold, and the target's movement speed is halved for 1 round."
+    "text": "With your Smite: +1d6 cold (+2d6 from 9th level), and the target's movement speed is halved for 1 round."
    }
   ],
   "confidence": "high",
@@ -2024,11 +2024,11 @@
     "text": "With your Smite: +1d6 fire."
    },
    {
-    "name": "Cone of fire (2d6)",
+    "name": "Cone of fire",
     "kind": "damage",
-    "formula": "2d6",
+    "formula": "{1:2, 5:3, 11:4, 17:5}d6",
     "damageType": "fire",
-    "text": "Once a day: a 15ft cone of fire, Reflex save for half."
+    "text": "Once per day: a 15ft cone of fire, Reflex save for half (one more die at 5th, 11th and 17th level)."
    }
   ],
   "confidence": "high",
@@ -2037,11 +2037,11 @@
  "Granted Power (Bahamut)|Deity: Bahamut (Paladin)": {
   "activities": [
    {
-    "name": "Smite: your type (1d6)",
+    "name": "Smite: your type",
     "kind": "damage",
-    "formula": "1d6",
+    "formula": "{1:1, 9:2}d6",
     "cost": 0,
-    "text": "With your Smite: +1d6 of the type you chose at 1st level (acid, cold, fire or lightning)."
+    "text": "With your Smite: +1d6 of the type you chose at 1st level (acid, cold, fire or lightning); +2d6 from 9th level."
    }
   ],
   "confidence": "high",
@@ -2050,11 +2050,11 @@
  "Granted Power (Tiamat)|Deity: Tiamat (Paladin)": {
   "activities": [
    {
-    "name": "Smite: your type (1d6)",
+    "name": "Smite: your type",
     "kind": "damage",
-    "formula": "1d6",
+    "formula": "{1:1, 9:2}d6",
     "cost": 0,
-    "text": "With your Smite: +1d6 of the type you chose at 1st level (acid, cold, fire, lightning or poison)."
+    "text": "With your Smite: +1d6 of the type you chose at 1st level (acid, cold, fire, lightning or poison); +2d6 from 9th level."
    }
   ],
   "confidence": "high",
@@ -2089,10 +2089,10 @@
  "Granted Power (Gruumsh)|Deity: Gruumsh (Cleric)": {
   "activities": [
    {
-    "name": "Extra damage (1d8)",
+    "name": "Extra damage",
     "kind": "damage",
-    "formula": "1d8",
-    "text": "When you hit: +1d8 damage, and the target saves (below)."
+    "formula": "{1:1, 5:2, 11:3, 17:4}d8",
+    "text": "When you hit: +1d8 damage (one more die at 5th, 11th and 17th level), and the target saves (below)."
    },
    {
     "name": "Frighten",
@@ -2636,7 +2636,7 @@
    {
     "name": "Exhort Greatness",
     "kind": "note",
-    "text": "Costs 2 uses. {1:One creature, 11:2 creatures, 15:3 creatures, 19:4 creatures} (you may choose yourself) who can hear you and stay within 30ft may reroll one attack roll or save each round for the encounter, keeping the new roll, and gain temporary HP equal to twice their Level once per encounter (inspiring again renews only the reroll).",
+    "text": "Costs 2 uses. {1:One creature, 11:2 creatures, 15:3 creatures, 19:4 creatures} (you can choose yourself) who can hear you and stay within 30ft may reroll one attack roll or save each round for the encounter, keeping the new roll, and gain temporary HP equal to twice their Level once per encounter (inspiring again renews only the reroll).",
     "minLevel": 5,
     "cost": 2,
     "per": "",
@@ -2660,7 +2660,7 @@
     "name": "Sway Crowd",
     "kind": "save",
     "save": "will",
-    "text": "Costs 2 uses, out of combat: Fascinate everyone who can hear you, whatever language they speak, up to {1:20, 16:40, 19:80, 20:160} Levels of creatures, lowest Level first. A creature that is attacked or sees an ally attacked saves again at once. {1:, 20:You may give the Fascinated crowd one Mass Suggestion that lasts a week (Will save to resist).}",
+    "text": "Costs 2 uses, out of combat: Fascinate everyone who can hear you, whatever language they speak, up to {1:20, 16:40, 19:80, 20:160} Levels of creatures, lowest Level first. A creature that is attacked or sees an ally attacked saves again at once. {1:, 20:You can give the Fascinated crowd one Mass Suggestion that lasts a week (Will save to resist).}",
     "minLevel": 13,
     "cost": 2,
     "per": "",
@@ -2772,15 +2772,14 @@
     "kind": "save",
     "save": "will",
     "cost": 1,
-    "text": "Once a day: force a bargain to be honoured. A Will save negates."
+    "text": "Once per day: force a bargain to be honoured. A Will save negates."
    },
    {
-    "name": "Offer terms",
-    "kind": "save",
-    "save": "will",
+    "name": "Bound by your terms",
+    "kind": "note",
     "cost": 0,
     "per": "round",
-    "text": "On your first hit each round: the creature makes a Will save or cannot attack you until your next turn."
+    "text": "Once per round, a creature that fails a save against your spell is bound by your terms: it cannot attack you until your next turn."
    }
   ],
   "confidence": "high",
@@ -2793,7 +2792,7 @@
     "kind": "save",
     "save": "will",
     "cost": 1,
-    "text": "Once a day: force a bargain to be honoured. A Will save negates."
+    "text": "Once per day: force a bargain to be honoured. A Will save negates."
    },
    {
     "name": "Smite rider",
@@ -2812,7 +2811,7 @@
     "name": "Repair",
     "kind": "note",
     "cost": 1,
-    "text": "Once a day: repair a broken weapon or armour to full functionality instantly."
+    "text": "Once per day: repair a broken weapon or armour to full functionality instantly."
    },
    {
     "name": "Temper weapon",
@@ -2820,7 +2819,7 @@
     "cost": 0,
     "per": "round",
     "effect": "Tempered Weapon",
-    "text": "Once per round, as part of your action, by touch: the ally's next hit before your next turn deals +1d6 fire damage."
+    "text": "Once per round, when you cast a spell, you can also temper an ally's weapon by touch: its next hit before your next turn deals +1d6 fire damage."
    },
    {
     "name": "Temper armour",
@@ -2828,7 +2827,7 @@
     "cost": 0,
     "per": "round",
     "effect": "Tempered Armour",
-    "text": "Once per round, as part of your action, by touch: the next attack against the ally has Disadvantage."
+    "text": "Once per round, when you cast a spell, you can also temper an ally's armour by touch: the next attack against it before your next turn has Disadvantage."
    }
   ],
   "confidence": "high",
@@ -2840,7 +2839,7 @@
     "name": "Repair",
     "kind": "note",
     "cost": 1,
-    "text": "Once a day: repair a broken weapon or armour to full functionality instantly."
+    "text": "Once per day: repair a broken weapon or armour to full functionality instantly."
    }
   ],
   "confidence": "high",
@@ -2852,16 +2851,15 @@
     "name": "Dream walk",
     "kind": "note",
     "cost": 1,
-    "text": "Once a day: enter a willing creature's dream during a long rest and communicate freely within it."
+    "text": "Once per day: enter a willing creature's dream during a long rest and communicate freely within it."
    },
    {
-    "name": "Morningstar hit",
-    "kind": "save",
-    "save": "will",
+    "name": "Moonlit veil",
+    "kind": "note",
     "cost": 0,
     "per": "round",
     "effect": "Moonlit Veil",
-    "text": "On your first hit each round with your morningstar: the creature makes a Will save or cannot act out of turn until the end of its next turn."
+    "text": "Once per round, a creature that fails a save against your spell also cannot act out of turn until the end of its next turn."
    }
   ],
   "confidence": "high",
@@ -2873,7 +2871,7 @@
     "name": "Dream walk",
     "kind": "note",
     "cost": 1,
-    "text": "Once a day: enter a willing creature's dream during a long rest and communicate freely within it."
+    "text": "Once per day: enter a willing creature's dream during a long rest and communicate freely within it."
    },
    {
     "name": "Smite rider",
@@ -2893,16 +2891,15 @@
     "name": "Speak with plants and animals",
     "kind": "note",
     "cost": 1,
-    "text": "Once a day: speak with plants and animals for 10 minutes."
+    "text": "Once per day: speak with plants and animals for 10 minutes."
    },
    {
-    "name": "Maul hit",
-    "kind": "save",
-    "save": "ref",
+    "name": "Wild balance",
+    "kind": "note",
     "cost": 0,
     "per": "round",
     "effect": "Silvanus: Slowed",
-    "text": "On your first hit each round with your maul: the creature makes a Reflex save or its speed is halved until its next turn."
+    "text": "Once per round, a creature that fails a save against your spell also has its speed halved until its next turn."
    }
   ],
   "confidence": "high",
@@ -2914,7 +2911,7 @@
     "name": "Speak with plants and animals",
     "kind": "note",
     "cost": 1,
-    "text": "Once a day: speak with plants and animals for 10 minutes."
+    "text": "Once per day: speak with plants and animals for 10 minutes."
    },
    {
     "name": "Smite rider",
@@ -3643,11 +3640,10 @@
   "activities": [
    {
     "name": "Grit recovery",
-    "kind": "heal",
-    "formula": "1:1d6, 9:2d6",
+    "kind": "note",
     "cost": 0,
     "target": "self",
-    "text": "When Grit activates: recover HP instead of standing at 1 HP."
+    "text": "When Grit activates, you are at 1d6 HP instead of 1 HP (2d6 from 9th level). The HP is rolled for you when Grit keeps you up."
    }
   ],
   "confidence": "high",
@@ -4083,7 +4079,7 @@
    {
     "name": "Wild Surge",
     "kind": "note",
-    "text": "Give a spell a Metamagic option's enhanced effect at no cost in points. The GM then rolls d20 in secret (the Corruption roll below): 1 a Major Corruption, 2 to 5 a Minor Corruption, 6 or more nothing. Once a day, twice from 5th level, four times from 15th.",
+    "text": "Give a spell a Metamagic option's enhanced effect at no cost in points. The GM then rolls d20 in secret (the Corruption roll below): 1 a Major Corruption, 2 to 5 a Minor Corruption, 6 or more nothing. Once per day, twice from 5th level, four times from 15th.",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -4272,7 +4268,7 @@
    {
     "name": "Shadow Step",
     "kind": "note",
-    "text": "Fey (1st, 1 Favour). Step into a shadow within 10ft and out of another within 60ft. You may take one willing creature beside you along.",
+    "text": "Fey (1st, 1 Favour). Step into a shadow within 10ft and out of another within 60ft. You can take one willing creature beside you along.",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -4549,14 +4545,14 @@
     "kind": "note",
     "cost": 0,
     "per": "day",
-    "text": "Cast the first of your two Cross-Trained 1st-level spells without expending a slot (once a day; with your slots as normal any time)."
+    "text": "Cast the first of your two Cross-Trained 1st-level spells without expending a slot (once per day; with your slots as normal any time)."
    },
    {
     "name": "Second spell, free cast",
     "kind": "note",
     "cost": 0,
     "per": "day",
-    "text": "Cast the second of your two Cross-Trained 1st-level spells without expending a slot (once a day; with your slots as normal any time)."
+    "text": "Cast the second of your two Cross-Trained 1st-level spells without expending a slot (once per day; with your slots as normal any time)."
    }
   ],
   "confidence": "high",
@@ -4599,7 +4595,7 @@
     "save": "will",
     "formula": "10 + max(1, floor(@cl / 2)) + @abilities.cha.mod",
     "effect": "Bravado: Taunt, Bravado: Rattle",
-    "text": "Once per round, when you hit a creature with a melee weapon attack: it makes a Will save against your Class Save DC, using Charisma. On a failure, choose Taunt (it takes a rash act, as the Taunt manoeuvre, with no contest; Taunt's once-per-fight limit doesn't apply) or Rattle (it is Shaken until the end of its next turn). Bravado is a rider: a hit carries only one rider."
+    "text": "Once per round, when you hit a creature with a melee weapon attack: it makes a Will save against your Class Save DC, using Charisma. On a failure, choose Taunt (it takes a rash act, as the Taunt manoeuvre, with no contest; Taunt's once-per-encounter limit doesn't apply) or Rattle (it is Shaken until the end of its next turn). Bravado is a rider: a hit carries only one rider."
    }
   ],
   "confidence": "high",
@@ -4825,7 +4821,7 @@
     "kind": "note",
     "cost": 1,
     "target": "self",
-    "text": "Once a day: step into a living tree and out of any tree you have touched before, however far, on the same plane. You may bring one willing creature."
+    "text": "Once per day: step into a living tree and out of any tree you have touched before, however far, on the same plane. You can bring one willing creature."
    }
   ],
   "uses": {
@@ -4842,7 +4838,7 @@
     "kind": "note",
     "cost": 1,
     "target": "self",
-    "text": "Once a day: calm or stir the weather within a mile of you for an hour. The weather you stir is never a storm for Call Lightning unless one was already near. (You know the weather a week ahead.)"
+    "text": "Once per day: calm or stir the weather within a mile of you for an hour. The weather you stir is never a storm for Call Lightning unless one was already near. (You know the weather a week ahead.)"
    }
   ],
   "uses": {

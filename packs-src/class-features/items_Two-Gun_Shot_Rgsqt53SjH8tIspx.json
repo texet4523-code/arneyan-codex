@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-pistol-gun.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> When you use your action to attack, make one additional weapon attack as part of it, with <strong>Disadvantage</strong> (see Extra attacks in The Arneyan Codex).</li><li>A firearm still has to be loaded for each shot.</li><li>No <strong>Disadvantage</strong> when the extra shot is fired from a second loaded firearm, drawn as part of the attack, so no reload.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> When you use your action to attack, make one additional weapon attack as part of it.</li><li>It has <strong>Disadvantage</strong> (see Extra attacks in The Arneyan Codex) unless you fire it from a second loaded firearm, which you can draw as part of the attack.</li><li>Each firearm must be loaded for its shot.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

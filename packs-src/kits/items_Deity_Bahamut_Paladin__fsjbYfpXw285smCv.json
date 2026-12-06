@@ -25,13 +25,13 @@
     "save": "",
     "activities": [
      {
-      "name": "Smite: your type (1d6)",
+      "name": "Smite: your type",
       "kind": "damage",
-      "formula": "1d6",
+      "formula": "{1:1, 9:2}d6",
       "damageType": "",
       "ability": "",
       "save": "",
-      "text": "With your Smite: +1d6 of the type you chose at 1st level (acid, cold, fire or lightning).",
+      "text": "With your Smite: +1d6 of the type you chose at 1st level (acid, cold, fire or lightning); +2d6 from 9th level.",
       "minLevel": 0,
       "maxLevel": 0,
       "cost": 0,

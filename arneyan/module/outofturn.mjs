@@ -33,7 +33,7 @@ export const PROMPTS = [
   { item: "Perfect Parry", label: "Perfect Parry", card: true, on: "hit", who: "self", melee: true, text: "Perfect Parry: if your Parry roll is a natural 16 or higher, it succeeds whatever the attack roll was, and you also Riposte, at no cost." },
   { item: "The Last Word", on: "hit", who: "self", text: "The Last Word (once per encounter): this hit misses instead, no roll and no Flourish Manoeuvre. A melee attack: Riposte it if you have a Flourish Manoeuvre left this round (a critical hit if it hits)." },
   // Zindel of Mournas's Granted Power (once a day): take an ally's hit (a Paladin's reduced by its Charisma modifier).
-  { item: "Granted Power (Zindel of Mournas)", on: "hit", who: "ally", range: 30, text: "Once a day: you take this hit's damage instead (a Paladin takes it reduced by its Charisma modifier)." },
+  { item: "Granted Power (Zindel of Mournas)", on: "hit", who: "ally", range: 30, text: "Once per day: you take this hit's damage instead (a Paladin takes it reduced by its Charisma modifier)." },
   { item: "Glamour", act: "Misdirect", on: "hit", who: "self", need: "glamour", text: "Misdirect (1 Glamour): it makes a Will save; on a failure the hit lands on a double and misses." },
   { item: "Glamour", act: "Misdirect", on: "hit", who: "ally", range: 30, level: ["Illusionist", 5], need: "glamour", text: "Misdirect (1 Glamour, an ally within 30ft): it makes a Will save; on a failure the hit lands on a double and misses." },
   { item: "Deflect (Dexterity)", act: "Deflect", on: "hit", who: "self", need: "deflect", text: "Deflect: a Dexterity check against the attack roll; on a success it does no damage." },
@@ -58,10 +58,10 @@ export const PROMPTS = [
   { item: "Run Them Down", on: "leave", who: "self", need: "raging", text: "Move up to half your speed after it; if you end beside it, attack it once." },
   { item: "Hold Ground", on: "endNear", who: "self", text: "Move 5ft without provoking. If you end that move next to an ally, its first attack before your next turn has Disadvantage." },
   { item: "Hold the Line", on: "moveNear", who: "self", text: "It makes a Reflex save against your Class Save DC or its movement ends." },
-  { item: "Brace and Fire", on: "charge", who: "self", text: "If it charged you: one ranged attack against it before it reaches you (Dead Eye applies)." },
+  { item: "Brace and Fire", on: "charge", who: "self", text: "If it charged you: one ranged attack against it before it reaches you (Dead Eye applies). If it hits, it makes a Fortitude save against your Class Save DC or its charge stops." },
   // Ancestry traits (Character Creation).
-  { item: "Stonebraced", on: "hit", who: "self", need: "crit", text: "Stonebraced (once a day): treat this critical hit as a normal hit." },
-  { item: "Mountain Endurance", on: "hurt", who: "self", reduce: "1d12 + @con.mod", text: "Mountain Endurance (once a day, when hit): reduce the damage by 1d12 + your Constitution modifier (never more than the hit did)." }
+  { item: "Stonebraced", on: "hit", who: "self", need: "crit", text: "Stonebraced (once per day): treat this critical hit as a normal hit." },
+  { item: "Mountain Endurance", on: "hurt", who: "self", reduce: "1d12 + @con.mod", text: "Mountain Endurance (once per day, when hit): reduce the damage by 1d12 + your Constitution modifier (never more than the hit did)." }
 ];
 
 /* -------------------------------------------- */

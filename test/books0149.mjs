@@ -74,5 +74,5 @@ assert.ok(cf.find(i => i.name === "Sneak Attack" && i.system.className === "Assa
 // QoL Batch D: the die is a button under the hit (riders.mjs), so the feature carries no reminder rule any more.
 assert.ok(/one extra Sneak Attack die/.test(cf.find(i => i.name === "Finishing Blow").system.description));
 assert.ok(!cf.some(i => i.name === "Open Vein"), "HB v0.10.86: Open Vein (24th) is gone");
-assert.ok(/You may study before a fight/.test(cf.find(i => i.name === "Study").system.description));
+assert.ok(/you can study a creature before a fight/.test(cf.find(i => i.name === "Study").system.description));
 console.log("books0149: ok");

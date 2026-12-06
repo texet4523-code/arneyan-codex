@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-sparkling-sabre.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Once per round, when you hit a creature with a melee weapon attack, you can make it attempt a <strong>Will save</strong> against your Class Save DC, using Charisma as the key attribute for this feature. On a failure, choose one:<ul><li><strong>Taunt:</strong> it takes a rash act, as the Taunt manoeuvre (Combat Manoeuvres in The Arneyan Codex), with no contest. Taunt's once-per-fight limit doesn't apply to your Bravado.</li><li><strong>Rattle:</strong> it is Shaken until the end of its next turn.</li></ul></li><li>Bravado is a rider. A rider is an extra effect a feature adds to a hit, and a hit carries only one (see Riders in The Arneyan Codex): Disarming Strike, Master Duelist and Bravado are all riders.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Once per round, when you hit a creature with a melee weapon attack, you can make it attempt a <strong>Will save</strong> against your Class Save DC, using Charisma as the key attribute for this feature. On a failure, choose one:<ul><li><strong>Taunt:</strong> it takes a rash act, as the Taunt manoeuvre (see Combat Manoeuvres in The Arneyan Codex), with no contest. Taunt's once-per-encounter limit doesn't apply to your Bravado.</li><li><strong>Rattle:</strong> it is Shaken until the end of its next turn.</li></ul></li><li>Bravado is a rider. A rider is an extra effect a feature adds to a hit, and a hit carries only one (see Riders in The Arneyan Codex): Disarming Strike, Master Duelist and Bravado are all riders.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -30,7 +30,7 @@
     "damageType": "",
     "ability": "",
     "save": "will",
-    "text": "Once per round, when you hit a creature with a melee weapon attack: it makes a Will save against your Class Save DC, using Charisma. On a failure, choose Taunt (it takes a rash act, as the Taunt manoeuvre, with no contest; Taunt's once-per-fight limit doesn't apply) or Rattle (it is Shaken until the end of its next turn). Bravado is a rider: a hit carries only one rider.",
+    "text": "Once per round, when you hit a creature with a melee weapon attack: it makes a Will save against your Class Save DC, using Charisma. On a failure, choose Taunt (it takes a rash act, as the Taunt manoeuvre, with no contest; Taunt's once-per-encounter limit doesn't apply) or Rattle (it is Shaken until the end of its next turn). Bravado is a rider: a hit carries only one rider.",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 0,

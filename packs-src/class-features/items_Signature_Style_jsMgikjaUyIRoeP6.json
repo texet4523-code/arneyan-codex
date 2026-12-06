@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-hood.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Choose one weapon, one poison or one of your Sneak Attack triggers, used throughout your career.</li><li>Once per encounter, when executing a Death Attack using this signature style, the target makes its <strong>Fortitude save</strong> with <strong>Disadvantage</strong>.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Choose one weapon, one poison or one of your Sneak Attack triggers, used throughout your career.</li><li>Once per encounter, when you make a Death Attack in your signature style, the target makes its <strong>Fortitude save</strong> with <strong>Disadvantage</strong>.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

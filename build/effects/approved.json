@@ -1889,7 +1889,7 @@
     "value": "Battle Space: {15:a Flank Attack also pushes the target 5ft and deals an extra weapon damage die}."
    }
   ],
-  "summary": "Flank Attack reminder (you flank whenever an ally is also in melee with the target); from 15th +1 AC unless two-handed, and a Flank Attack pushes 5ft and deals +1 damage die. HB v0.10.86 (class rebuild, level cap 20): steps moved.",
+  "summary": "Flank Attack reminder (you flank whenever an ally is also in melee with the target); from 15th +1 AC unless two-handed, and a Flank Attack pushes 5ft and deals an extra weapon damage die. HB v0.10.86 (class rebuild, level cap 20): steps moved.",
   "manual": "The push and the extra die.",
   "confidence": "medium"
  },
@@ -2573,7 +2573,7 @@
   "rules": [
    {
     "key": "note.attack",
-    "value": "Duel's Rhythm: while exactly one enemy is within your reach, after you attack it you may move up to 10ft without using your speed; this movement doesn't provoke Attacks of Opportunity from it."
+    "value": "Duel's Rhythm: while exactly one enemy is within your reach, after you attack it you can move up to 10ft without using your speed; this movement doesn't provoke Attacks of Opportunity from it."
    },
    {
     "key": "adv.save",
@@ -4357,7 +4357,7 @@
   "rules": [
    {
     "key": "note.attack",
-    "value": "Close Quarters: no Disadvantage on ranged attacks from an enemy within 5ft of you; {1:, 9:a creature within 10ft you hit with a firearm makes a Reflex save against your Class Save DC or is pushed 5ft.}"
+    "value": "Close Quarters: no Disadvantage on ranged attacks for an enemy within 5ft of you; {1:, 9:a creature within 10ft you hit with a firearm makes a Reflex save against your Class Save DC or is pushed 5ft.}"
    }
   ],
   "summary": "Reminder on attack cards. Updated for HB v0.10.72 (R-B94).",
@@ -9831,7 +9831,7 @@
     },
     {
      "name": "Ward of the Patron",
-     "text": "Once a day, when you drop to 0 HP, you drop to 1 instead, and your patron names a debt. (Patron, from 9th level)",
+     "text": "Once per day, when you drop to 0 HP, you drop to 1 instead, and your patron names a debt. (Patron, from 9th level)",
      "rules": []
     },
     {
@@ -10355,7 +10355,7 @@
   "rules": [
    {
     "key": "note.spell",
-    "value": "Once per day you may apply two Metamagic options to one spell. While you hold your Bloodline Seat, your first Wild Surge each day carries no Corruption risk."
+    "value": "Once per day you can apply two Metamagic options to one spell. While you hold your Bloodline Seat, your first Wild Surge each day carries no Corruption risk."
    }
   ],
   "summary": "A reminder on spell cards. Updated for books v0.10.58 (R-B59 to R-B64).",
@@ -10557,12 +10557,12 @@
    "options": [
     {
      "name": "Fire Arrow",
-     "text": "+1d6 fire damage on a hit (2d6 from 9th, 3d6 from 17th); can ignite flammable material.",
+     "text": "+1d6 fire damage on a hit (+2d6 from 9th level, +3d6 from 15th); can ignite flammable material.",
      "rules": []
     },
     {
      "name": "Whistling Arrow",
-     "text": "No damage; heard up to 500ft; a creature unfamiliar with it makes a Will save or is Shaken for 1 round.",
+     "text": "No damage; audible up to 500ft and usable as a signal; a creature unfamiliar with the sound makes a Will save against your Class Save DC or is Shaken for 1 round.",
      "rules": []
     },
     {
@@ -10572,7 +10572,7 @@
     },
     {
      "name": "Broadhead Arrow",
-     "text": "Reduces the armour bonus to the target's AC by 2.",
+     "text": "Has the Armour Piercing trait, no other bonus.",
      "rules": []
     },
     {
@@ -10582,17 +10582,17 @@
     },
     {
      "name": "Net Arrow",
-     "text": "9th tier (2 of the pool): on a hit, a Large or smaller target makes a Reflex save or is Restrained until it spends an action to break free.",
+     "text": "9th tier (2 of the pool): on a hit, a Large or smaller target makes a Reflex save against your Class Save DC or is Restrained until it spends an action to break free.",
      "rules": []
     },
     {
      "name": "Exploding Arrow",
-     "text": "13th tier (3 of the pool): bursts on a hit or at a point; each creature within 10ft makes a Reflex save, 4d6 thunder, half on a success.",
+     "text": "15th tier (3 of the pool): bursts on a hit or at a point within range; each creature within 10ft makes a Reflex save against your Class Save DC, taking 4d6 thunder damage, or half on a success.",
      "rules": []
     },
     {
      "name": "Lightning Arrow",
-     "text": "13th tier (3 of the pool): on a hit, +6d6 lightning damage to the target.",
+     "text": "15th tier (3 of the pool): on a hit, +6d6 lightning damage to the target.",
      "rules": []
     }
    ]
@@ -11389,7 +11389,7 @@
     },
     {
      "name": "Shadow Step",
-     "text": "Path of the Fey, 1st level (1 Favour): Step into a shadow within 10ft and out of another within 60ft. You may take one willing creature beside you along.",
+     "text": "Path of the Fey, 1st level (1 Favour): Step into a shadow within 10ft and out of another within 60ft. You can take one willing creature beside you along.",
      "rules": []
     },
     {
@@ -11711,7 +11711,7 @@
   "rules": [
    {
     "key": "note.attack",
-    "value": "Twin Marks: you may keep two creatures marked at once; Marked Prey's Advantage and Hunter's Tricks apply to either. Your marked prey has Disadvantage on saves against your Hunter's Tricks and your traps."
+    "value": "Twin Marks: you can keep two creatures marked at once; Marked Prey's Advantage and Hunter's Tricks apply to either. Your marked prey has Disadvantage on saves against your Hunter's Tricks and your traps."
    }
   ],
   "summary": "Two marked creatures at once (Marked Prey on each); a reminder of the save Disadvantage on Hunter's Tricks and traps.",
@@ -12326,7 +12326,7 @@
     },
     {
      "name": "Underdark",
-     "text": "Darkvision 60ft (or 60ft more). Once per encounter, right after you cast a spell of 1st level or higher, you may Hide as part of the same action, even in plain sight, in dim light or darkness.",
+     "text": "Darkvision 60ft (or 60ft more). Once per encounter, right after you cast a spell of 1st level or higher, you can Hide as part of the same action, even in plain sight, in dim light or darkness.",
      "rules": [
       {
        "key": "sense",
@@ -12454,7 +12454,7 @@
   "rules": [
    {
     "key": "note.damage",
-    "value": "Killer's Step: if your Sneak Attack drops it to 0 HP (or when you Hide), you may move up to 15ft without provoking Attacks of Opportunity."
+    "value": "Killer's Step: if your Sneak Attack drops it to 0 HP (or when you Hide), you can move up to 15ft without provoking Attacks of Opportunity."
    }
   ],
   "summary": "The reminder on your damage cards. QoL Batch D.",
@@ -12603,7 +12603,7 @@
   "rules": [
    {
     "key": "note.attack",
-    "value": "Hit and Run: on this turn your speed is {1:10ft, 15:20ft} more, and once this round you may move through one enemy's space without provoking."
+    "value": "Hit and Run: on this turn your speed is {1:10ft, 15:20ft} more, and once this round you can move through one enemy's space without provoking."
    }
   ],
   "summary": "The reminder on your attack cards. QoL Batch E.",

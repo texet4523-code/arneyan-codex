@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Cestus</p><p><strong>Granted power:</strong> Tenet: Ease the suffering of others, even at cost to yourself. <strong>Advantage</strong> on First Aid/Healing checks. Once/day: heal a creature for <strong>2d8</strong> + Wisdom modifier HP.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7453614\">Ilmater</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Favoured weapon:</strong> Cestus</p><p><strong>Granted power:</strong> Tenet: Ease the suffering of others, even at cost to yourself. <strong>Advantage</strong> on First Aid/Healing checks. Once per day: heal a creature for <strong>2d8</strong> + Wisdom modifier HP.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7453614\">Ilmater</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,22 +16,23 @@
    {
     "name": "Granted Power (Ilmater)",
     "level": 1,
-    "description": "<p>Tenet: Ease the suffering of others, even at cost to yourself. <strong>Advantage</strong> on First Aid/Healing checks. Once/day: heal a creature for <strong>2d8</strong> + Wisdom modifier HP.</p><p><strong>Favoured weapon:</strong> Cestus</p>",
+    "description": "<p>Tenet: Ease the suffering of others, even at cost to yourself. <strong>Advantage</strong> on First Aid/Healing checks. Once per day: heal a creature for <strong>2d8</strong> + Wisdom modifier HP.</p><p><strong>Favoured weapon:</strong> Cestus</p>",
     "uses": {
      "value": 1,
      "max": 1,
-     "per": "day"
+     "per": "day",
+     "formula": "1:1, 9:2"
     },
     "save": "",
     "activities": [
      {
       "name": "Healing",
       "kind": "heal",
-      "formula": "2d8 + @wis.mod",
+      "formula": "{1:2, 5:3, 11:4, 17:5}d8 + @wis.mod",
       "damageType": "",
       "ability": "",
       "save": "",
-      "text": "Heal a creature.",
+      "text": "Heal a creature for 2d8 + your Wisdom modifier (one more die at 5th, 11th and 17th level).",
       "minLevel": 0,
       "maxLevel": 0,
       "cost": 1,

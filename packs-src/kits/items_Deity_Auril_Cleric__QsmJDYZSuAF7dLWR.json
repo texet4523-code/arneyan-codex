@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Axe, Battle</p><p><strong>Granted power:</strong> Tenet: Warmth and pity are weaknesses. Resistance 5 to cold damage. Once/day: a weapon attack deals +<strong>1d6</strong> cold damage and halves the target's speed for <strong>1 round</strong>.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Neutral Evil, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7758470\">Auril</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Favoured weapon:</strong> Axe, Battle</p><p><strong>Granted power:</strong> Tenet: Warmth and pity are weaknesses. Resistance 5 to cold damage. Once per day: a weapon attack deals +<strong>1d6</strong> cold damage and halves the target's speed for <strong>1 round</strong>.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Neutral Evil, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7758470\">Auril</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,22 +16,23 @@
    {
     "name": "Granted Power (Auril)",
     "level": 1,
-    "description": "<p>Tenet: Warmth and pity are weaknesses. Resistance 5 to cold damage. Once/day: a weapon attack deals +<strong>1d6</strong> cold damage and halves the target's speed for <strong>1 round</strong>.</p><p><strong>Favoured weapon:</strong> Axe, Battle</p>",
+    "description": "<p>Tenet: Warmth and pity are weaknesses. Resistance 5 to cold damage. Once per day: a weapon attack deals +<strong>1d6</strong> cold damage and halves the target's speed for <strong>1 round</strong>.</p><p><strong>Favoured weapon:</strong> Axe, Battle</p>",
     "uses": {
      "value": 1,
      "max": 1,
-     "per": "day"
+     "per": "day",
+     "formula": "1:1, 9:2"
     },
     "save": "",
     "activities": [
      {
       "name": "Cold strike",
       "kind": "damage",
-      "formula": "1d6",
+      "formula": "{1:1, 5:2, 11:3, 17:4}d6",
       "damageType": "cold",
       "ability": "",
       "save": "",
-      "text": "On a weapon attack: +1d6 cold, and the target's speed is halved.",
+      "text": "On a weapon attack: +1d6 cold (one more die at 5th, 11th and 17th level), and the target's speed is halved for 1 round.",
       "minLevel": 0,
       "maxLevel": 0,
       "cost": 1,

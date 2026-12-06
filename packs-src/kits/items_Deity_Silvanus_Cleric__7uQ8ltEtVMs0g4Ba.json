@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Maul</p><p><strong>Granted power:</strong> Tenet: Keep the balance of the wild: predator and prey, growth and decay.</p><ul><li><strong>Advantage</strong> on Tracking checks.</li><li>Once/day: speak with plants and animals for <strong>10 minutes</strong>.</li><li>Once per round, a creature that fails a save against your spell also has its speed halved until its next turn.</li></ul><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Neutral Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7508925\">Silvanus</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Favoured weapon:</strong> Maul</p><p><strong>Granted power:</strong> Tenet: Keep the balance of the wild: predator and prey, growth and decay.</p><ul><li><strong>Advantage</strong> on Tracking checks.</li><li>Once per day: speak with plants and animals for <strong>10 minutes</strong>.</li><li>Once per round, a creature that fails a save against your spell also has its speed halved until its next turn.</li></ul><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Neutral Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7508925\">Silvanus</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,11 +16,12 @@
    {
     "name": "Granted Power (Silvanus)",
     "level": 1,
-    "description": "<p>Tenet: Keep the balance of the wild: predator and prey, growth and decay.</p><ul><li><strong>Advantage</strong> on Tracking checks.</li><li>Once/day: speak with plants and animals for <strong>10 minutes</strong>.</li><li>Once per round, a creature that fails a save against your spell also has its speed halved until its next turn.</li></ul><p><strong>Favoured weapon:</strong> Maul</p>",
+    "description": "<p>Tenet: Keep the balance of the wild: predator and prey, growth and decay.</p><ul><li><strong>Advantage</strong> on Tracking checks.</li><li>Once per day: speak with plants and animals for <strong>10 minutes</strong>.</li><li>Once per round, a creature that fails a save against your spell also has its speed halved until its next turn.</li></ul><p><strong>Favoured weapon:</strong> Maul</p>",
     "uses": {
      "value": 1,
      "max": 1,
-     "per": "day"
+     "per": "day",
+     "formula": "1:1, 9:2"
     },
     "save": "",
     "activities": [
@@ -31,7 +32,7 @@
       "damageType": "",
       "ability": "",
       "save": "",
-      "text": "Once a day: speak with plants and animals for 10 minutes.",
+      "text": "Once per day: speak with plants and animals for 10 minutes.",
       "minLevel": 0,
       "maxLevel": 0,
       "cost": 1,
@@ -52,13 +53,13 @@
       "spendAny": false
      },
      {
-      "name": "Maul hit",
-      "kind": "save",
+      "name": "Wild balance",
+      "kind": "note",
       "formula": "",
       "damageType": "",
       "ability": "",
-      "save": "ref",
-      "text": "On your first hit each round with your maul: the creature makes a Reflex save or its speed is halved until its next turn.",
+      "save": "",
+      "text": "Once per round, a creature that fails a save against your spell also has its speed halved until its next turn.",
       "minLevel": 0,
       "maxLevel": 0,
       "cost": 0,

@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-pistol-gun.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Once per day, declare before rolling.</li><li>If the shot hits, two of its damage dice explode once, whatever they rolled: roll each again and add it (the new die explodes as normal).</li><li>Bonus dice from Dead Aim and Steady Shot count as the shot's damage dice for this.</li><li><strong>More dice:</strong> three dice at 9th level.<ul><li>15th level: every damage die, and <strong>twice per day</strong>.</li></ul></li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Once per day, before you roll a firearm attack, you can declare Perfect Shot.</li><li>If it hits, two of its damage dice explode once, whatever they rolled: roll each again and add it (the new die explodes as normal).</li><li>Bonus dice from Dead Aim and Steady Shot count as the shot's damage dice for this.</li><li><strong>More dice:</strong> three dice at 9th level.<ul><li>15th level: every damage die, and <strong>twice per day</strong>.</li></ul></li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

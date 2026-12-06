@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-pistol-gun.svg",
  "system": {
-  "description": "<p>The trained marksmen of the Holfast city watch and the Opal harbour guard: crowd control, warning shots, precision at city ranges.</p><ul><li><strong>Reshapes:</strong> Called Shot.</li><li><strong>Precision Placement:</strong> from 1st level, <strong>once per round</strong>, when you hit a creature with a firearm attack, you can make that hit a Called Shot (Leg): you didn't need to declare it, and the roll had no <strong>Disadvantage</strong>. It is your one called shot for the round.<ul><li>9th level: a Called Shot (Arm) too.</li></ul></li><li><strong>Badge and Barrel:</strong> <strong>Advantage</strong> on checks to identify criminals from a description, find your way through a city's courts, and act as witness or enforcer of the law where you serve.</li></ul>",
+  "description": "<p>The trained marksmen of the Holfast city watch and the Opal harbour guard: crowd control, warning shots, precision at city ranges.</p><ul><li><strong>Reshapes:</strong> Called Shot.</li><li><strong>Precision Placement:</strong> from 1st level, <strong>once per round</strong>, when you hit a creature with a firearm attack, you can make that hit a Called Shot (Leg): you didn't need to declare it, and the roll had no <strong>Disadvantage</strong>. It is your one called shot for the round.<ul><li>9th level: you can make it a Called Shot (Arm) instead.</li></ul></li><li><strong>Badge and Barrel:</strong> <strong>Advantage</strong> on checks to identify criminals from a description, find your way through a city's courts, and act as witness or enforcer of the law where you serve.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -27,7 +27,7 @@
    {
     "name": "Precision Placement",
     "level": 1,
-    "description": "<p>From 1st level, <strong>once per round</strong>, when you hit a creature with a firearm attack, you can make that hit a Called Shot (Leg): you didn't need to declare it, and the roll had no <strong>Disadvantage</strong>. It is your one called shot for the round.</p><p>9th level: a Called Shot (Arm) too.</p>",
+    "description": "<p>From 1st level, <strong>once per round</strong>, when you hit a creature with a firearm attack, you can make that hit a Called Shot (Leg): you didn't need to declare it, and the roll had no <strong>Disadvantage</strong>. It is your one called shot for the round.</p><p>9th level: you can make it a Called Shot (Arm) instead.</p>",
     "uses": {
      "value": 0,
      "max": 0,

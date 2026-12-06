@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-hood.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> When you reduce a creature to <strong>0 HP</strong> or below with a Sneak Attack, or when you Hide, you may move up to <strong>15ft</strong> without provoking Attacks of Opportunity.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> When you reduce a creature to <strong>0 HP</strong> or below with a Sneak Attack, or when you Hide, you can move up to <strong>15ft</strong> without provoking Attacks of Opportunity.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -25,7 +25,7 @@
   "rules": [
    {
     "key": "note.damage",
-    "value": "Killer's Step: if your Sneak Attack drops it to 0 HP (or when you Hide), you may move up to 15ft without provoking Attacks of Opportunity.",
+    "value": "Killer's Step: if your Sneak Attack drops it to 0 HP (or when you Hide), you can move up to 15ft without provoking Attacks of Opportunity.",
     "when": "",
     "label": ""
    }

@@ -236,8 +236,9 @@ assert.equal(byName(actions, "Hide").system.activities[0].ability, "dex");
 const kits = packItems("kits");
 const kitFeat = (kit, name) => { const k = kits.find(x => x.name === kit); assert.ok(k, kit); return k.system.features.find(f => f.name === name); };
 const ilmater = kitFeat("Deity: Ilmater (The Winter's Solace) (Cleric)", "Granted Power (Ilmater)");
-assert.deepEqual(ilmater.uses, { value: 1, max: 1, per: "day" });
-assert.equal(ilmater.activities[0].formula, "2d8 + @wis.mod");
+assert.deepEqual(ilmater.uses, { value: 1, max: 1, per: "day", formula: "1:1, 9:2" }, "twice a day from 9th");
+assert.equal(ilmater.activities[0].formula, "{1:2, 5:3, 11:4, 17:5}d8 + @wis.mod", "one more die at 5th, 11th and 17th");
+assert.equal(kitFeat("Deity: Selûne (The Moonlit Veils) (Cleric)", "Granted Power (Selûne)").uses.formula, undefined, "Selûne: the dream widens instead");
 const akadi = kitFeat("Deity: Akadi (Cleric)", "Granted Power (Akadi)");
 assert.deepEqual([akadi.damage, akadi.damageType, akadi.save, akadi.uses.max], ["3d6", "lightning", "ref", 1]);
 // Books v0.10.26 (K15): Drake's Fury is Advantage on physical checks in natural wilderness, not +6 check buttons.
@@ -308,7 +309,7 @@ for (const d of [...built, ...feats, ...actions]) {
 const fl = dataOf("Flèche", "Swashbuckler");
 assert.equal(fl.uses.formula, "");
 assert.equal(fl.uses.max, 1);
-assert.deepEqual(fl.activities.map(a => [a.name, a.cost, a.minLevel, a.maxLevel]), [["Flèche", 1, 0, 14], ["Flèche (once a round)", 0, 15, 0]]);
+assert.deepEqual(fl.activities.map(a => [a.name, a.cost, a.minLevel, a.maxLevel]), [["Flèche", 1, 0, 14], ["Flèche (once per round)", 0, 15, 0]]);
 assert.equal(fl.uses.per, "encounter");
 assert.equal(fl.activities[0].cost, 1, "Flèche's attack spends a use");
 const FORMULAS = { "Turn Undead|Cleric": "3 + @wis.mod", 
