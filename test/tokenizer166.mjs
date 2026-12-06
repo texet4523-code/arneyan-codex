@@ -23,4 +23,8 @@ assert.equal(T.imageExt("image/png"), "png");
 assert.equal(T.imageExt("", "Face.JPEG"), "jpeg");
 assert.equal(T.imageExt("", "noext"), "png");
 assert.equal(T.tokenFileName("A B", 7, "png"), "a-b-7.png");
+// 0.10.168: clicking the portrait opens it (Shift-click: the plain file browser), with a Portrait only button.
+assert.match(read("module/sheets.mjs"), /editImage: ArneyanActorSheet\.#editImage/);
+assert.match(read("module/sheets.mjs"), /openTokenizer\(doc, \{ fromPortrait: true \}\)/);
+assert.match(read("module/tokenizer.mjs"), /action: "portrait", label: "Portrait only"/);
 console.log("tokenizer166 ok");

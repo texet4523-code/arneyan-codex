@@ -3,7 +3,7 @@
   {{!-- ================= SIDEBAR ================= --}}
   <aside class="arn-side">
     <div class="arn-portrait-wrap">
-      <img class="arn-portrait" src="{{actor.img}}" data-edit="img" data-action="editImage" alt="{{actor.name}}">
+      <img class="arn-portrait" src="{{actor.img}}" data-edit="img" data-action="editImage" alt="{{actor.name}}"{{#if editable}} data-tooltip="Click: change the picture and make a token (Shift-click: just pick a file)"{{/if}}>
       {{#if stateLabel}}<div class="arn-state-banner {{system.attributes.state}}">{{stateLabel}}
         {{#if (eq system.attributes.state "dying")}}{{#if editable}}<span class="arn-state-actions">
           {{#if isGM}}<a data-action="stabilise" data-tooltip="An ally stabilised them (an action and a Wisdom check, DC 10) or the Spare the Dying cantrip did"><i class="fa-solid fa-kit-medical"></i> Stabilised</a>{{/if}}

@@ -1,6 +1,10 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.167 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.168 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.168
+
+- **The tokenizer opens from the portrait:** click a character's or creature's picture on its sheet to change it and make its token in one go (*Also use the picture as the portrait* starts ticked). **Portrait only** changes the picture without making a token. Shift-click the portrait for Foundry's plain file browser. Someone who can only view the sheet sees the picture full size.
 
 ## What's new in 0.10.167
 

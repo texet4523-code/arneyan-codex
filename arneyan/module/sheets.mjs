@@ -216,6 +216,7 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
       revertShape: ArneyanActorSheet.#revertShape,
       randomArt: ArneyanActorSheet.#randomArt,
       makeToken: ArneyanActorSheet.#makeToken,
+      editImage: ArneyanActorSheet.#editImage,
       openShape: ArneyanActorSheet.#openShape,
       revertShapeOut: ArneyanActorSheet.#revertShapeOut,
       ...combatSheetActions,
@@ -704,6 +705,21 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
   static async #makeToken() {
     const { openTokenizer } = await import("./tokenizer.mjs");
     await openTokenizer(this.document);
+  }
+
+  /**
+   * Clicking the portrait (Kieran, 6 Dec): the built-in tokenizer, for the portrait and the token together. Shift-click
+   * opens Foundry's plain file browser for the portrait alone; someone who can't edit the sheet sees the picture.
+   */
+  static async #editImage(event) {
+    const doc = this.document;
+    if (!this.isEditable) return new foundry.applications.apps.ImagePopout({ src: doc.img, uuid: doc.uuid, window: { title: doc.name } }).render({ force: true });
+    if (event?.shiftKey || !game.user.can("FILES_UPLOAD")) {
+      const FP = foundry.applications.apps.FilePicker.implementation;
+      return new FP({ type: "image", current: doc.img, callback: path => doc.update({ img: path }) }).render(true);
+    }
+    const { openTokenizer } = await import("./tokenizer.mjs");
+    return openTokenizer(doc, { fromPortrait: true });
   }
 
   static async #randomArt() {

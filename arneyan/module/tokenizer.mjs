@@ -5,7 +5,9 @@
  * (its linked tokens on scenes too; a placed unlinked token changes alone). "Also the portrait" sets the actor's
  * picture to the picture chosen.
  *
- * Opened from the actor sheet's head (the circle-user button) and the Actors sidebar's right-click menu.
+ * Opened by clicking the portrait on an actor sheet (Kieran, 6 Dec: "it should work by clicking on a character's
+ * image"; Shift-click for Foundry's plain file browser) and from the Actors sidebar's right-click menu. "Portrait only"
+ * changes the sheet's picture without making a token.
  */
 
 const SYS = "arneyan";
@@ -89,11 +91,11 @@ async function upload(blob, name) {
 }
 
 /** Open the tokenizer for an actor (an owner only). */
-export async function openTokenizer(actor) {
+export async function openTokenizer(actor, { fromPortrait = false } = {}) {
   if (!actor?.isOwner) { ui.notifications.warn("You can only make a token for a character or creature you own."); return null; }
   if (!game.user.can("FILES_UPLOAD")) { ui.notifications.warn("Saving a token needs the \"Upload New Files\" permission: ask the GM to allow it for your role (Game Settings, Configure Permissions)."); return null; }
   const browse = game.user.can("FILES_BROWSE");
-  const s = { zoom: 1, x: 0, y: 0, shape: "circle", border: 8, color: "#c9a227", bgOn: true, bg: "#1b1b1b", portrait: false };
+  const s = { zoom: 1, x: 0, y: 0, shape: "circle", border: 8, color: "#c9a227", bgOn: true, bg: "#1b1b1b", portrait: !!fromPortrait };
   let img = null, src = "", local = null;
   const start = actor.img && !/^icons\/svg\/|mystery-man/.test(actor.img) ? actor.img : "";
   const content = `<div class="arn-tokenizer">
@@ -105,7 +107,7 @@ export async function openTokenizer(actor) {
       <label>Shape <select name="shape"><option value="circle">Round</option><option value="square">Square</option></select></label>
       <label>Border <input type="range" name="border" min="0" max="30" step="1" value="8"> <input type="color" name="color" value="#c9a227"></label>
       <label><input type="checkbox" name="bgOn" checked> Background <input type="color" name="bg" value="#1b1b1b"></label>
-      <label><input type="checkbox" name="portrait"> Also use the picture as the portrait</label>
+      <label><input type="checkbox" name="portrait"${fromPortrait ? " checked" : ""}> Also use the picture as the portrait</label>
       <button type="button" class="arn-tk-reset"><i class="fa-solid fa-arrows-to-dot"></i> Centre</button>
       <p class="hint">Drag the picture to move it; scroll over it to zoom. Saved as a ${SIZE}px token in ${esc(tokenFolder())}.</p>
     </div></div>`;
@@ -133,6 +135,17 @@ export async function openTokenizer(actor) {
   const render = (ev, dialog) => {
     el = dialog?.element ?? ev?.target?.element;
     if (!el) return;
+    // Foundry cleans a dialog's HTML: the <canvas> and the file input's accept="image/*" don't survive it (Kieran, 6 Dec:
+    // "uploading the pic did nothing"). Both are put back here.
+    const stage = el.querySelector(".arn-tk-stage");
+    if (stage && !stage.querySelector("canvas")) {
+      const cv = document.createElement("canvas");
+      cv.width = cv.height = SIZE;
+      cv.className = "arn-tk-canvas";
+      stage.prepend(cv);
+    }
+    const fileInput = el.querySelector(".arn-tk-file input");
+    if (fileInput) fileInput.accept = "image/*";
     const zoomTo = z => { const z0 = s.zoom || 1; s.zoom = z; s.x *= z / z0; s.y *= z / z0; };
     const read = () => {
       const f = el.querySelector("form") ?? el;
@@ -188,11 +201,24 @@ export async function openTokenizer(actor) {
   const go = await foundry.applications.api.DialogV2.wait({
     window: { title: `Token: ${actor.name}`, icon: "fa-solid fa-circle-user" }, classes: ["arneyan", "arn-tokenizer-app"],
     position: { width: 700 }, content, render,
-    buttons: [{ action: "save", label: "Save token", icon: "fa-solid fa-floppy-disk", default: true }, { action: "cancel", label: "Cancel" }],
+    buttons: [{ action: "save", label: "Save token", icon: "fa-solid fa-floppy-disk", default: true },
+      { action: "portrait", label: "Portrait only", icon: "fa-solid fa-image" }, { action: "cancel", label: "Cancel" }],
     rejectClose: false
   }).catch(() => null);
-  if (go !== "save") return null;
+  if (go !== "save" && go !== "portrait") return null;
   if (!img) { ui.notifications.warn("No picture chosen: nothing saved."); return null; }
+  if (go === "portrait") {
+    try {
+      const portrait = local ? await upload(local, tokenFileName(`${actor.name} portrait`, Date.now(), imageExt(local.type, local.name))) : src;
+      if (portrait && portrait !== actor.img) await actor.update({ img: portrait });
+      ui.notifications.info(`${actor.name}: portrait changed.`);
+      return portrait;
+    } catch (err) {
+      console.warn("Arneyan | tokenizer portrait", err);
+      ui.notifications.error(`The portrait couldn't be saved: ${err.message}.`);
+      return null;
+    }
+  }
   try {
     const out = document.createElement("canvas");
     out.width = out.height = SIZE;
