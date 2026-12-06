@@ -513,9 +513,7 @@ export async function readScroll(item, event) {
   // A scroll keeps its writer's caster level and DC; read by someone outside its tradition (arcane, or divine and
   // nature), it casts at caster level 2 x spell level - 1 with DC 12 + spell level (Spellcasting, Scrolls). Which
   // tradition the reader has is the table's call, so the card says both.
-  const plain = Math.max(1, 2 * lvl - 1), plainDc = 12 + lvl;
-  const from = cl !== plain || dc !== plainDc ? `a scroll (outside its tradition: caster level ${plain}, DC ${plainDc})` : "a scroll";
-  await castSpellCard(actor, sp, { cl, dc, from });
+  await castSpellCard(actor, sp, { cl, dc, from: "a scroll", note: scrollOutsideNote(sp, cl, dc) });
   return useUp(item);
 }
 
@@ -523,12 +521,22 @@ export async function readScroll(item, event) {
  * Cast a spell from something other than a slot (a scroll, a wand, a staff): the chat card with its save,
  * damage and effect buttons, then the effects on the caster and concentration.
  */
-export async function castSpellCard(actor, sp, { cl, dc, from }) {
+/** A scroll's line for a reader outside its tradition, when that reads differently ("" when it doesn't). */
+export function scrollOutsideNote(sp, cl, dc) {
+  const lvl = Number(sp?.system?.level) || 0;
+  const plain = Math.max(1, 2 * lvl - 1), plainDc = 12 + lvl;
+  const hasDc = !!sp?.system?.save;
+  if (cl === plain && (!hasDc || dc === plainDc)) return "";
+  return `Read by someone outside its tradition: caster level ${plain}${hasDc ? `, DC ${plainDc}` : ""}.`;
+}
+
+export async function castSpellCard(actor, sp, { cl, dc, from, note = "" }) {
   // Casting ends what ends on a cast (Invisibility), from a scroll, a wand or an innate spell alike.
   await endOnAction(actor, "cast").catch(() => null);
   const data = { cl, level: actor.system.level ?? cl };
   const s = sp.system ?? {};
   const out = [`<p class="arn-card-meta">From ${esc(from)} · caster level ${cl}${s.save ? ` · DC ${dc}` : ""}</p>`];
+  if (note) out.push(`<p class="arn-card-meta arn-muted">${esc(note)}</p>`);
   // A touch spell from a scroll or wand: an attack, not a save (touch.mjs); a cure heals an ally with neither.
   const touchy = TOUCH_ATTACK.has(sp.name) || TOUCH_OLD_NAMES.has(sp.name), thenSave = TOUCH_THEN_SAVE.has(sp.name);
   if (touchy) out.push(thenSave

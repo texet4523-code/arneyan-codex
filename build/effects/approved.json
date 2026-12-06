@@ -5925,7 +5925,7 @@
     ]
    }
   ],
-  "summary": "Fly speed 60ft for the 1-minute storm.",
+  "summary": "Fly speed 60ft while the storm lasts (until the encounter ends).",
   "manual": "Storm damage each turn; lightning bolts.",
   "confidence": "high"
  },
@@ -11536,7 +11536,7 @@
     },
     {
      "name": "Quickened Spell",
-     "text": "Cast the spell and one cantrip with the same action; no other spell that turn (no enhanced effect: a Wild Surge gives its base effect).",
+     "text": "Cast the spell and one cantrip with the same action; no other spell that turn, the Fey-touched Awakening's extra spell aside (no enhanced effect: a Wild Surge gives its base effect).",
      "rules": []
     }
    ]

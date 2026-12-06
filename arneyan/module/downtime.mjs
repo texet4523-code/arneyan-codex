@@ -100,7 +100,7 @@ export const ACTIVITIES = {
   train: { label: "Train", hint: "A teacher, gold paid up front and time. Weapon, shield and armour training need no check. A Trained Feat: one per Tier, 12 weeks, gold by Tier, then a DC 15 check with the feat's attribute; a failure is 2 more weeks and their gold." },
   studySecret: { label: "Study a Secret", hint: "The Secret in hand (Monsters & Treasure). Its listed weeks, then a check (Intelligence unless it names another) against its DC; a failure is 2 more weeks and roll again. Your one course at a time." },
   carouse: { label: "Carouse", hint: "A week of drink, dice and good company. Gold by Tier (10, 50, 250 or 1,000 gp), a Charisma check (DC 12), then a d20 on the Carousing table, +5 if the check succeeded." },
-  disease: { label: "Treat a Disease", hint: "8 hours a day. A Wisdom (First Aid/Healing) check against the disease's DC once a day; a success cures it." },
+  disease: { label: "Treat a Disease", hint: "8 hours a day. A Wisdom (First Aid/Healing) check against the disease's DC once per day; a success cures it." },
   sideQuest: { label: "Side Quest", hint: "Two weeks off-screen, a 2d6 roll at the end of each week; the better one decides. 2-5 a consequence, 6-8 a minor reward, 9+ a major reward. No more than two at a time." },
   other: { label: "Other (the GM rules)", hint: "Research, forgery, farming, building a network, gathering information, learning spells: the time, the cost and what came of it." }
 };

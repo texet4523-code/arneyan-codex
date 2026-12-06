@@ -27,7 +27,7 @@ export function saveEdges(actor, item, act, target) {
       else if (dossier && has(actor, "Sanctioned Strike")) out.auto.push("Sanctioned Strike (a contract target)");
       // Signature Style (15th): once an encounter, with your signature weapon, poison or trigger (the player's call).
       if (!out.auto.length && has(actor, "Signature Style") && actor.getFlag?.(SYS, "signatureStyle") !== fightKey())
-        out.optional.push({ label: "Signature Style", reason: "Signature Style (once an encounter)", flag: "signatureStyle" });
+        out.optional.push({ label: "Signature Style", reason: "Signature Style (once per encounter)", flag: "signatureStyle" });
     }
     // Hermit, Mountain Communion: a Stun Attack made before you have moved this turn.
     if (aname === "Stun Attack" && has(actor, "Mountain Communion")) {

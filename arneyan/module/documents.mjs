@@ -2059,7 +2059,7 @@ export class ArneyanItem extends Item {
       const hand = this.actor.items.find(i => i.type === "ability" && i.name === "Patron's Hand");
       if (hand && (Number(hand.system.uses?.value) || 0) > 0) {
         const free = await DialogV2.confirm({ window: { title: this.name, icon: "fa-solid fa-hand-sparkles" }, classes: ["arneyan"],
-          content: `<p>Use Patron's Hand, so ${esc(this.name)} costs no Patron Favour (once an encounter)?</p>`, rejectClose: false }).catch(() => false);
+          content: `<p>Use Patron's Hand, so ${esc(this.name)} costs no Patron Favour (once per encounter)?</p>`, rejectClose: false }).catch(() => false);
         if (free) return hand._spendUses(1);
       }
     }

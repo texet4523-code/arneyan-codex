@@ -34,7 +34,7 @@ export function riderRules(rider) {
   const out = [{ key: "note.attack", value: "Mounted: attackers choose you or your mount; area effects hit both. If your mount falls Prone or drops, you land Prone beside it (Reflex save DC 12 to land on your feet).", label: "Mounted" }];
   if (feature(rider, "Horsemanship (Dexterity)") || feature(rider, "Horsemanship")) {
     out.push({ key: "adv.attack.first.melee", value: "1", label: "Horsemanship (from the saddle)" });
-    out.push({ key: "note.attack", value: "Mounted manoeuvres: Mounted Charge (on a hit, a target no larger than your mount makes a Fortitude save against your Class Save DC or is knocked Prone; a lance still doubles its dice), Ride-By (your mount's remaining movement doesn't provoke from the creature you attacked), Overrun (once a round, in place of an attack, your mount moves through a smaller creature's space: Reflex save or Prone).", label: "Horsemanship" });
+    out.push({ key: "note.attack", value: "Mounted manoeuvres: Mounted Charge (on a hit, a target no larger than your mount makes a Fortitude save against your Class Save DC or is knocked Prone; a lance still doubles its dice), Ride-By (your mount's remaining movement doesn't provoke from the creature you attacked), Overrun (once per round, in place of an attack, your mount moves through a smaller creature's space: Reflex save or Prone).", label: "Horsemanship" });
   }
   if (feature(rider, "Mounted Combatant")) out.push({ key: "adv.attack.first.melee", value: "1", when: "against an unmounted creature smaller than your mount", label: "Mounted Combatant" });
   for (const n of SADDLE_NOTES) {

@@ -13,7 +13,7 @@ The Player's Handbook 0.10.128 to 0.10.130, Monsters & Treasure 0.10.101 and Kee
 - **Sorcerer:** the Metamagic options as the book words them (Empowered's enhanced effect rerolls any number of damage dice); Chaos Incarnate ends in a Minor Corruption; Storm-born's storm lasts the encounter and hurts each other creature that starts its turn in it.
 - **Illusionist:** Shattered Glass hits the creatures you choose; Phantom Wound's Disadvantage names an illusion within 30ft; Mirage Step no longer adds "without provoking".
 - **Druid:** Wild Shape says a natural beast, Level 10 at most.
-- **Scrolls:** a scroll's card also gives the caster level and DC for a reader outside its tradition.
+- **Scrolls:** a scroll's card also gives the caster level (and DC, for a spell with a save) for a reader outside its tradition.
 - **Wording:** "you can", "once per round", "once per day" and "once per encounter" on the remaining buttons and cards.
 
 ## What's new in 0.10.161

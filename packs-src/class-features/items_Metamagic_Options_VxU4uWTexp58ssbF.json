@@ -247,7 +247,7 @@
     "damageType": "",
     "ability": "",
     "save": "",
-    "text": "Cast the spell and one cantrip with the same action; no other spell that turn (no enhanced effect: a Wild Surge gives its base effect).",
+    "text": "Cast the spell and one cantrip with the same action; no other spell that turn, the Fey-touched Awakening's extra spell aside (no enhanced effect: a Wild Surge gives its base effect).",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 0,
@@ -317,7 +317,7 @@
     },
     {
      "name": "Quickened Spell",
-     "text": "Cast the spell and one cantrip with the same action; no other spell that turn (no enhanced effect: a Wild Surge gives its base effect).",
+     "text": "Cast the spell and one cantrip with the same action; no other spell that turn, the Fey-touched Awakening's extra spell aside (no enhanced effect: a Wild Surge gives its base effect).",
      "rules": []
     }
    ],

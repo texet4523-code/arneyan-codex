@@ -87,13 +87,13 @@ async function scrollChanged(message) {
   const f = message.flags[SYS], s = f.scroll;
   const actor = s.actorUuid ? await fromUuid(s.actorUuid).catch(() => null) : null;
   if (!actor?.isOwner) return;
-  const { scrollCheckOk, castSpellCard } = await import("./gear.mjs");
+  const { scrollCheckOk, castSpellCard, scrollOutsideNote } = await import("./gear.mjs");
   const ok = scrollCheckOk(f, s.dc);
   if (ok === !!s.ok) return;
   const cast = !!s.cast || ok;
   if (message.canUserModify(game.user, "update")) await message.setFlag(SYS, "scroll", { ...s, ok, cast });
   if (ok && s.cast) return ChatMessage.create({ speaker: message.speaker, content: `<div class="arn-card"><p>${esc(actor.name)}'s scroll check passes again: the spell was cast already (if the GM undid it, it takes hold again).</p></div>` });
-  if (ok) return castSpellCard(actor, s.spell, { cl: s.cl, dc: s.castDc, from: "a scroll (the check passed after all)" });
+  if (ok) return castSpellCard(actor, s.spell, { cl: s.cl, dc: s.castDc, from: "a scroll (the check passed after all)", note: scrollOutsideNote(s.spell, s.cl, s.castDc) });
   return ChatMessage.create({ speaker: message.speaker, content: `<div class="arn-card"><p>${esc(actor.name)}'s scroll check is a failure now: the spell shouldn't have taken hold. The GM undoes what it did.</p></div>` });
 }
 

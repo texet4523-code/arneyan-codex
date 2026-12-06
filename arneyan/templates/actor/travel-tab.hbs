@@ -27,7 +27,7 @@
   {{#if travel.day}}<span class="arn-chip">Day {{travel.day}} of the journey</span>{{/if}}
   <span class="arn-chip {{#if (gt travel.needMeals travel.haveMeals)}}bad{{/if}}" data-tooltip="Each member eats a day's rations a day (a Week's Rations pack holds seven)">Rations {{travel.haveMeals}} / {{travel.needMeals}} needed</span>
 </div>
-{{#if travel.slowNote}}<p class="arn-help">Slow pace: the party can move stealthily, and each character can forage once a day (Survival, DC 12: 1d4 Day's Rations, +1 for every 5 over). The day's card has the Forage button.</p>{{/if}}
+{{#if travel.slowNote}}<p class="arn-help">Slow pace: the party can move stealthily, and each character can forage once per day (Survival, DC 12: 1d4 Day's Rations, +1 for every 5 over). The day's card has the Forage button.</p>{{/if}}
 {{#if travel.fastNote}}<p class="arn-help">Fast pace: Disadvantage on Wisdom checks to notice danger.</p>{{/if}}
 {{#if dungeon}}
 <div class="arn-section-head"><h3>Dungeon</h3>

@@ -36,9 +36,12 @@ assert.match(act("Wild Shape|Druid", "Wild Shape").text, /natural beast .*maximu
 assert.doesNotMatch(act("Mirage Step|Illusionist", "Mirage Step").text, /provoking/);
 const storm = kits["Storm-born (Sorcerer)"].system.features.find(f => f.name === "Bloodline Awakening");
 assert.match(storm.activities.find(a => a.name === "Storm").text, /each other creature that starts its turn within 30ft/);
-assert.equal(storm.applies?.[0]?.rounds ?? "encounter", "encounter");
+assert.equal(storm.applies?.[0]?.rounds, "encounter", "the fly speed lasts the encounter");
 
 /* A scroll read outside its tradition: the card names the plain caster level and DC. */
 const gear = fs.readFileSync(new URL("../arneyan/module/gear.mjs", import.meta.url), "utf8");
-assert.match(gear, /outside its tradition: caster level \$\{plain\}, DC \$\{plainDc\}/);
+const G = await import("../arneyan/module/gear.mjs");
+assert.equal(G.scrollOutsideNote({ system: { level: 3, save: "will" } }, 9, 17), "Read by someone outside its tradition: caster level 5, DC 15.");
+assert.equal(G.scrollOutsideNote({ system: { level: 3, save: "" } }, 9, 17), "Read by someone outside its tradition: caster level 5.");
+assert.equal(G.scrollOutsideNote({ system: { level: 3, save: "will" } }, 5, 15), "", "a scroll of unknown origin reads the same for everyone");
 console.log("books0227 ok");
