@@ -37,13 +37,13 @@
     "save": "",
     "activities": [
      {
-      "name": "Storm-touched (1d6)",
+      "name": "Storm-touched",
       "kind": "damage",
       "formula": "1d6",
       "damageType": "lightning",
       "ability": "",
       "save": "",
-      "text": "When you cast a damaging spell: +1d6 lightning to one target, no save, no slot cost.",
+      "text": "Once per round, when you cast a damaging spell: +1d6 lightning to one target, whether or not it saves; it costs no slot.",
       "minLevel": 0,
       "maxLevel": 0,
       "cost": 0,
@@ -79,7 +79,7 @@
      },
      {
       "key": "note.spell",
-      "value": "Storm-born: when you cast a damaging spell, add 1d6 lightning to one target (no save).",
+      "value": "Storm-born: once per round, when you cast a damaging spell, add 1d6 lightning to one target, whether or not it saves.",
       "when": "",
       "label": ""
      },
@@ -106,13 +106,13 @@
     "save": "ref",
     "activities": [
      {
-      "name": "Storm (2d8)",
+      "name": "Storm",
       "kind": "damage",
       "formula": "2d8",
       "damageType": "lightning",
       "ability": "",
       "save": "",
-      "text": "Once per day you call the storm (1 minute, 30ft radius): each creature in range takes this each turn, Reflex save for half.",
+      "text": "Once per day you call a storm centred on yourself, 30ft in radius, until the encounter ends (1 minute outside one): each other creature that starts its turn within 30ft of you takes this, Reflex halves.",
       "minLevel": 0,
       "maxLevel": 0,
       "cost": 1,
@@ -133,13 +133,13 @@
       "spendAny": false
      },
      {
-      "name": "Lightning bolt (4d6)",
+      "name": "Lightning bolt",
       "kind": "damage",
       "formula": "4d6",
       "damageType": "lightning",
       "ability": "",
       "save": "",
-      "text": "Once per turn while the storm lasts, as part of your action: one target within 90ft, Reflex save for half.",
+      "text": "Once per turn while the storm lasts, as part of your action: one target within 90ft takes this, Reflex halves. It replaces your Bloodline Ability's 1d6 while the storm lasts.",
       "minLevel": 0,
       "maxLevel": 0,
       "cost": 0,
@@ -164,7 +164,7 @@
      {
       "name": "Storm Form",
       "target": "self",
-      "rounds": "10",
+      "rounds": "encounter",
       "statuses": [],
       "rules": [
        {

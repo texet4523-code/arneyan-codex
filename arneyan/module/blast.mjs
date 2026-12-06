@@ -4,7 +4,7 @@
  * Using Eldritch Blast opens one window: a plain blast, or a signature blast for 1 Patron Favour with up to one Shape and
  * one Mark you know (two Marks for a Pact of the Sculptor from 9th), and the option any Warlock has of spending 1 Patron
  * Favour so one target saves with Disadvantage. A signature blast can be free: a Sculptor's Signature Sculpt (once an
- * encounter, twice from 15th), Patron's Hand (10th, once an encounter). Its card carries the Reflex save at the Class
+ * encounter, twice from 15th), Patron's Hand (10th, once per encounter). Its card carries the Reflex save at the Class
  * Save DC, the damage (with a Sculptor's Honed Blast and Agonising's Charisma twice over), the Shape's area to place,
  * and a button for each Mark's effect on a creature that failed. The Pact of the Blade's Eldritch Strike sends the same
  * signature blast through a hit on a Hex-Branded foe: the blast's damage with no save, its Mark saved against as usual.
@@ -91,8 +91,8 @@ export async function useBlast(item, event, { strike = false, target = null } = 
   const k = blastKit(actor);
   const favourLeft = usesLeft(k.favour);
   const free = [k.sculpt && usesLeft(k.sculpt) > 0 && !strike ? ["sculpt", `Signature Sculpt (free, ${usesLeft(k.sculpt)} left this encounter)`] : null,
-    k.hand && usesLeft(k.hand) > 0 ? ["hand", "Patron's Hand (free, once an encounter)"] : null,
-    strike && k.bladeFree && usesLeft(k.bladeFree) > 0 ? ["blade", "Pact improves (free, once an encounter)"] : null].filter(Boolean);
+    k.hand && usesLeft(k.hand) > 0 ? ["hand", "Patron's Hand (free, once per encounter)"] : null,
+    strike && k.bladeFree && usesLeft(k.bladeFree) > 0 ? ["blade", "Pact improves (free, once per encounter)"] : null].filter(Boolean);
   const shapes = strike ? k.shapes.filter(s => s !== "Long") : k.shapes;
   const opt = (list, none) => [`<option value="">${none}</option>`, ...list.map(x => `<option value="${esc(x)}">${esc(x)}</option>`)].join("");
   const content = `<div class="arn-blast">
@@ -122,7 +122,7 @@ export async function useBlast(item, event, { strike = false, target = null } = 
   // The Favour first (it may ask about Luck and be cancelled), then the free source (checked above to have a use).
   if (cost && !(await k.favour._spendUses(cost))) return null;
   if (freeItem && !(await freeItem._spendUses(1))) return null;
-  // Siphon gives a Favour back once an encounter (its button on the card).
+  // Siphon gives a Favour back once per encounter (its button on the card).
   return blastCard(actor, item, { ...pick, marks, cost, strike, target, k });
 }
 
@@ -165,20 +165,20 @@ async function blastCard(actor, item, { signature, shape, marks, cost, free, dis
   });
   if (marks.includes("Thunderclap")) buttons.push(`<button type="button" class="arn-inline arn-inline-damage" data-formula="1d6" data-type="thunder"><i class="fa-solid fa-burst"></i> Thunderclap: 1d6 thunder to each other creature within 5ft (no save)</button>`);
   if (marks.includes("Draining")) lines.push("Draining: you gain temporary HP equal to the damage dealt to a creature that failed (the Temp HP button on the damage card, on yourself).");
-  if (marks.includes("Siphon")) buttons.push(`<button type="button" class="arn-blast-siphon" data-actor-uuid="${esc(actor.uuid)}"><i class="fa-solid fa-hand-holding-droplet"></i> Siphon: regain 1 Patron Favour (once an encounter, on a failed save)</button>`);
+  if (marks.includes("Siphon")) buttons.push(`<button type="button" class="arn-blast-siphon" data-actor-uuid="${esc(actor.uuid)}"><i class="fa-solid fa-hand-holding-droplet"></i> Siphon: regain 1 Patron Favour (once per encounter, on a failed save)</button>`);
   return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }),
     content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(item.img)}" alt=""> <span>${strike ? "Eldritch Strike" : "Eldritch Blast"}</span></header><p>${lines.join("</p><p>")}</p>${buttons.join("")}</div>`,
     flags: { [SYS]: { itemUuid: item.uuid, blast: { shape, marks, strike } } } });
 }
 
-/** Siphon: 1 Patron Favour back, once an encounter. */
+/** Siphon: 1 Patron Favour back, once per encounter. */
 async function siphon(actor) {
   const k = blastKit(actor);
   const fav = k.favour;
   if (!fav?.usesCount) return ui.notifications.warn(`${actor.name} has no Patron Favour feature.`);
-  // Once an encounter: out of an encounter there's nothing to count against.
+  // Once per encounter: out of an encounter there's nothing to count against.
   const stamp = combatFor(actor)?.id ?? "";
-  if (stamp && actor.getFlag(SYS, "siphonIn") === stamp) return ui.notifications.info("Siphon works only once an encounter.");
+  if (stamp && actor.getFlag(SYS, "siphonIn") === stamp) return ui.notifications.info("Siphon works only once per encounter.");
   const { value, max } = fav.usesCount;
   if (value >= max) return ui.notifications.info(`${actor.name}'s Patron Favour is already full.`);
   if (stamp) await actor.setFlag(SYS, "siphonIn", stamp);

@@ -85,7 +85,7 @@
     "damageType": "",
     "ability": "",
     "save": "will",
-    "text": "Evil Clerics only: undead at least 5 Levels below you save against your Class Save DC or obey you for 1 hour per Cleric level (at most your Cleric level in total Levels of undead).",
+    "text": "Evil Clerics only: an undead whose Level is no more than half your Cleric level (Level ½ or lower at 1st) saves against your Class Save DC or obeys you for 1 hour per Cleric level. Controlled undead count against the same limit as undead you raise: twice your Cleric level in Levels of undead in all.",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 1,

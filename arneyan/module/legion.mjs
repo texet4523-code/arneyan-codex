@@ -10,12 +10,12 @@
  * - Legion's Command (Wight Lord): each squad within 30ft makes one extra attack roll with Disadvantage (Advantage
  *   never cancels it; from 9th, none against the focus target), and a focus target: the first of your undead to attack
  *   it each round has Advantage.
- * - Undying Legion (Necromancer, 10th): once a day, every undead you controlled that was destroyed this encounter rises
+ * - Undying Legion (Necromancer, 10th): once per day, every undead you controlled that was destroyed this encounter rises
  *   again with half its HP.
  * - Necrotic Aura (Necromancer, 6th): your raised undead get +2 Max HP per Necromancer level and +1 damage on a hit
  *   (companions.mjs keeps them in line).
  * - Soul Snare (Soul Binder): when a foe drops in an encounter, the Soul Binder's player gets a card to bind its soul,
- *   if they or their undead did it (once a round).
+ *   if they or their undead did it (once per round).
  * - Pack Tactics (Beast Master): the companion's first attack each round against its master's marked prey has
  *   Advantage, and the card reminds you that one hit a round can carry a Hunter's Trick.
  *
@@ -140,7 +140,7 @@ export function masterAdvantage(attacker, target, { name = "" } = {}) {
   // Companions aren't always in the encounter themselves: the round is their master's.
   const stamp = roundKey(attacker) || roundKey(master);
   if (info.preset === "rangerCompanion" && feature(master, "Pack Tactics") && markedBy(target, master, "Marked Prey")) {
-    out.notes.push(`Pack Tactics: once a round, one hit on ${name || target.name} can carry ${master.name}'s Hunter's Trick in place of one of theirs.`);
+    out.notes.push(`Pack Tactics: once per round, one hit on ${name || target.name} can carry ${master.name}'s Hunter's Trick in place of one of theirs.`);
     if (!stamp || attacker.getFlag(SYS, "packFirst") !== stamp) {
       if (stamp && attacker.isOwner) attacker.setFlag(SYS, "packFirst", stamp);
       out.values.push(1);
@@ -161,7 +161,7 @@ export function masterAdvantage(attacker, target, { name = "" } = {}) {
 /*  Undying Legion and Soul Snare               */
 /* -------------------------------------------- */
 
-/** Undying Legion: once a day, the undead destroyed this encounter rise again with half their HP. */
+/** Undying Legion: once per day, the undead destroyed this encounter rise again with half their HP. */
 export async function undyingLegion(item) {
   const master = item.actor;
   const c = combatFor(master);
@@ -196,7 +196,7 @@ async function soulSnareCard(binder, fallen) {
   const readers = game.users.filter(u => u.active && !u.isGM && binder.testUserPermission?.(u, "OWNER")).map(u => u.id);
   return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: binder }), whisper: readers.length ? readers : game.users.filter(u => u.isGM).map(u => u.id),
     content: `<div class="arn-card arn-oot"><header class="arn-card-title"><i class="fa-solid fa-ghost"></i> <span>${esc(binder.name)}: Soul Snare?</span></header>
-      <p>${esc(fallen.name)} dropped. If you or one of your undead did it (once a round), bind its soul: before passing on it gives one enemy Disadvantage on its next attack roll or save.${lvl >= 9 ? ` You gain ${temp} temporary HP (its Level).` : ""}</p>
+      <p>${esc(fallen.name)} dropped. If you or one of your undead did it (once per round), bind its soul: before passing on it gives one enemy Disadvantage on its next attack roll or save.${lvl >= 9 ? ` You gain ${temp} temporary HP (its Level).` : ""}</p>
       <button type="button" class="arn-soul-snare" data-actor-uuid="${esc(binder.uuid)}" data-temp="${lvl >= 9 ? temp : 0}" data-name="${esc(fallen.name)}"><i class="fa-solid fa-ghost"></i> Bind its soul</button></div>` });
 }
 
@@ -377,7 +377,7 @@ export function registerLegion() {
       const binder = await fromUuid(btn.dataset.actorUuid).catch(() => null);
       if (!binder?.isOwner) return ui.notifications.warn("Only the Soul Binder's player can use that.");
       const stamp = roundKey(binder);
-      if (stamp && binder.getFlag(SYS, "snareRound") === stamp) return ui.notifications.warn("Soul Snare: once a round.");
+      if (stamp && binder.getFlag(SYS, "snareRound") === stamp) return ui.notifications.warn("Soul Snare: once per round.");
       btn.disabled = true;
       if (stamp) await binder.setFlag(SYS, "snareRound", stamp);
       const temp = Number(btn.dataset.temp) || 0;

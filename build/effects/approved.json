@@ -5814,7 +5814,7 @@
    },
    {
     "key": "note.spell",
-    "value": "Storm-born: when you cast a damaging spell, add 1d6 lightning to one target (no save)."
+    "value": "Storm-born: once per round, when you cast a damaging spell, add 1d6 lightning to one target, whether or not it saves."
    },
    {
     "key": "adv.check",
@@ -5915,7 +5915,7 @@
    {
     "name": "Storm Form",
     "target": "self",
-    "rounds": 10,
+    "rounds": "encounter",
     "statuses": [],
     "rules": [
      {
@@ -9891,7 +9891,7 @@
     },
     {
      "name": "Twin Fangs",
-     "text": "While you fight with two weapons, your off-hand attack adds your Charisma modifier to damage. Eldritch Strike can ride it, still once a round. (Blade, twin blades)",
+     "text": "While you fight with two weapons, your off-hand attack adds your Charisma modifier to damage. Eldritch Strike can ride it, still once per round. (Blade, twin blades)",
      "rules": []
     }
    ]
@@ -10450,7 +10450,7 @@
   "rules": [
    {
     "key": "note.damage",
-    "value": "Lingering Death: once on each of your turns, when a creature takes necrotic damage from your spell or your Necrotic Touch, one undead you control may at once move up to its speed towards it."
+    "value": "Lingering Death: once on each of your turns, when a creature takes necrotic damage from your spell or your Necrotic Touch, one undead you control can at once move up to its speed towards it."
    }
   ],
   "summary": "A reminder on damage cards.",
@@ -10496,7 +10496,7 @@
   "rules": [
    {
     "key": "note.spell",
-    "value": "Sculpt Spells: an area spell may leave out creatures you can see, up to your Intelligence modifier (minimum 1)."
+    "value": "Sculpt Spells: an area spell can leave out creatures you can see, up to your Intelligence modifier (minimum 1)."
    }
   ],
   "summary": "A reminder on spell cards.",
@@ -11496,47 +11496,47 @@
    "options": [
     {
      "name": "Twinned Spell",
-     "text": "A single-target spell also targets a second creature (enhanced: a third).",
+     "text": "A spell that targets only one creature and allows a save or needs a touch attack also targets a second creature in range (enhanced: a third).",
      "rules": []
     },
     {
      "name": "Careful Spell",
-     "text": "Up to Charisma modifier creatures automatically succeed on their save (enhanced: no effect at all).",
+     "text": "Up to your Charisma modifier (minimum 1) creatures you choose automatically succeed on their save (enhanced: they take no effect at all).",
      "rules": []
     },
     {
      "name": "Empowered Spell",
-     "text": "Reroll up to Charisma modifier damage dice (enhanced: roll all damage twice, keep the higher).",
+     "text": "Reroll up to your Charisma modifier (minimum 1) damage dice and keep the new results (enhanced: reroll any number of the damage dice).",
      "rules": []
     },
     {
      "name": "Extended Spell",
-     "text": "Double the duration (enhanced: triple, to a maximum of 24 hours).",
+     "text": "Double the duration (enhanced: triple it, to a maximum of 24 hours).",
      "rules": []
     },
     {
      "name": "Heightened Spell",
-     "text": "One target has Disadvantage on its first save (enhanced: all targets).",
+     "text": "One target has Disadvantage on its first save against the spell (enhanced: all targets; against a kill effect, once per encounter).",
      "rules": []
     },
     {
      "name": "Distant Spell",
-     "text": "Double the range, touch becomes 30ft (enhanced: triple, touch 60ft).",
+     "text": "Double the range; touch spells reach 30ft, and an unwilling target still needs the touch attack (enhanced: triple the range; touch 60ft).",
      "rules": []
     },
     {
      "name": "Subtle Spell",
-     "text": "Cast with no somatic or verbal components (enhanced: cannot be identified or counterspelled).",
+     "text": "Cast with no words or gestures; no one can tell you cast it (enhanced: it also can't be counterspelled).",
      "rules": []
     },
     {
      "name": "Flexible Spell",
-     "text": "Change the spell's damage type (enhanced: it also ignores resistance to the new type).",
+     "text": "Change the spell's damage type to any other (enhanced: it also ignores Resistance to the new type).",
      "rules": []
     },
     {
      "name": "Quickened Spell",
-     "text": "Cast the spell and one cantrip with the same action; no other spell that turn.",
+     "text": "Cast the spell and one cantrip with the same action; no other spell that turn (no enhanced effect: a Wild Surge gives its base effect).",
      "rules": []
     }
    ]

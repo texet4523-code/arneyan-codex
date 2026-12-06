@@ -32,7 +32,7 @@ export const PROMPTS = [
   // Swashbuckler: Perfect Parry (15th) and The Last Word (20th, once per encounter).
   { item: "Perfect Parry", label: "Perfect Parry", card: true, on: "hit", who: "self", melee: true, text: "Perfect Parry: if your Parry roll is a natural 16 or higher, it succeeds whatever the attack roll was, and you also Riposte, at no cost." },
   { item: "The Last Word", on: "hit", who: "self", text: "The Last Word (once per encounter): this hit misses instead, no roll and no Flourish Manoeuvre. A melee attack: Riposte it if you have a Flourish Manoeuvre left this round (a critical hit if it hits)." },
-  // Zindel of Mournas's Granted Power (once a day): take an ally's hit (a Paladin's reduced by its Charisma modifier).
+  // Zindel of Mournas's Granted Power (once per day): take an ally's hit (a Paladin's reduced by its Charisma modifier).
   { item: "Granted Power (Zindel of Mournas)", on: "hit", who: "ally", range: 30, text: "Once per day: you take this hit's damage instead (a Paladin takes it reduced by its Charisma modifier)." },
   { item: "Glamour", act: "Misdirect", on: "hit", who: "self", need: "glamour", text: "Misdirect (1 Glamour): it makes a Will save; on a failure the hit lands on a double and misses." },
   { item: "Glamour", act: "Misdirect", on: "hit", who: "ally", range: 30, level: ["Illusionist", 5], need: "glamour", text: "Misdirect (1 Glamour, an ally within 30ft): it makes a Will save; on a failure the hit lands on a double and misses." },
@@ -42,12 +42,12 @@ export const PROMPTS = [
   { item: "Dragon's Reflex", act: "Dragon's Reflex (Parrying Stance)", on: "hit", who: "self", melee: true, text: "Dragon's Reflex: with Parrying Stance, roll a d20; on a natural 18 or higher (17 from 9th) the attack misses." },
   { item: "Dragon's Reflex", label: "Dragon's Reflex (Deflect)", card: true, on: "hit", who: "self", need: "deflect", text: "Dragon's Reflex: your Deflect succeeds on a natural 15 or higher (13 from 9th), whatever the attack roll." },
   { item: "Bone Shield", on: "hit", who: "self", need: "undeadNear", text: "One of your undead within 5ft takes the hit instead." },
-  // Living Shield (an invocation; free for the Pact of the Chain): once a round, your servant within 5ft takes the hit.
-  { item: ["Eldritch Invocations", "Free invocations"], label: "Living Shield", card: true, on: "hit", who: "self", need: "livingShield", text: "Living Shield (once a round): your servant within 5ft takes the hit instead." },
+  // Living Shield (an invocation; free for the Pact of the Chain): once per round, your servant within 5ft takes the hit.
+  { item: ["Eldritch Invocations", "Free invocations"], label: "Living Shield", card: true, on: "hit", who: "self", need: "livingShield", text: "Living Shield (once per round): your servant within 5ft takes the hit instead." },
   { item: "Shield Brother", on: "hit", who: "ally", range: 5, text: "You take the hit instead (an ally beside you)." },
-  // Mounted Combatant (feat): once a round, when your mount is hit, you take the hit instead (mounted.mjs ties them).
-  { item: "Mounted Combatant", on: "hit", who: "ally", range: 5, need: "myMount", text: "Your mount was hit: take the hit instead (once a round)." },
-  { item: "Scapegoat", on: "hit", who: "either", range: 60, need: "hexed", text: "Pass the damage to a creature under your Hex: it makes a Will save, and on a failure takes it instead." },
+  // Mounted Combatant (feat): once per round, when your mount is hit, you take the hit instead (mounted.mjs ties them).
+  { item: "Mounted Combatant", on: "hit", who: "ally", range: 5, need: "myMount", text: "Your mount was hit: take the hit instead (once per round)." },
+  { item: "Scapegoat", on: "hit", who: "either", range: 60, need: "hexed", text: "Once per encounter: pass the damage to a creature under your Hex. It makes a Will save against your Class Save DC: on a failure it takes the damage instead; on a success the damage falls where it was aimed." },
   { item: "Knight's Riposte", on: "attack", who: "ally", range: "reach", need: "challenger", text: "Your Challenged foe attacked an ally within your reach: one melee attack against it." },
   { item: "Channel Divinity (Charisma)", act: "Heaven's Answer: halve damage", on: "hurt", who: "self", text: "Heaven's Answer (2 uses): halve this damage, and all you take until the start of your next turn." },
   { item: "Path, Patron and Pact", act: "Hellfire Rebuke", on: "hurt", who: "self", text: "Hellfire Rebuke: if a creature damaged you, it takes fire damage, no save." },

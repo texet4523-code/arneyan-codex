@@ -31,7 +31,7 @@ export const CHASSIS = {
 export const COMPANION_PRESETS = {
   witchFamiliar: { label: "Familiar (Witch)", kind: "familiar", feature: "Familiar", className: "Witch",
     suggest: ["Black Cat", "Raven", "Toad", "Moth", "Bat", "Owl", "Rat", "Weasel"],
-    text: "1 HP per two Witch levels (minimum 1), AC 14; from 6th (Bonded Familiar) 1 HP per Witch level and AC 16. It acts on its own each round and can deliver a Hex or touch spell for you, as your action, if adjacent to the target. It understands you within 1 mile." },
+    text: "1 HP per two Witch levels (minimum 1), AC 14; from 6th (Bonded Familiar) 1 HP per Witch level and AC 16. It acts on its own each round and can deliver a Hex or touch spell for you, as your action, if it is within 60ft of you and adjacent to the target (you make any touch attack). It understands your intent within 1 mile; if it dies, you can bond it again after a long rest." },
   wizardFamiliar: { label: "Familiar (Find Familiar)", kind: "familiar", spell: "Find Familiar", oldSpell: "Summon Familiar",
     suggest: ["Bat", "Black Cat", "Owl", "Rat", "Raven", "Toad", "Weasel"],
     text: "Half your maximum HP. It acts on your turn; you can see through its eyes and speak to it within 1 mile while you concentrate. If it dies, you can summon another after 1 week." },

@@ -3,7 +3,7 @@
  *
  * - **Make** (the kit's 1st-level feature's button, or the Workshop's +): pick a known option and what it goes on; the
  *   cost is worked out (Layered Infusion doubles, Reflexive Infusion +1, Rapid Deployment +1, a damaging formula 2,
- *   Efficient Brewing -1 to a minimum of 1, Combat Alchemy doubles; Master Artisan once an encounter for nothing), the
+ *   Efficient Brewing -1 to a minimum of 1, Combat Alchemy doubles; Master Artisan once per encounter for nothing), the
  *   Ingenuity Points are spent and the thing goes on the Workshop list. An infusion or a suit mod changes its item while
  *   it lasts (extra damage, AC, a save bonus, reach, Advantage on its own rolls, "counts as magic") and the change comes
  *   off again when the entry ends (its time runs out, a long rest, or it's crossed off).
@@ -42,8 +42,8 @@ const intMod = actor => Number(actor?.system?.abilities?.int?.mod) || 0;
  */
 export const INFUSIONS = {
   Flametongue: { on: "weapon", damage: { formula: "1d6", type: "fire" }, text: "+1d6 fire on a hit; ignites flammables." },
-  Frostbrand: { on: "weapon", damage: { formula: "1d6", type: "cold" }, text: "+1d6 cold on a hit; once a round the target's speed is halved for 1 round.",
-    rules: [{ key: "note.damage", value: "once a round, the target's speed is halved for 1 round.", scoped: true }] },
+  Frostbrand: { on: "weapon", damage: { formula: "1d6", type: "cold" }, text: "+1d6 cold on a hit; once per round the target's speed is halved for 1 round.",
+    rules: [{ key: "note.damage", value: "once per round, the target's speed is halved for 1 round.", scoped: true }] },
   Shockgrip: { on: "weapon", damage: { formula: "1d6", type: "lightning" }, text: "+1d6 lightning on a hit." },
   "Guardian Plating": { on: "armour", ac: 2, text: "+2 AC." },
   Featherweight: { on: "any", text: "Half the slots (round up); worn armour's Strength requirement waived." },
@@ -259,10 +259,10 @@ export async function makeWork(actor) {
     ${itemSel}
     ${kit === "Infuser" && has("Layered Infusion") ? `<label class="arn-field">Layered Infusion: second property (double cost) <select name="second"><option value="">None</option>${opt(names)}</select></label>` : ""}
     ${kit === "Infuser" && has("Reflexive Infusion") ? `<label class="arn-field"><input type="checkbox" name="reflexive"> Reflexive Infusion: as part of another action (+1)</label>` : ""}
-    ${kit === "Gadgeteer" && rapid ? `<label class="arn-field"><input type="checkbox" name="rapid" ${usesLeft(rapid) ? "" : "disabled"}> Rapid Deployment: out of turn as initiative is rolled (+1, once an encounter)</label>` : ""}
+    ${kit === "Gadgeteer" && rapid ? `<label class="arn-field"><input type="checkbox" name="rapid" ${usesLeft(rapid) ? "" : "disabled"}> Rapid Deployment: out of turn as initiative is rolled (+1, once per encounter)</label>` : ""}
     ${kit === "Gadgeteer" && has("Reusable Chassis") && !reusableNow ? `<label class="arn-field"><input type="checkbox" name="reusable"> Reusable Chassis: this gadget stays built (1 point a use)</label>` : ""}
     ${kit === "Alchemist" && has("Combat Alchemy") ? `<label class="arn-field"><input type="checkbox" name="combat"> Combat Alchemy: brew it as your action and use it at once (double cost)</label>` : ""}
-    ${ma ? `<label class="arn-field"><input type="checkbox" name="free" ${usesLeft(ma) ? "" : "disabled"}> Master Artisan: no Ingenuity Points (once an encounter)</label>` : ""}
+    ${ma ? `<label class="arn-field"><input type="checkbox" name="free" ${usesLeft(ma) ? "" : "disabled"}> Master Artisan: no Ingenuity Points (once per encounter)</label>` : ""}
     <label class="arn-field"><input type="checkbox" name="gift"> No cost: First Creation, or one the GM gives you</label>
     <p class="arn-tiny arn-muted">Ingenuity Points: ${usesLeft(feature(actor, "Ingenuity Points"))}.${kit === "Alchemist" ? ` A damaging formula costs 2${has("Efficient Brewing") ? " (Efficient Brewing: 1 less, minimum 1)" : ""}.` : ""}</p>
   </div>`;

@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-transform.svg",
  "system": {
-  "description": "<p><strong>Self</strong>; <strong>1 minute</strong>.</p><ul><li>You become living lightning: You fly <strong>60ft</strong>; You have Resistance 10 to lightning; You slip any non-magical hold; You can move through creatures.</li><li>Each creature you pass through takes <strong>4d12</strong> lightning, and a <strong>Reflex save</strong> halves it.</li><li>On a failure it is also <strong>Dazzled</strong> for <strong>1 round</strong>.</li><li>A creature can take this <strong>once a round</strong>.</li></ul><p class=\"arn-note\">Each creature you pass through, <strong>once a round</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer, Druid</p>",
+  "description": "<p><strong>Self</strong>; <strong>1 minute</strong>.</p><ul><li>You become living lightning: You fly <strong>60ft</strong>; You have Resistance 10 to lightning; You slip any non-magical hold; You can move through creatures.</li><li>Each creature you pass through takes <strong>4d12</strong> lightning, and a <strong>Reflex save</strong> halves it.</li><li>On a failure it is also <strong>Dazzled</strong> for <strong>1 round</strong>.</li><li>A creature can take this <strong>once a round</strong>.</li></ul><p class=\"arn-note\">Each creature you pass through, <strong>once per round</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer, Druid</p>",
   "source": {
    "book": "phb",
    "page": 0,

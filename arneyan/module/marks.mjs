@@ -11,7 +11,7 @@
  * - A Hunter's Read the Quarry: marking a creature whispers its weakest save and its Resistances, immunities and
  *   vulnerabilities to the Ranger's player.
  *
- * - Eldritch Strike (Pact of the Blade): on a weapon hit against your Hex-Branded foe, once a round, a button that
+ * - Eldritch Strike (Pact of the Blade): on a weapon hit against your Hex-Branded foe, once per round, a button that
  *   opens the signature blast (blast.mjs) through the blade.
  *
  * Nothing is rolled or applied without a click, except Read the Quarry's whisper (the book: "you learn").
@@ -58,13 +58,13 @@ export function markOptions(actor, target, { hit = false, weapon = false } = {})
     out.push({ key: "hex-brand", label: `Hex Brand ${target.name}`, item: brand, mark: "Hex Brand", target,
       text: "As part of this hit, brand it for the encounter: your hits on it deal +1d6 necrotic and are critical on a 19 or 20, and you regain HP equal to your Warlock level when it drops." });
   }
-  // Eldritch Strike (Pact of the Blade): once a round, a weapon hit on your Hex-Branded foe releases your signature
-  // blast through the blade (1 Patron Favour, or free once an encounter from 9th). The foe must already be branded.
+  // Eldritch Strike (Pact of the Blade): once per round, a weapon hit on your Hex-Branded foe releases your signature
+  // blast through the blade (1 Patron Favour, or free once per encounter from 9th). The foe must already be branded.
   const strike = feature(actor, "Eldritch Strike");
   if (strike && hit && weapon && markedBy(target, actor, "Hex Brand") && blastItem(actor)
     && !(roundKey(actor) && actor.getFlag?.(SYS, "strikeRound") === roundKey(actor))) {
     out.push({ key: "eldritch-strike", label: `Eldritch Strike ${target.name}`, item: strike, target,
-      text: "Release your signature blast through the blade: it takes the blast's damage with no save, and saves against its Mark as usual (once a round, 1 Patron Favour)." });
+      text: "Release your signature blast through the blade: it takes the blast's damage with no save, and saves against its Mark as usual (once per round, 1 Patron Favour)." });
   }
   const ch = feature(actor, "Challenge");
   if (ch && !markedBy(target, actor, "Challenged") && usable(ch)) {

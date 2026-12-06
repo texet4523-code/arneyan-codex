@@ -113,7 +113,7 @@ EXPLICIT = {
     "Flense": ("1d6 + min(@cl, 10)", "slashing", "On a natural 20 it is also Bleeding."),
     "Implosion": ("75", "", "One creature with a solid body each round, one you haven't targeted with this casting."),
     "Lightning Lasso": ("2d12", "lightning", "Each round you keep concentrating, it takes 1d12 more."),
-    "Living Thunderbolt": ("4d12", "lightning", "Each creature you pass through, once a round."),
+    "Living Thunderbolt": ("4d12", "lightning", "Each creature you pass through, once per round."),
     "Planar Collision": ("8d6 + 8d6", "", "8d6 force plus 8d6 of the plane's kind: air acid, earth bludgeoning, fire fire, water cold."),
     "Poltergeist's Fury": ("6d4", "piercing", "When you cast it and each round you keep it. Allies who save take none."),
     "Puppet Strings": ("7d6", "", "One attack by the creature on one in its reach, using your spell attack."),

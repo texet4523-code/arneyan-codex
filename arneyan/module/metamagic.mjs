@@ -2,7 +2,7 @@
  * Metamagic on the spell card (R-F50, K213 and K221). A Sorcerer's spell card lists the Metamagic options it knows, each
  * with two buttons: Spellburn (2 points of Strength, Dexterity or Constitution, for the base effect) and Wild Surge
  * (one of the day's surges, for the enhanced effect; the GM's secret Corruption roll follows). One option per spell
- * (from 20th, once a day, two). The buttons use the
+ * (from 20th, once per day, two). The buttons use the
  * Metamagic feature's own options, so the use is spent and the card says what was paid.
  */
 const SYS = "arneyan";
@@ -28,11 +28,11 @@ export function metamagicHtml(actor, spell, info = metamagicFor(actor, spell)) {
   const rows = info.options.map(o => `<div class="arn-mm-row" data-tooltip="${esc(o.text)}"><strong>${esc(o.name)}</strong>`
     + `<button type="button" class="arn-mm" data-pay="burn" data-option="${esc(o.name)}"><i class="fa-solid fa-fire"></i> Spellburn 2</button>`
     + `<button type="button" class="arn-mm" data-pay="surge" data-option="${esc(o.name)}" ${info.surges === 0 ? "disabled" : ""}><i class="fa-solid fa-hurricane"></i> ${esc(surge)}</button></div>`).join("");
-  return `<div class="arn-metamagic" data-actor-uuid="${esc(actor.uuid)}"><div class="arn-tiny arn-muted">Metamagic: one option per spell${info.twice ? " (two, once a day, from 20th)" : ""}. Spellburn for the base effect, Wild Surge for the enhanced one.</div>${rows}</div>`;
+  return `<div class="arn-metamagic" data-actor-uuid="${esc(actor.uuid)}"><div class="arn-tiny arn-muted">Metamagic: one option per spell${info.twice ? " (two, once per day, from 20th)" : ""}. Spellburn for the base effect, Wild Surge for the enhanced one.</div>${rows}</div>`;
 }
 
 /**
- * How many options a card may still take: one; at 20th, two, once a day (`twiceUsed`: a second option was taken since
+ * How many options a card may still take: one; at 20th, two, once per day (`twiceUsed`: a second option was taken since
  * the last long rest).
  */
 export const optionsLeft = (used = [], twice = false, twiceUsed = false) => Math.max(0, (twice && (!twiceUsed || used.length >= 2) ? 2 : 1) - used.length);
@@ -51,7 +51,7 @@ async function pay(message, actor, pay, option, ev) {
   if (!paid) return null;
   const used = [...(message.flags?.[SYS]?.metamagic ?? []), option];
   if (message.canUserModify?.(game.user, "update")) await message.update({ [`flags.${SYS}.metamagic`]: used }).catch(() => null);
-  // A second option on one spell (20th): once a day, until the next long rest.
+  // A second option on one spell (20th): once per day, until the next long rest.
   if (used.length >= 2) await actor.setFlag(SYS, "metamagicTwice", true).catch(() => null);
   return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }),
     content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-wand-magic-sparkles"></i> <span>Metamagic: ${esc(option)} (${pay === "burn" ? "base, Spellburn" : "enhanced, Wild Surge"})</span></header><p>${esc(text)}</p></div>` });

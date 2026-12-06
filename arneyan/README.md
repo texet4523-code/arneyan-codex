@@ -1,6 +1,20 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.161 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.162 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.162
+
+The Player's Handbook 0.10.128 to 0.10.130, Monsters & Treasure 0.10.101 and Keeps & Kingdoms 0.5.12: the house-style sweep finished across every book (the arcane, divine and craft classes, the Spellcasting rules, the Catalogue, treasure and Keeps & Kingdoms). A check of the remaining buttons against the books also put right some older texts.
+
+- **Saves:** features the books now write as "(Will negates)" or "(Reflex halves)" keep their save buttons.
+- **Gear:** ranges and the renamed Chain (20ft), Rope (50ft) and Acorns entries read as the Catalogue does; the renamed items keep their links in your world.
+- **Cleric:** Control Undead works on an undead of Level up to half your Cleric level, within the same limit as undead you raise (twice your Cleric level in Levels).
+- **Witch:** the Cauldron Brews read as the Cauldron Recipes (Witch Bottle's second kind of save at 9th, Hex Oil on one hit of the wielder's choice, Familiar's Broth's 5 and 20 miles, Threshold Salt until your next long rest, Hag's Remedy waking the dying, Silver Tongue's Charm, Sleepwell's safe haven, and the rest). The familiar delivers a Hex within 60ft of you; Scapegoat says once per encounter.
+- **Sorcerer:** the Metamagic options as the book words them (Empowered's enhanced effect rerolls any number of damage dice); Chaos Incarnate ends in a Minor Corruption; Storm-born's storm lasts the encounter and hurts each other creature that starts its turn in it.
+- **Illusionist:** Shattered Glass hits the creatures you choose; Phantom Wound's Disadvantage names an illusion within 30ft; Mirage Step no longer adds "without provoking".
+- **Druid:** Wild Shape says a natural beast, Level 10 at most.
+- **Scrolls:** a scroll's card also gives the caster level and DC for a reader outside its tradition.
+- **Wording:** "you can", "once per round", "once per day" and "once per encounter" on the remaining buttons and cards.
 
 ## What's new in 0.10.161
 

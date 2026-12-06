@@ -457,7 +457,7 @@
    {
     "name": "Control Undead",
     "kind": "save",
-    "text": "Evil Clerics only: undead at least 5 Levels below you save against your Class Save DC or obey you for 1 hour per Cleric level (at most your Cleric level in total Levels of undead).",
+    "text": "Evil Clerics only: an undead whose Level is no more than half your Cleric level (Level ½ or lower at 1st) saves against your Class Save DC or obeys you for 1 hour per Cleric level. Controlled undead count against the same limit as undead you raise: twice your Cleric level in Levels of undead in all.",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -528,7 +528,7 @@
    {
     "name": "Wild Shape",
     "kind": "note",
-    "text": "Shapeshift into a beast or beast-like monster of Level up to two-thirds of your Druid level (rounded down, at least 1) for up to 1 hour, taking its whole stat block.",
+    "text": "Shapeshift into a natural beast of Level up to two-thirds of your Druid level (round down; minimum 1, maximum 10) for up to 1 hour, taking its whole stat block.",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -1233,7 +1233,7 @@
    {
     "name": "Twinned Spell",
     "kind": "note",
-    "text": "A single-target spell also targets a second creature (enhanced: a third).",
+    "text": "A spell that targets only one creature and allows a save or needs a touch attack also targets a second creature in range (enhanced: a third).",
     "minLevel": 0,
     "cost": 0,
     "per": "",
@@ -1243,7 +1243,7 @@
    {
     "name": "Careful Spell",
     "kind": "note",
-    "text": "Up to Charisma modifier creatures automatically succeed on their save (enhanced: no effect at all).",
+    "text": "Up to your Charisma modifier (minimum 1) creatures you choose automatically succeed on their save (enhanced: they take no effect at all).",
     "minLevel": 0,
     "cost": 0,
     "per": "",
@@ -1253,7 +1253,7 @@
    {
     "name": "Empowered Spell",
     "kind": "note",
-    "text": "Reroll up to Charisma modifier damage dice (enhanced: roll all damage twice, keep the higher).",
+    "text": "Reroll up to your Charisma modifier (minimum 1) damage dice and keep the new results (enhanced: reroll any number of the damage dice).",
     "minLevel": 0,
     "cost": 0,
     "per": "",
@@ -1263,7 +1263,7 @@
    {
     "name": "Extended Spell",
     "kind": "note",
-    "text": "Double the duration (enhanced: triple, to a maximum of 24 hours).",
+    "text": "Double the duration (enhanced: triple it, to a maximum of 24 hours).",
     "minLevel": 0,
     "cost": 0,
     "per": "",
@@ -1273,7 +1273,7 @@
    {
     "name": "Heightened Spell",
     "kind": "note",
-    "text": "One target has Disadvantage on its first save (enhanced: all targets).",
+    "text": "One target has Disadvantage on its first save against the spell (enhanced: all targets; against a kill effect, once per encounter).",
     "minLevel": 0,
     "cost": 0,
     "per": "",
@@ -1283,7 +1283,7 @@
    {
     "name": "Distant Spell",
     "kind": "note",
-    "text": "Double the range, touch becomes 30ft (enhanced: triple, touch 60ft).",
+    "text": "Double the range; touch spells reach 30ft, and an unwilling target still needs the touch attack (enhanced: triple the range; touch 60ft).",
     "minLevel": 0,
     "cost": 0,
     "per": "",
@@ -1293,7 +1293,7 @@
    {
     "name": "Subtle Spell",
     "kind": "note",
-    "text": "Cast with no somatic or verbal components (enhanced: cannot be identified or counterspelled).",
+    "text": "Cast with no words or gestures; no one can tell you cast it (enhanced: it also can't be counterspelled).",
     "minLevel": 0,
     "cost": 0,
     "per": "",
@@ -1303,7 +1303,7 @@
    {
     "name": "Flexible Spell",
     "kind": "note",
-    "text": "Change the spell's damage type (enhanced: it also ignores resistance to the new type).",
+    "text": "Change the spell's damage type to any other (enhanced: it also ignores Resistance to the new type).",
     "minLevel": 0,
     "cost": 0,
     "per": "",
@@ -1313,7 +1313,7 @@
    {
     "name": "Quickened Spell",
     "kind": "note",
-    "text": "Cast the spell and one cantrip with the same action; no other spell that turn.",
+    "text": "Cast the spell and one cantrip with the same action; no other spell that turn (no enhanced effect: a Wild Surge gives its base effect).",
     "minLevel": 0,
     "cost": 0,
     "per": "",
@@ -1365,7 +1365,7 @@
    {
     "name": "Chaos Incarnate",
     "kind": "note",
-    "text": "Your next three spells cost no slot, after which the GM rolls once on the Corruption Table.",
+    "text": "Once per day: the next three spells you cast this encounter cost no slot, at any level you can cast, and each takes one Metamagic option's enhanced effect at no cost. After the third you suffer a Minor Corruption (the GM rolls d20: on a 1 it is Major).",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -2135,12 +2135,12 @@
  "Bloodline Ability|Storm-born (Sorcerer)": {
   "activities": [
    {
-    "name": "Storm-touched (1d6)",
+    "name": "Storm-touched",
     "kind": "damage",
     "formula": "1d6",
     "damageType": "lightning",
     "cost": 0,
-    "text": "When you cast a damaging spell: +1d6 lightning to one target, no save, no slot cost."
+    "text": "Once per round, when you cast a damaging spell: +1d6 lightning to one target, whether or not it saves; it costs no slot."
    }
   ],
   "confidence": "high",
@@ -2372,19 +2372,19 @@
  "Bloodline Awakening|Storm-born (Sorcerer)": {
   "activities": [
    {
-    "name": "Storm (2d8)",
+    "name": "Storm",
     "kind": "damage",
     "formula": "2d8",
     "damageType": "lightning",
-    "text": "Once per day you call the storm (1 minute, 30ft radius): each creature in range takes this each turn, Reflex save for half."
+    "text": "Once per day you call a storm centred on yourself, 30ft in radius, until the encounter ends (1 minute outside one): each other creature that starts its turn within 30ft of you takes this, Reflex halves."
    },
    {
-    "name": "Lightning bolt (4d6)",
+    "name": "Lightning bolt",
     "kind": "damage",
     "formula": "4d6",
     "damageType": "lightning",
     "cost": 0,
-    "text": "Once per turn while the storm lasts, as part of your action: one target within 90ft, Reflex save for half."
+    "text": "Once per turn while the storm lasts, as part of your action: one target within 90ft takes this, Reflex halves. It replaces your Bloodline Ability's 1d6 while the storm lasts."
    }
   ],
   "confidence": "high",
@@ -2533,7 +2533,7 @@
    {
     "name": "Lasting Work",
     "kind": "note",
-    "text": "Make a permanent item as your Kit describes: {1:once a month, 15:once a week}.",
+    "text": "Make a permanent item as your Kit describes: {1:once per month, 15:once per week}.",
     "minLevel": 0,
     "cost": 0,
     "per": "",
@@ -2965,7 +2965,7 @@
    {
     "name": "Witch Bottle",
     "kind": "note",
-    "text": "{1:Advantage on saves of one kind (Fortitude, Reflex or Will, the drinker's choice) for an hour., 5:Advantage on saves of one kind for an hour; also ends lesser curses and one disease., 9:Advantage on all three saves for an hour, and temporary HP equal to your Witch level + Wisdom modifier; also ends lesser curses and one disease., 13:Advantage on all three saves, and can't be Frightened or Charmed, for an hour; temporary HP equal to your Witch level + Wisdom modifier; ends lesser curses and one disease., 17:Advantage on all three saves, and can't be Frightened or Charmed, for an hour; temporary HP equal to twice (your Witch level + Wisdom modifier); ends any curse and one disease.}",
+    "text": "{1:Advantage on saves of one kind (Fortitude, Reflex or Will, the drinker's choice) for an hour., 5:Advantage on saves of one kind for an hour; also ends curses laid by a spell of 3rd level or lower, and one disease., 9:Advantage on saves of two kinds for an hour, and temporary HP equal to your Witch level + Wisdom modifier; also ends curses laid by a spell of 3rd level or lower, and one disease., 13:Advantage on saves of two kinds, and can't be Frightened or Charmed, for an hour; temporary HP equal to your Witch level + Wisdom modifier; ends curses laid by a spell of 3rd level or lower, and one disease., 17:Advantage on all three kinds of save, and can't be Frightened or Charmed, for an hour; temporary HP equal to twice (your Witch level + Wisdom modifier); ends any curse and one disease.}",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -2985,7 +2985,7 @@
    {
     "name": "Threshold Salt",
     "kind": "note",
-    "text": "{1:Poured on a doorway: you know when anything crosses it., 5:Poured on a doorway: you know when anything crosses it, and hostile spirits and fey can't cross., 9:Covers a whole building: you know when anything crosses, and hostile spirits and fey can't cross., 13:Covers a whole building: you know when anything crosses, and hostile spirits, fey, undead and fiends can't cross., 17:Covers a castle or a village quarter: you know when anything crosses; hostile spirits, fey, undead, fiends and the kinds of creature you name can't cross.}",
+    "text": "{1:Poured on a doorway: until your next long rest, you know when anything crosses it., 5:Poured on a doorway: until your next long rest, you know when anything crosses it; a hostile spirit or fey of Level up to your Witch level can't cross, and a stronger one crosses on a Will save., 9:Covers a whole building until your next long rest: you know when anything crosses; a hostile spirit or fey of Level up to your Witch level can't cross (a stronger one crosses on a Will save)., 13:Covers a whole building until your next long rest: you know when anything crosses; hostile spirits, fey, undead and fiends of Level up to your Witch level can't cross (a stronger one crosses on a Will save)., 17:Covers a castle or a village quarter until your next long rest: you know when anything crosses; hostile spirits, fey, undead, fiends and one further kind you name, of Level up to your Witch level, can't cross (a stronger one crosses on a Will save).}",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -2995,7 +2995,7 @@
    {
     "name": "Familiar's Broth",
     "kind": "note",
-    "text": "{1:Fed to the familiar: it scouts or carries a message up to 1 mile., 5:Fed to the familiar: it scouts or carries a message up to 5 miles., 9:Fed to the familiar: it scouts or carries a message up to 20 miles, and you see through its eyes., 13:Fed to the familiar: it travels anywhere on the same plane you have been, and you see through its eyes., 17:Fed to the familiar: it travels anywhere you have been on this plane, or into the Feywild or the Shadowfell and back, and you see through its eyes.}",
+    "text": "{1:Fed to the familiar: it ranges up to 5 miles and can carry a message there and back., 5:Fed to the familiar: it ranges up to 20 miles and can carry a message there and back., 9:Fed to the familiar: it ranges up to 20 miles, and you can cast a spell with a range of Touch through it at that distance., 13:Fed to the familiar: it ranges anywhere on the same plane you have been, and you can cast Touch spells through it., 17:Fed to the familiar: it ranges anywhere on the same plane you have been, or into the Feywild or the Shadowfell and back, and you can cast Touch spells through it.}",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -3005,7 +3005,7 @@
    {
     "name": "Hag's Remedy",
     "kind": "note",
-    "text": "{1:Stabilises a dying creature and ends Poisoned., 5:Stabilises a dying creature, ends Poisoned and one disease.}",
+    "text": "{1:A dying creature wakes at 1 HP, and Poisoned ends., 5:A dying creature wakes at 1 HP; Poisoned and one disease end.}",
     "minLevel": 0,
     "maxLevel": 8,
     "cost": 1,
@@ -3016,7 +3016,7 @@
    {
     "name": "Hag's Remedy",
     "kind": "heal",
-    "text": "{9:Stabilises a dying creature, ends Poisoned and one disease, and restores this many HP., 13:Stabilises, ends Poisoned, one disease, Paralysed or Petrified, and restores this many HP., 17:Stabilises, ends Poisoned, one disease, Paralysed or Petrified, and restores this many HP; a creature that died within the last round returns at 1 HP.}",
+    "text": "{9:A dying creature wakes; Poisoned and one disease end; it restores this many HP., 13:A dying creature wakes; Poisoned, one disease, Paralysed and Petrified end; it restores this many HP., 17:A dying creature wakes; Poisoned, one disease, Paralysed and Petrified end; it restores this many HP. A creature that died within the last round returns at 1 HP if its soul is willing, with 2 levels of Exhaustion.}",
     "minLevel": 9,
     "cost": 1,
     "per": "",
@@ -3027,7 +3027,7 @@
    {
     "name": "Nightsight Tea",
     "kind": "note",
-    "text": "{1:Darkvision 60ft for an hour., 5:Darkvision 60ft for an hour, seeing through magical darkness., 9:Darkvision 60ft for an hour, seeing through magical darkness; sees invisible creatures for one encounter., 13:Darkvision 60ft for an hour, seeing through magical darkness; Truesight 30ft for one encounter., 17:Darkvision and Truesight 60ft for an hour.}",
+    "text": "{1:Darkvision 60ft for an hour., 5:Darkvision 60ft for an hour, seeing through magical darkness., 9:Darkvision 60ft for an hour, seeing through magical darkness; sees Invisible creatures for one encounter., 13:Darkvision 60ft for an hour, seeing through magical darkness; sees as True Seeing out to 30ft for one encounter., 17:Darkvision 60ft and sees as True Seeing out to 60ft, for an hour.}",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -3048,7 +3048,7 @@
    {
     "name": "Hex Oil",
     "kind": "damage",
-    "text": "{1:On a weapon, for the encounter: its first hit each round deals this extra necrotic damage., 5:On a weapon, for the encounter: its first hit each round deals this extra necrotic damage., 9:On a weapon, for the encounter: its first hit each round deals this extra necrotic damage, and the target can't regain HP until the end of its next turn., 13:On a weapon, for the encounter: its first hit each round deals this extra necrotic damage, and the target can't regain HP until the end of its next turn., 17:On a weapon, for the encounter: its first hit each round deals this extra necrotic damage, the target can't regain HP until the end of its next turn, and a creature it kills can't be raised by anything less than Wish.}",
+    "text": "{1:On a weapon, for the encounter: one hit of the wielder's choice each round deals this extra necrotic damage., 9:On a weapon, for the encounter: one hit of the wielder's choice each round deals this extra necrotic damage, and the target can't regain HP until the end of its next turn., 17:On a weapon, for the encounter: one hit of the wielder's choice each round deals this extra necrotic damage, the target can't regain HP until the end of its next turn, and a creature it kills can't be raised by anything less than Wish.}",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -3060,7 +3060,7 @@
    {
     "name": "Murk Brew",
     "kind": "note",
-    "text": "{1:Splash: a 10ft cloud of fog (heavily obscured) for the encounter., 5:Splash: a 20ft cloud of fog for the encounter; creatures inside make a Fortitude save or are Poisoned., 9:Splash: a 20ft cloud of fog for the encounter; creatures inside make a Fortitude save or are Poisoned; you and your allies see through it., 13:Splash: a 30ft cloud for the encounter; Fortitude save or Poisoned; a Poisoned creature inside takes 2d6 poison damage at the start of its turn; you and your allies see through it., 17:Splash: a 30ft cloud for the encounter (Fortitude save or Poisoned; 2d6 poison a turn to the Poisoned inside); you and your allies see through it, and you can move it 20ft each round as part of your action.}",
+    "text": "{1:Splash: a 10ft cloud of fog (heavily obscured) for the encounter., 5:Splash: a 20ft cloud of fog for the encounter; a creature that enters it or starts its turn there makes a Fortitude save or is Poisoned until it leaves., 9:Splash: a 20ft cloud of fog for the encounter (entering or starting a turn there: Fortitude save or Poisoned until it leaves); you and your allies see through it., 13:Splash: a 30ft cloud for the encounter (entering or starting a turn there: Fortitude save or Poisoned until it leaves); a Poisoned creature inside takes 2d6 poison damage at the start of its turn; you and your allies see through it., 17:Splash: a 30ft cloud for the encounter (Fortitude save or Poisoned until it leaves; 2d6 poison at the start of a Poisoned creature's turn inside); you and your allies see through it, and you can move it 20ft each round as part of your action.}",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -3080,7 +3080,7 @@
    {
     "name": "Silver Tongue Syrup",
     "kind": "note",
-    "text": "{1:The drinker's lies can't be detected by magic for an hour., 5:For an hour, the drinker's lies can't be detected by magic, and they speak and understand any language., 9:For an hour, undetectable lies and any language; one creature that talks with them treats them as a friend (Will negates)., 13:For an hour, undetectable lies, any language and one creature's friendship (Will negates); once, a one-sentence suggestion the creature follows (Will negates)., 17:For an hour, undetectable lies and any language; once, a one-sentence suggestion (Will negates); everyone listening for a minute treats them as a friend (Will negates).}",
+    "text": "{1:The drinker's lies can't be detected by magic for an hour., 5:For an hour, the drinker's lies can't be detected by magic, and they speak and understand any language., 9:For an hour, undetectable lies and any language; one creature that talks with them is Charmed by them (Will negates)., 13:For an hour, undetectable lies and any language; one creature that talks with them is Charmed by them (Will negates); once, a one-sentence suggestion the creature follows (Will negates)., 17:For an hour, undetectable lies and any language; once, a one-sentence suggestion the creature follows (Will negates); everyone listening is Charmed by them for the encounter (Will negates).}",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -3090,7 +3090,7 @@
    {
     "name": "Grave Dust Tea",
     "kind": "note",
-    "text": "{1:Ask a corpse one question., 5:Ask a corpse three questions., 9:Ask a corpse three questions and see its last memory., 13:Talk with the dead for 10 minutes as if alive, and see its last memory., 17:Talk with the dead for 10 minutes and see its last memory, even if only dust or bones remain, however old.}",
+    "text": "{1:Ask a corpse one question., 5:Ask a corpse three questions., 9:Ask a corpse three questions and see its last memory., 13:Talk with the dead for 10 minutes as if alive, and see its last memory., 17:Talk with the dead for 10 minutes as if alive, and see its last memory; the spirit answers even if only dust or bones remain, however old.}",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -3100,7 +3100,7 @@
    {
     "name": "Sleepwell Draught",
     "kind": "note",
-    "text": "{1:The drinker's next rest counts as sheltered (regain Constitution modifier HP)., 5:The next rest counts as sheltered, and removes one level of Exhaustion., 9:The next rest regains HP as for two nights' rest, and removes one level of Exhaustion., 13:The next rest regains HP as for two nights' rest and removes all Exhaustion., 17:One hour of sleep counts as a full rest; it regains HP as for two nights' rest and removes all Exhaustion.}",
+    "text": "{1:The drinker's next rest outdoors heals as a night in a safe haven., 5:The next rest outdoors heals as a night in a safe haven, and removes one level of Exhaustion., 9:The next rest regains HP as for two nights' rest, and removes one level of Exhaustion., 13:The next rest regains HP as for two nights' rest and removes all Exhaustion., 17:One hour of sleep counts as a long rest (still once per 24 hours); it regains HP as for two nights' rest and removes all Exhaustion.}",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -3110,7 +3110,7 @@
    {
     "name": "Beast Tongue",
     "kind": "note",
-    "text": "{1:Speak with animals for an hour., 5:Speak with animals for an hour; animals start friendly towards the drinker., 9:Speak with friendly animals for an hour, and call a local beast of Level up to half your Witch level to help for an hour., 13:Speak with friendly animals; call a local beast of Level up to two-thirds your Witch level to help for an hour., 17:Speak with friendly animals; call a beast up to your Witch level, or a swarm of lesser beasts, to help for a day.}",
+    "text": "{1:Speak with animals for an hour., 5:Speak with animals for an hour; animals start friendly towards the drinker., 9:Speak with friendly animals for an hour, and call a local beast of Level up to half your Witch level to help for an hour., 13:Speak with friendly animals; call a local beast of Level up to half your Witch level, which serves for a day as guide and mount., 17:Speak with friendly animals; call a beast of Level up to your Witch level, or a swarm of lesser beasts, for the encounter, or for a day as a guide and mount that won't fight.} One called beast at a time; it counts as your one summoned attacker, and calling another sends the first home.",
     "minLevel": 0,
     "cost": 1,
     "per": "",
@@ -3483,7 +3483,7 @@
     "kind": "note",
     "cost": 0,
     "per": "week",
-    "text": "While you hold the temple: cast one spell of 7th level or lower from your list once a week without a slot."
+    "text": "While you hold the temple: cast one spell of 7th level or lower from your list once per week without a slot."
    }
   ],
   "confidence": "high",
@@ -3516,7 +3516,7 @@
     "cost": 1,
     "target": "one",
     "reaction": true,
-    "text": "Once a round, out of turn, when a creature you can see hits you: it makes a Will save against your Class Save DC; on a failure the attack hits an illusory double and misses."
+    "text": "Once per round, out of turn, when a creature you can see hits you: it makes a Will save against your Class Save DC; on a failure the attack hits an illusory double and misses."
    },
    {
     "name": "Phantom Wound",
@@ -3524,7 +3524,7 @@
     "save": "will",
     "cost": 1,
     "target": "one",
-    "text": "As your action: one creature within 60ft that can see makes a Will save against your Class Save DC or takes the damage. A creature fooled by one of your illusions saves with Disadvantage."
+    "text": "As your action: one creature within 60ft that can see makes a Will save against your Class Save DC or takes the damage. A creature that can see one of your illusions within 30ft of it, and has not seen through it, saves with Disadvantage."
    },
    {
     "name": "Phantom Wound damage",
@@ -3551,7 +3551,7 @@
     "kind": "note",
     "cost": 1,
     "target": "self",
-    "text": "As part of your movement: swap places with one of your illusions within 30ft, without provoking Attacks of Opportunity."
+    "text": "As part of your movement: swap places with one of your illusions within 30ft."
    }
   ],
   "uses": {
@@ -3605,7 +3605,7 @@
     "save": "will",
     "cost": 2,
     "target": "many",
-    "text": "As your action: shatter one of your illusions within 60ft. Each creature within 10ft of it makes a Will save: on a failure it takes your Phantom Wound damage and is Blinded until the end of its next turn; on a success, half damage."
+    "text": "As your action: shatter one of your illusions within 60ft. Each creature of your choice within 10ft of it makes a Will save against your Class Save DC: on a failure it takes your Phantom Wound damage and is Blinded until the end of its next turn; on a success, half damage. The illusion ends."
    },
    {
     "name": "Shattered Glass damage",

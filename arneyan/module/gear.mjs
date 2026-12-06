@@ -447,8 +447,8 @@ export async function writeScroll(spell) {
   const dc = caster?.dc ?? actor.system.spellDC ?? 0;
   const pay = await DialogV2.wait({
     window: { title: `Write a scroll: ${spell.name}` }, classes: ["arneyan"],
-    content: `<p>Writing it takes <strong>${time}</strong> and <strong>${priceText(cost)}</strong>${spell.system.costly ? " plus the spell's costly components" : ""}. You may write no more scrolls a month than your casting modifier (minimum 1).</p>
-      <p class="arn-muted">The scroll keeps your caster level (${cl}) and save DC${dc ? ` (${dc})` : ""}.</p>`,
+    content: `<p>Writing it takes <strong>${time}</strong> and <strong>${priceText(cost)}</strong>${spell.system.costly ? " plus the spell's costly components" : ""}. You can write no more scrolls a month than your casting-stat modifier (minimum 1).</p>
+      <p class="arn-muted">The scroll keeps your caster level (${cl}) and spell DC${dc ? ` (${dc})` : ""}; read by someone outside its tradition it casts at caster level ${Math.max(1, 2 * (Number(spell.system?.level) || 0) - 1)} with DC ${12 + (Number(spell.system?.level) || 0)}.</p>`,
     buttons: [
       { action: "pay", label: `Write it and pay ${priceText(cost)}`, icon: "fa-solid fa-coins", default: true },
       { action: "free", label: "Write it (paid already)", icon: "fa-solid fa-scroll" },
@@ -510,7 +510,12 @@ export async function readScroll(item, event) {
     if (msg?.canUserModify?.(game.user, "update")) await msg.setFlag(SYS, "scroll", { actorUuid: actor.uuid, dc: 10 + lvl, castDc: dc, cl, ok, cast: ok, spell: foundry.utils.deepClone(sp) }).catch(() => null);
     if (!ok) return useUp(item);
   }
-  await castSpellCard(actor, sp, { cl, dc, from: "a scroll" });
+  // A scroll keeps its writer's caster level and DC; read by someone outside its tradition (arcane, or divine and
+  // nature), it casts at caster level 2 x spell level - 1 with DC 12 + spell level (Spellcasting, Scrolls). Which
+  // tradition the reader has is the table's call, so the card says both.
+  const plain = Math.max(1, 2 * lvl - 1), plainDc = 12 + lvl;
+  const from = cl !== plain || dc !== plainDc ? `a scroll (outside its tradition: caster level ${plain}, DC ${plainDc})` : "a scroll";
+  await castSpellCard(actor, sp, { cl, dc, from });
   return useUp(item);
 }
 
