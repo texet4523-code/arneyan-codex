@@ -89,7 +89,8 @@ export function godOf(kit) {
 export function patronOf(items = []) {
   const list = [...(items ?? [])];
   if (!list.some(i => i.type === "class" && /^warlock\b/i.test(String(i.name ?? "")))) return null;
-  return list.find(i => i.type === "kit" && /warlock/i.test(String(i.system?.className ?? ""))) ?? null;
+  // The Pact is a kit too (Pact of the Chain, Sculptor or Blade), never the patron.
+  return list.find(i => i.type === "kit" && /warlock/i.test(String(i.system?.className ?? "")) && !/^pact of the /i.test(String(i.name ?? ""))) ?? null;
 }
 
 /**

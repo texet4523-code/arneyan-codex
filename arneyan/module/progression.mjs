@@ -852,7 +852,7 @@ async function setUpFirstLevel(actor, cls) {
   // The ancestry's extra Feat and Knack are steps too; known once the ancestry is (step 1, or already on the sheet).
   let extras = ancestryExtras(actor);
   const stepList = () => [ancestries.length && "ancestry", paths.length && "path", kits.length && "kit", pacts.length && "pact", feats.length && "feat", extras.bonusFeat && feats.length && "bonusFeat",
-    skills.length && "skills", extras.knack && skills.length && "knack", "finish"].filter(Boolean);
+    skills.length && "skills", extras.knack && allSkills.length && "knack", "finish"].filter(Boolean);
   let steps = stepList();
   const stepOf = key => (steps.length > 1 ? `Step ${steps.indexOf(key) + 1} of ${steps.length}` : "");
 
@@ -950,14 +950,14 @@ async function setUpFirstLevel(actor, cls) {
       title: `${actor.name}: starting Skills`, step: stepOf("skills"), entries: skills, max: 3, takeLabel: "Take Skills", skipLabel: "Skip",
       intro: intro(`<p>Choose three starting skills (NWP), each a different skill: you start Trained in them. More are learned in downtime (Learn a Skill), with no limit.</p>`)
     }), set: v => { chosen.skills = Array.isArray(v) ? v : [v]; } },
-    extras.knack && skills.length && { key: "knack", ask: () => {
+    extras.knack && allSkills.length && { key: "knack", ask: () => {
       const k = extras.knack;
       const fits = allSkills.filter(e => k.abilities.some(a => e.group === ARNEYAN.abilities[a]) || k.names?.includes(e.name));
       const narrowed = k.abilities.length || k.names?.length;
       const which = k.what ? `one ${esc(k.what)} skill` : "one skill";
       return pickFromList({
         title: `${actor.name}: Knack`, step: stepOf("knack"), entries: narrowed && fits.length ? fits : allSkills, takeLabel: "Take Knack", skipLabel: "Skip",
-        intro: intro(`<p>Your ancestry lets you choose ${which}: you have Advantage on checks with it. It isn't a Proficiency tier and isn't one of your 3 starting skills. It can be one of the skills you just chose, or one already on your sheet.${k.what && !narrowed ? " The GM checks it counts as the kind your ancestry names." : ""}</p>`)
+        intro: intro(`<p>Your ancestry lets you choose ${which}: you have Advantage on checks with it. It isn't a Proficiency tier and doesn't use up one of your 3 starting skills: it can be a skill you just chose, one already on your sheet, or another.${k.what && !narrowed ? " The GM checks it counts as the kind your ancestry names." : ""}</p>`)
       });
     }, set: v => { chosen.knack = v; } }
   ].filter(Boolean);

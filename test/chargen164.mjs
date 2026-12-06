@@ -27,4 +27,9 @@ assert.match(src, /if \(chosen\.pact\) await addFromUuid\(actor, chosen\.pact\);
 // The Knack lists every skill (allSkills), not only the ones not yet on the sheet.
 assert.match(src, /entries: narrowed && fits\.length \? fits : allSkills/);
 assert.match(src, /const fits = allSkills\.filter/);
+// The patron is never the Pact, whichever kit came first.
+const F = await import("../arneyan/module/favour.mjs");
+const items = [{ type: "class", name: "Warlock" }, { type: "kit", name: "Pact of the Chain (Warlock)", system: { className: "Warlock" } }, { type: "kit", name: "Orcus (Warlock)", system: { className: "Warlock" } }];
+assert.equal(F.patronOf(items).name, "Orcus (Warlock)");
+assert.equal(F.patronOf(items.slice(0, 2)), null, "a Pact alone: no patron yet");
 console.log("chargen164 ok");
