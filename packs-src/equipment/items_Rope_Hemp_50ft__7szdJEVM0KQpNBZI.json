@@ -1,18 +1,18 @@
 {
- "_id": "An4s60FHORwvngni",
- "_key": "!items!An4s60FHORwvngni",
- "name": "Acorns / Flower Buds / Leaves (Ash, Oak, Yew, etc.)",
+ "_id": "7szdJEVM0KQpNBZI",
+ "_key": "!items!7szdJEVM0KQpNBZI",
+ "name": "Rope, Hemp (50ft)",
  "type": "equipment",
- "img": "systems/arneyan/assets/icons/gear-holy-symbol.svg",
+ "img": "systems/arneyan/assets/icons/gear-rope-coil.svg",
  "system": {
-  "description": "<p>Various sizes: 1 cp (by quality)</p><p class=\"arn-note\"><strong>Slots:</strong> 1</p>",
+  "description": "<p></p>",
   "source": {
    "book": "phb",
    "page": 0
   },
   "quantity": 1,
   "slots": 1.0,
-  "price": "1 cp (by quality)",
+  "price": "1 sp",
   "equipped": false,
   "bundle": 0,
   "ammoType": "",
@@ -51,8 +51,8 @@
   "nonCasterDc": 0
  },
  "effects": [],
- "folder": "fntvOKu2RdoA8mPE",
- "sort": 136,
+ "folder": "hm1d1GcBr8Dx6RlR",
+ "sort": 795,
  "ownership": {
   "default": 0
  },

@@ -5,7 +5,7 @@
  "type": "equipment",
  "img": "systems/arneyan/assets/icons/magic-fairy-wand.svg",
  "system": {
-  "description": "<p>Once per day, as an action, each creature of your choice within <strong>120ft</strong> that can see you makes a <strong>Will save</strong> (<strong>DC 15</strong>) or is <strong>Charmed</strong> by you for <strong>8 hours</strong>.</p><p>Rarity: Rare</p>",
+  "description": "<p>Once per day, as your action, each creature of your choice within <strong>120ft</strong> that can see you makes a <strong>Will save</strong> (<strong>DC 15</strong>) or is <strong>Charmed</strong> by you for <strong>8 hours</strong>.</p><p>Rarity: Rare</p>",
   "source": {
    "book": "phb",
    "page": 0

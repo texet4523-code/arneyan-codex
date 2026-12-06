@@ -171,7 +171,7 @@ function usesOf(html) {
 
 function saveOf(html) {
   // A save the feature calls for, not a bonus to the owner's own saves ("+1 to Fortitude and Reflex saves").
-  const m = String(html).match(/(?<!(?:succeed on|advantage on|first) (?:an? |the )?)\b(Fortitude|Reflex|Will) save(?!s)(?! DC is)/i);
+  const m = String(html).match(/(?<!(?:succeed on|advantage on|first) (?:an? |the )?)(?<!["\u201c]\s*)\b(Fortitude|Reflex|Will) (?:save(?!s)(?! DC is)|(?=negates\b|halves\b))/i);
   return m ? { fortitude: "fort", reflex: "ref", will: "will" }[m[1].toLowerCase()] : "";
 }
 

@@ -1,18 +1,18 @@
 {
- "_id": "DhZ43z2utGJHmuG3",
- "_key": "!items!DhZ43z2utGJHmuG3",
- "name": "Rope, Silk (50 ft)",
+ "_id": "An4s60FHORwvngni",
+ "_key": "!items!An4s60FHORwvngni",
+ "name": "Acorns / Flower Buds / Leaves (such as Ash, Oak or Yew)",
  "type": "equipment",
- "img": "systems/arneyan/assets/icons/gear-rope-coil.svg",
+ "img": "systems/arneyan/assets/icons/gear-holy-symbol.svg",
  "system": {
-  "description": "<p></p>",
+  "description": "<p>Various sizes: 1 cp (by quality)</p><p class=\"arn-note\"><strong>Slots:</strong> 1</p>",
   "source": {
    "book": "phb",
    "page": 0
   },
   "quantity": 1,
   "slots": 1.0,
-  "price": "1 gp",
+  "price": "1 cp (by quality)",
   "equipped": false,
   "bundle": 0,
   "ammoType": "",
@@ -51,8 +51,8 @@
   "nonCasterDc": 0
  },
  "effects": [],
- "folder": "hm1d1GcBr8Dx6RlR",
- "sort": 796,
+ "folder": "fntvOKu2RdoA8mPE",
+ "sort": 136,
  "ownership": {
   "default": 0
  },

@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-death-skull.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> The line between you and death has blurred permanently.</li><li>Gain a permanent +1 to Intelligence. It can take the score past 20, to 22 at most (see The Mortal Limit in Character Creation)</li><li>Immune to instant-death effects, as Death Ward, and to energy drain</li><li>Cause Wounds spells heal you as they heal an undead. No other necrotic effect heals you</li><li>You no longer age and cannot die of old age</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> The line between you and death has blurred permanently.</li><li>Gain a permanent +1 to Intelligence. It can take the score past 20, to 22 at most (see The Mortal Limit in Character Creation).</li><li>You are immune to instant-death effects, as Death Ward, and to energy drain.</li><li>Cause Wounds spells heal you as they heal an undead. No other necrotic effect heals you.</li><li>You no longer age and can't die of old age.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

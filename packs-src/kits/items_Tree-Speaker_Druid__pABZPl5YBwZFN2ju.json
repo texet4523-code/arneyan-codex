@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-oak-leaf.svg",
  "system": {
-  "description": "<p>Druids trained in the Tanatharen Woods by Sihnora, the sentient tree who guards them; outsiders can speak with him only through a druid of this circle.</p><ul><li><strong>Reshapes:</strong> Spell Use (Barkskin).</li><li><strong>Voice of the Grove:</strong> Barkskin is always prepared for you, and <strong>once a day</strong> you cast it without a slot; you can cast it this way from 1st level, before you have 2nd-level slots. <strong>Advantage</strong> on checks to speak with, calm or bargain with trees and plants.<ul><li>9th level: <strong>once per day</strong>, cast Entangle without expending a slot.</li></ul></li><li><strong>Ancient Communion:</strong> <strong>Advantage</strong> on checks to commune with, identify or bargain with ancient or sentient plants.</li></ul>",
+  "description": "<p>Druids trained in the Tanatharen Woods by Sihnora, the sentient tree who guards them; outsiders can speak with him only through a druid of this circle.</p><ul><li><strong>Reshapes:</strong> Spell Use (Barkskin).</li><li><strong>Voice of the Grove:</strong> Barkskin is always prepared for you, and <strong>once per day</strong> you cast it without a slot; you can cast it this way from 1st level, before you have 2nd-level slots. <strong>Advantage</strong> on checks to speak with, calm or bargain with trees and plants.<ul><li>9th level: <strong>once per day</strong>, cast Entangle without expending a slot.</li></ul></li><li><strong>Ancient Communion:</strong> <strong>Advantage</strong> on checks to commune with, identify or bargain with ancient or sentient plants.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -27,7 +27,7 @@
    {
     "name": "Voice of the Grove",
     "level": 1,
-    "description": "<p>Barkskin is always prepared for you, and <strong>once a day</strong> you cast it without a slot; you can cast it this way from 1st level, before you have 2nd-level slots. <strong>Advantage</strong> on checks to speak with, calm or bargain with trees and plants.</p><p>9th level: <strong>once per day</strong>, cast Entangle without expending a slot.</p>",
+    "description": "<p>Barkskin is always prepared for you, and <strong>once per day</strong> you cast it without a slot; you can cast it this way from 1st level, before you have 2nd-level slots. <strong>Advantage</strong> on checks to speak with, calm or bargain with trees and plants.</p><p>9th level: <strong>once per day</strong>, cast Entangle without expending a slot.</p>",
     "uses": {
      "value": 1,
      "max": 1,

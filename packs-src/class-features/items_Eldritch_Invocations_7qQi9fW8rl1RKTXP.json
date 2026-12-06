@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-pentacle.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Choose one invocation from the list in Eldritch Invocations, below.</li><li>Choose another at 4th, 6th, 9th, 12th and 15th level, on top of the two your Pact gives at 1st. When you gain a Warlock level you may swap one invocation for another.</li><li>You cannot take the same invocation twice.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Choose one invocation from the list in Eldritch Invocations, below.</li><li>Choose another at 4th, 6th, 9th, 12th and 15th level, in addition to the two your Pact gives at 1st. When you gain a Warlock level you can swap one invocation for another.</li><li>You can't take the same invocation twice.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-gears.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Using an infused item, gadget or formula can be part of your action: use one and also make one weapon attack, fire your Spark Caster or cast one cantrip you have from elsewhere with the same action. A damaging formula or gadget can't be used with the Spark Caster in the same action.</li><li>Infuser: you may move one infusion to another item you touch as part of your action.</li><li>Construct Engineer: your command may include one simple object use by the construct.</li><li>Armourer: you may switch your suit's model as part of firing.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Using an infused item, gadget or formula can be part of your action: use one and also make one weapon attack, fire your Spark Caster or cast one cantrip you have from elsewhere with the same action. A damaging formula or gadget can't be used with the Spark Caster in the same action.</li><li>Infuser: you can move one infusion to another item you touch as part of your action.</li><li>Construct Engineer: your command may include one simple object use by the construct.</li><li>Armourer: you can switch your suit's model as part of firing.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

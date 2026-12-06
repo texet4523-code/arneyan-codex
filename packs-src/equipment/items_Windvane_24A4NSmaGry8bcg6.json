@@ -16,7 +16,7 @@
  },
  "effects": [],
  "system": {
-  "description": "<p><em>Named Unique (spear +2).</em> Thrown, it returns to your hand. Your speed is +<strong>10ft</strong> while you hold it, and <strong>once per day</strong> you may cast Feather Fall or Gust of Wind.</p><p><strong>Quirk (Restless):</strong> you can&#x27;t stay in one place more than a week without unease.</p><p class=\"arn-note\">Monsters &amp; Treasure, Named Uniques.</p>",
+  "description": "<p><em>Named Unique (spear +2).</em> Thrown, it returns to your hand. Your speed is +<strong>10ft</strong> while you hold it, and <strong>once per day</strong> you can cast Feather Fall or Gust of Wind.</p><p><strong>Quirk (Restless):</strong> you can&#x27;t stay in one place more than a week without unease.</p><p class=\"arn-note\">Monsters &amp; Treasure, Named Uniques.</p>",
   "source": {
    "book": "mt",
    "page": 0
@@ -34,7 +34,7 @@
   "damageType": "piercing",
   "ability": "str",
   "ranged": false,
-  "range": "30 ft",
+  "range": "30ft",
   "magic": 2,
   "attackBonus": 0,
   "traits": "Reach, Brace, Thrown",

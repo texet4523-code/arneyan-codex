@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-pentacle.svg",
  "system": {
-  "description": "<p>Master of hellfire and unbreakable contracts. More dangerous to cross than to serve.</p><ul><li><strong>Patron boon:</strong> Once a day, seal a binding oath of up to 10 words; whoever breaks a deal made under it has <strong>Disadvantage</strong> on its next three Charisma checks and bears a brand only you can see.</li></ul><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Evil, the patron's alignment. <strong>Lore:</strong> <a href=\"https://app.kanka.io/w/198952/entities/7469077\">Mephistopheles</a> in the World of Arneyan wiki.</p>",
+  "description": "<p>Master of hellfire and unbreakable contracts. More dangerous to cross than to serve.</p><ul><li><strong>Patron boon:</strong> Once per day, seal a binding oath of up to 10 words; whoever breaks a deal made under it has <strong>Disadvantage</strong> on its next three Charisma checks and bears a brand only you can see.</li></ul><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Evil, the patron's alignment. <strong>Lore:</strong> <a href=\"https://app.kanka.io/w/198952/entities/7469077\">Mephistopheles</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,7 +16,7 @@
    {
     "name": "Patron boon",
     "level": 1,
-    "description": "<p>Once a day, seal a binding oath of up to 10 words; whoever breaks a deal made under it has <strong>Disadvantage</strong> on its next three Charisma checks and bears a brand only you can see.</p>",
+    "description": "<p>Once per day, seal a binding oath of up to 10 words; whoever breaks a deal made under it has <strong>Disadvantage</strong> on its next three Charisma checks and bears a brand only you can see.</p>",
     "uses": {
      "value": 1,
      "max": 1,

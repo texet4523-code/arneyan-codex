@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-pentacle.svg",
  "system": {
-  "description": "<p>Six-fingered prince of pleasure and betrayal. His court is built entirely on seduction.</p><ul><li><strong>Patron boon:</strong> Once a day, you can reroll a failed Charisma check. You also know what any creature you talk with finds most desirable in you.</li></ul><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Evil, the patron's alignment. <strong>Lore:</strong> <a href=\"https://app.kanka.io/w/198952/entities/6364980\">Graz'zt</a> in the World of Arneyan wiki.</p>",
+  "description": "<p>Six-fingered prince of pleasure and betrayal. His court is built entirely on seduction.</p><ul><li><strong>Patron boon:</strong> Once per day, you can reroll a failed Charisma check. You also know what any creature you talk with finds most desirable in you.</li></ul><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Evil, the patron's alignment. <strong>Lore:</strong> <a href=\"https://app.kanka.io/w/198952/entities/6364980\">Graz'zt</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,7 +16,7 @@
    {
     "name": "Patron boon",
     "level": 1,
-    "description": "<p>Once a day, you can reroll a failed Charisma check. You also know what any creature you talk with finds most desirable in you.</p>",
+    "description": "<p>Once per day, you can reroll a failed Charisma check. You also know what any creature you talk with finds most desirable in you.</p>",
     "uses": {
      "value": 1,
      "max": 1,

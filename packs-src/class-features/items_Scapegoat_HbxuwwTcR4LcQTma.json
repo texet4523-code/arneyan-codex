@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-witch-flight.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Once per encounter, when you or an ally you can see within <strong>60ft</strong> would take damage, you may pass it to a creature under your Hex.</li><li>It makes a <strong>Will save</strong>: on a failure it takes the damage instead; on a success the damage falls where it was aimed.</li><li>This needs no action, and you can do it out of turn.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Once per encounter, when you or an ally you can see within <strong>60ft</strong> would take damage, you can pass it to a creature under your Hex.</li><li>It makes a <strong>Will save</strong> against your Class Save DC: on a failure it takes the damage instead; on a success the damage falls where it was aimed.</li><li>This needs no action, and you can do it out of turn.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

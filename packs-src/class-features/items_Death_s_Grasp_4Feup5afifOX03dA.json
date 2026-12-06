@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-death-skull.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Once per day, if reduced to <strong>0 HP</strong> or below while you have at least one undead under your control within <strong>30ft</strong>, choose one of them: it is destroyed and you stand at <strong>1 HP</strong>.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Once per day, when you are reduced to <strong>0 HP</strong> or below while at least one undead you control is within <strong>30ft</strong>, choose one of them: it is destroyed, and you drop to <strong>1 HP</strong> instead.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

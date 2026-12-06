@@ -124,7 +124,7 @@ assert.deepEqual(S.pactTiersFor("bound", 15, { pact: "blade", hasTier4: true }).
 assert.deepEqual(S.pactTiersFor("combat", 11, { pact: "chain" }).map(t => t.tier), [1, 2, 3]);
 assert.ok(S.arrivalHtml({ name: "Baying", text: "each enemy within 15ft makes a Will save or is Frightened of the hound.", dc: 14, greater: true }).includes("Greater Arrivals"));
 const pactText = strip(docs("class-features").find(d => d.name === "Pact Summons").system.description);
-assert.ok(pactText.includes("combat summons uses your action and lasts 1 minute") && pactText.includes("lasts 1 hour") && pactText.includes("double the HP and damage dice") && pactText.includes("Sculptor and Blade"));
+assert.ok(pactText.includes("a combat summons is cast as your action and lasts 1 minute") && pactText.includes("lasts 1 hour") && pactText.includes("double the HP and damage dice") && pactText.includes("Sculptor and Blade"));
 assert.deepEqual(S.pactTiers(7).map(t => t.tier), [1, 2]);
 assert.deepEqual(S.pactTiers(15).map(t => t.tier), [1, 2, 3]);
 assert.deepEqual(S.pactTiers(15, true).map(t => t.slot), [1, 2, 3, 5]);

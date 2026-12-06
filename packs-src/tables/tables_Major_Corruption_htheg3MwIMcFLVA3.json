@@ -295,7 +295,7 @@
    "_key": "!tables.results!htheg3MwIMcFLVA3.AkU4Nht7jBnwxOax",
    "type": "text",
    "name": "Star crossed",
-   "description": "Star crossed: make a Luck Check. On a failure you lose half your remaining Luck (rounded up); on a success, 1.",
+   "description": "Star crossed: make a Luck Check. On a failure you lose half your remaining Luck (round up); on a success, 1.",
    "img": "systems/arneyan/assets/icons/treasure-evil-moon.svg",
    "weight": 1,
    "range": [
@@ -655,7 +655,7 @@
    "_key": "!tables.results!htheg3MwIMcFLVA3.3dKHrz7Nui9G6Xhi",
    "type": "text",
    "name": "Roots of raw power grip your feet",
-   "description": "Roots of raw power grip your feet: you are Restrained for 1 minute, or until you break free (a Strength or Dexterity check, DC 15, as an action).",
+   "description": "Roots of raw power grip your feet: you are Restrained for 1 minute, or until you break free (a Strength or Dexterity check, DC 15, as your action).",
    "img": "systems/arneyan/assets/icons/treasure-evil-moon.svg",
    "weight": 1,
    "range": [
@@ -1285,7 +1285,7 @@
    "_key": "!tables.results!htheg3MwIMcFLVA3.BkpW0hxQTSTq8jru",
    "type": "text",
    "name": "A crown of wild flame circles your head for 1 minute, or...",
-   "description": "A crown of wild flame circles your head for 1 minute, or until you snuff it as an action. Your spells deal one extra damage die, but you take 1d6 fire damage at the start of each of your turns.",
+   "description": "A crown of wild flame circles your head for 1 minute, or until you snuff it as your action. Your spells deal one extra damage die, but you take 1d6 fire damage at the start of each of your turns.",
    "img": "systems/arneyan/assets/icons/treasure-evil-moon.svg",
    "weight": 1,
    "range": [

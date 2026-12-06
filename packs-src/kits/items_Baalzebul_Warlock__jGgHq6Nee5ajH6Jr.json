@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-pentacle.svg",
  "system": {
-  "description": "<p>He doesn't kill. He ruins.</p><ul><li><strong>Patron boon:</strong> Once a day, plant a rumour in a mind (<strong>Will save</strong> negates); the creature believes it heard it elsewhere.</li></ul><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Evil, the patron's alignment. <strong>Lore:</strong> <a href=\"https://app.kanka.io/w/198952/entities/5025676\">Baalzebul</a> in the World of Arneyan wiki.</p>",
+  "description": "<p>He doesn't kill. He ruins.</p><ul><li><strong>Patron boon:</strong> Once per day, plant a rumour in a mind (<strong>Will negates</strong>); the creature believes it heard it elsewhere.</li></ul><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Evil, the patron's alignment. <strong>Lore:</strong> <a href=\"https://app.kanka.io/w/198952/entities/5025676\">Baalzebul</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,7 +16,7 @@
    {
     "name": "Patron boon",
     "level": 1,
-    "description": "<p>Once a day, plant a rumour in a mind (<strong>Will save</strong> negates); the creature believes it heard it elsewhere.</p>",
+    "description": "<p>Once per day, plant a rumour in a mind (<strong>Will negates</strong>); the creature believes it heard it elsewhere.</p>",
     "uses": {
      "value": 1,
      "max": 1,

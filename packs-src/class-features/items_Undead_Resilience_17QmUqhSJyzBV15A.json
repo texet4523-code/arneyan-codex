@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-death-skull.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> At the start of each encounter, gain <strong>temporary HP</strong> equal to the undead points you control, up to your Necromancer level.</li><li><strong>Example:</strong> zombie (1 point) + ghoul (2 points) + wight (3 points) = 6 <strong>temporary HP</strong></li><li>Temporary HP last until the end of the encounter</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> At the start of each encounter, gain <strong>temporary HP</strong> equal to the undead points you control, up to your Necromancer level.</li><li><strong>Example:</strong> zombie (1 point) + ghoul (2 points) + wight (3 points) = 6 <strong>temporary HP</strong></li><li>The <strong>temporary HP</strong> last until the encounter ends.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

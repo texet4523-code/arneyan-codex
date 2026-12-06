@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-wizard-face.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Add your Intelligence modifier (minimum 0) to the damage of your damaging cantrips. Does not stack with the Cantrip Mastery feat. If you have the Cantrip Mastery feat, you may swap it for another feat when you gain this feature.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Add your Intelligence modifier (minimum 0) to the damage of your damaging cantrips. It doesn't stack with the Cantrip Mastery feat. If you have the Cantrip Mastery feat, you can swap it for another feat when you gain this feature.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

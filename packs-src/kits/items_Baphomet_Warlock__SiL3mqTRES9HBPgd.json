@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-pentacle.svg",
  "system": {
-  "description": "<p>Minotaur-headed lord of beasts and the endless maze. More dangerous when cornered.</p><ul><li><strong>Patron boon:</strong> You can't become lost, and you can always retrace any path you have walked. Once a day, in a maze, dungeon or city, you know the shortest way to a place you name.</li></ul><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Evil, the patron's alignment. <strong>Lore:</strong> <a href=\"https://app.kanka.io/w/198952/entities/7453621\">Baphomet</a> in the World of Arneyan wiki.</p>",
+  "description": "<p>Minotaur-headed lord of beasts and the endless maze. More dangerous when cornered.</p><ul><li><strong>Patron boon:</strong> You can't become lost, and you can always retrace any path you have walked. Once per day, in a maze, dungeon or city, you know the shortest way to a place you name.</li></ul><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Evil, the patron's alignment. <strong>Lore:</strong> <a href=\"https://app.kanka.io/w/198952/entities/7453621\">Baphomet</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,7 +16,7 @@
    {
     "name": "Patron boon",
     "level": 1,
-    "description": "<p>You can't become lost, and you can always retrace any path you have walked. Once a day, in a maze, dungeon or city, you know the shortest way to a place you name.</p>",
+    "description": "<p>You can't become lost, and you can always retrace any path you have walked. Once per day, in a maze, dungeon or city, you know the shortest way to a place you name.</p>",
     "uses": {
      "value": 1,
      "max": 1,

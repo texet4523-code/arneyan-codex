@@ -74,7 +74,7 @@ assert.ok(!DT.UNTEACHABLE.includes("Blood Magic"));
 const eq = n => one("equipment", n).system;
 assert.deepEqual(eq("Ring of Protection").rules.map(r => [r.key, r.value]), [["ac", "1"], ["save", "1"]]);
 assert.equal(eq("Man Catcher").traits, "Two-handed, Reach, Entangling", "the Capture note isn't a trait");
-assert.match(eq("Man Catcher").description, /Capture: on a hit you may grapple/);
+assert.match(eq("Man Catcher").description, /Capture: on a hit you can grapple/);
 assert.equal(eq("Sleeve Tangler").traits, "Entangling, Reach, Sunder, Two-handed");
 assert.equal(eq("Maul").damage, "2d6");
 assert.equal(eq("Katar").damage, "1d6+1");
