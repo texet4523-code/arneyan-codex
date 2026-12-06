@@ -147,43 +147,6 @@
    "folder": null
   },
   {
-   "name": "Blindsight 60ft, darkvision 120ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
-   "system": {
-    "description": "<p>Blindsight <strong>60ft</strong>, darkvision <strong>120ft</strong>. Immune to poison.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "5aximY2cm2lONjTK",
-   "_key": "!actors.items!1BYkfPFnfZaiYpft.5aximY2cm2lONjTK",
-   "effects": [],
-   "flags": {},
-   "sort": 200,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Amphibious",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
@@ -210,11 +173,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "y5I5eTNa12FKJCUp",
-   "_key": "!actors.items!1BYkfPFnfZaiYpft.y5I5eTNa12FKJCUp",
+   "_id": "hrMRu1ZdWXerbLEF",
+   "_key": "!actors.items!1BYkfPFnfZaiYpft.hrMRu1ZdWXerbLEF",
    "effects": [],
    "flags": {},
-   "sort": 300,
+   "sort": 200,
    "ownership": {
     "default": 0
    },
@@ -225,7 +188,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>60ft cone</strong> of poison; @Check[fort|dc:22]{Fortitude DC 22} for half of @Damage[10d6 poison]{10d6 poison damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>60ft cone</strong> of poison; @Check[fort|dc:22]{Fortitude DC 22} for half of @Damage[10d6 poison]{10d6 poison damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -247,11 +210,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "NLsOJ6ZN3gPu68yV",
-   "_key": "!actors.items!1BYkfPFnfZaiYpft.NLsOJ6ZN3gPu68yV",
+   "_id": "4CA6ElL3cCgvewYz",
+   "_key": "!actors.items!1BYkfPFnfZaiYpft.4CA6ElL3cCgvewYz",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },
@@ -284,11 +247,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "r9Uo6Se60qsChkwG",
-   "_key": "!actors.items!1BYkfPFnfZaiYpft.r9Uo6Se60qsChkwG",
+   "_id": "GxHOnVcvwZLsrb8K",
+   "_key": "!actors.items!1BYkfPFnfZaiYpft.GxHOnVcvwZLsrb8K",
    "effects": [],
    "flags": {},
-   "sort": 500,
+   "sort": 400,
    "ownership": {
     "default": 0
    },
@@ -299,7 +262,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, one creature that can hear the dragon makes a @Check[will|dc:19]{Will save DC 19} or regards it as a trusted friend for <strong>1 minute</strong>; the effect ends if the dragon or its allies harm it.</p>",
+    "description": "<p>Once per day, as its action, one creature that can hear the dragon makes a @Check[will|dc:19]{Will save DC 19} or regards it as a trusted friend for <strong>1 minute</strong>; the effect ends if the dragon or its allies harm it.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -321,11 +284,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "ZwJGeh5z54eXe01j",
-   "_key": "!actors.items!1BYkfPFnfZaiYpft.ZwJGeh5z54eXe01j",
+   "_id": "6nwawKjiDgYAc9C4",
+   "_key": "!actors.items!1BYkfPFnfZaiYpft.6nwawKjiDgYAc9C4",
    "effects": [],
    "flags": {},
-   "sort": 600,
+   "sort": 500,
    "ownership": {
     "default": 0
    },
@@ -344,11 +307,11 @@
     "ability": "wis",
     "tier": "master"
    },
-   "_id": "LeDRvVxj6FRTXrU4",
-   "_key": "!actors.items!1BYkfPFnfZaiYpft.LeDRvVxj6FRTXrU4",
+   "_id": "kFlZOmZCM1uTIrgU",
+   "_key": "!actors.items!1BYkfPFnfZaiYpft.kFlZOmZCM1uTIrgU",
    "effects": [],
    "flags": {},
-   "sort": 700,
+   "sort": 600,
    "ownership": {
     "default": 0
    },
@@ -367,11 +330,11 @@
     "ability": "dex",
     "tier": "trained"
    },
-   "_id": "bb8EAUCgffs6F7KA",
-   "_key": "!actors.items!1BYkfPFnfZaiYpft.bb8EAUCgffs6F7KA",
+   "_id": "bVMu9DRnnbOszoBi",
+   "_key": "!actors.items!1BYkfPFnfZaiYpft.bVMu9DRnnbOszoBi",
    "effects": [],
    "flags": {},
-   "sort": 800,
+   "sort": 700,
    "ownership": {
     "default": 0
    },
@@ -390,11 +353,11 @@
     "ability": "cha",
     "tier": "trained"
    },
-   "_id": "ZkZXnt9BHYxaKmZm",
-   "_key": "!actors.items!1BYkfPFnfZaiYpft.ZkZXnt9BHYxaKmZm",
+   "_id": "uEeiohW3bDf5GRac",
+   "_key": "!actors.items!1BYkfPFnfZaiYpft.uEeiohW3bDf5GRac",
    "effects": [],
    "flags": {},
-   "sort": 900,
+   "sort": 800,
    "ownership": {
     "default": 0
    },
@@ -413,11 +376,11 @@
     "ability": "wis",
     "tier": "trained"
    },
-   "_id": "htWVnF1YJH3FnWD1",
-   "_key": "!actors.items!1BYkfPFnfZaiYpft.htWVnF1YJH3FnWD1",
+   "_id": "EPN2RzdNhA7YVycc",
+   "_key": "!actors.items!1BYkfPFnfZaiYpft.EPN2RzdNhA7YVycc",
    "effects": [],
    "flags": {},
-   "sort": 1000,
+   "sort": 900,
    "ownership": {
     "default": 0
    },
@@ -436,11 +399,11 @@
     "ability": "cha",
     "tier": "trained"
    },
-   "_id": "8s8nk1pm8AFlqBdr",
-   "_key": "!actors.items!1BYkfPFnfZaiYpft.8s8nk1pm8AFlqBdr",
+   "_id": "jxZzhEdk9UuIx0Of",
+   "_key": "!actors.items!1BYkfPFnfZaiYpft.jxZzhEdk9UuIx0Of",
    "effects": [],
    "flags": {},
-   "sort": 1100,
+   "sort": 1000,
    "ownership": {
     "default": 0
    },
@@ -479,10 +442,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "cHkaTI4jLTSe7ybw",
-   "_key": "!actors.items!1BYkfPFnfZaiYpft.cHkaTI4jLTSe7ybw",
+   "_id": "JCZJdM3oqizwcXcu",
+   "_key": "!actors.items!1BYkfPFnfZaiYpft.JCZJdM3oqizwcXcu",
    "effects": [],
-   "sort": 1200,
+   "sort": 1100,
    "ownership": {
     "default": 0
    },
@@ -521,10 +484,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "Jy0CnfQVFOE15DER",
-   "_key": "!actors.items!1BYkfPFnfZaiYpft.Jy0CnfQVFOE15DER",
+   "_id": "am005bU2T81iSOHw",
+   "_key": "!actors.items!1BYkfPFnfZaiYpft.am005bU2T81iSOHw",
    "effects": [],
-   "sort": 1300,
+   "sort": 1200,
    "ownership": {
     "default": 0
    },
@@ -563,10 +526,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "cHgdGtqul0LKVzYm",
-   "_key": "!actors.items!1BYkfPFnfZaiYpft.cHgdGtqul0LKVzYm",
+   "_id": "i9ATX96MhuL3DxUS",
+   "_key": "!actors.items!1BYkfPFnfZaiYpft.i9ATX96MhuL3DxUS",
    "effects": [],
-   "sort": 1400,
+   "sort": 1300,
    "ownership": {
     "default": 0
    },

@@ -147,48 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 10ft, darkvision 60ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
-   "system": {
-    "description": "<p>Blindsight <strong>10ft</strong>, darkvision <strong>60ft</strong>. Immune to lightning.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "wwquLOnrgOtBiieQ",
-   "_key": "!actors.items!YqVW0XFvgPWVbm0b.wwquLOnrgOtBiieQ",
-   "effects": [],
-   "flags": {},
-   "sort": 200,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Breath Weapon",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>15ft cone</strong> of lightning; @Check[ref|dc:14]{Reflex DC 14} for half of @Damage[4d6 lightning]{4d6 lightning damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>15ft cone</strong> of lightning; @Check[ref|dc:14]{Reflex DC 14} for half of @Damage[4d6 lightning]{4d6 lightning damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -210,11 +173,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "G8BxKNNraDQWHhVK",
-   "_key": "!actors.items!YqVW0XFvgPWVbm0b.G8BxKNNraDQWHhVK",
+   "_id": "qwzUXBPiUkvKEQQa",
+   "_key": "!actors.items!YqVW0XFvgPWVbm0b.qwzUXBPiUkvKEQQa",
    "effects": [],
    "flags": {},
-   "sort": 300,
+   "sort": 200,
    "ownership": {
     "default": 0
    },
@@ -247,11 +210,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "xgoA9caU7jMZLVbd",
-   "_key": "!actors.items!YqVW0XFvgPWVbm0b.xgoA9caU7jMZLVbd",
+   "_id": "wjMUdm3RFWaYhHTS",
+   "_key": "!actors.items!YqVW0XFvgPWVbm0b.wjMUdm3RFWaYhHTS",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },
@@ -262,7 +225,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, it calls a crack of thunder: each creature within <strong>10ft</strong> makes a @Check[fort|dc:14]{Fortitude save DC 14} or is pushed <strong>10ft</strong> away from it and knocked @Condition[prone]{Prone}.</p>",
+    "description": "<p>Once per day, as its action, it calls a crack of thunder: each creature within <strong>10ft</strong> makes a @Check[fort|dc:14]{Fortitude save DC 14} or is pushed <strong>10ft</strong> away from it and knocked @Condition[prone]{Prone}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -284,11 +247,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "LtXuxdFb5whqHqWR",
-   "_key": "!actors.items!YqVW0XFvgPWVbm0b.LtXuxdFb5whqHqWR",
+   "_id": "Yo5hdedpIP8GeT1P",
+   "_key": "!actors.items!YqVW0XFvgPWVbm0b.Yo5hdedpIP8GeT1P",
    "effects": [],
    "flags": {},
-   "sort": 500,
+   "sort": 400,
    "ownership": {
     "default": 0
    },
@@ -307,11 +270,11 @@
     "ability": "wis",
     "tier": "master"
    },
-   "_id": "ZQ3vSafrG4Xb2TbU",
-   "_key": "!actors.items!YqVW0XFvgPWVbm0b.ZQ3vSafrG4Xb2TbU",
+   "_id": "vhXIPkYaa3rO1OL0",
+   "_key": "!actors.items!YqVW0XFvgPWVbm0b.vhXIPkYaa3rO1OL0",
    "effects": [],
    "flags": {},
-   "sort": 600,
+   "sort": 500,
    "ownership": {
     "default": 0
    },
@@ -330,11 +293,11 @@
     "ability": "dex",
     "tier": "trained"
    },
-   "_id": "VeckSiEXoCF5a0cE",
-   "_key": "!actors.items!YqVW0XFvgPWVbm0b.VeckSiEXoCF5a0cE",
+   "_id": "S7Ear8EwDOzZQ9uF",
+   "_key": "!actors.items!YqVW0XFvgPWVbm0b.S7Ear8EwDOzZQ9uF",
    "effects": [],
    "flags": {},
-   "sort": 700,
+   "sort": 600,
    "ownership": {
     "default": 0
    },

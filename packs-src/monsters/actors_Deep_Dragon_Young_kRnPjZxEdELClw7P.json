@@ -147,11 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 30ft, darkvision 120ft",
+   "name": "Immune to necrotic",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Blindsight <strong>30ft</strong>, darkvision <strong>120ft</strong>. Immune to necrotic. Telepathy <strong>120ft</strong>.</p>",
+    "description": "<p>Immune to necrotic. Telepathy <strong>120ft</strong>.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -173,8 +173,8 @@
     "active": false,
     "applies": []
    },
-   "_id": "Hfuob6r8DymRqdCA",
-   "_key": "!actors.items!kRnPjZxEdELClw7P.Hfuob6r8DymRqdCA",
+   "_id": "5KX3kBkmcxexzuHQ",
+   "_key": "!actors.items!kRnPjZxEdELClw7P.5KX3kBkmcxexzuHQ",
    "effects": [],
    "flags": {},
    "sort": 200,
@@ -188,7 +188,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>60ft line</strong>, <strong>5ft</strong> wide of shadowy, rotting vapour; @Check[ref|dc:19]{Reflex DC 19} for half of @Damage[7d6 necrotic]{7d6 necrotic damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>60ft line</strong>, <strong>5ft</strong> wide of shadowy, rotting vapour; @Check[ref|dc:19]{Reflex DC 19} for half of @Damage[7d6 necrotic]{7d6 necrotic damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -262,7 +262,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, it fills the air with clinging darkness: each creature within <strong>20ft</strong> makes a @Check[fort|dc:17]{Fortitude save DC 17} or is @Condition[blinded]{Blinded} until the end of its next turn.</p>",
+    "description": "<p>Once per day, as its action, it fills the air with clinging darkness: each creature within <strong>20ft</strong> makes a @Check[fort|dc:17]{Fortitude save DC 17} or is @Condition[blinded]{Blinded} until the end of its next turn.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -299,7 +299,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>As an action, it takes the form of a Medium or Large humanoid or beast, or returns to its own; its statistics don't change, and it can't use its Breath Weapon in another form.</p>",
+    "description": "<p>As its action, it takes the form of a Medium or Large humanoid or beast, or returns to its own; its statistics don't change, and it can't use its Breath Weapon in another form.</p>",
     "source": {
      "book": "mt",
      "page": 0

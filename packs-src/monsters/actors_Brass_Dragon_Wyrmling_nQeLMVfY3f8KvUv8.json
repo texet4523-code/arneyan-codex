@@ -147,48 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 10ft, darkvision 60ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
-   "system": {
-    "description": "<p>Blindsight <strong>10ft</strong>, darkvision <strong>60ft</strong>. Immune to fire.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "7dBowikZX6qBjKHd",
-   "_key": "!actors.items!nQeLMVfY3f8KvUv8.7dBowikZX6qBjKHd",
-   "effects": [],
-   "flags": {},
-   "sort": 200,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Breath Weapon",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>30ft line</strong>, <strong>5ft</strong> wide of fire; @Check[ref|dc:12]{Reflex DC 12} for half of @Damage[3d6 fire]{3d6 fire damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>30ft line</strong>, <strong>5ft</strong> wide of fire; @Check[ref|dc:12]{Reflex DC 12} for half of @Damage[3d6 fire]{3d6 fire damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -210,11 +173,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "RHQBR2kqm40tCFQ5",
-   "_key": "!actors.items!nQeLMVfY3f8KvUv8.RHQBR2kqm40tCFQ5",
+   "_id": "NZLnR0Gse3eP0u6J",
+   "_key": "!actors.items!nQeLMVfY3f8KvUv8.NZLnR0Gse3eP0u6J",
    "effects": [],
    "flags": {},
-   "sort": 300,
+   "sort": 200,
    "ownership": {
     "default": 0
    },
@@ -247,11 +210,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "1TKJpRDtwRsBLOMj",
-   "_key": "!actors.items!nQeLMVfY3f8KvUv8.1TKJpRDtwRsBLOMj",
+   "_id": "Hdwvo0k90FpEYXoV",
+   "_key": "!actors.items!nQeLMVfY3f8KvUv8.Hdwvo0k90FpEYXoV",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },
@@ -262,7 +225,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, throws sand in a <strong>10ft cone</strong>; creatures in it make a @Check[will|dc:12]{Will save DC 12} or fall asleep for <strong>1 minute</strong>, waking if damaged or shaken.</p>",
+    "description": "<p>Once per day, as its action, throws sand in a <strong>10ft cone</strong>; creatures in it make a @Check[will|dc:12]{Will save DC 12} or fall asleep for <strong>1 minute</strong>, waking if damaged or shaken.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -284,11 +247,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "95Ktr5ESExMP9Tr5",
-   "_key": "!actors.items!nQeLMVfY3f8KvUv8.95Ktr5ESExMP9Tr5",
+   "_id": "tsKNxUWGlPZUHvUQ",
+   "_key": "!actors.items!nQeLMVfY3f8KvUv8.tsKNxUWGlPZUHvUQ",
    "effects": [],
    "flags": {},
-   "sort": 500,
+   "sort": 400,
    "ownership": {
     "default": 0
    },
@@ -307,11 +270,11 @@
     "ability": "wis",
     "tier": "master"
    },
-   "_id": "9KJo5O2tDUOXJhdU",
-   "_key": "!actors.items!nQeLMVfY3f8KvUv8.9KJo5O2tDUOXJhdU",
+   "_id": "h0bwg8oxsPk5qWWg",
+   "_key": "!actors.items!nQeLMVfY3f8KvUv8.h0bwg8oxsPk5qWWg",
    "effects": [],
    "flags": {},
-   "sort": 600,
+   "sort": 500,
    "ownership": {
     "default": 0
    },
@@ -330,11 +293,11 @@
     "ability": "dex",
     "tier": "trained"
    },
-   "_id": "pHp7ANdC4HK7fldn",
-   "_key": "!actors.items!nQeLMVfY3f8KvUv8.pHp7ANdC4HK7fldn",
+   "_id": "lfkbOIaB1XXxNYjR",
+   "_key": "!actors.items!nQeLMVfY3f8KvUv8.lfkbOIaB1XXxNYjR",
    "effects": [],
    "flags": {},
-   "sort": 700,
+   "sort": 600,
    "ownership": {
     "default": 0
    },

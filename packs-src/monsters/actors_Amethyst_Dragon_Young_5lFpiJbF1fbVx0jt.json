@@ -147,11 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 30ft, darkvision 120ft",
+   "name": "Immune to force",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Blindsight <strong>30ft</strong>, darkvision <strong>120ft</strong>. Immune to force. Telepathy <strong>120ft</strong>.</p>",
+    "description": "<p>Immune to force. Telepathy <strong>120ft</strong>.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -173,8 +173,8 @@
     "active": false,
     "applies": []
    },
-   "_id": "Wz3baLNKWUwb77bx",
-   "_key": "!actors.items!5lFpiJbF1fbVx0jt.Wz3baLNKWUwb77bx",
+   "_id": "kCarCqZCkPmViXhW",
+   "_key": "!actors.items!5lFpiJbF1fbVx0jt.kCarCqZCkPmViXhW",
    "effects": [],
    "flags": {},
    "sort": 200,
@@ -188,7 +188,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>30ft cone</strong> of crushing force; @Check[ref|dc:21]{Reflex DC 21} for half of @Damage[8d6 force]{8d6 force damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>30ft cone</strong> of crushing force; @Check[ref|dc:21]{Reflex DC 21} for half of @Damage[8d6 force]{8d6 force damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -262,7 +262,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, it bends the pull of the earth: each creature within <strong>20ft</strong> makes a @Check[ref|dc:20]{Reflex save DC 20} or is pulled <strong>15ft</strong> towards it and its speed is halved until the end of its next turn.</p>",
+    "description": "<p>Once per day, as its action, it bends the pull of the earth: each creature within <strong>20ft</strong> makes a @Check[ref|dc:20]{Reflex save DC 20} or is pulled <strong>15ft</strong> towards it and its speed is halved until the end of its next turn.</p>",
     "source": {
      "book": "mt",
      "page": 0

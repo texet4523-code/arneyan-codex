@@ -113,7 +113,7 @@
    "type": "weapon",
    "img": "systems/arneyan/assets/icons/monster-giant.svg",
    "system": {
-    "description": "",
+    "description": "<p>Used <strong>instead of</strong> the rune-etched greatsword: one or the other, not both.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -151,7 +151,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-giant.svg",
    "system": {
-    "description": "<p>Once per day, as an action, its runes flare at a giant, or one of the giant-kin peoples (a goliath or firbolg), within <strong>60ft</strong> that can see it; the target makes a @Check[will|dc:20]{Will save DC 20} or is @Condition[dominated]{Dominated} by the rune giant until the end of its next turn, and the rune giant gives its first command as part of this action. One of the giant-kin peoples, or a giant of higher Level than the rune giant, saves with <strong>Advantage</strong>.</p>",
+    "description": "<p>Once per day, as its action, its runes flare at a giant, or one of the giant-kin peoples (a goliath or firbolg), within <strong>60ft</strong> that can see it; the target makes a @Check[will|dc:20]{Will save DC 20} or is @Condition[dominated]{Dominated} by the rune giant until the end of its next turn, and the rune giant gives its first command as part of this action. One of the giant-kin peoples, or a giant of higher Level than the rune giant, saves with <strong>Advantage</strong>.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -188,7 +188,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-giant.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, its runes burst with force: each creature within <strong>15ft</strong> makes a @Check[ref|dc:23]{Reflex save DC 23} for half of @Damage[6d6 force]{6d6 force damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, its runes burst with force: each creature within <strong>15ft</strong> makes a @Check[ref|dc:23]{Reflex save DC 23} for half of @Damage[6d6 force]{6d6 force damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0

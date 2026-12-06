@@ -113,7 +113,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-golem-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>15ft cone</strong> of gas. @Check[fort|dc:21]{Fortitude DC 21} or take @Damage[10d8 poison]{10d8 poison damage}; a creature that saves takes half.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>15ft cone</strong> of gas. @Check[fort|dc:21]{Fortitude DC 21} or take @Damage[10d8 poison]{10d8 poison damage}; a creature that saves takes half.</p>",
     "source": {
      "book": "mt",
      "page": 0

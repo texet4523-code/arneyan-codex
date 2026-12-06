@@ -99,7 +99,7 @@ const gifts = feat("Path, Patron and Pact", "Warlock");
 assert.ok(gifts.optionChoice.options.find(o => o.name === "Hellfire Rebuke").text.includes("(1 Favour)"));
 assert.ok(!gifts.activities.find(a => a.name === "Summer's Fury").text.includes("Once per round"));
 assert.ok(!gifts.activities.find(a => a.name === "Hellfire Rebuke").text.includes("Once per round"));
-assert.ok(feat("Pact Summons", "Warlock").activities.some(a => a.name === "Bound Servant" && a.minLevel === 3));
+assert.ok(feat("Pact Summons (Pact of the Chain)", "Warlock").activities.some(a => a.name === "Persistent Summon" && a.minLevel === 3));
 assert.deepEqual(kits.find(k => k.name === "Pact of the Chain (Warlock)").system.features.map(f => f.name).filter(n => /Arrival/.test(n)), ["Arrival", "Greater Arrivals"]);
 console.log("OK Warlock");
 

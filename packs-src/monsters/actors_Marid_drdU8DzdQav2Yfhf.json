@@ -59,7 +59,7 @@
    "resistances": "acid 5, cold 5, lightning 5",
    "immunities": "",
    "vulnerabilities": "",
-   "senses": "Darkvision 120ft",
+   "senses": "Low-light vision",
    "isSolo": false,
    "soloType": "",
    "soloHalves": false,
@@ -113,7 +113,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-fire-silhouette.svg",
    "system": {
-    "description": "<p>As an action instead of its attacks, it blasts a <strong>60ft line</strong> of water; creatures in it make a @Check[ref|dc:21]{Reflex save DC 21} or take @Damage[6d6 bludgeoning]{6d6 bludgeoning damage} and are pushed <strong>20ft</strong>, half and not pushed on a success.</p>",
+    "description": "<p>As its action instead of its attacks, it blasts a <strong>60ft line</strong> of water; creatures in it make a @Check[ref|dc:21]{Reflex save DC 21} or take @Damage[6d6 bludgeoning]{6d6 bludgeoning damage} and are pushed <strong>20ft</strong>, half and not pushed on a success.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -1046,8 +1046,8 @@
   },
   "sight": {
    "enabled": true,
-   "range": 120,
-   "visionMode": "darkvision"
+   "range": 0,
+   "visionMode": "lowLight"
   }
  },
  "ownership": {

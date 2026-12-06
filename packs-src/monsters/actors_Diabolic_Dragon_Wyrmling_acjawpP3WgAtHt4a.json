@@ -147,48 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 10ft, darkvision 60ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
-   "system": {
-    "description": "<p>Blindsight <strong>10ft</strong>, darkvision <strong>60ft</strong>. Immune to fire and poison.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "l5qY3C2BemNNo6ye",
-   "_key": "!actors.items!acjawpP3WgAtHt4a.l5qY3C2BemNNo6ye",
-   "effects": [],
-   "flags": {},
-   "sort": 200,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Breath Weapon",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>15ft cone</strong> of hellfire; @Check[ref|dc:16]{Reflex DC 16} for half of @Damage[5d6 fire]{5d6 fire damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>15ft cone</strong> of hellfire; @Check[ref|dc:16]{Reflex DC 16} for half of @Damage[5d6 fire]{5d6 fire damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -210,11 +173,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "X91MN0XWfhKGdcAb",
-   "_key": "!actors.items!acjawpP3WgAtHt4a.X91MN0XWfhKGdcAb",
+   "_id": "OGm4eN6SOyGD4DM9",
+   "_key": "!actors.items!acjawpP3WgAtHt4a.OGm4eN6SOyGD4DM9",
    "effects": [],
    "flags": {},
-   "sort": 300,
+   "sort": 200,
    "ownership": {
     "default": 0
    },
@@ -247,11 +210,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "zLM0SpHLejjaYHZX",
-   "_key": "!actors.items!acjawpP3WgAtHt4a.zLM0SpHLejjaYHZX",
+   "_id": "B5eypt6qcsXfTIsD",
+   "_key": "!actors.items!acjawpP3WgAtHt4a.B5eypt6qcsXfTIsD",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },
@@ -262,7 +225,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, spectral chains lash out: each creature within <strong>10ft</strong> makes a @Check[ref|dc:16]{Reflex save DC 16} or is @Condition[restrained]{Restrained} until the end of its next turn.</p>",
+    "description": "<p>Once per day, as its action, spectral chains lash out: each creature within <strong>10ft</strong> makes a @Check[ref|dc:16]{Reflex save DC 16} or is @Condition[restrained]{Restrained} until the end of its next turn.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -284,11 +247,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "NplMIUVsFaNo0mEb",
-   "_key": "!actors.items!acjawpP3WgAtHt4a.NplMIUVsFaNo0mEb",
+   "_id": "XMQckm4BYbSQfOcX",
+   "_key": "!actors.items!acjawpP3WgAtHt4a.XMQckm4BYbSQfOcX",
    "effects": [],
    "flags": {},
-   "sort": 500,
+   "sort": 400,
    "ownership": {
     "default": 0
    },
@@ -321,11 +284,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "1mYBqArMN7gcczTX",
-   "_key": "!actors.items!acjawpP3WgAtHt4a.1mYBqArMN7gcczTX",
+   "_id": "X5tgzP39pnHP8b2F",
+   "_key": "!actors.items!acjawpP3WgAtHt4a.X5tgzP39pnHP8b2F",
    "effects": [],
    "flags": {},
-   "sort": 600,
+   "sort": 500,
    "ownership": {
     "default": 0
    },
@@ -344,11 +307,11 @@
     "ability": "wis",
     "tier": "master"
    },
-   "_id": "9CQSnrcydzlL0uNR",
-   "_key": "!actors.items!acjawpP3WgAtHt4a.9CQSnrcydzlL0uNR",
+   "_id": "un9yFtiygTaw45sS",
+   "_key": "!actors.items!acjawpP3WgAtHt4a.un9yFtiygTaw45sS",
    "effects": [],
    "flags": {},
-   "sort": 700,
+   "sort": 600,
    "ownership": {
     "default": 0
    },
@@ -367,11 +330,11 @@
     "ability": "dex",
     "tier": "trained"
    },
-   "_id": "ErRnHUFLId3U8YHO",
-   "_key": "!actors.items!acjawpP3WgAtHt4a.ErRnHUFLId3U8YHO",
+   "_id": "DFG34GFF2hOZNKbX",
+   "_key": "!actors.items!acjawpP3WgAtHt4a.DFG34GFF2hOZNKbX",
    "effects": [],
    "flags": {},
-   "sort": 800,
+   "sort": 700,
    "ownership": {
     "default": 0
    },

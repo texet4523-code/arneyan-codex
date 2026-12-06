@@ -338,7 +338,9 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
     // Each container (a backpack, a Bag of Holding) is its own block with what's stowed in it.
     const consumableLike = i => i.type === "equipment" && !!(i.system.consumable?.use || i.system.charges?.max || i.system.scroll?.spell || i.system.ammoType || /^scroll\b/i.test(i._source?.name ?? ""));
     const gear = { equipped: [], weapons: [], armour: [], equipment: [], consumables: [], containers: [] };
-    for (const i of actor.items.filter(i => ["weapon", "armour", "equipment"].includes(i.type) && !holderOf(i)).sort(sort)) {
+    // A monster's own attacks (its stat block's weapons) stay on Actions; its Inventory is what it carries.
+    const statBlock = i => actor.type === "npc" && i.type === "weapon" && i.system?.source?.book === "mt";
+    for (const i of actor.items.filter(i => ["weapon", "armour", "equipment"].includes(i.type) && !holderOf(i) && !statBlock(i)).sort(sort)) {
       const r = gearRow(i);
       if (r.holds) gear.containers.push(r);
       else if (i.system.equipped) gear.equipped.push(r);
@@ -483,7 +485,7 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
       isCharacter, isNpc: !isCharacter, editable: this.isEditable, editMode: this.editMode,
       tabs: (isCharacter
         ? [["actions", "Actions"], ["spells", "Spells"], ["features", "Features"], ["skills", "Skills"], ["gear", "Inventory"], ["effects", "Effects"], ["downtime", "Downtime"], ["bio", "Biography"]]
-        : [["actions", "Actions"], ["spells", "Spells"], ["effects", "Effects"], ["bio", "Description"]])
+        : [["actions", "Actions"], ["spells", "Spells"], ["gear", "Inventory"], ["effects", "Effects"], ["bio", "Description"]])
         // Tabs this character's player hid (a non-caster's Spells): the tab cog brings them back (Jacob's Well, 8 Nov).
         .filter(([id]) => !hiddenTabsOf(actor).has(id) || id === this._activeTab)
         .map(([id, label]) => ({ id, label, active: id === this._activeTab })),

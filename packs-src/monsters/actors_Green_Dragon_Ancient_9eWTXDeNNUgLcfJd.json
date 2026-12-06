@@ -147,43 +147,6 @@
    "folder": null
   },
   {
-   "name": "Blindsight 60ft, darkvision 120ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
-   "system": {
-    "description": "<p>Blindsight <strong>60ft</strong>, darkvision <strong>120ft</strong>. Immune to poison.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "9EnRiuEvVC4x2iZu",
-   "_key": "!actors.items!9eWTXDeNNUgLcfJd.9EnRiuEvVC4x2iZu",
-   "effects": [],
-   "flags": {},
-   "sort": 200,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Amphibious",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
@@ -210,11 +173,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "bFVRU6VK4XSI6Yk8",
-   "_key": "!actors.items!9eWTXDeNNUgLcfJd.bFVRU6VK4XSI6Yk8",
+   "_id": "rCE6gxK1DgDZ5Zss",
+   "_key": "!actors.items!9eWTXDeNNUgLcfJd.rCE6gxK1DgDZ5Zss",
    "effects": [],
    "flags": {},
-   "sort": 300,
+   "sort": 200,
    "ownership": {
     "default": 0
    },
@@ -225,7 +188,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>90ft cone</strong> of poison; @Check[fort|dc:27]{Fortitude DC 27} for half of @Damage[15d6 poison]{15d6 poison damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>90ft cone</strong> of poison; @Check[fort|dc:27]{Fortitude DC 27} for half of @Damage[15d6 poison]{15d6 poison damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -247,11 +210,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "77YzqvYf3M9Ne49p",
-   "_key": "!actors.items!9eWTXDeNNUgLcfJd.77YzqvYf3M9Ne49p",
+   "_id": "02emsd9mhqvnKaOV",
+   "_key": "!actors.items!9eWTXDeNNUgLcfJd.02emsd9mhqvnKaOV",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },
@@ -284,11 +247,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "xSdrJIyy74U38q3S",
-   "_key": "!actors.items!9eWTXDeNNUgLcfJd.xSdrJIyy74U38q3S",
+   "_id": "0FjUW26dIvuEKpqp",
+   "_key": "!actors.items!9eWTXDeNNUgLcfJd.0FjUW26dIvuEKpqp",
    "effects": [],
    "flags": {},
-   "sort": 500,
+   "sort": 400,
    "ownership": {
     "default": 0
    },
@@ -299,7 +262,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, one creature that can hear the dragon makes a @Check[will|dc:25]{Will save DC 25} or regards it as a trusted friend for <strong>1 minute</strong>; the effect ends if the dragon or its allies harm it.</p>",
+    "description": "<p>Once per day, as its action, one creature that can hear the dragon makes a @Check[will|dc:25]{Will save DC 25} or regards it as a trusted friend for <strong>1 minute</strong>; the effect ends if the dragon or its allies harm it.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -321,11 +284,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "xgoUlCQ7hlF1kvqn",
-   "_key": "!actors.items!9eWTXDeNNUgLcfJd.xgoUlCQ7hlF1kvqn",
+   "_id": "IiDLA1IL7nlvjAfp",
+   "_key": "!actors.items!9eWTXDeNNUgLcfJd.IiDLA1IL7nlvjAfp",
    "effects": [],
    "flags": {},
-   "sort": 600,
+   "sort": 500,
    "ownership": {
     "default": 0
    },
@@ -336,7 +299,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, every creature within <strong>15ft</strong> makes a @Check[ref|dc:28]{Reflex save DC 28} or takes <strong>2d8</strong> damage and is knocked @Condition[prone]{Prone}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, every creature within <strong>15ft</strong> makes a @Check[ref|dc:28]{Reflex save DC 28} or takes <strong>2d8</strong> damage and is knocked @Condition[prone]{Prone}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -358,11 +321,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "vJD9DUxJhvDnS024",
-   "_key": "!actors.items!9eWTXDeNNUgLcfJd.vJD9DUxJhvDnS024",
+   "_id": "Y4poSxpczUCT2f3r",
+   "_key": "!actors.items!9eWTXDeNNUgLcfJd.Y4poSxpczUCT2f3r",
    "effects": [],
    "flags": {},
-   "sort": 700,
+   "sort": 600,
    "ownership": {
     "default": 0
    },
@@ -381,11 +344,11 @@
     "ability": "wis",
     "tier": "master"
    },
-   "_id": "yQcv1jIR1MpdFNbC",
-   "_key": "!actors.items!9eWTXDeNNUgLcfJd.yQcv1jIR1MpdFNbC",
+   "_id": "1UXcmTiZxpDW4eZX",
+   "_key": "!actors.items!9eWTXDeNNUgLcfJd.1UXcmTiZxpDW4eZX",
    "effects": [],
    "flags": {},
-   "sort": 800,
+   "sort": 700,
    "ownership": {
     "default": 0
    },
@@ -404,11 +367,11 @@
     "ability": "dex",
     "tier": "trained"
    },
-   "_id": "EqMkA0JFNKtJNVqG",
-   "_key": "!actors.items!9eWTXDeNNUgLcfJd.EqMkA0JFNKtJNVqG",
+   "_id": "Kzk7eX7vecslIdUi",
+   "_key": "!actors.items!9eWTXDeNNUgLcfJd.Kzk7eX7vecslIdUi",
    "effects": [],
    "flags": {},
-   "sort": 900,
+   "sort": 800,
    "ownership": {
     "default": 0
    },
@@ -427,11 +390,11 @@
     "ability": "cha",
     "tier": "trained"
    },
-   "_id": "ibT1hBuSVBAZNniH",
-   "_key": "!actors.items!9eWTXDeNNUgLcfJd.ibT1hBuSVBAZNniH",
+   "_id": "PM9RYh47iyxviXyf",
+   "_key": "!actors.items!9eWTXDeNNUgLcfJd.PM9RYh47iyxviXyf",
    "effects": [],
    "flags": {},
-   "sort": 1000,
+   "sort": 900,
    "ownership": {
     "default": 0
    },
@@ -450,11 +413,11 @@
     "ability": "wis",
     "tier": "trained"
    },
-   "_id": "y1P8zyBytnBBzRWj",
-   "_key": "!actors.items!9eWTXDeNNUgLcfJd.y1P8zyBytnBBzRWj",
+   "_id": "qIdFXiyQHwA2w64x",
+   "_key": "!actors.items!9eWTXDeNNUgLcfJd.qIdFXiyQHwA2w64x",
    "effects": [],
    "flags": {},
-   "sort": 1100,
+   "sort": 1000,
    "ownership": {
     "default": 0
    },
@@ -473,11 +436,11 @@
     "ability": "cha",
     "tier": "trained"
    },
-   "_id": "SDj3vFlO2ftRwH3N",
-   "_key": "!actors.items!9eWTXDeNNUgLcfJd.SDj3vFlO2ftRwH3N",
+   "_id": "FBogDR5AoIVQNfzY",
+   "_key": "!actors.items!9eWTXDeNNUgLcfJd.FBogDR5AoIVQNfzY",
    "effects": [],
    "flags": {},
-   "sort": 1200,
+   "sort": 1100,
    "ownership": {
     "default": 0
    },
@@ -516,10 +479,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "UMRoaUBzCiWKh1Wb",
-   "_key": "!actors.items!9eWTXDeNNUgLcfJd.UMRoaUBzCiWKh1Wb",
+   "_id": "mp4dpXEY75BszApZ",
+   "_key": "!actors.items!9eWTXDeNNUgLcfJd.mp4dpXEY75BszApZ",
    "effects": [],
-   "sort": 1300,
+   "sort": 1200,
    "ownership": {
     "default": 0
    },
@@ -558,10 +521,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "4Gco1A5TN2Y424In",
-   "_key": "!actors.items!9eWTXDeNNUgLcfJd.4Gco1A5TN2Y424In",
+   "_id": "HKTDCBh2zePy0QDW",
+   "_key": "!actors.items!9eWTXDeNNUgLcfJd.HKTDCBh2zePy0QDW",
    "effects": [],
-   "sort": 1400,
+   "sort": 1300,
    "ownership": {
     "default": 0
    },
@@ -600,10 +563,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "ZtyYegPrx4Y021Ti",
-   "_key": "!actors.items!9eWTXDeNNUgLcfJd.ZtyYegPrx4Y021Ti",
+   "_id": "MqpOVTzWxWC3hNRH",
+   "_key": "!actors.items!9eWTXDeNNUgLcfJd.MqpOVTzWxWC3hNRH",
    "effects": [],
-   "sort": 1500,
+   "sort": 1400,
    "ownership": {
     "default": 0
    },

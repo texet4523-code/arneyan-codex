@@ -147,48 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 60ft, darkvision 120ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
-   "system": {
-    "description": "<p>Blindsight <strong>60ft</strong>, darkvision <strong>120ft</strong>. Immune to psychic.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "8cTghoImoXOmCyZT",
-   "_key": "!actors.items!Mp9n6u3wnzqSgSmg.8cTghoImoXOmCyZT",
-   "effects": [],
-   "flags": {},
-   "sort": 200,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Breath Weapon",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>60ft cone</strong> of shimmering, maddening haze; @Check[will|dc:21]{Will DC 21} for half of @Damage[10d6 psychic]{10d6 psychic damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>60ft cone</strong> of shimmering, maddening haze; @Check[will|dc:21]{Will DC 21} for half of @Damage[10d6 psychic]{10d6 psychic damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -210,11 +173,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "bFsURz884t4FpwLY",
-   "_key": "!actors.items!Mp9n6u3wnzqSgSmg.bFsURz884t4FpwLY",
+   "_id": "zIiWrpyOzSQP3Aa3",
+   "_key": "!actors.items!Mp9n6u3wnzqSgSmg.zIiWrpyOzSQP3Aa3",
    "effects": [],
    "flags": {},
-   "sort": 300,
+   "sort": 200,
    "ownership": {
     "default": 0
    },
@@ -247,11 +210,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "my1YBZOlItwMqrKI",
-   "_key": "!actors.items!Mp9n6u3wnzqSgSmg.my1YBZOlItwMqrKI",
+   "_id": "MfW0yAvFc5pS9YG3",
+   "_key": "!actors.items!Mp9n6u3wnzqSgSmg.MfW0yAvFc5pS9YG3",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },
@@ -262,7 +225,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, it wraps itself in illusion: each creature within <strong>30ft</strong> makes a @Check[will|dc:18]{Will save DC 18} or loses track of it, and the dragon is @Condition[invisible]{Invisible} to that creature until the end of its next turn.</p>",
+    "description": "<p>Once per day, as its action, it wraps itself in illusion: each creature within <strong>30ft</strong> makes a @Check[will|dc:18]{Will save DC 18} or loses track of it, and the dragon is @Condition[invisible]{Invisible} to that creature until the end of its next turn.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -284,11 +247,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "thCkzCnuOCeSr3E6",
-   "_key": "!actors.items!Mp9n6u3wnzqSgSmg.thCkzCnuOCeSr3E6",
+   "_id": "5ASTLz3fT4Vl01Xm",
+   "_key": "!actors.items!Mp9n6u3wnzqSgSmg.5ASTLz3fT4Vl01Xm",
    "effects": [],
    "flags": {},
-   "sort": 500,
+   "sort": 400,
    "ownership": {
     "default": 0
    },
@@ -307,11 +270,11 @@
     "ability": "wis",
     "tier": "master"
    },
-   "_id": "5g40rBDQ4hfPgzqG",
-   "_key": "!actors.items!Mp9n6u3wnzqSgSmg.5g40rBDQ4hfPgzqG",
+   "_id": "RyjKrivvaaClnn1m",
+   "_key": "!actors.items!Mp9n6u3wnzqSgSmg.RyjKrivvaaClnn1m",
    "effects": [],
    "flags": {},
-   "sort": 600,
+   "sort": 500,
    "ownership": {
     "default": 0
    },
@@ -330,11 +293,11 @@
     "ability": "dex",
     "tier": "trained"
    },
-   "_id": "bPfNRvqFq1lGu8OC",
-   "_key": "!actors.items!Mp9n6u3wnzqSgSmg.bPfNRvqFq1lGu8OC",
+   "_id": "vrj02M9hDF4IVuiC",
+   "_key": "!actors.items!Mp9n6u3wnzqSgSmg.vrj02M9hDF4IVuiC",
    "effects": [],
    "flags": {},
-   "sort": 700,
+   "sort": 600,
    "ownership": {
     "default": 0
    },
@@ -353,11 +316,11 @@
     "ability": "cha",
     "tier": "trained"
    },
-   "_id": "XZqwj8JCdVLXKmUV",
-   "_key": "!actors.items!Mp9n6u3wnzqSgSmg.XZqwj8JCdVLXKmUV",
+   "_id": "KGsoMliAI9SqykgN",
+   "_key": "!actors.items!Mp9n6u3wnzqSgSmg.KGsoMliAI9SqykgN",
    "effects": [],
    "flags": {},
-   "sort": 800,
+   "sort": 700,
    "ownership": {
     "default": 0
    },
@@ -380,10 +343,10 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.skills.Item.m06LagBmOWY8Bapt"
    },
-   "_id": "zqjCbAKHvozeLTFk",
-   "_key": "!actors.items!Mp9n6u3wnzqSgSmg.zqjCbAKHvozeLTFk",
+   "_id": "tZM1xFWmSOmSqhIx",
+   "_key": "!actors.items!Mp9n6u3wnzqSgSmg.tZM1xFWmSOmSqhIx",
    "flags": {},
-   "sort": 900,
+   "sort": 800,
    "ownership": {
     "default": 0
    },
@@ -422,10 +385,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "vu8syWg5jS1CJ83B",
-   "_key": "!actors.items!Mp9n6u3wnzqSgSmg.vu8syWg5jS1CJ83B",
+   "_id": "M5662V4jdepsOkfJ",
+   "_key": "!actors.items!Mp9n6u3wnzqSgSmg.M5662V4jdepsOkfJ",
    "effects": [],
-   "sort": 1000,
+   "sort": 900,
    "ownership": {
     "default": 0
    },
@@ -464,10 +427,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "FQN3bNro14durHRD",
-   "_key": "!actors.items!Mp9n6u3wnzqSgSmg.FQN3bNro14durHRD",
+   "_id": "5G9jYwBLMwx35JdM",
+   "_key": "!actors.items!Mp9n6u3wnzqSgSmg.5G9jYwBLMwx35JdM",
    "effects": [],
-   "sort": 1100,
+   "sort": 1000,
    "ownership": {
     "default": 0
    },
@@ -506,10 +469,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "5bM9c2b5Pc8Fm4lH",
-   "_key": "!actors.items!Mp9n6u3wnzqSgSmg.5bM9c2b5Pc8Fm4lH",
+   "_id": "JCXjAJVKkq3NknnY",
+   "_key": "!actors.items!Mp9n6u3wnzqSgSmg.JCXjAJVKkq3NknnY",
    "effects": [],
-   "sort": 1200,
+   "sort": 1100,
    "ownership": {
     "default": 0
    },

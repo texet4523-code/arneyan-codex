@@ -157,7 +157,7 @@
    "type": "weapon",
    "img": "systems/arneyan/assets/icons/monster-tentacles-skull.svg",
    "system": {
-    "description": "",
+    "description": "<p>Used <strong>instead of</strong> the bite: one or the other, not both.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -477,11 +477,11 @@
    "folder": null
   },
   {
-   "name": "Sunlight Sensitivity",
+   "name": "Severe Sunlight Sensitivity",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-tentacles-skull.svg",
    "system": {
-    "description": "<p><strong>Disadvantage</strong> on attack rolls in bright sunlight.</p>",
+    "description": "<p>in direct sunlight, <strong>Disadvantage</strong> on attack rolls and on checks that rely on sight.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -500,16 +500,22 @@
     "className": "",
     "rules": [
      {
-      "key": "note.attack",
-      "value": "Sunlight Sensitivity: Disadvantage in sunlight"
+      "key": "adv.attack",
+      "value": "-1",
+      "when": "in direct sunlight (Severe Sunlight Sensitivity)"
+     },
+     {
+      "key": "adv.check",
+      "value": "-1",
+      "when": "checks that rely on sight, in direct sunlight (Severe Sunlight Sensitivity)"
      }
     ],
     "toggle": false,
     "active": false,
     "applies": []
    },
-   "_id": "LLUJUVa7qhIlV1jA",
-   "_key": "!actors.items!CWYhbVgW4TbgpV40.LLUJUVa7qhIlV1jA",
+   "_id": "FNCfEQjjxTzmrJ4M",
+   "_key": "!actors.items!CWYhbVgW4TbgpV40.FNCfEQjjxTzmrJ4M",
    "effects": [],
    "flags": {},
    "sort": 800,

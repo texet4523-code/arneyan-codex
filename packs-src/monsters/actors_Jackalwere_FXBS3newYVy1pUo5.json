@@ -151,7 +151,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-wolf-head.svg",
    "system": {
-    "description": "<p>Human, jackal-human hybrid or jackal, changing as an action.</p>",
+    "description": "<p>Human, jackal-human hybrid or jackal, changing as its action.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -188,7 +188,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-wolf-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, one creature within <strong>30ft</strong> that can see it makes a @Check[will|dc:11]{Will save DC 11} or falls @Condition[unconscious]{Unconscious} for <strong>10 minutes</strong>, waking if it takes damage or is shaken.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, one creature within <strong>30ft</strong> that can see it makes a @Check[will|dc:11]{Will save DC 11} or falls @Condition[unconscious]{Unconscious} for <strong>10 minutes</strong>, waking if it takes damage or is shaken.</p>",
     "source": {
      "book": "mt",
      "page": 0

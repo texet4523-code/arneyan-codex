@@ -147,48 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 60ft, darkvision 120ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
-   "system": {
-    "description": "<p>Blindsight <strong>60ft</strong>, darkvision <strong>120ft</strong>. Immune to fire.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "RpFHwfTpyXmloC7i",
-   "_key": "!actors.items!szUNXs8Y0mqWMRH7.RpFHwfTpyXmloC7i",
-   "effects": [],
-   "flags": {},
-   "sort": 200,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Breath Weapon",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>90ft line</strong>, <strong>5ft</strong> wide of fire; @Check[ref|dc:21]{Reflex DC 21} for half of @Damage[10d6 fire]{10d6 fire damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>90ft line</strong>, <strong>5ft</strong> wide of fire; @Check[ref|dc:21]{Reflex DC 21} for half of @Damage[10d6 fire]{10d6 fire damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -210,11 +173,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "0jrDCiZKQwqB36jv",
-   "_key": "!actors.items!szUNXs8Y0mqWMRH7.0jrDCiZKQwqB36jv",
+   "_id": "2KbNwLJcedq5oXmI",
+   "_key": "!actors.items!szUNXs8Y0mqWMRH7.2KbNwLJcedq5oXmI",
    "effects": [],
    "flags": {},
-   "sort": 300,
+   "sort": 200,
    "ownership": {
     "default": 0
    },
@@ -247,11 +210,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "gdRuYE3s8XyymThZ",
-   "_key": "!actors.items!szUNXs8Y0mqWMRH7.gdRuYE3s8XyymThZ",
+   "_id": "qHYKHxmuoItUzpI6",
+   "_key": "!actors.items!szUNXs8Y0mqWMRH7.qHYKHxmuoItUzpI6",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },
@@ -262,7 +225,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, throws sand in a <strong>30ft cone</strong>; creatures in it make a @Check[will|dc:21]{Will save DC 21} or fall asleep for <strong>1 minute</strong>, waking if damaged or shaken.</p>",
+    "description": "<p>Once per day, as its action, throws sand in a <strong>30ft cone</strong>; creatures in it make a @Check[will|dc:21]{Will save DC 21} or fall asleep for <strong>1 minute</strong>, waking if damaged or shaken.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -284,11 +247,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "obJjk8xTuSADSUtI",
-   "_key": "!actors.items!szUNXs8Y0mqWMRH7.obJjk8xTuSADSUtI",
+   "_id": "DogIDwoiGahNxyoz",
+   "_key": "!actors.items!szUNXs8Y0mqWMRH7.DogIDwoiGahNxyoz",
    "effects": [],
    "flags": {},
-   "sort": 500,
+   "sort": 400,
    "ownership": {
     "default": 0
    },
@@ -307,11 +270,11 @@
     "ability": "wis",
     "tier": "master"
    },
-   "_id": "wJaolUC553rLPfQh",
-   "_key": "!actors.items!szUNXs8Y0mqWMRH7.wJaolUC553rLPfQh",
+   "_id": "aeURjFMrJID7qRZX",
+   "_key": "!actors.items!szUNXs8Y0mqWMRH7.aeURjFMrJID7qRZX",
    "effects": [],
    "flags": {},
-   "sort": 600,
+   "sort": 500,
    "ownership": {
     "default": 0
    },
@@ -330,11 +293,11 @@
     "ability": "dex",
     "tier": "trained"
    },
-   "_id": "EWyfE46igjiXFPLp",
-   "_key": "!actors.items!szUNXs8Y0mqWMRH7.EWyfE46igjiXFPLp",
+   "_id": "PGj5XPUtd0eVlfcq",
+   "_key": "!actors.items!szUNXs8Y0mqWMRH7.PGj5XPUtd0eVlfcq",
    "effects": [],
    "flags": {},
-   "sort": 700,
+   "sort": 600,
    "ownership": {
     "default": 0
    },
@@ -353,11 +316,11 @@
     "ability": "cha",
     "tier": "trained"
    },
-   "_id": "kXGFWDEG2LFUKOHj",
-   "_key": "!actors.items!szUNXs8Y0mqWMRH7.kXGFWDEG2LFUKOHj",
+   "_id": "Sn680Z90iOZjVxxN",
+   "_key": "!actors.items!szUNXs8Y0mqWMRH7.Sn680Z90iOZjVxxN",
    "effects": [],
    "flags": {},
-   "sort": 800,
+   "sort": 700,
    "ownership": {
     "default": 0
    },
@@ -380,10 +343,10 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.skills.Item.m06LagBmOWY8Bapt"
    },
-   "_id": "wxETCzQy17no9oAq",
-   "_key": "!actors.items!szUNXs8Y0mqWMRH7.wxETCzQy17no9oAq",
+   "_id": "2yRkXGB7MUjrQfSo",
+   "_key": "!actors.items!szUNXs8Y0mqWMRH7.2yRkXGB7MUjrQfSo",
    "flags": {},
-   "sort": 900,
+   "sort": 800,
    "ownership": {
     "default": 0
    },
@@ -422,10 +385,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "knaV7ZsDtdpXb185",
-   "_key": "!actors.items!szUNXs8Y0mqWMRH7.knaV7ZsDtdpXb185",
+   "_id": "8SrscVLxFwkUbu3b",
+   "_key": "!actors.items!szUNXs8Y0mqWMRH7.8SrscVLxFwkUbu3b",
    "effects": [],
-   "sort": 1000,
+   "sort": 900,
    "ownership": {
     "default": 0
    },
@@ -464,10 +427,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "TlFwoWyYemHvbDpj",
-   "_key": "!actors.items!szUNXs8Y0mqWMRH7.TlFwoWyYemHvbDpj",
+   "_id": "uHgnwKtAGAn0dWaU",
+   "_key": "!actors.items!szUNXs8Y0mqWMRH7.uHgnwKtAGAn0dWaU",
    "effects": [],
-   "sort": 1100,
+   "sort": 1000,
    "ownership": {
     "default": 0
    },
@@ -506,10 +469,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "jFAFoKHGhAaNeEuC",
-   "_key": "!actors.items!szUNXs8Y0mqWMRH7.jFAFoKHGhAaNeEuC",
+   "_id": "Z5yVf2kYfhjtz8b8",
+   "_key": "!actors.items!szUNXs8Y0mqWMRH7.Z5yVf2kYfhjtz8b8",
    "effects": [],
-   "sort": 1200,
+   "sort": 1100,
    "ownership": {
     "default": 0
    },

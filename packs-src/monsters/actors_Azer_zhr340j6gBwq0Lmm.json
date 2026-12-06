@@ -59,7 +59,7 @@
    "resistances": "",
    "immunities": "fire, poison",
    "vulnerabilities": "",
-   "senses": "",
+   "senses": "Low-light vision",
    "isSolo": false,
    "soloType": "",
    "soloHalves": false,
@@ -281,7 +281,7 @@
   "sight": {
    "enabled": true,
    "range": 0,
-   "visionMode": "basic"
+   "visionMode": "lowLight"
   }
  },
  "ownership": {

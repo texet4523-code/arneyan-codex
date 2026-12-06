@@ -147,48 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 10ft, darkvision 60ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
-   "system": {
-    "description": "<p>Blindsight <strong>10ft</strong>, darkvision <strong>60ft</strong>. Immune to fire.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "QLEvUxgJWKI8HIDd",
-   "_key": "!actors.items!lNhe6jni9nLC6i1b.QLEvUxgJWKI8HIDd",
-   "effects": [],
-   "flags": {},
-   "sort": 200,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Breath Weapon",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>15ft cone</strong> of molten rock; @Check[ref|dc:15]{Reflex DC 15} for half of @Damage[4d6 fire]{4d6 fire damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>15ft cone</strong> of molten rock; @Check[ref|dc:15]{Reflex DC 15} for half of @Damage[4d6 fire]{4d6 fire damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -210,11 +173,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "fSsCtsnsQ0bLOJkm",
-   "_key": "!actors.items!lNhe6jni9nLC6i1b.fSsCtsnsQ0bLOJkm",
+   "_id": "hfzH8Xa3q4Bkeg9l",
+   "_key": "!actors.items!lNhe6jni9nLC6i1b.hfzH8Xa3q4Bkeg9l",
    "effects": [],
    "flags": {},
-   "sort": 300,
+   "sort": 200,
    "ownership": {
     "default": 0
    },
@@ -247,11 +210,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "QXfXWizJFpKR1saj",
-   "_key": "!actors.items!lNhe6jni9nLC6i1b.QXfXWizJFpKR1saj",
+   "_id": "w1NkVaCF3CofyaF0",
+   "_key": "!actors.items!lNhe6jni9nLC6i1b.w1NkVaCF3CofyaF0",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },
@@ -262,7 +225,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, it bursts with lava: each creature within <strong>10ft</strong> makes a @Check[ref|dc:14]{Reflex save DC 14} or is knocked @Condition[prone]{Prone} and its speed is 0 until the end of its next turn.</p>",
+    "description": "<p>Once per day, as its action, it bursts with lava: each creature within <strong>10ft</strong> makes a @Check[ref|dc:14]{Reflex save DC 14} or is knocked @Condition[prone]{Prone} and its speed is 0 until the end of its next turn.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -284,11 +247,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "x2Qir5rmtfh0goI1",
-   "_key": "!actors.items!lNhe6jni9nLC6i1b.x2Qir5rmtfh0goI1",
+   "_id": "hCfWUN8XK7PaZrkz",
+   "_key": "!actors.items!lNhe6jni9nLC6i1b.hCfWUN8XK7PaZrkz",
    "effects": [],
    "flags": {},
-   "sort": 500,
+   "sort": 400,
    "ownership": {
     "default": 0
    },
@@ -307,11 +270,11 @@
     "ability": "wis",
     "tier": "master"
    },
-   "_id": "XvwXauEF9yvoKGF0",
-   "_key": "!actors.items!lNhe6jni9nLC6i1b.XvwXauEF9yvoKGF0",
+   "_id": "burHT2dH4n5ABrJw",
+   "_key": "!actors.items!lNhe6jni9nLC6i1b.burHT2dH4n5ABrJw",
    "effects": [],
    "flags": {},
-   "sort": 600,
+   "sort": 500,
    "ownership": {
     "default": 0
    },
@@ -330,11 +293,11 @@
     "ability": "dex",
     "tier": "trained"
    },
-   "_id": "GyS02MqhQFXaZ5rn",
-   "_key": "!actors.items!lNhe6jni9nLC6i1b.GyS02MqhQFXaZ5rn",
+   "_id": "Bpi1ch8JCKbO0tQ7",
+   "_key": "!actors.items!lNhe6jni9nLC6i1b.Bpi1ch8JCKbO0tQ7",
    "effects": [],
    "flags": {},
-   "sort": 700,
+   "sort": 600,
    "ownership": {
     "default": 0
    },

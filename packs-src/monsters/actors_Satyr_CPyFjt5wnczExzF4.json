@@ -151,7 +151,7 @@
    "type": "weapon",
    "img": "systems/arneyan/assets/icons/monster-fairy.svg",
    "system": {
-    "description": "",
+    "description": "<p>Used <strong>instead of</strong> the ram: one or the other, not both.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -189,7 +189,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-fairy.svg",
    "system": {
-    "description": "<p>Once per day, as an action, it plays haunting music. Creatures within <strong>60ft</strong> make a @Check[will|dc:12]{Will save DC 12} or are @Condition[charmed]{Charmed}, @Condition[frightened]{Frightened} or @Condition[unconscious]{Unconscious} (asleep) for <strong>1 minute</strong> (satyr's choice).</p>",
+    "description": "<p>Once per day, as its action, it plays haunting music. Creatures within <strong>60ft</strong> make a @Check[will|dc:12]{Will save DC 12} or are @Condition[charmed]{Charmed}, @Condition[frightened]{Frightened} or @Condition[unconscious]{Unconscious} (asleep) for <strong>1 minute</strong> (satyr's choice).</p>",
     "source": {
      "book": "mt",
      "page": 0

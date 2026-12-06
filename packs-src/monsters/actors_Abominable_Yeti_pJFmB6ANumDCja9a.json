@@ -59,7 +59,7 @@
    "resistances": "",
    "immunities": "cold",
    "vulnerabilities": "",
-   "senses": "Darkvision 60ft",
+   "senses": "Low-light vision",
    "isSolo": false,
    "soloType": "",
    "soloHalves": false,
@@ -113,7 +113,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-tentacles-skull.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, one creature within <strong>30ft</strong> that can see it makes a @Check[fort|dc:20]{Fortitude save DC 20} or takes @Damage[6d6 cold]{6d6 cold damage} and is @Condition[paralysed]{Paralysed} for <strong>1 minute</strong> (repeating the save at the end of each of its turns).</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, one creature within <strong>30ft</strong> that can see it makes a @Check[fort|dc:20]{Fortitude save DC 20} or takes @Damage[6d6 cold]{6d6 cold damage} and is @Condition[paralysed]{Paralysed} for <strong>1 minute</strong> (repeating the save at the end of each of its turns).</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -150,7 +150,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-tentacles-skull.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, a <strong>30ft cone</strong> of freezing air; @Check[ref|dc:20]{Reflex DC 20} for half of @Damage[10d8 cold]{10d8 cold damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, a <strong>30ft cone</strong> of freezing air; @Check[ref|dc:20]{Reflex DC 20} for half of @Damage[10d8 cold]{10d8 cold damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -283,8 +283,8 @@
   },
   "sight": {
    "enabled": true,
-   "range": 60,
-   "visionMode": "darkvision"
+   "range": 0,
+   "visionMode": "lowLight"
   }
  },
  "ownership": {

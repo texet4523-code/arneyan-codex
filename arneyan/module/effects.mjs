@@ -131,7 +131,8 @@ export function chosenRules(sys, cl = null) {
 export function optionPickMax(sys, cl = null) {
   const max = String(sys?.optionChoice?.max ?? "").trim();
   if (!max) return (sys?.optionChoice?.options?.length ?? 0) ? 1 : 0;
-  return cl === null ? Infinity : usesMax(max, { cl, level: cl }, 1);
+  // `extra`: picks a feature adds on top (the Sculptor's and Blade's Pact pick, set when the item is prepared).
+  return cl === null ? Infinity : usesMax(max, { cl, level: cl }, 1) + (Number(sys?.optionChoice?.extra) || 0);
 }
 /** The options picked that count (in order, up to the number allowed at this level). */
 export function optionPicks(sys, cl = null) {

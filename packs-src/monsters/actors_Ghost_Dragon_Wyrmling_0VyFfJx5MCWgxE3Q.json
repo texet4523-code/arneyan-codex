@@ -147,43 +147,6 @@
    "folder": null
   },
   {
-   "name": "Blindsight 10ft, darkvision 60ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
-   "system": {
-    "description": "<p>Blindsight <strong>10ft</strong>, darkvision <strong>60ft</strong>. Immune to cold and necrotic.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "rTVXGS6YzekgEuPZ",
-   "_key": "!actors.items!0VyFfJx5MCWgxE3Q.rTVXGS6YzekgEuPZ",
-   "effects": [],
-   "flags": {},
-   "sort": 200,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Undead Nature",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
@@ -210,11 +173,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "clNOuQmE1c16OIy8",
-   "_key": "!actors.items!0VyFfJx5MCWgxE3Q.clNOuQmE1c16OIy8",
+   "_id": "pk3zz7xSjFa81FgM",
+   "_key": "!actors.items!0VyFfJx5MCWgxE3Q.pk3zz7xSjFa81FgM",
    "effects": [],
    "flags": {},
-   "sort": 300,
+   "sort": 200,
    "ownership": {
     "default": 0
    },
@@ -247,11 +210,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "TPp84JvZTfXZjHpD",
-   "_key": "!actors.items!0VyFfJx5MCWgxE3Q.TPp84JvZTfXZjHpD",
+   "_id": "9wWRBbz0lKkma2c6",
+   "_key": "!actors.items!0VyFfJx5MCWgxE3Q.9wWRBbz0lKkma2c6",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },
@@ -262,7 +225,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>15ft cone</strong> of grave-cold wind; @Check[fort|dc:15]{Fortitude DC 15} for half of @Damage[4d6 cold]{4d6 cold damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>15ft cone</strong> of grave-cold wind; @Check[fort|dc:15]{Fortitude DC 15} for half of @Damage[4d6 cold]{4d6 cold damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -284,11 +247,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "UGewXz992lcm6waS",
-   "_key": "!actors.items!0VyFfJx5MCWgxE3Q.UGewXz992lcm6waS",
+   "_id": "TNC46VsI3l5xTpGl",
+   "_key": "!actors.items!0VyFfJx5MCWgxE3Q.TNC46VsI3l5xTpGl",
    "effects": [],
    "flags": {},
-   "sort": 500,
+   "sort": 400,
    "ownership": {
     "default": 0
    },
@@ -321,11 +284,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "F37CphQr7BOgUaO1",
-   "_key": "!actors.items!0VyFfJx5MCWgxE3Q.F37CphQr7BOgUaO1",
+   "_id": "xbQypQraJ0hdUsUJ",
+   "_key": "!actors.items!0VyFfJx5MCWgxE3Q.xbQypQraJ0hdUsUJ",
    "effects": [],
    "flags": {},
-   "sort": 600,
+   "sort": 500,
    "ownership": {
     "default": 0
    },
@@ -336,7 +299,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, it wails for its lost hoard: each creature within <strong>10ft</strong> makes a @Check[will|dc:14]{Will save DC 14} or is @Condition[frightened]{Frightened} of it until the end of its next turn; a creature carrying anything taken from that hoard saves with <strong>Disadvantage</strong>.</p>",
+    "description": "<p>Once per day, as its action, it wails for its lost hoard: each creature within <strong>10ft</strong> makes a @Check[will|dc:14]{Will save DC 14} or is @Condition[frightened]{Frightened} of it until the end of its next turn; a creature carrying anything taken from that hoard saves with <strong>Disadvantage</strong>.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -358,11 +321,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "jzV2LW5Ym0yeGW8J",
-   "_key": "!actors.items!0VyFfJx5MCWgxE3Q.jzV2LW5Ym0yeGW8J",
+   "_id": "FQdPfWPkOls0IelE",
+   "_key": "!actors.items!0VyFfJx5MCWgxE3Q.FQdPfWPkOls0IelE",
    "effects": [],
    "flags": {},
-   "sort": 700,
+   "sort": 600,
    "ownership": {
     "default": 0
    },
@@ -395,11 +358,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "hxSxPMPZcrxLE9QT",
-   "_key": "!actors.items!0VyFfJx5MCWgxE3Q.hxSxPMPZcrxLE9QT",
+   "_id": "wVLJqQ1kymhOl5E2",
+   "_key": "!actors.items!0VyFfJx5MCWgxE3Q.wVLJqQ1kymhOl5E2",
    "effects": [],
    "flags": {},
-   "sort": 800,
+   "sort": 700,
    "ownership": {
     "default": 0
    },
@@ -418,11 +381,11 @@
     "ability": "wis",
     "tier": "master"
    },
-   "_id": "KGQVgrraZ4Rsh2vC",
-   "_key": "!actors.items!0VyFfJx5MCWgxE3Q.KGQVgrraZ4Rsh2vC",
+   "_id": "gntkvFrEG0kikDKY",
+   "_key": "!actors.items!0VyFfJx5MCWgxE3Q.gntkvFrEG0kikDKY",
    "effects": [],
    "flags": {},
-   "sort": 900,
+   "sort": 800,
    "ownership": {
     "default": 0
    },
@@ -441,11 +404,11 @@
     "ability": "dex",
     "tier": "trained"
    },
-   "_id": "Dpk1QMXdzwURjxXJ",
-   "_key": "!actors.items!0VyFfJx5MCWgxE3Q.Dpk1QMXdzwURjxXJ",
+   "_id": "OaEuhBpHspwefO2N",
+   "_key": "!actors.items!0VyFfJx5MCWgxE3Q.OaEuhBpHspwefO2N",
    "effects": [],
    "flags": {},
-   "sort": 1000,
+   "sort": 900,
    "ownership": {
     "default": 0
    },

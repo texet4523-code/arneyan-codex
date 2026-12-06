@@ -59,7 +59,7 @@
    "resistances": "",
    "immunities": "",
    "vulnerabilities": "",
-   "senses": "Darkvision 120ft",
+   "senses": "Deep darkvision 120ft",
    "isSolo": false,
    "soloType": "",
    "soloHalves": false,
@@ -113,7 +113,7 @@
    "type": "weapon",
    "img": "systems/arneyan/assets/icons/monster-person.svg",
    "system": {
-    "description": "<p>On a hit: plus poison (see the creature's abilities).</p>",
+    "description": "<p>On a hit: plus poison (see the creature's abilities).</p><p>Used <strong>instead of</strong> the heavy pick: one or the other, not both.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -666,7 +666,7 @@
   "sight": {
    "enabled": true,
    "range": 120,
-   "visionMode": "darkvision"
+   "visionMode": "deepDarkvision"
   }
  },
  "ownership": {

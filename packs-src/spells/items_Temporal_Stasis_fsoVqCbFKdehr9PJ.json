@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-transform.svg",
  "system": {
-  "description": "<p><strong>Touch; one creature. On a hit it freezes</strong> in time: it cannot move, be moved, be harmed or be targeted, and does not age or need anything. Lasts until you end it by touch, or Freedom (reverse of Imprisonment) or Mordenkainen's Disjunction frees it.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer</p>",
+  "description": "<p><strong>Touch; one creature. On a hit it freezes</strong> in time: it cannot move, be moved, be harmed or be targeted, and does not age or need anything.</p><ul><li>Lasts until you end it by touch, or Freedom (reverse of Imprisonment) or Mordenkainen's Disjunction frees it.</li><li>On a natural 20, only you, Mordenkainen's Disjunction, Wish or Miracle can free it.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer</p>",
   "source": {
    "book": "phb",
    "page": 0,

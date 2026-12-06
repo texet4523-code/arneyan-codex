@@ -20,7 +20,7 @@ assert.match(fs.readFileSync(new URL("../arneyan/module/riders.mjs", import.meta
 
 /* Worlds: the class rework runs again, so a Drake's Followers Barbarian is given Drake's Instincts. */
 const M = await import("../arneyan/module/migrate.mjs");
-assert.equal(M.CLASS_REWORK, "0.10.167");
+assert.equal(M.CLASS_REWORK, "0.10.170");
 {
   const KIT = "Compendium.arneyan.kits.Item.drake";
   const feats = drake.system.features.map(x => ({ name: x.name, level: x.level }));

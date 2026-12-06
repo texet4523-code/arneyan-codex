@@ -147,48 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 10ft, darkvision 60ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
-   "system": {
-    "description": "<p>Blindsight <strong>10ft</strong>, darkvision <strong>60ft</strong>. Immune to psychic.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "BfJaEwbA6uGqGPds",
-   "_key": "!actors.items!g7uy3AFHFVuEgJq3.BfJaEwbA6uGqGPds",
-   "effects": [],
-   "flags": {},
-   "sort": 200,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Breath Weapon",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>30ft line</strong>, <strong>5ft</strong> wide of pale moonlight; @Check[will|dc:12]{Will DC 12} for half of @Damage[3d6 psychic]{3d6 psychic damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>30ft line</strong>, <strong>5ft</strong> wide of pale moonlight; @Check[will|dc:12]{Will DC 12} for half of @Damage[3d6 psychic]{3d6 psychic damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -210,11 +173,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "Et6XVzXKhk9Pesx6",
-   "_key": "!actors.items!g7uy3AFHFVuEgJq3.Et6XVzXKhk9Pesx6",
+   "_id": "qId3Rj2hCRUBmvOi",
+   "_key": "!actors.items!g7uy3AFHFVuEgJq3.qId3Rj2hCRUBmvOi",
    "effects": [],
    "flags": {},
-   "sort": 300,
+   "sort": 200,
    "ownership": {
     "default": 0
    },
@@ -247,11 +210,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "lOHUkyNoeMcmdm7a",
-   "_key": "!actors.items!g7uy3AFHFVuEgJq3.lOHUkyNoeMcmdm7a",
+   "_id": "8qlByrlKQzDMisLn",
+   "_key": "!actors.items!g7uy3AFHFVuEgJq3.8qlByrlKQzDMisLn",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },
@@ -262,7 +225,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, it sheds a drowsy glow: each creature within <strong>10ft</strong> makes a @Check[will|dc:12]{Will save DC 12} or is <strong>Slowed</strong> until the end of its next turn.</p>",
+    "description": "<p>Once per day, as its action, it sheds a drowsy glow: each creature within <strong>10ft</strong> makes a @Check[will|dc:12]{Will save DC 12} or is <strong>Slowed</strong> until the end of its next turn.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -284,11 +247,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "qVZHbwKN38pgHta6",
-   "_key": "!actors.items!g7uy3AFHFVuEgJq3.qVZHbwKN38pgHta6",
+   "_id": "U0LgmxYZOjAoIxCW",
+   "_key": "!actors.items!g7uy3AFHFVuEgJq3.U0LgmxYZOjAoIxCW",
    "effects": [],
    "flags": {},
-   "sort": 500,
+   "sort": 400,
    "ownership": {
     "default": 0
    },
@@ -321,11 +284,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "jCAC8qASWvDPdeQ6",
-   "_key": "!actors.items!g7uy3AFHFVuEgJq3.jCAC8qASWvDPdeQ6",
+   "_id": "eGmMlihK68McnGx7",
+   "_key": "!actors.items!g7uy3AFHFVuEgJq3.eGmMlihK68McnGx7",
    "effects": [],
    "flags": {},
-   "sort": 600,
+   "sort": 500,
    "ownership": {
     "default": 0
    },
@@ -344,11 +307,11 @@
     "ability": "wis",
     "tier": "master"
    },
-   "_id": "lh1g2JYPCsJVZobO",
-   "_key": "!actors.items!g7uy3AFHFVuEgJq3.lh1g2JYPCsJVZobO",
+   "_id": "vuqFlpcG2lUE8vnc",
+   "_key": "!actors.items!g7uy3AFHFVuEgJq3.vuqFlpcG2lUE8vnc",
    "effects": [],
    "flags": {},
-   "sort": 700,
+   "sort": 600,
    "ownership": {
     "default": 0
    },
@@ -367,11 +330,11 @@
     "ability": "dex",
     "tier": "trained"
    },
-   "_id": "9XdOacn70j4NV6co",
-   "_key": "!actors.items!g7uy3AFHFVuEgJq3.9XdOacn70j4NV6co",
+   "_id": "dD0CKlgSysAlyMRT",
+   "_key": "!actors.items!g7uy3AFHFVuEgJq3.dD0CKlgSysAlyMRT",
    "effects": [],
    "flags": {},
-   "sort": 800,
+   "sort": 700,
    "ownership": {
     "default": 0
    },

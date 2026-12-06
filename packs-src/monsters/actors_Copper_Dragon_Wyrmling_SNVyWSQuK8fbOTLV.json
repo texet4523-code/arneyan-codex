@@ -147,48 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 10ft, darkvision 60ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
-   "system": {
-    "description": "<p>Blindsight <strong>10ft</strong>, darkvision <strong>60ft</strong>. Immune to acid.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "rd8ABOqEz83OSwzQ",
-   "_key": "!actors.items!SNVyWSQuK8fbOTLV.rd8ABOqEz83OSwzQ",
-   "effects": [],
-   "flags": {},
-   "sort": 200,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Breath Weapon",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>30ft line</strong>, <strong>5ft</strong> wide of acid; @Check[ref|dc:13]{Reflex DC 13} for half of @Damage[3d6 acid]{3d6 acid damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>30ft line</strong>, <strong>5ft</strong> wide of acid; @Check[ref|dc:13]{Reflex DC 13} for half of @Damage[3d6 acid]{3d6 acid damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -210,11 +173,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "eQwTm0d7LaN9Wu73",
-   "_key": "!actors.items!SNVyWSQuK8fbOTLV.eQwTm0d7LaN9Wu73",
+   "_id": "aB7TPgoiLVbo5y4B",
+   "_key": "!actors.items!SNVyWSQuK8fbOTLV.aB7TPgoiLVbo5y4B",
    "effects": [],
    "flags": {},
-   "sort": 300,
+   "sort": 200,
    "ownership": {
     "default": 0
    },
@@ -247,11 +210,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "tIOgXjlpga06QYBJ",
-   "_key": "!actors.items!SNVyWSQuK8fbOTLV.tIOgXjlpga06QYBJ",
+   "_id": "tsCSygvlVx9oEfXy",
+   "_key": "!actors.items!SNVyWSQuK8fbOTLV.tsCSygvlVx9oEfXy",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },
@@ -262,7 +225,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, one creature within <strong>30ft</strong> that can hear it makes a @Check[will|dc:13]{Will save DC 13} or is @Condition[incapacitated]{Incapacitated} with laughter for <strong>1 round</strong>.</p>",
+    "description": "<p>Once per day, as its action, one creature within <strong>30ft</strong> that can hear it makes a @Check[will|dc:13]{Will save DC 13} or is @Condition[incapacitated]{Incapacitated} with laughter for <strong>1 round</strong>.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -284,11 +247,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "YMz4SWVXefTrtCle",
-   "_key": "!actors.items!SNVyWSQuK8fbOTLV.YMz4SWVXefTrtCle",
+   "_id": "GNctmFzziQtXjLVG",
+   "_key": "!actors.items!SNVyWSQuK8fbOTLV.GNctmFzziQtXjLVG",
    "effects": [],
    "flags": {},
-   "sort": 500,
+   "sort": 400,
    "ownership": {
     "default": 0
    },
@@ -307,11 +270,11 @@
     "ability": "wis",
     "tier": "master"
    },
-   "_id": "Qj4JsN8BIFBiNWi3",
-   "_key": "!actors.items!SNVyWSQuK8fbOTLV.Qj4JsN8BIFBiNWi3",
+   "_id": "DxY2oLtz25nOoifh",
+   "_key": "!actors.items!SNVyWSQuK8fbOTLV.DxY2oLtz25nOoifh",
    "effects": [],
    "flags": {},
-   "sort": 600,
+   "sort": 500,
    "ownership": {
     "default": 0
    },
@@ -330,11 +293,11 @@
     "ability": "dex",
     "tier": "trained"
    },
-   "_id": "cJb4N7elLfX82BfS",
-   "_key": "!actors.items!SNVyWSQuK8fbOTLV.cJb4N7elLfX82BfS",
+   "_id": "6I95JyoxfijzWWDC",
+   "_key": "!actors.items!SNVyWSQuK8fbOTLV.6I95JyoxfijzWWDC",
    "effects": [],
    "flags": {},
-   "sort": 700,
+   "sort": 600,
    "ownership": {
     "default": 0
    },

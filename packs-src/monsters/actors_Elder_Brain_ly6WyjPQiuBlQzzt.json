@@ -187,7 +187,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-brain-tentacle.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, each creature within <strong>60ft</strong> makes a @Check[will|dc:23]{Will save DC 23}, taking @Damage[5d10 psychic]{5d10 psychic damage} and being @Condition[stunned]{Stunned} for <strong>1 round</strong> on a failure, or half damage on a success.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, each creature within <strong>60ft</strong> makes a @Check[will|dc:23]{Will save DC 23}, taking @Damage[5d10 psychic]{5d10 psychic damage} and being @Condition[stunned]{Stunned} for <strong>1 round</strong> on a failure, or half damage on a success.</p>",
     "source": {
      "book": "mt",
      "page": 0

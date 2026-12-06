@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-pentacle.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Once per encounter, one Path gift, signature blast or Eldritch Strike costs no Patron Favour. Bound Servant works <strong>twice per day</strong>.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Once per encounter, one Path gift, signature blast or Eldritch Strike costs no Patron Favour. With the Pact of the Chain, Persistent Summon works <strong>twice per day</strong>.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -25,7 +25,7 @@
  },
  "effects": [],
  "folder": "T3ndcZaUyzMXclDX",
- "sort": 8,
+ "sort": 9,
  "ownership": {
   "default": 0
  },

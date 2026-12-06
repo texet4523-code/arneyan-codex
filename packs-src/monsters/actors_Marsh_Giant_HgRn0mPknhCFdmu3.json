@@ -113,7 +113,7 @@
    "type": "weapon",
    "img": "systems/arneyan/assets/icons/monster-giant.svg",
    "system": {
-    "description": "",
+    "description": "<p>Used <strong>instead of</strong> the barbed harpoon: one or the other, not both.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -225,7 +225,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-giant.svg",
    "system": {
-    "description": "<p>Once per day, as an action, it calls on the powers of the deep sea: each creature within <strong>20ft</strong> makes a @Check[will|dc:15]{Will save DC 15} or is @Condition[frightened]{Frightened} until the end of its next turn.</p>",
+    "description": "<p>Once per day, as its action, it calls on the powers of the deep sea: each creature within <strong>20ft</strong> makes a @Check[will|dc:15]{Will save DC 15} or is @Condition[frightened]{Frightened} until the end of its next turn.</p>",
     "source": {
      "book": "mt",
      "page": 0

@@ -147,11 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 30ft, darkvision 120ft",
+   "name": "Immune to acid",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Blindsight <strong>30ft</strong>, darkvision <strong>120ft</strong>. Immune to acid. Breathes air and water.</p>",
+    "description": "<p>Immune to acid. Breathes air and water.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -173,8 +173,8 @@
     "active": false,
     "applies": []
    },
-   "_id": "DJPbpevqVaKhgHik",
-   "_key": "!actors.items!4P9UbqYGid7wKM2J.DJPbpevqVaKhgHik",
+   "_id": "u2Cx1cq2suUS1EEg",
+   "_key": "!actors.items!4P9UbqYGid7wKM2J.u2Cx1cq2suUS1EEg",
    "effects": [],
    "flags": {},
    "sort": 200,
@@ -188,7 +188,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>30ft cone</strong> of scalding brine; @Check[ref|dc:16]{Reflex DC 16} for half of @Damage[6d6 acid]{6d6 acid damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>30ft cone</strong> of scalding brine; @Check[ref|dc:16]{Reflex DC 16} for half of @Damage[6d6 acid]{6d6 acid damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -262,7 +262,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, it churns the water or air around it: each creature within <strong>20ft</strong> makes a @Check[fort|dc:15]{Fortitude save DC 15} or is pulled up to <strong>10ft</strong> towards it and knocked @Condition[prone]{Prone}.</p>",
+    "description": "<p>Once per day, as its action, it churns the water or air around it: each creature within <strong>20ft</strong> makes a @Check[fort|dc:15]{Fortitude save DC 15} or is pulled up to <strong>10ft</strong> towards it and knocked @Condition[prone]{Prone}.</p>",
     "source": {
      "book": "mt",
      "page": 0

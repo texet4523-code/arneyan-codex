@@ -336,7 +336,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-vampire-dracula.svg",
    "system": {
-    "description": "<p>Takes @Damage[2d6 radiant]{2d6 radiant damage} at the start of each turn in sunlight.</p><ul><li>Running water deals <strong>2d6</strong> per turn.</li><li>A stake through the heart destroys it in its coffin.</li><li>It cannot enter a home uninvited, will not willingly come within <strong>10ft</strong> of garlic or a holy symbol held out as an action, and casts no reflection.</li></ul>",
+    "description": "<p>Takes @Damage[2d6 radiant]{2d6 radiant damage} at the start of each turn in sunlight.</p><ul><li>Running water deals <strong>2d6</strong> per turn.</li><li>A stake through the heart destroys it in its coffin.</li><li>It cannot enter a home uninvited, will not willingly come within <strong>10ft</strong> of garlic or a holy symbol someone holds out as their action, and casts no reflection.</li></ul>",
     "source": {
      "book": "mt",
      "page": 0

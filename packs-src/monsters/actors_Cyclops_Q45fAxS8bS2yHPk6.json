@@ -113,7 +113,7 @@
    "type": "weapon",
    "img": "systems/arneyan/assets/icons/monster-cyclops.svg",
    "system": {
-    "description": "",
+    "description": "<p>Used <strong>instead of</strong> the greatclub: one or the other, not both.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -188,7 +188,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-cyclops.svg",
    "system": {
-    "description": "<p>Once per day, as an action, curses a creature within <strong>60ft</strong>; @Check[will|dc:14]{Will DC 14} or <strong>Disadvantage</strong> on its attack rolls for <strong>1 minute</strong>.</p>",
+    "description": "<p>Once per day, as its action, curses a creature within <strong>60ft</strong>; @Check[will|dc:14]{Will DC 14} or <strong>Disadvantage</strong> on its attack rolls for <strong>1 minute</strong>.</p>",
     "source": {
      "book": "mt",
      "page": 0

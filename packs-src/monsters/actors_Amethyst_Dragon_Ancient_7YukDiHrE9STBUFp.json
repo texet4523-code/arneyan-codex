@@ -147,11 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 60ft, darkvision 120ft",
+   "name": "Immune to force",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Blindsight <strong>60ft</strong>, darkvision <strong>120ft</strong>. Immune to force. Telepathy <strong>120ft</strong>.</p>",
+    "description": "<p>Immune to force. Telepathy <strong>120ft</strong>.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -173,8 +173,8 @@
     "active": false,
     "applies": []
    },
-   "_id": "TVpXba8Ggl201EzZ",
-   "_key": "!actors.items!7YukDiHrE9STBUFp.TVpXba8Ggl201EzZ",
+   "_id": "kXQBHBLlf0fpHICB",
+   "_key": "!actors.items!7YukDiHrE9STBUFp.kXQBHBLlf0fpHICB",
    "effects": [],
    "flags": {},
    "sort": 200,
@@ -188,7 +188,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>90ft cone</strong> of crushing force; @Check[ref|dc:30]{Reflex DC 30} for half of @Damage[15d6 force]{15d6 force damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>90ft cone</strong> of crushing force; @Check[ref|dc:30]{Reflex DC 30} for half of @Damage[15d6 force]{15d6 force damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -262,7 +262,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, it bends the pull of the earth: each creature within <strong>30ft</strong> makes a @Check[ref|dc:30]{Reflex save DC 30} or is pulled <strong>15ft</strong> towards it and its speed is halved until the end of its next turn.</p>",
+    "description": "<p>Once per day, as its action, it bends the pull of the earth: each creature within <strong>30ft</strong> makes a @Check[ref|dc:30]{Reflex save DC 30} or is pulled <strong>15ft</strong> towards it and its speed is halved until the end of its next turn.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -299,7 +299,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, every creature within <strong>15ft</strong> makes a @Check[ref|dc:31]{Reflex save DC 31} or takes <strong>2d8</strong> damage and is knocked @Condition[prone]{Prone}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, every creature within <strong>15ft</strong> makes a @Check[ref|dc:31]{Reflex save DC 31} or takes <strong>2d8</strong> damage and is knocked @Condition[prone]{Prone}.</p>",
     "source": {
      "book": "mt",
      "page": 0

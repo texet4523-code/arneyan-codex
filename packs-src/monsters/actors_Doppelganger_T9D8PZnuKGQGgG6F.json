@@ -59,7 +59,7 @@
    "resistances": "",
    "immunities": "condition:charmed",
    "vulnerabilities": "",
-   "senses": "Darkvision 60ft",
+   "senses": "Low-light vision",
    "isSolo": false,
    "soloType": "",
    "soloHalves": false,
@@ -150,7 +150,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-tentacles-skull.svg",
    "system": {
-    "description": "<p>As an action, it becomes any Small or Medium humanoid it has seen, or returns to its true form. Its gear does not change.</p>",
+    "description": "<p>As its action, it becomes any Small or Medium humanoid it has seen, or returns to its true form. Its gear does not change.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -187,7 +187,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-tentacles-skull.svg",
    "system": {
-    "description": "<p>As an action, it reads the surface thoughts of one creature within <strong>60ft</strong>. It has <strong>Advantage</strong> on Insight and Deception checks against that creature.</p>",
+    "description": "<p>As its action, it reads the surface thoughts of one creature within <strong>60ft</strong>. It has <strong>Advantage</strong> on Insight and Deception checks against that creature.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -320,8 +320,8 @@
   },
   "sight": {
    "enabled": true,
-   "range": 60,
-   "visionMode": "darkvision"
+   "range": 0,
+   "visionMode": "lowLight"
   }
  },
  "ownership": {

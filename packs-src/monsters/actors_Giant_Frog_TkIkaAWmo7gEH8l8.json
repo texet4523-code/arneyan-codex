@@ -59,7 +59,7 @@
    "resistances": "",
    "immunities": "",
    "vulnerabilities": "",
-   "senses": "Darkvision 30ft",
+   "senses": "Low-light vision",
    "isSolo": false,
    "soloType": "",
    "soloHalves": false,
@@ -283,8 +283,8 @@
   },
   "sight": {
    "enabled": true,
-   "range": 30,
-   "visionMode": "darkvision"
+   "range": 0,
+   "visionMode": "lowLight"
   }
  },
  "ownership": {

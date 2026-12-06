@@ -139,13 +139,20 @@ export function ridersFor(actor, weapon, target, { melee = !weapon?.system?.rang
   if (ha && challenged && levelIn(actor, "Knight") >= 15 && weaponDiceOf(weapon) && ha.usesCount && ha.usesCount.value > 0) out.push({ key: "honour-doubled", label: "Honour Attack: double the dice", text: "Once per encounter, your first hit on your Challenged foe doubles the weapon's damage dice (flat modifiers are not doubled). Rolled here in place of the card's damage. One doubling per hit (not with a lance's charge).", doubled: true, spend: ha, item: ha, joins: ["knights-favour"] });
   // Rogue and Assassin: the extra dice (once a round).
   const ex = feature(actor, "Exploit"), exa = actOf(ex, "Exploit damage");
-  if (exa) out.push({ key: "exploit", label: "Exploit dice", text: exa.text || "Exploit's extra dice (its conditions met: see the card).", damage: { formula: exa.formula, type: exa.damageType || weapon.system.damageType || "" }, item: ex });
+  if (exa) out.push({ key: "exploit", label: `Exploit dice${exa.formula ? ` (+${exa.formula})` : ""}`, text: exa.text || "Exploit's extra dice (its conditions met: see the card).", damage: { formula: exa.formula, type: exa.damageType || weapon.system.damageType || "" }, item: ex });
+  // Backstab (Rogue): a Light or Finesse melee hit on a creature that can't see you multiplies the weapon's dice (the
+  // Progression Table's multiplier at this level); not with Exploit. Its button rolls the hit's damage in place of the card's.
+  const bs = feature(actor, "Backstab"), bsa = actOf(bs, "Backstab");
+  const bsMult = Number(String(bsa?.text ?? "").match(/damage dice by (\d+)/i)?.[1]) || 0;
+  if (bs && bsMult > 1 && melee && /\b(light|finesse)\b/i.test(String(weapon.system?.traits ?? "")) && weaponDiceOf(weapon)) {
+    out.push({ key: "backstab", label: `Backstab: ×${bsMult} weapon dice (${multipliedDice(weaponDiceOf(weapon), bsMult)})`, text: `Only if it can't see you: the hit's weapon dice ×${bsMult} (flat modifiers are not multiplied). Rolled here in place of the card's damage. Not with Exploit; it counts as an Exploit for Snatch, Dirty Fighting and your kit.`, doubled: true, mult: bsMult, item: bs, joins: ["dirty-fighting", "guild-contract"] });
+  }
   const sa = feature(actor, "Sneak Attack"), saa = actOf(sa, "Sneak Attack damage");
   // A Sneak Attack and the extra dice that go with it (one family: any of them can land on the same hit).
   const saJoins = key => SA_FAMILY.filter(k => k !== key);
   // Cold Blood (15th): every Sneak Attack die ignores Resistance to physical damage (not immunity).
   const cold = !!feature(actor, "Cold Blood");
-  if (saa) out.push({ key: "sneak-attack", label: "Sneak Attack dice", text: saa.text || "Sneak Attack's extra dice.", damage: { formula: saa.formula, type: saa.damageType || weapon.system.damageType || "", sure: cold }, item: sa, joins: saJoins("sneak-attack") });
+  if (saa) out.push({ key: "sneak-attack", label: `Sneak Attack dice${saa.formula ? ` (+${saa.formula})` : ""}`, text: saa.text || "Sneak Attack's extra dice.", damage: { formula: saa.formula, type: saa.damageType || weapon.system.damageType || "", sure: cold }, item: sa, joins: saJoins("sneak-attack") });
   const fb = feature(actor, "First Blood"), fba = acts(fb)[0];
   if (fba && target) out.push({ key: "first-blood", label: "First Blood die", text: fba.text || "First Blood: one extra Sneak Attack die against a creature that hasn't acted yet.", damage: { formula: fba.formula, type: fba.damageType || weapon.system.damageType || "", sure: cold }, item: fb, joins: saJoins("first-blood") });
   if (saa) {
@@ -312,19 +319,21 @@ export function ridersHtml(list, free) {
   return `<div class="arn-riders">${riders ? `<div class="arn-tiny arn-muted">Riders on this hit (one, unless one names the other):</div>${riders}` : ""}${others ? `<div class="arn-tiny arn-muted">Also on this hit:</div>${others}` : ""}</div>`;
 }
 
-/** A weapon's damage dice doubled ("1d8" gives "2d8"; "2d6+1d4" gives "4d6+2d4"). Pure. */
-export const doubledDice = dice => String(dice ?? "").replace(/(\d*)d(\d+)/gi, (_, n, f) => `${2 * (Number(n) || 1)}d${f}`);
+/** A weapon's damage dice multiplied ("1d8" by 3 gives "3d8"; "2d6+1d4" by 2 gives "4d6+2d4"). Pure. */
+export const multipliedDice = (dice, n = 2) => String(dice ?? "").replace(/(\d*)d(\d+)/gi, (_, c, f) => `${n * (Number(c) || 1)}d${f}`);
+/** A weapon's damage dice doubled. Pure. */
+export const doubledDice = dice => multipliedDice(dice, 2);
 
 async function useRider(message, actor, weapon, target, r, ev) {
   let done = null;
   if (r.doubled) {
     // The hit's damage, with the weapon's dice doubled; its use is spent once the roll is made.
-    if (r.spend.usesCount && r.spend.usesCount.value < 1) { ui.notifications.warn(`${r.spend.name}: no use left this encounter.`); return false; }
+    if (r.spend?.usesCount && r.spend.usesCount.value < 1) { ui.notifications.warn(`${r.spend.name}: no use left this encounter.`); return false; }
     const f = message.flags?.[SYS] ?? {};
     const crit = cardCrit(f);
-    done = await actor.rollDamage(weapon, { crit, include: f.include ?? [], hits: target ? [{ name: target.name, uuid: target.uuid }] : null, offhand: !!f.offhand, bonus: f.featureBonus ?? null, dice: doubledDice(f.weaponDice || weaponDiceOf(weapon)), noPowerAttack: !!f.noPowerAttack });
+    done = await actor.rollDamage(weapon, { crit, include: f.include ?? [], hits: target ? [{ name: target.name, uuid: target.uuid }] : null, offhand: !!f.offhand, bonus: f.featureBonus ?? null, dice: multipliedDice(f.weaponDice || weaponDiceOf(weapon), r.mult ?? 2), noPowerAttack: !!f.noPowerAttack });
     done = done !== false && done !== null && done !== undefined;
-    if (done) await r.spend._spendUses(1);
+    if (done && r.spend) await r.spend._spendUses(1);
   } else if (r.act) { done = await r.item._useActivity(r.act, ev); if (Array.isArray(done)) done = done.length > 0; }
   else if (r.use) done = await r.use.use(ev);
   else if (r.poison) done = await poisonHit(actor, weapon, target, r.poison);

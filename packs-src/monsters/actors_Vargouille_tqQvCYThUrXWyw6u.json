@@ -156,7 +156,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-devil-mask.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, each creature within <strong>30ft</strong> that can hear it makes a @Check[will|dc:12]{Will save DC 12} or is @Condition[frightened]{Frightened} until the end of its next turn; a @Condition[frightened]{Frightened} creature that fails is also @Condition[stunned]{Stunned}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, each creature within <strong>30ft</strong> that can hear it makes a @Check[will|dc:12]{Will save DC 12} or is @Condition[frightened]{Frightened} until the end of its next turn; a @Condition[frightened]{Frightened} creature that fails is also @Condition[stunned]{Stunned}.</p>",
     "source": {
      "book": "mt",
      "page": 0

@@ -33,6 +33,7 @@ import { registerGmTools } from "./gmtools.mjs";
 import { registerPeriodicUses } from "./periodic.mjs";
 import { registerStairs } from "./stairs.mjs";
 import { registerTokenizer } from "./tokenizer.mjs";
+import { registerFallen } from "./fallen.mjs";
 import { registerWorld } from "./world.mjs";
 import { registerArt } from "./art.mjs";
 import { registerBulkSelect } from "./bulkselect.mjs";
@@ -120,6 +121,7 @@ Hooks.once("init", () => {
   registerPeriodicUses();
   registerStairs();
   registerTokenizer();
+  registerFallen();
   registerWorld();
   registerArt();
   registerRedo();
@@ -209,6 +211,12 @@ Hooks.once("init", () => {
   game.settings.register(SYS, "rerollHitDieOnes", {
     name: "Reroll 1s on Hit Dice", hint: "When a level's Hit Die is rolled (2nd to 10th level), a 1 is rolled again once (the second roll stands). Off: a 1 stands. 1st level is always the full Hit Die + Con.",
     scope: "world", config: true, type: Boolean, default: true
+  });
+
+  // HB v0.10.134 (K383): a critical hit rolls the weapon's own dice twice; a table can instead double one roll.
+  game.settings.register(SYS, "doubledCrits", {
+    name: "Doubled crits (optional rule)", hint: "On a critical hit, roll the weapon's own damage dice once and double the result, instead of rolling them twice (Codex, Critical Hits & Critical Fails). Extra dice from features, spells and magic are rolled once either way.",
+    scope: "world", config: true, type: Boolean, default: false
   });
 
   // Text enricher: @PHB[123] and @MT[45] become page links in any description or journal.

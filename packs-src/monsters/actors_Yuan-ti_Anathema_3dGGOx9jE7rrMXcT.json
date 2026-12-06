@@ -59,7 +59,7 @@
    "resistances": "",
    "immunities": "poison",
    "vulnerabilities": "",
-   "senses": "Darkvision 60ft, Blindsight 30ft",
+   "senses": "Blindsight 30ft, Low-light vision",
    "isSolo": true,
    "soloType": "Spellcaster",
    "soloHalves": false,
@@ -153,11 +153,11 @@
    "folder": null
   },
   {
-   "name": "Darkvision 60ft, blindsight 30ft",
+   "name": "Immune to poison",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-tentacles-skull.svg",
    "system": {
-    "description": "<p>Darkvision <strong>60ft</strong>, blindsight <strong>30ft</strong>. Immune to poison. Six heads: it cannot be surprised and has <strong>Advantage</strong> on Perception checks.</p>",
+    "description": "<p>Immune to poison. Six heads: it cannot be surprised and has <strong>Advantage</strong> on Perception checks.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -179,8 +179,8 @@
     "active": false,
     "applies": []
    },
-   "_id": "NhGwgsoKXGwzQrim",
-   "_key": "!actors.items!3dGGOx9jE7rrMXcT.NhGwgsoKXGwzQrim",
+   "_id": "CAmgSLJO07r1YRUq",
+   "_key": "!actors.items!3dGGOx9jE7rrMXcT.CAmgSLJO07r1YRUq",
    "effects": [],
    "flags": {},
    "sort": 200,
@@ -194,7 +194,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-tentacles-skull.svg",
    "system": {
-    "description": "<p>As an action, it becomes a Huge giant snake or returns to its own form.</p>",
+    "description": "<p>As its action, it becomes a Huge giant snake or returns to its own form.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -953,8 +953,8 @@
   },
   "sight": {
    "enabled": true,
-   "range": 60,
-   "visionMode": "darkvision"
+   "range": 0,
+   "visionMode": "lowLight"
   }
  },
  "ownership": {

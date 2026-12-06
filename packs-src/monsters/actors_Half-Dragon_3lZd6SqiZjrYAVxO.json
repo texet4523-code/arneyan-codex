@@ -113,7 +113,7 @@
    "type": "weapon",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "",
+    "description": "<p>Used <strong>instead of</strong> the longsword ×2: one or the other, not both.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -184,48 +184,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 10ft, darkvision 60ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
-   "system": {
-    "description": "<p>Blindsight <strong>10ft</strong>, darkvision <strong>60ft</strong>. Immune to fire.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "MPHxl5To8KeusO9r",
-   "_key": "!actors.items!3lZd6SqiZjrYAVxO.MPHxl5To8KeusO9r",
-   "effects": [],
-   "flags": {},
-   "sort": 300,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Breath Weapon",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, exhales a <strong>15ft cone</strong> of fire; @Check[ref|dc:14]{Reflex DC 14} for half of @Damage[2d6 fire]{2d6 fire damage}.</p>",
+    "description": "<p>Once per day, as its action, exhales a <strong>15ft cone</strong> of fire; @Check[ref|dc:14]{Reflex DC 14} for half of @Damage[2d6 fire]{2d6 fire damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -247,11 +210,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "w9tOS3UXe8qYtCnH",
-   "_key": "!actors.items!3lZd6SqiZjrYAVxO.w9tOS3UXe8qYtCnH",
+   "_id": "MmA8FesjX5hTjudl",
+   "_key": "!actors.items!3lZd6SqiZjrYAVxO.MmA8FesjX5hTjudl",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },
@@ -284,11 +247,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "RHxt1qk6PIboXrvf",
-   "_key": "!actors.items!3lZd6SqiZjrYAVxO.RHxt1qk6PIboXrvf",
+   "_id": "SvUfXpG1GsTpqE1Y",
+   "_key": "!actors.items!3lZd6SqiZjrYAVxO.SvUfXpG1GsTpqE1Y",
    "effects": [],
    "flags": {},
-   "sort": 500,
+   "sort": 400,
    "ownership": {
     "default": 0
    },
@@ -321,11 +284,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "WBMtF8xZdKsVWMdm",
-   "_key": "!actors.items!3lZd6SqiZjrYAVxO.WBMtF8xZdKsVWMdm",
+   "_id": "KjdbYduib8MPyIpZ",
+   "_key": "!actors.items!3lZd6SqiZjrYAVxO.KjdbYduib8MPyIpZ",
    "effects": [],
    "flags": {},
-   "sort": 600,
+   "sort": 500,
    "ownership": {
     "default": 0
    },

@@ -147,48 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 10ft, darkvision 60ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
-   "system": {
-    "description": "<p>Blindsight <strong>10ft</strong>, darkvision <strong>60ft</strong>. Immune to force.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "9kAWLpG6MwOm5utF",
-   "_key": "!actors.items!v26sx77Vpvsjn13z.9kAWLpG6MwOm5utF",
-   "effects": [],
-   "flags": {},
-   "sort": 200,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Breath Weapon",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>30ft line</strong>, <strong>5ft</strong> wide of shimmering force; @Check[ref|dc:16]{Reflex DC 16} for half of @Damage[5d6 force]{5d6 force damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>30ft line</strong>, <strong>5ft</strong> wide of shimmering force; @Check[ref|dc:16]{Reflex DC 16} for half of @Damage[5d6 force]{5d6 force damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -210,11 +173,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "T1dHvz7tLiu2erWp",
-   "_key": "!actors.items!v26sx77Vpvsjn13z.T1dHvz7tLiu2erWp",
+   "_id": "37s14gGG8YarAXe7",
+   "_key": "!actors.items!v26sx77Vpvsjn13z.37s14gGG8YarAXe7",
    "effects": [],
    "flags": {},
-   "sort": 300,
+   "sort": 200,
    "ownership": {
     "default": 0
    },
@@ -247,11 +210,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "vlQMRavfRdAqr2As",
-   "_key": "!actors.items!v26sx77Vpvsjn13z.vlQMRavfRdAqr2As",
+   "_id": "wi641AilJK8PNbiM",
+   "_key": "!actors.items!v26sx77Vpvsjn13z.wi641AilJK8PNbiM",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },
@@ -262,7 +225,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, it commands those around it to stand down: each creature within <strong>10ft</strong> makes a @Check[will|dc:16]{Will save DC 16} or can't attack the dragon until the end of its next turn.</p>",
+    "description": "<p>Once per day, as its action, it commands those around it to stand down: each creature within <strong>10ft</strong> makes a @Check[will|dc:16]{Will save DC 16} or can't attack the dragon until the end of its next turn.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -284,11 +247,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "1Adj2lMbBXrTASR0",
-   "_key": "!actors.items!v26sx77Vpvsjn13z.1Adj2lMbBXrTASR0",
+   "_id": "DcW8dMxaD6l13PmN",
+   "_key": "!actors.items!v26sx77Vpvsjn13z.DcW8dMxaD6l13PmN",
    "effects": [],
    "flags": {},
-   "sort": 500,
+   "sort": 400,
    "ownership": {
     "default": 0
    },
@@ -307,11 +270,11 @@
     "ability": "wis",
     "tier": "master"
    },
-   "_id": "CipSqJQHJjthqRfQ",
-   "_key": "!actors.items!v26sx77Vpvsjn13z.CipSqJQHJjthqRfQ",
+   "_id": "BquMCukIifNqAfap",
+   "_key": "!actors.items!v26sx77Vpvsjn13z.BquMCukIifNqAfap",
    "effects": [],
    "flags": {},
-   "sort": 600,
+   "sort": 500,
    "ownership": {
     "default": 0
    },
@@ -330,11 +293,11 @@
     "ability": "dex",
     "tier": "trained"
    },
-   "_id": "3cCuUOdleNAkB1i2",
-   "_key": "!actors.items!v26sx77Vpvsjn13z.3cCuUOdleNAkB1i2",
+   "_id": "gZqgvlRQHB5De2jw",
+   "_key": "!actors.items!v26sx77Vpvsjn13z.gZqgvlRQHB5De2jw",
    "effects": [],
    "flags": {},
-   "sort": 700,
+   "sort": 600,
    "ownership": {
     "default": 0
    },

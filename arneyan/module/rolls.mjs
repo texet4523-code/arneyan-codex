@@ -433,6 +433,11 @@ export async function luckCheck(actor, event) {
 }
 
 /** Maximum of the dice in a formula, e.g. "1d8+1d6" gives 14. Used for critical hits. */
+/** A formula's dice alone, for a critical's second roll ("1d8 + 3" gives "1d8"; "2d6r1 + 1d4" gives "2d6r1 + 1d4"). Pure. */
+export function critDice(formula) {
+  return [...String(formula ?? "").matchAll(/(\d*)d(\d+)((?:[a-z]+\d*)*)/gi)].map(m => m[0]).join(" + ");
+}
+
 export function maxOfDice(formula) {
   let total = 0;
   for (const m of String(formula).matchAll(/(\d*)d(\d+)/gi)) total += (Number(m[1]) || 1) * Number(m[2]);
@@ -486,11 +491,19 @@ export async function damageRoll({ actor, item = null, title, formula, mod = 0, 
   if (mod) pieces.push({ label: "Modifier", value: signed(mod) });
   for (const t of terms) if (String(t.value ?? "").trim()) pieces.push({ label: t.label, value: resolveFormula(t.value, data) });
   if (extra && String(extra).trim()) pieces.push({ label: "Bonus", value: resolveFormula(extra, data) });
-  // A critical adds the maximum of the weapon's own damage dice (Codex v0.10.91, Critical Hits): the base formula, with
-  // Versatile's stepped-up die when it is used two-handed. Extra
-  // dice from features and spells (Sneak Attack, Power Attack's die, Spellstrike) are rolled once and never maximised.
-  const critBonus = crit ? maxOfDice(pieces[0].value) : 0;
-  if (critBonus) pieces.push({ label: "Critical (dice maximised)", value: `+${critBonus}` });
+  // A critical rolls the weapon's own damage dice twice and adds the modifiers once (Codex, HB v0.10.134, K383): the base
+  // formula's dice, with Versatile's stepped-up die when it is used two-handed. The optional rule doubles one roll
+  // instead. Extra dice from features, spells and magic (Sneak Attack, Power Attack's die, a Flametongue's fire) are
+  // rolled once. Spells never crit (rollItemDamage handles a spell attack's natural 20).
+  if (crit && item?.type !== "spell") {
+    const dice = critDice(pieces[0].value);
+    if (dice) {
+      let doubled = false;
+      try { doubled = !!game.settings.get(SYS, "doubledCrits"); } catch { doubled = false; }
+      if (doubled) pieces[0] = { ...pieces[0], value: String(pieces[0].value).replace(/(\d*)d(\d+)((?:[a-z]+\d*)*)/gi, m => `(${m})*2`) };
+      else pieces.push({ label: "Critical (weapon dice rolled again)", value: dice });
+    }
+  }
   const tidy = f => resolveFormula(f, {}).replace(/[+-]\s*0d\d+[a-z]*\d*/gi, "").replace(/^0d\d+\s*/i, "").trim() || "0";
   const f = tidy(pieces.map((p, i) => {
     const v = String(p.value).trim();
@@ -535,7 +548,7 @@ export async function damageRoll({ actor, item = null, title, formula, mod = 0, 
     : /silver/i.test(traits) ? "silver" : /adamant/i.test(traits) ? "adamantine" : "plain";
   const type = healing ? "Healing" : (ARNEYAN.damageTypes[damageType] ?? "");
   const content = await foundry.applications.handlebars.renderTemplate(`systems/${SYS}/templates/chat/damage-card.hbs`, {
-    title, img: item?.img ?? actor?.img, type, damageType, healing, crit, weapon,
+    title, img: item?.img ?? actor?.img, type, damageType, healing, crit: crit && item?.type !== "spell", weapon,
     formula: [f, ...riders.map(r => `${r.formula} ${r.type}`)].join(" + "), total,
     // The breakdown: each die term with what it rolled ("10d6: 3 1 2 ..."), per roll (the base, then each rider).
     diceGroups: rolls.flatMap((r, ri) => r.dice.map(d => ({

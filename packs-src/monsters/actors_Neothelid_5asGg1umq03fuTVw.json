@@ -187,7 +187,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-all-seeing-eye.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, a <strong>60ft cone</strong> of acid; @Check[ref|dc:21]{Reflex save DC 21} for half of @Damage[8d8 acid]{8d8 acid damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, a <strong>60ft cone</strong> of acid; @Check[ref|dc:21]{Reflex save DC 21} for half of @Damage[8d8 acid]{8d8 acid damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0

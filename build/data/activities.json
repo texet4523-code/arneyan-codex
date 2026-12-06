@@ -1491,42 +1491,6 @@
   "confidence": "high",
   "why": "Only the active invocations; usable only if chosen. Checked against Handbook v0.10.10, 25 Oct."
  },
- "Pact Summons|Warlock": {
-  "activities": [
-   {
-    "name": "Combat Summons",
-    "kind": "note",
-    "text": "As your action, expend a slot of the servant's tier (Tier 4: a 5th-level slot) to call one of its three servants (Striker, Warden or Trickster) for 1 minute. The Sculptor's and the Blade's are one tier lower than their highest. One summon at a time.",
-    "minLevel": 0,
-    "cost": 0,
-    "per": "",
-    "target": "",
-    "removeConditions": false
-   },
-   {
-    "name": "Ritual Summons",
-    "kind": "note",
-    "text": "Over 10 minutes, expend a slot of the servant's tier (Tier 4: a 5th-level slot) to call one of its servants for 1 hour. No Arrival. One summon at a time.",
-    "minLevel": 0,
-    "cost": 0,
-    "per": "",
-    "target": "",
-    "removeConditions": false
-   },
-   {
-    "name": "Bound Servant",
-    "kind": "note",
-    "text": "Once per day (twice from 10th; one more for the Pact of the Chain), a combat summons of your highest tier costs no slot.",
-    "minLevel": 3,
-    "cost": 0,
-    "per": "",
-    "target": "",
-    "removeConditions": false
-   }
-  ],
-  "confidence": "high",
-  "why": "HB v0.10.103: three servants a tier with roles; slots by tier; Bound Servant free a few times a day (counted on the character, refilled by a long rest)."
- },
  "Dark Harvest|Warlock": {
   "activities": [
    {
@@ -4887,5 +4851,62 @@
   },
   "confidence": "high",
   "why": "QoL Batch E: the attack from the use."
+ },
+ "Pact Summons (Pact of the Chain)|Warlock": {
+  "activities": [
+   {
+    "name": "Combat Summons",
+    "kind": "note",
+    "text": "As your action, expend a slot of the servant's tier (Tier 4: a 5th-level slot) to call one of its three servants (Striker, Warden or Trickster) for 1 minute, in an unoccupied space you can see within 30ft. Pact of the Chain only. One summon at a time.",
+    "minLevel": 0,
+    "cost": 0,
+    "per": "",
+    "target": "",
+    "removeConditions": false
+   },
+   {
+    "name": "Ritual Summons",
+    "kind": "note",
+    "text": "Over 10 minutes, expend a slot of the servant's tier (Tier 4: a 5th-level slot) to call one of its servants for 1 hour, within 30ft. No Arrival. Pact of the Chain only. One summon at a time.",
+    "minLevel": 0,
+    "cost": 0,
+    "per": "",
+    "target": "",
+    "removeConditions": false
+   },
+   {
+    "name": "Persistent Summon",
+    "kind": "note",
+    "text": "Once per day (twice from 10th; one more with Bound Command), a combat summons of your highest tier costs no slot. A use, not a creature: it lasts 1 minute, and you still have one servant at a time.",
+    "minLevel": 3,
+    "cost": 0,
+    "per": "",
+    "target": "",
+    "removeConditions": false
+   }
+  ],
+  "confidence": "high",
+  "why": "HB v0.10.136 (K385): Pact of the Chain only; three servants a tier with roles; slots by tier; Persistent Summon free a few times a day (counted on the character, refilled by a long rest)."
+ },
+ "Call the Rabble|Pact of the Chain (Warlock)": {
+  "activities": [
+   {
+    "name": "Call the Rabble",
+    "kind": "note",
+    "text": "As part of your action, call two minions of your Path's Tier 1 servants within 30ft (three from 7th, four from 11th): 1 HP each, attacks and Level unchanged, one squad right after you, no Arrival, nothing from Bound Command, until the encounter ends.",
+    "minLevel": 0,
+    "cost": 1,
+    "per": "",
+    "target": "",
+    "removeConditions": false
+   }
+  ],
+  "uses": {
+   "max": 0,
+   "per": "",
+   "pool": "Patron Favour"
+  },
+  "confidence": "high",
+  "why": "HB v0.10.132 (K380): 1 Patron Favour; the button opens the Rabble window (summons.mjs)."
  }
 }

@@ -265,6 +265,7 @@ export async function makeWork(actor) {
     ${ma ? `<label class="arn-field"><input type="checkbox" name="free" ${usesLeft(ma) ? "" : "disabled"}> Master Artisan: no Ingenuity Points (once per encounter)</label>` : ""}
     <label class="arn-field"><input type="checkbox" name="gift"> No cost: First Creation, or one the GM gives you</label>
     <p class="arn-tiny arn-muted">Ingenuity Points: ${usesLeft(feature(actor, "Ingenuity Points"))}.${kit === "Alchemist" ? ` A damaging formula costs 2${has("Efficient Brewing") ? " (Efficient Brewing: 1 less, minimum 1)" : ""}.` : ""}</p>
+    ${kit === "Alchemist" ? `<p class="arn-tiny arn-muted">Brew at the end of a long rest, from the pool you have just recovered${has("Combat Alchemy") ? "; Combat Alchemy brews one as your action" : ""}.</p>` : ""}
   </div>`;
   const pick = await foundry.applications.api.DialogV2.wait({ window: { title: `${actor.name}: ${mk.verb}`, icon: "fa-solid fa-screwdriver-wrench" }, classes: ["arneyan"], position: { width: 460 }, content,
     buttons: [{ action: "ok", label: "Make", default: true, callback: (ev, btn) => { const f = btn.form.elements; return { name: f.name.value, item: f.item?.value ?? "", second: f.second?.value ?? "", reflexive: !!f.reflexive?.checked, rapid: !!f.rapid?.checked, reusable: !!f.reusable?.checked, combat: !!f.combat?.checked, free: !!f.free?.checked, gift: !!f.gift?.checked }; } },

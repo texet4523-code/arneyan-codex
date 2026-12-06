@@ -147,48 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 60ft, darkvision 120ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
-   "system": {
-    "description": "<p>Blindsight <strong>60ft</strong>, darkvision <strong>120ft</strong>. Immune to fire.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "T9wMGr7EiHsdNNPJ",
-   "_key": "!actors.items!ytlzqS2Doco0khd4.T9wMGr7EiHsdNNPJ",
-   "effects": [],
-   "flags": {},
-   "sort": 200,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Breath Weapon",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>60ft cone</strong> of fire; @Check[ref|dc:24]{Reflex DC 24} for half of @Damage[10d6 fire]{10d6 fire damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>60ft cone</strong> of fire; @Check[ref|dc:24]{Reflex DC 24} for half of @Damage[10d6 fire]{10d6 fire damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -210,11 +173,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "4HopCWzP6grE03Hm",
-   "_key": "!actors.items!ytlzqS2Doco0khd4.4HopCWzP6grE03Hm",
+   "_id": "bTskU1sAkcKENPcJ",
+   "_key": "!actors.items!ytlzqS2Doco0khd4.bTskU1sAkcKENPcJ",
    "effects": [],
    "flags": {},
-   "sort": 300,
+   "sort": 200,
    "ownership": {
     "default": 0
    },
@@ -247,11 +210,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "k3ciEV9CPPlQI8cv",
-   "_key": "!actors.items!ytlzqS2Doco0khd4.k3ciEV9CPPlQI8cv",
+   "_id": "tBxLLJyLzOXbV2oW",
+   "_key": "!actors.items!ytlzqS2Doco0khd4.tBxLLJyLzOXbV2oW",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },
@@ -262,7 +225,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>At will, as an action, assumes the form of a Medium humanoid or returns to its own; it keeps its statistics but cannot fly or use its Breath Weapon in humanoid form.</p>",
+    "description": "<p>At will, as its action, assumes the form of a Medium humanoid or returns to its own; it keeps its statistics but cannot fly or use its Breath Weapon in humanoid form.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -284,11 +247,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "VVBRbBkLyjEiKtwv",
-   "_key": "!actors.items!ytlzqS2Doco0khd4.VVBRbBkLyjEiKtwv",
+   "_id": "QRnY8TAn9dNmy5IA",
+   "_key": "!actors.items!ytlzqS2Doco0khd4.QRnY8TAn9dNmy5IA",
    "effects": [],
    "flags": {},
-   "sort": 500,
+   "sort": 400,
    "ownership": {
     "default": 0
    },
@@ -307,11 +270,11 @@
     "ability": "wis",
     "tier": "master"
    },
-   "_id": "kUrkhq8tdGTTW9Kv",
-   "_key": "!actors.items!ytlzqS2Doco0khd4.kUrkhq8tdGTTW9Kv",
+   "_id": "TIdNZDu3P4m03kL2",
+   "_key": "!actors.items!ytlzqS2Doco0khd4.TIdNZDu3P4m03kL2",
    "effects": [],
    "flags": {},
-   "sort": 600,
+   "sort": 500,
    "ownership": {
     "default": 0
    },
@@ -330,11 +293,11 @@
     "ability": "dex",
     "tier": "trained"
    },
-   "_id": "Juxeb3D6a7Ilhvne",
-   "_key": "!actors.items!ytlzqS2Doco0khd4.Juxeb3D6a7Ilhvne",
+   "_id": "jdcLr9bJV91yLOkG",
+   "_key": "!actors.items!ytlzqS2Doco0khd4.jdcLr9bJV91yLOkG",
    "effects": [],
    "flags": {},
-   "sort": 700,
+   "sort": 600,
    "ownership": {
     "default": 0
    },
@@ -353,11 +316,11 @@
     "ability": "wis",
     "tier": "trained"
    },
-   "_id": "oNk4nDRcJkEFfuW8",
-   "_key": "!actors.items!ytlzqS2Doco0khd4.oNk4nDRcJkEFfuW8",
+   "_id": "w47fIkdFZ0FyXLRU",
+   "_key": "!actors.items!ytlzqS2Doco0khd4.w47fIkdFZ0FyXLRU",
    "effects": [],
    "flags": {},
-   "sort": 800,
+   "sort": 700,
    "ownership": {
     "default": 0
    },
@@ -376,11 +339,11 @@
     "ability": "cha",
     "tier": "trained"
    },
-   "_id": "7aWDd2tTsjm4sV5G",
-   "_key": "!actors.items!ytlzqS2Doco0khd4.7aWDd2tTsjm4sV5G",
+   "_id": "tTToIuyK5QwBsr3h",
+   "_key": "!actors.items!ytlzqS2Doco0khd4.tTToIuyK5QwBsr3h",
    "effects": [],
    "flags": {},
-   "sort": 900,
+   "sort": 800,
    "ownership": {
     "default": 0
    },
@@ -419,10 +382,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "QO9I3jOfS7h1hcCF",
-   "_key": "!actors.items!ytlzqS2Doco0khd4.QO9I3jOfS7h1hcCF",
+   "_id": "ONu708PhIGQzRssE",
+   "_key": "!actors.items!ytlzqS2Doco0khd4.ONu708PhIGQzRssE",
    "effects": [],
-   "sort": 1000,
+   "sort": 900,
    "ownership": {
     "default": 0
    },
@@ -461,10 +424,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "tAdtLmDN0t9A03if",
-   "_key": "!actors.items!ytlzqS2Doco0khd4.tAdtLmDN0t9A03if",
+   "_id": "UXcqRXqikWqHG2rC",
+   "_key": "!actors.items!ytlzqS2Doco0khd4.UXcqRXqikWqHG2rC",
    "effects": [],
-   "sort": 1100,
+   "sort": 1000,
    "ownership": {
     "default": 0
    },
@@ -503,10 +466,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "gEIFGOsinL3hBrtu",
-   "_key": "!actors.items!ytlzqS2Doco0khd4.gEIFGOsinL3hBrtu",
+   "_id": "OGEnBVsbAl5HyhQH",
+   "_key": "!actors.items!ytlzqS2Doco0khd4.OGEnBVsbAl5HyhQH",
    "effects": [],
-   "sort": 1200,
+   "sort": 1100,
    "ownership": {
     "default": 0
    },

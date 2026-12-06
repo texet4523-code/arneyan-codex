@@ -193,7 +193,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-golem-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, each creature within <strong>30ft</strong> makes a @Check[will|dc:18]{Will save DC 18} or takes @Damage[6d10 psychic]{6d10 psychic damage} and is @Condition[stunned]{Stunned} until the end of its next turn; half damage and no Stun on a save.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, each creature within <strong>30ft</strong> makes a @Check[will|dc:18]{Will save DC 18} or takes @Damage[6d10 psychic]{6d10 psychic damage} and is @Condition[stunned]{Stunned} until the end of its next turn; half damage and no Stun on a save.</p>",
     "source": {
      "book": "mt",
      "page": 0

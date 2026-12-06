@@ -113,7 +113,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-devil-mask.svg",
    "system": {
-    "description": "<p>As an action, one humanoid within <strong>30ft</strong> makes a @Check[will|dc:17]{Will save DC 17} or is @Condition[charmed]{Charmed} for <strong>24 hours</strong>. It regards the succubus as a trusted friend.</p>",
+    "description": "<p>As its action, one humanoid within <strong>30ft</strong> makes a @Check[will|dc:17]{Will save DC 17} or is @Condition[charmed]{Charmed} for <strong>24 hours</strong>. It regards the succubus as a trusted friend.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -187,7 +187,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-devil-mask.svg",
    "system": {
-    "description": "<p>At will, as an action, it assumes any humanoid form of its choosing, or returns to its true form.</p>",
+    "description": "<p>At will, as its action, it assumes any humanoid form of its choosing, or returns to its true form.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -224,7 +224,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-devil-mask.svg",
    "system": {
-    "description": "<p>Once per day, as an action, it shifts to the Ethereal Plane or back.</p>",
+    "description": "<p>Once per day, as its action, it shifts to the Ethereal Plane or back.</p>",
     "source": {
      "book": "mt",
      "page": 0

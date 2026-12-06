@@ -147,11 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 30ft, darkvision 120ft",
+   "name": "Immune to psychic",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Blindsight <strong>30ft</strong>, darkvision <strong>120ft</strong>. Immune to psychic. Telepathy <strong>120ft</strong>.</p>",
+    "description": "<p>Immune to psychic. Telepathy <strong>120ft</strong>.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -173,8 +173,8 @@
     "active": false,
     "applies": []
    },
-   "_id": "8FO9t1cAPO8RNk5x",
-   "_key": "!actors.items!ESnW2CDVUNq6np3H.8FO9t1cAPO8RNk5x",
+   "_id": "VCB1jz174YLapI19",
+   "_key": "!actors.items!ESnW2CDVUNq6np3H.VCB1jz174YLapI19",
    "effects": [],
    "flags": {},
    "sort": 200,
@@ -188,7 +188,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>60ft line</strong>, <strong>5ft</strong> wide of piercing sound; @Check[ref|dc:19]{Reflex DC 19} for half of @Damage[7d6 psychic]{7d6 psychic damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>60ft line</strong>, <strong>5ft</strong> wide of piercing sound; @Check[ref|dc:19]{Reflex DC 19} for half of @Damage[7d6 psychic]{7d6 psychic damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -262,7 +262,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, it hums at a pitch that scatters thought: each creature within <strong>20ft</strong> makes a @Check[will|dc:17]{Will save DC 17} or can take only one of a move or an action on its next turn.</p>",
+    "description": "<p>Once per day, as its action, it hums at a pitch that scatters thought: each creature within <strong>20ft</strong> makes a @Check[will|dc:17]{Will save DC 17} or can take only one of a move or an action on its next turn.</p>",
     "source": {
      "book": "mt",
      "page": 0

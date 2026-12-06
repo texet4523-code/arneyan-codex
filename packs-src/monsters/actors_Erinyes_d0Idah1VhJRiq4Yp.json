@@ -113,7 +113,7 @@
    "type": "weapon",
    "img": "systems/arneyan/assets/icons/monster-devil-mask.svg",
    "system": {
-    "description": "",
+    "description": "<p>Used <strong>instead of</strong> the longsword ×2: one or the other, not both.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -188,7 +188,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-devil-mask.svg",
    "system": {
-    "description": "<p>As an action, it hurls a magical rope at a creature within <strong>30ft</strong>. @Check[ref|dc:16]{Reflex save DC 16} or @Condition[restrained]{Restrained} until it cuts through the rope (AC 20, <strong>20 HP</strong>).</p>",
+    "description": "<p>As its action, it hurls a magical rope at a creature within <strong>30ft</strong>. @Check[ref|dc:16]{Reflex save DC 16} or @Condition[restrained]{Restrained} until it cuts through the rope (AC 20, <strong>20 HP</strong>).</p>",
     "source": {
      "book": "mt",
      "page": 0

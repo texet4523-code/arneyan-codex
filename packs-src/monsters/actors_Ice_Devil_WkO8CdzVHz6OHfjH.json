@@ -185,48 +185,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 60ft, darkvision 120ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-devil-mask.svg",
-   "system": {
-    "description": "<p>Blindsight <strong>60ft</strong>, darkvision <strong>120ft</strong>.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "DlB1ayZoP24l9Zp7",
-   "_key": "!actors.items!WkO8CdzVHz6OHfjH.DlB1ayZoP24l9Zp7",
-   "effects": [],
-   "flags": {},
-   "sort": 300,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Chilling Wall",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-devil-mask.svg",
    "system": {
-    "description": "<p>Once per day, as an action, it raises a wall of ice (<strong>30ft</strong> long, <strong>15ft</strong> high, <strong>1ft</strong> thick). Creatures nearby make a @Check[fort|dc:19]{Fortitude save DC 19} or take @Damage[4d6 cold]{4d6 cold damage}.</p>",
+    "description": "<p>Once per day, as its action, it raises a wall of ice (<strong>30ft</strong> long, <strong>15ft</strong> high, <strong>1ft</strong> thick). Creatures nearby make a @Check[fort|dc:19]{Fortitude save DC 19} or take @Damage[4d6 cold]{4d6 cold damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -248,11 +211,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "TavpExpMRNntPdYY",
-   "_key": "!actors.items!WkO8CdzVHz6OHfjH.TavpExpMRNntPdYY",
+   "_id": "XDAUtNnrw9HDKeih",
+   "_key": "!actors.items!WkO8CdzVHz6OHfjH.XDAUtNnrw9HDKeih",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },
@@ -285,11 +248,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "mSQ7D5DTzoYokFGQ",
-   "_key": "!actors.items!WkO8CdzVHz6OHfjH.mSQ7D5DTzoYokFGQ",
+   "_id": "x9cqBpxqNoR81ZWB",
+   "_key": "!actors.items!WkO8CdzVHz6OHfjH.x9cqBpxqNoR81ZWB",
    "effects": [],
    "flags": {},
-   "sort": 500,
+   "sort": 400,
    "ownership": {
     "default": 0
    },
@@ -322,11 +285,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "DqpUmOp6cVQed0Hf",
-   "_key": "!actors.items!WkO8CdzVHz6OHfjH.DqpUmOp6cVQed0Hf",
+   "_id": "ApYdWSX61CK15ZyP",
+   "_key": "!actors.items!WkO8CdzVHz6OHfjH.ApYdWSX61CK15ZyP",
    "effects": [],
    "flags": {},
-   "sort": 600,
+   "sort": 500,
    "ownership": {
     "default": 0
    },
@@ -365,11 +328,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "TXinTTYz06RVd77S",
-   "_key": "!actors.items!WkO8CdzVHz6OHfjH.TXinTTYz06RVd77S",
+   "_id": "LtX5TF7MhV4r8EsT",
+   "_key": "!actors.items!WkO8CdzVHz6OHfjH.LtX5TF7MhV4r8EsT",
    "effects": [],
    "flags": {},
-   "sort": 700,
+   "sort": 600,
    "ownership": {
     "default": 0
    },
@@ -408,10 +371,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "mbL1Es2H3xMuYwWS",
-   "_key": "!actors.items!WkO8CdzVHz6OHfjH.mbL1Es2H3xMuYwWS",
+   "_id": "jOCCnBgvVYkj7luE",
+   "_key": "!actors.items!WkO8CdzVHz6OHfjH.jOCCnBgvVYkj7luE",
    "effects": [],
-   "sort": 800,
+   "sort": 700,
    "ownership": {
     "default": 0
    },
@@ -450,10 +413,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "L9IIybDMVGMOztBA",
-   "_key": "!actors.items!WkO8CdzVHz6OHfjH.L9IIybDMVGMOztBA",
+   "_id": "Dk8wjQHZGyaabB1Y",
+   "_key": "!actors.items!WkO8CdzVHz6OHfjH.Dk8wjQHZGyaabB1Y",
    "effects": [],
-   "sort": 900,
+   "sort": 800,
    "ownership": {
     "default": 0
    },
@@ -492,10 +455,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "tsdSpA1Jr1p6Q9qE",
-   "_key": "!actors.items!WkO8CdzVHz6OHfjH.tsdSpA1Jr1p6Q9qE",
+   "_id": "24gqhMMzjvReGgRd",
+   "_key": "!actors.items!WkO8CdzVHz6OHfjH.24gqhMMzjvReGgRd",
    "effects": [],
-   "sort": 1000,
+   "sort": 900,
    "ownership": {
     "default": 0
    },

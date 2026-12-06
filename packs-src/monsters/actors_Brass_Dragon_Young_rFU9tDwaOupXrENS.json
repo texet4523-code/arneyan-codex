@@ -147,48 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 30ft, darkvision 120ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
-   "system": {
-    "description": "<p>Blindsight <strong>30ft</strong>, darkvision <strong>120ft</strong>. Immune to fire.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "QlUtsvnPqazAYYgR",
-   "_key": "!actors.items!rFU9tDwaOupXrENS.QlUtsvnPqazAYYgR",
-   "effects": [],
-   "flags": {},
-   "sort": 200,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Breath Weapon",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>60ft line</strong>, <strong>5ft</strong> wide of fire; @Check[ref|dc:16]{Reflex DC 16} for half of @Damage[6d6 fire]{6d6 fire damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>60ft line</strong>, <strong>5ft</strong> wide of fire; @Check[ref|dc:16]{Reflex DC 16} for half of @Damage[6d6 fire]{6d6 fire damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -210,11 +173,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "oc4aN78kywGSNREy",
-   "_key": "!actors.items!rFU9tDwaOupXrENS.oc4aN78kywGSNREy",
+   "_id": "cGJ8Ai90z9cj6HGC",
+   "_key": "!actors.items!rFU9tDwaOupXrENS.cGJ8Ai90z9cj6HGC",
    "effects": [],
    "flags": {},
-   "sort": 300,
+   "sort": 200,
    "ownership": {
     "default": 0
    },
@@ -247,11 +210,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "zpO1QKHv4cxEnsPm",
-   "_key": "!actors.items!rFU9tDwaOupXrENS.zpO1QKHv4cxEnsPm",
+   "_id": "5YmJotYWGpnIL4YU",
+   "_key": "!actors.items!rFU9tDwaOupXrENS.5YmJotYWGpnIL4YU",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },
@@ -262,7 +225,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, throws sand in a <strong>15ft cone</strong>; creatures in it make a @Check[will|dc:16]{Will save DC 16} or fall asleep for <strong>1 minute</strong>, waking if damaged or shaken.</p>",
+    "description": "<p>Once per day, as its action, throws sand in a <strong>15ft cone</strong>; creatures in it make a @Check[will|dc:16]{Will save DC 16} or fall asleep for <strong>1 minute</strong>, waking if damaged or shaken.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -284,11 +247,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "F08aFl5prsVVv5o9",
-   "_key": "!actors.items!rFU9tDwaOupXrENS.F08aFl5prsVVv5o9",
+   "_id": "TrdhRHtJqyMpeuhB",
+   "_key": "!actors.items!rFU9tDwaOupXrENS.TrdhRHtJqyMpeuhB",
    "effects": [],
    "flags": {},
-   "sort": 500,
+   "sort": 400,
    "ownership": {
     "default": 0
    },
@@ -307,11 +270,11 @@
     "ability": "wis",
     "tier": "master"
    },
-   "_id": "xEK22HrA4c71vpTT",
-   "_key": "!actors.items!rFU9tDwaOupXrENS.xEK22HrA4c71vpTT",
+   "_id": "ZbrdIJFPCwX7Snoq",
+   "_key": "!actors.items!rFU9tDwaOupXrENS.ZbrdIJFPCwX7Snoq",
    "effects": [],
    "flags": {},
-   "sort": 600,
+   "sort": 500,
    "ownership": {
     "default": 0
    },
@@ -330,11 +293,11 @@
     "ability": "dex",
     "tier": "trained"
    },
-   "_id": "6sdElKcIfTHUFdWy",
-   "_key": "!actors.items!rFU9tDwaOupXrENS.6sdElKcIfTHUFdWy",
+   "_id": "8VyNFBzJ9ncTCx68",
+   "_key": "!actors.items!rFU9tDwaOupXrENS.8VyNFBzJ9ncTCx68",
    "effects": [],
    "flags": {},
-   "sort": 700,
+   "sort": 600,
    "ownership": {
     "default": 0
    },
@@ -353,11 +316,11 @@
     "ability": "cha",
     "tier": "trained"
    },
-   "_id": "PxfJ6hJ8S0vng3ZR",
-   "_key": "!actors.items!rFU9tDwaOupXrENS.PxfJ6hJ8S0vng3ZR",
+   "_id": "VTf348QgDShwWlJp",
+   "_key": "!actors.items!rFU9tDwaOupXrENS.VTf348QgDShwWlJp",
    "effects": [],
    "flags": {},
-   "sort": 800,
+   "sort": 700,
    "ownership": {
     "default": 0
    },

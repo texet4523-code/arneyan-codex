@@ -113,7 +113,7 @@
    "type": "weapon",
    "img": "systems/arneyan/assets/icons/monster-fairy.svg",
    "system": {
-    "description": "",
+    "description": "<p>Used <strong>instead of</strong> the dagger: one or the other, not both.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -194,7 +194,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-fairy.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, it targets a creature within <strong>10ft</strong>. @Check[will|dc:12]{Will save DC 12} or it is @Condition[charmed]{Charmed}, <strong>Confused</strong>, or @Condition[unconscious]{Unconscious} (asleep) for <strong>1d4</strong> rounds (pixie's choice).</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, it targets a creature within <strong>10ft</strong>. @Check[will|dc:12]{Will save DC 12} or it is @Condition[charmed]{Charmed}, <strong>Confused</strong>, or @Condition[unconscious]{Unconscious} (asleep) for <strong>1d4</strong> rounds (pixie's choice).</p>",
     "source": {
      "book": "mt",
      "page": 0

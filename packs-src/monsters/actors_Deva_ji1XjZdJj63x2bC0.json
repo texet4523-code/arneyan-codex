@@ -156,7 +156,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-angel-wings.svg",
    "system": {
-    "description": "<p><strong>3/day</strong>, as an action, it heals a creature it touches for <strong>20 HP</strong> and cures all disease and poison.</p>",
+    "description": "<p><strong>3/day</strong>, as its action, it heals a creature it touches for <strong>20 HP</strong> and cures all disease and poison.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -193,7 +193,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-angel-wings.svg",
    "system": {
-    "description": "<p>As an action, it takes the form of a humanoid or beast, keeping its statistics.</p>",
+    "description": "<p>As its action, it takes the form of a humanoid or beast, keeping its statistics.</p>",
     "source": {
      "book": "mt",
      "page": 0

@@ -147,11 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 60ft, darkvision 120ft",
+   "name": "Immune to thunder",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Blindsight <strong>60ft</strong>, darkvision <strong>120ft</strong>. Immune to thunder. Telepathy <strong>120ft</strong>.</p>",
+    "description": "<p>Immune to thunder. Telepathy <strong>120ft</strong>.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -173,8 +173,8 @@
     "active": false,
     "applies": []
    },
-   "_id": "o5gUDobBYeZUQUA1",
-   "_key": "!actors.items!Ta8PrdXkJJfHjUg9.o5gUDobBYeZUQUA1",
+   "_id": "MawqgpbgtC3Iusd1",
+   "_key": "!actors.items!Ta8PrdXkJJfHjUg9.MawqgpbgtC3Iusd1",
    "effects": [],
    "flags": {},
    "sort": 200,
@@ -188,7 +188,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>60ft cone</strong> of booming sound; @Check[ref|dc:24]{Reflex DC 24} for half of @Damage[10d6 thunder]{10d6 thunder damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>60ft cone</strong> of booming sound; @Check[ref|dc:24]{Reflex DC 24} for half of @Damage[10d6 thunder]{10d6 thunder damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -262,7 +262,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, it stamps: each creature within <strong>30ft</strong> on the ground makes a @Check[ref|dc:23]{Reflex save DC 23} or is knocked @Condition[prone]{Prone}.</p>",
+    "description": "<p>Once per day, as its action, it stamps: each creature within <strong>30ft</strong> on the ground makes a @Check[ref|dc:23]{Reflex save DC 23} or is knocked @Condition[prone]{Prone}.</p>",
     "source": {
      "book": "mt",
      "page": 0

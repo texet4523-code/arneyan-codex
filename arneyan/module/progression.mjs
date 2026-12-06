@@ -144,6 +144,15 @@ async function grantSpellsNow(actor, cls, options) {
   }
   if (prep.length) await actor.updateEmbeddedDocuments("Item", prep);
   if (create.length) await actor.createEmbeddedDocuments("Item", create, { ...options, parent: undefined });
+  // Same spell twice (HB, Spell Use): the player chooses another Warlock spell of that level, said once.
+  const dups = wants.filter(w => w.dup && w.level <= level);
+  const noted = dups.length ? (actor.getFlag?.(FLAG, "warlockTwins") ?? []) : [];
+  const twins = dups.filter(w => !noted.includes(w.name));
+  if (twins.length) {
+    await actor.setFlag(FLAG, "warlockTwins", [...noted, ...twins.map(w => w.name)]);
+    ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }),
+      content: `<div class="arn-card"><p><i class="fa-solid fa-book"></i> ${esc(actor.name)}: your Path and your Pact both give ${twins.map(w => `<strong>${esc(w.name)}</strong>`).join(", ")}. Choose another Warlock spell of ${twins.length === 1 ? "that level" : "those levels"} in its place (Spell Use, "Same spell twice").</p></div>` }).catch(() => null);
+  }
   return create.map(c => c.name);
 }
 
@@ -163,11 +172,15 @@ export function warlockSpells(cls, items = []) {
     ?? (/pact of the blade/i.test(String(cls.name)) ? "blade" : null);
   const table = cls.system?.slotTable ?? [];
   const unlock = slot => { const i = table.findIndex(row => Number(row?.[slot]) > 0); return i < 0 ? null : i + 1; };
-  const out = [];
+  // Every Warlock always knows Find Familiar (HB v0.10.136).
+  const out = [{ name: "Find Familiar", level: 1, slot: 1, kind: "always" }];
   for (const [kind, spells] of [["path", path?.spells ?? []], ["pact", PACT_SPELLS[pactKey] ?? []]]) {
     for (const sp of spells) {
       const at = unlock(sp.level);
-      if (at === null || out.some(o => o.name === sp.name)) continue;
+      if (at === null) continue;
+      // "Same spell twice": the Path and Pact give the same spell, so the player picks another of that level (dup).
+      const twin = out.find(o => o.name === sp.name);
+      if (twin) { if (twin.kind !== "always") twin.dup = true; continue; }
       out.push({ name: sp.name, level: at, slot: sp.level, kind, ...(sp.note ? { note: sp.note } : {}) });
     }
   }

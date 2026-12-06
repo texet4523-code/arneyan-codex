@@ -113,7 +113,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-paw.svg",
    "system": {
-    "description": "<p>When its proboscis hits, it attaches. At the start of each of its turns while attached, the target loses <strong>1d4</strong> HP. It detaches once it has drained <strong>10 HP</strong> or the target dies; a creature can pull it off as an action.</p>",
+    "description": "<p>When its proboscis hits, it attaches. At the start of each of its turns while attached, the target loses <strong>1d4</strong> HP. It detaches once it has drained <strong>10 HP</strong> or the target dies; a creature can pull it off as its action.</p>",
     "source": {
      "book": "mt",
      "page": 0

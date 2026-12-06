@@ -113,7 +113,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>As an action, it turns @Condition[invisible]{Invisible} until it attacks or loses concentration.</p>",
+    "description": "<p>As its action, it turns @Condition[invisible]{Invisible} until it attacks or loses concentration.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -150,7 +150,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, it exhales a puff of gas at one creature within <strong>5ft</strong>; @Check[will|dc:12]{Will save DC 12} or for <strong>1 minute</strong> it can do nothing but wander aimlessly, repeating the save each turn.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, it exhales a puff of gas at one creature within <strong>5ft</strong>; @Check[will|dc:12]{Will save DC 12} or for <strong>1 minute</strong> it can do nothing but wander aimlessly, repeating the save each turn.</p>",
     "source": {
      "book": "mt",
      "page": 0

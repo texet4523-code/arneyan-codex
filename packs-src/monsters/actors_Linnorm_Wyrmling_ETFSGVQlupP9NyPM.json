@@ -147,11 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 10ft, darkvision 60ft",
+   "name": "Immune to poison",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Blindsight <strong>10ft</strong>, darkvision <strong>60ft</strong>. Immune to poison. Breathes air and water.</p>",
+    "description": "<p>Immune to poison. Breathes air and water.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -173,8 +173,8 @@
     "active": false,
     "applies": []
    },
-   "_id": "bTztHFerRy2EeRaz",
-   "_key": "!actors.items!ETFSGVQlupP9NyPM.bTztHFerRy2EeRaz",
+   "_id": "xjvmiiPzk6v6W9HX",
+   "_key": "!actors.items!ETFSGVQlupP9NyPM.xjvmiiPzk6v6W9HX",
    "effects": [],
    "flags": {},
    "sort": 200,
@@ -188,7 +188,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>30ft line</strong>, <strong>5ft</strong> wide of venom; @Check[ref|dc:14]{Reflex DC 14} for half of @Damage[4d6 poison]{4d6 poison damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>30ft line</strong>, <strong>5ft</strong> wide of venom; @Check[ref|dc:14]{Reflex DC 14} for half of @Damage[4d6 poison]{4d6 poison damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -262,7 +262,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, it lashes its coils about: each creature within <strong>10ft</strong> makes a @Check[ref|dc:14]{Reflex save DC 14} or is @Condition[restrained]{Restrained} until the end of its next turn.</p>",
+    "description": "<p>Once per day, as its action, it lashes its coils about: each creature within <strong>10ft</strong> makes a @Check[ref|dc:14]{Reflex save DC 14} or is @Condition[restrained]{Restrained} until the end of its next turn.</p>",
     "source": {
      "book": "mt",
      "page": 0

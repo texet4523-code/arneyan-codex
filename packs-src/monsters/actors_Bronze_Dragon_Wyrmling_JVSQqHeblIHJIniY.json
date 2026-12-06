@@ -147,48 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 10ft, darkvision 60ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
-   "system": {
-    "description": "<p>Blindsight <strong>10ft</strong>, darkvision <strong>60ft</strong>. Immune to lightning.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "MgM3YlrUG5Lnw7Vu",
-   "_key": "!actors.items!JVSQqHeblIHJIniY.MgM3YlrUG5Lnw7Vu",
-   "effects": [],
-   "flags": {},
-   "sort": 200,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Breath Weapon",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>30ft line</strong>, <strong>5ft</strong> wide of lightning; @Check[ref|dc:14]{Reflex DC 14} for half of @Damage[4d6 lightning]{4d6 lightning damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>30ft line</strong>, <strong>5ft</strong> wide of lightning; @Check[ref|dc:14]{Reflex DC 14} for half of @Damage[4d6 lightning]{4d6 lightning damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -210,11 +173,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "mS1uBJJ27YMdlbFY",
-   "_key": "!actors.items!JVSQqHeblIHJIniY.mS1uBJJ27YMdlbFY",
+   "_id": "uO59lBvXbTJNLGdl",
+   "_key": "!actors.items!JVSQqHeblIHJIniY.uO59lBvXbTJNLGdl",
    "effects": [],
    "flags": {},
-   "sort": 300,
+   "sort": 200,
    "ownership": {
     "default": 0
    },
@@ -247,11 +210,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "Jx8E2FDZCRmXVZhn",
-   "_key": "!actors.items!JVSQqHeblIHJIniY.Jx8E2FDZCRmXVZhn",
+   "_id": "Gettnc4XU9jtNxVv",
+   "_key": "!actors.items!JVSQqHeblIHJIniY.Gettnc4XU9jtNxVv",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },
@@ -284,11 +247,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "S5T77CXvqC2lSQL0",
-   "_key": "!actors.items!JVSQqHeblIHJIniY.S5T77CXvqC2lSQL0",
+   "_id": "MEZsSkqFl3Do0ObA",
+   "_key": "!actors.items!JVSQqHeblIHJIniY.MEZsSkqFl3Do0ObA",
    "effects": [],
    "flags": {},
-   "sort": 500,
+   "sort": 400,
    "ownership": {
     "default": 0
    },
@@ -299,7 +262,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, calls a surge of water on a <strong>10ft</strong>-radius area within <strong>60ft</strong>; creatures there make a @Check[ref|dc:15]{Reflex save DC 15} or are pushed <strong>15ft</strong> and knocked @Condition[prone]{Prone}.</p>",
+    "description": "<p>Once per day, as its action, calls a surge of water on a <strong>10ft</strong>-radius area within <strong>60ft</strong>; creatures there make a @Check[ref|dc:15]{Reflex save DC 15} or are pushed <strong>15ft</strong> and knocked @Condition[prone]{Prone}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -321,11 +284,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "xQ3eIoUMQW5ffdrY",
-   "_key": "!actors.items!JVSQqHeblIHJIniY.xQ3eIoUMQW5ffdrY",
+   "_id": "T86vPIpMUQ7neqDB",
+   "_key": "!actors.items!JVSQqHeblIHJIniY.T86vPIpMUQ7neqDB",
    "effects": [],
    "flags": {},
-   "sort": 600,
+   "sort": 500,
    "ownership": {
     "default": 0
    },
@@ -344,11 +307,11 @@
     "ability": "wis",
     "tier": "master"
    },
-   "_id": "bMvsJ9YxEdX0KRzY",
-   "_key": "!actors.items!JVSQqHeblIHJIniY.bMvsJ9YxEdX0KRzY",
+   "_id": "fhf29USQpCXXZeAu",
+   "_key": "!actors.items!JVSQqHeblIHJIniY.fhf29USQpCXXZeAu",
    "effects": [],
    "flags": {},
-   "sort": 700,
+   "sort": 600,
    "ownership": {
     "default": 0
    },
@@ -367,11 +330,11 @@
     "ability": "dex",
     "tier": "trained"
    },
-   "_id": "AMim171cnpJXMYFZ",
-   "_key": "!actors.items!JVSQqHeblIHJIniY.AMim171cnpJXMYFZ",
+   "_id": "UUwRjzacZM2QOXXp",
+   "_key": "!actors.items!JVSQqHeblIHJIniY.UUwRjzacZM2QOXXp",
    "effects": [],
    "flags": {},
-   "sort": 800,
+   "sort": 700,
    "ownership": {
     "default": 0
    },

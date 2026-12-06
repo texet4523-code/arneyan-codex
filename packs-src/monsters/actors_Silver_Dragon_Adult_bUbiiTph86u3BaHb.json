@@ -147,48 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 60ft, darkvision 120ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
-   "system": {
-    "description": "<p>Blindsight <strong>60ft</strong>, darkvision <strong>120ft</strong>. Immune to cold.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "PuWerQfBVKCD58Cw",
-   "_key": "!actors.items!bUbiiTph86u3BaHb.PuWerQfBVKCD58Cw",
-   "effects": [],
-   "flags": {},
-   "sort": 200,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Breath Weapon",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>60ft cone</strong> of cold; @Check[ref|dc:24]{Reflex DC 24} for half of @Damage[10d6 cold]{10d6 cold damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>60ft cone</strong> of cold; @Check[ref|dc:24]{Reflex DC 24} for half of @Damage[10d6 cold]{10d6 cold damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -210,11 +173,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "TUlerG7PKrjXQb4g",
-   "_key": "!actors.items!bUbiiTph86u3BaHb.TUlerG7PKrjXQb4g",
+   "_id": "y0ds7ZNRczfIiLyg",
+   "_key": "!actors.items!bUbiiTph86u3BaHb.y0ds7ZNRczfIiLyg",
    "effects": [],
    "flags": {},
-   "sort": 300,
+   "sort": 200,
    "ownership": {
     "default": 0
    },
@@ -247,11 +210,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "b8Pq4YTT0hro3QeM",
-   "_key": "!actors.items!bUbiiTph86u3BaHb.b8Pq4YTT0hro3QeM",
+   "_id": "o2qAF2N0LeUvSwo8",
+   "_key": "!actors.items!bUbiiTph86u3BaHb.o2qAF2N0LeUvSwo8",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },
@@ -284,11 +247,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "m2E82pEX8UolUreP",
-   "_key": "!actors.items!bUbiiTph86u3BaHb.m2E82pEX8UolUreP",
+   "_id": "iYiwK5UKrYZUfvYL",
+   "_key": "!actors.items!bUbiiTph86u3BaHb.iYiwK5UKrYZUfvYL",
    "effects": [],
    "flags": {},
-   "sort": 500,
+   "sort": 400,
    "ownership": {
     "default": 0
    },
@@ -299,7 +262,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>As an action, it takes the form of a humanoid or beast, keeping its statistics.</p>",
+    "description": "<p>As its action, it takes the form of a humanoid or beast, keeping its statistics.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -321,11 +284,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "qUjbqtFFLYbtUXXb",
-   "_key": "!actors.items!bUbiiTph86u3BaHb.qUjbqtFFLYbtUXXb",
+   "_id": "FeuQ4RdVDLqAHhcM",
+   "_key": "!actors.items!bUbiiTph86u3BaHb.FeuQ4RdVDLqAHhcM",
    "effects": [],
    "flags": {},
-   "sort": 600,
+   "sort": 500,
    "ownership": {
     "default": 0
    },
@@ -358,11 +321,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "OwW6UOLXgFGpAXhz",
-   "_key": "!actors.items!bUbiiTph86u3BaHb.OwW6UOLXgFGpAXhz",
+   "_id": "I6Y6FY3V6SJXkvJe",
+   "_key": "!actors.items!bUbiiTph86u3BaHb.I6Y6FY3V6SJXkvJe",
    "effects": [],
    "flags": {},
-   "sort": 700,
+   "sort": 600,
    "ownership": {
     "default": 0
    },
@@ -381,11 +344,11 @@
     "ability": "wis",
     "tier": "master"
    },
-   "_id": "h9BvncjO9FqT7Eg5",
-   "_key": "!actors.items!bUbiiTph86u3BaHb.h9BvncjO9FqT7Eg5",
+   "_id": "NZrjiLnAqGJSXUFv",
+   "_key": "!actors.items!bUbiiTph86u3BaHb.NZrjiLnAqGJSXUFv",
    "effects": [],
    "flags": {},
-   "sort": 800,
+   "sort": 700,
    "ownership": {
     "default": 0
    },
@@ -404,11 +367,11 @@
     "ability": "dex",
     "tier": "trained"
    },
-   "_id": "Goj255bXj5chcBUP",
-   "_key": "!actors.items!bUbiiTph86u3BaHb.Goj255bXj5chcBUP",
+   "_id": "idjfd6xT7pRuhGEF",
+   "_key": "!actors.items!bUbiiTph86u3BaHb.idjfd6xT7pRuhGEF",
    "effects": [],
    "flags": {},
-   "sort": 900,
+   "sort": 800,
    "ownership": {
     "default": 0
    },
@@ -431,10 +394,10 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.skills.Item.5ZSAvldorC3Y9X8m"
    },
-   "_id": "p7HaTpfFrvLg252S",
-   "_key": "!actors.items!bUbiiTph86u3BaHb.p7HaTpfFrvLg252S",
+   "_id": "KulWmwA3lvjlwEBP",
+   "_key": "!actors.items!bUbiiTph86u3BaHb.KulWmwA3lvjlwEBP",
    "flags": {},
-   "sort": 1000,
+   "sort": 900,
    "ownership": {
     "default": 0
    },
@@ -457,10 +420,10 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.skills.Item.m06LagBmOWY8Bapt"
    },
-   "_id": "WPbRiOghljitibun",
-   "_key": "!actors.items!bUbiiTph86u3BaHb.WPbRiOghljitibun",
+   "_id": "EOpgif4ZyJFQu7Bg",
+   "_key": "!actors.items!bUbiiTph86u3BaHb.EOpgif4ZyJFQu7Bg",
    "flags": {},
-   "sort": 1100,
+   "sort": 1000,
    "ownership": {
     "default": 0
    },
@@ -499,10 +462,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "quFqF8yWOrMFGrro",
-   "_key": "!actors.items!bUbiiTph86u3BaHb.quFqF8yWOrMFGrro",
+   "_id": "MOXYIor9cD2EHeq5",
+   "_key": "!actors.items!bUbiiTph86u3BaHb.MOXYIor9cD2EHeq5",
    "effects": [],
-   "sort": 1200,
+   "sort": 1100,
    "ownership": {
     "default": 0
    },
@@ -541,10 +504,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "iuMIW8RWJxhbg4XI",
-   "_key": "!actors.items!bUbiiTph86u3BaHb.iuMIW8RWJxhbg4XI",
+   "_id": "tS1ikx50KziEYwZN",
+   "_key": "!actors.items!bUbiiTph86u3BaHb.tS1ikx50KziEYwZN",
    "effects": [],
-   "sort": 1300,
+   "sort": 1200,
    "ownership": {
     "default": 0
    },
@@ -583,10 +546,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "MjmF7Z2NjGfmrJMT",
-   "_key": "!actors.items!bUbiiTph86u3BaHb.MjmF7Z2NjGfmrJMT",
+   "_id": "yuj3cVrTjX3DUjQ9",
+   "_key": "!actors.items!bUbiiTph86u3BaHb.yuj3cVrTjX3DUjQ9",
    "effects": [],
-   "sort": 1400,
+   "sort": 1300,
    "ownership": {
     "default": 0
    },

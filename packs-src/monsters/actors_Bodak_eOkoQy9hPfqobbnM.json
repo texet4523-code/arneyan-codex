@@ -276,7 +276,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-skeleton.svg",
    "system": {
-    "description": "<p>Takes @Damage[1d6 radiant]{1d6 radiant damage} at the start of each turn in bright sunlight.</p>",
+    "description": "<p>in direct sunlight, it takes @Damage[1d6 radiant]{1d6 radiant damage} at the start of each of its turns.</p>",
     "source": {
      "book": "mt",
      "page": 0

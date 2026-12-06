@@ -151,7 +151,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>30ft cone</strong> of flame; @Check[ref|dc:15]{Reflex DC 15} for half of @Damage[6d6 fire]{6d6 fire damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>30ft cone</strong> of flame; @Check[ref|dc:15]{Reflex DC 15} for half of @Damage[6d6 fire]{6d6 fire damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0

@@ -424,7 +424,9 @@
         <div class="arn-quick"><button type="button" class="arn-btn ghost" data-action="rollUntrained"><i class="fa-solid fa-dice-d20"></i> Untrained check (plain d20)</button></div>
       </div>
 
-      {{!-- ============ INVENTORY ============ --}}
+      {{/if}}
+
+      {{!-- ============ INVENTORY (a monster's too) ============ --}}
       <div class="arn-tab" data-tab="gear" {{#unless (eq @root.activeTab "gear")}}hidden{{/unless}}>
         <div class="arn-gear-top">
           <div class="arn-coins">
@@ -466,13 +468,12 @@
           <ul class="arn-list table arn-gear-list">{{#each children}}{{> "systems/arneyan/templates/actor/gear-row.hbs"}}{{else}}<li class="arn-empty">Empty. Drag gear here to stow it.</li>{{/each}}</ul>
         </section>
         {{/each}}
-        <div class="arn-slots arn-slots-sticky {{#if system.inventory.over}}over{{/if}}">
+        {{#if isCharacter}}<div class="arn-slots arn-slots-sticky {{#if system.inventory.over}}over{{/if}}">
           <span>Slots <strong>{{system.inventory.used}} / {{system.inventory.max}}</strong></span>
           {{#if system.inventory.coins}}<span class="arn-muted">coins {{system.inventory.coins}}</span>{{/if}}
           {{#if system.inventory.over}}<span>{{system.inventory.overBy}} over the limit: speed −{{system.inventory.speedPenalty}}ft (another −10ft for every 5 slots over), Disadvantage on Dexterity checks and attack rolls</span>{{/if}}
-        </div>
+        </div>{{/if}}
       </div>
-      {{/if}}
 
       {{!-- ============ EFFECTS ============ --}}
       <div class="arn-tab" data-tab="effects" {{#unless (eq @root.activeTab "effects")}}hidden{{/unless}}>

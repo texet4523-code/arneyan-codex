@@ -147,48 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 60ft, darkvision 120ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
-   "system": {
-    "description": "<p>Blindsight <strong>60ft</strong>, darkvision <strong>120ft</strong>. Immune to radiant.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "6tCNYUljgAczaMRc",
-   "_key": "!actors.items!YgoSxiM5cJtezZRc.6tCNYUljgAczaMRc",
-   "effects": [],
-   "flags": {},
-   "sort": 200,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Breath Weapon",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>60ft cone</strong> of holy radiance; @Check[ref|dc:24]{Reflex DC 24} for half of @Damage[10d6 radiant]{10d6 radiant damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>60ft cone</strong> of holy radiance; @Check[ref|dc:24]{Reflex DC 24} for half of @Damage[10d6 radiant]{10d6 radiant damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -210,11 +173,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "Iqvx6KIQC1L6wtob",
-   "_key": "!actors.items!YgoSxiM5cJtezZRc.Iqvx6KIQC1L6wtob",
+   "_id": "cyzCrqQu5L8rPPR1",
+   "_key": "!actors.items!YgoSxiM5cJtezZRc.cyzCrqQu5L8rPPR1",
    "effects": [],
    "flags": {},
-   "sort": 300,
+   "sort": 200,
    "ownership": {
     "default": 0
    },
@@ -247,11 +210,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "YaqRMgtHucFNSmrS",
-   "_key": "!actors.items!YgoSxiM5cJtezZRc.YaqRMgtHucFNSmrS",
+   "_id": "1uDjtCBLRlBT8IPE",
+   "_key": "!actors.items!YgoSxiM5cJtezZRc.1uDjtCBLRlBT8IPE",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },
@@ -262,7 +225,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, it blazes with light: each creature within <strong>30ft</strong> makes a @Check[fort|dc:24]{Fortitude save DC 24} or is @Condition[blinded]{Blinded} until the end of its next turn.</p>",
+    "description": "<p>Once per day, as its action, it blazes with light: each creature within <strong>30ft</strong> makes a @Check[fort|dc:24]{Fortitude save DC 24} or is @Condition[blinded]{Blinded} until the end of its next turn.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -284,11 +247,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "Dc5oxEKRQnsKWxK8",
-   "_key": "!actors.items!YgoSxiM5cJtezZRc.Dc5oxEKRQnsKWxK8",
+   "_id": "2fWKODC5N09HX8wT",
+   "_key": "!actors.items!YgoSxiM5cJtezZRc.2fWKODC5N09HX8wT",
    "effects": [],
    "flags": {},
-   "sort": 500,
+   "sort": 400,
    "ownership": {
     "default": 0
    },
@@ -321,11 +284,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "IIo59H8vQWqMwi4h",
-   "_key": "!actors.items!YgoSxiM5cJtezZRc.IIo59H8vQWqMwi4h",
+   "_id": "KDEdG6K5MtG5noWx",
+   "_key": "!actors.items!YgoSxiM5cJtezZRc.KDEdG6K5MtG5noWx",
    "effects": [],
    "flags": {},
-   "sort": 600,
+   "sort": 500,
    "ownership": {
     "default": 0
    },
@@ -344,11 +307,11 @@
     "ability": "wis",
     "tier": "master"
    },
-   "_id": "rAo1L5oScCgVXhje",
-   "_key": "!actors.items!YgoSxiM5cJtezZRc.rAo1L5oScCgVXhje",
+   "_id": "aL5Dll7s4RNtp1l2",
+   "_key": "!actors.items!YgoSxiM5cJtezZRc.aL5Dll7s4RNtp1l2",
    "effects": [],
    "flags": {},
-   "sort": 700,
+   "sort": 600,
    "ownership": {
     "default": 0
    },
@@ -367,11 +330,11 @@
     "ability": "dex",
     "tier": "trained"
    },
-   "_id": "zKlj8hS9D030CC56",
-   "_key": "!actors.items!YgoSxiM5cJtezZRc.zKlj8hS9D030CC56",
+   "_id": "itUWxW885fybWJ7d",
+   "_key": "!actors.items!YgoSxiM5cJtezZRc.itUWxW885fybWJ7d",
    "effects": [],
    "flags": {},
-   "sort": 800,
+   "sort": 700,
    "ownership": {
     "default": 0
    },
@@ -390,11 +353,11 @@
     "ability": "wis",
     "tier": "trained"
    },
-   "_id": "0uXSwTQXpowvv7j6",
-   "_key": "!actors.items!YgoSxiM5cJtezZRc.0uXSwTQXpowvv7j6",
+   "_id": "1jK4P9ovuKJVhW6r",
+   "_key": "!actors.items!YgoSxiM5cJtezZRc.1jK4P9ovuKJVhW6r",
    "effects": [],
    "flags": {},
-   "sort": 900,
+   "sort": 800,
    "ownership": {
     "default": 0
    },
@@ -413,11 +376,11 @@
     "ability": "cha",
     "tier": "trained"
    },
-   "_id": "IYEzPckQn1xQB43X",
-   "_key": "!actors.items!YgoSxiM5cJtezZRc.IYEzPckQn1xQB43X",
+   "_id": "QSWkvTB6wECChl50",
+   "_key": "!actors.items!YgoSxiM5cJtezZRc.QSWkvTB6wECChl50",
    "effects": [],
    "flags": {},
-   "sort": 1000,
+   "sort": 900,
    "ownership": {
     "default": 0
    },
@@ -456,10 +419,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "Ue5FFc00B7o2ZAR5",
-   "_key": "!actors.items!YgoSxiM5cJtezZRc.Ue5FFc00B7o2ZAR5",
+   "_id": "tT5lkI730H7cZBHU",
+   "_key": "!actors.items!YgoSxiM5cJtezZRc.tT5lkI730H7cZBHU",
    "effects": [],
-   "sort": 1100,
+   "sort": 1000,
    "ownership": {
     "default": 0
    },
@@ -498,10 +461,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "oWk664rK5H2bQFKc",
-   "_key": "!actors.items!YgoSxiM5cJtezZRc.oWk664rK5H2bQFKc",
+   "_id": "O9q1GA5p8SPigbef",
+   "_key": "!actors.items!YgoSxiM5cJtezZRc.O9q1GA5p8SPigbef",
    "effects": [],
-   "sort": 1200,
+   "sort": 1100,
    "ownership": {
     "default": 0
    },
@@ -540,10 +503,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "hoAhg71pNtsLIlPf",
-   "_key": "!actors.items!YgoSxiM5cJtezZRc.hoAhg71pNtsLIlPf",
+   "_id": "hcXFZsvcKWI4T0AT",
+   "_key": "!actors.items!YgoSxiM5cJtezZRc.hcXFZsvcKWI4T0AT",
    "effects": [],
-   "sort": 1300,
+   "sort": 1200,
    "ownership": {
     "default": 0
    },

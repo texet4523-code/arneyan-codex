@@ -20,7 +20,7 @@ export const DETECTION = { truesight: "seeAll", blindsight: "senseAll", tremorse
 /** The creature's best dark-seeing sense, in feet (Darkvision or Truesight). */
 export function sensesRange(senses) {
   let range = 0;
-  for (const s of senses ?? []) for (const m of String(s).matchAll(/\b(?:darkvision|truesight)\s*(\d+)/gi)) range = Math.max(range, Number(m[1]));
+  for (const s of senses ?? []) for (const m of String(s).matchAll(/\b(?:darkvision|truesight|devil's sight)\s*(\d+)/gi)) range = Math.max(range, Number(m[1]));
   return range;
 }
 
@@ -39,7 +39,8 @@ export function visionFrom(senses) {
     const m = text.match(new RegExp(`\\b${word}\\s*(\\d+)`, "i"));
     if (m) detect.push({ id, range: Number(m[1]), enabled: true });
   }
-  const mode = range ? (/\bdeep\s+darkvision\s*\d/i.test(text) ? "deepDarkvision" : "darkvision") : /low[- ]?light/i.test(text) ? "lowLight" : "basic";
+  // Devil's Sight (HB v0.10.137): sees normally in darkness, and light doesn't wash it out: the bright mode, like deep darkvision.
+  const mode = range ? (/\b(?:deep\s+darkvision|devil's sight)\s*\d/i.test(text) ? "deepDarkvision" : "darkvision") : /low[- ]?light/i.test(text) ? "lowLight" : "basic";
   return { range, mode, detect };
 }
 

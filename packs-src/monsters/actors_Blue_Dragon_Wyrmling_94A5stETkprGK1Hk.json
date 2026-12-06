@@ -147,48 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 10ft, darkvision 60ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
-   "system": {
-    "description": "<p>Blindsight <strong>10ft</strong>, darkvision <strong>60ft</strong>. Immune to lightning.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "0KonYguLvkv5hoxn",
-   "_key": "!actors.items!94A5stETkprGK1Hk.0KonYguLvkv5hoxn",
-   "effects": [],
-   "flags": {},
-   "sort": 200,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Breath Weapon",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>30ft line</strong>, <strong>5ft</strong> wide of lightning; @Check[ref|dc:14]{Reflex DC 14} for half of @Damage[4d6 lightning]{4d6 lightning damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>30ft line</strong>, <strong>5ft</strong> wide of lightning; @Check[ref|dc:14]{Reflex DC 14} for half of @Damage[4d6 lightning]{4d6 lightning damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -210,11 +173,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "h5I2yvYdiv2Sv0KX",
-   "_key": "!actors.items!94A5stETkprGK1Hk.h5I2yvYdiv2Sv0KX",
+   "_id": "PeVrco4uXDFt8UwN",
+   "_key": "!actors.items!94A5stETkprGK1Hk.PeVrco4uXDFt8UwN",
    "effects": [],
    "flags": {},
-   "sort": 300,
+   "sort": 200,
    "ownership": {
     "default": 0
    },
@@ -247,11 +210,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "ZlZGITEXvRAWDHTV",
-   "_key": "!actors.items!94A5stETkprGK1Hk.ZlZGITEXvRAWDHTV",
+   "_id": "HFwJSIEXpOMYec3n",
+   "_key": "!actors.items!94A5stETkprGK1Hk.HFwJSIEXpOMYec3n",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },
@@ -262,7 +225,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, whips up a <strong>10ft</strong>-radius cloud of sand centred on itself for <strong>3 rounds</strong>; ranged attacks into or out of it have <strong>Disadvantage</strong>.</p>",
+    "description": "<p>Once per day, as its action, whips up a <strong>10ft</strong>-radius cloud of sand centred on itself for <strong>3 rounds</strong>; ranged attacks into or out of it have <strong>Disadvantage</strong>.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -284,11 +247,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "BJfbPyekkQDCF2P5",
-   "_key": "!actors.items!94A5stETkprGK1Hk.BJfbPyekkQDCF2P5",
+   "_id": "2MUFOOGdqPMyA6I6",
+   "_key": "!actors.items!94A5stETkprGK1Hk.2MUFOOGdqPMyA6I6",
    "effects": [],
    "flags": {},
-   "sort": 500,
+   "sort": 400,
    "ownership": {
     "default": 0
    },
@@ -307,11 +270,11 @@
     "ability": "wis",
     "tier": "master"
    },
-   "_id": "0g5qK3EiYUyRTaSZ",
-   "_key": "!actors.items!94A5stETkprGK1Hk.0g5qK3EiYUyRTaSZ",
+   "_id": "AwrLNaM9yBXuHIJu",
+   "_key": "!actors.items!94A5stETkprGK1Hk.AwrLNaM9yBXuHIJu",
    "effects": [],
    "flags": {},
-   "sort": 600,
+   "sort": 500,
    "ownership": {
     "default": 0
    },
@@ -330,11 +293,11 @@
     "ability": "dex",
     "tier": "trained"
    },
-   "_id": "QlMEQTU7VIvURD6b",
-   "_key": "!actors.items!94A5stETkprGK1Hk.QlMEQTU7VIvURD6b",
+   "_id": "P8cXKd3TlFlruSQz",
+   "_key": "!actors.items!94A5stETkprGK1Hk.P8cXKd3TlFlruSQz",
    "effects": [],
    "flags": {},
-   "sort": 700,
+   "sort": 600,
    "ownership": {
     "default": 0
    },

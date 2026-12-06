@@ -214,7 +214,7 @@ def attack_segments(atk):
         first_or = next((k for k, o in enumerate(out) if o[2]), len(out) - 1)
         for o in out[first_or:]:
             o[1] = out[-1][1]
-    return [(o[0], o[1]) for o in out]
+    return [(o[0], o[1], o[2]) for o in out]
 
 
 def split_top(s, seps=(", ", " or ")):
@@ -228,7 +228,8 @@ def split_top(s, seps=(", ", " or ")):
             depth -= 1
         hit = next((sep for sep in seps if depth == 0 and s.startswith(sep, i)), None)
         if hit:
-            out.append(buf.strip()); buf = ""; i += len(hit); continue
+            # A bare " or " keeps its word, so the next segment knows it's an alternative.
+            out.append(buf.strip()); buf = "or " if hit == " or " else ""; i += len(hit); continue
         buf += c; i += 1
     if buf.strip():
         out.append(buf.strip())
@@ -492,10 +493,15 @@ def traits_from(sp):
     resist, immune, vuln, senses = [], [], [], []
     for raw in sp:
         # "Blindsight 60ft, darkvision 120ft": a sense later in a list is in lower case (0.10.118: darkvision was lost).
-        for m in re.finditer(r"\b(darkvision|truesight|blindsight|tremorsense) (\d+)\s*ft", raw, re.I):
+        # M&T v0.10.103 (K387): "Deep darkvision 120ft" and "Low-light vision" are senses too (tokens.mjs reads them).
+        for m in re.finditer(r"\b(deep darkvision|darkvision|truesight|blindsight|tremorsense) (\d+)\s*ft", raw, re.I):
+            if m.group(1).lower() == "darkvision" and re.search(r"deep\s+$", raw[:m.start()], re.I):
+                continue
             sense = f"{m.group(1).capitalize()} {m.group(2)}ft"
             if sense not in senses:
                 senses.append(sense)
+        if re.search(r"\blow-light vision\b", raw, re.I) and "Low-light vision" not in senses:
+            senses.append("Low-light vision")
         s = re.sub(r"^[^:.;]{1,40}:\s*", "", raw).replace("nonmagical", "non-magical")
         for sent in [x.strip() for x in re.split(r"(?<=\.)\s+", s) if x.strip()]:
             sent = sent.rstrip(".")
@@ -555,13 +561,18 @@ def traits_from(sp):
     return resist, immune, uniq(vuln), uniq(senses)
 
 
-SENSE_LEAD = r"^(?:Darkvision|Truesight|Blindsight|Tremorsense) \d+\s*ft(?:;[^.]*)?\.\s*"
+_SENSE = r"(?:(?:Deep darkvision|Darkvision|Truesight|Blindsight|Tremorsense) \d+\s*ft|Low-light vision)"
+SENSE_LEAD = rf"(?i)^{_SENSE}(?:,\s*{_SENSE})*(?:;[^.]*)?\.\s*"
 DEFENCE = re.compile(r"^(?:Immune to|Resistance \d+|Cannot be|Takes double damage|Vulnerable to)", re.I)
 # Reminder notes for common abilities, shown on the matching roll (situational, never applied automatically).
 NOTES = {
     "Magic Resistance": [{"key": "adv.save", "value": "1", "when": "against spells and magical effects"}],
     "Pack Tactics": [{"key": "adv.attack", "value": "1", "when": "an ally is within 5ft of the target"}],
     "Sunlight Sensitivity": [{"key": "note.attack", "value": "Sunlight Sensitivity: Disadvantage in sunlight"}],
+    # M&T v0.10.103 (K387): the Codex tiers, as the ancestries have them (reminders, by the GM's call on the light).
+    "Severe Sunlight Sensitivity": [{"key": "adv.attack", "value": "-1", "when": "in direct sunlight (Severe Sunlight Sensitivity)"},
+                                    {"key": "adv.check", "value": "-1", "when": "checks that rely on sight, in direct sunlight (Severe Sunlight Sensitivity)"}],
+    "Mild Sunlight Sensitivity": [{"key": "adv.check", "value": "-1", "when": "checks that rely on sight, in direct sunlight (Mild Sunlight Sensitivity)"}],
 }
 # Rules read from an ability's text, whatever its name (M&T v0.10.30, B16/K24: Parry is the first melee attack against it
 # each round at Disadvantage; the system counts the attacks).
@@ -597,9 +608,12 @@ ADDED = {}
 
 
 def vision_of(senses):
-    """Token sight from the senses: Darkvision (or Truesight) N ft sees N ft in the dark."""
-    rng = max([int(m.group(1)) for s in senses for m in re.finditer(r"(?:Darkvision|Truesight) (\d+)", s)] or [0])
-    return {"enabled": True, "range": rng, "visionMode": "darkvision" if rng else "basic"}
+    """Token sight from the senses: Darkvision (or Truesight) N ft sees N ft in the dark; Deep darkvision the system's
+    brighter mode; Low-light vision its own mode with no range (tokens.mjs works it out again on the table)."""
+    rng = max([int(m.group(1)) for s in senses for m in re.finditer(r"(?:Darkvision|Truesight) (\d+)", s, re.I)] or [0])
+    text = " ".join(senses)
+    mode = ("deepDarkvision" if re.search(r"deep darkvision \d", text, re.I) else "darkvision") if rng else ("lowLight" if re.search(r"low-light", text, re.I) else "basic")
+    return {"enabled": True, "range": rng, "visionMode": mode}
 
 
 def detection_of(senses):
@@ -685,10 +699,11 @@ def build(pack="monsters", entries=None):
             img = icon("monster", glyph_for(m["name"], m["type"]))
             # Attacks
             forms = [] if f.get("atk", "none").strip().lower() in ("none", "—", "-", "") else attack_segments(f["atk"])
-            segs = [sg for sg, _ in forms]
+            segs = [sg for sg, _, _ in forms]
             first = next((int(x.group(1)) for x in (re.match(r".+?\s+([+-]\d+)\s*\(", s) for s in segs) if x), 0)
             items = []
-            for seg, form in forms:
+            prev = ""
+            for seg, form, alt in forms:
                 auto = re.match(rf"(.+?)\s*\(hits automatically,\s*({DICE})\s*({TYPES})?\)\s*$", seg)
                 if auto:
                     nm = auto.group(1).strip()
@@ -700,7 +715,11 @@ def build(pack="monsters", entries=None):
                 if w:
                     if form:
                         w["system"]["traits"] = ", ".join(t for t in (w["system"]["traits"], f"{form} form only") if t)
+                    # "axe +9 (2d12+5) or gore +9 (2d8+5)" (M&T v0.10.105, the Minotaur): one or the other, not both.
+                    elif alt and prev:
+                        w["system"]["description"] = (w["system"].get("description") or "") + f"<p>Used <strong>instead of</strong> the {prev}: one or the other, not both.</p>"
                     items.append(w)
+                    prev = w["name"].lower()
                 else:
                     nm = re.match(r"([^(]+)", seg).group(1).strip()
                     items.append(ability_item(nm[0].upper() + nm[1:], seg, img))

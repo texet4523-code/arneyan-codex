@@ -113,7 +113,7 @@
    "type": "weapon",
    "img": "systems/arneyan/assets/icons/monster-ant.svg",
    "system": {
-    "description": "",
+    "description": "<p>Used <strong>instead of</strong> the slam ×2: one or the other, not both.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -188,7 +188,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-ant.svg",
    "system": {
-    "description": "<p>Once per day, as an action, it animates up to two trees within <strong>60ft</strong>. They fight as treants (HD <strong>4d12</strong>, slam +9 (<strong>2d6+4</strong>)) for <strong>1 minute</strong>.</p>",
+    "description": "<p>Once per day, as its action, it animates up to two trees within <strong>60ft</strong>. They fight as treants (HD <strong>4d12</strong>, slam +9 (<strong>2d6+4</strong>)) for <strong>1 minute</strong>.</p>",
     "source": {
      "book": "mt",
      "page": 0

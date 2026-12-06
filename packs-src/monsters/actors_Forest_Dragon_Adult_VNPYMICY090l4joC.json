@@ -147,48 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 60ft, darkvision 120ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
-   "system": {
-    "description": "<p>Blindsight <strong>60ft</strong>, darkvision <strong>120ft</strong>. Immune to poison.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "ZZKRWBh3ur0kEw8G",
-   "_key": "!actors.items!VNPYMICY090l4joC.ZZKRWBh3ur0kEw8G",
-   "effects": [],
-   "flags": {},
-   "sort": 200,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Breath Weapon",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>90ft line</strong>, <strong>5ft</strong> wide of thorns and choking pollen; @Check[ref|dc:21]{Reflex DC 21} for half of @Damage[10d6 poison]{10d6 poison damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>90ft line</strong>, <strong>5ft</strong> wide of thorns and choking pollen; @Check[ref|dc:21]{Reflex DC 21} for half of @Damage[10d6 poison]{10d6 poison damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -210,11 +173,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "Qa3V2nWoFYcO00kY",
-   "_key": "!actors.items!VNPYMICY090l4joC.Qa3V2nWoFYcO00kY",
+   "_id": "a8mSagrzIDiwdmNl",
+   "_key": "!actors.items!VNPYMICY090l4joC.a8mSagrzIDiwdmNl",
    "effects": [],
    "flags": {},
-   "sort": 300,
+   "sort": 200,
    "ownership": {
     "default": 0
    },
@@ -247,11 +210,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "AxDfD9m76cp0JB8z",
-   "_key": "!actors.items!VNPYMICY090l4joC.AxDfD9m76cp0JB8z",
+   "_id": "KRdaiTkIDcMSHBc4",
+   "_key": "!actors.items!VNPYMICY090l4joC.KRdaiTkIDcMSHBc4",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },
@@ -262,7 +225,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, roots burst from the ground: each creature within <strong>30ft</strong> on the ground makes a @Check[ref|dc:18]{Reflex save DC 18} or is @Condition[restrained]{Restrained} until the end of its next turn.</p>",
+    "description": "<p>Once per day, as its action, roots burst from the ground: each creature within <strong>30ft</strong> on the ground makes a @Check[ref|dc:18]{Reflex save DC 18} or is @Condition[restrained]{Restrained} until the end of its next turn.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -284,11 +247,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "A7wpGxyFahSTMzGh",
-   "_key": "!actors.items!VNPYMICY090l4joC.A7wpGxyFahSTMzGh",
+   "_id": "PaWpb6xpDKLqzcia",
+   "_key": "!actors.items!VNPYMICY090l4joC.PaWpb6xpDKLqzcia",
    "effects": [],
    "flags": {},
-   "sort": 500,
+   "sort": 400,
    "ownership": {
     "default": 0
    },
@@ -307,11 +270,11 @@
     "ability": "wis",
     "tier": "master"
    },
-   "_id": "xP2htsL6KvHjgMqu",
-   "_key": "!actors.items!VNPYMICY090l4joC.xP2htsL6KvHjgMqu",
+   "_id": "M8673lvuSVnMz1hD",
+   "_key": "!actors.items!VNPYMICY090l4joC.M8673lvuSVnMz1hD",
    "effects": [],
    "flags": {},
-   "sort": 600,
+   "sort": 500,
    "ownership": {
     "default": 0
    },
@@ -330,11 +293,11 @@
     "ability": "dex",
     "tier": "trained"
    },
-   "_id": "TCvtFDlTTlhoWdIy",
-   "_key": "!actors.items!VNPYMICY090l4joC.TCvtFDlTTlhoWdIy",
+   "_id": "TTp8IL0kH89P8G2I",
+   "_key": "!actors.items!VNPYMICY090l4joC.TTp8IL0kH89P8G2I",
    "effects": [],
    "flags": {},
-   "sort": 700,
+   "sort": 600,
    "ownership": {
     "default": 0
    },
@@ -353,11 +316,11 @@
     "ability": "cha",
     "tier": "trained"
    },
-   "_id": "je1ww0Ll3mt09wz6",
-   "_key": "!actors.items!VNPYMICY090l4joC.je1ww0Ll3mt09wz6",
+   "_id": "AwF9a6i27o5BmY3X",
+   "_key": "!actors.items!VNPYMICY090l4joC.AwF9a6i27o5BmY3X",
    "effects": [],
    "flags": {},
-   "sort": 800,
+   "sort": 700,
    "ownership": {
     "default": 0
    },
@@ -380,10 +343,10 @@
    "_stats": {
     "compendiumSource": "Compendium.arneyan.skills.Item.m06LagBmOWY8Bapt"
    },
-   "_id": "0HV06BLH7vNChbed",
-   "_key": "!actors.items!VNPYMICY090l4joC.0HV06BLH7vNChbed",
+   "_id": "7naSsu9ZIzvwwkvy",
+   "_key": "!actors.items!VNPYMICY090l4joC.7naSsu9ZIzvwwkvy",
    "flags": {},
-   "sort": 900,
+   "sort": 800,
    "ownership": {
     "default": 0
    },
@@ -422,10 +385,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "NREpZHpCsqP3ig8P",
-   "_key": "!actors.items!VNPYMICY090l4joC.NREpZHpCsqP3ig8P",
+   "_id": "b7RdsrYlJB90Gdwi",
+   "_key": "!actors.items!VNPYMICY090l4joC.b7RdsrYlJB90Gdwi",
    "effects": [],
-   "sort": 1000,
+   "sort": 900,
    "ownership": {
     "default": 0
    },
@@ -464,10 +427,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "ZxsyqZVOJN0WOSah",
-   "_key": "!actors.items!VNPYMICY090l4joC.ZxsyqZVOJN0WOSah",
+   "_id": "PDkPaiHMjqmV83em",
+   "_key": "!actors.items!VNPYMICY090l4joC.PDkPaiHMjqmV83em",
    "effects": [],
-   "sort": 1100,
+   "sort": 1000,
    "ownership": {
     "default": 0
    },
@@ -506,10 +469,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "cQpJYEu0XFY1HeLL",
-   "_key": "!actors.items!VNPYMICY090l4joC.cQpJYEu0XFY1HeLL",
+   "_id": "b5kLwzSiwpxfrGrF",
+   "_key": "!actors.items!VNPYMICY090l4joC.b5kLwzSiwpxfrGrF",
    "effects": [],
-   "sort": 1200,
+   "sort": 1100,
    "ownership": {
     "default": 0
    },

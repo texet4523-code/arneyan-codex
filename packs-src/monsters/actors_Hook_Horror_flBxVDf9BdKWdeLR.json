@@ -109,43 +109,6 @@
    "folder": null
   },
   {
-   "name": "Blindsight 60ft, darkvision 120ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-tentacles-skull.svg",
-   "system": {
-    "description": "<p>Blindsight <strong>60ft</strong>, darkvision <strong>120ft</strong>.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "1Dnc4OJVh2VgnERi",
-   "_key": "!actors.items!flBxVDf9BdKWdeLR.1Dnc4OJVh2VgnERi",
-   "effects": [],
-   "flags": {},
-   "sort": 100,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Echolocation",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-tentacles-skull.svg",
@@ -172,11 +135,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "pQmjnDIMbz8epeeB",
-   "_key": "!actors.items!flBxVDf9BdKWdeLR.pQmjnDIMbz8epeeB",
+   "_id": "fdbJFgE3z7DQ6uG1",
+   "_key": "!actors.items!flBxVDf9BdKWdeLR.fdbJFgE3z7DQ6uG1",
    "effects": [],
    "flags": {},
-   "sort": 200,
+   "sort": 100,
    "ownership": {
     "default": 0
    },
@@ -209,11 +172,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "j7WA39wkfiKuTISZ",
-   "_key": "!actors.items!flBxVDf9BdKWdeLR.j7WA39wkfiKuTISZ",
+   "_id": "Pz4E39unAlQJXOST",
+   "_key": "!actors.items!flBxVDf9BdKWdeLR.Pz4E39unAlQJXOST",
    "effects": [],
    "flags": {},
-   "sort": 300,
+   "sort": 200,
    "ownership": {
     "default": 0
    },
@@ -232,11 +195,11 @@
     "ability": "wis",
     "tier": "trained"
    },
-   "_id": "lpLN2D5hAJEHKqcu",
-   "_key": "!actors.items!flBxVDf9BdKWdeLR.lpLN2D5hAJEHKqcu",
+   "_id": "40tHq00FwL9eobY8",
+   "_key": "!actors.items!flBxVDf9BdKWdeLR.40tHq00FwL9eobY8",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },

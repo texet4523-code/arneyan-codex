@@ -109,43 +109,6 @@
    "folder": null
   },
   {
-   "name": "Blindsight 30ft, darkvision 60ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-tentacles-skull.svg",
-   "system": {
-    "description": "<p>Blindsight <strong>30ft</strong>, darkvision <strong>60ft</strong>.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "Np7fDXLqSetTqUUR",
-   "_key": "!actors.items!JT82UXWmbwkoL0iv.Np7fDXLqSetTqUUR",
-   "effects": [],
-   "flags": {},
-   "sort": 100,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Drop",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-tentacles-skull.svg",
@@ -172,11 +135,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "hIt5NxSgWF6t3QCv",
-   "_key": "!actors.items!JT82UXWmbwkoL0iv.hIt5NxSgWF6t3QCv",
+   "_id": "22AUiax7Zyl91T6q",
+   "_key": "!actors.items!JT82UXWmbwkoL0iv.22AUiax7Zyl91T6q",
    "effects": [],
    "flags": {},
-   "sort": 200,
+   "sort": 100,
    "ownership": {
     "default": 0
    },
@@ -209,11 +172,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "pPCbnpFhdzys0dtV",
-   "_key": "!actors.items!JT82UXWmbwkoL0iv.pPCbnpFhdzys0dtV",
+   "_id": "a1rvaPs2E8U7Nyh9",
+   "_key": "!actors.items!JT82UXWmbwkoL0iv.a1rvaPs2E8U7Nyh9",
    "effects": [],
    "flags": {},
-   "sort": 300,
+   "sort": 200,
    "ownership": {
     "default": 0
    },

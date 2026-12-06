@@ -59,7 +59,7 @@
    "resistances": "",
    "immunities": "",
    "vulnerabilities": "",
-   "senses": "Darkvision 120ft",
+   "senses": "Deep darkvision 120ft",
    "isSolo": false,
    "soloType": "",
    "soloHalves": false,
@@ -119,7 +119,7 @@
    "type": "weapon",
    "img": "systems/arneyan/assets/icons/monster-person.svg",
    "system": {
-    "description": "",
+    "description": "<p>Used <strong>instead of</strong> the short sword ×2: one or the other, not both.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -536,11 +536,11 @@
    "folder": null
   },
   {
-   "name": "Sunlight Sensitivity",
+   "name": "Severe Sunlight Sensitivity",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-person.svg",
    "system": {
-    "description": "<p><strong>Disadvantage</strong> on attack rolls in bright sunlight.</p>",
+    "description": "<p>in direct sunlight, <strong>Disadvantage</strong> on attack rolls and on checks that rely on sight.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -559,16 +559,22 @@
     "className": "",
     "rules": [
      {
-      "key": "note.attack",
-      "value": "Sunlight Sensitivity: Disadvantage in sunlight"
+      "key": "adv.attack",
+      "value": "-1",
+      "when": "in direct sunlight (Severe Sunlight Sensitivity)"
+     },
+     {
+      "key": "adv.check",
+      "value": "-1",
+      "when": "checks that rely on sight, in direct sunlight (Severe Sunlight Sensitivity)"
      }
     ],
     "toggle": false,
     "active": false,
     "applies": []
    },
-   "_id": "l4R84VQWWWvihDdD",
-   "_key": "!actors.items!PGAqWYnpJfwmS07B.l4R84VQWWWvihDdD",
+   "_id": "20zxd4fpDECPSUSE",
+   "_key": "!actors.items!PGAqWYnpJfwmS07B.20zxd4fpDECPSUSE",
    "effects": [],
    "flags": {},
    "sort": 900,
@@ -642,7 +648,7 @@
   "sight": {
    "enabled": true,
    "range": 120,
-   "visionMode": "darkvision"
+   "visionMode": "deepDarkvision"
   }
  },
  "ownership": {

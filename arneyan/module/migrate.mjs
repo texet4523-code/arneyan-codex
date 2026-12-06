@@ -788,7 +788,7 @@ export function spellFieldsFill(item, src) {
   return upd;
 }
 
-export const CLASS_REWORK = "0.10.167";   // 0.10.167: a Warlock's Eldritch Invocations at 1st (its Pact's two invocations, F-R29). Before: 0.10.160, HB v0.10.124: Drake's Followers splits Drake's Instincts from Drake's Fury. Before: 0.10.148, HB v0.10.110: Illusionist and Wizard slot tables (15th to 18th), the Illusionist's always-prepared spells, the Glamourwright's Charisma. Before: 0.10.147, HB v0.10.108: the Chain's Unbroken Chain (9th) and Two servants (15th) swap places. Before: 0.10.146, Deadly Shot at 5th; 0.10.143, the Swashbuckler and Archer rebuilt, the Chain's Arrival kit entries
+export const CLASS_REWORK = "0.10.170";   // 0.10.170, HB v0.10.138: the Chain's Call the Rabble, Pact Summons the Chain's alone, Drake's Fury's 9th-level line. Before: 0.10.167: a Warlock's Eldritch Invocations at 1st (its Pact's two invocations, F-R29). Before: 0.10.160, HB v0.10.124: Drake's Followers splits Drake's Instincts from Drake's Fury. Before: 0.10.148, HB v0.10.110: Illusionist and Wizard slot tables (15th to 18th), the Illusionist's always-prepared spells, the Glamourwright's Charisma. Before: 0.10.147, HB v0.10.108: the Chain's Unbroken Chain (9th) and Two servants (15th) swap places. Before: 0.10.146, Deadly Shot at 5th; 0.10.143, the Swashbuckler and Archer rebuilt, the Chain's Arrival kit entries
 /** 0.10.167: an ancestry's weapon of choice (Half-Elf, Human) gets its pick on the sheet. */
 export const TRAIT_WEAPONS = "0.10.167";
 /** 0.10.169: a Warlock's Path and Pact spells, always known, are on the sheet (Kieran, 6 Dec). */

@@ -119,7 +119,7 @@
    "type": "weapon",
    "img": "systems/arneyan/assets/icons/monster-angel-wings.svg",
    "system": {
-    "description": "",
+    "description": "<p>Used <strong>instead of</strong> the greatsword ×2: one or the other, not both.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -237,7 +237,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-angel-wings.svg",
    "system": {
-    "description": "<p>As an action, it releases its greatsword to fight beside it within <strong>60ft</strong> for <strong>1 minute</strong>, attacking <strong>once a round</strong> as part of the solar's action.</p>",
+    "description": "<p>As its action, it releases its greatsword to fight beside it within <strong>60ft</strong> for <strong>1 minute</strong>, attacking <strong>once per round</strong> as part of the solar's action.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -274,7 +274,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-angel-wings.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, radiance erupts from it; each creature of its choice within <strong>10ft</strong> makes a @Check[ref|dc:29]{Reflex save DC 29} or takes @Damage[6d6 fire]{6d6 fire} plus @Damage[6d6 radiant]{6d6 radiant damage}, half on a success.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, radiance erupts from it; each creature of its choice within <strong>10ft</strong> makes a @Check[ref|dc:29]{Reflex save DC 29} or takes @Damage[6d6 fire]{6d6 fire} plus @Damage[6d6 radiant]{6d6 radiant damage}, half on a success.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -849,7 +849,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-angel-wings.svg",
    "system": {
-    "description": "<p><strong>3/day</strong>, as an action, it heals a creature it touches for <strong>40 HP</strong> and ends any curse, disease, poison, blindness or deafness.</p>",
+    "description": "<p><strong>3/day</strong>, as its action, it heals a creature it touches for <strong>40 HP</strong> and ends any curse, disease, poison, blindness or deafness.</p>",
     "source": {
      "book": "mt",
      "page": 0

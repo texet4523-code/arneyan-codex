@@ -524,7 +524,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-hooded-figure.svg",
    "system": {
-    "description": "<p>Once per turn, when its mace hits, it deals +@Damage[2d8 radiant]{2d8 radiant damage}.</p>",
+    "description": "<p>Once per round, when its mace hits, it deals +@Damage[2d8 radiant]{2d8 radiant damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0

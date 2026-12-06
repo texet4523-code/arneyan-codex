@@ -1,6 +1,22 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.169 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.170 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.170
+
+The rule books' latest (Handbook 0.10.138, Monsters & Treasure 0.10.105) and fixes from the 6 Dec playtest.
+
+- **Warlock:** Pact Summons is now the Pact of the Chain's alone (the Sculptor and the Blade no longer summon), and its kept servant is called a **Persistent Summon**. New for the Chain: **Call the Rabble** (1 Patron Favour), two minions of your Path's Tier 1 servants (three from 7th, four from 11th), 1 HP each, gone when the fight ends. Every Warlock knows **Find Familiar**. When your Path and your Pact give the same spell, you're told once to pick another of that level.
+- **Critical hits** roll the weapon's own dice again (flat modifiers once); extra dice from features and magic are rolled once. A world setting, *Doubled crits*, doubles one roll instead. **Spells don't crit:** a spell attack's natural 20 uses the spell's own natural-20 line, else the target saves with Disadvantage, else the dice are maximised.
+- **Monsters:** Deep darkvision and Low-light vision read from the stat blocks (no more stray sense items); Severe and Mild Sunlight Sensitivity; Devil's Sight works in magical darkness. A monster that attacks with one weapon **or** another (the Minotaur's axe or gore) says so on the second.
+- **Ancestries:** Bite and Horns deal lethal piercing damage; the Dragonborn breath is a 15ft cone or a 30ft line; the Ophidian's venom lasts until the end of the target's next turn. Drake's Followers: the 9th-level Trip or Grapple line sits under Drake's Fury. The Alchemist's Brew Formula window says it's done at the end of a long rest.
+- **Damage goes where the GM points:** a token the GM selects now comes before an old target when applying damage or effects (not the card's own attacker). On an attack's damage card the Apply buttons say who the attack hit (Alt-click for your selection).
+- **Unconscious knocks a creature Prone** (and Prone stays when it wakes).
+- **Dead monsters' tokens are hidden** from the players a moment after they fall, and show again if healed. The world setting *Dead monsters' tokens* can remove them instead, or leave them.
+- **Rogue dice on the card:** Exploit and Sneak Attack buttons show their dice for your level (Exploit dice (+2d6)). **Backstab** has its own button on a Light or Finesse melee hit: the hit rolled with the weapon's dice multiplied (×2 at 1st up to ×6). The dice in a feature's description are the table's, not yours: use the buttons.
+- **Summons act right after their summoner** in initiative, whatever is rolled: summoned creatures, companions, and a creature a player owns that isn't a character (a Phantasm or illusion made by hand).
+- **Monsters have an Inventory tab** (with coins) for what they carry. Their own attacks stay on Actions.
+- Character updates: Warlocks and Drake's Followers pick up their changed features with the world update.
 
 ## What's new in 0.10.169
 

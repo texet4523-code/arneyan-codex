@@ -147,11 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 60ft, darkvision 120ft",
+   "name": "Immune to acid",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Blindsight <strong>60ft</strong>, darkvision <strong>120ft</strong>. Immune to acid. Breathes air and water.</p>",
+    "description": "<p>Immune to acid. Breathes air and water.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -173,8 +173,8 @@
     "active": false,
     "applies": []
    },
-   "_id": "XVxywzxlLMJ3bV86",
-   "_key": "!actors.items!roAGqXPiSnPISrhT.XVxywzxlLMJ3bV86",
+   "_id": "G1qHpLZbxnEIPfRh",
+   "_key": "!actors.items!roAGqXPiSnPISrhT.G1qHpLZbxnEIPfRh",
    "effects": [],
    "flags": {},
    "sort": 200,
@@ -188,7 +188,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>90ft cone</strong> of scalding brine; @Check[ref|dc:26]{Reflex DC 26} for half of @Damage[15d6 acid]{15d6 acid damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>90ft cone</strong> of scalding brine; @Check[ref|dc:26]{Reflex DC 26} for half of @Damage[15d6 acid]{15d6 acid damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -262,7 +262,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, it churns the water or air around it: each creature within <strong>30ft</strong> makes a @Check[fort|dc:24]{Fortitude save DC 24} or is pulled up to <strong>10ft</strong> towards it and knocked @Condition[prone]{Prone}.</p>",
+    "description": "<p>Once per day, as its action, it churns the water or air around it: each creature within <strong>30ft</strong> makes a @Check[fort|dc:24]{Fortitude save DC 24} or is pulled up to <strong>10ft</strong> towards it and knocked @Condition[prone]{Prone}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -299,7 +299,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, every creature within <strong>15ft</strong> makes a @Check[ref|dc:27]{Reflex save DC 27} or takes <strong>2d8</strong> damage and is knocked @Condition[prone]{Prone}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, every creature within <strong>15ft</strong> makes a @Check[ref|dc:27]{Reflex save DC 27} or takes <strong>2d8</strong> damage and is knocked @Condition[prone]{Prone}.</p>",
     "source": {
      "book": "mt",
      "page": 0

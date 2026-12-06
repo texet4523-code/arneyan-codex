@@ -113,7 +113,7 @@
    "type": "weapon",
    "img": "systems/arneyan/assets/icons/monster-giant.svg",
    "system": {
-    "description": "",
+    "description": "<p>Used <strong>instead of</strong> the greatclub: one or the other, not both.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -188,7 +188,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-giant.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, makes one greatclub attack against every creature within <strong>10ft</strong>.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, makes one greatclub attack against every creature within <strong>10ft</strong>.</p>",
     "source": {
      "book": "mt",
      "page": 0

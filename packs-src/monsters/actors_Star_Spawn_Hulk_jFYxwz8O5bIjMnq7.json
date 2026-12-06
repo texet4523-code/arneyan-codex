@@ -113,7 +113,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-all-seeing-eye.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, all creatures within <strong>10ft</strong> take @Damage[2d10 psychic]{2d10 psychic damage} (@Check[will|dc:15]{Will save DC 15} for half).</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, all creatures within <strong>10ft</strong> take @Damage[2d10 psychic]{2d10 psychic damage} (@Check[will|dc:15]{Will DC 15} halves).</p>",
     "source": {
      "book": "mt",
      "page": 0

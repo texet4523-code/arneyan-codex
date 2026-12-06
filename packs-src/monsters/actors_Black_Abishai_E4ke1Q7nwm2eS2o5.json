@@ -231,7 +231,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-devil-mask.svg",
    "system": {
-    "description": "<p>Once per day, as an action, magical darkness fills a <strong>15ft radius</strong> within <strong>120ft</strong> for <strong>1 minute</strong>; a creature that ends its turn in it takes @Damage[2d6 acid]{2d6 acid damage}.</p>",
+    "description": "<p>Once per day, as its action, magical darkness fills a <strong>15ft radius</strong> within <strong>120ft</strong> for <strong>1 minute</strong>; a creature that ends its turn in it takes @Damage[2d6 acid]{2d6 acid damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0

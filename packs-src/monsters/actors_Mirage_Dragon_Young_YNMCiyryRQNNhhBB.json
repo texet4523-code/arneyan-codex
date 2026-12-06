@@ -147,48 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 30ft, darkvision 120ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
-   "system": {
-    "description": "<p>Blindsight <strong>30ft</strong>, darkvision <strong>120ft</strong>. Immune to psychic.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "w2trlyh8LqF9z5kK",
-   "_key": "!actors.items!YNMCiyryRQNNhhBB.w2trlyh8LqF9z5kK",
-   "effects": [],
-   "flags": {},
-   "sort": 200,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Breath Weapon",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>30ft cone</strong> of shimmering, maddening haze; @Check[will|dc:16]{Will DC 16} for half of @Damage[6d6 psychic]{6d6 psychic damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>30ft cone</strong> of shimmering, maddening haze; @Check[will|dc:16]{Will DC 16} for half of @Damage[6d6 psychic]{6d6 psychic damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -210,11 +173,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "dps0TLxEoMRSZo1c",
-   "_key": "!actors.items!YNMCiyryRQNNhhBB.dps0TLxEoMRSZo1c",
+   "_id": "YO3xSAVZbXfDaS3O",
+   "_key": "!actors.items!YNMCiyryRQNNhhBB.YO3xSAVZbXfDaS3O",
    "effects": [],
    "flags": {},
-   "sort": 300,
+   "sort": 200,
    "ownership": {
     "default": 0
    },
@@ -247,11 +210,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "1I3uNPs39Akk7rFi",
-   "_key": "!actors.items!YNMCiyryRQNNhhBB.1I3uNPs39Akk7rFi",
+   "_id": "pJEKwVELLl0SG1P0",
+   "_key": "!actors.items!YNMCiyryRQNNhhBB.pJEKwVELLl0SG1P0",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },
@@ -262,7 +225,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, it wraps itself in illusion: each creature within <strong>20ft</strong> makes a @Check[will|dc:15]{Will save DC 15} or loses track of it, and the dragon is @Condition[invisible]{Invisible} to that creature until the end of its next turn.</p>",
+    "description": "<p>Once per day, as its action, it wraps itself in illusion: each creature within <strong>20ft</strong> makes a @Check[will|dc:15]{Will save DC 15} or loses track of it, and the dragon is @Condition[invisible]{Invisible} to that creature until the end of its next turn.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -284,11 +247,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "Dw0Vr9qvTgw2irBB",
-   "_key": "!actors.items!YNMCiyryRQNNhhBB.Dw0Vr9qvTgw2irBB",
+   "_id": "0Dre05Uhc0Kea0qc",
+   "_key": "!actors.items!YNMCiyryRQNNhhBB.0Dre05Uhc0Kea0qc",
    "effects": [],
    "flags": {},
-   "sort": 500,
+   "sort": 400,
    "ownership": {
     "default": 0
    },
@@ -307,11 +270,11 @@
     "ability": "wis",
     "tier": "master"
    },
-   "_id": "wyIRAMRFsWELzshE",
-   "_key": "!actors.items!YNMCiyryRQNNhhBB.wyIRAMRFsWELzshE",
+   "_id": "FTjP2RyYZZ7kJ0WF",
+   "_key": "!actors.items!YNMCiyryRQNNhhBB.FTjP2RyYZZ7kJ0WF",
    "effects": [],
    "flags": {},
-   "sort": 600,
+   "sort": 500,
    "ownership": {
     "default": 0
    },
@@ -330,11 +293,11 @@
     "ability": "dex",
     "tier": "trained"
    },
-   "_id": "38xJYlPMO40yRFQw",
-   "_key": "!actors.items!YNMCiyryRQNNhhBB.38xJYlPMO40yRFQw",
+   "_id": "fEs0eDInfM3Ud6Td",
+   "_key": "!actors.items!YNMCiyryRQNNhhBB.fEs0eDInfM3Ud6Td",
    "effects": [],
    "flags": {},
-   "sort": 700,
+   "sort": 600,
    "ownership": {
     "default": 0
    },
@@ -353,11 +316,11 @@
     "ability": "cha",
     "tier": "trained"
    },
-   "_id": "EwryM0Dq9Ru7d5wL",
-   "_key": "!actors.items!YNMCiyryRQNNhhBB.EwryM0Dq9Ru7d5wL",
+   "_id": "0yAL9MMKuYoQvhOa",
+   "_key": "!actors.items!YNMCiyryRQNNhhBB.0yAL9MMKuYoQvhOa",
    "effects": [],
    "flags": {},
-   "sort": 800,
+   "sort": 700,
    "ownership": {
     "default": 0
    },

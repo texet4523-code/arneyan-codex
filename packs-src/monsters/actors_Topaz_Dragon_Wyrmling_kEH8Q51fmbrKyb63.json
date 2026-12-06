@@ -147,11 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 10ft, darkvision 60ft",
+   "name": "Immune to necrotic",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Blindsight <strong>10ft</strong>, darkvision <strong>60ft</strong>. Immune to necrotic. Telepathy <strong>120ft</strong>.</p>",
+    "description": "<p>Immune to necrotic. Telepathy <strong>120ft</strong>.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -173,8 +173,8 @@
     "active": false,
     "applies": []
    },
-   "_id": "s3LF2B4fB1sx73Nh",
-   "_key": "!actors.items!kEH8Q51fmbrKyb63.s3LF2B4fB1sx73Nh",
+   "_id": "0lJbwXdjMbbdSGpL",
+   "_key": "!actors.items!kEH8Q51fmbrKyb63.0lJbwXdjMbbdSGpL",
    "effects": [],
    "flags": {},
    "sort": 200,
@@ -188,7 +188,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>30ft line</strong>, <strong>5ft</strong> wide of withering dust; @Check[ref|dc:13]{Reflex DC 13} for half of @Damage[3d6 necrotic]{3d6 necrotic damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>30ft line</strong>, <strong>5ft</strong> wide of withering dust; @Check[ref|dc:13]{Reflex DC 13} for half of @Damage[3d6 necrotic]{3d6 necrotic damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -262,7 +262,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, it draws the water from the air: each creature within <strong>10ft</strong> makes a @Check[fort|dc:13]{Fortitude save DC 13} or has <strong>Disadvantage</strong> on attacks until the end of its next turn.</p>",
+    "description": "<p>Once per day, as its action, it draws the water from the air: each creature within <strong>10ft</strong> makes a @Check[fort|dc:13]{Fortitude save DC 13} or has <strong>Disadvantage</strong> on attacks until the end of its next turn.</p>",
     "source": {
      "book": "mt",
      "page": 0

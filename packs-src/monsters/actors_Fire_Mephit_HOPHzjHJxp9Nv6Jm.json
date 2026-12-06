@@ -59,7 +59,7 @@
    "resistances": "",
    "immunities": "fire, poison",
    "vulnerabilities": "",
-   "senses": "Darkvision 60ft",
+   "senses": "Low-light vision",
    "isSolo": false,
    "soloType": "",
    "soloHalves": false,
@@ -119,7 +119,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-fire-silhouette.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, a <strong>15ft cone</strong>. @Check[ref|dc:11]{Reflex save DC 11} or take @Damage[2d6 fire]{2d6 fire damage}, half on a success.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, a <strong>15ft cone</strong>. @Check[ref|dc:11]{Reflex save DC 11} or take @Damage[2d6 fire]{2d6 fire damage}, half on a success.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -339,8 +339,8 @@
   },
   "sight": {
    "enabled": true,
-   "range": 60,
-   "visionMode": "darkvision"
+   "range": 0,
+   "visionMode": "lowLight"
   }
  },
  "ownership": {

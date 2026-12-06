@@ -113,7 +113,7 @@
    "type": "weapon",
    "img": "systems/arneyan/assets/icons/monster-goblin-head.svg",
    "system": {
-    "description": "",
+    "description": "<p>Used <strong>instead of</strong> the short sword: one or the other, not both.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -147,53 +147,11 @@
    "folder": null
   },
   {
-   "name": "Sunlight Sensitivity",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-goblin-head.svg",
-   "system": {
-    "description": "<p><strong>Disadvantage</strong> on attack rolls in bright sunlight.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [
-     {
-      "key": "note.attack",
-      "value": "Sunlight Sensitivity: Disadvantage in sunlight"
-     }
-    ],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "nNo2G8BNnZ67cRYO",
-   "_key": "!actors.items!wYlofQHgc2W3GaF2.nNo2G8BNnZ67cRYO",
-   "effects": [],
-   "flags": {},
-   "sort": 200,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Nimble Escape",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-goblin-head.svg",
    "system": {
-    "description": "<p>Once per turn, move up to half its speed without provoking opportunity attacks.</p>",
+    "description": "<p>Once per round, it can move up to half its speed without provoking Attacks of Opportunity.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -215,11 +173,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "URof9qVRBSu5FqTr",
-   "_key": "!actors.items!wYlofQHgc2W3GaF2.URof9qVRBSu5FqTr",
+   "_id": "Q6rdZhDIHjoKTywF",
+   "_key": "!actors.items!wYlofQHgc2W3GaF2.Q6rdZhDIHjoKTywF",
    "effects": [],
    "flags": {},
-   "sort": 300,
+   "sort": 200,
    "ownership": {
     "default": 0
    },
@@ -238,11 +196,11 @@
     "ability": "dex",
     "tier": "master"
    },
-   "_id": "MbGfmzDEKiBFMeMe",
-   "_key": "!actors.items!wYlofQHgc2W3GaF2.MbGfmzDEKiBFMeMe",
+   "_id": "mcWL6ZfdJMuKZht7",
+   "_key": "!actors.items!wYlofQHgc2W3GaF2.mcWL6ZfdJMuKZht7",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },

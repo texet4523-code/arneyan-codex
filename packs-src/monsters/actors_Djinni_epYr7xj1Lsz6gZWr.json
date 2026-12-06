@@ -59,7 +59,7 @@
    "resistances": "",
    "immunities": "lightning, thunder",
    "vulnerabilities": "",
-   "senses": "Darkvision 120ft",
+   "senses": "Low-light vision",
    "isSolo": false,
    "soloType": "",
    "soloHalves": false,
@@ -150,7 +150,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-tornado.svg",
    "system": {
-    "description": "<p>Once per day, as an action, it turns into a whirlwind. Creatures within <strong>5ft</strong> make a @Check[ref|dc:20]{Reflex save DC 20} or take @Damage[3d6 bludgeoning]{3d6 bludgeoning damage} and be flung <strong>20ft</strong>.</p>",
+    "description": "<p>Once per day, as its action, it turns into a whirlwind. Creatures within <strong>5ft</strong> make a @Check[ref|dc:20]{Reflex save DC 20} or take @Damage[3d6 bludgeoning]{3d6 bludgeoning damage} and be flung <strong>20ft</strong>.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -628,8 +628,8 @@
   },
   "sight": {
    "enabled": true,
-   "range": 120,
-   "visionMode": "darkvision"
+   "range": 0,
+   "visionMode": "lowLight"
   }
  },
  "ownership": {

@@ -149,7 +149,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-hooded-figure.svg",
    "system": {
-    "description": "<p>Once per day, as an action, every creature within <strong>30ft</strong> that can hear it makes a @Check[fort|dc:23]{Fortitude save DC 23} or takes @Damage[10d10 necrotic]{10d10 necrotic damage}, half on a success; a creature reduced to <strong>0 HP</strong> by it falls @Condition[unconscious]{Unconscious} and stable. A creature that saves is @Condition[frightened]{Frightened} until the end of its next turn.</p>",
+    "description": "<p>Once per day, as its action, every creature within <strong>30ft</strong> that can hear it makes a @Check[fort|dc:23]{Fortitude save DC 23} or takes @Damage[10d10 necrotic]{10d10 necrotic damage}, half on a success; a creature reduced to <strong>0 HP</strong> by it falls @Condition[unconscious]{Unconscious} and stable. A creature that saves is @Condition[frightened]{Frightened} until the end of its next turn.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -186,7 +186,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-hooded-figure.svg",
    "system": {
-    "description": "<p>As an action, up to three creatures within <strong>10ft</strong> make a @Check[fort|dc:19]{Fortitude save DC 19} or take @Damage[6d6 necrotic]{6d6 necrotic damage}, and the demilich regains the total. This is also its second action each round.</p>",
+    "description": "<p>As its action, up to three creatures within <strong>10ft</strong> make a @Check[fort|dc:19]{Fortitude save DC 19} or take @Damage[6d6 necrotic]{6d6 necrotic damage}, and the demilich regains the total. This is also its second action each round.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -223,7 +223,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-hooded-figure.svg",
    "system": {
-    "description": "<p>Once per day, as an action, it targets one creature within <strong>30ft</strong>: @Check[will|dc:23]{Will save DC 23} or its soul is pulled into one of the gems in the demilich's skull, and its body crumbles. A soul trapped for <strong>24 hours</strong> is devoured; breaking the gem before then frees it, and Wish or True Resurrection can return it.</p>",
+    "description": "<p>Once per day, as its action, it targets one creature within <strong>30ft</strong>: @Check[will|dc:23]{Will save DC 23} or its soul is pulled into one of the gems in the demilich's skull, and its body crumbles. A soul trapped for <strong>24 hours</strong> is devoured; breaking the gem before then frees it, and Wish or True Resurrection can return it.</p>",
     "source": {
      "book": "mt",
      "page": 0

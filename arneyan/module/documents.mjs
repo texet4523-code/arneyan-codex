@@ -405,6 +405,13 @@ export function pactOf(actor) {
   return items.some(i => i.type === "class" && /pact of the blade/i.test(i.name)) ? "Blade" : "";
 }
 
+/** A spell's own Natural 20 line (HB v0.10.135: Bestow Curse, Flense, Imprisonment, Temporal Stasis), or "". Pure. */
+export function spellNat20(item) {
+  const t = String(item?.system?.description ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  const m = t.match(/\bOn a natural 20\b,?\s*([^.]+\.)/i) ?? t.match(/\bNatural 20\s*:\s*([^.]+\.)/i);
+  return m ? m[1].replace(/\s+([.,;:])/g, "$1").trim() : "";
+}
+
 /** An item whose options of the player's choice (Elemental Mastery, Eldritch Invocations) have room for a pick. */
 export function needsOptionChoice(item) {
   const c = item?.system?.optionChoice;
@@ -459,8 +466,9 @@ async function askOptions(item, c) {
   const max = Math.min(optionPickMax(item.system, level), c.options.length);
   const label = c.label || "option";
   const text = o => String(o?.text ?? "");
+  const pickNote = item.name === "Eldritch Invocations" && Number(c.extra) > 0 && !pact ? `<p>Pact pick: one of these is your Pact's extra invocation (${pactOf(actor) === "Sculptor" ? "a Mark" : "a Blade invocation"}).</p>` : "";
   const pactNote = pact ? `<p>At 1st level, pick the two your Pact of the ${esc(pact)} gives${pact === "Chain" ? "" : pact === "Sculptor" ? " (two Marks)" : " (any two Blade invocations)"}; your own pick comes at 2nd level.</p>` : "";
-  const content = `${pactNote}<p>${esc(item.name)}${actor?.name ? ` (${esc(actor.name)})` : ""}: choose ${max === 1 ? `one ${esc(label.toLowerCase())}` : `up to ${max} (${esc(label.toLowerCase())}s)`}.</p>
+  const content = `${pactNote}${pickNote}<p>${esc(item.name)}${actor?.name ? ` (${esc(actor.name)})` : ""}: choose ${max === 1 ? `one ${esc(label.toLowerCase())}` : `up to ${max} (${esc(label.toLowerCase())}s)`}.</p>
     <div class="arn-acts">${c.options.map((o, i) => `<label class="arn-act"><input type="${max === 1 ? "radio" : "checkbox"}" name="pick" value="${esc(o.name)}" ${have.has(o.name) || (max === 1 && !have.size && i === 0 && !pathGifts) ? "checked" : ""}> <strong>${esc(o.name)}</strong>${text(o) ? `<br><small>${esc(text(o))}</small>` : ""}</label>`).join("")}</div>`;
   const picked = await DialogV2.wait({ window: { title: item.name, icon: "fa-solid fa-list-check" }, classes: ["arneyan"], position: { width: 460 }, content,
     buttons: [{ action: "ok", label: "Choose", default: true, callback: (ev, btn) => [...btn.form.querySelectorAll("input[name=pick]:checked")].map(i => i.value) },
@@ -1022,6 +1030,10 @@ export class ArneyanActor extends Actor {
       footer: ({ natural }) => {
         if (natural === 1) return "";
         const b = [];
+        if (natural === 20) {
+          const own = spellNat20(item);
+          b.push(`<p class="arn-card-meta"><i class="fa-solid fa-star"></i> Natural 20 (spells never crit): ${own ? esc(own) : sys.save ? "the target has Disadvantage on its save against this spell" : "the damage dice are at their maximum"}.</p>`);
+        }
         if (cure && sys.damage) {
           b.push(`<button type="button" class="arn-touch-damage" data-as="undead"><i class="fa-solid fa-sun"></i> Damage the undead: ${esc(item.damageFormulaLabel())} radiant</button>`);
           b.push(`<button type="button" class="arn-touch-damage" data-as="reversed"><i class="fa-solid fa-skull"></i> Cast reversed: ${esc(item.damageFormulaLabel())} necrotic</button>`);
@@ -1510,6 +1522,11 @@ export class ArneyanItem extends Item {
   prepareDerivedData() {
     super.prepareDerivedData();
     const s = this.system;
+    // Pact pick (Sculptor and Blade, 3rd; HB v0.10.136): one more invocation from the Pact (a Mark, a Blade invocation).
+    if (this.name === "Eldritch Invocations" && s?.optionChoice && this.actor?.items?.some?.(i => i.type === "ability" && /^pact pick/i.test(i.name))) {
+      const pact = pactOf(this.actor);
+      s.optionChoice.extra = pact === "Sculptor" || pact === "Blade" ? 1 : 0;
+    }
     if (s?.identified === false && game.user && !game.user.isGM) {
       this.name = s.unidentifiedName || `Unidentified ${{ weapon: "weapon", armour: "armour", equipment: "item" }[this.type] ?? "item"}`;
       s.description = s.unidentifiedDescription || "<p>You haven't worked out what this is yet. Identify reveals one property per casting.</p>";
@@ -1988,7 +2005,20 @@ export class ArneyanItem extends Item {
     if (heal && this.type === "spell") for (const p of actor?.mods?.parts?.("spell.heal") ?? []) if (Number(p.value)) terms.push({ label: p.label, value: `+${Number(p.value)}` });
     // Forest Vigour and the like (heal.reroll): a healing spell's dice at or below N are rerolled once.
     const healReroll = heal && this.type === "spell" ? (actor?.mods?.reroll("heal.reroll") ?? { value: 0, labels: [] }) : { value: 0, labels: [] };
-    const base = wounded?.formula ?? this.system.damage;
+    let base = wounded?.formula ?? this.system.damage;
+    // A spell attack's natural 20 (HB v0.10.134 and 0.10.135): no critical. The spell's own Natural 20 line if it has
+    // one; else Disadvantage on its save; else its damage dice at their maximum.
+    const n20 = [];
+    if (crit && this.type === "spell") {
+      crit = false;
+      const own = spellNat20(this);
+      if (own) n20.push(`Natural 20: ${own}`);
+      else if (this.system.save) n20.push("Natural 20 on the spell attack: the target has Disadvantage on its save against this spell.");
+      else if (!heal) {
+        base = resolveFormula(base, this.damageRollData()).replace(/(\d+)d(\d+)(?:[a-z]+\d*)*/gi, (m, n, f) => String(Number(n) * Number(f)));
+        n20.push("Natural 20 on the spell attack: its damage dice are at their maximum (spells never crit).");
+      }
+    }
     // A spell whose damage the book calls nonlethal (Greater Phantasmal Force) deals subdual damage, unless the caster
     // has Half-Real (the Illusionist's 15th level: it can drop a creature to 0 HP).
     const nonlethal = !heal && this.type === "spell" && /\bnonlethal\b/i.test(String(this.system.description ?? "").replace(/<[^>]+>/g, " "))
@@ -1998,7 +2028,7 @@ export class ArneyanItem extends Item {
       actor, item: this, title: `${this.name}: ${heal ? "Healing" : as === "reversed" ? "Damage (reversed)" : as === "undead" ? "Damage to the undead" : "Damage"}`,
       formula: healReroll.value ? rerollDice(base, healReroll.value) : base, damageType, terms, rollData: this.damageRollData(), hits, misses, crit,
       notes: heal ? (healReroll.value ? [rerollNote(healReroll.labels, healReroll.value).replace("the weapon's damage dice", "the healing dice")] : [])
-        : [...(wounded?.note ? [wounded.note] : []), ...(actor?.mods?.notesFor("damage") ?? [])]
+        : [...n20, ...(wounded?.note ? [wounded.note] : []), ...(actor?.mods?.notesFor("damage") ?? [])]
     });
   }
 
@@ -2504,8 +2534,9 @@ export class ArneyanItem extends Item {
       const { useBlast } = await import("./blast.mjs");
       return useBlast(this, event);
     }
-    // Ancestor's Call (Druid, Shaman): the spirit, from the Druid's stats, paid with a use of Wild Shape (summons.mjs).
-    if (this.name === "Ancestor's Call" && actor?.type === "character") {
+    // Ancestor's Call (Druid, Shaman): the spirit, from the Druid's stats, paid with a use of Wild Shape; Call the Rabble
+    // (Pact of the Chain): minions of the Path's Tier 1 servants for 1 Patron Favour (summons.mjs).
+    if ((this.name === "Ancestor's Call" || this.name === "Call the Rabble") && actor?.type === "character") {
       const { openSummon } = await import("./summons.mjs");
       return openSummon(this);
     }

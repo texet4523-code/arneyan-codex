@@ -113,7 +113,7 @@
    "type": "weapon",
    "img": "systems/arneyan/assets/icons/monster-giant.svg",
    "system": {
-    "description": "",
+    "description": "<p>Used <strong>instead of</strong> the greatsword: one or the other, not both.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -188,7 +188,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-giant.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, throws a lump of molten metal at a point within <strong>60ft</strong>; creatures within <strong>10ft</strong> make a @Check[ref|dc:23]{Reflex save DC 23} or take @Damage[5d6 fire]{5d6 fire damage} (half on a save).</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, throws a lump of molten metal at a point within <strong>60ft</strong>; creatures within <strong>10ft</strong> make a @Check[ref|dc:23]{Reflex save DC 23} or take @Damage[5d6 fire]{5d6 fire damage} (half on a save).</p>",
     "source": {
      "book": "mt",
      "page": 0

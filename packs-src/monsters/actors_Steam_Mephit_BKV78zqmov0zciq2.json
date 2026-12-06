@@ -59,7 +59,7 @@
    "resistances": "",
    "immunities": "fire, poison",
    "vulnerabilities": "",
-   "senses": "",
+   "senses": "Low-light vision",
    "isSolo": false,
    "soloType": "",
    "soloHalves": false,
@@ -119,7 +119,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-fire-silhouette.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, a <strong>15ft cone</strong> of scalding steam; @Check[ref|dc:11]{Reflex DC 11} for half of @Damage[4d4 fire]{4d4 fire damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, a <strong>15ft cone</strong> of scalding steam; @Check[ref|dc:11]{Reflex DC 11} for half of @Damage[4d4 fire]{4d4 fire damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -357,7 +357,7 @@
   "sight": {
    "enabled": true,
    "range": 0,
-   "visionMode": "basic"
+   "visionMode": "lowLight"
   }
  },
  "ownership": {

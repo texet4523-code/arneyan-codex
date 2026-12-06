@@ -512,6 +512,8 @@ export class NpcData extends foundry.abstract.TypeDataModel {
         used: new ArrayField(int(0, { min: 0 }))
       }),
       saves: new SchemaField({ fort: int(0), ref: int(0), will: int(0) }),
+      /** What it carries (TAC playtest, 6 Dec: "None of my NPC monsters have an inventory"). */
+      currency: new SchemaField({ pp: int(0, { min: 0 }), gp: int(0, { min: 0 }), sp: int(0, { min: 0 }), cp: int(0, { min: 0 }) }),
       details: new SchemaField({
         type: str(),
         size: new StringField({ required: true, initial: "medium", choices: () => ARNEYAN.sizes }),

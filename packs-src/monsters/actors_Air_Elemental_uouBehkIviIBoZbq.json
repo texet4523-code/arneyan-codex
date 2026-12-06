@@ -59,7 +59,7 @@
    "resistances": "lightning 5, thunder 5, non-magical 5",
    "immunities": "poison, condition:charmed, condition:paralysed",
    "vulnerabilities": "",
-   "senses": "Darkvision 60ft",
+   "senses": "Low-light vision",
    "isSolo": false,
    "soloType": "",
    "soloHalves": false,
@@ -113,7 +113,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-fire-silhouette.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, it moves through creatures' spaces. Each Medium or smaller creature it passes makes a @Check[fort|dc:16]{Fortitude save DC 16} or is knocked @Condition[prone]{Prone} and takes @Damage[2d8 bludgeoning]{2d8 bludgeoning damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, it moves through creatures' spaces. Each Medium or smaller creature it passes makes a @Check[fort|dc:16]{Fortitude save DC 16} or is knocked @Condition[prone]{Prone} and takes @Damage[2d8 bludgeoning]{2d8 bludgeoning damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -237,8 +237,8 @@
   },
   "sight": {
    "enabled": true,
-   "range": 60,
-   "visionMode": "darkvision"
+   "range": 0,
+   "visionMode": "lowLight"
   }
  },
  "ownership": {

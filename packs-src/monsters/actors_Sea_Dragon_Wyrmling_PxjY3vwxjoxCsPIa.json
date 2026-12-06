@@ -147,11 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 10ft, darkvision 60ft",
+   "name": "Immune to cold",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Blindsight <strong>10ft</strong>, darkvision <strong>60ft</strong>. Immune to cold. Breathes air and water.</p>",
+    "description": "<p>Immune to cold. Breathes air and water.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -173,8 +173,8 @@
     "active": false,
     "applies": []
    },
-   "_id": "JpZ4edm0CsSgc5yt",
-   "_key": "!actors.items!PxjY3vwxjoxCsPIa.JpZ4edm0CsSgc5yt",
+   "_id": "rPHrrE4Af5V5yBYq",
+   "_key": "!actors.items!PxjY3vwxjoxCsPIa.rPHrrE4Af5V5yBYq",
    "effects": [],
    "flags": {},
    "sort": 200,
@@ -188,7 +188,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>30ft line</strong>, <strong>5ft</strong> wide of crushing, icy water; @Check[ref|dc:13]{Reflex DC 13} for half of @Damage[3d6 cold]{3d6 cold damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>30ft line</strong>, <strong>5ft</strong> wide of crushing, icy water; @Check[ref|dc:13]{Reflex DC 13} for half of @Damage[3d6 cold]{3d6 cold damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -262,7 +262,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, it raises a wave: each creature within <strong>10ft</strong> makes a @Check[ref|dc:13]{Reflex save DC 13} or is knocked @Condition[prone]{Prone} or carried <strong>20ft</strong> in a direction the dragon chooses.</p>",
+    "description": "<p>Once per day, as its action, it raises a wave: each creature within <strong>10ft</strong> makes a @Check[ref|dc:13]{Reflex save DC 13} or is knocked @Condition[prone]{Prone} or carried <strong>20ft</strong> in a direction the dragon chooses.</p>",
     "source": {
      "book": "mt",
      "page": 0

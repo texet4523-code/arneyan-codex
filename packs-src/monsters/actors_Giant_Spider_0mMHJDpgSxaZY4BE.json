@@ -109,43 +109,6 @@
    "folder": null
   },
   {
-   "name": "Blindsight 10ft, darkvision 60ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-spider-face.svg",
-   "system": {
-    "description": "<p>Blindsight <strong>10ft</strong>, darkvision <strong>60ft</strong>.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "DPAWQcjD7svxRGY9",
-   "_key": "!actors.items!0mMHJDpgSxaZY4BE.DPAWQcjD7svxRGY9",
-   "effects": [],
-   "flags": {},
-   "sort": 100,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Web",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-spider-face.svg",
@@ -172,11 +135,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "KMkPuya1kWN9mLCc",
-   "_key": "!actors.items!0mMHJDpgSxaZY4BE.KMkPuya1kWN9mLCc",
+   "_id": "ZHt3TZyjvZWkokjS",
+   "_key": "!actors.items!0mMHJDpgSxaZY4BE.ZHt3TZyjvZWkokjS",
    "effects": [],
    "flags": {},
-   "sort": 200,
+   "sort": 100,
    "ownership": {
     "default": 0
    },
@@ -187,7 +150,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-spider-face.svg",
    "system": {
-    "description": "<p>A creature hit by the bite must make a @Check[fort|dc:12]{Fortitude save DC 12} or take @Damage[2d8 poison]{2d8 poison damage}; on a failed save by 5 or more it is @Condition[paralysed]{Paralysed} for <strong>1 round</strong>.</p>",
+    "description": "<p>A creature hit by the bite must make a @Check[fort|dc:12]{Fortitude save DC 12} or take @Damage[2d8 poison]{2d8 poison damage}; on a failure by 5 or more it is @Condition[paralysed]{Paralysed} for <strong>1 round</strong>.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -209,11 +172,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "133YWnS0Duoqyyz9",
-   "_key": "!actors.items!0mMHJDpgSxaZY4BE.133YWnS0Duoqyyz9",
+   "_id": "aW7NrOG7YKjWNLAV",
+   "_key": "!actors.items!0mMHJDpgSxaZY4BE.aW7NrOG7YKjWNLAV",
    "effects": [],
    "flags": {},
-   "sort": 300,
+   "sort": 200,
    "ownership": {
     "default": 0
    },
@@ -246,11 +209,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "T6FGtOci0c9emiDZ",
-   "_key": "!actors.items!0mMHJDpgSxaZY4BE.T6FGtOci0c9emiDZ",
+   "_id": "gKceWgqoAL49ivJU",
+   "_key": "!actors.items!0mMHJDpgSxaZY4BE.gKceWgqoAL49ivJU",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },
@@ -269,11 +232,11 @@
     "ability": "dex",
     "tier": "master"
    },
-   "_id": "cesMebgDpVbiUg8M",
-   "_key": "!actors.items!0mMHJDpgSxaZY4BE.cesMebgDpVbiUg8M",
+   "_id": "umXcZmGFObaxBVeb",
+   "_key": "!actors.items!0mMHJDpgSxaZY4BE.umXcZmGFObaxBVeb",
    "effects": [],
    "flags": {},
-   "sort": 500,
+   "sort": 400,
    "ownership": {
     "default": 0
    },

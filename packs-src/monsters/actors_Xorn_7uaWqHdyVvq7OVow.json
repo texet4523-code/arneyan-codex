@@ -59,7 +59,7 @@
    "resistances": "non-adamantine 5",
    "immunities": "fire, cold",
    "vulnerabilities": "",
-   "senses": "Darkvision 60ft, Tremorsense 60ft",
+   "senses": "Tremorsense 60ft, Darkvision 60ft",
    "isSolo": false,
    "soloType": "",
    "soloHalves": false,
@@ -147,43 +147,6 @@
    "folder": null
   },
   {
-   "name": "Darkvision 60ft, tremorsense 60ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-rock-golem.svg",
-   "system": {
-    "description": "<p>Darkvision <strong>60ft</strong>, tremorsense <strong>60ft</strong>.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "snEKrl35FF6V8Mag",
-   "_key": "!actors.items!7uaWqHdyVvq7OVow.snEKrl35FF6V8Mag",
-   "effects": [],
-   "flags": {},
-   "sort": 200,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Earth Glide",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-rock-golem.svg",
@@ -210,11 +173,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "ho44rBcV59zipwrb",
-   "_key": "!actors.items!7uaWqHdyVvq7OVow.ho44rBcV59zipwrb",
+   "_id": "Qk0xzHFHDAoZauln",
+   "_key": "!actors.items!7uaWqHdyVvq7OVow.Qk0xzHFHDAoZauln",
    "effects": [],
    "flags": {},
-   "sort": 300,
+   "sort": 200,
    "ownership": {
     "default": 0
    },
@@ -247,11 +210,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "Cc05gwBbpKZqy2sw",
-   "_key": "!actors.items!7uaWqHdyVvq7OVow.Cc05gwBbpKZqy2sw",
+   "_id": "BNWwyaKK9gPQcvSu",
+   "_key": "!actors.items!7uaWqHdyVvq7OVow.BNWwyaKK9gPQcvSu",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },
@@ -284,11 +247,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "GKM0AmLkvpN7SRwr",
-   "_key": "!actors.items!7uaWqHdyVvq7OVow.GKM0AmLkvpN7SRwr",
+   "_id": "gBmZZEtF3ZT0mIt5",
+   "_key": "!actors.items!7uaWqHdyVvq7OVow.gBmZZEtF3ZT0mIt5",
    "effects": [],
    "flags": {},
-   "sort": 500,
+   "sort": 400,
    "ownership": {
     "default": 0
    },
@@ -321,11 +284,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "ba63c3PxF5FOtlVG",
-   "_key": "!actors.items!7uaWqHdyVvq7OVow.ba63c3PxF5FOtlVG",
+   "_id": "4mXDR0Cr0CQYNyiX",
+   "_key": "!actors.items!7uaWqHdyVvq7OVow.4mXDR0Cr0CQYNyiX",
    "effects": [],
    "flags": {},
-   "sort": 600,
+   "sort": 500,
    "ownership": {
     "default": 0
    },
@@ -344,11 +307,11 @@
     "ability": "wis",
     "tier": "master"
    },
-   "_id": "IdetkwbMYFmvmazk",
-   "_key": "!actors.items!7uaWqHdyVvq7OVow.IdetkwbMYFmvmazk",
+   "_id": "WGFp55VWGT7Vw6E5",
+   "_key": "!actors.items!7uaWqHdyVvq7OVow.WGFp55VWGT7Vw6E5",
    "effects": [],
    "flags": {},
-   "sort": 700,
+   "sort": 600,
    "ownership": {
     "default": 0
    },
@@ -367,11 +330,11 @@
     "ability": "dex",
     "tier": "trained"
    },
-   "_id": "oaD69342XnGpqhK8",
-   "_key": "!actors.items!7uaWqHdyVvq7OVow.oaD69342XnGpqhK8",
+   "_id": "5aeLtCsa0QHTSaU6",
+   "_key": "!actors.items!7uaWqHdyVvq7OVow.5aeLtCsa0QHTSaU6",
    "effects": [],
    "flags": {},
-   "sort": 800,
+   "sort": 700,
    "ownership": {
     "default": 0
    },

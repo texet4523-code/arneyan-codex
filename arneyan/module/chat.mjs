@@ -27,9 +27,17 @@ const creature = a => a && a.type !== "party" && a.type !== "storage";
  * Who damage, healing and effects go to: your targets if you have any (you can be moving your own token and
  * targeting someone else), otherwise the tokens you have selected (yourself, once you drop the target).
  */
-function targetedThenSelected() {
+function targetedThenSelected(message = null) {
   const targets = Array.from(game.user.targets ?? []);
-  const list = targets.length ? targets : (canvas?.tokens?.controlled ?? []);
+  const controlled = canvas?.tokens?.controlled ?? [];
+  // The GM: the token selected now comes before an old target (TAC playtest, 6 Dec: "applying damage to that selected
+  // token just applies it to that target instead"). Not the card's own speaker, who is usually selected to attack.
+  if (game.user.isGM) {
+    const speaker = message?.speaker?.token ?? "";
+    const picked = controlled.filter(t => t.id !== speaker);
+    if (picked.length && !(targets.length && picked.every(t => targets.includes(t)))) return picked.map(t => t.actor).filter(creature);
+  }
+  const list = targets.length ? targets : controlled;
   return list.map(t => t.actor).filter(creature);
 }
 
@@ -386,6 +394,12 @@ function onRender(message, html) {
     Promise.resolve().then(() => fn(ev, el)).catch(err => { console.error("Arneyan |", err); ui.notifications.error(err.message); }).finally(() => { delete el.dataset.busy; });
   }));
 
+  // Who a damage button goes to (TAC playtest, 6 Dec): the attack's hits, named on the button.
+  if (Array.isArray(flags.hits) && flags.hits.length) {
+    const names = flags.hits.map(h => h.name).join(", ");
+    html.querySelectorAll(".arn-apply-dmg").forEach(el => { if (Number(el.dataset.mult) > 0) el.dataset.tooltip = `Goes to ${names}, whom the attack hit. Alt-click: your selection or targets.`; });
+  }
+
   on(".arn-burn", () => burnLuck(message));
   on(".arn-second-die", (ev, btn) => {
     const dir = Number(btn.dataset.dir) || 1;
@@ -478,7 +492,7 @@ function onRender(message, html) {
     const item = flags.touchSpell ? await fromUuid(flags.touchSpell) : null;
     if (!item) return ui.notifications.warn("That spell is no longer on the sheet.");
     const { hits } = touchHits();
-    const actors = hits ? (await Promise.all(hits.map(h => fromUuid(h.uuid).catch(() => null)))).filter(a => a && creature(a)) : targetedThenSelected();
+    const actors = hits ? (await Promise.all(hits.map(h => fromUuid(h.uuid).catch(() => null)))).filter(a => a && creature(a)) : targetedThenSelected(message);
     if (!actors.length) return ui.notifications.info("The touch missed: no effect.");
     return applyItemEffect(item, Number(btn.dataset.index), Number(flags.cl) || 1, actors);
   });
@@ -499,7 +513,7 @@ function onRender(message, html) {
       actors = (await Promise.all(flags.hits.map(h => fromUuid(h.uuid).catch(() => null)))).filter(a => a && creature(a));
       if (!actors.length) return ui.notifications.info("That attack hit nobody. (Alt-click Apply to use your targets anyway.)");
     } else {
-      actors = targetedThenSelected();
+      actors = targetedThenSelected(message);
       if (!(await okToHurtOwn(actors, mult))) return;
     }
     // A spell that only harms one kind of creature (Disrupt Undead) leaves the others out.
@@ -516,7 +530,7 @@ function onRender(message, html) {
   // Apply by saves: full damage to those who failed this spell's save, half (or none) to those who saved.
   // Monsters' saves are often whispered to the GM, so a player's click is worked out on the GM's client.
   on(".arn-apply-saves", async () => {
-    const actors = targetedThenSelected();
+    const actors = targetedThenSelected(message);
     if (!actors.length) return ui.notifications.warn("Target the creatures that rolled their saves (or select them).");
     if (!game.user.isGM && actors.some(a => !a.isOwner)) {
       if (message.author?.id !== game.user.id) return ui.notifications.warn("Only whoever rolled this damage (or the GM) can apply it to creatures they don't own.");
@@ -594,7 +608,7 @@ function onRender(message, html) {
   on(".arn-apply-effect", async (ev, btn) => {
     const item = await fromUuid(btn.dataset.itemUuid);
     if (!item) return ui.notifications.warn("That spell or ability is no longer on the sheet.");
-    return applyItemEffect(item, Number(btn.dataset.index), Number(btn.dataset.cl) || 1, targetedThenSelected());
+    return applyItemEffect(item, Number(btn.dataset.index), Number(btn.dataset.cl) || 1, targetedThenSelected(message));
   });
 
   on(".arn-end-conc", async (ev, btn) => {
@@ -624,7 +638,7 @@ function contextOptions(app, options) {
   const apply = (mult, subdual) => async li => {
     const m = msgOf(li);
     const f = m.flags[SYS];
-    const who = targetedThenSelected();
+    const who = targetedThenSelected(m);
     if (!(await okToHurtOwn(who, mult))) return;
     applyDamageTo(who, f.total ?? m.rolls[0].total, { type: f.damageType ?? "", mult, weapon: f.weapon ?? "",
       parts: mult > 0 && f.split?.length > 1 ? f.split : null, spell: f.spell ?? "", disrupt: !!f.disrupt, subdual: mult > 0 && (subdual ?? !!f.subdual) }, sourceOf(m));

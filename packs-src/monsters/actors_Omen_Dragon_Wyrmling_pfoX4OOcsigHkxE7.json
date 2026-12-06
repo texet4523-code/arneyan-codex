@@ -147,48 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 10ft, darkvision 60ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
-   "system": {
-    "description": "<p>Blindsight <strong>10ft</strong>, darkvision <strong>60ft</strong>. Immune to radiant.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "rGwIuAK8UU965ttD",
-   "_key": "!actors.items!pfoX4OOcsigHkxE7.rGwIuAK8UU965ttD",
-   "effects": [],
-   "flags": {},
-   "sort": 200,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Breath Weapon",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>30ft line</strong>, <strong>5ft</strong> wide of pale, prophetic light; @Check[ref|dc:13]{Reflex DC 13} for half of @Damage[3d6 radiant]{3d6 radiant damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>30ft line</strong>, <strong>5ft</strong> wide of pale, prophetic light; @Check[ref|dc:13]{Reflex DC 13} for half of @Damage[3d6 radiant]{3d6 radiant damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -210,11 +173,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "KnQgDdfH1zEEWkLN",
-   "_key": "!actors.items!pfoX4OOcsigHkxE7.KnQgDdfH1zEEWkLN",
+   "_id": "eRD0meNBAZ2Zv7uV",
+   "_key": "!actors.items!pfoX4OOcsigHkxE7.eRD0meNBAZ2Zv7uV",
    "effects": [],
    "flags": {},
-   "sort": 300,
+   "sort": 200,
    "ownership": {
     "default": 0
    },
@@ -247,11 +210,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "qSBmdbfAafGW71yf",
-   "_key": "!actors.items!pfoX4OOcsigHkxE7.qSBmdbfAafGW71yf",
+   "_id": "l35lPOPfiFk66td0",
+   "_key": "!actors.items!pfoX4OOcsigHkxE7.l35lPOPfiFk66td0",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },
@@ -262,7 +225,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, it shows those around it their own ending: each creature within <strong>10ft</strong> makes a @Check[will|dc:13]{Will save DC 13} or has <strong>Disadvantage</strong> on its attack rolls until the end of its next turn.</p>",
+    "description": "<p>Once per day, as its action, it shows those around it their own ending: each creature within <strong>10ft</strong> makes a @Check[will|dc:13]{Will save DC 13} or has <strong>Disadvantage</strong> on its attack rolls until the end of its next turn.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -284,11 +247,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "P9mD5dxUdSqo0cYR",
-   "_key": "!actors.items!pfoX4OOcsigHkxE7.P9mD5dxUdSqo0cYR",
+   "_id": "TnQ5vkH2JxlOMydw",
+   "_key": "!actors.items!pfoX4OOcsigHkxE7.TnQ5vkH2JxlOMydw",
    "effects": [],
    "flags": {},
-   "sort": 500,
+   "sort": 400,
    "ownership": {
     "default": 0
    },
@@ -321,11 +284,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "UmoIr0UPwwYi95lW",
-   "_key": "!actors.items!pfoX4OOcsigHkxE7.UmoIr0UPwwYi95lW",
+   "_id": "l7JhEHjzcewFxEED",
+   "_key": "!actors.items!pfoX4OOcsigHkxE7.l7JhEHjzcewFxEED",
    "effects": [],
    "flags": {},
-   "sort": 600,
+   "sort": 500,
    "ownership": {
     "default": 0
    },
@@ -344,11 +307,11 @@
     "ability": "wis",
     "tier": "master"
    },
-   "_id": "q7sKeLFAMamPlgbn",
-   "_key": "!actors.items!pfoX4OOcsigHkxE7.q7sKeLFAMamPlgbn",
+   "_id": "tweAOJeA59Ej2zS2",
+   "_key": "!actors.items!pfoX4OOcsigHkxE7.tweAOJeA59Ej2zS2",
    "effects": [],
    "flags": {},
-   "sort": 700,
+   "sort": 600,
    "ownership": {
     "default": 0
    },
@@ -367,11 +330,11 @@
     "ability": "dex",
     "tier": "trained"
    },
-   "_id": "UEmGYJQtf8A7j04a",
-   "_key": "!actors.items!pfoX4OOcsigHkxE7.UEmGYJQtf8A7j04a",
+   "_id": "HrzOqiLmZEDNYBT3",
+   "_key": "!actors.items!pfoX4OOcsigHkxE7.HrzOqiLmZEDNYBT3",
    "effects": [],
    "flags": {},
-   "sort": 800,
+   "sort": 700,
    "ownership": {
     "default": 0
    },

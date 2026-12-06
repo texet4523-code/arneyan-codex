@@ -91,13 +91,13 @@ def five_e_key(name):
 
 
 def match_5e(name, senses):
+    # M&T v0.10.103 (K387) settles darkvision: the block's own line (Darkvision, Deep darkvision, Low-light vision, or
+    # none) stands. 5e still supplies Blindsight, Tremorsense and Truesight.
     v = FIVE_E.get(five_e_key(name))
     if v is None:
         return senses
-    keep = [s for s in senses if not any(w in s.lower() for w in VISION)]
-    if v.get("darkvision"):
-        keep = [s for s in keep if not re.search(r"low[- ]?light", s, re.I)]
-    new = [f"{k.capitalize()} {v[k]}ft" for k in ("blindsight", "darkvision", "tremorsense", "truesight") if v.get(k)] + keep
+    keep = [s for s in senses if not any(w in s.lower() for w in ("blindsight", "tremorsense", "truesight"))]
+    new = [f"{k.capitalize()} {v[k]}ft" for k in ("blindsight", "tremorsense", "truesight") if v.get(k)] + keep
     if sorted(new) != sorted(senses):
         CHANGED_5E[name] = (list(senses), new)
     return new

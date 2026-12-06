@@ -147,48 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 10ft, darkvision 60ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
-   "system": {
-    "description": "<p>Blindsight <strong>10ft</strong>, darkvision <strong>60ft</strong>. Immune to necrotic.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "wBcJDRkb6SVKeBdm",
-   "_key": "!actors.items!KjPUrsiKkSzFQOqw.wBcJDRkb6SVKeBdm",
-   "effects": [],
-   "flags": {},
-   "sort": 200,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Breath Weapon",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>15ft cone</strong> of grave-cold mist; @Check[fort|dc:15]{Fortitude DC 15} for half of @Damage[4d6 necrotic]{4d6 necrotic damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>15ft cone</strong> of grave-cold mist; @Check[fort|dc:15]{Fortitude DC 15} for half of @Damage[4d6 necrotic]{4d6 necrotic damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -210,11 +173,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "kNFnOzz85x54yAbl",
-   "_key": "!actors.items!KjPUrsiKkSzFQOqw.kNFnOzz85x54yAbl",
+   "_id": "kgFBrrtA4KHiWEqx",
+   "_key": "!actors.items!KjPUrsiKkSzFQOqw.kgFBrrtA4KHiWEqx",
    "effects": [],
    "flags": {},
-   "sort": 300,
+   "sort": 200,
    "ownership": {
     "default": 0
    },
@@ -247,11 +210,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "eJi7pA71U982lWbY",
-   "_key": "!actors.items!KjPUrsiKkSzFQOqw.eJi7pA71U982lWbY",
+   "_id": "x0xywOuvbJZzTq43",
+   "_key": "!actors.items!KjPUrsiKkSzFQOqw.x0xywOuvbJZzTq43",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },
@@ -262,7 +225,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, it breathes out the chill of the deep earth: each creature within <strong>10ft</strong> makes a @Check[fort|dc:14]{Fortitude save DC 14} or can't regain HP until the end of its next turn.</p>",
+    "description": "<p>Once per day, as its action, it breathes out the chill of the deep earth: each creature within <strong>10ft</strong> makes a @Check[fort|dc:14]{Fortitude save DC 14} or can't regain HP until the end of its next turn.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -284,11 +247,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "seTWFXlGVsARea4n",
-   "_key": "!actors.items!KjPUrsiKkSzFQOqw.seTWFXlGVsARea4n",
+   "_id": "Bo6GaL4AxUrSzH6v",
+   "_key": "!actors.items!KjPUrsiKkSzFQOqw.Bo6GaL4AxUrSzH6v",
    "effects": [],
    "flags": {},
-   "sort": 500,
+   "sort": 400,
    "ownership": {
     "default": 0
    },
@@ -307,11 +270,11 @@
     "ability": "wis",
     "tier": "master"
    },
-   "_id": "TrERebXsmInJZ2sS",
-   "_key": "!actors.items!KjPUrsiKkSzFQOqw.TrERebXsmInJZ2sS",
+   "_id": "MASOgV7PRbk5Ikfw",
+   "_key": "!actors.items!KjPUrsiKkSzFQOqw.MASOgV7PRbk5Ikfw",
    "effects": [],
    "flags": {},
-   "sort": 600,
+   "sort": 500,
    "ownership": {
     "default": 0
    },
@@ -330,11 +293,11 @@
     "ability": "dex",
     "tier": "trained"
    },
-   "_id": "imvqOLNL41JNBbo3",
-   "_key": "!actors.items!KjPUrsiKkSzFQOqw.imvqOLNL41JNBbo3",
+   "_id": "Aj14ZywRJC2iliEg",
+   "_key": "!actors.items!KjPUrsiKkSzFQOqw.Aj14ZywRJC2iliEg",
    "effects": [],
    "flags": {},
-   "sort": 700,
+   "sort": 600,
    "ownership": {
     "default": 0
    },

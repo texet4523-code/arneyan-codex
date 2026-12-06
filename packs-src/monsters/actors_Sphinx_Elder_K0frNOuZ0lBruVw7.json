@@ -716,7 +716,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-egyptian-sphinx.svg",
    "system": {
-    "description": "<p><strong>3/day</strong>, as an action. Each roar is worse than the last: first, creatures within <strong>500ft</strong> make a @Check[will|dc:24]{Will save DC 24} or are @Condition[frightened]{Frightened} for <strong>1 minute</strong>; second, a @Check[will|dc:24]{Will save DC 24} or @Condition[deafened]{Deafened} and @Condition[frightened]{Frightened}, and @Condition[paralysed]{Paralysed} for <strong>1 minute</strong> (repeating the save each turn); third, a @Check[fort|dc:24]{Fortitude save DC 24} or take @Damage[10d10 thunder]{10d10 thunder damage} and are knocked @Condition[prone]{Prone}, half and not @Condition[prone]{Prone} on a success.</p>",
+    "description": "<p><strong>3/day</strong>, as its action. Each roar is worse than the last: first, creatures within <strong>500ft</strong> make a @Check[will|dc:24]{Will save DC 24} or are @Condition[frightened]{Frightened} for <strong>1 minute</strong>; second, a @Check[will|dc:24]{Will save DC 24} or @Condition[deafened]{Deafened} and @Condition[frightened]{Frightened}, and @Condition[paralysed]{Paralysed} for <strong>1 minute</strong> (repeating the save each turn); third, a @Check[fort|dc:24]{Fortitude save DC 24} or take @Damage[10d10 thunder]{10d10 thunder damage} and are knocked @Condition[prone]{Prone}, half and not @Condition[prone]{Prone} on a success.</p>",
     "source": {
      "book": "mt",
      "page": 0

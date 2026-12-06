@@ -150,7 +150,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-angel-wings.svg",
    "system": {
-    "description": "<p>As an action, it bolts lightning, fire, cold or radiance at a creature within <strong>600ft</strong>; @Check[ref|dc:26]{Reflex save DC 26} or <strong>7d6</strong> damage of that type, half on a success.</p>",
+    "description": "<p>As its action, it bolts lightning, fire, cold or radiance at a creature within <strong>600ft</strong>; @Check[ref|dc:26]{Reflex save DC 26} or <strong>7d6</strong> damage of that type, half on a success.</p>",
     "source": {
      "book": "mt",
      "page": 0

@@ -87,7 +87,7 @@ export const pactDoubled = (tier, level = 99) => tier <= 2;
 export const PACT_TIERS = [{ tier: 1, level: 3, slot: 1 }, { tier: 2, level: 7, slot: 2 }, { tier: 3, level: 11, slot: 3 }, { tier: 4, level: 15, slot: 5 }];
 /** A combat summons lasts 1 minute, a ritual summons (10 minutes to call) 1 hour. */
 export const PACT_MODES = { combat: { label: "Combat summons (your action, 1 minute)", seconds: MINUTE }, ritual: { label: "Ritual summons (10 minutes, lasts 1 hour)", seconds: HOUR },
-  bound: { label: "Bound Servant (a combat summons of your highest tier, no slot)", seconds: MINUTE } };
+  bound: { label: "Persistent Summon (a combat summons of your highest tier, no slot)", seconds: MINUTE } };
 /** Lasting Summons (an invocation, from 6th): combat summons last 10 minutes, ritual summons 8 hours. */
 const LASTING = { combat: 10 * MINUTE, bound: 10 * MINUTE, ritual: 8 * HOUR };
 
@@ -114,24 +114,24 @@ export function pactKind(kitNames = []) {
   return "";
 }
 
-/** Bound Servants a day: one (two from 10th), and one more for the Pact of the Chain (Bound Command). */
+/** Persistent Summons a day (HB v0.10.136, once Bound Servant): one (two from 10th), and one more with the Pact of the Chain's Bound Command. */
 export const boundServants = (warlockLevel, pact = "") => (warlockLevel >= 3 ? (warlockLevel >= 10 ? 2 : 1) + (pact === "chain" ? 1 : 0) : 0);
 
 /**
- * The tiers open to each way of calling (HB v0.10.103): a combat summons of the Sculptor or the Blade is one tier
- * lower than its highest; a Bound Servant is always the highest tier; the Blade calls Tier 4 only through Bound
- * Servant until 17th level.
+ * The tiers open to each way of calling (HB v0.10.136: only the Pact of the Chain has Pact Summons): a Persistent
+ * Summon is always the highest tier; a combat or ritual summons any tier unlocked. No tiers without the Chain.
  */
 export function pactTiersFor(mode, warlockLevel, { hasTier4 = false, pact = "" } = {}) {
+  if (pact && pact !== "chain") return [];
   const open = pactTiers(warlockLevel, hasTier4);
   if (!open.length) return [];
   const top = open[open.length - 1].tier;
   if (mode === "bound") return open.filter(t => t.tier === top);
-  let out = open;
-  if (pact === "blade" && warlockLevel < 17) out = out.filter(t => t.tier < 4);
-  if (mode === "combat" && (pact === "sculptor" || pact === "blade")) out = out.filter(t => t.tier < top);
-  return out;
+  return open;
 }
+
+/** Call the Rabble's minions (Pact of the Chain, HB v0.10.132): two, three from 7th, four from 11th. Pure. */
+export const rabbleCount = warlockLevel => (warlockLevel >= 11 ? 4 : warlockLevel >= 7 ? 3 : 2);
 
 /** The Eldritch Invocations a character has picked (names). */
 function invocationsOf(actor) {
@@ -224,6 +224,8 @@ export function summonOver(rec, now, combats = null) {
   if (!rec) return false;
   const x = rec.expires;
   const c = x?.combat ? combats?.get?.(x.combat) : null;
+  // Until the encounter ends (Call the Rabble): over once its combat is gone.
+  if (rec.encounter && x?.combat && combats && !c) return true;
   if (c?.started) return c.round > x.round || (c.round === x.round && (c.turn ?? 0) >= x.turn);
   return Number.isFinite(rec.endsAt) && now >= rec.endsAt;
 }
@@ -286,6 +288,7 @@ export async function openSummon(item, { mode = "" } = {}) {
   if (!token) return ui.notifications.warn(`Put ${actor.name}'s token on the scene first: summoned creatures appear beside it.`);
   const req = { action: "world.summon", casterUuid: actor.uuid, sceneId: token.parent?.id, tokenId: token.id, itemId: item.id };
   if (/^pact summons/i.test(item.name)) return pickPact(actor, item, req, mode);
+  if (item.name === "Call the Rabble") return pickRabble(actor, item, req);
   // Ancestor's Call (Druid, Shaman): one spirit, built from the Druid's stats; a use of Wild Shape pays for it.
   if (item.name === "Ancestor's Call") {
     const ws = actor.items.find(i => i.name === "Wild Shape" && ["ability", "feat"].includes(i.type));
@@ -295,6 +298,29 @@ export async function openSummon(item, { mode = "" } = {}) {
   const spec = SUMMON_SPELLS[item.name];
   if (!spec) return;
   return pickSpell(actor, item, spec, req);
+}
+
+/** Call the Rabble (Pact of the Chain): which Tier 1 servant each minion is. */
+async function pickRabble(actor, item, req) {
+  const lock = warlockOf(actor);
+  const lvl = lock?.system.levels ?? 0;
+  const kits = actor.items.filter(i => i.type === "kit").map(i => i.name);
+  if (pactKind(kits) !== "chain") return ui.notifications.warn("Call the Rabble is the Pact of the Chain's.");
+  const pathKey = pactPath(kits);
+  const path = PACT_PATHS[pathKey];
+  if (!path) return ui.notifications.warn(`${actor.name} has no patron yet: their Path's Tier 1 servants answer the call.`);
+  const favour = actor.items.find(i => ["ability", "feat"].includes(i.type) && i.name === "Patron Favour");
+  if (favour && Number(favour.system.uses?.max) > 0 && (Number(favour.system.uses.value) || 0) < 1) return ui.notifications.warn(`${actor.name} has no Patron Favour left.`);
+  const n = rabbleCount(lvl);
+  const options = path.pool[0].map((sv, i) => `<option value="${i}">${esc(sv.role)}: ${esc(sv.name)} (Level ${({ 0.25: "¼", 0.5: "½" })[sv.level] ?? sv.level})</option>`).join("");
+  const content = `<div class="arn-summon"><p>${esc(path.label)}: ${n} minions within 30ft of you, each one of your Tier 1 servants. 1 HP each, their attacks and Level unchanged; one squad, acting right after you; no Arrival and nothing from Bound Command; until the encounter ends. Costs 1 Patron Favour.</p>
+    ${Array.from({ length: n }, (_, k) => `<label class="arn-field">Minion ${k + 1} <select name="m${k}">${options}</select></label>`).join("")}</div>`;
+  const picks = await foundry.applications.api.DialogV2.wait({
+    window: { title: "Call the Rabble", icon: "fa-solid fa-people-group" }, classes: ["arneyan", "arn-summon-app"], position: { width: 460 }, content,
+    buttons: [{ action: "go", label: "Call them", icon: "fa-solid fa-people-group", default: true, callback: (ev, btn) => Array.from({ length: n }, (_, k) => Number(btn.form.elements[`m${k}`]?.value ?? 0)) },
+      { action: "cancel", label: "Cancel" }], rejectClose: false }).catch(() => null);
+  if (!Array.isArray(picks)) return;
+  return send({ ...req, kind: "rabble", path: pathKey, picks });
 }
 
 async function pickSpell(actor, item, spec, req) {
@@ -362,6 +388,8 @@ async function pickPact(actor, item, req, mode) {
   const hasT4 = actor.items.some(i => /^pact summons \(tier 4\)/i.test(i.name));
   const kits = actor.items.filter(i => i.type === "kit").map(i => i.name);
   const pact = pactKind(kits);
+  if (!pact) return ui.notifications.warn(`${actor.name} has no Pact yet: Pact Summons is the Pact of the Chain's (drag its kit from the Kits compendium).`);
+  if (pact !== "chain") return ui.notifications.warn(`Only the Pact of the Chain calls servants. ${actor.name}'s familiar (Find Familiar) is their only servant.`);
   if (!pactTiers(lvl, hasT4).length) return ui.notifications.warn("Pact Summons opens at Warlock level 3.");
   let path = pactPath(kits);
   const caster = actor.system.casters?.find(c => c.id === lock.id);
@@ -375,12 +403,11 @@ async function pickPact(actor, item, req, mode) {
     const why = k === "bound" ? (boundLeft > 0 ? `${boundLeft} of ${boundMax} left today` : `none left today (${boundMax} a day)`) : "";
     return `<label class="${k === "bound" && !boundLeft ? "arn-muted" : ""}"><input type="radio" name="mode" value="${k}" ${k === ((mode === "bound" && !boundLeft ? "" : mode) || "combat") ? "checked" : ""} ${k === "bound" && !boundLeft ? "disabled" : ""}> ${esc(m.label)}${why ? ` · ${esc(why)}` : ""}</label>`;
   }).join("");
-  const lower = pact === "sculptor" || pact === "blade";
   const content = `<div class="arn-summon">
     ${pathPick}
     <fieldset class="arn-summon-opts">${modeRows}</fieldset>
     <fieldset class="arn-summon-opts arn-pact-list">${servantRows}</fieldset>
-    <p class="arn-muted">It acts straight after you, moving and taking one action, and obeys your spoken commands (with none, it attacks the nearest visible enemy). One at a time. It has the HP and AC of your Path's Shared Summons table; Tier 1 and 2 servants have double the damage dice of their stat blocks, and Tier 3 and 4 servants their own.${lower ? " Your Pact's combat summons are one tier lower than your highest; your Bound Servant is still your highest." : ""}${pact === "chain" ? " A combat summons (a Bound Servant's too) makes its Arrival as it appears." : ""}</p></div>`;
+    <p class="arn-muted">It acts straight after you, moving and taking one action, and obeys your spoken commands (with none, it attacks the nearest visible enemy). It appears in an unoccupied space you can see within 30ft of you. One at a time. It has the HP and AC of your Path's Shared Summons table; Tier 1 and 2 servants have double the damage dice of their stat blocks, and Tier 3 and 4 servants their own. A combat summons (a Persistent Summon's too) makes its Arrival as it appears.</p></div>`;
   const result = await foundry.applications.api.DialogV2.wait({
     window: { title: "Pact Summons", icon: "fa-solid fa-dragon" }, classes: ["arneyan", "arn-summon-app"], position: { width: 520 }, content,
     buttons: [{ action: "go", label: "Summon", icon: "fa-solid fa-dragon", default: true, callback: (ev, btn) => {
@@ -401,7 +428,7 @@ async function pickPact(actor, item, req, mode) {
         root.querySelectorAll(".arn-pact-servant").forEach(l => {
           const t = PACT_TIERS.find(x => x.tier === Number(l.dataset.tier));
           const left = caster?.slots?.[t.slot]?.left ?? 0;
-          const why = !ok.has(t.tier) ? (t.tier > (pactTiers(lvl, hasT4).at(-1)?.tier ?? 0) ? (t.tier === 4 && lvl >= 15 ? "needs Pact Summons (Tier 4)" : `Warlock level ${t.level}`) : m === "bound" ? "a Bound Servant is your highest tier" : "not for this way of calling")
+          const why = !ok.has(t.tier) ? (t.tier > (pactTiers(lvl, hasT4).at(-1)?.tier ?? 0) ? (t.tier === 4 && lvl >= 15 ? "needs Pact Summons (Tier 4)" : `Warlock level ${t.level}`) : m === "bound" ? "a Persistent Summon is your highest tier" : "not for this way of calling")
             : m !== "bound" && left <= 0 ? `no ${ARNEYAN.spellLevels[t.slot]}-level slot left` : m === "bound" ? "no slot" : `${ARNEYAN.spellLevels[t.slot]}-level slot`;
           const off = !ok.has(t.tier) || (m !== "bound" && left <= 0);
           const input = l.querySelector("input");
@@ -477,6 +504,7 @@ export async function doSummonRequest(msg, senderId) {
     const lvl = lock?.system.levels ?? 0;
     const kits = caster.items.filter(i => i.type === "kit").map(i => i.name);
     const pact = pactKind(kits);
+    if (pact !== "chain") throw new Error("Only the Pact of the Chain calls servants.");
     const modeKey = String(msg.mode);
     const mode = PACT_MODES[modeKey];
     const tiers = pactTiersFor(modeKey, lvl, { hasTier4: caster.items.some(i => /^pact summons \(tier 4\)/i.test(i.name)), pact });
@@ -490,11 +518,11 @@ export async function doSummonRequest(msg, senderId) {
     if (!entry) throw new Error(`${servant.creature} isn't in the Bestiary.`);
     let spent;
     if (modeKey === "bound") {
-      // Bound Servant: no slot, a few times a day (refilled by a long rest).
+      // Persistent Summon: no slot, a few times a day (refilled by a long rest).
       const used = Number(caster.getFlag(SYS, "pactBound")) || 0;
-      if (used >= boundServants(lvl, pact)) throw new Error("No Bound Servant left today.");
+      if (used >= boundServants(lvl, pact)) throw new Error("No Persistent Summon left today.");
       await caster.setFlag(SYS, "pactBound", used + 1);
-      spent = `Bound Servant: no slot (${boundServants(lvl, pact) - used - 1} left today).`;
+      spent = `Persistent Summon: no slot (${boundServants(lvl, pact) - used - 1} left today).`;
     } else {
       // Every other summons spends a slot of the creature's tier.
       const used = Array.from({ length: 10 }, (_, i) => lock.system.slotsUsed?.[i] ?? 0);
@@ -515,6 +543,36 @@ export async function doSummonRequest(msg, senderId) {
       double: pactDoubled(t.tier, servant.level), servant, vigour: vigour ? lvl : 0, chain: pact === "chain",
       arrival: pact === "chain" && modeKey !== "ritual" ? { ...servant.arrival, greater: lvl >= 15, dc: caster.system.classDC ?? null } : null,
       note: notes.join(" ") };
+  } else if (msg.kind === "rabble") {
+    // Call the Rabble (Pact of the Chain): minions of the Path's Tier 1 servants, one squad, until the encounter ends.
+    if (item.name !== "Call the Rabble") throw new Error("Not Call the Rabble.");
+    const lock = warlockOf(caster);
+    const lvl = lock?.system.levels ?? 0;
+    const kits = caster.items.filter(i => i.type === "kit").map(i => i.name);
+    if (pactKind(kits) !== "chain") throw new Error("Call the Rabble is the Pact of the Chain's.");
+    const path = PACT_PATHS[pactPath(kits)] ?? PACT_PATHS[String(msg.path)];
+    if (!path) throw new Error("No Path.");
+    const n = rabbleCount(lvl);
+    const want = (Array.isArray(msg.picks) ? msg.picks : []).slice(0, n).map(Number).filter(i => i >= 0 && i <= 2);
+    if (want.length !== n) throw new Error(`Call the Rabble calls ${n}.`);
+    const counts = new Map();
+    for (const i of want) counts.set(i, (counts.get(i) ?? 0) + 1);
+    const picks = [];
+    for (const [i, count] of counts) {
+      const servant = path.pool[0][i];
+      const entry = index.find(e => e.name === servant.creature);
+      if (!entry) throw new Error(`${servant.creature} isn't in the Bestiary.`);
+      picks.push({ entry, count: count * (servant.count || 1), minion: true, servant });
+    }
+    // 1 Patron Favour, spent here so a refused call costs nothing.
+    const favour = caster.items.find(i => ["ability", "feat"].includes(i.type) && i.name === "Patron Favour");
+    if (favour && Number(favour.system.uses?.max) > 0) {
+      const left = Number(favour.system.uses.value) || 0;
+      if (left < 1) throw new Error("No Patron Favour left.");
+      await favour.update({ "system.uses.value": left - 1 });
+    }
+    plan = { name: "Call the Rabble", kind: "rabble", tier: 1, picks, seconds: HOUR, concentration: false, minions: true,
+      note: "1 Patron Favour spent. Minions (1 HP, attacks and Level unchanged): one squad, acting right after you. No Arrival and nothing from Bound Command. They last until the encounter ends." };
   } else if (msg.kind === "spirit") {
     if (item.name !== "Ancestor's Call") throw new Error("Not Ancestor's Call.");
     const lvl = Number(caster.items.find(i => i.type === "class" && /^druid/i.test(i.name))?.system?.levels) || 0;
@@ -650,7 +708,14 @@ async function placeSummon(caster, token, plan, now) {
     data.prototypeToken = { ...(data.prototypeToken ?? {}), actorLink: false, disposition: token.disposition ?? 1 };
     foundry.utils.setProperty(data, `flags.${SYS}.summoned`, { casterUuid: caster.uuid, source: plan.name, ...(key !== "summon" ? { key } : {}) });
     if (p.entry) foundry.utils.setProperty(data, `flags.${SYS}.bestiary`, p.entry.uuid);
-    if (plan.kind === "pact") pactPowers(data);
+    if (plan.kind === "pact" || plan.kind === "rabble") pactPowers(data);
+    // Call the Rabble: minions of the Shared Summons servants (their table's attacks; 1 HP).
+    if (p.minion) {
+      if (p.servant) applyServantAttacks(data.items, p.servant.stats);
+      foundry.utils.setProperty(data, "system.attributes.minion", true);
+      foundry.utils.setProperty(data, "system.attributes.hp.value", 1);
+      foundry.utils.setProperty(data, "system.attributes.hp.max", 1);
+    }
     if (plan.double) {
       for (const it of data.items ?? []) {
         if (it.system?.damage) it.system.damage = doubleDice(it.system.damage);
@@ -694,7 +759,7 @@ async function placeSummon(caster, token, plan, now) {
   let rec = {
     id: foundry.utils.randomID(), name: names.join(", "),
     source: plan.name, kind: plan.kind, tier: plan.tier ?? 0, sceneId: scene.id, tokenIds: made.map(t => t.id), actorIds,
-    endsAt: now + plan.seconds, expires, concentration: plan.concentration, ...(plan.chain ? { chain: true } : {})
+    endsAt: now + plan.seconds, expires, concentration: plan.concentration, ...(plan.chain ? { chain: true } : {}), ...(plan.kind === "rabble" ? { encounter: true } : {})
   };
   if (second) rec = mergeServants(before, rec);
   await caster.update({ [`flags.${SYS}.${key}`]: rec });
@@ -753,9 +818,31 @@ export function servantGifts(caster, plan) {
   return out;
 }
 
-/** Where a summoning's record lives on its caster: "spirit" for the Shaman's ancestor spirit, else "summon". Pure. */
-export const recKey = kind => (kind === "spirit" ? "spirit" : "summon");
-const REC_KEYS = ["summon", "spirit"];
+/** Where a summoning's record lives on its caster: "spirit" for the Shaman's ancestor spirit, "rabble" for Call the Rabble's minions, else "summon". Pure. */
+export const recKey = kind => (kind === "spirit" ? "spirit" : kind === "rabble" ? "rabble" : "summon");
+const REC_KEYS = ["summon", "spirit", "rabble"];
+
+/**
+ * Whose turn a combatant follows, in its fight: a summoned creature's caster, a companion's master, or (for a creature a
+ * player owns that isn't a character, such as a Phantasm made by hand) that player's character. null when none.
+ */
+export function leaderOf(c) {
+  const combat = c?.parent;
+  const actor = c?.actor ?? c?.token?.actor ?? null;
+  if (!combat || !actor || actor.type === "character") return null;
+  const f = actor.flags?.[SYS] ?? {};
+  let lead = "";
+  const casterUuid = f.summoned?.casterUuid;
+  if (casterUuid) lead = globalThis.fromUuidSync?.(casterUuid)?.id ?? String(casterUuid).split(".").pop();
+  else if (f.companion?.master) lead = f.companion.master;
+  else if (actor.type === "npc") {
+    const owners = (game.users?.contents ?? []).filter(u => !u.isGM && actor.testUserPermission?.(u, "OWNER"));
+    const chars = [...new Set(owners.map(u => u.character?.id).filter(Boolean))];
+    if (chars.length === 1) lead = chars[0];
+  }
+  if (!lead) return null;
+  return combat.combatants.find(x => x.id !== c.id && x.actorId === lead) ?? null;
+}
 
 /** End a caster's summon (or spirit): tokens, combatants and the summoned actors go. GM only. */
 export async function endSummon(caster, reason = "ended", key = "summon") {
@@ -838,7 +925,7 @@ async function vanishOnce(tokenDoc) {
   const info = tokenDoc.actor.flags?.[SYS]?.summoned;
   if (!info || (tokenDoc.actor.system?.attributes?.hp?.value ?? 1) > 0) return;
   const caster = await fromUuid(info.casterUuid).catch(() => null);
-  const key = info.key === "spirit" ? "spirit" : "summon";
+  const key = REC_KEYS.includes(info.key) ? info.key : "summon";
   const rec = caster?.getFlag(SYS, key);
   if (!rec?.tokenIds?.includes(tokenDoc.id)) return;
   // Unbroken Chain (Pact of the Chain, 9th): once an encounter, a servant that drops rises again at half its HP.
@@ -881,7 +968,7 @@ async function onSocket(msg, senderId) {
     else if (msg.action === "world.dismissSummon") {
       const sender = game.users.get(senderId);
       const caster = await fromUuid(String(msg.casterUuid ?? "")).catch(() => null);
-      if (caster instanceof Actor && sender && caster.testUserPermission(sender, "OWNER")) await endSummon(caster, "dismissed", msg.key === "spirit" ? "spirit" : "summon");
+      if (caster instanceof Actor && sender && caster.testUserPermission(sender, "OWNER")) await endSummon(caster, "dismissed", REC_KEYS.includes(msg.key) ? msg.key : "summon");
     }
   } catch (err) {
     console.warn("Arneyan | summon", err);
@@ -920,12 +1007,12 @@ export function registerSummons() {
     if (message.flags?.[SYS]?.kind) return;
     const item = chatItem(message);
     if (!item?.actor?.isOwner) return;
-    const pact = item.type === "ability" && /^pact summons/i.test(item.name);
+    const pact = item.type === "ability" && /^pact summons/i.test(item.name) && !/tier 4/i.test(item.name);
     if (!pact && !(item.type === "spell" && SUMMON_SPELLS[item.name])) return;
     const card = html.querySelector?.(".arn-card") ?? html;
     if (!card || card.querySelector(".arn-summon-btn")) return;
     const title = card.querySelector(".arn-card-title")?.textContent ?? "";
-    const mode = /ritual/i.test(title) ? "ritual" : /bound servant/i.test(title) ? "bound" : "combat";
+    const mode = /ritual/i.test(title) ? "ritual" : /bound servant|persistent summon/i.test(title) ? "bound" : "combat";
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "arn-summon-btn";
@@ -962,16 +1049,25 @@ export function registerSummons() {
     if (foundry.utils.hasProperty(changes, "delta.system.attributes.hp.value")) vanishIfDown(token).catch(() => null);
   });
 
-  // They act straight after their summoner, whatever is rolled for them.
+  // They act straight after their summoner, whatever is rolled for them. Also a companion (its master), and a creature a
+  // player made by hand that isn't a character, such as an Illusionist's Phantasm (TAC playtest, 6 Dec): after the
+  // player's character in the same fight.
+  Hooks.on("preCreateCombatant", c => {
+    if (c.flags?.[SYS]?.summonedBy) return;
+    const lead = leaderOf(c);
+    if (!lead) return;
+    c.updateSource({ [`flags.${SYS}.summonedBy`]: lead.id, ...(Number.isFinite(lead.initiative) ? { initiative: lead.initiative - 0.01 } : {}) });
+  });
   Hooks.on("preUpdateCombatant", (c, changes, options) => {
+    if (!("initiative" in changes) || changes.initiative === null || options.arneyanSummon) return;
     const by = c.flags?.[SYS]?.summonedBy;
-    if (!by || !("initiative" in changes) || changes.initiative === null || options.arneyanSummon) return;
-    const m = c.parent?.combatants?.get(by);
+    const m = by ? c.parent?.combatants?.get(by) : leaderOf(c);
     if (Number.isFinite(m?.initiative)) changes.initiative = m.initiative - 0.01;
   });
   Hooks.on("updateCombatant", (c, changes) => {
     if (!game.users.activeGM?.isSelf || !("initiative" in changes) || !Number.isFinite(c.initiative)) return;
-    const followers = c.parent.combatants.filter(x => x.flags?.[SYS]?.summonedBy === c.id && x.initiative !== c.initiative - 0.01);
+    const follows = x => (x.flags?.[SYS]?.summonedBy ? x.flags[SYS].summonedBy === c.id : leaderOf(x)?.id === c.id);
+    const followers = c.parent.combatants.filter(x => x.id !== c.id && follows(x) && x.initiative !== c.initiative - 0.01);
     if (followers.length) c.parent.updateEmbeddedDocuments("Combatant", followers.map(x => ({ _id: x.id, initiative: c.initiative - 0.01 })), { arneyanSummon: true }).catch(() => null);
   });
 

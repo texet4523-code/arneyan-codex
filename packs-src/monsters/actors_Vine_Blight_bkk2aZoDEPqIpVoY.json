@@ -150,7 +150,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-vine-whip.svg",
    "system": {
-    "description": "<p>Once per day, as an action, grasping roots fill a <strong>15ft radius</strong> within <strong>30ft</strong> for <strong>1 minute</strong>; creatures there make a @Check[ref|dc:12]{Reflex save DC 12} or are @Condition[restrained]{Restrained}, and the area is difficult terrain.</p>",
+    "description": "<p>Once per day, as its action, grasping roots fill a <strong>15ft radius</strong> within <strong>30ft</strong> for <strong>1 minute</strong>; creatures there make a @Check[ref|dc:12]{Reflex save DC 12} or are @Condition[restrained]{Restrained}, and the area is difficult terrain.</p>",
     "source": {
      "book": "mt",
      "page": 0

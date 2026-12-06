@@ -147,48 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 60ft, darkvision 120ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
-   "system": {
-    "description": "<p>Blindsight <strong>60ft</strong>, darkvision <strong>120ft</strong>. Immune to fire.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "o99U1qsYTUrm166j",
-   "_key": "!actors.items!8jhPGWm4Al0x3tmv.o99U1qsYTUrm166j",
-   "effects": [],
-   "flags": {},
-   "sort": 200,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Breath Weapon",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>60ft cone</strong> of fire; @Check[ref|dc:24]{Reflex DC 24} for half of @Damage[10d6 fire]{10d6 fire damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>60ft cone</strong> of fire; @Check[ref|dc:24]{Reflex DC 24} for half of @Damage[10d6 fire]{10d6 fire damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -210,11 +173,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "nhUewaZ6jcUbo7ue",
-   "_key": "!actors.items!8jhPGWm4Al0x3tmv.nhUewaZ6jcUbo7ue",
+   "_id": "dTPqlmPBsAGANwd2",
+   "_key": "!actors.items!8jhPGWm4Al0x3tmv.dTPqlmPBsAGANwd2",
    "effects": [],
    "flags": {},
-   "sort": 300,
+   "sort": 200,
    "ownership": {
     "default": 0
    },
@@ -247,11 +210,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "clK8Xmy9CySyjiuj",
-   "_key": "!actors.items!8jhPGWm4Al0x3tmv.clK8Xmy9CySyjiuj",
+   "_id": "wgBNodLQVUVuPWYs",
+   "_key": "!actors.items!8jhPGWm4Al0x3tmv.wgBNodLQVUVuPWYs",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },
@@ -284,11 +247,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "7Dx2gGcLqVOu8B0T",
-   "_key": "!actors.items!8jhPGWm4Al0x3tmv.7Dx2gGcLqVOu8B0T",
+   "_id": "xj1R5S1q35r8L9Ab",
+   "_key": "!actors.items!8jhPGWm4Al0x3tmv.xj1R5S1q35r8L9Ab",
    "effects": [],
    "flags": {},
-   "sort": 500,
+   "sort": 400,
    "ownership": {
     "default": 0
    },
@@ -307,11 +270,11 @@
     "ability": "wis",
     "tier": "master"
    },
-   "_id": "yNSBQeYWFh4IJr2l",
-   "_key": "!actors.items!8jhPGWm4Al0x3tmv.yNSBQeYWFh4IJr2l",
+   "_id": "8fZJlSKMjUfMbTPm",
+   "_key": "!actors.items!8jhPGWm4Al0x3tmv.8fZJlSKMjUfMbTPm",
    "effects": [],
    "flags": {},
-   "sort": 600,
+   "sort": 500,
    "ownership": {
     "default": 0
    },
@@ -330,11 +293,11 @@
     "ability": "dex",
     "tier": "trained"
    },
-   "_id": "EQhLkqi8uKotwsn1",
-   "_key": "!actors.items!8jhPGWm4Al0x3tmv.EQhLkqi8uKotwsn1",
+   "_id": "fcdGbizEV4CjIpuM",
+   "_key": "!actors.items!8jhPGWm4Al0x3tmv.fcdGbizEV4CjIpuM",
    "effects": [],
    "flags": {},
-   "sort": 700,
+   "sort": 600,
    "ownership": {
     "default": 0
    },
@@ -373,10 +336,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "m5DEsjtt7pssDJ40",
-   "_key": "!actors.items!8jhPGWm4Al0x3tmv.m5DEsjtt7pssDJ40",
+   "_id": "dqXNwb5oa2UvJjGJ",
+   "_key": "!actors.items!8jhPGWm4Al0x3tmv.dqXNwb5oa2UvJjGJ",
    "effects": [],
-   "sort": 800,
+   "sort": 700,
    "ownership": {
     "default": 0
    },
@@ -415,10 +378,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "UKBEMNShhnPjwGZL",
-   "_key": "!actors.items!8jhPGWm4Al0x3tmv.UKBEMNShhnPjwGZL",
+   "_id": "eJpA4uTv6VzNGWhk",
+   "_key": "!actors.items!8jhPGWm4Al0x3tmv.eJpA4uTv6VzNGWhk",
    "effects": [],
-   "sort": 900,
+   "sort": 800,
    "ownership": {
     "default": 0
    },
@@ -457,10 +420,10 @@
     "active": false,
     "applies": []
    },
-   "_id": "iIHeAFbDUxYJ0JGQ",
-   "_key": "!actors.items!8jhPGWm4Al0x3tmv.iIHeAFbDUxYJ0JGQ",
+   "_id": "4misnIlcjSRjowHD",
+   "_key": "!actors.items!8jhPGWm4Al0x3tmv.4misnIlcjSRjowHD",
    "effects": [],
-   "sort": 1000,
+   "sort": 900,
    "ownership": {
     "default": 0
    },

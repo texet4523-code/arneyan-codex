@@ -1,0 +1,33 @@
+{
+ "_id": "wZvJASB6F6IFiuy4",
+ "_key": "!items!wZvJASB6F6IFiuy4",
+ "name": "Pact pick (Sculptor and Blade)",
+ "type": "ability",
+ "img": "systems/arneyan/assets/icons/kit-pentacle.svg",
+ "system": {
+  "description": "<ul><li><strong>Effect:</strong> If your Pact is the Sculptor or the Blade, you gain one more invocation from your Pact: a Sculptor one more Mark, a Blade Warlock one more Blade invocation. Your familiar (Find Familiar) is your only servant: you can't make combat or ritual summons.</li></ul>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/classes/warlock"
+  },
+  "kind": "class",
+  "uses": {
+   "value": 0,
+   "max": 0,
+   "per": ""
+  },
+  "save": "",
+  "dc": null,
+  "damage": "",
+  "level": 3,
+  "className": "Warlock"
+ },
+ "effects": [],
+ "folder": "T3ndcZaUyzMXclDX",
+ "sort": 5,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

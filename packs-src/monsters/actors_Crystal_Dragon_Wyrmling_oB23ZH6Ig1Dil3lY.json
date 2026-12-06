@@ -147,11 +147,11 @@
    "folder": null
   },
   {
-   "name": "Blindsight 10ft, darkvision 60ft",
+   "name": "Immune to radiant",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Blindsight <strong>10ft</strong>, darkvision <strong>60ft</strong>. Immune to radiant. Telepathy <strong>120ft</strong>.</p>",
+    "description": "<p>Immune to radiant. Telepathy <strong>120ft</strong>.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -173,8 +173,8 @@
     "active": false,
     "applies": []
    },
-   "_id": "rBopFBBo1O8eej28",
-   "_key": "!actors.items!oB23ZH6Ig1Dil3lY.rBopFBBo1O8eej28",
+   "_id": "DG5G2J2hMDj0vTRl",
+   "_key": "!actors.items!oB23ZH6Ig1Dil3lY.DG5G2J2hMDj0vTRl",
    "effects": [],
    "flags": {},
    "sort": 200,
@@ -188,7 +188,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as an action, exhales a <strong>30ft line</strong>, <strong>5ft</strong> wide of blinding light; @Check[ref|dc:12]{Reflex DC 12} for half of @Damage[3d6 radiant]{3d6 radiant damage}.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, exhales a <strong>30ft line</strong>, <strong>5ft</strong> wide of blinding light; @Check[ref|dc:12]{Reflex DC 12} for half of @Damage[3d6 radiant]{3d6 radiant damage}.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -262,7 +262,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Once per day, as an action, it flashes its scales: each creature within <strong>10ft</strong> makes a @Check[fort|dc:12]{Fortitude save DC 12} or is @Condition[blinded]{Blinded} until the end of its next turn.</p>",
+    "description": "<p>Once per day, as its action, it flashes its scales: each creature within <strong>10ft</strong> makes a @Check[fort|dc:12]{Fortitude save DC 12} or is @Condition[blinded]{Blinded} until the end of its next turn.</p>",
     "source": {
      "book": "mt",
      "page": 0

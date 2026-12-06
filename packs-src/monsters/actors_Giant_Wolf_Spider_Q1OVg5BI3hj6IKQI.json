@@ -109,43 +109,6 @@
    "folder": null
   },
   {
-   "name": "Blindsight 10ft, darkvision 60ft",
-   "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-wolf-head.svg",
-   "system": {
-    "description": "<p>Blindsight <strong>10ft</strong>, darkvision <strong>60ft</strong>.</p>",
-    "source": {
-     "book": "mt",
-     "page": 0
-    },
-    "kind": "monster",
-    "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
-    },
-    "save": "",
-    "dc": null,
-    "damage": "",
-    "damageType": "",
-    "level": 0,
-    "className": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "applies": []
-   },
-   "_id": "YDeIBpylrUdRlkc8",
-   "_key": "!actors.items!Q1OVg5BI3hj6IKQI.YDeIBpylrUdRlkc8",
-   "effects": [],
-   "flags": {},
-   "sort": 100,
-   "ownership": {
-    "default": 0
-   },
-   "folder": null
-  },
-  {
    "name": "Venom",
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-wolf-head.svg",
@@ -172,11 +135,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "I6y3BtZug9D6vpT2",
-   "_key": "!actors.items!Q1OVg5BI3hj6IKQI.I6y3BtZug9D6vpT2",
+   "_id": "PCwryYK76pBL0yov",
+   "_key": "!actors.items!Q1OVg5BI3hj6IKQI.PCwryYK76pBL0yov",
    "effects": [],
    "flags": {},
-   "sort": 200,
+   "sort": 100,
    "ownership": {
     "default": 0
    },
@@ -209,11 +172,11 @@
     "active": false,
     "applies": []
    },
-   "_id": "ZAS19S4HwdNR0T9D",
-   "_key": "!actors.items!Q1OVg5BI3hj6IKQI.ZAS19S4HwdNR0T9D",
+   "_id": "Ni9M5VrA2z5WCKZW",
+   "_key": "!actors.items!Q1OVg5BI3hj6IKQI.Ni9M5VrA2z5WCKZW",
    "effects": [],
    "flags": {},
-   "sort": 300,
+   "sort": 200,
    "ownership": {
     "default": 0
    },
@@ -232,11 +195,11 @@
     "ability": "wis",
     "tier": "trained"
    },
-   "_id": "fbApUffw8hJJuz92",
-   "_key": "!actors.items!Q1OVg5BI3hj6IKQI.fbApUffw8hJJuz92",
+   "_id": "6f5okKS84DfPUi7X",
+   "_key": "!actors.items!Q1OVg5BI3hj6IKQI.6f5okKS84DfPUi7X",
    "effects": [],
    "flags": {},
-   "sort": 400,
+   "sort": 300,
    "ownership": {
     "default": 0
    },
@@ -255,11 +218,11 @@
     "ability": "dex",
     "tier": "master"
    },
-   "_id": "V1Hu2gt5MvgO08lW",
-   "_key": "!actors.items!Q1OVg5BI3hj6IKQI.V1Hu2gt5MvgO08lW",
+   "_id": "tx2dGHIzyJXMYjKe",
+   "_key": "!actors.items!Q1OVg5BI3hj6IKQI.tx2dGHIzyJXMYjKe",
    "effects": [],
    "flags": {},
-   "sort": 500,
+   "sort": 400,
    "ownership": {
     "default": 0
    },
