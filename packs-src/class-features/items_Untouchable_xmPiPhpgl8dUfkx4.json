@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-fist.svg",
  "system": {
-  "description": "<p>The first attack that would hit you each encounter misses. Does not work against attacks you cannot perceive (invisible, surprise, etc.).</p>",
+  "description": "<p>The first attack that would hit you each encounter misses. It doesn't work against an attack you can't perceive, such as one from an invisible attacker or while you are surprised.</p>",
   "source": {
    "book": "phb",
    "page": 0,

@@ -29,7 +29,7 @@ const [chain] = pack("kits").filter(k => k.name === "Pact of the Chain (Warlock)
 const at = n => chain.system.features.find(f => f.name === n)?.level;
 assert.equal(at("Unbroken Chain"), 9);
 assert.equal(at("Two servants"), 15);
-assert.equal(M.CLASS_REWORK, "0.10.148");
+assert.equal(M.CLASS_REWORK, "0.10.160");
 {
   // An 11th-level Chain Warlock from before: had Two servants (9th), not Unbroken Chain (15th). The grant skips a
   // place a feature already holds (as syncKitFeatures does), and updates land on the items (as Foundry's do).

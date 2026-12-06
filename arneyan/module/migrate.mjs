@@ -788,7 +788,7 @@ export function spellFieldsFill(item, src) {
   return upd;
 }
 
-export const CLASS_REWORK = "0.10.148";   // HB v0.10.110: Illusionist and Wizard slot tables (15th to 18th), the Illusionist's always-prepared spells, the Glamourwright's Charisma. Before: 0.10.147, HB v0.10.108: the Chain's Unbroken Chain (9th) and Two servants (15th) swap places. Before: 0.10.146, Deadly Shot at 5th; 0.10.143, the Swashbuckler and Archer rebuilt, the Chain's Arrival kit entries
+export const CLASS_REWORK = "0.10.160";   // HB v0.10.124: Drake's Followers splits Drake's Instincts from Drake's Fury. Before: 0.10.148, HB v0.10.110: Illusionist and Wizard slot tables (15th to 18th), the Illusionist's always-prepared spells, the Glamourwright's Charisma. Before: 0.10.147, HB v0.10.108: the Chain's Unbroken Chain (9th) and Two servants (15th) swap places. Before: 0.10.146, Deadly Shot at 5th; 0.10.143, the Swashbuckler and Archer rebuilt, the Chain's Arrival kit entries
 /** 0.10.156: a kit's Reshapes line that swaps a class feature ("Armoured Fury takes Thick Hide's place") now replaces it. */
 export const KIT_REPLACES = "0.10.157";   // 0.10.156: kit swaps listed; 0.10.157: Patron's Change claws added too (runs once more for both)
 

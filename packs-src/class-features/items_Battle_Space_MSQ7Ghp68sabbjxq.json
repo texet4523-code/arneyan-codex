@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-swordman.svg",
  "system": {
-  "description": "<p>you count as flanking a creature whenever an ally is also in melee with it, not only when directly opposite.</p><ul><li><ul><li>15th level: +1 AC unless you wield a two-handed weapon, and a Flank Attack also pushes the target <strong>5ft</strong> and deals +1 damage die.</li></ul></li></ul>",
+  "description": "<p>you count as flanking a creature whenever an ally is also in melee with it, not only when directly opposite.</p><ul><li><ul><li>15th level: +1 AC unless you wield a two-handed weapon, and a Flank Attack also pushes the target <strong>5ft</strong> and deals an extra weapon damage die.</li></ul></li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

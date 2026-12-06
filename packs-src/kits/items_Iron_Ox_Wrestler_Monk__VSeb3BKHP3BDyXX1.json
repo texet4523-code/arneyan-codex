@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-fist.svg",
  "system": {
-  "description": "<p>Brawlers from the hill-country wrestling schools, who train with weight and fight with force rather than finesse.</p><ul><li><strong>Reshapes:</strong> your key attribute and Hand-to-Hand Combat.</li><li><strong>Lift and Throw:</strong> a creature you are grappling takes your primary unarmed damage at the start of each of its turns. In place of one of your blows, you can throw a creature you are grappling into a space within <strong>5ft</strong> of you: the grapple ends, it takes your primary unarmed damage and falls <strong>Prone</strong>.<ul><li>9th level: you may throw it up to <strong>10ft</strong> into another creature; both take your primary unarmed damage.</li></ul></li><li><strong>Heavy Hands:</strong> Strength counts as one of your two key attributes (in place of Dexterity), and you may use it instead of Dexterity for Deflect, and instead of Wisdom for Parrying Stance. War hammers, heavy maces, mauls, battle axes, heavy flails and halberds count as monk weapons for you.</li></ul>",
+  "description": "<p>Brawlers from the hill-country wrestling schools, who train with weight and fight with force rather than finesse.</p><ul><li><strong>Reshapes:</strong> your key attribute and Hand-to-Hand Combat.</li><li><strong>Lift and Throw:</strong> a creature you are grappling takes your primary unarmed damage at the start of each of its turns. In place of one of your blows, you can throw a creature you are grappling into a space within <strong>5ft</strong> of you: the grapple ends, it takes your primary unarmed damage and falls <strong>Prone</strong>.<ul><li>9th level: you can throw it up to <strong>10ft</strong> into another creature; both take your primary unarmed damage.</li></ul></li><li><strong>Heavy Hands:</strong> Strength counts as one of your two key attributes (in place of Dexterity), and you can use it instead of Dexterity for Deflect, and instead of Wisdom for Parrying Stance. War hammers, heavy maces, mauls, battle axes, heavy flails and halberds count as monk weapons for you.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -27,7 +27,7 @@
    {
     "name": "Lift and Throw",
     "level": 1,
-    "description": "<p>A creature you are grappling takes your primary unarmed damage at the start of each of its turns. In place of one of your blows, you can throw a creature you are grappling into a space within <strong>5ft</strong> of you: the grapple ends, it takes your primary unarmed damage and falls <strong>Prone</strong>.</p><p>9th level: you may throw it up to <strong>10ft</strong> into another creature; both take your primary unarmed damage.</p>",
+    "description": "<p>A creature you are grappling takes your primary unarmed damage at the start of each of its turns. In place of one of your blows, you can throw a creature you are grappling into a space within <strong>5ft</strong> of you: the grapple ends, it takes your primary unarmed damage and falls <strong>Prone</strong>.</p><p>9th level: you can throw it up to <strong>10ft</strong> into another creature; both take your primary unarmed damage.</p>",
     "uses": {
      "value": 0,
      "max": 0,
@@ -41,7 +41,7 @@
    {
     "name": "Heavy Hands",
     "level": 1,
-    "description": "<p>Strength counts as one of your two key attributes (in place of Dexterity), and you may use it instead of Dexterity for Deflect, and instead of Wisdom for Parrying Stance. War hammers, heavy maces, mauls, battle axes, heavy flails and halberds count as monk weapons for you.</p>",
+    "description": "<p>Strength counts as one of your two key attributes (in place of Dexterity), and you can use it instead of Dexterity for Deflect, and instead of Wisdom for Parrying Stance. War hammers, heavy maces, mauls, battle axes, heavy flails and halberds count as monk weapons for you.</p>",
     "uses": {
      "value": 0,
      "max": 0,

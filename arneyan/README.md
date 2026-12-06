@@ -1,6 +1,14 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.159 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.160 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.160
+
+The Player's Handbook 0.10.123 and 0.10.124: Character Creation and the front-line classes (Fighter, Barbarian, Knight, Monk) reworded to the house style.
+
+- **Drake's Followers (Barbarian):** Drake's Instincts is now its own kit feature, as in the book. It carries the Advantage on physical checks; Drake's Fury keeps the Trip or Grapple rider on your hits.
+  - **Your world:** a Drake's Followers Barbarian is given Drake's Instincts by the update, and Drake's Fury loses the check Advantage it carried (unless you ticked "Keep my edits" on it).
+- **Everything else is wording only:** ancestries (Changeling, Human, Ysoki), the background and general feats, the class entries and the front-line class features read as in the books. Nothing plays differently.
 
 ## What's new in 0.10.159
 

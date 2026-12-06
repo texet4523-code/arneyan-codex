@@ -2942,25 +2942,9 @@
   "name": "Drake's Fury",
   "from": "Drake's Followers (Barbarian)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check.str",
-    "value": 1,
-    "when": "every physical check (Primeval Instincts; no medium or heavy armour)"
-   },
-   {
-    "key": "adv.check.dex",
-    "value": 1,
-    "when": "every physical check (Primeval Instincts; no medium or heavy armour)"
-   },
-   {
-    "key": "adv.check.con",
-    "value": 1,
-    "when": "every physical check (Primeval Instincts; no medium or heavy armour)"
-   }
-  ],
-  "summary": "Drake's Fury is a rider on your hits while raging (in place of Brutal): a Trip or Grapple contest with Advantage. Primeval Instincts covers every physical check. QoL Batch D.",
-  "manual": "9th level: by hand.",
+  "rules": [],
+  "summary": "Drake's Fury is a rider on your hits while raging (in place of Brutal): a Trip or Grapple contest with Advantage. QoL Batch D.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/iagNVJGoktjp6JX7#1": {
@@ -13052,6 +13036,31 @@
   "rules": [],
   "summary": "By hand. QoL Batch E.",
   "manual": "Mark the spell prepared (it doesn't count against your total) and don't mark a slot when you cast it.",
+  "confidence": "high"
+ },
+ "kits/Ehk2rOsrPogqG06P#2": {
+  "name": "Drake's Instincts",
+  "from": "Drake's Followers (Barbarian)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.check.str",
+    "value": 1,
+    "when": "every physical check (Primeval Instincts; no medium or heavy armour)"
+   },
+   {
+    "key": "adv.check.dex",
+    "value": 1,
+    "when": "every physical check (Primeval Instincts; no medium or heavy armour)"
+   },
+   {
+    "key": "adv.check.con",
+    "value": 1,
+    "when": "every physical check (Primeval Instincts; no medium or heavy armour)"
+   }
+  ],
+  "summary": "Primeval Instincts covers every physical check (Advantage on Strength, Dexterity and Constitution checks, shown as reminders). HB 0.10.124 split it from Drake's Fury.",
+  "manual": "9th level: a creature you Trip or Grapple while raging also takes your Rage damage bonus, by hand.",
   "confidence": "high"
  }
 }

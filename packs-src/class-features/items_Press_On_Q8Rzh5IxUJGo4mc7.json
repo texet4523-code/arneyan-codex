@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-swordman.svg",
  "system": {
-  "description": "<p>When you use your action to attack, make one additional weapon attack as part of it, with <strong>Disadvantage</strong> (see Extra attacks in The Arneyan Codex).</p><ul><li>No <strong>Disadvantage</strong> if your first attack hit.</li><li>After the extra attack, you can make one Trip, Disarm or Dirty Trick contest against its target if it is within your reach (or within <strong>30ft</strong>, for a Sharpshooter's bow or crossbow), whether or not the attack hit.</li><li>If it hit, you can use one Fighter Manoeuvre on it instead.</li><li>This is on top of any rider the hit carries, and it doesn't use up a once-per-round use.</li></ul>",
+  "description": "<p>When you use your action to attack, make one additional weapon attack as part of it. It has <strong>Disadvantage</strong> (see Extra attacks in The Arneyan Codex) unless your first attack hit.</p><ul><li><ul><li>After the extra attack, whether or not it hit, you can make one Trip, Disarm or Dirty Trick contest against its target if it is within your reach. A Sharpshooter with a bow or crossbow can do this against a target within <strong>30ft</strong>.</li><li>If the extra attack hit, you can use one Fighter Manoeuvre on its target instead.</li><li>Either is in addition to any rider the hit carries, and it doesn't use up a once-per-round use.</li></ul></li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

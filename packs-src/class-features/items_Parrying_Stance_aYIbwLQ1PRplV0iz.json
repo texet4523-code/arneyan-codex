@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-fist.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Once per round, out of turn, when a melee attack would hit you while you are unarmed and unarmoured, add your Wisdom modifier to your AC against that attack, after the attacker rolls.</li><li>5th level: you can use Parrying Stance as many times a round as the table's Deflect attempts.</li><li>7th level: <strong>once per round</strong>, when Parrying Stance turns a melee hit into a miss, you may hold the weapon (the attacker takes it back with a Strength contest).</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Once per round, out of turn, when a melee attack would hit you while you are unarmed and unarmoured, add your Wisdom modifier to your AC against that attack, after the attacker rolls.</li><li>5th level: you can use Parrying Stance as many times a round as the table's Deflect attempts.</li><li>7th level: <strong>once per round</strong>, when Parrying Stance turns a melee hit into a miss, you can hold the weapon. The attacker can take it back with a Strength contest.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

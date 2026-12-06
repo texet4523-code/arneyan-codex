@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-visored-helm.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> When you use your action to attack, make one additional weapon attack as part of it, with <strong>Disadvantage</strong> (see Extra attacks in The Arneyan Codex).</li><li>No <strong>Disadvantage</strong> against the creature you've Challenged.</li><li>When the extra attack hits a creature, that creature has <strong>Disadvantage</strong> on attack rolls against anyone but you until the start of your next turn, whether or not it is your Challenged foe.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> When you use your action to attack, make one additional weapon attack as part of it.</li><li>It has <strong>Disadvantage</strong> (see Extra attacks in The Arneyan Codex) unless it targets your Challenged foe.</li><li>When the extra attack hits a creature, that creature has <strong>Disadvantage</strong> on attack rolls against anyone but you until the start of your next turn, whether or not it is your Challenged foe.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

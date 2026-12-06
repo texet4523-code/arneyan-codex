@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-fist.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Feign Death: as the Feign Death spell, on yourself only, lasting minutes equal to your Monk level.</li><li>Fast Healing: after a long rest you regain <strong>1 HP</strong> per Monk level on top of the usual.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> <strong>Feign Death:</strong> as the Feign Death spell, on yourself only, lasting minutes equal to your Monk level.</li><li><strong>Fast Healing:</strong> after a long rest you regain <strong>1 HP</strong> per Monk level, in addition to the usual.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-barbarian.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Uses your action. One creature of equal or lower Level within <strong>15ft</strong> makes a <strong>Will save</strong> (against your Class Save DC) or is <strong>Frightened</strong> until the end of its next turn.</li><li>No daily limit</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> As your action, choose one creature of your Level or lower within <strong>15ft</strong>. It makes a <strong>Will save</strong> against your Class Save DC or is <strong>Frightened</strong> until the end of its next turn.</li><li>You can use it any number of times.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

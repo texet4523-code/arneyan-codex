@@ -19,7 +19,7 @@ assert.equal(D.powerAttackFor(own, [{ values: [-2], adv: [], dis: ["Extra Attack
 assert.deepEqual(D.powerAttackFor({ values: [1], adv: ["Bless"], dis: [] }, [NONE]).off, "", "not on: nothing to do");
 assert.ok(/noPowerAttack/.test(src("chat.mjs")) && /noPowerAttack\) own\.notes = own\.notes\.filter/.test(src("documents.mjs")), "no extra die on the damage card");
 const pa = read("feats", "items_Power_Attack_")[0];
-assert.ok(/you may make an attack with/.test(pa.system.description) && !/first attack each round/.test(pa.system.description), "HB v0.10.87: no limits");
+assert.ok(/you (may|can) make an attack with/.test(pa.system.description) && !/first attack each round/.test(pa.system.description), "HB v0.10.87: no limits");
 
 /* Bloodied recharges no spells; one of Harm and Mass Harm a fight (M&T v0.10.44). */
 assert.ok(/i\.type !== "spell" && !villainNo\(i\) && \["day", "rest", "encounter"\]/.test(src("solo.mjs")));

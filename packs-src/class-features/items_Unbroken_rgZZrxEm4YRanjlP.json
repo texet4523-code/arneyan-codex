@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-swordman.svg",
  "system": {
-  "description": "<p>Once per day, when reduced to <strong>0 HP</strong> or below, immediately stand at <strong>1 HP</strong>. No save, no check.</p>",
+  "description": "<p>Once per day, when you are reduced to <strong>0 HP</strong> or below, you drop to <strong>1 HP</strong> instead and stay on your feet. No save or check is needed.</p>",
   "source": {
    "book": "phb",
    "page": 0,

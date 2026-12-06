@@ -5,7 +5,7 @@
  "type": "feat",
  "img": "systems/arneyan/assets/icons/feat-laurels.svg",
  "system": {
-  "description": "<p>At the start of your turn, you can spend 2 Luck to remove one condition (frightened, poisoned, prone, etc.) from yourself.</p><p class=\"arn-note\">Open to all classes by default.</p>",
+  "description": "<p>At the start of your turn, you can spend 2 Luck to remove one condition (such as <strong>Frightened</strong>, <strong>Poisoned</strong> or <strong>Prone</strong>) from yourself.</p><p class=\"arn-note\">Open to all classes by default.</p>",
   "source": {
    "book": "phb",
    "page": 0
