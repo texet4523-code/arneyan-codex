@@ -6,7 +6,7 @@ import { ARNEYAN } from "./config.mjs";
 import { startingWealth } from "./starting.mjs";
 import { scoresWindowFor, abilityScores } from "./chargen.mjs";
 import { pickFromList, stepTitle } from "./picker.mjs";
-import { PACT_DATA } from "./pact-data.mjs";
+import { PACT_DATA, PACT_SPELLS } from "./pact-data.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 const FLAG = "arneyan";
@@ -88,8 +88,16 @@ export async function syncClassFeatures(actor, cls, options = { arneyanGrant: tr
  * that name already on the sheet is marked prepared instead; one this gave goes again if the class drops below its
  * level. What a feature grants is read from its compendium entry, so a world copy from before needs no update.
  */
-export async function syncGrantedSpells(actor, cls, options = { arneyanGrant: true }) {
-  if (!actor || !cls) return [];
+const grantQueue = new Map();
+export function syncGrantedSpells(actor, cls, options = { arneyanGrant: true }) {
+  if (!actor || !cls) return Promise.resolve([]);
+  // One at a time per character and class: a patron kit and a Pact kit added together each ask (review, 0.10.169).
+  const key = `${actor.uuid}.${cls.id}`;
+  const run = (grantQueue.get(key) ?? Promise.resolve()).catch(() => null).then(() => grantSpellsNow(actor, cls, options));
+  grantQueue.set(key, run);
+  return run;
+}
+async function grantSpellsNow(actor, cls, options) {
   const level = Number(cls.system?.levels) || 1;
   const wants = [];
   for (const f of grantedBy(actor, cls)) {
@@ -97,6 +105,8 @@ export async function syncGrantedSpells(actor, cls, options = { arneyanGrant: tr
     const doc = src ? await fromUuid(src).catch(() => null) : null;
     for (const g of doc?.system?.grantSpells ?? f.system?.grantSpells ?? []) wants.push({ ...g, from: f });
   }
+  // A Warlock's Path and Pact spells, always known, as each slot level unlocks (Kieran, 6 Dec).
+  for (const w of warlockSpells(cls, actor.items)) if (!wants.some(x => x.name === w.name)) wants.push(w);
   const mine = actor.items.filter(i => i.type === "spell" && i.getFlag(FLAG, "grantedSpell") === cls.id);
   const gone = mine.filter(s => !wants.some(w => w.name === s.name && w.level <= level)).map(s => s.id);
   if (gone.length) await actor.deleteEmbeddedDocuments("Item", gone);
@@ -105,7 +115,14 @@ export async function syncGrantedSpells(actor, cls, options = { arneyanGrant: tr
   const create = [], prep = [];
   for (const w of wants.filter(w => w.level <= level)) {
     const have = actor.items.find(i => i.type === "spell" && i.name === w.name);
-    if (have) { if (!have.system.prepared) prep.push({ _id: have.id, "system.prepared": true }); continue; }
+    if (have) {
+      const up = {};
+      if (!have.system.prepared) up["system.prepared"] = true;
+      // A Path or Pact spell is the slot level its table shows, on this Warlock's own copy (not another class's).
+      if (w.slot && have.system.level !== w.slot && (!have.system.className || have.system.className === cls.name)) up["system.level"] = w.slot;
+      if (Object.keys(up).length) prep.push({ _id: have.id, ...up });
+      continue;
+    }
     const e = index.find?.(x => x.name === w.name);
     const doc = e ? await pack.getDocument(e._id) : null;
     if (!doc) continue;
@@ -114,6 +131,13 @@ export async function syncGrantedSpells(actor, cls, options = { arneyanGrant: tr
     data.folder = null;
     foundry.utils.setProperty(data, "system.prepared", true);
     foundry.utils.setProperty(data, "system.className", cls.name);
+    // A Path or Pact spell is always the slot level its table shows (HB, Path Spells); a Pact's note goes with it
+    // (the Blade's Haste: yourself only).
+    if (w.slot) {
+      foundry.utils.setProperty(data, "system.level", w.slot);
+      foundry.utils.setProperty(data, `flags.${FLAG}.warlockSpell`, w.kind);
+      if (w.note) data.system.description = `<p class="arn-note">${esc(w.note)}</p>${data.system.description ?? ""}`;
+    }
     foundry.utils.setProperty(data, `flags.${FLAG}.grantedSpell`, cls.id);
     foundry.utils.setProperty(data, "_stats.compendiumSource", doc.uuid);
     create.push(data);
@@ -121,6 +145,33 @@ export async function syncGrantedSpells(actor, cls, options = { arneyanGrant: tr
   if (prep.length) await actor.updateEmbeddedDocuments("Item", prep);
   if (create.length) await actor.createEmbeddedDocuments("Item", create, { ...options, parent: undefined });
   return create.map(c => c.name);
+}
+
+/**
+ * A Warlock's Path and Pact spells (HB, Spell Use: "Each time you unlock a slot level you gain three spells of that
+ * level: your Path spell, your Pact spell, both always known, and one of your choice"): { name, level (the class level
+ * it comes at), slot, kind }. The Path is read from the patron kit, the Pact from its kit or the class Warlock (Pact of
+ * the Blade); a slot level unlocks at the first class level whose slot table row has one (the Blade's rows are lower).
+ * A spell both give (Darkness: the Abyss and the Chain) comes once. Pure.
+ */
+export function warlockSpells(cls, items = []) {
+  if (!/^warlock\b/i.test(String(cls?.name ?? ""))) return [];
+  const list = [...items];
+  const kitNames = list.filter(i => i.type === "kit").map(i => String(i.name).replace(/\s*\(Warlock\)\s*$/i, ""));
+  const path = Object.values(PACT_DATA).find(p => (p.kits ?? []).some(k => kitNames.includes(k)));
+  const pactKey = kitNames.map(n => n.match(/^Pact of the (\w+)/i)?.[1]?.toLowerCase()).find(Boolean)
+    ?? (/pact of the blade/i.test(String(cls.name)) ? "blade" : null);
+  const table = cls.system?.slotTable ?? [];
+  const unlock = slot => { const i = table.findIndex(row => Number(row?.[slot]) > 0); return i < 0 ? null : i + 1; };
+  const out = [];
+  for (const [kind, spells] of [["path", path?.spells ?? []], ["pact", PACT_SPELLS[pactKey] ?? []]]) {
+    for (const sp of spells) {
+      const at = unlock(sp.level);
+      if (at === null || out.some(o => o.name === sp.name)) continue;
+      out.push({ name: sp.name, level: at, slot: sp.level, kind, ...(sp.note ? { note: sp.note } : {}) });
+    }
+  }
+  return out;
 }
 
 /** Add a kit's features up to its class's level and remove any above it. */
@@ -159,6 +210,8 @@ export async function syncKitFeatures(actor, kit, options = { arneyanGrant: true
   // kit's feature does (levelling down, or the kit removed).
   await dropReplaced(actor, cls, options);
   if (toDelete.length && cls && have.some(i => toDelete.includes(i.id) && i.getFlag(FLAG, "replaces"))) await syncClassFeatures(actor, cls, options);
+  // A Warlock's patron and Pact kits bring Path and Pact spells (warlockSpells).
+  if (cls && /^warlock\b/i.test(cls.name)) await syncGrantedSpells(actor, cls, options);
   return create.map(c => c.name);
 }
 
@@ -220,6 +273,9 @@ export async function removeGrants(actor, source) {
   const restore = source.type === "kit" && grantedBy(actor, source).some(i => i.getFlag(FLAG, "replaces")) ? classForKit(actor, source) : null;
   if (unique.length) await actor.deleteEmbeddedDocuments("Item", unique, { arneyanGrant: true });
   if (restore && actor.items.has(restore.id)) await syncClassFeatures(actor, restore);
+  // A Warlock's patron or Pact kit removed: its Path or Pact spells go (and another kit's come).
+  const wcls = source.type === "kit" ? classForKit(actor, source) : null;
+  if (wcls && /^warlock\b/i.test(wcls.name) && actor.items.has(wcls.id)) await syncGrantedSpells(actor, wcls);
 }
 
 /* -------------------------------------------- */

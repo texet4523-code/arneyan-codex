@@ -1,6 +1,11 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.168 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.169 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.169
+
+- **Warlock Path and Pact spells come by themselves:** each time a Warlock unlocks a slot level (at Warlock level 1, 3, 7, 11, 15 and 19; at 1, 5, 9, 13 and 17 with the Pact of the Blade's lower rows), its Path spell and its Pact spell go on the sheet, always known and prepared, at the slot level the book shows. Choosing or changing the patron or Pact kit adds or swaps them. A spell both give (Darkness, for the Abyss and the Chain) comes once. Warlocks already in your world get theirs with the world update. Your one spell of choice per slot level is still yours to pick.
+- The Sculptor's Wall of Force and Disintegrate (15th and 19th) aren't in the Spells compendium yet, so they don't come; they're with the rule books' editors.
 
 ## What's new in 0.10.168
 

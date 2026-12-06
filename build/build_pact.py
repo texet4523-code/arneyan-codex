@@ -27,6 +27,29 @@ def monsters():
     return out
 
 
+def spell_name(cell):
+    """A Path or Pact spell's name alone: "Enslave (Enchantment; V, S; ...): text" is Enslave, "Magic Circle vs
+    Alignment‡" is Magic Circle vs Alignment, "Haste (yourself only)" is Haste."""
+    n = re.split(r"\s*\(|:\s|\s+[—–]\s+", cell, maxsplit=1)[0]
+    return re.sub(r"[‡†*]+", "", n).strip()
+
+
+def pacts(text):
+    """Each Pact's spells, one a slot level from 1st: {"chain": [{level, name}], ...}."""
+    out = {}
+    for m in re.finditer(r"^\*\*Pact of the (\w+)[^*]*\*\*\s*$", text, re.M):
+        body = text[m.end():text.find("\n**Pact of the", m.end()) if text.find("\n**Pact of the", m.end()) > 0 else len(text)]
+        sp = re.search(r"^- \*\*Pact spells:\*\*\s*(.+)$", body, re.M)
+        assert sp, f"Pact of the {m.group(1)}: no Pact spells"
+        raw = [re.sub(r"^and\s+", "", x.strip()) for x in re.split(r",\s*(?![^()]*\))", sp.group(1).strip().rstrip(".")) if x.strip()]
+        names = [spell_name(x) for x in raw]
+        # A bracketed note stays with the spell ("Haste (yourself only)").
+        notes = [(re.search(r"\(([^()]+)\)\s*$", x) or [None, ""])[1] for x in raw]
+        out[m.group(1).lower()] = [{"level": i + 1, "name": n, **({"note": f"Pact of the {m.group(1)}: {notes[i]}."} if notes[i] else {})} for i, n in enumerate(names)]
+    assert set(out) == {"chain", "sculptor", "blade"}, sorted(out)
+    return out
+
+
 def parse():
     import booksite
     text = open(booksite.path("HB", "III_Classes.md"), encoding="utf-8").read()
@@ -60,13 +83,21 @@ def parse():
         for t, row in enumerate(pool, 1):
             assert [s["role"] for s in row] == list(ROLES), f"{name} Tier {t}: roles {[s['role'] for s in row]}"
         assert kits, f"{name}: no patrons"
-        paths[key] = {"label": name, "kits": kits, "pool": pool}
+        # Path spells (Kieran, 6 Dec: added on level-up): one a slot level, "Name (...): text" or "Name‡" in the table.
+        spells = []
+        for line in body.splitlines():
+            cells = [c.strip() for c in line.strip().strip("|").split("|")] if line.startswith("|") else []
+            lv = re.fullmatch(r"(\d)(?:st|nd|rd|th)", clean(cells[1])) if len(cells) == 3 else None
+            if lv and re.match(r"Level \d+", clean(cells[0])):
+                spells.append({"level": int(lv.group(1)), "name": spell_name(clean(cells[2]))})
+        assert len(spells) >= 5, f"{name}: Path spells {spells}"
+        paths[key] = {"label": name, "kits": kits, "pool": pool, "spells": spells}
     assert set(paths) == set(KEYS.values()), sorted(paths)
-    return paths
+    return paths, pacts(text)
 
 
 def build():
-    paths = parse()
+    paths, pact_spells = parse()
     mons = monsters()
     missing = [s["creature"] for p in paths.values() for row in p["pool"] for s in row if s["creature"] not in mons]
     assert not missing, f"Shared Summons servants not in the Bestiary: {missing}"
@@ -75,6 +106,15 @@ def build():
         fh.write("export const PACT_DATA = ")
         json.dump(paths, fh, ensure_ascii=False, separators=(",", ":"))
         fh.write(";\n")
+        fh.write("// Each Pact's spells (always known, one a slot level, as that slot level unlocks).\n")
+        fh.write("export const PACT_SPELLS = ")
+        json.dump(pact_spells, fh, ensure_ascii=False, separators=(",", ":"))
+        fh.write(";\n")
+    spells = {d["name"] for f in glob.glob(os.path.join(OUT, "spells", "*.json")) for d in [json.load(open(f))] if d.get("type") == "spell"}
+    want = [s["name"] for p in paths.values() for s in p["spells"]] + [s["name"] for v in pact_spells.values() for s in v]
+    lost = sorted({n for n in want if n not in spells})
+    if lost:
+        print("Path and Pact spells not in the Spells compendium:", lost)
     return sum(len(row) for p in paths.values() for row in p["pool"])
 
 

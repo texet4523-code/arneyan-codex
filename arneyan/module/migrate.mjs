@@ -791,6 +791,8 @@ export function spellFieldsFill(item, src) {
 export const CLASS_REWORK = "0.10.167";   // 0.10.167: a Warlock's Eldritch Invocations at 1st (its Pact's two invocations, F-R29). Before: 0.10.160, HB v0.10.124: Drake's Followers splits Drake's Instincts from Drake's Fury. Before: 0.10.148, HB v0.10.110: Illusionist and Wizard slot tables (15th to 18th), the Illusionist's always-prepared spells, the Glamourwright's Charisma. Before: 0.10.147, HB v0.10.108: the Chain's Unbroken Chain (9th) and Two servants (15th) swap places. Before: 0.10.146, Deadly Shot at 5th; 0.10.143, the Swashbuckler and Archer rebuilt, the Chain's Arrival kit entries
 /** 0.10.167: an ancestry's weapon of choice (Half-Elf, Human) gets its pick on the sheet. */
 export const TRAIT_WEAPONS = "0.10.167";
+/** 0.10.169: a Warlock's Path and Pact spells, always known, are on the sheet (Kieran, 6 Dec). */
+export const WARLOCK_SPELLS = "0.10.169";
 /** 0.10.156: a kit's Reshapes line that swaps a class feature ("Armoured Fury takes Thick Hide's place") now replaces it. */
 export const KIT_REPLACES = "0.10.157";   // 0.10.156: kit swaps listed; 0.10.157: Patron's Change claws added too (runs once more for both)
 
@@ -1626,6 +1628,18 @@ export async function runMigration({ force = false, legacy = null } = {}) {
       { cls: (actor, cls, ids) => P.syncClassFeatures(actor, cls, opts, { only: ids }), kit: (actor, kit, ids) => P.syncKitFeatures(actor, kit, opts, { only: ids }),
         spells: (actor, cls) => P.syncGrantedSpells(actor, cls, opts) },
       notes, { kitBefore, kitNamesBefore, worldItems: only ? [] : (game.items?.contents ?? []), classOf: P.classForKit });
+  }
+  // 0.10.169: Warlocks get their Path and Pact spells for the slot levels they have.
+  if (due && newerThan(WARLOCK_SPELLS, from) && !newerThan(WARLOCK_SPELLS, version)) {
+    try {
+      const P = await import("./progression.mjs");
+      for (const actor of game.actors.filter(a => a.type === "character" && (!only || only.actors.has(a.id)))) {
+        for (const cls of actor.items.filter(i => i.type === "class" && /^warlock\b/i.test(i.name))) {
+          const added = await P.syncGrantedSpells(actor, cls, { arneyanGrant: true, arneyanNoChoice: true, arneyanMigration: true }).catch(err => { console.warn(`Arneyan | ${actor.name}`, err); return []; });
+          if (added?.length) (notes.classAdded[actor.name] ??= []).push(...added);
+        }
+      }
+    } catch (err) { console.warn("Arneyan | Warlock spells step", err); }
   }
   // 0.10.167: the weapon training an ancestry leaves to the player (Half-Elf, Human) shows its Choose weapon button.
   if (due && newerThan(TRAIT_WEAPONS, from) && !newerThan(TRAIT_WEAPONS, version)) {
