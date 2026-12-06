@@ -426,7 +426,7 @@ def build(icon_for_class):
                 text = re.sub(r"<[^>]+>", "", kf.get("description", ""))
                 for m in re.finditer(r"([A-Z][\w' ]*?) (?:takes ([A-Z][\w' ]*?)'s place|replaces ([A-Z][\w' ]*?))(?=[.,;]|$)", text):
                     new, old = m.group(1).strip(), (m.group(2) or m.group(3)).strip()
-                    new = next((n for n in names if n and new.endswith(n)), None)
+                    new = max((n for n in names if n and new.endswith(n)), key=len, default=None)
                     if new and old in own_names:
                         for x in kfeats:
                             if x.get("name") == new and not x.get("replaces"):

@@ -107,9 +107,11 @@ export async function poisonHit(actor, weapon, target, coat = null) {
   const now = poisonOn(weapon);
   const p = coat ?? now;
   if (!p) { ui.notifications.warn(`${weapon?.name ?? "The weapon"} isn't coated any more.`); return false; }
-  const same = now && now.name === p.name;
-  const left = same ? Number(now.hits) - 1 : 0;
-  if (same && weapon.isOwner) {
+  // The same coat (its name and when it was put on), with a hit left: a used-up or expired coat posts nothing.
+  const same = !!now && now.name === p.name && Number(now.until) === Number(p.until);
+  if (!same) { ui.notifications.warn(`The ${p.name} on ${weapon?.name ?? "the weapon"} is used up or gone.`); return false; }
+  const left = Number(now.hits) - 1;
+  if (weapon.isOwner) {
     if (left > 0) await weapon.setFlag(SYS, "poison", { ...now, hits: left });
     else await weapon.unsetFlag(SYS, "poison");
   }
