@@ -1397,8 +1397,9 @@ export class ArneyanItem extends Item {
     if ((await super._preUpdate(changes, options, user)) === false) return false;
     // Uses back to full (a rest, a new encounter, a new session): the uses bought with Luck this period start again.
     const usesNow = foundry.utils.getProperty(changes, "system.uses.value");
-    if (usesNow !== undefined && this.flags?.[SYS]?.luckBought && Number(usesNow) > (Number(this.system.uses?.value) || 0)
-      && Number(usesNow) >= (Number(this.system.uses?.max) || 0)) foundry.utils.setProperty(changes, `flags.${SYS}.luckBought`, 0);
+    // (Any update setting it to full counts: a rest writes full even when the free use was never spent.)
+    if (usesNow !== undefined && this.flags?.[SYS]?.luckBought && Number(usesNow) >= (Number(this.system.uses?.max) || 0))
+      foundry.utils.setProperty(changes, `flags.${SYS}.luckBought`, 0);
     // A new attribute pick undoes the 18 cap's move (the new pick is checked against the cap afresh).
     const pickNow = foundry.utils.getProperty(changes, "system.abilityChoice.value");
     if (pickNow !== undefined && pickNow !== this.system.abilityChoice?.value && this.system.abilityChoice?.moved

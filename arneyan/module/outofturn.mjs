@@ -113,7 +113,7 @@ function readers(actor) {
 }
 
 export function promptHtml(actor, what, options) {
-  const rows = options.map(o => `<div class="arn-oot-row"><button type="button" class="arn-oot-use" data-actor-uuid="${esc(actor.uuid)}" data-item-id="${esc(o.item.id)}" data-act="${esc(o.act?.name ?? "")}"${o.reduce ? ` data-reduce="${esc(o.reduce)}" data-cap="${Number(o.cap) || 0}"` : ""}>`
+  const rows = options.map(o => `<div class="arn-oot-row"><button type="button" class="arn-oot-use" data-actor-uuid="${esc(actor.uuid)}" data-item-id="${esc(o.item.id)}" data-act="${esc(o.act?.name ?? "")}"${o.reduce ? ` data-reduce="${esc(o.reduce)}" data-cap="${Number(o.cap) || 0}" data-after="${Number(o.after) || 0}"` : ""}>`
     + `<i class="fa-solid fa-bolt"></i> ${esc(o.act?.name ?? o.item.name)}</button> <span class="arn-tiny">${esc(o.text)}</span></div>`).join("");
   return `<div class="arn-card arn-oot"><header class="arn-card-title"><i class="fa-solid fa-hand"></i> <span>${esc(actor.name)}: out of turn?</span></header>
     <p>${esc(what)}</p>${rows}<p class="arn-card-meta">Only if you want it, and only one out-of-turn use a round unless a feature says otherwise.</p></div>`;
@@ -242,7 +242,7 @@ export async function onHurt(actor, { before, after, max }) {
   const ons = (self) => [self ? "hurt" : null, self && before > half && after <= half ? "half" : null, !self && before >= half && after < half ? "belowHalf" : null, !self && before > 0 && after <= 0 ? "down" : null].filter(Boolean);
   if (actor.type === "character") {
     // A reduction (Mountain Endurance) is never more than this hit took.
-    const options = ons(true).flatMap(on => optionsFor(actor, { on, self: true }, TESTS)).map(o => (o.reduce ? { ...o, cap: before - after } : o));
+    const options = ons(true).flatMap(on => optionsFor(actor, { on, self: true }, TESTS)).map(o => (o.reduce ? { ...o, cap: before - after, after } : o));
     if (options.length) { await post(actor, `You took ${before - after} damage (${after} HP left).`, options); posted++; }
   }
   if (!me) return posted;
@@ -334,7 +334,10 @@ export function registerOutOfTurn() {
         const { resolveFormula } = await import("./rolls.mjs");
         const roll = await new Roll(resolveFormula(btn.dataset.reduce, actor.getRollData?.() ?? {})).evaluate();
         const back = Math.min(roll.total, Number(btn.dataset.cap) || 0);
-        await actor.applyDamage(back, { mult: -1 });
+        // Healing below 0 HP starts from 0 (Codex), so from there it heals to where the hit would have left it.
+        const after = Number(btn.dataset.after) || 0;
+        if (after < 0 && after + back <= 0) await actor.update({ "system.attributes.hp.value": after + back });
+        else await actor.applyDamage(after < 0 ? after + back : back, { mult: -1 });
         return roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(item.img)}" alt=""> <span>${esc(item.name)}</span></header><p>The hit is reduced by ${roll.total}: ${esc(actor.name)} gets ${back} HP back${back < roll.total ? ` (all the hit took)` : ""}.</p></div>` });
       }
       const act = btn.dataset.act ? (item.availableActivities ?? []).find(a => a.name === btn.dataset.act) : null;
