@@ -154,7 +154,8 @@ async function afterSpellstrike(actor) {
   const ac = feature(actor, "Arcane Cascade");
   const ai = (ac?.system?.applies ?? []).findIndex(e => (e.name || ac.name) === "Arcane Cascade");
   const sl = levelIn(actor, "Spellblade");
-  if (ai >= 0) {
+  const { cascadeJustOn } = await import("./documents.mjs");
+  if (ai >= 0 && !cascadeJustOn(actor)) {
     await applyItemEffect(ac, ai, featureLevel(actor, ac), [actor]);
     lines.push(`Arcane Cascade is on ${actor.name}: the first ${sl >= 9 ? "two attacks" : "attack"} against them before their next turn ${sl >= 9 ? "have" : "has"} Disadvantage.`);
   }
@@ -222,12 +223,13 @@ export const doubledDice = dice => String(dice ?? "").replace(/(\d*)d(\d+)/gi, (
 async function useRider(message, actor, weapon, target, r, ev) {
   let done = null;
   if (r.doubled) {
-    // The hit's damage, with the weapon's dice doubled (its use spent first).
-    if (!(await r.spend._spendUses(1))) return false;
+    // The hit's damage, with the weapon's dice doubled; its use is spent once the roll is made.
+    if (r.spend.usesCount && r.spend.usesCount.value < 1) { ui.notifications.warn(`${r.spend.name}: no use left this encounter.`); return false; }
     const f = message.flags?.[SYS] ?? {};
     const crit = cardCrit(f);
-    done = await actor.rollDamage(weapon, { crit, hits: target ? [{ name: target.name, uuid: target.uuid }] : null, offhand: !!f.offhand, bonus: f.featureBonus ?? null, dice: doubledDice(f.weaponDice || weaponDiceOf(weapon)), noPowerAttack: !!f.noPowerAttack });
-    done = done !== false && done !== null;
+    done = await actor.rollDamage(weapon, { crit, include: f.include ?? [], hits: target ? [{ name: target.name, uuid: target.uuid }] : null, offhand: !!f.offhand, bonus: f.featureBonus ?? null, dice: doubledDice(f.weaponDice || weaponDiceOf(weapon)), noPowerAttack: !!f.noPowerAttack });
+    done = done !== false && done !== null && done !== undefined;
+    if (done) await r.spend._spendUses(1);
   } else if (r.act) { done = await r.item._useActivity(r.act, ev); if (Array.isArray(done)) done = done.length > 0; }
   else if (r.use) done = await r.use.use(ev);
   else if (r.contest) {

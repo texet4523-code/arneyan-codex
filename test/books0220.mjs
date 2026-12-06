@@ -112,4 +112,17 @@ const O = await import("../arneyan/module/outofturn.mjs");
 assert.ok(O.PROMPTS.some(p => p.item === "Mounted Combatant" && p.need === "myMount"));
 assert.match(src("arneyan.mjs"), /registerMounted\(\)/);
 assert.match(src("arneyan.mjs"), /registerArtificer\(\)/);
+// Review fixes: Deadweight stays a reminder on its own weapon; a Layered Infusion's two properties come off together and
+// "magical" only with the last; the Path variant's name keeps its own brackets.
+const dw = A.infusionChanges(sword, "Deadweight", A.INFUSIONS.Deadweight, "infusion", "e9");
+assert.equal(dw["system.rules"][0].weapon, "item:w1:remind");
+const one = A.infusionChanges(sword, "Flametongue", A.INFUSIONS.Flametongue, "infusion", "L");
+const mid = { ...sword, system: { ...sword.system, bonusDamage: one["system.bonusDamage"], traits: one["system.traits"] }, flags: { arneyan: { infusions: one["flags.arneyan.infusions"] } } };
+const two = A.infusionChanges(mid, "Bloodhound's Edge", A.INFUSIONS["Bloodhound's Edge"], "infusion", "L");
+assert.equal(two["system.traits"], undefined, "already magical: not added twice");
+const both = { ...mid, system: { ...mid.system, rules: two["system.rules"] }, flags: { arneyan: { infusions: two["flags.arneyan.infusions"] } } };
+const gone = A.infusionRemoval(both, "L");
+assert.deepEqual([gone["system.bonusDamage"].length, gone["system.rules"].length, gone["system.traits"], gone["flags.arneyan.infusions"].length], [0, 0, "finesse", 0]);
+assert.match(src("documents.mjs"), /\/ \\\(\[\^\(\)\]\+\\\)\$\//, "only the last bracket is stripped");
+assert.match(src("mounted.mjs"), /world\.clearMount/);
 console.log("books0220 ok");

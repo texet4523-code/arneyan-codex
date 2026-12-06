@@ -170,18 +170,24 @@ export function byLevel(spec, level, data = {}) {
   return Number.isFinite(v) ? v : 0;
 }
 
-/** Is this creature a Pact of the Chain servant whose Warlock has Pack Hunter (7th)? */
 /** Battle Caster's Broader Study (9th): after a spell of 1st level or higher, Arcane Cascade goes on the Spellblade. */
 async function battleCasterCascade(actor) {
   const lvl = Number(actor.items.find(i => i.type === "class" && /^spellblade/i.test(i.name))?.system?.levels) || 0;
   if (lvl < 9 || !actor.items.some(i => i.name === "Broader Study")) return;
   const ac = actor.items.find(i => ["ability", "feat"].includes(i.type) && i.name === "Arcane Cascade");
   const idx = (ac?.system?.applies ?? []).findIndex(e => (e.name || ac.name) === "Arcane Cascade");
-  if (idx < 0) return;
+  if (idx < 0 || cascadeJustOn(actor)) return;
   const { applyItemEffect } = await import("./chat.mjs");
   await applyItemEffect(ac, idx, featureLevel(actor, ac), [actor]);
 }
 
+/** Arcane Cascade put on in the last few seconds (a Levelled Spellstrike casts and hits at once: once, not twice). */
+export function cascadeJustOn(actor) {
+  const now = Date.now();
+  return [...(actor?.effects ?? [])].some(e => e.name === "Arcane Cascade" && now - (Number(e._stats?.createdTime) || 0) < 15000);
+}
+
+/** Is this creature a Pact of the Chain servant whose Warlock has Pack Hunter (7th)? */
 export function packHunter(actor) {
   const info = actor?.flags?.[SYS]?.summoned;
   if (!info?.casterUuid) return false;
@@ -2090,7 +2096,7 @@ export class ArneyanItem extends Item {
     // A kit feature that strengthens this option names its own version "<effect> (<feature>)" (a Hedge Knight's
     // "Inspired (Steadfast Courage)"): offered beside it, to apply in its place.
     const more = only?.size && this.actor ? [...this.actor.items].filter(i => i !== this).flatMap(i => (i.system?.applies ?? []).map((e, k) => ({ i, e, k })))
-      .filter(({ e }) => e.target !== "self" && / \(.+\)$/.test(e.name ?? "") && only.has(String(e.name).replace(/ \(.+\)$/, "")))
+      .filter(({ e }) => e.target !== "self" && / \([^()]+\)$/.test(e.name ?? "") && only.has(String(e.name).replace(/ \([^()]+\)$/, "")))
       .map(({ i, e, k }) => `<button type="button" class="arn-apply-effect" data-item-uuid="${i.uuid}" data-index="${k}" data-cl="${featureLevel(this.actor, i)}"><i class="fa-solid fa-wand-sparkles"></i> Apply ${esc(e.name)} to targets (in its place)</button>`).join("") : "";
     return own + more;
   }

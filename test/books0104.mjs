@@ -72,7 +72,7 @@ assert.ok(classOnly.every(d => d.system.school && d.system.components), classOnl
 const hedge = one("kits", "Path: Hedge Knight (Knight)").system.features.find(f => f.name === "Steadfast Courage");
 assert.deepEqual([hedge.level, hedge.replaces, hedge.uses.max], [1, "", 0], "books v0.10.56: the Path's 1st-level feature");
 assert.equal(hedge.applies[0].rounds, "encounter");
-assert.deepEqual(hedge.applies[0].rules.map(r => `${r.key} ${r.value}`), ["adv.save.fort 1", "adv.save.will 1:0, 9:1"], "HB v0.10.98: Inspire adds Fortitude saves (and Will from 9th)");
+assert.deepEqual(hedge.applies[0].rules.map(r => `${r.key} ${r.value}`).slice(0, 2), ["adv.save.will 1", "adv.save.fort 1"], "HB v0.10.98: Inspire's own effect, and Fortitude saves too");
 assert.match(hedge.description, /Your Inspire also gives allies/, "the book's own text");
 const wall = one("kits", "Path: Castellan (Knight)").system.features.find(f => f.name === "Wall-Forged Dread");
 assert.deepEqual([wall.level, wall.replaces, wall.save], [5, "", ""]);

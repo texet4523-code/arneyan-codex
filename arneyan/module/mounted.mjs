@@ -18,6 +18,7 @@
 import { freeSpots } from "./summons.mjs";
 
 const SYS = "arneyan";
+const SOCKET = `system.${SYS}`;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const SIZES = ["tiny", "small", "medium", "large", "huge", "gargantuan"];
 const sizeIdx = a => Math.max(0, SIZES.indexOf(String(a?.system?.details?.size ?? "medium").toLowerCase()));
@@ -126,10 +127,11 @@ export async function dismount(riderDoc, { fell = false } = {}) {
     const taken = scene.tokens.filter(t => !t.hidden && t.id !== riderDoc.id).map(t => ({ x: Math.round(t.x / grid), y: Math.round(t.y / grid), w: Math.max(1, Math.round(t.width)), h: Math.max(1, Math.round(t.height)) }));
     const [spot] = freeSpots(Math.round(mountDoc.x / grid), Math.round(mountDoc.y / grid), Math.max(1, Math.round(mountDoc.width)), Math.max(1, Math.round(mountDoc.height)), Math.max(1, Math.round(riderDoc.width)), Math.max(1, Math.round(riderDoc.height)), taken, 1);
     if (spot) Object.assign(upd, { x: spot.x * grid, y: spot.y * grid });
-    await mountDoc.update({ [`flags.${SYS}.-=riddenBy`]: null }, { arneyanRide: true }).catch(() => null);
-    if (mountDoc.actor) await setEffect(mountDoc.actor, EFFECT.mount, [], "");
+    // The mount's side: done here when this user may, else by the GM (a GM's horse under a player's character).
+    if (mountDoc.isOwner) await clearMount(mountDoc).catch(err => console.warn("Arneyan | dismount", err));
   }
   await riderDoc.update(upd, { arneyanRide: true });
+  if (mountDoc && !mountDoc.isOwner && game.users.activeGM) game.socket.emit(SOCKET, { action: "world.clearMount", sceneId: scene.id, tokenId: mountDoc.id });
   if (rider) { await setEffect(rider, EFFECT.rider, [], ""); await lances(rider, false); }
   const dc = 12;
   return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: rider }), content: fell
@@ -137,6 +139,12 @@ export async function dismount(riderDoc, { fell = false } = {}) {
       <button type="button" class="arn-save-btn" data-save="ref" data-dc="${dc}" data-source="Falling off"><i class="fa-solid fa-shield-halved"></i> Reflex save DC ${dc}</button>
       <button type="button" class="arn-inline arn-inline-condition" data-condition="prone"><i class="fa-solid fa-circle-exclamation"></i> Failed: Prone (select the rider)</button></div>`
     : `<div class="arn-card"><p><i class="fa-solid fa-horse"></i> ${esc(rider?.name)} dismounts (half your movement).</p></div>` });
+}
+
+/** The mount's flag and "Ridden" effect come off. */
+async function clearMount(mountDoc) {
+  await mountDoc.update({ [`flags.${SYS}.-=riddenBy`]: null }, { arneyanRide: true });
+  if (mountDoc.actor) await setEffect(mountDoc.actor, EFFECT.mount, [], "");
 }
 
 /** The tool's job: dismount the selected rider, or mount the selected token on the targeted one. */
@@ -189,24 +197,44 @@ export function registerMounted() {
       if (rider) dismount(rider, { fell: true }).catch(err => console.warn("Arneyan | fall", err));
     }
   };
+  // A rider's AC or saves change (its own data, armour, a Shield spell): Mounted Champion's numbers on the mount follow.
+  const refresh = actor => {
+    if (!isActiveGM() || actor?.type !== "character" || !feature(actor, "Mounted Champion")) return;
+    for (const scene of game.scenes ?? []) for (const t of scene.tokens) {
+      if (t.actor !== actor || !t.flags?.[SYS]?.riding) continue;
+      const m = scene.tokens.get(t.flags[SYS].riding)?.actor;
+      if (!m) continue;
+      const want = mountRules(actor, championGap(actor, m));
+      const have = m.effects?.find(e => e.flags?.[SYS]?.mounted === EFFECT.mount)?.flags?.[SYS]?.rules ?? [];
+      if (JSON.stringify(want) !== JSON.stringify(have)) setEffect(m, EFFECT.mount, want, "icons/svg/aura.svg").catch(() => null);
+    }
+  };
   Hooks.on("updateActor", (actor, changes) => {
     if (!isActiveGM()) return;
     const hp = foundry.utils.getProperty(changes, "system.attributes.hp.value");
     if (hp !== undefined && Number(hp) <= 0) fall(actor);
-    // A rider's AC or saves change: Mounted Champion's numbers on the mount follow.
-    if (actor.type === "character" && feature(actor, "Mounted Champion")) {
-      for (const scene of game.scenes ?? []) for (const t of scene.tokens) {
-        if (t.actor !== actor || !t.flags?.[SYS]?.riding) continue;
-        const m = scene.tokens.get(t.flags[SYS].riding)?.actor;
-        const want = mountRules(actor, championGap(actor, m));
-        const have = m?.effects?.find(e => e.flags?.[SYS]?.mounted === EFFECT.mount)?.flags?.[SYS]?.rules ?? [];
-        if (m && JSON.stringify(want) !== JSON.stringify(have)) setEffect(m, EFFECT.mount, want, "icons/svg/aura.svg").catch(() => null);
-      }
-    }
+    refresh(actor);
   });
+  for (const hook of ["createItem", "updateItem", "deleteItem"]) Hooks.on(hook, item => refresh(item?.parent));
+  for (const hook of ["updateActiveEffect", "deleteActiveEffect"]) Hooks.on(hook, effect => { if (!effect.flags?.[SYS]?.mounted) refresh(effect?.parent); });
+  // The mount falls Prone or is knocked out ("killed or knocked out": a subdual knockout too): the rider falls.
   Hooks.on("createActiveEffect", effect => {
-    if (!isActiveGM() || !effect.statuses?.has?.("prone")) return;
+    if (!isActiveGM()) return;
     const actor = effect.parent;
-    if (actor instanceof Actor) fall(actor);
+    if (!(actor instanceof Actor)) return;
+    if (effect.statuses?.has?.("prone") || effect.statuses?.has?.("unconscious")) fall(actor);
+    if (!effect.flags?.[SYS]?.mounted) refresh(actor);
   });
+  // The GM's side of a dismount a player can't do (the mount isn't theirs).
+  Hooks.once("ready", () => game.socket.on(SOCKET, async (msg, senderId) => {
+    if (!isActiveGM() || msg?.action !== "world.clearMount") return;
+    const scene = game.scenes.get(String(msg.sceneId ?? ""));
+    const doc = scene?.tokens?.get(String(msg.tokenId ?? ""));
+    const by = doc?.flags?.[SYS]?.riddenBy;
+    const rider = by ? scene.tokens.get(by) : null;
+    const sender = game.users.get(senderId);
+    // Only for the rider's owner, and only once the rider is off (its own flag already gone).
+    if (!doc || !sender || (rider && (!rider.actor?.testUserPermission?.(sender, "OWNER") || rider.flags?.[SYS]?.riding === doc.id))) return;
+    await clearMount(doc).catch(err => console.warn("Arneyan | dismount", err));
+  }));
 }

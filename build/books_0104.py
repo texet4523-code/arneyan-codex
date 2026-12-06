@@ -117,9 +117,11 @@ KITS = {
     "Path: Hedge Knight (Knight)": {
         "name": "Steadfast Courage", "level": 1, "replaces": "", "description": None,
         "uses": {"value": 0, "max": 0, "per": ""}, "save": "",
+        # Inspire's own effect and more ("your Inspire also gives..."): applied in place of the Command's "Inspired".
         "applies": [{"name": "Inspired (Steadfast Courage)", "target": "target", "rounds": "encounter", "statuses": [],
-                     "rules": [{"key": "adv.save.fort", "value": "1", "when": "", "label": ""},
-                               {"key": "adv.save.will", "value": "1:0, 9:1", "when": "", "label": ""}]}],
+                     "rules": [{"key": "adv.save.will", "value": "1", "when": "", "label": ""},
+                               {"key": "adv.save.fort", "value": "1", "when": "", "label": ""},
+                               {"key": "note.damage", "value": "Inspired: one hit of your choice each round on the Knight's Challenged foe deals an extra weapon damage die.", "when": "", "label": ""}]}],
         "kit_text": None,
     },
     "Path: Castellan (Knight)": {

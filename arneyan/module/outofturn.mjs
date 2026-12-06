@@ -241,7 +241,8 @@ async function askOnAttack(message, before) {
       if (options.length) { await post(target, `${attacker?.name ?? "An attack"} ${hit ? "hit" : "missed"} you${t.ac ? ` (${total} against AC ${t.ac})` : ""}.`, options); posted++; }
     }
     // Its allies nearby.
-    for (const pc of pcs(scene).filter(p => p.id !== tt.id && sameSide(p, tt))) {
+    // (A mount counts for its rider whatever its token's disposition: Mounted Combatant.)
+    for (const pc of pcs(scene).filter(p => p.id !== tt.id && (sameSide(p, tt) || tt.flags?.[SYS]?.riddenBy === p.id))) {
       const feet = feetBetween(pc, tt);
       const options = ons.flatMap(on => optionsFor(pc.actor, { ...base, on, self: false, feet }, TESTS));
       if (options.length) { await post(pc.actor, `${attacker?.name ?? "An attack"} ${hit ? "hit" : "missed"} ${target.name} (${feet}ft from you).`, options); posted++; }

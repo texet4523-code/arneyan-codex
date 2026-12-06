@@ -45,14 +45,20 @@
       "statuses": [],
       "rules": [
        {
+        "key": "adv.save.will",
+        "value": "1",
+        "when": "",
+        "label": ""
+       },
+       {
         "key": "adv.save.fort",
         "value": "1",
         "when": "",
         "label": ""
        },
        {
-        "key": "adv.save.will",
-        "value": "1:0, 9:1",
+        "key": "note.damage",
+        "value": "Inspired: one hit of your choice each round on the Knight's Challenged foe deals an extra weapon damage die.",
         "when": "",
         "label": ""
        }

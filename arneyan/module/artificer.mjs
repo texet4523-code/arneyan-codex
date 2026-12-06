@@ -43,16 +43,16 @@ const intMod = actor => Number(actor?.system?.abilities?.int?.mod) || 0;
 export const INFUSIONS = {
   Flametongue: { on: "weapon", damage: { formula: "1d6", type: "fire" }, text: "+1d6 fire on a hit; ignites flammables." },
   Frostbrand: { on: "weapon", damage: { formula: "1d6", type: "cold" }, text: "+1d6 cold on a hit; once a round the target's speed is halved for 1 round.",
-    rules: [{ key: "note.damage", value: "Frostbrand: once a round, the target's speed is halved for 1 round." }] },
+    rules: [{ key: "note.damage", value: "Frostbrand: once a round, the target's speed is halved for 1 round.", scoped: true }] },
   Shockgrip: { on: "weapon", damage: { formula: "1d6", type: "lightning" }, text: "+1d6 lightning on a hit." },
   "Guardian Plating": { on: "armour", ac: 2, text: "+2 AC." },
   Featherweight: { on: "any", text: "Half the slots (round up); worn armour's Strength requirement waived." },
-  "Returning Throw": { on: "weapon", text: "A thrown weapon flies back to your hand after the attack.", rules: [{ key: "note.attack", value: "Returning Throw: it flies back to your hand." }] },
+  "Returning Throw": { on: "thrown", text: "A thrown weapon flies back to your hand after the attack.", rules: [{ key: "note.attack", value: "Returning Throw: it flies back to your hand.", scoped: true }] },
   "Ward-Etched": { on: "shield", save: 1, text: "+1 to all saving throws." },
   "Glowing Ward": { on: "any", text: "Light in a 30ft radius; Advantage on saves vs fear.", rules: [{ key: "adv.save", value: "1", when: "vs fear" }] },
-  "Silent Step": { on: "armour", text: "Advantage on checks to move silently.", rules: [{ key: "adv.skill", value: "1", when: "Stealth, to move silently" }] },
+  "Silent Step": { on: "armourOrBoots", text: "Advantage on checks to move silently.", rules: [{ key: "adv.skill", value: "1", when: "Stealth, to move silently" }] },
   "Bloodhound's Edge": { on: "weapon", text: "Advantage on checks to track a creature it damaged in the last 24 hours.", rules: [{ key: "adv.check", value: "1", when: "to track a creature this weapon damaged in the last 24 hours" }] },
-  "Reach Extended": { on: "weapon", text: "+5ft reach.", rules: [{ key: "reach", value: "5", scoped: true }] },
+  "Reach Extended": { on: "melee", text: "+5ft reach.", rules: [{ key: "reach", value: "5", scoped: true }] },
   "Truth-Etched": { on: "tool", text: "Advantage on checks to detect forgeries, lies or magical disguises while in use.", rules: [{ key: "adv.check", value: "1", when: "to detect forgeries, lies or magical disguises with this tool" }] },
   Deadweight: { on: "weapon", text: "Advantage on attacks against a Restrained, Prone or immobilised target.", rules: [{ key: "adv.attack", value: "1", when: "against a Restrained, Prone or otherwise immobilised target", scoped: true }] }
 };
@@ -171,7 +171,8 @@ export function infusionChanges(item, name, def, kind = "infusion", entryId = ""
   const tag = label(name, kind);
   const magic = Number(sys.magic) || 0;
   const rules = [];
-  for (const r of def.rules ?? []) rules.push({ key: r.key, value: String(r.value), when: r.when ?? "", label: tag, weapon: r.scoped && item.type === "weapon" ? `item:${item.id}` : "" });
+  // Scoped to the weapon itself; one with a "when" stays a reminder on that weapon's cards (":remind").
+  for (const r of def.rules ?? []) rules.push({ key: r.key, value: String(r.value), when: r.when ?? "", label: tag, weapon: r.scoped && item.type === "weapon" ? `item:${item.id}${r.when ? ":remind" : ""}` : "" });
   // AC and save bonuses don't add to the item's own +N: the higher counts.
   if (def.ac) { const v = Math.max(0, def.ac - magic); if (v) rules.push({ key: "ac", value: String(v), when: "", label: tag, weapon: "" }); }
   if (def.save) { const v = Math.max(0, def.save - magic); if (v) rules.push({ key: "save", value: String(v), when: "", label: tag, weapon: "" }); }
@@ -184,7 +185,7 @@ export function infusionChanges(item, name, def, kind = "infusion", entryId = ""
     record.bonus = b;
   }
   // "An infused weapon counts as magic while the infusion lasts."
-  if (item.type === "weapon" && kind === "infusion" && !/(?<!non-)\bmagic(al)?\b/i.test(sys.traits ?? "") && !(magic > 0)) {
+  if (item.type === "weapon" && kind === "infusion" && !/(?<!non-)\bmagic(al)?\b/i.test(sys.traits ?? "") && !(magic > 0) && !(item.flags?.[SYS]?.infusions ?? []).some(r => r.magical)) {
     upd["system.traits"] = [String(sys.traits ?? "").trim(), "magical"].filter(Boolean).join(", ");
     record.magical = true;
   }
@@ -195,18 +196,22 @@ export function infusionChanges(item, name, def, kind = "infusion", entryId = ""
 /** Take an entry's infusion or mod off its item again (only what it added). Pure: the update, or null. */
 export function infusionRemoval(item, entryId) {
   const list = item?.flags?.[SYS]?.infusions ?? [];
-  const rec = list.find(r => r.entryId === entryId);
-  if (!rec) return null;
+  // One entry may hold two properties (Layered Infusion): every record it made comes off.
+  const recs = list.filter(r => r.entryId === entryId);
+  if (!recs.length) return null;
   const sys = item.system ?? {};
-  const tag = label(rec.name, rec.kind);
-  const upd = { [`flags.${SYS}.infusions`]: list.filter(r => r !== rec) };
-  if (rec.rules) upd["system.rules"] = (sys.rules ?? []).filter(r => r.label !== tag);
-  if (rec.bonus) {
-    const i = (sys.bonusDamage ?? []).findIndex(b => b.formula === rec.bonus.formula && b.type === rec.bonus.type && !b.when && !b.mode);
-    if (i >= 0) upd["system.bonusDamage"] = (sys.bonusDamage ?? []).filter((_, k) => k !== i);
+  const left = list.filter(r => !recs.includes(r));
+  const tags = new Set(recs.filter(r => r.rules).map(r => label(r.name, r.kind)));
+  const upd = { [`flags.${SYS}.infusions`]: left };
+  if (tags.size) upd["system.rules"] = (sys.rules ?? []).filter(r => !tags.has(r.label));
+  let bonus = [...(sys.bonusDamage ?? [])];
+  for (const rec of recs.filter(r => r.bonus)) {
+    const i = bonus.findIndex(b => b.formula === rec.bonus.formula && b.type === rec.bonus.type && !b.when && !b.mode);
+    if (i >= 0) bonus = bonus.filter((_, k) => k !== i);
   }
-  // "magical" comes off only if no other infusion on it still needs it.
-  if (rec.magical && !list.some(r => r !== rec && r.magical)) upd["system.traits"] = String(sys.traits ?? "").split(",").map(t => t.trim()).filter(t => t && t.toLowerCase() !== "magical").join(", ");
+  if (bonus.length !== (sys.bonusDamage ?? []).length) upd["system.bonusDamage"] = bonus;
+  // "magical" comes off only once no infusion is left on it (and only if an infusion put it there).
+  if (list.some(r => r.magical) && !left.some(r => r.kind === "infusion")) upd["system.traits"] = String(sys.traits ?? "").split(",").map(t => t.trim()).filter(t => t && t.toLowerCase() !== "magical").join(", ");
   return upd;
 }
 
@@ -215,6 +220,9 @@ function fits(item, on) {
   const shield = item.type === "armour" && item.system?.category === "shield";
   switch (on) {
     case "weapon": return item.type === "weapon";
+    case "melee": return item.type === "weapon" && !item.system?.ranged;
+    case "thrown": return item.type === "weapon" && /\bthrown\b/i.test(item.system?.traits ?? "");
+    case "armourOrBoots": return (item.type === "armour" && !shield) || item.type === "equipment";
     case "armour": return item.type === "armour" && !shield;
     case "shield": return shield;
     case "tool": return item.type === "equipment" || item.type === "tool";
@@ -250,10 +258,11 @@ export async function makeWork(actor) {
     ${kit === "Gadgeteer" && has("Reusable Chassis") && !reusableNow ? `<label class="arn-field"><input type="checkbox" name="reusable"> Reusable Chassis: this gadget stays built (1 point a use)</label>` : ""}
     ${kit === "Alchemist" && has("Combat Alchemy") ? `<label class="arn-field"><input type="checkbox" name="combat"> Combat Alchemy: brew it as your action and use it at once (double cost)</label>` : ""}
     ${ma ? `<label class="arn-field"><input type="checkbox" name="free" ${usesLeft(ma) ? "" : "disabled"}> Master Artisan: no Ingenuity Points (once an encounter)</label>` : ""}
+    <label class="arn-field"><input type="checkbox" name="gift"> No cost: First Creation, or one the GM gives you</label>
     <p class="arn-tiny arn-muted">Ingenuity Points: ${usesLeft(feature(actor, "Ingenuity Points"))}.${kit === "Alchemist" ? ` A damaging formula costs 2${has("Efficient Brewing") ? " (Efficient Brewing: 1 less, minimum 1)" : ""}.` : ""}</p>
   </div>`;
   const pick = await foundry.applications.api.DialogV2.wait({ window: { title: `${actor.name}: ${mk.verb}`, icon: "fa-solid fa-screwdriver-wrench" }, classes: ["arneyan"], position: { width: 460 }, content,
-    buttons: [{ action: "ok", label: "Make", default: true, callback: (ev, btn) => { const f = btn.form.elements; return { name: f.name.value, item: f.item?.value ?? "", second: f.second?.value ?? "", reflexive: !!f.reflexive?.checked, rapid: !!f.rapid?.checked, reusable: !!f.reusable?.checked, combat: !!f.combat?.checked, free: !!f.free?.checked }; } },
+    buttons: [{ action: "ok", label: "Make", default: true, callback: (ev, btn) => { const f = btn.form.elements; return { name: f.name.value, item: f.item?.value ?? "", second: f.second?.value ?? "", reflexive: !!f.reflexive?.checked, rapid: !!f.rapid?.checked, reusable: !!f.reusable?.checked, combat: !!f.combat?.checked, free: !!f.free?.checked, gift: !!f.gift?.checked }; } },
       { action: "cancel", label: "Cancel" }], rejectClose: false }).catch(() => null);
   if (!pick || typeof pick !== "object" || !pick.name) return null;
   const def = mk.list[pick.name] ?? null, def2 = pick.second ? (mk.list[pick.second] ?? null) : null;
@@ -261,26 +270,27 @@ export async function makeWork(actor) {
   if (def?.damage && def2?.damage) return ui.notifications.warn("Layered Infusion: only one of the two properties may add damage.");
   const item = pick.item ? actor.items.get(pick.item) : null;
   if ((kit === "Infuser" || kit === "Armourer") && !item) return ui.notifications.warn("Pick the item it goes on.");
-  for (const [n, d] of [[pick.name, def], [pick.second, def2]]) if (n && d && item && d.on && !fits(item, d.on)) return ui.notifications.warn(`${n} goes on ${d.on === "any" ? "an item" : `a ${d.on}`}, not ${item.name}.`);
+  for (const [n, d] of [[pick.name, def], [pick.second, def2]]) if (n && d && item && d.on && !fits(item, d.on)) return ui.notifications.warn(`${n} goes on ${({ any: "an item", melee: "a melee weapon", thrown: "a thrown weapon", armourOrBoots: "armour or boots" })[d.on] ?? `a ${d.on}`}, not ${item.name}.`);
   // The Armourer's suit carries one mod (two from 3rd).
   if (kit === "Armourer") {
     const on = (actor.getFlag(SYS, "workshop") ?? []).filter(e => e.kind === "mod").length;
     if (on >= (lvl >= 3 ? 2 : 1)) return ui.notifications.warn(`The suit carries ${lvl >= 3 ? "two mods" : "one mod"} at once: cross one off the Workshop list first.`);
   }
-  const cost = makeCost(kit, { damaging: !!def?.damaging, layered: !!def2, reflexive: pick.reflexive, rapid: pick.rapid, efficient: has("Efficient Brewing"), combat: pick.combat, free: pick.free });
-  if (!(await pay(actor, cost, { free: pick.free }))) return null;
+  const cost = pick.gift ? 0 : makeCost(kit, { damaging: !!def?.damaging, layered: !!def2, reflexive: pick.reflexive, rapid: pick.rapid, efficient: has("Efficient Brewing"), combat: pick.combat, free: pick.free });
+  if (!pick.gift && !(await pay(actor, cost, { free: pick.free }))) return null;
   if (pick.rapid && rapid) await rapid._spendUses(1);
-  const made = [];
-  for (const n of [pick.name, pick.second].filter(Boolean)) {
-    const lim = workshopLimit(kit, lvl, intMod(actor));
-    await addWork(actor, { name: n, on: item?.name ?? "", itemId: item?.id ?? "", kind: mk.kind, reusable: pick.reusable && n === pick.name, lasts: kit === "Infuser" && has("Sustained Working") ? "rest" : lim?.lasts });
-    const entry = (actor.getFlag(SYS, "workshop") ?? []).at(-1);
+  // One entry, one item (a Layered Infusion's two properties share it).
+  const made = [pick.name, pick.second].filter(Boolean);
+  const lim = workshopLimit(kit, lvl, intMod(actor));
+  await addWork(actor, { name: made.join(" and "), on: item?.name ?? "", itemId: item?.id ?? "", kind: mk.kind, reusable: pick.reusable, lasts: kit === "Infuser" && has("Sustained Working") ? "rest" : lim?.lasts, parts: made });
+  const entry = (actor.getFlag(SYS, "workshop") ?? []).at(-1);
+  for (const n of made) {
     const d = mk.list[n];
-    if (item && d && entry) await item.update(infusionChanges(item, n, d, mk.kind, entry.id));
-    made.push(n);
+    const fresh = item ? actor.items.get(item.id) : null;
+    if (fresh && d && entry) await fresh.update(infusionChanges(fresh, n, d, mk.kind, entry.id));
   }
   await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-screwdriver-wrench"></i> <span>${esc(mk.verb)}</span></header>
-    <p>${esc(actor.name)} makes ${esc(made.join(" and "))}${item ? ` on ${esc(item.name)}` : ""}: ${pick.free ? "Master Artisan, no Ingenuity Points" : `${cost} Ingenuity Point${cost === 1 ? "" : "s"}`}.</p>
+    <p>${esc(actor.name)} makes ${esc(made.join(" and "))}${item ? ` on ${esc(item.name)}` : ""}: ${pick.gift ? "no cost" : pick.free ? "Master Artisan, no Ingenuity Points" : `${cost} Ingenuity Point${cost === 1 ? "" : "s"}`}.</p>
     ${made.map(n => mk.list[n] ? `<p class="arn-tiny">${esc(n)}: ${esc(mk.list[n].text)}</p>` : "").join("")}</div>` });
   // Combat Alchemy: used at once.
   if (pick.combat) {
@@ -363,12 +373,16 @@ export async function constructBoost(actor) {
  */
 function integratedArms(message, html) {
   const f = message.flags?.[SYS];
+  // On the Spark Caster's own card, not its damage card; once per card.
+  if (!f || f.kind === "damage" || f.integrated) return;
   let item = null;
   try { item = f?.itemUuid ? fromUuidSync(f.itemUuid) : null; } catch { item = null; }
   const actor = item?.actor;
   if (item?.name !== "Spark Caster" || !actor?.isOwner || !feature(actor, "Integrated Arms")) return;
   if (html.querySelector?.(".arn-integrated")) return;
-  const dice = String(item.system?.damage ?? "").match(/\d*d\d+/)?.[0];
+  // The dice at this level (1d8 at 7th, 2d6 at 9th...), without the Intelligence modifier.
+  const label = typeof item.damageFormulaLabel === "function" ? item.damageFormulaLabel() : String(item.system?.damage ?? "");
+  const dice = (label.match(/\d+d\d+/g) ?? []).join(" + ");
   if (!dice) return;
   const row = document.createElement("div");
   row.className = "arn-integrated";
@@ -376,16 +390,18 @@ function integratedArms(message, html) {
   (html.querySelector(".arn-card") ?? html).append(row);
   row.querySelector("button").addEventListener("click", async ev => {
     ev.preventDefault();
-    const stamp = combatFor(actor)?.started ? `${combatFor(actor).id}.${combatFor(actor).round}` : "";
-    if (stamp && actor.getFlag(SYS, "integratedRound") === stamp) return ui.notifications.warn("Integrated Arms: once each time you fire.");
+    if (message.getFlag?.(SYS, "integrated")) return ui.notifications.warn("Integrated Arms: once each time you fire.");
     if (!(await pay(actor, 1))) return;
-    if (stamp) await actor.setFlag(SYS, "integratedRound", stamp);
+    await message.setFlag(SYS, "integrated", true).catch(() => null);
     const dc = actor.system?.classDC ?? "";
     const type = item.system?.damageType || "lightning";
     await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-hand-fist"></i> <span>Integrated Arms: the second gauntlet</span></header>
       <p>The same model, at the same or another target in range. A separate save; no Intelligence modifier.</p>
-      <button type="button" class="arn-save-btn" data-save="${esc(item.system?.save || "ref")}" data-dc="${dc}" data-source="Spark Caster"><i class="fa-solid fa-shield-halved"></i> Save DC ${dc}</button>
-      <button type="button" class="arn-inline arn-inline-damage" data-formula="${esc(dice)}" data-type="${esc(type)}"><i class="fa-solid fa-burst"></i> ${esc(dice)} ${esc(type)} (half on a success)</button></div>` });
+      <button type="button" class="arn-save-btn" data-save="${esc(item.system?.save || "ref")}" data-dc="${dc}" data-source="Spark Caster"><i class="fa-solid fa-shield-halved"></i> Reflex save DC ${dc}</button>
+      <button type="button" class="arn-inline arn-inline-damage" data-formula="${esc(dice)}" data-type="${esc(type)}"><i class="fa-solid fa-burst"></i> ${esc(dice)} ${esc(type)} (half on a success)</button>
+      <p class="arn-tiny">Bulwark model (a creature within 5ft): a Fortitude save and thunder damage instead.</p>
+      <button type="button" class="arn-save-btn" data-save="fort" data-dc="${dc}" data-source="Spark Caster (Bulwark)"><i class="fa-solid fa-shield-halved"></i> Bulwark: Fortitude save DC ${dc}</button>
+      <button type="button" class="arn-inline arn-inline-damage" data-formula="${esc(dice)}" data-type="thunder"><i class="fa-solid fa-burst"></i> Bulwark: ${esc(dice)} thunder (half on a success)</button></div>` });
   });
 }
 
@@ -394,8 +410,13 @@ function integratedArms(message, html) {
 /* -------------------------------------------- */
 
 /** Infusions whose hours have run out come off (the active GM's client, as the clock moves). */
+let expiring = false;
 async function expireWork() {
-  if (!game.users?.activeGM?.isSelf) return;
+  if (!game.users?.activeGM?.isSelf || expiring) return;
+  expiring = true;
+  try { await expireNow(); } finally { expiring = false; }
+}
+async function expireNow() {
   const now = game.time.worldTime;
   for (const a of game.actors.filter(x => x.type === "character")) {
     for (const e of a.getFlag(SYS, "workshop") ?? []) if (e.until !== null && e.until !== undefined && now >= e.until) await endWork(a, e.id);
