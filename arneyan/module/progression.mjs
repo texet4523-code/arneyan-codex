@@ -1162,6 +1162,34 @@ export async function pickAncestry(actor, { step = "", entries = null, skip = fa
   return anc;
 }
 
+
+/**
+ * What an ancestry trait (or choice) brings to its feature beyond its text and rules (build_ancestry_choices.py POWERS):
+ * uses (with what 1 Luck buys), buttons, its save and damage, and effects it puts on. "@choice" as a damage type is the
+ * type the character's choice gives (a Dragonborn's draconic type, a Tiefling's bloodline). Pure, for tests.
+ */
+export function traitExtras(t, choice = null) {
+  const out = {};
+  const type = v => (v === "@choice" ? (choice?.damageType ?? "") : v);
+  if (t.uses) out.uses = { value: Number(t.uses.max) || 0, max: Number(t.uses.max) || 0, per: t.uses.per ?? "", formula: t.uses.formula ?? "", luck: Number(t.uses.luck) || 0 };
+  if (t.activities?.length) out.activities = t.activities.map(a => ({ ...a, ...(a.damageType ? { damageType: type(a.damageType) } : {}) }));
+  if (t.applies?.length) out.applies = foundry.utils.deepClone(t.applies);
+  if (t.save) out.save = t.save;
+  if (t.damage) out.damage = t.damage;
+  if (t.damageType) out.damageType = type(t.damageType);
+  return out;
+}
+
+/** A trait's natural attack as a weapon (an unarmed strike: subdual unless a feature says otherwise, Codex). */
+export function naturalWeapon(w, anc) {
+  return {
+    name: w.name, type: "weapon", img: "systems/arneyan/assets/icons/action-fist.svg",
+    system: { damage: w.damage, damageType: w.damageType || "bludgeoning", ability: "str", ranged: false, traits: "Subdual", equipped: true, slots: 0,
+      description: `<p>${esc(w.name)} unarmed strike (${esc(anc.name)}): ${esc(w.damage)} + Strength modifier. Like any unarmed strike it deals subdual damage unless a feature says otherwise (Codex).</p>` },
+    flags: { [FLAG]: { grantedBy: anc.id, source: `${anc.id}.${w.name}` } }
+  };
+}
+
 /**
  * When an ancestry lands on a character: its subtype, bloodline, caste or lineage, a Human's two +1s, a Tiefling's
  * family, and its attribute changes (at creation, no score above 18). Its traits go on the sheet as ancestry
@@ -1263,10 +1291,12 @@ export async function ancestrySetup(actor, anc, { step = "", replacing = false }
     system: { description: `<p>${esc(text)}</p>`, kind: "ancestry", level: 1, className: label, rules, ...extra },
     flags: { [FLAG]: { grantedBy: anc.id, source: `${anc.id}.${name}` } }
   });
-  const create = (s.traitList ?? []).filter(t => !(res.family && t.name === "Family")).map(t => grant(t.name, t.text, t.rules ?? []));
+  const create = (s.traitList ?? []).filter(t => !(res.family && t.name === "Family")).map(t => grant(t.name, t.text, t.rules ?? [], traitExtras(t, o)));
+  // A trait's natural attack (a Lizardfolk's Bite, a Minotaur's Horns) as a weapon on the sheet.
+  for (const t of s.traitList ?? []) if (t.weapon) create.push(naturalWeapon(t.weapon, anc));
   // A choice that only counts while switched on (a Shifter's lineage while shifted) comes as a switch, with its uses.
   if (o) create.unshift(grant(`${s.choice.label}: ${o.name}`, o.text, (o.rules ?? []).map(r => ({ ...r, label: r.label || short })),
-    { ...(o.toggle ? { toggle: true, active: false } : {}), ...(o.uses ? { uses: { ...o.uses } } : {}),
+    { ...(o.toggle ? { toggle: true, active: false } : {}), ...traitExtras(o, o),
       // Its own pick (Beasthide's resisted type, books v0.10.38): asked when it arrives.
       ...(o.optionChoice ? { optionChoice: foundry.utils.deepClone(o.optionChoice) } : {}) }));
   if (res.family) create.unshift(grant(`Family: ${res.family}`, familyText(res.family), await familyVisionRules(res.family)));

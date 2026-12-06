@@ -46,7 +46,10 @@ export const PROMPTS = [
   { item: "Run Them Down", on: "leave", who: "self", need: "raging", text: "Move up to half your speed after it; if you end beside it, attack it once." },
   { item: "Hold Ground", on: "endNear", who: "self", text: "Move 5ft without provoking; its first attack before your next turn has Disadvantage if you're now next to an ally." },
   { item: "Hold the Line", on: "moveNear", who: "self", text: "It makes a Reflex save against your Class Save DC or its movement ends." },
-  { item: "Brace and Fire", on: "charge", who: "self", text: "If it charged you: one ranged attack against it before it reaches you (Dead Eye applies)." }
+  { item: "Brace and Fire", on: "charge", who: "self", text: "If it charged you: one ranged attack against it before it reaches you (Dead Eye applies)." },
+  // Ancestry traits (Character Creation).
+  { item: "Stonebraced", on: "hit", who: "self", need: "crit", text: "Stonebraced (once a day): treat this critical hit as a normal hit." },
+  { item: "Mountain Endurance", on: "hurt", who: "self", text: "Mountain Endurance (once a day, when hit): reduce the damage by 1d12 + your Constitution modifier (the button rolls it as healing)." }
 ];
 
 /* -------------------------------------------- */
@@ -89,8 +92,10 @@ export function optionsFor(actor, ev, tests = {}) {
     // A cost the item can't pay now (Glamour, Channel): left out.
     const cost = act ? Number(act.cost ?? 1) : 0;
     const count = item.usesCount;
-    if (cost > 0 && count && count.value < cost) continue;
-    if (!act && item.system?.uses?.max > 0 && count && count.value < 1) continue;
+    // Out of uses: still offered where 1 Luck buys another (an ancestry trait's second use).
+    const luck = item.luckUseLeft > 0;
+    if (cost > 0 && count && count.value < cost && !(cost === 1 && luck)) continue;
+    if (!act && item.system?.uses?.max > 0 && count && count.value < 1 && !luck) continue;
     out.push({ item, act, text: p.text, key: `${p.item}|${p.act ?? ""}` });
   }
   // One button per option (Misdirect for yourself and for an ally is one option).
@@ -152,7 +157,9 @@ export const TESTS = {
     const scene = sceneOf(actor), me = tokenIn(scene, actor), them = tokenIn(scene, ev.attacker);
     return !me || !them || feetBetween(me, them) <= reachFeet(actor);
   },
-  raging: actor => features(actor).some(i => i.system?.toggle && i.system.active && /^rage$/i.test(i.name))
+  raging: actor => features(actor).some(i => i.system?.toggle && i.system.active && /^rage$/i.test(i.name)),
+  // The hit was a critical (Stonebraced).
+  crit: (actor, ev) => !!ev.crit
 };
 
 /* -------------------------------------------- */
@@ -204,7 +211,7 @@ async function askOnAttack(message, before) {
     const was = done[key];
     if (was === (hit ? "hit" : "miss")) continue;
     done[key] = hit ? "hit" : "miss";
-    const base = { melee: !!f.melee, ranged: !f.melee, magical: !!f.magical, attacker, attackerFeet: from ? feetBetween(from, tt) : undefined };
+    const base = { melee: !!f.melee, ranged: !f.melee, magical: !!f.magical, crit: !!f.crit, attacker, attackerFeet: from ? feetBetween(from, tt) : undefined };
     // "attack" (hit or miss) only the first time.
     const ons = [hit ? "hit" : "miss", ...(was ? [] : ["attack"])];
     // The one attacked.

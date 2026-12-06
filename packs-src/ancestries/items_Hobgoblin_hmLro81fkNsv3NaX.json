@@ -33,7 +33,14 @@
    },
    {
     "name": "Fortune's Favour",
-    "text": "once per day, out of turn, you or an ally within 30ft rerolls a missed attack roll or failed save (1 Luck for a second use)."
+    "text": "once per day, out of turn, you or an ally within 30ft rerolls a missed attack roll or failed save (1 Luck for a second use).",
+    "uses": {
+     "max": 1,
+     "value": 1,
+     "per": "day",
+     "formula": "",
+     "luck": 1
+    }
    },
    {
     "name": "Weapon training",

@@ -457,11 +457,33 @@ function sceneControls(controls) {
   add("arnAskRoll", "Ask for a roll (party or selected tokens)", "fa-solid fa-dice-d20", () => askRollDialog(), 1);
   add("arnEnvironment", "Environmental hazards: breath, drowning, heat and cold, falls, diseases and venoms", "fa-solid fa-temperature-half", () => EnvironmentTimers.open(), 2);
   add("arnReaction", "Reaction Check (2d6 + the lead's Charisma)", "fa-solid fa-handshake", () => reactionCheckDialog(), 3);
+  add("arnSession", "New session: per-session uses come back (a Halfling's Lucky, the Lucky feat)", "fa-solid fa-calendar-plus", () => newSession(), 4);
+}
+
+/**
+ * A new session (Character Creation: a Halfling's Lucky, "up to 3 times per session"; the Lucky feat): every player
+ * character's per-session uses come back. Asked first; nothing else changes.
+ */
+export async function newSession({ confirm = true } = {}) {
+  if (!game.user?.isGM) return 0;
+  const actors = game.actors.filter(a => a.type === "character" && a.hasPlayerOwner);
+  const items = actors.flatMap(a => a.items.filter(i => i.system?.uses?.per === "session" && (Number(i.system.uses.max) || 0) > (Number(i.system.uses.value) || 0)).map(i => ({ a, i })));
+  if (confirm) {
+    const ok = await foundry.applications.api.DialogV2.confirm({ window: { title: "New session" }, classes: ["arneyan"],
+      content: `<p>Start a new session? ${items.length ? `${items.length} per-session use${items.length === 1 ? "" : "s"} come back (${[...new Set(items.map(x => x.i.name))].join(", ")}).` : "No per-session uses are spent."}</p>`, rejectClose: false }).catch(() => false);
+    if (!ok) return 0;
+  }
+  for (const a of new Set(items.map(x => x.a))) {
+    const ups = items.filter(x => x.a === a).map(({ i }) => ({ _id: i.id, "system.uses.value": i.system.uses.max }));
+    await a.updateEmbeddedDocuments("Item", ups);
+  }
+  await ChatMessage.create({ content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-calendar-plus"></i> <span>A new session</span></header><p>Per-session uses are back${items.length ? `: ${esc([...new Set(items.map(x => `${x.a.name}'s ${x.i.name}`))].join(", "))}` : ""}.</p></div>` });
+  return items.length;
 }
 
 export function registerGmTools() {
   Object.assign(game.arneyan, {
-    askRoll: askRollDialog, askForRoll, awardXp: awardXpDialog, reactionCheck: reactionCheckDialog,
+    askRoll: askRollDialog, askForRoll, awardXp: awardXpDialog, reactionCheck: reactionCheckDialog, newSession,
     treasure: { roll: postTreasure, forActor: treasureForActor, forFoes: treasureForFoes, parse: parseTreasureCode },
     environment: () => EnvironmentTimers.open()
   });

@@ -25,7 +25,14 @@
   "traitList": [
    {
     "name": "Relentless Endurance",
-    "text": "1/day, when damage of any kind would drop you to 0 HP or below, drop to 1 HP instead."
+    "text": "1/day, when damage of any kind would drop you to 0 HP or below, drop to 1 HP instead.",
+    "uses": {
+     "max": 1,
+     "value": 1,
+     "per": "day",
+     "formula": "",
+     "luck": 0
+    }
    },
    {
     "name": "Choose one additional skill at creation",
@@ -33,11 +40,29 @@
    },
    {
     "name": "Brutal Strikes",
-    "text": "on a critical hit, add one extra damage die of the weapon's type (passive, always on)."
+    "text": "on a critical hit, add one extra damage die of the weapon's type (passive, always on).",
+    "rules": [
+     {
+      "key": "crit.dice",
+      "value": "1",
+      "when": "",
+      "label": "Brutal Strikes"
+     }
+    ]
    },
    {
     "name": "Onslaught",
-    "text": "spend 1 Luck to make one additional weapon attack, as part of the same action, against a creature you've just damaged. It costs 1 Luck each time, with no daily limit."
+    "text": "spend 1 Luck to make one additional weapon attack, as part of the same action, against a creature you've just damaged. It costs 1 Luck each time, with no daily limit.",
+    "activities": [
+     {
+      "name": "Onslaught",
+      "kind": "attacks",
+      "count": "1",
+      "cost": 0,
+      "luck": 1,
+      "text": "Spend 1 Luck: one more weapon attack, as part of the same action, against a creature you've just damaged."
+     }
+    ]
    },
    {
     "name": "Weapon training",
@@ -54,12 +79,6 @@
     "key": "adv.skill",
     "value": "1",
     "when": "skill chosen at creation",
-    "label": ""
-   },
-   {
-    "key": "note.damage",
-    "value": "Brutal Strikes: on a critical hit add one extra weapon damage die.",
-    "when": "",
     "label": ""
    }
   ],

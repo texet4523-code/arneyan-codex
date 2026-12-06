@@ -41,7 +41,14 @@
    },
    {
     "name": "Clever Fallback",
-    "text": "Once per day, reroll any one failed Intelligence check (1 Luck for a second use)."
+    "text": "Once per day, reroll any one failed Intelligence check (1 Luck for a second use).",
+    "uses": {
+     "max": 1,
+     "value": 1,
+     "per": "day",
+     "formula": "",
+     "luck": 1
+    }
    },
    {
     "name": "Weapon training",

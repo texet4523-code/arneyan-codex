@@ -136,7 +136,9 @@ export function feetBetween(a, b) {
  */
 export function rangeOf(item) {
   const s = item?.system ?? {};
-  const reach = /\breach\b/i.test(s.traits ?? "") ? 10 : 5;
+  // A longer reach from the wielder (a Bugbear's +5ft on melee attacks: the `reach` rule).
+  const more = Number(item?.actor?.system?.mods?.sum?.("reach")) || 0;
+  const reach = (/\breach\b/i.test(s.traits ?? "") ? 10 : 5) + more;
   const txt = String(s.range ?? "");
   const two = txt.match(/(\d+)\s*[–-]\s*(\d+)/);
   if (two) return { reach: s.ranged ? 0 : reach, normal: Number(two[1]), long: Number(two[2]) };

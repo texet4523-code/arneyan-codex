@@ -31,9 +31,32 @@
     "uses": {
      "value": 1,
      "max": 1,
-     "per": "encounter"
+     "per": "encounter",
+     "formula": "1:1, 9:2"
     },
-    "save": ""
+    "save": "",
+    "applies": [
+     {
+      "name": "Hex Brand",
+      "target": "target",
+      "rounds": "encounter",
+      "statuses": [],
+      "rules": [
+       {
+        "key": "damage.against.mine",
+        "value": "+1d6 necrotic",
+        "when": "",
+        "label": ""
+       },
+       {
+        "key": "crit.against.mine",
+        "value": "19",
+        "when": "",
+        "label": ""
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Eldritch Strike",

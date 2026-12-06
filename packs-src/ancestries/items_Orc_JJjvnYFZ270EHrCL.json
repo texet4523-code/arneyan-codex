@@ -25,7 +25,14 @@
   "traitList": [
    {
     "name": "Relentless Endurance",
-    "text": "1/day, when damage of any kind would drop you to 0 HP or below, drop to 1 HP instead."
+    "text": "1/day, when damage of any kind would drop you to 0 HP or below, drop to 1 HP instead.",
+    "uses": {
+     "max": 1,
+     "value": 1,
+     "per": "day",
+     "formula": "",
+     "luck": 0
+    }
    },
    {
     "name": "When wielding a weapon two-handed",
@@ -57,16 +64,17 @@
     "label": ""
    },
    {
-    "key": "note.damage",
-    "value": "Orc: wielding two-handed, reroll 1s on the damage dice once.",
-    "when": "",
-    "label": ""
-   },
-   {
     "key": "note.attack",
     "value": "Orcish Charge: when you Charge and hit, the target is pushed 5ft.",
     "when": "",
     "label": ""
+   },
+   {
+    "key": "damage.reroll",
+    "value": "1",
+    "when": "wielding a weapon two-handed",
+    "label": "",
+    "weapon": "two-handed"
    }
   ],
   "toggle": false,

@@ -25,7 +25,14 @@
   "traitList": [
    {
     "name": "Lucky",
-    "text": "on a natural 1 (attack, ability check, or save), reroll and must take the new result, up to 3 times per session. A Halfling who takes the Lucky feat has 4 in all."
+    "text": "on a natural 1 (attack, ability check, or save), reroll and must take the new result, up to 3 times per session. A Halfling who takes the Lucky feat has 4 in all.",
+    "uses": {
+     "max": 3,
+     "value": 3,
+     "per": "session",
+     "formula": "",
+     "luck": 0
+    }
    },
    {
     "name": "Nimble",

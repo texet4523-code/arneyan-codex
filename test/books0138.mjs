@@ -120,7 +120,7 @@ assert.equal(bh.optionChoice.options.length, 3);
   const ancItem = { id: "anc1", type: "ancestry", name: "Shifter", _stats: { compendiumSource: "Compendium.arneyan.ancestries.Item.ADRfCMftshwrDIvp" }, flags: {} };
   const mk = (name, rules) => ({ id: `x${name}`, type: "ability", name: `${shifter.label}: ${shOpt(name).name}`, flags: { arneyan: { grantedBy: "anc1", source: `anc1.${name}` } },
     system: { toggle: true, active: false, rules, uses: { value: 1, max: 1, per: "day", formula: "max(1, ceil(@level/2))" }, className: "Shifter" } });
-  const beast = mk("Beasthide", [{ key: "resist", value: "non-magical 3", when: "", label: "" }, { key: "note.init", value: shOpt("Beasthide").rules[0].value, when: "", label: "" }]);
+  const beast = mk("Beasthide", [{ key: "resist", value: "non-magical 3", when: "", label: "" }, { key: "note.init", value: "Beasthide: temporary HP equal to your Constitution modifier each time you shift.", when: "", label: "" }]);
   const swift = mk("Swiftstride", [{ key: "speed", value: "15", when: "", label: "" }]);
   const items = [ancItem, beast, swift];
   const actor = { id: "a1", name: "Rook", type: "character", items: Object.assign(items, { get: id => items.find(i => i.id === id), contents: items }), system: { level: 3 } };

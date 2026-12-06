@@ -23,6 +23,8 @@ def applies(a):
         "rounds": str(a.get("rounds", "") if a.get("rounds") is not None else ""),
         "statuses": [str(s) for s in a.get("statuses", [])],
         "rules": [rule(r) for r in a.get("rules", [])],
+        # What ends it early ("attack, cast": Invisibility); left out when nothing does.
+        **({"endsOn": str(a["endsOn"])} if a.get("endsOn") else {}),
     }
 
 

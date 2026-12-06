@@ -719,6 +719,33 @@ export function registerClassDCEnricher() {
   });
 }
 
+/**
+ * The number behind "Ancestry Save DC, Strength" in a character's ancestry trait (Character Creation: 10 + half the
+ * character level, minimum 1, + the attribute's modifier). Null for a creature that isn't a character. Pure, for tests.
+ */
+export function ancestryDCNumber(actor, attribute = "") {
+  if (actor?.type !== "character") return null;
+  const key = ABILITY_BY_NAME[String(attribute ?? "").trim().toLowerCase()] ?? "con";
+  const dcs = actor.getRollData?.()?.ancDC;
+  return dcs?.[key] ?? null;
+}
+
+/** "Ancestry Save DC, Constitution" in a character's trait text shows its number: "Ancestry Save DC (13), Constitution". */
+export function registerAncestryDCEnricher() {
+  CONFIG.TextEditor.enrichers.push({
+    pattern: /Ancestry Save DC(?! ?\(\d)(,\s*(Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma))?/g,
+    enricher: async (match, options) => {
+      const n = ancestryDCNumber(ownerOf(options?.relativeTo), match[2] ?? "");
+      if (n === null || n === undefined) return null;
+      const span = document.createElement("span");
+      span.className = "arn-class-dc";
+      span.dataset.tooltip = "Your Ancestry Save DC: 10 + half your level + the attribute's modifier";
+      span.append(`Ancestry Save DC (${n})${match[1] ?? ""}`);
+      return span;
+    }
+  });
+}
+
 function onBodyClick(event) {
   const el = event.target.closest?.(".arn-inline");
   if (!el) return;
@@ -799,6 +826,7 @@ export function registerChat() {
   registerEnrichers();
   // After every init hook has added its enrichers (the @PHB and @MT links are added in the system's own init).
   Hooks.once("setup", registerClassDCEnricher);
+  Hooks.once("setup", registerAncestryDCEnricher);
   Hooks.on("renderChatMessageHTML", onRender);
   Hooks.on("getChatMessageContextOptions", contextOptions);
   Hooks.on("updateCombat", onTurnChange);

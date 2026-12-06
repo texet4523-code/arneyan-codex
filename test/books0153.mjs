@@ -104,8 +104,8 @@ for (const n of ["Tiefling", "Mindryath", "Genasi"]) {
   const t = one("ancestries", `items_${n}_`).system.traitList.filter(t => t.rules?.some(r => r.key === "cantrips.extra"));
   assert.equal(t.length, 1, `${n}: its cantrip at creation counts`);
 }
-assert.match(src("progression.mjs"), /grant\(t\.name, t\.text, t\.rules \?\? \[\]\)/);
-assert.match(src("import.mjs"), /grant\(t\.name, t\.text, t\.rules \?\? \[\]\)/);
+assert.match(src("progression.mjs"), /grant\(t\.name, t\.text, t\.rules \?\? \[\], traitExtras\(t, o\)\)/);
+assert.match(src("import.mjs"), /grant\(t\.name, t\.text, t\.rules \?\? \[\], traitExtras\(t, o\)\)/);
 // Jacob's Well notes from the review.
 const jw = fs.readFileSync(new URL("../build/pregens/jacobs_well_first.json", import.meta.url), "utf8");
 assert.match(jw, /three times a turn with your two-handed axe \(Cleaving\)/);

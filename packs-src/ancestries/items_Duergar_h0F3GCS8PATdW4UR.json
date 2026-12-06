@@ -37,7 +37,43 @@
    },
    {
     "name": "Innate Invisibility",
-    "text": "Innate Invisibility, 1/day, until you attack or cast, or up to 1 minute (1 Luck for a second use, or to cast Enlarge/Reduce instead)."
+    "text": "Innate Invisibility, 1/day, until you attack or cast, or up to 1 minute (1 Luck for a second use, or to cast Enlarge/Reduce instead).",
+    "uses": {
+     "max": 1,
+     "value": 1,
+     "per": "day",
+     "formula": "",
+     "luck": 1
+    },
+    "activities": [
+     {
+      "name": "Invisibility",
+      "kind": "note",
+      "cost": 1,
+      "effect": "Invisible (innate)",
+      "text": "You turn Invisible until you attack or cast, or up to 1 minute."
+     },
+     {
+      "name": "Enlarge/Reduce (1 Luck)",
+      "kind": "spell",
+      "formula": "Enlarge/Reduce",
+      "cost": 0,
+      "luck": 1,
+      "text": "For 1 Luck, cast Enlarge/Reduce instead."
+     }
+    ],
+    "applies": [
+     {
+      "name": "Invisible (innate)",
+      "target": "self",
+      "rounds": "10",
+      "statuses": [
+       "invisible"
+      ],
+      "rules": [],
+      "endsOn": "attack, cast"
+     }
+    ]
    },
    {
     "name": "Weapon training",
@@ -73,6 +109,12 @@
     "value": "1",
     "when": "stonework, underground construction or unusual stonework",
     "label": ""
+   },
+   {
+    "key": "speed.steady",
+    "value": "1",
+    "when": "",
+    "label": "Duergar: speed not reduced by encumbrance"
    }
   ],
   "toggle": false,

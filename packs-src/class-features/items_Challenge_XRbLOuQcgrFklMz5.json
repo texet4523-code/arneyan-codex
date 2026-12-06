@@ -30,23 +30,23 @@
     "statuses": [],
     "rules": [
      {
-      "key": "adv.attack",
-      "value": "-1",
-      "when": "attacks against anyone but the knight",
+      "key": "adv.against.first.mine",
+      "value": "1",
+      "when": "",
       "label": ""
      }
     ]
    },
    {
-    "name": "Challenger",
-    "target": "self",
+    "name": "Challenged: failed save",
+    "target": "target",
     "rounds": "encounter",
     "statuses": [],
     "rules": [
      {
-      "key": "adv.attack.first",
-      "value": "1",
-      "when": "vs the challenged foe",
+      "key": "adv.attack",
+      "value": "-1",
+      "when": "attacks against anyone but the Knight who Challenged it",
       "label": ""
      }
     ]

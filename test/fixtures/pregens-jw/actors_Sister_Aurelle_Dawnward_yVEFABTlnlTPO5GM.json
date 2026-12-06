@@ -827,15 +827,77 @@
     "traitList": [
      {
       "name": "Resistance 5 to necrotic & radiant",
-      "text": "Resistance 5 to necrotic & radiant. At will: bright light 10ft radius (illumination only)."
+      "text": "Resistance 5 to necrotic & radiant. At will: bright light 10ft radius (illumination only).",
+      "activities": [
+       {
+        "name": "Celestial light",
+        "kind": "note",
+        "cost": 0,
+        "effect": "Celestial light",
+        "text": "At will: bright light 10ft around you (illumination only). Remove it from the effects panel to put it out."
+       }
+      ],
+      "applies": [
+       {
+        "name": "Celestial light",
+        "target": "self",
+        "rounds": "",
+        "statuses": [],
+        "rules": [
+         {
+          "key": "light.bright",
+          "value": "10"
+         }
+        ]
+       }
+      ]
      },
      {
       "name": "Celestial Wings (1st)",
-      "text": "wings of light let you glide. You take no damage from falls, and move 2ft sideways for every 1ft you drop. From 3rd level your wings carry you: you have a fly speed equal to your walking speed."
+      "text": "wings of light let you glide. You take no damage from falls, and move 2ft sideways for every 1ft you drop. From 3rd level your wings carry you: you have a fly speed equal to your walking speed.",
+      "rules": [
+       {
+        "key": "speed.fly",
+        "value": "1:0, 3:30",
+        "when": "",
+        "label": "Celestial Wings"
+       }
+      ]
      },
      {
       "name": "Ascension (5th)",
-      "text": "once per day, your fly speed doubles for the encounter (1 Luck for a second use)."
+      "text": "once per day, your fly speed doubles for the encounter (1 Luck for a second use).",
+      "uses": {
+       "max": 1,
+       "value": 1,
+       "per": "day",
+       "formula": "1:0, 5:1",
+       "luck": 1
+      },
+      "activities": [
+       {
+        "name": "Ascension",
+        "kind": "note",
+        "cost": 1,
+        "minLevel": 5,
+        "effect": "Ascension",
+        "text": "Your fly speed doubles for the encounter."
+       }
+      ],
+      "applies": [
+       {
+        "name": "Ascension",
+        "target": "self",
+        "rounds": "encounter",
+        "statuses": [],
+        "rules": [
+         {
+          "key": "speed.fly",
+          "value": "60"
+         }
+        ]
+       }
+      ]
      },
      {
       "name": "Flight",
@@ -909,7 +971,30 @@
     "kind": "ancestry",
     "level": 1,
     "className": "Aasimar",
-    "rules": []
+    "rules": [],
+    "activities": [
+     {
+      "name": "Celestial light",
+      "kind": "note",
+      "cost": 0,
+      "effect": "Celestial light",
+      "text": "At will: bright light 10ft around you (illumination only). Remove it from the effects panel to put it out."
+     }
+    ],
+    "applies": [
+     {
+      "name": "Celestial light",
+      "target": "self",
+      "rounds": "",
+      "statuses": [],
+      "rules": [
+       {
+        "key": "light.bright",
+        "value": "10"
+       }
+      ]
+     }
+    ]
    },
    "flags": {
     "arneyan": {
@@ -930,7 +1015,14 @@
     "kind": "ancestry",
     "level": 1,
     "className": "Aasimar",
-    "rules": []
+    "rules": [
+     {
+      "key": "speed.fly",
+      "value": "1:0, 3:30",
+      "when": "",
+      "label": "Celestial Wings"
+     }
+    ]
    },
    "flags": {
     "arneyan": {
@@ -951,7 +1043,38 @@
     "kind": "ancestry",
     "level": 1,
     "className": "Aasimar",
-    "rules": []
+    "rules": [],
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:0, 5:1",
+     "luck": 1
+    },
+    "activities": [
+     {
+      "name": "Ascension",
+      "kind": "note",
+      "cost": 1,
+      "minLevel": 5,
+      "effect": "Ascension",
+      "text": "Your fly speed doubles for the encounter."
+     }
+    ],
+    "applies": [
+     {
+      "name": "Ascension",
+      "target": "self",
+      "rounds": "encounter",
+      "statuses": [],
+      "rules": [
+       {
+        "key": "speed.fly",
+        "value": "60"
+       }
+      ]
+     }
+    ]
    },
    "flags": {
     "arneyan": {

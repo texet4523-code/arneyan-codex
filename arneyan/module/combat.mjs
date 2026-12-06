@@ -366,6 +366,20 @@ export function firstAgainst(target, { ranged = false, name = "" } = {}) {
 }
 
 /**
+ * Rules on a target that count only for the creature whose feature put them there (Hex Brand's die and critical range,
+ * books HB v0.10.103): [{ value, label }] for `key` ("damage.against.mine", "crit.against.mine").
+ */
+export function mineOn(attacker, target, key) {
+  if (!attacker?.uuid || !target) return [];
+  const out = [];
+  for (const e of [...(target.effects?.contents ?? target.effects ?? [])]) {
+    if (e.disabled || !String(e.origin ?? "").startsWith(`${attacker.uuid}.`)) continue;
+    for (const r of e.flags?.[SYS]?.rules ?? []) if (r.key === key && String(r.value ?? "").trim()) out.push({ value: String(r.value).trim(), label: e.name });
+  }
+  return out;
+}
+
+/**
  * Advantage on the attacker's own first attack each round against a creature it marked (`adv.against.first.mine` on
  * an effect the attacker's feature put there: the Ranger's Marked Prey, books v0.10.38). Other attackers get nothing.
  */

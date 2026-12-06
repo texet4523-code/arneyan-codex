@@ -883,6 +883,50 @@ const OLD_SIGHT = /^\s*Darkvision 60\s*ft\.?\s*$/i;
  * Caste feature, and a Tiefling's Family feature its family's vision (the Tiefling has none of its own now).
  */
 export const VISION_0217 = "0.10.151";
+
+/** Batch A of the QoL review (F-R20): ancestry traits' uses and buttons, natural weapons. */
+export const ANCESTRY_0218 = "0.10.152";
+
+/**
+ * What an older character's ancestry traits lack that the ancestry now gives them (build_ancestry_choices.py POWERS):
+ * uses (and what 1 Luck buys), buttons, saves, effects and new rules, filled in only where empty (nothing of the
+ * player's is replaced); natural weapons (Bite, Horns) not on the sheet. `packAnc` is the compendium ancestry, `extras`
+ * progression.mjs traitExtras. Returns { items: [updates], create: [new items], stray: [names] } or null. Pure.
+ */
+export function ancestryPowerFixes(actor, packAnc, extras, weapon) {
+  const anc = [...(actor?.items ?? [])].find(i => i.type === "ancestry");
+  if (!anc || !packAnc?.system) return null;
+  const s = packAnc.system;
+  const chose = anc.flags?.[SYS]?.ancestry?.choice ?? "";
+  const o = (s.choice?.options ?? []).find(x => x.name === chose) ?? null;
+  const mine = [...actor.items].filter(i => i.type === "ability" && i.system?.kind === "ancestry" && i.flags?.[SYS]?.grantedBy === anc.id);
+  const items = [], create = [], stray = [];
+  const fill = (item, want, rulesWanted = []) => {
+    const u = {}, sys = item.system ?? {};
+    if (want.uses && !(Number(sys.uses?.max) > 0)) u["system.uses"] = want.uses;
+    else if (want.uses?.luck && !(Number(sys.uses?.luck) > 0)) u["system.uses.luck"] = want.uses.luck;
+    if (want.activities?.length && !(sys.activities ?? []).length) u["system.activities"] = want.activities;
+    if (want.applies?.length && !(sys.applies ?? []).length) u["system.applies"] = want.applies;
+    for (const k of ["save", "damage", "damageType"]) if (want[k] && !sys[k]) u[`system.${k}`] = want[k];
+    const have = sys.rules ?? [];
+    const add = rulesWanted.filter(r => !have.some(h => h.key === r.key));
+    if (add.length) {
+      // A Beasthide's switch.temp replaces the old reminder of the same thing.
+      const keep = add.some(r => r.key === "switch.temp") ? have.filter(h => !(h.key === "note.init" && /^Beasthide:/.test(String(h.value)))) : have;
+      u["system.rules"] = [...keep, ...add];
+    }
+    if (Object.keys(u).length) items.push({ _id: item.id, ...u });
+  };
+  for (const item of mine) {
+    const t = (s.traitList ?? []).find(x => x.name === item.name);
+    if (t) { fill(item, extras(t, o), t.rules ?? []); continue; }
+    if (o && item.name === `${s.choice.label}: ${o.name}`) { fill(item, extras(o, o), (o.rules ?? []).map(r => ({ ...r, label: r.label || o.name.replace(/\s*\(.*\)$/, "") }))); continue; }
+    // HB v0.10.118: a Genasi's caste lines were given to every Genasi as traits of their own (Earth, Water, Air).
+    if (packAnc.name === "Genasi" && /^(Fire|Earth|Water|Air)$/.test(item.name)) stray.push(item.name);
+  }
+  for (const t of s.traitList ?? []) if (t.weapon && ![...actor.items].some(i => i.type === "weapon" && i.name === t.weapon.name)) create.push(weapon(t.weapon, anc));
+  return items.length || create.length || stray.length ? { items, create, stray } : null;
+}
 export const VISION_MOVES = new Map([
   ["8fDt6G3CKfEi2FFE", ["Low-Light", ""]],   // Aasimar
   ["QHcNshKXNlrHuPdc", ["Low-Light", ""]],   // Automaton
@@ -1264,6 +1308,8 @@ const LEGACY_SHIFT_RULES = new Set([
   "adv.attack.first.melee|1",
   // Beasthide before books v0.10.38 (K45): Resistance 3 to every nonmagical weapon; now 5 to one chosen type.
   "resist|non-magical 3",
+  // Beasthide's temporary HP as a reminder, before 0.10.152 gave it on switching on (switch.temp).
+  "note.init|Beasthide: temporary HP equal to your Constitution modifier each time you shift.",
   "note.attack|Sslyth: a successful unarmed bite forces a Fortitude save (Ancestry Save DC, Constitution) or the target is poisoned for the shift's duration.",
   "note.attack|Sslyth: a successful unarmed bite forces a Fortitude save (Ancestry Save DC, Constitution) or the target is Poisoned."
 ]);
@@ -1725,6 +1771,32 @@ export async function runMigration({ force = false, legacy = null } = {}) {
       console.warn("Arneyan | HB 0.10.117 step", err);
     }
   }
+  // QoL review, Batch A (F-R20): ancestry traits get their uses and buttons, and natural weapons their place.
+  if (due && newerThan(ANCESTRY_0218, from) && !newerThan(ANCESTRY_0218, version)) {
+    try {
+      const { traitExtras, naturalWeapon } = await import("./progression.mjs");
+      const pack = await game.packs.get(`${SYS}.ancestries`)?.getDocuments() ?? [];
+      const bare = n => String(n ?? "").replace(/\s*\(.*\)$/, "").trim();
+      const holders = [...game.actors, ...[...(game.scenes ?? [])].flatMap(s => [...(s.tokens ?? [])].filter(t => !t.actorLink && t.actor).map(t => t.actor))];
+      for (const actor of holders) {
+        if (actor.type !== "character") continue;
+        try {
+          const anc = actor.items.find(i => i.type === "ancestry");
+          const packAnc = anc ? pack.find(d => d.name === anc.name || bare(d.name) === bare(anc.name)) : null;
+          const r = ancestryPowerFixes(actor, packAnc, traitExtras, naturalWeapon);
+          if (!r) continue;
+          if (r.items.length) await actor.updateEmbeddedDocuments("Item", r.items, { arneyanMigration: true });
+          if (r.create.length) await actor.createEmbeddedDocuments("Item", r.create, { arneyanMigration: true, arneyanGrant: true });
+          if (!actor.isToken && (r.items.length || r.create.length)) (notes.ancestry ??= []).push(actor.name);
+          if (!actor.isToken) for (const n of r.stray) (notes.gone ??= []).push(`${actor.name}: ${n} (a Genasi caste line given as a trait; your caste's own feature holds it)`);
+        } catch (err) {
+          console.warn(`Arneyan | ancestry traits: ${actor.name}`, err);
+        }
+      }
+    } catch (err) {
+      console.warn("Arneyan | QoL Batch A step", err);
+    }
+  }
   // HB 0.10.112 to 0.10.114: name the copies of spells folded into another (Obscuring Mist into Fog Cloud).
   if (due && newerThan(SPELLS_0214, from) && !newerThan(SPELLS_0214, version)) {
     try {
@@ -1748,8 +1820,9 @@ export async function runMigration({ force = false, legacy = null } = {}) {
   const kkSolo = [...new Set(notes.kkSolo ?? [])];
   const overCap = [...new Set(notes.overCap ?? [])];
   const vision = [...new Set(notes.vision ?? [])];
+  const ancestry = [...new Set(notes.ancestry ?? [])];
   const sight = [...new Set(notes.sight ?? [])], gone = [...new Set(notes.gone ?? [])], levels = [...new Set(notes.levels ?? [])];
-  if (vision.length || levels.length || sight.length || gone.length || overCap.length || res.items || res.world || notes.kept.length || left || notes.failed.length || scored.length || classAdded.length || classGone.length || classLater.length || thief.length || phased.length || kkSolo.length) {
+  if (ancestry.length || vision.length || levels.length || sight.length || gone.length || overCap.length || res.items || res.world || notes.kept.length || left || notes.failed.length || scored.length || classAdded.length || classGone.length || classLater.length || thief.length || phased.length || kkSolo.length) {
     const gms = game.users.filter(u => u.isGM).map(u => u.id);
     const extra = res.world ? ` and ${res.world} in the Items directory` : "";
     const keptList = notes.kept.slice(0, 40).map(k => `<li>${esc(k.label)} (${esc(k.fields.join(", "))})</li>`).join("") + (notes.kept.length > 40 ? `<li>and ${notes.kept.length - 40} more</li>` : "");
@@ -1768,6 +1841,7 @@ export async function runMigration({ force = false, legacy = null } = {}) {
       + (classLater.length ? `<p><strong>Now at a higher level</strong> (Handbook changes): these features now come later than these characters' level. Remove them until the character reaches it:</p><ul>${classLater.slice(0, 40).map(([who, names]) => `<li><strong>${esc(who)}:</strong> ${esc(nameList([...new Set(names)]))}</li>`).join("")}</ul>` : "")
       + (levels.length ? `<p><strong>New Levels</strong> (Monsters &amp; Treasure v0.10.90; their saves follow the Level, other stats unchanged): ${esc(nameList(levels))}.</p>` : "")
       + (vision.length ? `<p><strong>Vision</strong> (Handbook v0.10.117: Drow, Duergar and Deep Gnomes have Deep darkvision; Bugbears, Half-Orcs, Hobgoblins and Orcs Low-Light Vision; Kobolds Darkvision 60ft; several peoples no special vision; Water Genasi Low-Light Vision; Tieflings see as their family does): ${esc(nameList(vision))}. Their ancestry, and their senses line where it still said the old vision, now match the book. Ancestry traits already on their sheets (the old sunlight lines) keep their old words: apply the ancestry again to refresh them.</p>` : "")
+      + (ancestry.length ? `<p><strong>Ancestry traits</strong> (their once-a-day powers now have uses and buttons, with 1 Luck for another use where the book allows; Bite and Horns are weapons on the sheet): ${esc(nameList(ancestry))}. Uses already spent today count as full until the next rest.</p>` : "")
       + (sight.length ? `<p><strong>Low-Light Vision</strong> (Handbook v0.10.95: Aasimar, Automaton, Changeling, Dragonborn, Firbolg, Genasi, Gnome, Goliath, Lizardfolk, Mindryath and Minotaur no longer have darkvision): ${esc(nameList(sight))}. Their ancestry, and their senses line where it still said Darkvision 60ft, now give Low-Light Vision.</p>` : "")
       + (gone.length ? `<p><strong>No longer in the books</strong> (cut, or folded into another, by a Handbook or Monsters &amp; Treasure update). Left where they are: delete them, or keep them as your own rules.</p><ul>${gone.slice(0, 40).map(g => `<li>${esc(g)}</li>`).join("")}${gone.length > 40 ? `<li>and ${gone.length - 40} more</li>` : ""}</ul>` : "")
       + (overCap.length ? `<p><strong>Above 20th level</strong> (the Handbook's cap since v0.10.86): ${esc(nameList(overCap))}. Their sheets are left as they are; level them down to 20th, or keep them as they are.</p>` : "")

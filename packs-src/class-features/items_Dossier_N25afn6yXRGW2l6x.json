@@ -22,6 +22,35 @@
   "damage": "",
   "level": 6,
   "className": "Assassin",
+  "activities": [
+   {
+    "name": "Dossier",
+    "kind": "note",
+    "formula": "",
+    "damageType": "",
+    "ability": "",
+    "save": "",
+    "text": "Put a Dossier on a creature you made a successful Case Target check against: it counts as all the study a Death Attack needs, and it is your Studied target from the start of your next fight with it.",
+    "minLevel": 0,
+    "maxLevel": 0,
+    "cost": 0,
+    "per": "",
+    "target": "",
+    "removeConditions": false,
+    "bonus": "",
+    "count": "",
+    "weapons": "",
+    "disadvantage": "",
+    "disUntil": 0,
+    "damageBonus": "",
+    "noStack": "",
+    "targetLevel": "",
+    "reaction": false,
+    "noDamage": false,
+    "effect": "Dossier",
+    "spendAny": false
+   }
+  ],
   "rules": [
    {
     "key": "adv.check",
@@ -31,7 +60,23 @@
    }
   ],
   "toggle": false,
-  "active": false
+  "active": false,
+  "applies": [
+   {
+    "name": "Dossier",
+    "target": "target",
+    "rounds": "",
+    "statuses": [],
+    "rules": [
+     {
+      "key": "note.save",
+      "value": "Dossier: an Assassin has a Dossier on it. From Assassin 20th (Marked for Death) it makes its Death Attack save against that Assassin with Disadvantage, whatever its Level.",
+      "when": "",
+      "label": ""
+     }
+    ]
+   }
+  ]
  },
  "effects": [],
  "folder": "b3fiHSAW8zySsJZt",

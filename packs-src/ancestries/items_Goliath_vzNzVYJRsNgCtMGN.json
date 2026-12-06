@@ -33,7 +33,24 @@
    },
    {
     "name": "Mountain Endurance",
-    "text": "Mountain Endurance (Advantage on Fortitude saves against exhaustion, forced marching and thin mountain air). Once per day, when hit: reduce the damage by 1d12 + Constitution modifier (1 Luck for extra use)."
+    "text": "Mountain Endurance (Advantage on Fortitude saves against exhaustion, forced marching and thin mountain air). Once per day, when hit: reduce the damage by 1d12 + Constitution modifier (1 Luck for extra use).",
+    "uses": {
+     "max": 1,
+     "value": 1,
+     "per": "day",
+     "formula": "",
+     "luck": 1
+    },
+    "activities": [
+     {
+      "name": "Mountain Endurance",
+      "kind": "heal",
+      "formula": "1d12 + @con.mod",
+      "target": "self",
+      "cost": 1,
+      "text": "When hit: reduce the damage by 1d12 + your Constitution modifier (apply this as healing to take it back off)."
+     }
+    ]
    },
    {
     "name": "Weapon training",

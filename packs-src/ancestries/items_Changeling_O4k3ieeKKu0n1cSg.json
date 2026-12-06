@@ -25,7 +25,15 @@
   "traitList": [
    {
     "name": "Shapechanger",
-    "text": "alter appearance to any similar-size humanoid as an action (clothing/gear unaffected)."
+    "text": "alter appearance to any similar-size humanoid as an action (clothing/gear unaffected).",
+    "activities": [
+     {
+      "name": "Change shape",
+      "kind": "note",
+      "cost": 0,
+      "text": "As an action, alter your appearance to any similar-size humanoid (clothing and gear unaffected)."
+     }
+    ]
    },
    {
     "name": "Advantage on checks to imitate a specific…",
@@ -41,7 +49,22 @@
    },
    {
     "name": "Perfect Mask",
-    "text": "Once per day, your assumed disguise becomes undetectable for one scene, resisting even magical discernment (1 Luck for a second use)."
+    "text": "Once per day, your assumed disguise becomes undetectable for one scene, resisting even magical discernment (1 Luck for a second use).",
+    "uses": {
+     "max": 1,
+     "value": 1,
+     "per": "day",
+     "formula": "",
+     "luck": 1
+    },
+    "activities": [
+     {
+      "name": "Perfect Mask",
+      "kind": "note",
+      "cost": 1,
+      "text": "Your assumed disguise becomes undetectable for one scene, resisting even magical discernment."
+     }
+    ]
    }
   ],
   "choice": null,

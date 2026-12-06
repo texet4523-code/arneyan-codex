@@ -45,7 +45,24 @@
    },
    {
     "name": "Fiendish Retort",
-    "text": "Once per day, when damaged by a creature within 30ft, unleash it back at them as part of your action on your next turn. The damage type is set by your bloodline: 1d6 at 1st, 1d8 at 5th, 2d6 at 9th, 2d8 at 13th, 3d6 at 17th. From 11th level, Fiendish Retort can be used twice per day."
+    "text": "Once per day, when damaged by a creature within 30ft, unleash it back at them as part of your action on your next turn. The damage type is set by your bloodline: 1d6 at 1st, 1d8 at 5th, 2d6 at 9th, 2d8 at 13th, 3d6 at 17th. From 11th level, Fiendish Retort can be used twice per day.",
+    "uses": {
+     "max": 1,
+     "value": 1,
+     "per": "day",
+     "formula": "1:1, 11:2",
+     "luck": 0
+    },
+    "activities": [
+     {
+      "name": "Fiendish Retort",
+      "kind": "damage",
+      "formula": "1:1d6, 5:1d8, 9:2d6, 13:2d8, 17:3d6",
+      "damageType": "@choice",
+      "cost": 1,
+      "text": "When a creature within 30ft damaged you: unleash it back at it as part of your action on your next turn."
+     }
+    ]
    }
   ],
   "choice": {
@@ -62,7 +79,8 @@
        "when": "",
        "label": ""
       }
-     ]
+     ],
+     "damageType": "fire"
     },
     {
      "name": "Abyssal (demons)",
@@ -75,7 +93,8 @@
        "when": "",
        "label": ""
       }
-     ]
+     ],
+     "damageType": "acid"
     },
     {
      "name": "Outer (daemons, rakshasa and stranger fiends)",
@@ -88,7 +107,8 @@
        "when": "",
        "label": ""
       }
-     ]
+     ],
+     "damageType": "necrotic"
     },
     {
      "name": "Shadowfell (fiends of shadow)",
@@ -101,7 +121,8 @@
        "when": "",
        "label": ""
       }
-     ]
+     ],
+     "damageType": "cold"
     }
    ]
   },

@@ -145,7 +145,7 @@ const hostile = (a, b) => (a.document?.disposition ?? 0) * (b.document?.disposit
 /** Melee reach: 5ft, a Reach weapon's 10ft, +5ft for Large or bigger. */
 export function reachFeet(actor, item = null) {
   const ws = [...(actor?.items ?? [])].filter(i => i.type === "weapon" && !i.system.ranged && (actor.type === "npc" || i.system.equipped));
-  const own = item && !item.system?.ranged ? rangeOf(item).reach || 5 : 5;
+  const own = item && !item.system?.ranged ? rangeOf(item).reach || 5 : 5 + (Number(actor?.system?.mods?.sum?.("reach")) || 0);
   const big = ["large", "huge", "gargantuan"].includes(actor?.system?.details?.size) ? 5 : 0;
   return Math.max(own, ...ws.map(w => rangeOf(w).reach || 5)) + big;
 }

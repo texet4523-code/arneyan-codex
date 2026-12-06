@@ -282,6 +282,68 @@ export async function secondDie(message, dir) {
     content: `<div class="arn-card"><p>${esc(label)}: ${cancel ? "the first die counts" : `the second d20 is <strong>${second}</strong>`}, so the roll is <strong>${shown}</strong>${outText ? `: ${esc(outText)}` : ""}.</p></div>` });
 }
 
+/**
+ * Reroll the d20 a card kept, and take the new result (Character Creation: a Halfling's Lucky, Dual Heritage, Clever
+ * Fallback, Fortune's Favour, Sea Legs; the Lucky feat). `label` names what rerolled it; each source once a card. Run by
+ * whoever may rewrite the card (the roller or the GM). Returns the updated message, or null.
+ */
+export async function rerollD20(message, label) {
+  const flags = message?.flags?.[SYS];
+  if (!flags || !SECOND_KINDS.includes(flags.kind) || flags.autoFail || flags.kind === "contest") return null;
+  if ((flags.rerolled ?? []).includes(label) || !message.canUserModify(game.user, "update")) return null;
+  const roll = await new Roll("1d20").evaluate();
+  await Promise.resolve(game.dice3d?.showForRoll?.(roll, game.user, true, message.whisper?.length ? [...message.whisper] : null, !!message.blind)).catch(() => null);
+  const first = Number(flags.natural) || 0, kept = roll.total;
+  const total = flags.total - first + kept, burned = flags.luckBurned || 0, shown = total + burned;
+  const critAt = flags.critAt ?? 20;
+  const many = (flags.targets ?? []).length > 1;
+  const outcome = many ? (kept === 20 ? "nat20" : kept === 1 ? "nat1" : "") : outcomeFor(shown, kept, flags.target, flags.kind, false, critAt);
+  const acs = (flags.targets ?? []).length ? flags.targets.map(t => t.ac) : [flags.target];
+  const crit = flags.kind === "attack" && isCritical(kept, shown, critAt, acs);
+  const html = new DOMParser().parseFromString(message.content, "text/html");
+  const dice = html.querySelector(".arn-card-dice");
+  if (dice) {
+    dice.querySelectorAll(".arn-die").forEach(d => d.classList.add("dropped"));
+    const die = html.createElement("span");
+    die.className = "arn-die arn-rerolled";
+    die.textContent = String(kept);
+    const last = [...dice.querySelectorAll(".arn-die")].at(-1);
+    if (last) last.after(die); else dice.prepend(die);
+  }
+  const totalEl = html.querySelector(".arn-total");
+  if (totalEl) totalEl.textContent = shown;
+  const outText = outcomeLabel(outcome, flags.kind);
+  const outEl = html.querySelector(".arn-card > .arn-outcome:not(.arn-misfire)");
+  if (outEl && outText) { outEl.textContent = outText; outEl.className = `arn-outcome ${outcome}`; }
+  else if (outEl) outEl.remove();
+  else if (outText) {
+    const o = html.createElement("div");
+    o.className = `arn-outcome ${outcome}`;
+    o.textContent = outText;
+    (html.querySelector(".arn-luck-burned") ?? html.querySelector(".arn-card-result"))?.after(o);
+  }
+  const fs = flags.footers, foot = html.querySelector(".arn-footer");
+  if (fs && foot) {
+    const which = kept === 1 && !crit ? "nat1" : crit ? "crit" : outcome === "failure" || outcome === "nat1" ? "miss" : outcome === "success" || outcome === "nat20" ? "hit" : "plain";
+    foot.innerHTML = fs[which] ?? "";
+  }
+  for (const row of html.querySelectorAll("[data-target-ac]")) {
+    const o = outcomeFor(shown, kept, Number(row.dataset.targetAc), flags.kind, false, critAt);
+    const res = row.querySelector(".arn-target-result");
+    if (res) { res.textContent = outcomeLabel(o, flags.kind); res.className = `arn-target-result ${o}`; }
+  }
+  let notes = html.querySelector(".arn-notes");
+  if (!notes) { notes = html.createElement("ul"); notes.className = "arn-notes"; (html.querySelector(".arn-footer") ?? html.querySelector(".arn-card"))?.before(notes); }
+  const li = html.createElement("li");
+  li.textContent = `Rerolled (${label}): ${kept} replaces ${first}, and stands.`;
+  notes.append(li);
+  const update = { content: html.body.innerHTML, [`flags.${SYS}.natural`]: kept, [`flags.${SYS}.total`]: total, [`flags.${SYS}.rerolled`]: [...(flags.rerolled ?? []), label],
+    ...(Array.isArray(flags.dice) ? { [`flags.${SYS}.dice`]: [kept] } : {}), ...(flags.kind === "attack" ? { [`flags.${SYS}.crit`]: crit } : {}) };
+  await message.update(update);
+  Hooks.callAll("arneyanRollChanged", message, { before: { natural: first, total: flags.total }, natural: kept, total, shown, crit, reroll: label });
+  return message;
+}
+
 /** The d20 rolls the card's Advantage and Disadvantage buttons work on. */
 export const SECOND_KINDS = ["attack", "check", "save", "skill", "contest"];
 

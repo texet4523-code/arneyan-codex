@@ -20,6 +20,15 @@ function abilitiesSchema() {
 }
 
 /**
+ * The Ancestry Save DC (Character Creation; Codex): 10 + half the character level (minimum 1) + the stated attribute's
+ * modifier, one for each attribute ({ str: 13, con: 14, ... }). Pure, for tests.
+ */
+export function ancestryDCs(level, abilities = {}) {
+  const half = ARNEYAN.halfLevel(level);
+  return Object.fromEntries(Object.entries(abilities).map(([k, v]) => [k, 10 + half + (Number(v?.mod) || 0)]));
+}
+
+/**
  * An attribute's score and modifier after rules, drain and burn. `modUnburned` is kept for older callers and, since
  * HB v0.10.86 (a burned score "uses its lowered value for everything, Max HP and the death threshold included"), is
  * the same as `mod`. `modWhole` leaves both out: the modifier a level's HP is rolled with (drained and burned points'
@@ -415,7 +424,8 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
     s.inventory.over = s.inventory.used > s.inventory.max;
     // Speed −10ft over the limit, and another −10ft for every full 5 slots over (1-4 over: −10, 5-9: −20...).
     s.inventory.overBy = s.inventory.over ? Math.round((s.inventory.used - s.inventory.max) * 100) / 100 : 0;
-    s.inventory.speedPenalty = s.inventory.over ? 10 * (1 + Math.floor(s.inventory.overBy / 5)) : 0;
+    // A Dwarf's or Duergar's speed isn't reduced by encumbrance (speed.steady).
+    s.inventory.speedPenalty = s.inventory.over && !mods.has("speed.steady") ? 10 * (1 + Math.floor(s.inventory.overBy / 5)) : 0;
     if (s.inventory.over) {
       const label = "Over the inventory limit";
       mods.add({ key: "adv.check.dex", value: -1, label, when: "", data: base });
@@ -433,7 +443,7 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
     const speedParts = [{ label: fastFrom ? `Base (${fastFrom})` : "Base", value: fastFrom ? fast : slowBase }, ...mods.parts("speed")];
     const speedMult = mods.mult("speed.mult");
     const beforePenalty = Math.floor(speedParts.reduce((t, p) => t + p.value, 0) * speedMult);
-    if (s.inventory.over) speedParts.push({ label: `Over the inventory limit (${s.inventory.overBy} slots over)`, value: -s.inventory.speedPenalty });
+    if (s.inventory.over && s.inventory.speedPenalty) speedParts.push({ label: `Over the inventory limit (${s.inventory.overBy} slots over)`, value: -s.inventory.speedPenalty });
     s.attributes.speedParts = speedParts;
     s.attributes.speedNow = Math.max(0, beforePenalty - s.inventory.speedPenalty);
     s.attributes.speedMult = speedMult;
@@ -460,7 +470,7 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
     for (const [k, v] of Object.entries(this.abilities)) ab[k] = { value: v.total ?? v.value, mod: v.mod };
     const meleeMagic = meleeMagicOf(this.parent);
     return { ...ab, abilities: ab, level: this.level, half: ARNEYAN.halfLevel(this.level), bth: this.bth, luck: this.luck.value, cl: this.level,
-      classDC: this.classDC ?? 0, martialDC: this.martialDC ?? 0, meleeMagic };
+      classDC: this.classDC ?? 0, martialDC: this.martialDC ?? 0, meleeMagic, ancDC: ancestryDCs(this.level, ab) };
   }
 }
 

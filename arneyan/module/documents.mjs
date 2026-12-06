@@ -7,9 +7,9 @@ import { servantOf, godOf, lostToForsaken, strainedKey, highestSlotLevel, isTurn
 import { d20Roll, luckCheck, damageRoll, modeFromEvent, resolveFormula, manualAdvantage } from "./rolls.mjs";
 import { setClassLevel, syncKitFeatures, removeGrants, firstLevelSetup, firstLevelSetupRunning, promptSkill, ancestrySetup, LUCK_FEATS, syncLuckFeats, removeLuckFeat, newLuckRecord, levelChangeRunning } from "./progression.mjs";
 import { stampOnCreate, stampOf, tracked } from "./migrate.mjs";
-import { usesMax, effectDataFor, applyEffectTo, startConcentration, endConcentration, statusesOf, toggleCondition, immuneTo, fearEitherOr, weaponKey, weaponPickMax, featureLevel, rerollDice, rerollNote, chosenRules, levelText, optionPickMax, optionPicks, doublingUpParts, firearmForGunslinger } from "./effects.mjs";
+import { usesMax, effectDataFor, applyEffectTo, startConcentration, endConcentration, statusesOf, toggleCondition, immuneTo, fearEitherOr, weaponKey, weaponPickMax, featureLevel, rerollDice, rerollNote, chosenRules, levelText, optionPickMax, optionPicks, doublingUpParts, firearmForGunslinger, endOnAction } from "./effects.mjs";
 import { useEquipment, spendAmmo, rechargeAtDawn, putOutData, ammoFor } from "./gear.mjs";
-import { attackSituation, firstAgainst, markedFirst, targetAC, combatUse, isSubdualWeapon, subdualUpdate, syncSubdual, isReactionFeature, firearmOf } from "./combat.mjs";
+import { attackSituation, firstAgainst, markedFirst, mineOn, targetAC, combatUse, isSubdualWeapon, subdualUpdate, syncSubdual, isReactionFeature, firearmOf } from "./combat.mjs";
 import { formulaUsesFor } from "./data/actor-models.mjs";
 import { metamagicHtml } from "./metamagic.mjs";
 import { combatFor, combatantsOf, confirmRestInFight } from "./fight.mjs";
@@ -167,6 +167,17 @@ export function byLevel(spec, level, data = {}) {
   // Bracketed, so a sum with no dice works out to one number ("10 + 3 + 2" is 15).
   const v = Number(resolveFormula(`(${s})`, { ...data, cl: level }));
   return Number.isFinite(v) ? v : 0;
+}
+
+/**
+ * The attribute an ancestry trait's Ancestry Save DC uses: the one its text names ("Ancestry Save DC, Strength"), else
+ * Strength for a grapple, knockdown or shove and Constitution otherwise (breath, poison, bite: Character Creation).
+ */
+export function ancestryAbility(item) {
+  const t = String(item?.system?.description ?? item?.description ?? "").replace(/<[^>]+>/g, " ");
+  const m = t.match(/Ancestry Save DC,?\s*(Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma)/i);
+  if (m) return { strength: "str", dexterity: "dex", constitution: "con", intelligence: "int", wisdom: "wis", charisma: "cha" }[m[1].toLowerCase()];
+  return /\b(grapple|grappl|knock(?:ed)? ?down|prone|shove|push)/i.test(t) ? "str" : "con";
 }
 
 /** Does this weapon suit an attacks activity's `weapons` ("" any, "melee", "ranged", or an ammunition type)? */
@@ -626,7 +637,7 @@ export class ArneyanActor extends Actor {
     const fail = m?.has(`fail.check.${ab}`) ? m.sources(`fail.check.${ab}`).join(", ") : "";
     return d20Roll({
       actor: this, kind: "skill", mode, why, title: `${title ? `${title}: ` : ""}${item.name} (${ARNEYAN.skillTiers[item.system.tier] ?? "Trained"})`, parts, target: dc,
-      notes: [...new Set([...(m?.notesFor("check", "skill") ?? []), ...more])], autoFail: fail, footer, rollMode, extra: { ...extra, skill: item.name }
+      notes: [...new Set([...(m?.notesFor("check", "skill") ?? []), ...more])], autoFail: fail, footer, rollMode, extra: { ...extra, skill: item.name, ability: ab }
     });
   }
 
@@ -731,8 +742,9 @@ export class ArneyanActor extends Actor {
     // A creature that can't act doesn't use up ammunition.
     const { ok, ammo } = this.system.noAct ? { ok: true, ammo: null } : await spendAmmo(this, item);
     if (!ok) return null;
-    // Attacking ends hiding (books v0.10.10, Disengage & Hide).
+    // Attacking ends hiding (books v0.10.10, Disengage & Hide), and anything that ends on an attack (Invisibility).
     await endHiding(this, "attacks").catch(() => null);
+    await endOnAction(this, "attack").catch(() => null);
     const ammoName = ammo?._source?.name ?? ammo?.name ?? "";
     const ammoPlus = Number(ammoName.match(/\+(\d)/)?.[1] ?? 0);
     const m = this.mods;
@@ -839,8 +851,11 @@ export class ArneyanActor extends Actor {
     const smite = this.firstSmite();
     if (smite) notes.push(`Smite: your first hit this encounter Smites and spends a use, unless you choose not to (${ArneyanItem.usesLeftText(smite.item.usesCount)}).`);
     if (this.system.noAct) notes.unshift(`${this.name} cannot take actions right now.`);
+    // A critical range on one creature for this attacker alone (Hex Brand: 19 or 20 against the branded foe).
+    const mineCrit = targets.length === 1 ? Math.min(20, ...mineOn(this, targets[0].actor, "crit.against.mine").map(r => Number(r.value) || 20)) : 20;
+    if (mineCrit < 20) notes.push(`${targets[0].name}: ${mineOn(this, targets[0].actor, "crit.against.mine").map(r => r.label).join(", ")} (a critical on ${mineCrit} or more)`);
     return sit.after(await d20Roll({
-      actor: this, kind: "attack", mode, why, critAt: Math.min(this.system.critRange ?? 20, fw?.mods.lowest("crit.range") ?? 20),
+      actor: this, kind: "attack", mode, why, critAt: Math.min(this.system.critRange ?? 20, fw?.mods.lowest("crit.range") ?? 20, mineCrit),
       targets: targets.map(t => ({ name: t.name, ac: targetAC(t.actor, { ranged }), uuid: t.actor.uuid })),
       title: `${item.name}: ${label || `${offhand ? "Off-hand " : ""}Attack`}${ammo ? ` (${ammo.name})` : ""}`, parts: [...this.attackParts(item), ...(ammoPlus ? [{ label: ammo.name, value: ammoPlus }] : [])], notes,
       extra: { itemId: item.id, actorUuid: this.uuid, ammoName, ...(bonus ? { featureBonus: bonus } : {}), ...(dice ? { weaponDice: dice } : {}), ...(pa.off ? { noPowerAttack: true } : {}), ...(paHint ? { paDis: true } : {}), ...sit.extra },
@@ -947,6 +962,24 @@ export class ArneyanActor extends Actor {
     if (offhand || this.type !== "character" || this._weaponAbility(item) !== "dex") for (let i = terms.length - 1; i >= 0; i--) if (terms[i].label === "Deadly Shot") terms.splice(i, 1);
     const ds = crit ? deadlyShotDice(this, item, own.formula) : "";
     if (ds) terms.push({ label: "Deadly Shot (each die explodes once more)", value: `+${ds}` });
+    // A critical's extra weapon dice (a Half-Orc's Brutal Strikes: one more die of the weapon's type).
+    const critDice = crit ? Math.floor(Number(this.mods?.sum?.("crit.dice")) || 0) : 0;
+    const die = String(own.formula).match(/d(\d+)/i)?.[1];
+    if (critDice > 0 && die) terms.push({ label: this.mods.sources("crit.dice").join(", ") || "Critical", value: `+${critDice}d${die}` });
+    // Extra damage that counts only on this attacker's hits against one creature (Hex Brand's 1d6 necrotic): on the roll
+    // when every creature hit carries it, else a button for the ones that do.
+    const hitActors = (hits ?? []).map(h => { try { return fromUuidSync(h.uuid); } catch { return null; } }).filter(Boolean);
+    const mineDmg = hitActors.map(a => mineOn(this, a, "damage.against.mine"));
+    if (mineDmg.some(l => l.length)) {
+      const all = mineDmg.every(l => l.length);
+      const who = hitActors.filter((a, i) => mineDmg[i].length).map(a => a.name).join(", ");
+      for (const r of mineDmg.find(l => l.length)) {
+        const [f, ty] = String(r.value).replace(/^\+/, "").split(/\s+/);
+        const key = `mine-${r.label}`;
+        // Typed, so it's rolled as its own rider (Resistance meets each type on its own).
+        extras.push({ formula: f, type: ty || sys.damageType, label: `${f} ${ty || ""} (${r.label})`.replace(/\s+\(/, " ("), ...(all || include.includes(key) ? {} : { when: `against ${who} (${r.label})`, key }) });
+      }
+    }
     return damageRoll({ ammo, offhand, subdual: isSubdualWeapon(item), featureBonus: bonus, weaponDice: dice || "",
       actor: this, item, title: `${item.name}: ${offhand ? "Off-hand " : ""}${crit ? "Critical Damage" : "Damage"}`, formula: own.formula, mod, crit, damageType: sys.damageType,
       terms, notes, extras, include, hits, misses
@@ -1057,7 +1090,16 @@ export class ArneyanActor extends Actor {
     const toHp = dmg - soaked;
     if (soaked) after.push(`${soaked} on temporary HP`);
     // Non-lethal (subdual) damage goes on its own track instead of off HP (combat.mjs).
-    const value = subdual ? before : before - toHp;
+    let value = subdual ? before : before - toHp;
+    // Relentless Endurance (a Half-Orc's and an Orc's, once a day): damage that would drop it to 0 HP or below drops it
+    // to 1 HP instead. Not optional in the book, so it happens by itself while a use is left.
+    const relentless = this.type === "character" && value <= 0 && before > 0 && !subdual
+      ? this.items.find(i => i.type === "ability" && i.name === "Relentless Endurance" && (Number(i.system.uses?.value) || 0) > 0) : null;
+    if (relentless) {
+      value = 1;
+      await relentless.update({ "system.uses.value": Math.max(0, (Number(relentless.system.uses.value) || 0) - 1) });
+      lines.push("Relentless Endurance: drops to 1 HP instead");
+    }
     // Fire on a troll (and the like): its Regeneration skips its next turn (regen.mjs, qol.mjs).
     const regenAuto = (() => { try { return game.settings.get(SYS, "autoRegen") !== false; } catch { return false; } })();
     const stopsRegen = dmg > 0 && regenAuto && game.combat?.started ? stoppingType(regenFor(this)?.regen, taken) : "";
@@ -1353,6 +1395,10 @@ export class ArneyanItem extends Item {
 
   async _preUpdate(changes, options, user) {
     if ((await super._preUpdate(changes, options, user)) === false) return false;
+    // Uses back to full (a rest, a new encounter, a new session): the uses bought with Luck this period start again.
+    const usesNow = foundry.utils.getProperty(changes, "system.uses.value");
+    if (usesNow !== undefined && this.flags?.[SYS]?.luckBought && Number(usesNow) > (Number(this.system.uses?.value) || 0)
+      && Number(usesNow) >= (Number(this.system.uses?.max) || 0)) foundry.utils.setProperty(changes, `flags.${SYS}.luckBought`, 0);
     // A new attribute pick undoes the 18 cap's move (the new pick is checked against the cap afresh).
     const pickNow = foundry.utils.getProperty(changes, "system.abilityChoice.value");
     if (pickNow !== undefined && pickNow !== this.system.abilityChoice?.value && this.system.abilityChoice?.moved
@@ -1660,6 +1706,7 @@ export class ArneyanItem extends Item {
     if (actor?.system.noCast) return ui.notifications.warn(`${actor.name} cannot cast spells right now (${actor.mods.sources("no.cast").join(", ")}).`);
     if (this._forsakenBlocked()) return null;
     if (actor && canvas?.scene) (await import("./qol.mjs")).warnSpellRange(actor, this);
+    if (actor) await endOnAction(actor, "cast").catch(() => null);
     if (actor?.type === "character") {
       caster = this.caster;
       if (caster && sys.level > 0) {
@@ -1889,6 +1936,19 @@ export class ArneyanItem extends Item {
     return { item: store, value: Number(u.value) || 0, max: Number(u.max) || 0, label: store === this ? "uses" : store.name };
   }
 
+  /** A `switch.temp` rule's temporary HP, given when the switch goes on (kept if it already has more). The line for chat. */
+  async _switchTemp() {
+    const actor = this.actor;
+    const rule = (this.system.rules ?? []).find(r => r.key === "switch.temp");
+    if (!rule || !actor?.isOwner) return "";
+    const n = Math.max(0, Math.floor(byLevel(rule.value, this.featureLevel, actor.getRollData?.() ?? {})));
+    if (!n) return "";
+    const now = Number(actor.system?.attributes?.hp?.temp) || 0;
+    if (now >= n) return `Temporary HP: ${now} already (${n} doesn't add).`;
+    await actor.update({ "system.attributes.hp.temp": n });
+    return `${n} temporary HP.`;
+  }
+
   /** "2 of 3 uses left" ("2 of 3 Patron Favour left"), after spending `cost`. */
   static usesLeftText(c, cost = 0) {
     return c ? `${Math.max(0, c.value - cost)} of ${c.max} ${c.label} left` : "";
@@ -1898,20 +1958,58 @@ export class ArneyanItem extends Item {
    * Are there `cost` uses to spend (its own or its pool's)? Warns when not. A pool the character doesn't have (a class
    * the GM keeps as edited, so the update didn't add Patron Favour) doesn't block the power: it's used, uncounted.
    */
-  _canSpend(cost = 1) {
+  _canSpend(cost = 1, { quiet = false } = {}) {
     if (!(cost > 0)) return true;
     const pool = String(this.system.uses?.pool ?? "").trim();
     if (pool && !this.usesStore) { ui.notifications.warn(`${this.name} spends ${pool}, which ${this.actor?.name ?? "this character"} doesn't have: not counted. Add the ${pool} feature to track it.`); return true; }
     const c = this.usesCount;
-    if (c && c.value < cost) { ui.notifications.warn(c.item === this ? `${this.name} has no uses left.` : `No ${c.label} left for ${this.name}.`); return false; }
+    if (c && c.value < cost) {
+      // Out of uses, but 1 Luck buys another ("1 Luck for a second use"): asked when it's spent.
+      if (this.luckUseLeft > 0 && cost === 1) return true;
+      if (!quiet) ui.notifications.warn(c.item === this ? `${this.name} has no uses left.` : `No ${c.label} left for ${this.name}.`);
+      return false;
+    }
     return true;
+  }
+
+  /** How many more uses 1 Luck each can still buy this period (0 when the feature has none, or the Luck is gone). */
+  get luckUseLeft() {
+    const max = Number(this.system.uses?.luck) || 0;
+    if (!max || !this.actor || this.actor.type !== "character") return 0;
+    if ((Number(this.actor.system.luck?.value) || 0) < 1) return 0;
+    return Math.max(0, max - (Number(this.flags?.[SYS]?.luckBought) || 0));
   }
 
   /** Spend `cost` uses from this feature or its pool; false (with a warning) when there aren't enough. */
   async _spendUses(cost = 1) {
     if (!this._canSpend(cost)) return false;
     const c = this.usesCount;
+    if (cost > 0 && c && c.value < cost) return this._buyUseWithLuck();
     if (cost > 0 && c) await c.item.update({ "system.uses.value": Math.max(0, c.value - cost) });
+    return true;
+  }
+
+  /** Out of uses: spend 1 Luck for one more (Character Creation: "1 Luck for a second use"), if the player says so. */
+  async _buyUseWithLuck() {
+    const actor = this.actor;
+    const luck = Number(actor?.system?.luck?.value) || 0;
+    if (!(this.luckUseLeft > 0) || luck < 1) { ui.notifications.warn(`${this.name} has no uses left.`); return false; }
+    const ok = await DialogV2.confirm({ window: { title: this.name, icon: "fa-solid fa-clover" }, classes: ["arneyan"],
+      content: `<p>${esc(this.name)} has no uses left. Spend 1 Luck (${luck} now) for another?</p>`, rejectClose: false }).catch(() => false);
+    if (!ok) return false;
+    await actor.update({ "system.luck.value": luck - 1 });
+    await this.update({ [`flags.${SYS}.luckBought`]: (Number(this.flags?.[SYS]?.luckBought) || 0) + 1 });
+    await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>${esc(actor.name)} spends 1 Luck for another use of ${esc(this.name)} (Luck ${luck - 1}).</p>` }).catch(() => null);
+    return true;
+  }
+
+  /** An option's own Luck cost (Onslaught, a Duergar's Enlarge/Reduce): spent now; false when there isn't enough. */
+  async _spendActLuck(act) {
+    const n = Number(act?.luck) || 0;
+    if (!n || !this.actor) return true;
+    const luck = Number(this.actor.system?.luck?.value) || 0;
+    if (luck < n) { ui.notifications.warn(`${act.name || this.name} costs ${n} Luck; ${this.actor.name} has ${luck}.`); return false; }
+    await this.actor.update({ "system.luck.value": luck - n });
     return true;
   }
 
@@ -2046,6 +2144,7 @@ export class ArneyanItem extends Item {
       act = { ...act, cost: spent };
     }
     if (!(await this._spendFor(act))) return null;
+    if (!(await this._spendActLuck(act))) return null;
     // An option with its own daily (weekly, monthly) count and no use of the item's (Animate Dead's free corpses,
     // Ancestral Calling): counted on the item now, refilled by a rest for "day" (Jacob's Well, 8 Nov).
     const own = this._ownCount(act);
@@ -2072,6 +2171,8 @@ export class ArneyanItem extends Item {
     const left = cost > 0 && counted ? ArneyanItem.usesLeftText(counted) : act._ownLeft ? act._ownLeft : act.per ? `Its own count (per ${act.per})` : "";
     const onSelf = self.length ? `On ${actor.name}: ${self.map(e => e.name).join(", ")}` : "";
     const meta = [act.text ? `<p>${esc(act.text)}</p>` : "", left ? `<p class="arn-card-meta">${esc(left)}</p>` : "", onSelf ? `<p class="arn-card-meta">${esc(onSelf)}</p>` : "", this._strainedLine(), allegianceLine(this)].join("");
+    // An innate spell (an ancestry's): cast without a slot, at character level, its DC the Ancestry Save DC.
+    if (act.kind === "spell" && act.formula && actor) return this._castInnate(act, left);
     if (act.removeConditions && actor?.isOwner) {
       const gone = actor.effects.filter(e => [...(e.statuses ?? [])].some(s => ARNEYAN.conditions[s] && !["dead", "concentrating"].includes(s)));
       if (gone.length) await actor.deleteEmbeddedDocuments("ActiveEffect", gone.map(e => e.id));
@@ -2107,13 +2208,31 @@ export class ArneyanItem extends Item {
     if (act.kind === "save" && act.save) {
       // A DC of its own where the text gives one (Intimidating Presence: 10 + half your level + Charisma), else the Class Save DC.
       const own = act.formula ? Math.round(byLevel(act.formula, cl, rollData)) : 0;
-      const dc = own || sys.dc || (actor?.type === "character" ? ((sys.kind === "action" ? actor.system.martialDC : null) || actor.system.classDC) : actor?.system?.spellDC) || "";
+      const anc = !own && sys.kind === "ancestry" && actor?.type === "character" ? actor.getRollData?.()?.ancDC?.[act.ability || ancestryAbility(this)] : null;
+      const dc = own || sys.dc || anc || (actor?.type === "character" ? ((sys.kind === "action" ? actor.system.martialDC : null) || actor.system.classDC) : actor?.system?.spellDC) || "";
       buttons = `<button type="button" class="arn-save-btn" data-save="${esc(act.save)}" data-dc="${dc}" data-source="${esc(this.name)}"><i class="fa-solid fa-shield-halved"></i> ${ARNEYAN.saveTypes[act.save] ?? act.save} save${dc ? ` DC ${dc}` : ""}</button>`;
     }
     // A reminder with a number worked out for you (Parry: half your Level, minimum 1, + Dexterity).
     const value = act.kind === "note" && act.formula ? (/d\d/i.test(act.formula) ? resolveFormula(act.formula, rollData) : String(byLevel(act.formula, cl, rollData))) : "";
     const shown = value ? `<p class="arn-card-meta"><strong>${esc(value)}</strong></p>` : "";
     return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(this.img)}" alt=""> <span>${esc(title)}</span></header>${meta}${shown}${buttons}${this._applyButtons(cl, act)}</div>`, flags: { arneyan: { itemUuid: this.uuid } } });
+  }
+
+  /**
+   * Cast an innate spell (Character Creation: a Duergar's Invisibility, a Drow's Faerie Fire): the spell's card from the
+   * Spells compendium, at character level, its save DC the Ancestry Save DC of the option's attribute (Charisma for a
+   * Drow's Faerie Fire), or 10 + half your level when it names none.
+   */
+  async _castInnate(act, left = "") {
+    const actor = this.actor;
+    if (actor.system?.noCast) { ui.notifications.warn(`${actor.name} cannot cast spells right now.`); return null; }
+    const { spellByName, castSpellCard } = await import("./gear.mjs");
+    const sp = await spellByName(act.formula);
+    if (!sp) { ui.notifications.warn(`${act.formula} isn't in the Spells compendium.`); return null; }
+    const level = Number(actor.system?.level) || 1;
+    const dc = actor.getRollData?.()?.ancDC?.[act.ability] ?? 10 + ARNEYAN.halfLevel(level);
+    await endOnAction(actor, "cast").catch(() => null);
+    return castSpellCard(actor, sp.toObject(), { cl: level, dc, from: `${this.name}${left ? `, ${left}` : ""}` });
   }
 
   /**
@@ -2154,9 +2273,10 @@ export class ArneyanItem extends Item {
       weapon = weapons[pick.w] ?? weapons[0];
       if (targets.length > 1) aim = pick.t.map(i => [targets[i] ?? targets[0]]);
     }
-    // Enough uses for it? Spent only once an attack has actually rolled.
+    // Enough uses for it? Spent only once an attack has actually rolled. Luck it costs (Onslaught): spent now.
     const cost = Number(act.cost ?? 1);
     if (!this._canSpend(cost)) return null;
+    if (!(await this._spendActLuck(act))) return null;
     const notes = [];
     if (act.text) notes.push(`${this.name}: ${act.text}`);
     if (cost > 0 && this.usesCount) notes.push(ArneyanItem.usesLeftText(this.usesCount, cost));
@@ -2211,15 +2331,25 @@ export class ArneyanItem extends Item {
       const { wildShape } = await import("./transform.mjs");
       return wildShape(this, event);
     }
-    // Features with options: one goes straight through, several ask which.
+    // Features with options: one goes straight through, several ask which. A switch that's on with options of its own
+    // (a Shifter's lineage while shifted) asks: one of them, or switch it off.
     const acts = this.availableActivities;
+    if (acts.length && sys.toggle && sys.active) {
+      const content = `<p>${esc(this.name)} is on.</p><div class="arn-acts">${acts.map((a, i) => `<label class="arn-act"><input type="radio" name="act" value="${i}" ${i === 0 ? "checked" : ""}>
+        <strong>${esc(a.name)}</strong><br><small>${esc(a.text)}</small></label>`).join("")}<label class="arn-act"><input type="radio" name="act" value="-2"> <strong>Switch it off</strong></label></div>`;
+      const pick = await DialogV2.wait({ window: { title: this.name, icon: "fa-solid fa-hand-sparkles" }, classes: ["arneyan"], position: { width: 420 }, content,
+        buttons: [{ action: "ok", label: "Use", default: true, callback: (ev, btn) => Number(btn.form.querySelector("input[name=act]:checked")?.value ?? -1) }, { action: "cancel", label: "Cancel" }],
+        rejectClose: false });
+      if (typeof pick !== "number" || pick === -1) return;
+      if (pick >= 0) return this._useActivity(acts[pick], event);
+    }
     if (acts.length && !sys.toggle) {
       let act = acts[0];
       if (acts.length > 1) {
         const counted = this.usesCount;
         const usesLeft = counted ? counted.value : null;
         const content = `<p>${esc(this.name)}${counted ? ` (${esc(ArneyanItem.usesLeftText(counted))})` : ""}: pick one.</p>
-          <div class="arn-acts">${acts.map((a, i) => `<label class="arn-act"><input type="radio" name="act" value="${i}" ${i === 0 ? "checked" : ""} ${(a.cost ?? 1) > 0 && usesLeft !== null && usesLeft < (a.cost ?? 1) ? "disabled" : ""}>
+          <div class="arn-acts">${acts.map((a, i) => `<label class="arn-act"><input type="radio" name="act" value="${i}" ${i === 0 ? "checked" : ""} ${(a.cost ?? 1) > 0 && usesLeft !== null && usesLeft < (a.cost ?? 1) && !((a.cost ?? 1) === 1 && this.luckUseLeft > 0) ? "disabled" : ""}>
             <strong>${esc(a.name)}</strong>${(a.cost ?? 1) === 0 ? ` <em>(${a.per ? `per ${esc(a.per)}` : "no use spent"})</em>` : ""}<br><small>${esc(a.text)}</small></label>`).join("")}</div>`;
         const pick = await DialogV2.wait({ window: { title: this.name, icon: "fa-solid fa-hand-sparkles" }, classes: ["arneyan"], position: { width: 420 }, content,
           buttons: [{ action: "ok", label: "Use", default: true, callback: (ev, btn) => Number(btn.form.querySelector("input[name=act]:checked")?.value ?? -1) }, { action: "cancel", label: "Cancel" }],
@@ -2239,13 +2369,17 @@ export class ArneyanItem extends Item {
         await this.update({ "system.active": on });
       }
       if (on) await this._reacted();
-      return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(this.img)}" alt=""> <span>${esc(this.name)}</span></header><p>${on ? "Switched on" : "Switched off"}.</p></div>` });
+      // Temporary HP each time it's switched on (a Beasthide Shifter's Constitution modifier).
+      const temp = on ? await this._switchTemp() : "";
+      return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(this.img)}" alt=""> <span>${esc(this.name)}</span></header><p>${on ? "Switched on" : "Switched off"}.${temp ? ` ${esc(temp)}` : ""}</p></div>` });
     }
     const counted = this.usesCount;
     if (!(await this._spendUses(1))) return;
     await this._reacted();
     let dc = sys.dc;
     // A manoeuvre that forces a save (Shield Blow) uses Strength or Dexterity, whichever is higher (books v0.10.25).
+    // An ancestry trait's save uses the Ancestry Save DC, for the attribute its text names (Constitution by default).
+    if (!dc && sys.save && sys.kind === "ancestry" && actor?.type === "character") dc = actor.getRollData?.()?.ancDC?.[ancestryAbility(this)] ?? null;
     if (!dc && sys.save && actor?.type === "character") dc = (sys.kind === "action" ? actor.system.martialDC : null) || actor.system.classDC;
     if (!dc && sys.save && actor?.type === "npc") dc = actor.system.spellDC;
     // A feature's effects scale with its class level (Stun Attack: 1d4 rounds from Monk 10th).

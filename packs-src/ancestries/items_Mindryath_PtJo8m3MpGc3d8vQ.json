@@ -33,7 +33,22 @@
    },
    {
     "name": "Roving Grace",
-    "text": "Once per day, cross between the Feywild and the material plane without a portal or ritual, arriving at the matching point on the other plane; you cannot bring passengers."
+    "text": "Once per day, cross between the Feywild and the material plane without a portal or ritual, arriving at the matching point on the other plane; you cannot bring passengers.",
+    "uses": {
+     "max": 1,
+     "value": 1,
+     "per": "day",
+     "formula": "",
+     "luck": 0
+    },
+    "activities": [
+     {
+      "name": "Roving Grace",
+      "kind": "note",
+      "cost": 1,
+      "text": "Cross between the Feywild and the material plane without a portal or ritual, arriving at the matching point on the other plane (no passengers)."
+     }
+    ]
    },
    {
     "name": "One Druid cantrip at creation",

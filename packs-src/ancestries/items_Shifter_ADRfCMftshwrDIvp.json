@@ -59,7 +59,29 @@
       "max": 1,
       "per": "encounter",
       "formula": ""
-     }
+     },
+     "activities": [
+      {
+       "name": "Knock it Prone",
+       "kind": "save",
+       "save": "fort",
+       "ability": "str",
+       "cost": 0,
+       "effect": "Prone (Longtooth)",
+       "text": "Once per round, when you hit a creature an ally also threatens: it falls Prone if it is no larger than you (Fortitude save, Ancestry Save DC, Strength, negates)."
+      }
+     ],
+     "applies": [
+      {
+       "name": "Prone (Longtooth)",
+       "target": "target",
+       "rounds": "",
+       "statuses": [
+        "prone"
+       ],
+       "rules": []
+      }
+     ]
     },
     {
      "name": "Canidae-Wildhunt",
@@ -131,8 +153,8 @@
      },
      "rules": [
       {
-       "key": "note.init",
-       "value": "Beasthide: temporary HP equal to your Constitution modifier each time you shift.",
+       "key": "switch.temp",
+       "value": "@con.mod",
        "when": "",
        "label": ""
       },
@@ -222,7 +244,29 @@
       "max": 1,
       "per": "encounter",
       "formula": ""
-     }
+     },
+     "activities": [
+      {
+       "name": "Through its space",
+       "kind": "save",
+       "save": "fort",
+       "ability": "str",
+       "cost": 0,
+       "effect": "Prone (Gorebrute)",
+       "text": "Move through an enemy's space: it makes a Fortitude save (Ancestry Save DC, Strength) or is knocked Prone (once per creature per turn, up to one size larger)."
+      }
+     ],
+     "applies": [
+      {
+       "name": "Prone (Gorebrute)",
+       "target": "target",
+       "rounds": "",
+       "statuses": [
+        "prone"
+       ],
+       "rules": []
+      }
+     ]
     },
     {
      "name": "Ophidian",
@@ -252,7 +296,29 @@
       "max": 1,
       "per": "encounter",
       "formula": ""
-     }
+     },
+     "activities": [
+      {
+       "name": "Venom",
+       "kind": "save",
+       "save": "fort",
+       "ability": "con",
+       "cost": 0,
+       "effect": "Poisoned (Ophidian)",
+       "text": "A successful unarmed bite while shifted: Fortitude save (Ancestry Save DC, Constitution) or the target is Poisoned."
+      }
+     ],
+     "applies": [
+      {
+       "name": "Poisoned (Ophidian)",
+       "target": "target",
+       "rounds": "",
+       "statuses": [
+        "poisoned"
+       ],
+       "rules": []
+      }
+     ]
     }
    ]
   },

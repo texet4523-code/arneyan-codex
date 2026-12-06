@@ -38,7 +38,9 @@ export function effectFields() {
       target: new StringField({ required: true, blank: false, initial: "target", choices: () => ({ self: "Self", target: "Targets" }) }),
       rounds: str(),
       statuses: new ArrayField(new StringField({ required: true, blank: false })),
-      rules: new ArrayField(ruleField())
+      rules: new ArrayField(ruleField()),
+      /** What ends it early on the creature that has it: "attack", "cast" or both ("attack, cast"; Invisibility). */
+      endsOn: str()
     })),
     /** Auras this grants (see module/auras.mjs): radius, who, rules for those inside, what happens at their turn. */
     auras: new ArrayField(new ObjectField()),
@@ -112,13 +114,16 @@ export const usesField = () => new SchemaField({
   max: int(0, { min: 0 }),
   per: new StringField({ required: true, blank: true, initial: "", choices: () => ARNEYAN.usesPer }),
   formula: str(),
-  pool: str()
+  pool: str(),
+  /** How many more uses 1 Luck each can buy in a period once these run out ("1 Luck for a second use"). */
+  luck: int(0, { min: 0 })
 });
 
 /**
  * What a player picks when using a feature or feat (Lay on Hands: Heal, Cure Disease, Divine Healing). Several: a
- * prompt. Kinds: heal, temp, damage, check, save, note, roll (a formula posted to chat) and attacks (several weapon
- * attacks in one go: Twin Nock, Combat Dominance, Extra Attack). Numbers that grow with level are a level table,
+ * prompt. Kinds: heal, temp, damage, check, save, note, roll (a formula posted to chat), attacks (several weapon
+ * attacks in one go: Twin Nock, Combat Dominance, Extra Attack) and spell (casts the spell named in `formula` without a
+ * slot: an ancestry's innate spell, at character level, DC from `ability`). Numbers that grow with level are a level table,
  * "4:2, 8:3, 12:4" (2 from 4th, 3 from 8th, 4 from 12th), or a formula with @cl (the class level).
  */
 export const activityField = () => new ArrayField(new SchemaField({
@@ -164,7 +169,9 @@ export const activityField = () => new ArrayField(new SchemaField({
   /** The item's effects this option offers (names, comma-separated): a pool's options each apply their own. "" = all. */
   effect: str(),
   /** Spends any number of the feature's uses, asked when used (Lay on Hands' healing points); @spent in the formula. */
-  spendAny: new BooleanField({ initial: false })
+  spendAny: new BooleanField({ initial: false }),
+  /** Luck this option costs each time (a Half-Orc's Onslaught; a Duergar's Enlarge/Reduce in place of a second use). */
+  luck: int(0, { min: 0 })
 }));
 
 class BaseItemData extends foundry.abstract.TypeDataModel {

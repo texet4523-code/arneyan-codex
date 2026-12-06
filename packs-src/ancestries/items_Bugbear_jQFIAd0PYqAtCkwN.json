@@ -25,11 +25,35 @@
   "traitList": [
    {
     "name": "+5ft reach on melee attacks",
-    "text": "+5ft reach on melee attacks."
+    "text": "+5ft reach on melee attacks.",
+    "rules": [
+     {
+      "key": "reach",
+      "value": "5",
+      "when": "",
+      "label": "Bugbear"
+     }
+    ]
    },
    {
     "name": "Once per encounter",
-    "text": "Once per encounter, bonus damage = character level vs a creature that hasn't acted yet (1 Luck for a second trigger per encounter)."
+    "text": "Once per encounter, bonus damage = character level vs a creature that hasn't acted yet (1 Luck for a second trigger per encounter).",
+    "uses": {
+     "max": 1,
+     "value": 1,
+     "per": "encounter",
+     "formula": "",
+     "luck": 1
+    },
+    "activities": [
+     {
+      "name": "Bonus damage",
+      "kind": "damage",
+      "formula": "@level",
+      "cost": 1,
+      "text": "Bonus damage equal to your character level against a creature that hasn't acted yet this encounter."
+     }
+    ]
    },
    {
     "name": "Advantage on Stealth checks despite size",

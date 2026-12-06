@@ -746,7 +746,14 @@
      },
      {
       "name": "Stonebraced",
-      "text": "Once per day, treat an incoming critical hit as a normal hit, or ignore a knockdown."
+      "text": "Once per day, treat an incoming critical hit as a normal hit, or ignore a knockdown.",
+      "uses": {
+       "max": 1,
+       "value": 1,
+       "per": "day",
+       "formula": "",
+       "luck": 0
+      }
      },
      {
       "name": "Weapon training",
@@ -804,6 +811,12 @@
       "value": "-1",
       "when": "Perception in darkness, seeing by darkvision (no colour or fine detail; light washes it out)",
       "label": ""
+     },
+     {
+      "key": "speed.steady",
+      "value": "1",
+      "when": "",
+      "label": "Dwarf: speed not reduced by encumbrance"
      }
     ],
     "toggle": false,
@@ -943,7 +956,14 @@
     "kind": "ancestry",
     "level": 1,
     "className": "Dwarf (Tenor Hold)",
-    "rules": []
+    "rules": [],
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "",
+     "luck": 0
+    }
    },
    "flags": {
     "arneyan": {

@@ -33,7 +33,35 @@
    },
    {
     "name": "Speech of Beast and Leaf",
-    "text": "Speech of Beast and Leaf (simple communication with beasts/plants). Once per day: invisible as part of your movement until you attack or cast, or until the end of your next turn (1 Luck for extra use)."
+    "text": "Speech of Beast and Leaf (simple communication with beasts/plants). Once per day: invisible as part of your movement until you attack or cast, or until the end of your next turn (1 Luck for extra use).",
+    "uses": {
+     "max": 1,
+     "value": 1,
+     "per": "day",
+     "formula": "",
+     "luck": 1
+    },
+    "activities": [
+     {
+      "name": "Vanish",
+      "kind": "note",
+      "cost": 1,
+      "effect": "Invisible (Firbolg)",
+      "text": "As part of your movement: invisible until you attack or cast, or until the end of your next turn."
+     }
+    ],
+    "applies": [
+     {
+      "name": "Invisible (Firbolg)",
+      "target": "self",
+      "rounds": "2",
+      "statuses": [
+       "invisible"
+      ],
+      "rules": [],
+      "endsOn": "attack, cast"
+     }
+    ]
    },
    {
     "name": "Advantage on Wisdom",

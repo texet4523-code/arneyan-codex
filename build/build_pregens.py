@@ -466,15 +466,35 @@ def build():
                 pick = next((o for o in ch.get("options", []) if note and (norm(o["name"]).split(" (")[0] in note or note.split(",")[0] in norm(o["name"]))), None)
                 label = anc["name"] + (f" ({pick['name'].split(' (')[0]})" if pick else "")
                 anc_item["name"] = label
-                grants = [(t["name"], t["text"], t.get("rules", [])) for t in anc["system"].get("traitList", [])]
+                def extras(t):
+                    # As progression.mjs traitExtras: uses, buttons, save, damage and effects ("@choice": the pick's type).
+                    ty = lambda v: (pick or {}).get("damageType", "") if v == "@choice" else v
+                    out = {}
+                    if t.get("uses"):
+                        u = t["uses"]; out["uses"] = {"value": u["max"], "max": u["max"], "per": u.get("per", ""), "formula": u.get("formula", ""), "luck": u.get("luck", 0)}
+                    if t.get("activities"):
+                        out["activities"] = [{**a, **({"damageType": ty(a["damageType"])} if a.get("damageType") else {})} for a in t["activities"]]
+                    for k in ("applies", "save", "damage"):
+                        if t.get(k):
+                            out[k] = t[k]
+                    if t.get("damageType"):
+                        out["damageType"] = ty(t["damageType"])
+                    return out
+                grants = [(t["name"], t["text"], t.get("rules", []), extras(t)) for t in anc["system"].get("traitList", [])]
                 if pick:  # its resistances count; its speed is already in the sheet's speed
-                    grants.insert(0, (f"{ch['label']}: {pick['name']}", pick["text"], [r for r in pick.get("rules", []) if r["key"] != "speed"]))
-                for gi, (gname, gtext, grules) in enumerate(grants):
+                    grants.insert(0, (f"{ch['label']}: {pick['name']}", pick["text"], [r for r in pick.get("rules", []) if r["key"] != "speed"], extras(pick)))
+                for gi, (gname, gtext, grules, gextra) in enumerate(grants):
                     _id = fid("pregen-item", actor_id, f"anc-{gi}")
                     items.append({"_id": _id, "_key": f"!actors.items!{actor_id}.{_id}", "name": gname, "type": "ability", "img": anc.get("img", ""),
                                   "effects": [], "system": {"description": f"<p>{html.escape(gtext)}</p>", "kind": "ancestry", "level": 1,
-                                                            "className": label, "rules": grules},
+                                                            "className": label, "rules": grules, **gextra},
                                   "flags": {SYS: {"grantedBy": anc_item["_id"], "source": f"{anc_item['_id']}.{gname}"}}})
+                for gi, t in enumerate(t for t in anc["system"].get("traitList", []) if t.get("weapon")):
+                    w = t["weapon"]; _id = fid("pregen-item", actor_id, f"anc-w{gi}")
+                    items.append({"_id": _id, "_key": f"!actors.items!{actor_id}.{_id}", "name": w["name"], "type": "weapon", "img": "systems/arneyan/assets/icons/action-fist.svg",
+                                  "effects": [], "system": {"damage": w["damage"], "damageType": w["damageType"], "ability": "str", "ranged": False, "traits": "Subdual", "equipped": True, "slots": 0,
+                                                            "description": f"<p>{html.escape(w['name'])} unarmed strike ({html.escape(anc['name'])}): {w['damage']} + Strength modifier. Like any unarmed strike it deals subdual damage unless a feature says otherwise (Codex).</p>"},
+                                  "flags": {SYS: {"grantedBy": anc_item["_id"], "source": f"{anc_item['_id']}.{w['name']}"}}})
                 anc_item["flags"][SYS] = {"ancestry": {"choice": pick["name"] if pick else "", "family": "", "applied": {}}}
             else:
                 miss("ancestry", c["ancestry"])

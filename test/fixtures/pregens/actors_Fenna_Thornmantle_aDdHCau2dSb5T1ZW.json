@@ -720,13 +720,43 @@
          "when": "",
          "label": ""
         }
+       ],
+       "uses": {
+        "max": 1,
+        "value": 1,
+        "per": "day",
+        "formula": "",
+        "luck": 0
+       },
+       "activities": [
+        {
+         "name": "Camouflage",
+         "kind": "note",
+         "cost": 1,
+         "text": "As part of your movement in natural terrain: undetectable to passive notice until you move or act."
+        }
        ]
       },
       {
        "name": "Iiria Elf (Jinia coastal)",
        "text": "weapon training (Sword, Short; Bow, Long; Spear; Net), Advantage on checks/saves involving navigation/sailing/coastal environments, Advantage on Perception at sea or on coastlines, Sea Legs (once per day: reroll a failed Reflex save while aboard a vessel or in open water).",
        "bonuses": {},
-       "rules": []
+       "rules": [],
+       "uses": {
+        "max": 1,
+        "value": 1,
+        "per": "day",
+        "formula": "",
+        "luck": 0
+       },
+       "activities": [
+        {
+         "name": "Sea Legs",
+         "kind": "note",
+         "cost": 1,
+         "text": "Reroll a failed Reflex save while aboard a vessel or in open water (the reroll button on the save's card spends it)."
+        }
+       ]
       }
      ]
     },
@@ -788,7 +818,22 @@
     "kind": "ancestry",
     "level": 1,
     "className": "Elf (Saevren)",
-    "rules": []
+    "rules": [],
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "",
+     "luck": 0
+    },
+    "activities": [
+     {
+      "name": "Camouflage",
+      "kind": "note",
+      "cost": 1,
+      "text": "As part of your movement in natural terrain: undetectable to passive notice until you move or act."
+     }
+    ]
    },
    "flags": {
     "arneyan": {

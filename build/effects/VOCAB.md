@@ -39,6 +39,9 @@ More numbers:
 - `dr` (damage reduction against every hit)
 - `heal.perdie` (extra HP per healing die rolled)
 - `speed.fly` (fly speed in feet)
+- `reach` (feet added to the creature's melee reach: a Bugbear's +5ft)
+- `crit.dice` (extra weapon damage dice on a critical hit, of the weapon's die: a Half-Orc's Brutal Strikes)
+- `light.bright`, `light.dim` (the creature's token gives light this far, in feet: an Aasimar's light)
 
 Applied once when an effect lands (only inside `applies`):
 - `hp.temp` (temporary HP; dice allowed, e.g. "1d8")
@@ -46,6 +49,7 @@ Applied once when an effect lands (only inside `applies`):
 
 Multipliers and flags:
 - `speed.mult` (0.5 halves, 2 doubles, 0 = speed 0; several multiply together), `hp.mult` (0.5 halves Max HP)
+- `speed.steady` (1 = speed isn't reduced by being over the inventory limit: Dwarf, Duergar)
 - `no.cast` (1 = cannot cast spells), `no.act` (1 = no actions or reactions), `no.reactions` (1)
 
 Advantage (+1) / Disadvantage (-1), on the creature's own rolls:
@@ -53,6 +57,9 @@ Advantage (+1) / Disadvantage (-1), on the creature's own rolls:
 - `adv.save`, `adv.save.fort`, `adv.save.ref`, `adv.save.will`
 - `adv.check`, `adv.check.str` … `adv.check.cha`, `adv.skill`
 - `adv.init`, `adv.luck`, `adv.concentration`
+
+When the item is switched on:
+- `switch.temp` (temporary HP, a number or @-formula, each time it's switched on: a Beasthide Shifter's `@con.mod`)
 
 After a long rest:
 - `rest.heal` (number or @-formula: HP regained on top of the usual; the Monk's Fast Healing, `@cl`; books v0.10.38)
@@ -64,6 +71,8 @@ Against this creature (when it is the target):
 - `adv.against.first.mine` (+1: the first attack each round against it by the creature whose feature put the effect
   there has Advantage; nobody else's; books v0.10.38, the Ranger's Marked Prey)
 - `crit.against.close` (1: melee hits from within 5ft are critical)
+- `damage.against.mine` ("+1d6 necrotic": extra damage on hits by the creature whose feature put the effect there, rolled as a
+  rider of its own type; Hex Brand), `crit.against.mine` (19: that creature's attacks on it are critical from this natural roll)
 
 Automatic failure (value 1):
 - `fail.save.fort` `fail.save.ref` `fail.save.will`, `fail.check.str` … `fail.check.cha`
@@ -89,7 +98,7 @@ Notes (value is reminder text shown on the matching chat card):
 - **applies**: a spell or ability puts an effect on `self` or `target`(s) when used:
   `{ "name", "target": "self"|"target", "rounds": number|formula (0 = until removed; 10 rounds = 1 minute;
      "encounter" = until the encounter ends, books v0.10.25),
-     "statuses": [condition ids], "rules": [...] }`.
+     "statuses": [condition ids], "rules": [...], "endsOn": "attack, cast" (optional: attacking or casting ends it) }`.
   Concentration spells are linked to the caster automatically.
 
 ## Condition ids

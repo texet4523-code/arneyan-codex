@@ -1334,7 +1334,38 @@
      },
      {
       "name": "Innate Dancing Lights at will",
-      "text": "Innate Dancing Lights at will; Darkness or Faerie Fire, 1/day (choose one when cast; Faerie Fire allows a Reflex save, Ancestry Save DC, Charisma)."
+      "text": "Innate Dancing Lights at will; Darkness or Faerie Fire, 1/day (choose one when cast; Faerie Fire allows a Reflex save, Ancestry Save DC, Charisma).",
+      "uses": {
+       "max": 1,
+       "value": 1,
+       "per": "day",
+       "formula": "",
+       "luck": 0
+      },
+      "activities": [
+       {
+        "name": "Dancing Lights",
+        "kind": "spell",
+        "formula": "Dancing Lights",
+        "cost": 0,
+        "text": "At will."
+       },
+       {
+        "name": "Darkness",
+        "kind": "spell",
+        "formula": "Darkness",
+        "cost": 1,
+        "text": "Once a day (Darkness or Faerie Fire)."
+       },
+       {
+        "name": "Faerie Fire",
+        "kind": "spell",
+        "formula": "Faerie Fire",
+        "ability": "cha",
+        "cost": 1,
+        "text": "Once a day (Darkness or Faerie Fire): Reflex save, Ancestry Save DC, Charisma."
+       }
+      ]
      },
      {
       "name": "Weapon training",
@@ -1498,7 +1529,38 @@
     "kind": "ancestry",
     "level": 1,
     "className": "Nu'Dravi (Drow)",
-    "rules": []
+    "rules": [],
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "",
+     "luck": 0
+    },
+    "activities": [
+     {
+      "name": "Dancing Lights",
+      "kind": "spell",
+      "formula": "Dancing Lights",
+      "cost": 0,
+      "text": "At will."
+     },
+     {
+      "name": "Darkness",
+      "kind": "spell",
+      "formula": "Darkness",
+      "cost": 1,
+      "text": "Once a day (Darkness or Faerie Fire)."
+     },
+     {
+      "name": "Faerie Fire",
+      "kind": "spell",
+      "formula": "Faerie Fire",
+      "ability": "cha",
+      "cost": 1,
+      "text": "Once a day (Darkness or Faerie Fire): Reflex save, Ancestry Save DC, Charisma."
+     }
+    ]
    },
    "flags": {
     "arneyan": {

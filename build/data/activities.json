@@ -4604,5 +4604,41 @@
   ],
   "confidence": "high",
   "why": "HB v0.10.103 (3rd level). The DC is the Class Save DC with Charisma as its attribute."
+ },
+ "Hex Brand|Pact of the Blade (Warlock)": {
+  "activities": [],
+  "uses": {
+   "max": 1,
+   "per": "encounter",
+   "formula": "1:1, 9:2"
+  },
+  "confidence": "high",
+  "why": "HB 0.10.103: once per encounter, twice from 9th (Pact improves). The attack card's Hex Brand button spends it (marks.mjs)."
+ },
+ "Dossier|Assassin": {
+  "activities": [
+   {
+    "name": "Dossier",
+    "kind": "note",
+    "cost": 0,
+    "text": "Put a Dossier on a creature you made a successful Case Target check against: it counts as all the study a Death Attack needs, and it is your Studied target from the start of your next fight with it.",
+    "effect": "Dossier"
+   }
+  ],
+  "confidence": "high",
+  "why": "A mark to apply (QoL review, F-R20)."
+ },
+ "Contract|Hunter (Ranger)": {
+  "activities": [
+   {
+    "name": "Name your quarry",
+    "kind": "note",
+    "cost": 0,
+    "text": "Before a hunt, name your quarry (one creature, or one band, brood or nest the GM agrees to): target it and apply Quarry.",
+    "effect": "Quarry (Contract)"
+   }
+  ],
+  "confidence": "high",
+  "why": "A mark to apply (QoL review, F-R20)."
  }
 }

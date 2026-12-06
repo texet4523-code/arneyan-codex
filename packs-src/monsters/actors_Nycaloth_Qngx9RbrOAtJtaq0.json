@@ -474,7 +474,8 @@
       "statuses": [
        "invisible"
       ],
-      "rules": []
+      "rules": [],
+      "endsOn": "attack, cast"
      }
     ]
    },

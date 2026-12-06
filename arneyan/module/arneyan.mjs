@@ -47,6 +47,8 @@ import { registerSolo } from "./solo.mjs";
 import { registerTurns } from "./turns.mjs";
 import { registerOutOfTurn } from "./outofturn.mjs";
 import { registerRiders } from "./riders.mjs";
+import { registerRerolls } from "./reroll.mjs";
+import { registerMarks } from "./marks.mjs";
 import { registerMetamagic } from "./metamagic.mjs";
 import { registerRedo } from "./redo.mjs";
 import { registerUndying } from "./undying.mjs";
@@ -126,6 +128,8 @@ Hooks.once("init", () => {
   registerTurns();
   registerOutOfTurn();
   registerRiders();
+  registerRerolls();
+  registerMarks();
   registerMetamagic();
   Object.assign(game.arneyan, { useItem, abilityScores, importActor: actor => importDialog(actor ?? null), calendar: () => ArneyanCalendar.open(), maps: () => ArneyanMapBrowser.open(), terrainEncounter });
 

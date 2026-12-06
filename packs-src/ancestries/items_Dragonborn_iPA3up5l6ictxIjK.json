@@ -25,7 +25,17 @@
   "traitList": [
    {
     "name": "Draconic type",
-    "text": "Choose fire, cold, lightning, poison or acid at creation. Once per day breath weapon of that type: line or cone, damage = character level, Reflex save for half (Ancestry Save DC, Constitution; 1 Luck for an extra use)."
+    "text": "Choose fire, cold, lightning, poison or acid at creation. Once per day breath weapon of that type: line or cone, damage = character level, Reflex save for half (Ancestry Save DC, Constitution; 1 Luck for an extra use).",
+    "uses": {
+     "max": 1,
+     "value": 1,
+     "per": "day",
+     "formula": "",
+     "luck": 1
+    },
+    "save": "ref",
+    "damage": "@level",
+    "damageType": "@choice"
    },
    {
     "name": "Resistance 5",
@@ -54,7 +64,8 @@
        "when": "",
        "label": ""
       }
-     ]
+     ],
+     "damageType": "fire"
     },
     {
      "name": "Cold",
@@ -67,7 +78,8 @@
        "when": "",
        "label": ""
       }
-     ]
+     ],
+     "damageType": "cold"
     },
     {
      "name": "Lightning",
@@ -80,7 +92,8 @@
        "when": "",
        "label": ""
       }
-     ]
+     ],
+     "damageType": "lightning"
     },
     {
      "name": "Poison",
@@ -93,7 +106,8 @@
        "when": "",
        "label": ""
       }
-     ]
+     ],
+     "damageType": "poison"
     },
     {
      "name": "Acid",
@@ -106,7 +120,8 @@
        "when": "",
        "label": ""
       }
-     ]
+     ],
+     "damageType": "acid"
     }
    ]
   },

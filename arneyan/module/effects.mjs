@@ -800,7 +800,7 @@ export async function effectDataFor(entry, item, { cl = 1, caster = null } = {})
     origin: item.uuid,
     statuses: (entry.statuses ?? []).filter(s => s in ARNEYAN.conditions),
     description: item.system.description ?? "",
-    flags: { [SYS]: { rules, cl, sourceName: item.name, casterUuid: caster?.uuid ?? null, rounds } }
+    flags: { [SYS]: { rules, cl, sourceName: item.name, casterUuid: caster?.uuid ?? null, rounds, ...(entry.endsOn ? { endsOn: String(entry.endsOn) } : {}) } }
   };
   if (encounter) {
     // Ended by the end of the encounter the caster (or this creature) is in; out of combat, by the next one to end.
@@ -1004,4 +1004,18 @@ export async function expireEffects(combat) {
     await actor.deleteEmbeddedDocuments("ActiveEffect", gone.map(e => e.id).filter(id => actor.effects.has(id))).catch(() => null);
     ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), whisper: game.users.filter(u => u.isGM).map(u => u.id), content: `<p><strong>${esc(actor.name)}</strong>: ${gone.map(e => esc(e.name)).join(", ")} ended.</p>` });
   }
+}
+
+/**
+ * Effects on a creature that end when it attacks or casts (Invisibility; a Firbolg's or Duergar's vanishing): removed
+ * now. `what` is "attack" or "cast". Returns their names.
+ */
+export async function endOnAction(actor, what) {
+  if (!actor?.isOwner) return [];
+  const gone = [...(actor.effects ?? [])].filter(e => String(e.flags?.[SYS]?.endsOn ?? "").split(/[,\s]+/).includes(what));
+  if (!gone.length) return [];
+  await actor.deleteEmbeddedDocuments("ActiveEffect", gone.map(e => e.id)).catch(() => null);
+  const names = [...new Set(gone.map(e => e.name))];
+  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>${foundry.utils.escapeHTML(actor.name)} ${what === "cast" ? "casts" : "attacks"}: ${foundry.utils.escapeHTML(names.join(", "))} ends.</p>` }).catch(() => null);
+  return names;
 }

@@ -25,7 +25,12 @@
   "traitList": [
    {
     "name": "Horns unarmed strike",
-    "text": "1d8 + Strength modifier."
+    "text": "1d8 + Strength modifier.",
+    "weapon": {
+     "name": "Horns",
+     "damage": "1d8",
+     "damageType": "piercing"
+    }
    },
    {
     "name": "Powerful Build",

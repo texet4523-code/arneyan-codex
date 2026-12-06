@@ -144,6 +144,9 @@ def build():
         for old, new in DRAGONBORN_OLD:
             s["description"] = s["description"].replace(old, new)
         s["traitList"] = DRAGONBORN_TRAITS + [t for t in s.get("traitList", []) if not t["name"].startswith(("Choose a damage type", "Resistance 5", "Draconic type"))]
+        # The breath weapon's use and buttons (build_ancestry_choices.POWERS), on the rewritten traits.
+        from build_ancestry_choices import apply_powers
+        s["traitList"] = apply_powers("Dragonborn", [dict(t) for t in s["traitList"]])
         if json.dumps(s) != before:
             _save(f, d); n["ancestry"] += 1
     for f, d in _each("rules"):

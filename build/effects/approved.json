@@ -82,6 +82,10 @@
     "key": "adv.skill",
     "value": 1,
     "when": "Craft or Engineering skill chosen at creation"
+   },
+   {
+    "key": "note.save",
+    "value": "Automaton: immune to disease and to effects that target biological creatures."
    }
   ],
   "summary": "Immune to poison damage and the poisoned condition; Advantage reminders on forcing and the chosen skill.",
@@ -197,6 +201,11 @@
     "key": "adv.check",
     "value": 1,
     "when": "stonework, underground construction or unusual stonework"
+   },
+   {
+    "key": "speed.steady",
+    "value": 1,
+    "label": "Duergar: speed not reduced by encumbrance"
    }
   ],
   "summary": "Severe Sunlight Sensitivity reminders; Advantage reminders on saves vs illusion/charm/paralysis and stonework.",
@@ -232,6 +241,11 @@
     "key": "adv.skill",
     "value": -1,
     "when": "Perception in darkness, seeing by darkvision (no colour or fine detail; light washes it out)"
+   },
+   {
+    "key": "speed.steady",
+    "value": 1,
+    "label": "Dwarf: speed not reduced by encumbrance"
    }
   ],
   "summary": "Resistance 5 to poison; Advantage reminders on saves vs poison, stonework and the chosen Craft.",
@@ -419,14 +433,10 @@
     "key": "adv.skill",
     "value": 1,
     "when": "skill chosen at creation"
-   },
-   {
-    "key": "note.damage",
-    "value": "Brutal Strikes: on a critical hit add one extra weapon damage die."
    }
   ],
   "summary": "Chosen-skill Advantage reminder; crit damage reminder.",
-  "manual": "Relentless Endurance (once a day); Onslaught costs 1 Luck each time, no daily limit; the extra crit die is not rolled automatically.",
+  "manual": "Relentless Endurance and Brutal Strikes (their traits); Onslaught's button spends 1 Luck.",
   "confidence": "medium",
   "approved": "Kieran in chat, 19 Oct 2026: \"make the ancestry traits and stuff apply\" (ancestries only)"
  },
@@ -651,16 +661,18 @@
     "when": "Intimidation"
    },
    {
-    "key": "note.damage",
-    "value": "Orc: wielding two-handed, reroll 1s on the damage dice once."
-   },
-   {
     "key": "note.attack",
     "value": "Orcish Charge: when you Charge and hit, the target is pushed 5ft."
+   },
+   {
+    "key": "damage.reroll",
+    "value": 1,
+    "weapon": "two-handed",
+    "when": "wielding a weapon two-handed"
    }
   ],
   "summary": "Intimidation Advantage reminder; two-handed reroll reminder; Orcish Charge reminder.",
-  "manual": "Relentless Endurance.",
+  "manual": "Relentless Endurance (its trait applies it).",
   "confidence": "high",
   "approved": "Kieran in chat, 19 Oct 2026: \"make the ancestry traits and stuff apply\" (ancestries only)"
  },
@@ -1438,10 +1450,24 @@
     "when": "to track or tail a creature you made a successful Case Target check against (for a day)"
    }
   ],
-  "summary": "Advantage reminder on tracking or tailing a Cased creature. Updated for books v0.10.58 (R-B59 to R-B64).",
+  "summary": "Passive: Advantage reminder on tracking or tailing a Cased creature. Its button puts a Dossier on the creature (until removed): it counts as studied for a Death Attack, and from 20th (Marked for Death) it makes its Death Attack save with Disadvantage (a reminder on its save).",
   "manual": "It is your Studied target from the start of your next fight with it.",
   "confidence": "high",
-  "from": "Assassin"
+  "from": "Assassin",
+  "applies": [
+   {
+    "name": "Dossier",
+    "target": "target",
+    "rounds": "",
+    "statuses": [],
+    "rules": [
+     {
+      "key": "note.save",
+      "value": "Dossier: an Assassin has a Dossier on it. From Assassin 20th (Marked for Death) it makes its Death Attack save against that Assassin with Disadvantage, whatever its Level."
+     }
+    ]
+   }
+  ]
  },
  "class-features/593xRkBDjDx6BUq7": {
   "name": "Lethal Dose",
@@ -2062,27 +2088,26 @@
     "statuses": [],
     "rules": [
      {
-      "key": "adv.attack",
-      "value": -1,
-      "when": "attacks against anyone but the knight"
+      "key": "adv.against.first.mine",
+      "value": 1
      }
     ]
    },
    {
-    "name": "Challenger",
-    "target": "self",
+    "name": "Challenged: failed save",
+    "target": "target",
     "rounds": "encounter",
     "statuses": [],
     "rules": [
      {
-      "key": "adv.attack.first",
-      "value": 1,
-      "when": "vs the challenged foe"
+      "key": "adv.attack",
+      "value": -1,
+      "when": "attacks against anyone but the Knight who Challenged it"
      }
     ]
    }
   ],
-  "summary": "Foe: Disadvantage reminder on attacks not aimed at you for the encounter (failed Will save). You: first-attack Advantage reminder against it. Your first attack in each encounter Challenges its target automatically, unless you choose another foe (books v0.10.28, K21).",
+  "summary": "Challenged (always): the Knight's first attack each round against it has Advantage (the Knight's alone). Challenged: failed save: Disadvantage reminder on its attacks against anyone but the Knight, for the encounter. The attack card's Challenge button spends the use, marks the foe and posts the Will save (HB v0.10.118, K293).",
   "manual": "The save (the self effect applies either way); apply it on your first attack of the encounter unless you Challenge another foe.",
   "confidence": "high"
  },
@@ -7167,11 +7192,12 @@
     "statuses": [
      "invisible"
     ],
-    "rules": []
+    "rules": [],
+    "endsOn": "attack, cast"
    }
   ],
   "summary": "Invisible for up to 1 hour per level.",
-  "manual": "Ends on attacking, casting or dealing damage.",
+  "manual": "Ends on dealing damage another way (a fall, a trap): by hand. Attacking or casting ends it on its own.",
   "confidence": "high"
  },
  "spells/bksfG7IweNFoafhq": {
@@ -11470,6 +11496,75 @@
   ],
   "summary": "Firearm attacks crit on 19-20 (18-20 from 9th, 17-20 from 15th; a crit below 20 still has to hit). From 9th, Dexterity added to firearm damage again, and a firearm critical adds the weapon's dice again, exploding (documents.mjs deadlyShotDice). HB 0.10.106 (R-S51).",
   "manual": "",
+  "confidence": "high"
+ },
+ "kits/akxsXy4uorxfGi6d#1": {
+  "name": "Hex Brand",
+  "from": "Pact of the Blade (Warlock)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Hex Brand",
+    "target": "target",
+    "rounds": "encounter",
+    "statuses": [],
+    "rules": [
+     {
+      "key": "damage.against.mine",
+      "value": "+1d6 necrotic"
+     },
+     {
+      "key": "crit.against.mine",
+      "value": 19
+     }
+    ]
+   }
+  ],
+  "summary": "Brands the creature for the encounter: the Warlock's hits on it deal +1d6 necrotic (a rider die of its own) and are critical on 19 or 20; when it drops, the Warlock is offered HP equal to their Warlock level (marks.mjs).",
+  "manual": "Only on a single target's attack card for the critical range.",
+  "confidence": "high"
+ },
+ "kits/lo7VFmTRPD7VpKro#2": {
+  "name": "Contract",
+  "from": "Hunter (Ranger)",
+  "container": "passive",
+  "applies": [
+   {
+    "name": "Quarry (Contract)",
+    "target": "target",
+    "rounds": "",
+    "statuses": [],
+    "rules": [
+     {
+      "key": "note.save",
+      "value": "Quarry: the Hunter who named it has Advantage on checks to track it, identify it or learn its habits and weaknesses."
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "key": "adv.check",
+    "value": 1,
+    "when": "to track, identify or learn the habits and weaknesses of your named quarry"
+   }
+  ],
+  "summary": "Names a quarry: Advantage reminder on tracking and identifying it; its button marks the creature as your quarry until removed. If you tracked it to the fight, mark it with Marked Prey at the start (by hand).",
+  "manual": "A band, brood or nest: mark each of them.",
+  "confidence": "high"
+ },
+ "kits/lo7VFmTRPD7VpKro#6": {
+  "name": "Twin Marks",
+  "from": "Hunter (Ranger)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "note.attack",
+    "value": "Twin Marks: you may keep two creatures marked at once; Marked Prey's Advantage and Hunter's Tricks apply to either. Your marked prey has Disadvantage on saves against your Hunter's Tricks and your traps."
+   }
+  ],
+  "summary": "Two marked creatures at once (Marked Prey on each); a reminder of the save Disadvantage on Hunter's Tricks and traps.",
+  "manual": "The save Disadvantage is the target's: roll it with Disadvantage.",
   "confidence": "high"
  }
 }

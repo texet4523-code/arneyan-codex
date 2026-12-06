@@ -44,7 +44,62 @@
      "max": 0,
      "per": ""
     },
-    "save": ""
+    "save": "",
+    "activities": [
+     {
+      "name": "Name your quarry",
+      "kind": "note",
+      "formula": "",
+      "damageType": "",
+      "ability": "",
+      "save": "",
+      "text": "Before a hunt, name your quarry (one creature, or one band, brood or nest the GM agrees to): target it and apply Quarry.",
+      "minLevel": 0,
+      "maxLevel": 0,
+      "cost": 0,
+      "per": "",
+      "target": "",
+      "removeConditions": false,
+      "bonus": "",
+      "count": "",
+      "weapons": "",
+      "disadvantage": "",
+      "disUntil": 0,
+      "damageBonus": "",
+      "noStack": "",
+      "targetLevel": "",
+      "reaction": false,
+      "noDamage": false,
+      "effect": "Quarry (Contract)",
+      "spendAny": false
+     }
+    ],
+    "rules": [
+     {
+      "key": "adv.check",
+      "value": "1",
+      "when": "to track, identify or learn the habits and weaknesses of your named quarry",
+      "label": ""
+     }
+    ],
+    "toggle": false,
+    "active": false,
+    "applies": [
+     {
+      "name": "Quarry (Contract)",
+      "target": "target",
+      "rounds": "",
+      "statuses": [],
+      "rules": [
+       {
+        "key": "note.save",
+        "value": "Quarry: the Hunter who named it has Advantage on checks to track it, identify it or learn its habits and weaknesses.",
+        "when": "",
+        "label": ""
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Lone Hunter",
@@ -88,7 +143,17 @@
      "max": 0,
      "per": ""
     },
-    "save": ""
+    "save": "",
+    "rules": [
+     {
+      "key": "note.attack",
+      "value": "Twin Marks: you may keep two creatures marked at once; Marked Prey's Advantage and Hunter's Tricks apply to either. Your marked prey has Disadvantage on saves against your Hunter's Tricks and your traps.",
+      "when": "",
+      "label": ""
+     }
+    ],
+    "toggle": false,
+    "active": false
    }
   ]
  },

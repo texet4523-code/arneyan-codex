@@ -1,6 +1,32 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.151 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.152 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.152
+
+Ancestry powers and marks, the first batch from the QoL review. Your world updates itself when you load it.
+
+- **Ancestry powers have buttons and counts.** Every once-a-day (or once-an-encounter) power has its own uses on the sheet. Where the book allows "1 Luck for a second use", a use with none left asks to spend 1 Luck. The powers:
+  - Dragonborn breath weapon: Reflex save card at your Ancestry Save DC, and your draconic type's damage (character level).
+  - Tiefling Fiendish Retort: your bloodline's damage, twice a day from 11th.
+  - Innate spells cast at your level: Drow Dancing Lights, Darkness and Faerie Fire; Deep Gnome Blindness/Deafness; Duergar Enlarge/Reduce for 1 Luck.
+  - Duergar and Firbolg vanishing: Invisible, ending when you attack or cast.
+  - Goliath Mountain Endurance and Dwarf Stonebraced: offered privately when they apply (when hurt; on a critical hit).
+  - Bugbear and Goblin bonus damage, Lizardfolk Swamp's Grip (Fortitude save, then Restrained), Changeling, Mindryath, Wood Elf and Automaton powers, an Aasimar's light, wings (fly speed from 3rd) and Ascension (5th).
+  - Half-Orc Onslaught: one more attack for 1 Luck.
+- **Rules that now apply themselves:** a Half-Orc's Brutal Strikes (one more weapon die on a critical), an Orc's two-handed reroll of 1s, a Bugbear's longer reach, Dwarves and Duergar keeping their speed when over the inventory limit, a Beasthide Shifter's temporary HP each time it shifts, and Half-Orc and Orc Relentless Endurance (dropping to 1 HP instead of 0, once a day).
+- **Natural weapons:** a Lizardfolk's and Ysoki's Bite and a Minotaur's Horns are weapons on the sheet.
+- **The Ancestry Save DC** (10 + half your level + the attribute) shows as a number in your traits, and the save buttons use it.
+- **Shifters:** using a lineage while shifted offers its save (Longtooth, Gorebrute, Ophidian) or switches it off.
+- **Rerolls on the roll card:** a button under the roll for a Halfling's Lucky (a natural 1, 3 a session), the Lucky feat, Dual Heritage, Clever Fallback (Intelligence checks), Sea Legs (Reflex saves) and Fortune's Favour (your own roll or an ally's within 30ft). The new roll stands.
+- **New session** (GM, Token tools): per-session uses come back.
+- **Marks on the attack card:**
+  - Hex Brand (Pact of the Blade): brand the foe you hit. Your hits on it then deal +1d6 necrotic and are critical on 19 or 20, and you're offered HP equal to your Warlock level when it drops. With Hungering Brand, the brand moves on.
+  - Challenge (Knight): Challenge the foe you attack, with its Will save. You always have Advantage on your first attack each round against it; on a failed save it has Disadvantage against everyone else.
+  - When a marked foe drops, its marker gets a card: Marked Prey's free new mark from 5th, Challenge passing on, Hex Brand's HP.
+  - Dossier (Assassin) and Contract (Hunter) put a mark on a creature; Twin Marks is a reminder; Read the Quarry tells the Ranger the creature's weakest save and Resistances when it's marked.
+- **Invisibility** ends by itself when the invisible creature attacks or casts.
+- **Fixed:** Genasi characters no longer get every caste's line as a trait of their own. The world update names any already on sheets for you to delete.
 
 ## What's new in 0.10.151
 

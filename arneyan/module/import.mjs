@@ -12,7 +12,7 @@
 import { SPELL_ALIASES } from "./spell-aliases.mjs";
 import { ARNEYAN } from "./config.mjs";
 import { weaponKey, groupsOfWeapons } from "./effects.mjs";
-import { syncClassFeatures, syncKitFeatures, familyVisionRules, familyText } from "./progression.mjs";
+import { syncClassFeatures, syncKitFeatures, familyVisionRules, familyText, traitExtras, naturalWeapon } from "./progression.mjs";
 import { bestiarySource } from "./refresh.mjs";
 import { unset } from "./compat.mjs";
 
@@ -425,10 +425,12 @@ async function ancestryGrants(actor, anc, { choice = "", family = "" } = {}) {
     system: { description: `<p>${esc(text)}</p>`, kind: "ancestry", level: 1, className: label, rules, ...extra },
     flags: { [SYS]: { grantedBy: anc.id, source: `${anc.id}.${name}` } }
   });
-  const create = (s.traitList ?? []).filter(t => !(family && t.name === "Family")).map(t => grant(t.name, t.text, t.rules ?? []));
+  const create = (s.traitList ?? []).filter(t => !(family && t.name === "Family")).map(t => grant(t.name, t.text, t.rules ?? [], traitExtras(t, o)));
+  // A trait's natural attack (Bite, Horns) as a weapon, unless the sheet being imported already has it.
+  for (const t of s.traitList ?? []) if (t.weapon && !actor.items.some(i => i.type === "weapon" && i.name === t.weapon.name)) create.push(naturalWeapon(t.weapon, anc));
   // A choice that only counts while switched on (a Shifter's lineage while shifted): a switch with its uses, as the ancestry window gives it.
   if (o) create.unshift(grant(`${s.choice.label}: ${o.name}`, o.text, (o.rules ?? []).map(r => ({ ...r, label: r.label || short })),
-    { ...(o.toggle ? { toggle: true, active: false } : {}), ...(o.uses ? { uses: { ...o.uses } } : {}),
+    { ...(o.toggle ? { toggle: true, active: false } : {}), ...traitExtras(o, o),
       // Its own pick (Beasthide's resisted type, books v0.10.38): asked when it arrives.
       ...(o.optionChoice ? { optionChoice: foundry.utils.deepClone(o.optionChoice) } : {}) }));
   if (family && s.family) create.unshift(grant(`Family: ${family}`, familyText(family), await familyVisionRules(family)));

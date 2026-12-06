@@ -29,11 +29,35 @@
    },
    {
     "name": "Bite unarmed strike",
-    "text": "1d4 + Strength modifier."
+    "text": "1d4 + Strength modifier.",
+    "weapon": {
+     "name": "Bite",
+     "damage": "1d4",
+     "damageType": "piercing"
+    }
    },
    {
     "name": "Swamp's Grip",
-    "text": "Once per day, a successful bite also grapples the target, which must make a Fortitude save (Ancestry Save DC, Strength) or be restrained until the end of your next turn, no extra action required."
+    "text": "Once per day, a successful bite also grapples the target, which must make a Fortitude save (Ancestry Save DC, Strength) or be restrained until the end of your next turn, no extra action required.",
+    "uses": {
+     "max": 1,
+     "value": 1,
+     "per": "day",
+     "formula": "",
+     "luck": 0
+    },
+    "save": "fort",
+    "applies": [
+     {
+      "name": "Restrained (Swamp's Grip)",
+      "target": "target",
+      "rounds": "1",
+      "statuses": [
+       "restrained"
+      ],
+      "rules": []
+     }
+    ]
    },
    {
     "name": "Advantage on Charisma checks towards other…",

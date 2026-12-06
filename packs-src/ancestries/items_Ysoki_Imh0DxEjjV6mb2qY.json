@@ -33,7 +33,12 @@
    },
    {
     "name": "Bite unarmed strike",
-    "text": "1d4 + Strength modifier."
+    "text": "1d4 + Strength modifier.",
+    "weapon": {
+     "name": "Bite",
+     "damage": "1d4",
+     "damageType": "piercing"
+    }
    },
    {
     "name": "Nimble Escape",

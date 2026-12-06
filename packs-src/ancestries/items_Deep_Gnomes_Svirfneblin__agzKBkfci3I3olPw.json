@@ -33,7 +33,24 @@
    },
    {
     "name": "Innate Blindness/Deafness",
-    "text": "1/day (Fortitude save, Ancestry Save DC, Constitution)."
+    "text": "1/day (Fortitude save, Ancestry Save DC, Constitution).",
+    "uses": {
+     "max": 1,
+     "value": 1,
+     "per": "day",
+     "formula": "",
+     "luck": 0
+    },
+    "activities": [
+     {
+      "name": "Blindness/Deafness",
+      "kind": "spell",
+      "formula": "Blindness/Deafness",
+      "ability": "con",
+      "cost": 1,
+      "text": "Cast Blindness/Deafness innately (Fortitude save, Ancestry Save DC, Constitution)."
+     }
+    ]
    },
    {
     "name": "Advantage on Will saves vs magic",

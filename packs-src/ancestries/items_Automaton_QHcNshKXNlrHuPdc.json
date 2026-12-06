@@ -49,6 +49,12 @@
        "value": "1",
        "when": "",
        "label": ""
+      },
+      {
+       "key": "adv.save",
+       "value": "1",
+       "when": "vs forced shutdown, disable or override",
+       "label": "1st Generation"
       }
      ]
     },
@@ -56,7 +62,24 @@
      "name": "2nd Generation and later",
      "text": "Choose one additional Craft, Engineering or precision skill; you have Advantage on checks with it (two chosen skills in total), plus Modular Repair (field maintenance, once per day; restore 1d8 + Constitution modifier HP; 1 Luck for a second use).",
      "bonuses": {},
-     "rules": []
+     "rules": [],
+     "uses": {
+      "max": 1,
+      "value": 1,
+      "per": "day",
+      "formula": "",
+      "luck": 1
+     },
+     "activities": [
+      {
+       "name": "Modular Repair",
+       "kind": "heal",
+       "formula": "1d8 + @con.mod",
+       "target": "self",
+       "cost": 1,
+       "text": "Field maintenance: restore 1d8 + your Constitution modifier HP."
+      }
+     ]
     }
    ]
   },
@@ -83,6 +106,12 @@
     "key": "adv.skill",
     "value": "1",
     "when": "Craft or Engineering skill chosen at creation",
+    "label": ""
+   },
+   {
+    "key": "note.save",
+    "value": "Automaton: immune to disease and to effects that target biological creatures.",
+    "when": "",
     "label": ""
    }
   ],
