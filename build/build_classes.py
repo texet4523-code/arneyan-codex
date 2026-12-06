@@ -54,9 +54,10 @@ def save_of(text):
     # The Rules Voice (HB 0.10.122 on) writes "(Will negates)" and "(Reflex halves)" for "(Will save negates)".
     for m in re.finditer(r"\b(Fortitude|Reflex|Will) (?:save(?!s)|(?=negates\b|halves\b))", text):
         before = text[max(0, m.start() - 24):m.start()]
-        # (HB v0.10.76: "your Will save and your spell DC", the Druid's form keeping its own numbers.)
+        # (HB v0.10.76: "your Will save and your spell DC", the Druid's form keeping its own numbers.) "It must succeed on a
+    # Fortitude save" is a save the feature calls for; "when you succeed on a Will save" is the owner's own.
         # A quoted phrase ('a save a spell calls for with "Will negates"') names a save; it calls for none.
-        if (re.search(r"(succeed on|advantage on|first|your) (an? |the )?$", before, re.I) or text[m.end():m.end() + 7] == " DC is "
+        if (re.search(r"((?<!must )(?<!must also )succeed on|advantage on|first|your) (an? |the )?$", before, re.I) or text[m.end():m.end() + 7] == " DC is "
                 or re.search(r"[\"\u201c]\s*$", before)
                 or re.match(r"\s+with Disadvantage", text[m.end():], re.I)):
             continue

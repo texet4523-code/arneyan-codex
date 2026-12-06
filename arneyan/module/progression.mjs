@@ -170,10 +170,16 @@ function usesOf(html) {
 }
 
 function saveOf(html) {
-  // A save the feature calls for, not a bonus to the owner's own saves ("+1 to Fortitude and Reflex saves").
-  // On the plain text, so a quote before a bold save ("<strong>Will negates</strong>") is seen.
-  const m = String(html).replace(/<[^>]+>/g, "").match(/(?<!(?:succeed on|advantage on|first) (?:an? |the )?)(?<!["\u201c]\s*)\b(Fortitude|Reflex|Will) (?:save(?!s)(?! DC is)|(?=negates\b|halves\b))/i);
-  return m ? { fortitude: "fort", reflex: "ref", will: "will" }[m[1].toLowerCase()] : "";
+  // A save the feature calls for, not a bonus to the owner's own saves ("+1 to Fortitude and Reflex saves"), the
+  // owner's own save ("when you succeed on a Will save"; "it must succeed on a Fortitude save" is one it calls for), or
+  // a save named in quotes ('with "Will negates"'). On the plain text, so a quote before a bold save is seen.
+  const t = String(html).replace(/<[^>]+>/g, "");
+  for (const m of t.matchAll(/\b(Fortitude|Reflex|Will) (?:save(?!s)(?! DC is)|(?=negates\b|halves\b))/gi)) {
+    const before = t.slice(Math.max(0, m.index - 30), m.index);
+    if (/(?:(?<!must )(?<!must also )succeed on|advantage on|first) (?:an? |the )?$/i.test(before) || /["\u201c]\s*$/.test(before)) continue;
+    return { fortitude: "fort", reflex: "ref", will: "will" }[m[1].toLowerCase()];
+  }
+  return "";
 }
 
 /** Remove everything a class or kit granted (when it is deleted). */

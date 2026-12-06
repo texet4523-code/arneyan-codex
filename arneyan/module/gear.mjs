@@ -517,10 +517,6 @@ export async function readScroll(item, event) {
   return useUp(item);
 }
 
-/**
- * Cast a spell from something other than a slot (a scroll, a wand, a staff): the chat card with its save,
- * damage and effect buttons, then the effects on the caster and concentration.
- */
 /** A scroll's line for a reader outside its tradition, when that reads differently ("" when it doesn't). */
 export function scrollOutsideNote(sp, cl, dc) {
   const lvl = Number(sp?.system?.level) || 0;
@@ -530,6 +526,10 @@ export function scrollOutsideNote(sp, cl, dc) {
   return `Read by someone outside its tradition: caster level ${plain}${hasDc ? `, DC ${plainDc}` : ""}.`;
 }
 
+/**
+ * Cast a spell from something other than a slot (a scroll, a wand, a staff): the chat card with its save,
+ * damage and effect buttons, then the effects on the caster and concentration. `note`: one more line under the meta.
+ */
 export async function castSpellCard(actor, sp, { cl, dc, from, note = "" }) {
   // Casting ends what ends on a cast (Invisibility), from a scroll, a wand or an innate spell alike.
   await endOnAction(actor, "cast").catch(() => null);
