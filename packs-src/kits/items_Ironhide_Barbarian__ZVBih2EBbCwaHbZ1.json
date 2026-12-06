@@ -33,7 +33,112 @@
      "max": 0,
      "per": ""
     },
-    "save": ""
+    "save": "",
+    "rules": [],
+    "toggle": false,
+    "active": false,
+    "optionChoice": {
+     "label": "Dragon line",
+     "max": "1",
+     "options": [
+      {
+       "name": "Fire",
+       "text": "Fire (red, gold, brass): Advantage on saves against fire; from 9th, Resistance 5 to fire while raging.",
+       "rules": [
+        {
+         "key": "adv.save",
+         "value": "1",
+         "when": "vs fire (Dragon-kin Resilience)",
+         "label": "Dragon-kin Resilience"
+        },
+        {
+         "key": "resist",
+         "value": "{9:fire 5}",
+         "when": "",
+         "label": "Dragon-kin Resilience",
+         "during": "Rage"
+        }
+       ]
+      },
+      {
+       "name": "Cold",
+       "text": "Cold (white, silver): Advantage on saves against cold; from 9th, Resistance 5 to cold while raging.",
+       "rules": [
+        {
+         "key": "adv.save",
+         "value": "1",
+         "when": "vs cold (Dragon-kin Resilience)",
+         "label": "Dragon-kin Resilience"
+        },
+        {
+         "key": "resist",
+         "value": "{9:cold 5}",
+         "when": "",
+         "label": "Dragon-kin Resilience",
+         "during": "Rage"
+        }
+       ]
+      },
+      {
+       "name": "Lightning",
+       "text": "Lightning (blue, bronze): Advantage on saves against lightning; from 9th, Resistance 5 to lightning while raging.",
+       "rules": [
+        {
+         "key": "adv.save",
+         "value": "1",
+         "when": "vs lightning (Dragon-kin Resilience)",
+         "label": "Dragon-kin Resilience"
+        },
+        {
+         "key": "resist",
+         "value": "{9:lightning 5}",
+         "when": "",
+         "label": "Dragon-kin Resilience",
+         "during": "Rage"
+        }
+       ]
+      },
+      {
+       "name": "Poison",
+       "text": "Poison (green): Advantage on saves against poison; from 9th, Resistance 5 to poison while raging.",
+       "rules": [
+        {
+         "key": "adv.save",
+         "value": "1",
+         "when": "vs poison (Dragon-kin Resilience)",
+         "label": "Dragon-kin Resilience"
+        },
+        {
+         "key": "resist",
+         "value": "{9:poison 5}",
+         "when": "",
+         "label": "Dragon-kin Resilience",
+         "during": "Rage"
+        }
+       ]
+      },
+      {
+       "name": "Acid",
+       "text": "Acid (black, copper): Advantage on saves against acid; from 9th, Resistance 5 to acid while raging.",
+       "rules": [
+        {
+         "key": "adv.save",
+         "value": "1",
+         "when": "vs acid (Dragon-kin Resilience)",
+         "label": "Dragon-kin Resilience"
+        },
+        {
+         "key": "resist",
+         "value": "{9:acid 5}",
+         "when": "",
+         "label": "Dragon-kin Resilience",
+         "during": "Rage"
+        }
+       ]
+      }
+     ],
+     "value": []
+    }
    },
    {
     "name": "Dragon-kin Resilience",
@@ -45,20 +150,7 @@
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.save",
-      "value": "1",
-      "when": "vs fire",
-      "label": ""
-     },
-     {
-      "key": "resist",
-      "value": "fire 5",
-      "when": "while raging, from 9th level",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    },

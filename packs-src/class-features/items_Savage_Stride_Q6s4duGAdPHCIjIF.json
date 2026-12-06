@@ -21,7 +21,25 @@
   "dc": null,
   "damage": "",
   "level": 7,
-  "className": "Barbarian"
+  "className": "Barbarian",
+  "rules": [
+   {
+    "key": "speed",
+    "value": "10",
+    "when": "",
+    "label": "",
+    "during": "Rage"
+   },
+   {
+    "key": "note.check",
+    "value": "Savage Stride (raging): difficult terrain doesn't slow you, and your long and high jumps double.",
+    "when": "",
+    "label": "",
+    "during": "Rage"
+   }
+  ],
+  "toggle": false,
+  "active": false
  },
  "effects": [],
  "folder": "RN91L6Q7BHJcBlKX",

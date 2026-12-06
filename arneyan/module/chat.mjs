@@ -59,16 +59,16 @@ function saveRollers() {
  * Roll a save (or check) for each actor. Creatures this user doesn't control are rolled by the
  * GM's client instead, so a player can target a monster and press "Reflex save DC 14".
  */
-async function rollSavesFor(actors, { save = "", check = "", dc = null, concentration = false, disrupted = false, source = "", event = null } = {}) {
+async function rollSavesFor(actors, { save = "", check = "", dc = null, concentration = false, disrupted = false, source = "", event = null, dis = "" } = {}) {
   const mine = actors.filter(a => a.isOwner);
   const others = actors.filter(a => !a.isOwner);
   for (const a of mine) {
-    if (save) await a.rollSave(save, event, { dc, concentration, disrupted, source });
+    if (save) await a.rollSave(save, event, { dc, concentration, disrupted, source, dis });
     else if (check) await a.rollAbility(check, event);
   }
   if (others.length) {
     if (!gmOnline()) return;
-    game.socket.emit(SOCKET, { action: "save", actorUuids: others.map(a => a.uuid), save, check, dc, concentration: !!concentration, disrupted: !!disrupted, source: String(source).slice(0, 80) });
+    game.socket.emit(SOCKET, { action: "save", actorUuids: others.map(a => a.uuid), save, check, dc, concentration: !!concentration, disrupted: !!disrupted, source: String(source).slice(0, 80), dis: String(dis ?? "").slice(0, 80) });
     ui.notifications.info(`The GM's client rolls for ${others.map(a => a.name).join(", ")}.`);
   }
 }
@@ -92,7 +92,7 @@ function gmOnline() {
  * Apply damage or healing. `ctx` says who did it and with what ({source, what}), for the chat report.
  */
 /** Weapon kinds a damage card can carry (see damageRoll). */
-const WEAPON_KINDS = ["", "plain", "silver", "adamantine", "magic"];
+const WEAPON_KINDS = ["", "plain", "silver", "adamantine", "magic", "sure"];
 
 export async function applyDamageTo(actors, amount, opts, ctx = {}) {
   if (!actors.length) return ui.notifications.warn("Select or target the tokens to apply this to.");
@@ -270,7 +270,7 @@ async function onSocket(msg, senderId) {
       // Only creatures the sender can actually see on the map.
       const tok = actor.token ?? actor.getActiveTokens?.(false, true)?.[0];
       if (!tok || tok.hidden) continue;
-      if (save) await actor.rollSave(save, null, { dc, concentration: !!msg.concentration, disrupted: !!msg.disrupted && !!msg.concentration, source: String(msg.source ?? "").slice(0, 80) });
+      if (save) await actor.rollSave(save, null, { dc, concentration: !!msg.concentration, disrupted: !!msg.disrupted && !!msg.concentration, source: String(msg.source ?? "").slice(0, 80), dis: String(msg.dis ?? "").slice(0, 80) });
       else if (check) await actor.rollAbility(check, null);
     }
   } else if (msg.action === "effect") {
@@ -578,7 +578,13 @@ function onRender(message, html) {
     // Creatures the spell can't work on don't roll (Hold Animal and a goblin).
     const actors = btn.dataset.spell ? spellTargets(btn.dataset.source, picked) : picked;
     if (!actors.length) return;
-    await rollSavesFor(actors, { save: btn.dataset.save, dc, concentration, disrupted: !!btn.dataset.disrupted, source: btn.dataset.source ?? "", event: ev });
+    // A once-an-encounter Disadvantage (Signature Style) is spent by the button that uses it.
+    if (btn.dataset.edgeFlag && btn.dataset.edgeActor) {
+      const by = await fromUuid(btn.dataset.edgeActor).catch(() => null);
+      if (by?.isOwner) await (await import("./edges.mjs")).spendEdge(by, btn.dataset.edgeFlag);
+    }
+    // data-dis: the creature that forced the save gives it Disadvantage (Poisoner's Edge, Marked for Death), naming why.
+    await rollSavesFor(actors, { save: btn.dataset.save, dc, concentration, disrupted: !!btn.dataset.disrupted, source: btn.dataset.source ?? "", event: ev, dis: btn.dataset.dis ?? "" });
   });
 
   on(".arn-apply-effect", async (ev, btn) => {
@@ -816,6 +822,8 @@ async function onTurnChange(combat, changed, options = {}) {
   // The reminder card comes last, after the expired effects are gone and the bleeding and burning cards.
   if (options.direction !== -1) await regenerate(combat, current, round).catch(err => console.warn("Arneyan | regeneration", err));
   if (options.direction !== -1) await turnReminder(combat, current).catch(err => console.warn("Arneyan | reminder", err));
+  // A creature held by an Iron Ox Wrestler takes its damage at the start of its turn (monk.mjs).
+  if (options.direction !== -1) await (await import("./monk.mjs")).liftAndThrowTurn(combat, current).catch(err => console.warn("Arneyan | Lift and Throw", err));
 }
 
 /* -------------------------------------------- */

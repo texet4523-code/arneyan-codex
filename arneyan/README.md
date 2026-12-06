@@ -1,6 +1,35 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.155 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.156 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.156
+
+Poisons, the Assassin, Monk kits, the Druid's seasons and the Barbarian's rage: the fourth batch from the QoL review.
+
+- **Poison on a weapon:** use a Blade Venom or Deadly Venom and pick the weapon. A hit with it shows a button that posts the poison's save, damage and Poisoned, and counts the hit. It lasts one hit or 1 minute. **Poisoner's Edge** makes that 3 hits, and the save is rolled with Disadvantage. **Lethal Dose** is a button on the first poisoned hit each encounter.
+- **Saves with Disadvantage from whoever forced them:** a save button can now carry the Disadvantage itself and name why (Poisoner's Edge, Marked for Death, Sanctioned Strike, Mountain Communion). Signature Style offers a second button once an encounter.
+- **Assassin:** Finishing Blow, Sanctioned Strike (9th) and Clean Hands (9th) add their extra die beside Sneak Attack. **Cold Blood's** Sneak Attack dice ignore physical Resistance. **Perfect Study** lets you study the creature you just hit, and Tideblade's **Unsteady Ground** (9th) offers its Reflex save. Killer's Step, Quiet Kill and Reaper's Reach show as reminders.
+- **Not every button under a hit is a rider:** a poison, Perfect Study or Hard to Kill sits under "Also on this hit" and never uses up the hit's one rider.
+- **Monk:**
+  - **Lift and Throw:** at the start of each turn of a creature you grapple, you get a card to roll your primary unarmed damage. Use the feature to throw it: damage, Prone, and the grapple ends.
+  - **Opening Blow:** a button on a won grapple, overbear or Dirty Trick, once a round. From 9th, Advantage on Dirty Tricks, and a creature you grapple escapes with Disadvantage.
+  - **Hard to Kill:** after your first drop below half HP each encounter, your next unarmed hit offers an extra die.
+  - **Mountain Communion:** Stun Attack's save has Disadvantage if you haven't moved this turn. From 9th, ending your turn without moving gives you its defence.
+  - **Dragon's Reflex:** on the out-of-turn card, with a d20 button for Parrying Stance.
+  - **Weapon Mastery:** your chosen monk weapon uses your unarmed dice when they're bigger. **Armoured Discipline's** AC is worked out on the sheet. **Thousand Hands** is a button.
+  - **Body of Iron:** offered on your turn card while a condition it can end is on you.
+- **Druid:**
+  - **Turn of Seasons:** at each dawn on the game clock, a card asks for the day's season. Spring adds your Wisdom modifier to your healing spells; Summer, Autumn and Winter show on your spell cards.
+  - **Living Bark** goes on you when you cast a spell of 3rd level or higher.
+  - **Land's Blessing:** pick your country. Its always-on benefit applies, and its once-an-encounter use is a button that saves against your spell DC.
+  - **Hierophant's** immunities; Green Road and Weatherwise have daily counts.
+- **Barbarian:**
+  - Rules can now count only while Rage is on: **Savage Stride's** speed, **Primeval Avatar's** reach, doubled Rage bonus and size, Force of Nature, and Dragon-kin Resilience.
+  - Rules can also follow the armour you wear: **Thick Hide** applies by itself in no or light armour, and **Armoured Fury** in medium or heavy armour while raging. It no longer has a switch of its own.
+  - **Iron Sinews:** your hits count as magic, deal +1 (+2) damage, and from 15th ignore physical Resistance.
+  - **Combat Sense:** attack cards no longer suggest flanking against you.
+  - **Drake's Fury** and **Cheap Shot** are riders in place of Brutal and Terrifying. **Break the Line** adds its step to Brutal. Ironhide's **Dragon Line** is a pick, and its Primeval Will gives three times your level.
+- **Fixes:** a kit feature with a pick (the Armourer's Reinforced Frame) now arrives with its pick when granted (found in T181).
 
 ## What's new in 0.10.155
 

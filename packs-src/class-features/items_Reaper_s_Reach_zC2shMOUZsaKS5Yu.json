@@ -21,7 +21,17 @@
   "dc": null,
   "damage": "",
   "level": 15,
-  "className": "Assassin"
+  "className": "Assassin",
+  "rules": [
+   {
+    "key": "note.attack",
+    "value": "Reaper's Reach: you can Cleave with any attack; once per round your Cleave attack can also be a Sneak Attack, if its target meets a trigger.",
+    "when": "",
+    "label": ""
+   }
+  ],
+  "toggle": false,
+  "active": false
  },
  "effects": [],
  "folder": "b3fiHSAW8zySsJZt",

@@ -21,7 +21,23 @@
   "dc": null,
   "damage": "",
   "level": 7,
-  "className": "Druid"
+  "className": "Druid",
+  "applies": [
+   {
+    "name": "Living Bark",
+    "target": "self",
+    "rounds": "1",
+    "statuses": [],
+    "rules": [
+     {
+      "key": "resist",
+      "value": "bludgeoning 5, piercing 5, slashing 5",
+      "when": "",
+      "label": ""
+     }
+    ]
+   }
+  ]
  },
  "effects": [],
  "folder": "ZG8DQdeeseEzUuh9",

@@ -33,6 +33,9 @@ export const PROMPTS = [
   { item: "Glamour", act: "Misdirect", on: "hit", who: "ally", range: 30, level: ["Illusionist", 5], need: "glamour", text: "Misdirect (1 Glamour, an ally within 30ft): it makes a Will save; on a failure the hit lands on a double and misses." },
   { item: "Deflect (Dexterity)", act: "Deflect", on: "hit", who: "self", need: "deflect", text: "Deflect: a Dexterity check against the attack roll; on a success it does no damage." },
   { item: "Parrying Stance", act: "Parrying Stance", on: "hit", who: "self", melee: true, text: "Add your Wisdom modifier to your AC against this attack (unarmed and unarmoured)." },
+  // Ascendant Dragon, Dragon's Reflex: a natural roll that beats any attack roll.
+  { item: "Dragon's Reflex", act: "Dragon's Reflex (Parrying Stance)", on: "hit", who: "self", melee: true, text: "Dragon's Reflex: with Parrying Stance, roll a d20; on a natural 18 or higher (17 from 9th) the attack misses." },
+  { item: "Dragon's Reflex", on: "hit", who: "self", need: "deflect", text: "Dragon's Reflex: your Deflect succeeds on a natural 15 or higher (13 from 9th), whatever the attack roll." },
   { item: "Bone Shield", on: "hit", who: "self", need: "undeadNear", text: "One of your undead within 5ft takes the hit instead." },
   // Living Shield (an invocation; free for the Pact of the Chain): once a round, your servant within 5ft takes the hit.
   { item: ["Eldritch Invocations", "Free invocations"], label: "Living Shield", card: true, on: "hit", who: "self", need: "livingShield", text: "Living Shield (once a round): your servant within 5ft takes the hit instead." },
@@ -43,7 +46,7 @@ export const PROMPTS = [
   { item: "Knight's Riposte", on: "attack", who: "ally", range: "reach", need: "challenger", text: "Your Challenged foe attacked an ally within your reach: one melee attack against it." },
   { item: "Channel Divinity (Charisma)", act: "Heaven's Answer: halve damage", on: "hurt", who: "self", text: "Heaven's Answer (2 uses): halve this damage, and all you take until the start of your next turn." },
   { item: "Path, Patron and Pact", act: "Hellfire Rebuke", on: "hurt", who: "self", text: "Hellfire Rebuke: if a creature damaged you, it takes fire damage, no save." },
-  { item: "Primeval Will", act: "Primeval Will", on: "half", who: "self", text: "Temporary HP equal to twice your Barbarian level until the encounter ends." },
+  { item: "Primeval Will", act: "Primeval Will", on: "half", who: "self", text: "Temporary HP equal to twice your Barbarian level (three times with Dragon-kin Resilience) until the encounter ends." },
   { item: "Lay on Hands", act: "Mercy's Reach", on: "down", who: "ally", range: "aura", text: "Mercy's Reach: spend Lay on Hands points on it at once, with no touch, and end one condition on it." },
   { item: "Guardian's Reach", on: "belowHalf", who: "ally", range: "reach", text: "Move up to half your speed to stand beside it, without provoking; attacks against it have Disadvantage until the start of your next turn." },
   { item: "Combat Reflexes", act: "Attack of Opportunity", orItem: true, on: "leave", who: "self", text: "Attack of Opportunity: one melee attack (it left your reach; moving past or through it counts too, and Disengage prevents it)." },

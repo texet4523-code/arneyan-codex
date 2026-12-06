@@ -733,7 +733,7 @@ async function contestRoll(actor, ab, { kind, role, vs, extraAdv = [], event = n
 }
 
 /** Start a contest against your one target (or, to break free, against the creature holding you). */
-export async function startContest(actor, kind, event = null, { target: given = null } = {}) {
+export async function startContest(actor, kind, event = null, { target: given = null, adv = "" } = {}) {
   const cfg = CONTESTS[kind];
   if (!actor || !cfg) return;
   if (!actor.isOwner) return ui.notifications.warn(`You don't control ${actor.name}.`);
@@ -757,12 +757,17 @@ export async function startContest(actor, kind, event = null, { target: given = 
   // Weapon traits: Entangling (Trip and Grapple) and Sunder (Disarm) give Advantage when the attempt is made with it.
   const extraAdv = [];
   const notes = [];
+  // Advantage a feature gives this one attempt (Drake's Fury on a hit; Cheap Shot from 9th), named.
+  if (String(adv ?? "").trim()) extraAdv.push({ values: [1], adv: [String(adv).trim()], dis: [] });
   if (cfg.trait) {
     const w = actor.items.find(i => i.type === "weapon" && (actor.type === "npc" || i.system.equipped) && hasTrait(i, cfg.trait));
     if (w) { extraAdv.push({ values: [1], adv: [`${w.name} (${cfg.trait[0].toUpperCase()}${cfg.trait.slice(1)})`], dis: [] }); notes.push(`Made with ${w.name}.`); }
   }
   // Small creatures: Advantage on checks to escape a Grapple or Restrained (Codex, Size).
   if (kind === "escape" && sizeOf(actor) === "small") extraAdv.push({ values: [1], adv: ["Small"], dis: [] });
+  // Pit Fighter, Opening Blow (9th): a creature its Monk grapples has Disadvantage on checks to escape.
+  if (kind === "escape" && target.items?.some?.(i => ["ability", "feat"].includes(i.type) && i.name === "Opening Blow")
+    && (Number(target.items.find(i => i.type === "class" && /^monk/i.test(i.name))?.system?.levels) || 0) >= 9) extraAdv.push({ values: [-1], adv: [], dis: [`${target.name}'s Opening Blow`] });
   if (kind === "dirty") notes.push("A creature only falls for your Dirty Trick once per fight.");
   const ab = bestChoice(actor, cfg.att, kind);
   const msg = await contestRoll(actor, ab, { kind, role: "attacker", vs: target.name, extraAdv, event, notes,

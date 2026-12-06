@@ -21,7 +21,395 @@
   "dc": null,
   "damage": "",
   "level": 10,
-  "className": "Druid"
+  "className": "Druid",
+  "activities": [
+   {
+    "name": "Forest: Roots",
+    "kind": "save",
+    "formula": "@spellDC",
+    "damageType": "",
+    "ability": "",
+    "save": "ref",
+    "text": "Once per encounter, when you cast a spell of 1st level or higher: one creature within 60ft makes a Reflex save against your spell DC or is Restrained by roots until the end of its next turn.",
+    "minLevel": 0,
+    "maxLevel": 0,
+    "cost": 0,
+    "per": "encounter",
+    "target": "one",
+    "removeConditions": false,
+    "bonus": "",
+    "count": "",
+    "weapons": "",
+    "disadvantage": "",
+    "disUntil": 0,
+    "damageBonus": "",
+    "noStack": "",
+    "targetLevel": "",
+    "reaction": false,
+    "noDamage": false,
+    "effect": "Restrained by roots",
+    "spendAny": false
+   },
+   {
+    "name": "Hills and mountains: Topple",
+    "kind": "save",
+    "formula": "@spellDC",
+    "damageType": "",
+    "ability": "",
+    "save": "fort",
+    "text": "Once per encounter, a creature your spell of 1st level or higher damages makes a Fortitude save against your spell DC or falls Prone.",
+    "minLevel": 0,
+    "maxLevel": 0,
+    "cost": 0,
+    "per": "encounter",
+    "target": "one",
+    "removeConditions": false,
+    "bonus": "",
+    "count": "",
+    "weapons": "",
+    "disadvantage": "",
+    "disUntil": 0,
+    "damageBonus": "",
+    "noStack": "",
+    "targetLevel": "",
+    "reaction": false,
+    "noDamage": false,
+    "effect": "Prone",
+    "spendAny": false
+   },
+   {
+    "name": "Marsh: Bog Fever",
+    "kind": "save",
+    "formula": "@spellDC",
+    "damageType": "",
+    "ability": "",
+    "save": "fort",
+    "text": "Once per encounter, a creature your spell of 1st level or higher damages makes a Fortitude save against your spell DC or is Poisoned until the end of its next turn.",
+    "minLevel": 0,
+    "maxLevel": 0,
+    "cost": 0,
+    "per": "encounter",
+    "target": "one",
+    "removeConditions": false,
+    "bonus": "",
+    "count": "",
+    "weapons": "",
+    "disadvantage": "",
+    "disUntil": 0,
+    "damageBonus": "",
+    "noStack": "",
+    "targetLevel": "",
+    "reaction": false,
+    "noDamage": false,
+    "effect": "Poisoned (Land's Blessing)",
+    "spendAny": false
+   },
+   {
+    "name": "Plains: Wind Step",
+    "kind": "note",
+    "formula": "",
+    "damageType": "",
+    "ability": "",
+    "save": "",
+    "text": "Once per encounter, right after you cast a spell of 1st level or higher: move up to 30ft; this movement provokes no Attacks of Opportunity.",
+    "minLevel": 0,
+    "maxLevel": 0,
+    "cost": 0,
+    "per": "encounter",
+    "target": "self",
+    "removeConditions": false,
+    "bonus": "",
+    "count": "",
+    "weapons": "",
+    "disadvantage": "",
+    "disUntil": 0,
+    "damageBonus": "",
+    "noStack": "",
+    "targetLevel": "",
+    "reaction": false,
+    "noDamage": false,
+    "effect": "",
+    "spendAny": false
+   },
+   {
+    "name": "Coast: Breaker",
+    "kind": "save",
+    "formula": "@spellDC",
+    "damageType": "",
+    "ability": "",
+    "save": "fort",
+    "text": "Once per encounter, a creature your spell of 1st level or higher damages makes a Fortitude save against your spell DC or is pushed 15ft and knocked Prone.",
+    "minLevel": 0,
+    "maxLevel": 0,
+    "cost": 0,
+    "per": "encounter",
+    "target": "one",
+    "removeConditions": false,
+    "bonus": "",
+    "count": "",
+    "weapons": "",
+    "disadvantage": "",
+    "disUntil": 0,
+    "damageBonus": "",
+    "noStack": "",
+    "targetLevel": "",
+    "reaction": false,
+    "noDamage": false,
+    "effect": "Prone",
+    "spendAny": false
+   },
+   {
+    "name": "Desert: Sandblast",
+    "kind": "save",
+    "formula": "@spellDC",
+    "damageType": "",
+    "ability": "",
+    "save": "ref",
+    "text": "Once per encounter, a creature your spell of 1st level or higher damages makes a Reflex save against your spell DC or is Blinded by sand until the end of its next turn.",
+    "minLevel": 0,
+    "maxLevel": 0,
+    "cost": 0,
+    "per": "encounter",
+    "target": "one",
+    "removeConditions": false,
+    "bonus": "",
+    "count": "",
+    "weapons": "",
+    "disadvantage": "",
+    "disUntil": 0,
+    "damageBonus": "",
+    "noStack": "",
+    "targetLevel": "",
+    "reaction": false,
+    "noDamage": false,
+    "effect": "Blinded by sand",
+    "spendAny": false
+   },
+   {
+    "name": "Frozen north: Hoarfrost",
+    "kind": "save",
+    "formula": "@spellDC",
+    "damageType": "",
+    "ability": "",
+    "save": "fort",
+    "text": "Once per encounter, a creature your spell of 1st level or higher damages makes a Fortitude save against your spell DC or has its speed halved and can't act out of turn until the end of its next turn.",
+    "minLevel": 0,
+    "maxLevel": 0,
+    "cost": 0,
+    "per": "encounter",
+    "target": "one",
+    "removeConditions": false,
+    "bonus": "",
+    "count": "",
+    "weapons": "",
+    "disadvantage": "",
+    "disUntil": 0,
+    "damageBonus": "",
+    "noStack": "",
+    "targetLevel": "",
+    "reaction": false,
+    "noDamage": false,
+    "effect": "Frozen (Land's Blessing)",
+    "spendAny": false
+   },
+   {
+    "name": "Underdark: Shadow Veil",
+    "kind": "note",
+    "formula": "",
+    "damageType": "",
+    "ability": "",
+    "save": "",
+    "text": "Once per encounter, right after you cast a spell of 1st level or higher: Hide as part of the same action, even in plain sight, if you are in dim light or darkness.",
+    "minLevel": 0,
+    "maxLevel": 0,
+    "cost": 0,
+    "per": "encounter",
+    "target": "self",
+    "removeConditions": false,
+    "bonus": "",
+    "count": "",
+    "weapons": "",
+    "disadvantage": "",
+    "disUntil": 0,
+    "damageBonus": "",
+    "noStack": "",
+    "targetLevel": "",
+    "reaction": false,
+    "noDamage": false,
+    "effect": "",
+    "spendAny": false
+   }
+  ],
+  "rules": [],
+  "toggle": false,
+  "active": false,
+  "optionChoice": {
+   "label": "Country",
+   "max": "1",
+   "options": [
+    {
+     "name": "Forest",
+     "text": "+1 AC. Once per encounter, when you cast a spell of 1st level or higher, one creature within 60ft makes a Reflex save or is Restrained by roots until the end of its next turn.",
+     "rules": [
+      {
+       "key": "ac",
+       "value": "1",
+       "when": "",
+       "label": "Land's Blessing"
+      }
+     ]
+    },
+    {
+     "name": "Hills and mountains",
+     "text": "You can't be knocked Prone or pushed against your will while you stand on the ground. Once per encounter, a creature your spell damages makes a Fortitude save or falls Prone.",
+     "rules": [
+      {
+       "key": "note.save",
+       "value": "Hills and mountains: you can't be knocked Prone or pushed against your will while you stand on the ground.",
+       "when": "",
+       "label": "Land's Blessing"
+      }
+     ]
+    },
+    {
+     "name": "Marsh",
+     "text": "Advantage on saves against poison and disease; you ignore the Poisoned condition from a creature of lower Level. Once per encounter, a creature your spell damages makes a Fortitude save or is Poisoned until the end of its next turn.",
+     "rules": [
+      {
+       "key": "adv.save",
+       "value": "1",
+       "when": "vs poison and disease",
+       "label": "Land's Blessing"
+      },
+      {
+       "key": "note.save",
+       "value": "Marsh: you ignore the Poisoned condition from any creature of lower Level than yours.",
+       "when": "",
+       "label": "Land's Blessing"
+      }
+     ]
+    },
+    {
+     "name": "Plains",
+     "text": "+10ft speed. Once per encounter, right after you cast a spell of 1st level or higher, move up to 30ft without provoking.",
+     "rules": [
+      {
+       "key": "speed",
+       "value": "10",
+       "when": "",
+       "label": "Land's Blessing"
+      }
+     ]
+    },
+    {
+     "name": "Coast",
+     "text": "You swim at your speed and breathe water. Once per encounter, a creature your spell damages makes a Fortitude save or is pushed 15ft and knocked Prone.",
+     "rules": [
+      {
+       "key": "note.check",
+       "value": "Coast: you swim at your speed and breathe water.",
+       "when": "",
+       "label": "Land's Blessing"
+      }
+     ]
+    },
+    {
+     "name": "Desert",
+     "text": "Resistance 5 to fire (10 with Elemental Mastery's fire). Once per encounter, a creature your spell damages makes a Reflex save or is Blinded by sand until the end of its next turn.",
+     "rules": [
+      {
+       "key": "resist",
+       "value": "fire 5",
+       "when": "",
+       "label": "Land's Blessing"
+      }
+     ]
+    },
+    {
+     "name": "Frozen north",
+     "text": "Resistance 5 to cold (10 with Elemental Mastery's cold). Once per encounter, a creature your spell damages makes a Fortitude save or has its speed halved and can't act out of turn until the end of its next turn.",
+     "rules": [
+      {
+       "key": "resist",
+       "value": "cold 5",
+       "when": "",
+       "label": "Land's Blessing"
+      }
+     ]
+    },
+    {
+     "name": "Underdark",
+     "text": "Darkvision 60ft (or 60ft more). Once per encounter, right after you cast a spell of 1st level or higher, you may Hide as part of the same action, even in plain sight, in dim light or darkness.",
+     "rules": [
+      {
+       "key": "sense",
+       "value": "Darkvision 60ft",
+       "when": "",
+       "label": "Land's Blessing"
+      }
+     ]
+    }
+   ],
+   "value": []
+  },
+  "applies": [
+   {
+    "name": "Restrained by roots",
+    "target": "target",
+    "rounds": "1",
+    "statuses": [
+     "restrained"
+    ],
+    "rules": []
+   },
+   {
+    "name": "Prone",
+    "target": "target",
+    "rounds": "0",
+    "statuses": [
+     "prone"
+    ],
+    "rules": []
+   },
+   {
+    "name": "Poisoned (Land's Blessing)",
+    "target": "target",
+    "rounds": "1",
+    "statuses": [
+     "poisoned"
+    ],
+    "rules": []
+   },
+   {
+    "name": "Blinded by sand",
+    "target": "target",
+    "rounds": "1",
+    "statuses": [
+     "blinded"
+    ],
+    "rules": []
+   },
+   {
+    "name": "Frozen (Land's Blessing)",
+    "target": "target",
+    "rounds": "1",
+    "statuses": [],
+    "rules": [
+     {
+      "key": "speed.mult",
+      "value": "0.5",
+      "when": "",
+      "label": ""
+     },
+     {
+      "key": "no.reactions",
+      "value": "1",
+      "when": "",
+      "label": ""
+     }
+    ]
+   }
+  ]
  },
  "effects": [],
  "folder": "ZG8DQdeeseEzUuh9",

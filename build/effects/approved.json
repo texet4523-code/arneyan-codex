@@ -1473,16 +1473,10 @@
   "name": "Lethal Dose",
   "from": "Assassin",
   "container": "passive",
-  "rules": [
-   {
-    "key": "damage",
-    "value": "+1d6",
-    "when": "first hit each encounter with a poisoned weapon (poison; Fortitude save negates)"
-   }
-  ],
-  "summary": "+1d6 poison damage reminder on the first poisoned hit.",
-  "manual": "The target's save.",
-  "confidence": "medium"
+  "rules": [],
+  "summary": "A button under the first hit each encounter with a poisoned weapon: +1d6 poison damage and the Fortitude save against your Class Save DC that negates it. QoL Batch D.",
+  "confidence": "high",
+  "manual": ""
  },
  "class-features/SkQGIdD9PjEt8FDx": {
   "name": "Venom Tolerance",
@@ -1503,15 +1497,10 @@
   "name": "Finishing Blow",
   "from": "Assassin",
   "container": "passive",
-  "rules": [
-   {
-    "key": "note.damage",
-    "value": "Finishing Blow: a Sneak Attack against a creature at half its HP or less deals one extra Sneak Attack die."
-   }
-  ],
-  "summary": "Reminder on damage cards. Updated for HB v0.10.70 (K133).",
-  "manual": "Add the extra die by hand.",
-  "confidence": "medium"
+  "rules": [],
+  "summary": "Under a hit on a creature at half its HP or less: the extra Sneak Attack die, beside Sneak Attack's. QoL Batch D.",
+  "confidence": "high",
+  "manual": ""
  },
  "class-features/X8iOjp1QiTg31kah": {
   "name": "Dexterity Bonus",
@@ -1535,11 +1524,15 @@
    {
     "key": "adv.surprise",
     "value": 1
+   },
+   {
+    "key": "no.flanked",
+    "value": 1
    }
   ],
-  "summary": "Advantage on checks to avoid being surprised (folded into passive awareness against an ambush).",
-  "manual": "Flanking gives attackers no Advantage against you, and a creature that is Unseen or behind you gains none unless it is Hidden.",
-  "confidence": "medium"
+  "summary": "Advantage to avoid surprise; attack cards no longer suggest flanking against you. QoL Batch D.",
+  "manual": "A creature that is Unseen gains no Advantage against you unless it is Hidden.",
+  "confidence": "high"
  },
  "class-features/hi6cvVDyEDasF9CW": {
   "name": "Intimidate",
@@ -1616,12 +1609,12 @@
    {
     "key": "ac",
     "value": "min(3,2+floor(@cl/10))",
-    "when": "wearing no armour or light armour"
+    "armour": "none, light"
    }
   ],
-  "summary": "+2 AC (+3 from 10th) with no or light armour, as a reminder.",
-  "manual": "Engine cannot tell armour worn. It does not stack with an ancestry's natural armour or Bracers of Defence: use the highest.",
-  "confidence": "medium"
+  "summary": "+2 AC (+3 from 10th) while you wear no armour or light armour, worked out from the armour you have equipped (a shield doesn't stop it). QoL Batch D.",
+  "manual": "It does not stack with an ancestry's natural armour or Bracers of Defence: use the highest.",
+  "confidence": "high"
  },
  "class-features/xQduvZAeAsW5joJx": {
   "name": "Primeval Will",
@@ -1653,13 +1646,19 @@
   "rules": [
    {
     "key": "adv.save",
-    "value": 1,
-    "when": "vs spells and the magical powers of creatures: breath weapons, gazes and auras (while raging; at all times from 15th)"
+    "value": "1:1, 15:0",
+    "when": "vs spells and the magical powers of creatures: breath weapons, gazes and auras",
+    "during": "Rage"
+   },
+   {
+    "key": "adv.save",
+    "value": "15:1",
+    "when": "vs spells and the magical powers of creatures: breath weapons, gazes and auras"
    }
   ],
-  "summary": "Advantage reminder on saves against spells and creatures' magical powers while raging (at all times from 15th). HB v0.10.79/v0.10.80 (B-F73, B-F74).",
-  "manual": "",
-  "confidence": "high"
+  "summary": "The reminder shows while raging, and at all times from 15th. QoL Batch D.",
+  "confidence": "high",
+  "manual": ""
  },
  "class-features/LsWKxgs0ZtOLLPCd": {
   "name": "Performance: Fascinate",
@@ -2934,20 +2933,9 @@
   "name": "Dragon-kin Resilience",
   "from": "Ironhide (Barbarian)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.save",
-    "value": 1,
-    "when": "vs fire"
-   },
-   {
-    "key": "resist",
-    "value": "fire 5",
-    "when": "while raging, from 9th level"
-   }
-  ],
-  "summary": "Advantage on saves against fire; fire Resistance reminder while raging from 9th. Updated for books v0.10.58.",
-  "manual": "Primeval Will gives temporary HP equal to three times your Barbarian level (its Use gives twice: add your level more by hand). 9th: Resistance 5 to fire while raging (a reminder).",
+  "rules": [],
+  "summary": "Advantage on saves against your line's type and, from 9th, Resistance 5 to it while raging come from your Dragon Line pick; Primeval Will gives three times your Barbarian level. QoL Batch D.",
+  "manual": "A Dragonborn's Resistance 10: its own Resistance to its type and this one add up (Doubling Up).",
   "confidence": "high"
  },
  "kits/Ehk2rOsrPogqG06P#0": {
@@ -2969,14 +2957,10 @@
     "key": "adv.check.con",
     "value": 1,
     "when": "every physical check (Primeval Instincts; no medium or heavy armour)"
-   },
-   {
-    "key": "note.attack",
-    "value": "Drake's Fury: once per round while raging, when you hit, you may also make a Trip or Grapple contest against that creature as part of the hit, with Advantage."
    }
   ],
-  "summary": "Primeval Instincts on every physical check; a Trip or Grapple on a hit while raging. HB v0.10.79/v0.10.80 (B-F73, B-F74).",
-  "manual": "",
+  "summary": "Drake's Fury is a rider on your hits while raging (in place of Brutal): a Trip or Grapple contest with Advantage. Primeval Instincts covers every physical check. QoL Batch D.",
+  "manual": "9th level: by hand.",
   "confidence": "high"
  },
  "kits/iagNVJGoktjp6JX7#1": {
@@ -3011,17 +2995,12 @@
  },
  "kits/pGxznlNS2jkU7pAN#0": {
   "name": "Cheap Shot",
+  "from": "Street Fighter (Barbarian)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "note.attack",
-    "value": "Cheap Shot: once per round while raging, when you hit, you may also make a Dirty Trick against that creature as part of the hit."
-   }
-  ],
-  "summary": "A reminder on attack cards. Updated for books v0.10.58 (R-B59 to R-B64).",
-  "manual": "",
+  "rules": [],
+  "summary": "Cheap Shot is a rider on your hits while raging (in place of Terrifying): a Dirty Trick, with Advantage from 9th. QoL Batch D.",
   "confidence": "high",
-  "from": "Street Fighter (Barbarian)"
+  "manual": ""
  },
  "kits/pGxznlNS2jkU7pAN#1": {
   "name": "Underground Network",
@@ -10791,20 +10770,18 @@
  "kits/iagNVJGoktjp6JX7#0": {
   "name": "Armoured Fury",
   "from": "War Barbarian (Barbarian)",
-  "container": "toggle",
+  "container": "passive",
   "rules": [
    {
     "key": "adv.against.first",
-    "value": -1
-   },
-   {
-    "key": "toggle.ends",
-    "value": "encounter"
+    "value": -1,
+    "during": "Rage",
+    "armour": "medium, heavy"
    }
   ],
-  "summary": "Toggle while you rage in medium or heavy armour: the first attack against you each round has Disadvantage.",
-  "manual": "Switch it on with Rage when you wear medium or heavy armour, and off when the rage ends.",
-  "confidence": "medium"
+  "summary": "While Rage is on and you wear medium or heavy armour: the first attack against you each round has Disadvantage (no switch of its own any more). QoL Batch D.",
+  "manual": "9th level: the rest of the feature by hand.",
+  "confidence": "high"
  },
  "kits/HpaIs8fp3QvxCOYw#1": {
   "name": "Bonded Lore",
@@ -11980,5 +11957,636 @@
   "summary": "A reminder: your Challenge reaches 60ft.",
   "manual": "",
   "confidence": "high"
+ },
+ "class-features/10pHgyDZiOEXirHI": {
+  "name": "Iron Sinews",
+  "from": "Barbarian",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "weapon.magic",
+    "value": 1
+   },
+   {
+    "key": "damage",
+    "value": "7:1, 15:2"
+   },
+   {
+    "key": "weapon.sure",
+    "value": "15:1"
+   }
+  ],
+  "summary": "Your weapon attacks count as magic (non-magical Resistances don't stop them); +1 damage from 7th, +2 from 15th; from 15th they ignore Resistance to slashing, piercing and bludgeoning (the damage card says so). QoL Batch D.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "class-features/Q6s4duGAdPHCIjIF": {
+  "name": "Savage Stride",
+  "from": "Barbarian",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "speed",
+    "value": 10,
+    "during": "Rage"
+   },
+   {
+    "key": "note.check",
+    "value": "Savage Stride (raging): difficult terrain doesn't slow you, and your long and high jumps double.",
+    "during": "Rage"
+   }
+  ],
+  "summary": "While Rage is on: +10ft speed on the sheet, and the terrain and jumping reminder. QoL Batch D.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "class-features/q21cxcIz6MD53men": {
+  "name": "Primeval Avatar",
+  "from": "Barbarian",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "reach",
+    "value": 5,
+    "during": "Rage"
+   },
+   {
+    "key": "damage.melee",
+    "value": 4,
+    "during": "Rage",
+    "label": "Primeval Avatar (Rage bonus doubled)"
+   },
+   {
+    "key": "size.step",
+    "value": 1,
+    "during": "Rage"
+   }
+  ],
+  "summary": "While Rage is on: reach +5ft, the Rage bonus doubled (+4 more), and one size larger for Brutal and Savage Swing. The token's size is left as it is. QoL Batch D.",
+  "manual": "Grow the token one size by hand if you want it to show.",
+  "confidence": "high"
+ },
+ "kits/ioMzfnluzghImDnW#0": {
+  "name": "Break the Line",
+  "from": "Wall-Breaker (Barbarian)",
+  "container": "passive",
+  "rules": [],
+  "summary": "Brutal's rider text adds the step into the space the shoved creature left (15ft shoves from 9th). QoL Batch D.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "kits/ZVBih2EBbCwaHbZ1#2": {
+  "name": "Dragon Line",
+  "from": "Ironhide (Barbarian)",
+  "container": "passive",
+  "rules": [],
+  "summary": "Pick your line: it sets the type of Dragon-kin Resilience's save Advantage and its 9th-level Resistance while raging. A Dragonborn takes its own draconic type. QoL Batch D.",
+  "optionChoice": {
+   "label": "Dragon line",
+   "max": "1",
+   "options": [
+    {
+     "name": "Fire",
+     "text": "Fire (red, gold, brass): Advantage on saves against fire; from 9th, Resistance 5 to fire while raging.",
+     "rules": [
+      {
+       "key": "adv.save",
+       "value": 1,
+       "when": "vs fire (Dragon-kin Resilience)",
+       "label": "Dragon-kin Resilience"
+      },
+      {
+       "key": "resist",
+       "value": "{9:fire 5}",
+       "during": "Rage",
+       "label": "Dragon-kin Resilience"
+      }
+     ]
+    },
+    {
+     "name": "Cold",
+     "text": "Cold (white, silver): Advantage on saves against cold; from 9th, Resistance 5 to cold while raging.",
+     "rules": [
+      {
+       "key": "adv.save",
+       "value": 1,
+       "when": "vs cold (Dragon-kin Resilience)",
+       "label": "Dragon-kin Resilience"
+      },
+      {
+       "key": "resist",
+       "value": "{9:cold 5}",
+       "during": "Rage",
+       "label": "Dragon-kin Resilience"
+      }
+     ]
+    },
+    {
+     "name": "Lightning",
+     "text": "Lightning (blue, bronze): Advantage on saves against lightning; from 9th, Resistance 5 to lightning while raging.",
+     "rules": [
+      {
+       "key": "adv.save",
+       "value": 1,
+       "when": "vs lightning (Dragon-kin Resilience)",
+       "label": "Dragon-kin Resilience"
+      },
+      {
+       "key": "resist",
+       "value": "{9:lightning 5}",
+       "during": "Rage",
+       "label": "Dragon-kin Resilience"
+      }
+     ]
+    },
+    {
+     "name": "Poison",
+     "text": "Poison (green): Advantage on saves against poison; from 9th, Resistance 5 to poison while raging.",
+     "rules": [
+      {
+       "key": "adv.save",
+       "value": 1,
+       "when": "vs poison (Dragon-kin Resilience)",
+       "label": "Dragon-kin Resilience"
+      },
+      {
+       "key": "resist",
+       "value": "{9:poison 5}",
+       "during": "Rage",
+       "label": "Dragon-kin Resilience"
+      }
+     ]
+    },
+    {
+     "name": "Acid",
+     "text": "Acid (black, copper): Advantage on saves against acid; from 9th, Resistance 5 to acid while raging.",
+     "rules": [
+      {
+       "key": "adv.save",
+       "value": 1,
+       "when": "vs acid (Dragon-kin Resilience)",
+       "label": "Dragon-kin Resilience"
+      },
+      {
+       "key": "resist",
+       "value": "{9:acid 5}",
+       "during": "Rage",
+       "label": "Dragon-kin Resilience"
+      }
+     ]
+    }
+   ]
+  },
+  "confidence": "high",
+  "manual": ""
+ },
+ "class-features/rzXUYXKK0lZ0WZfC": {
+  "name": "Turn of Seasons",
+  "from": "Druid",
+  "container": "passive",
+  "rules": [],
+  "summary": "Each dawn a card asks for the day's season (or use the feature). Spring adds your Wisdom modifier to your healing spells; Summer's extra damage, Autumn and Winter are reminders on your spell cards. QoL Batch D.",
+  "manual": "Summer: one creature, once per round. Autumn and Winter: by hand on the creatures affected.",
+  "optionChoice": {
+   "label": "Season",
+   "max": "1",
+   "options": [
+    {
+     "name": "Spring",
+     "text": "Each creature healed by a spell you cast regains extra HP equal to your Wisdom modifier, once per casting.",
+     "rules": [
+      {
+       "key": "spell.heal",
+       "value": "max(0,@abilities.wis.mod)",
+       "label": "Spring (Turn of Seasons)"
+      }
+     ]
+    },
+    {
+     "name": "Summer",
+     "text": "Once per round, one creature your spell damages takes extra damage equal to your Wisdom modifier.",
+     "rules": [
+      {
+       "key": "spell.damage",
+       "value": "+max(0,@abilities.wis.mod)",
+       "when": "once per round, to one creature your spell damages",
+       "label": "Summer (Turn of Seasons)"
+      }
+     ]
+    },
+    {
+     "name": "Autumn",
+     "text": "Each creature that fails a save against your spell can't regain HP, and has Disadvantage on its next save against a spell of yours, until the end of its next turn.",
+     "rules": [
+      {
+       "key": "note.spell",
+       "value": "Autumn: each creature that fails a save against this spell can't regain HP, and has Disadvantage on its next save against a spell of yours, until the end of its next turn.",
+       "label": "Turn of Seasons"
+      }
+     ]
+    },
+    {
+     "name": "Winter",
+     "text": "Each creature your spell damages loses 10ft of speed until the end of its next turn.",
+     "rules": [
+      {
+       "key": "note.spell",
+       "value": "Winter: each creature this spell damages loses 10ft of speed until the end of its next turn.",
+       "label": "Turn of Seasons"
+      }
+     ]
+    }
+   ]
+  },
+  "confidence": "high"
+ },
+ "class-features/7pLAIMZFqki07oJS": {
+  "name": "Living Bark",
+  "from": "Druid",
+  "container": "applies",
+  "rules": [],
+  "applies": [
+   {
+    "name": "Living Bark",
+    "target": "self",
+    "rounds": 1,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "resist",
+      "value": "bludgeoning 5, piercing 5, slashing 5"
+     }
+    ]
+   }
+  ],
+  "summary": "Casting a spell of 3rd level or higher puts Living Bark on you: Resistance 5 to bludgeoning, piercing and slashing until the start of your next turn. QoL Batch D.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "class-features/r2eYFbmrBPewPFiL": {
+  "name": "Land's Blessing",
+  "from": "Druid",
+  "container": "passive",
+  "rules": [],
+  "summary": "Pick your Nature Lore country: its always-on benefit applies (AC, speed, Resistance, darkvision, or a reminder) and its once-an-encounter use is a button (its save against your spell DC). QoL Batch D.",
+  "manual": "Darkvision: Doubling Up adds 30ft to an ancestry's darkvision; the book says 60ft more (raise the sheet's sense by hand).",
+  "optionChoice": {
+   "label": "Country",
+   "max": "1",
+   "options": [
+    {
+     "name": "Forest",
+     "text": "+1 AC. Once per encounter, when you cast a spell of 1st level or higher, one creature within 60ft makes a Reflex save or is Restrained by roots until the end of its next turn.",
+     "rules": [
+      {
+       "key": "ac",
+       "value": 1,
+       "label": "Land's Blessing"
+      }
+     ]
+    },
+    {
+     "name": "Hills and mountains",
+     "text": "You can't be knocked Prone or pushed against your will while you stand on the ground. Once per encounter, a creature your spell damages makes a Fortitude save or falls Prone.",
+     "rules": [
+      {
+       "key": "note.save",
+       "value": "Hills and mountains: you can't be knocked Prone or pushed against your will while you stand on the ground.",
+       "label": "Land's Blessing"
+      }
+     ]
+    },
+    {
+     "name": "Marsh",
+     "text": "Advantage on saves against poison and disease; you ignore the Poisoned condition from a creature of lower Level. Once per encounter, a creature your spell damages makes a Fortitude save or is Poisoned until the end of its next turn.",
+     "rules": [
+      {
+       "key": "adv.save",
+       "value": 1,
+       "when": "vs poison and disease",
+       "label": "Land's Blessing"
+      },
+      {
+       "key": "note.save",
+       "value": "Marsh: you ignore the Poisoned condition from any creature of lower Level than yours.",
+       "label": "Land's Blessing"
+      }
+     ]
+    },
+    {
+     "name": "Plains",
+     "text": "+10ft speed. Once per encounter, right after you cast a spell of 1st level or higher, move up to 30ft without provoking.",
+     "rules": [
+      {
+       "key": "speed",
+       "value": 10,
+       "label": "Land's Blessing"
+      }
+     ]
+    },
+    {
+     "name": "Coast",
+     "text": "You swim at your speed and breathe water. Once per encounter, a creature your spell damages makes a Fortitude save or is pushed 15ft and knocked Prone.",
+     "rules": [
+      {
+       "key": "note.check",
+       "value": "Coast: you swim at your speed and breathe water.",
+       "label": "Land's Blessing"
+      }
+     ]
+    },
+    {
+     "name": "Desert",
+     "text": "Resistance 5 to fire (10 with Elemental Mastery's fire). Once per encounter, a creature your spell damages makes a Reflex save or is Blinded by sand until the end of its next turn.",
+     "rules": [
+      {
+       "key": "resist",
+       "value": "fire 5",
+       "label": "Land's Blessing"
+      }
+     ]
+    },
+    {
+     "name": "Frozen north",
+     "text": "Resistance 5 to cold (10 with Elemental Mastery's cold). Once per encounter, a creature your spell damages makes a Fortitude save or has its speed halved and can't act out of turn until the end of its next turn.",
+     "rules": [
+      {
+       "key": "resist",
+       "value": "cold 5",
+       "label": "Land's Blessing"
+      }
+     ]
+    },
+    {
+     "name": "Underdark",
+     "text": "Darkvision 60ft (or 60ft more). Once per encounter, right after you cast a spell of 1st level or higher, you may Hide as part of the same action, even in plain sight, in dim light or darkness.",
+     "rules": [
+      {
+       "key": "sense",
+       "value": "Darkvision 60ft",
+       "label": "Land's Blessing"
+      }
+     ]
+    }
+   ]
+  },
+  "confidence": "high",
+  "applies": [
+   {
+    "name": "Restrained by roots",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [
+     "restrained"
+    ],
+    "rules": []
+   },
+   {
+    "name": "Prone",
+    "target": "target",
+    "rounds": 0,
+    "statuses": [
+     "prone"
+    ],
+    "rules": []
+   },
+   {
+    "name": "Poisoned (Land's Blessing)",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [
+     "poisoned"
+    ],
+    "rules": []
+   },
+   {
+    "name": "Blinded by sand",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [
+     "blinded"
+    ],
+    "rules": []
+   },
+   {
+    "name": "Frozen (Land's Blessing)",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "speed.mult",
+      "value": "0.5"
+     },
+     {
+      "key": "no.reactions",
+      "value": "1"
+     }
+    ]
+   }
+  ]
+ },
+ "class-features/Th7Cb6Cp4dzahaNg": {
+  "name": "Hierophant",
+  "from": "Druid",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "immune",
+    "value": "poison, condition:poisoned"
+   },
+   {
+    "key": "note.save",
+    "value": "Hierophant: you are immune to disease."
+   }
+  ],
+  "summary": "Immune to poison damage and the Poisoned condition; the disease reminder on your saves. QoL Batch D.",
+  "manual": "Wild Shape into a form of Level 4 or lower at will: don't mark a use.",
+  "confidence": "high"
+ },
+ "class-features/m1kwWTk3ghJ499h3": {
+  "name": "Poisoner's Edge",
+  "from": "Assassin",
+  "container": "passive",
+  "rules": [],
+  "summary": "A poison you put on a weapon (from the poison's card) lasts 3 hits, and its save button asks for Disadvantage. QoL Batch D.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "class-features/8hlC1aikPjaCDGbT": {
+  "name": "Marked for Death",
+  "from": "Assassin",
+  "container": "passive",
+  "rules": [],
+  "summary": "Death Attack's save button asks for Disadvantage against a creature you have a Dossier on. QoL Batch D.",
+  "manual": "Death Attack works on it whatever its Level.",
+  "confidence": "high"
+ },
+ "class-features/jsMgikjaUyIRoeP6": {
+  "name": "Signature Style",
+  "from": "Assassin",
+  "container": "passive",
+  "rules": [],
+  "summary": "Death Attack's card offers a second save button with Disadvantage, once an encounter (when you use your signature weapon, poison or trigger). QoL Batch D.",
+  "manual": "Note your signature weapon, poison or trigger on the sheet.",
+  "confidence": "high"
+ },
+ "class-features/9dsPrjW7iUmyIClG": {
+  "name": "Perfect Study",
+  "from": "Assassin",
+  "container": "passive",
+  "rules": [],
+  "summary": "Under a hit on a creature you haven't studied: Study it as part of the attack (not a rider). QoL Batch D.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "class-features/ILGtErOpERx5YO3t": {
+  "name": "Killer's Step",
+  "from": "Assassin",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "note.damage",
+    "value": "Killer's Step: if your Sneak Attack drops it to 0 HP (or when you Hide), you may move up to 15ft without provoking Attacks of Opportunity."
+   }
+  ],
+  "summary": "The reminder on your damage cards. QoL Batch D.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "class-features/S0dzh5b9N3GTq863": {
+  "name": "Quiet Kill",
+  "from": "Assassin",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "note.damage",
+    "value": "Quiet Kill: a creature your Sneak Attack drops to 0 HP makes no sound as it falls."
+   }
+  ],
+  "summary": "The reminder on your damage cards. QoL Batch D.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "class-features/zC2shMOUZsaKS5Yu": {
+  "name": "Reaper's Reach",
+  "from": "Assassin",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "note.attack",
+    "value": "Reaper's Reach: you can Cleave with any attack; once per round your Cleave attack can also be a Sneak Attack, if its target meets a trigger."
+   }
+  ],
+  "summary": "The reminder on your attack cards. QoL Batch D.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "kits/n97HrctQdnq2MXNf#0": {
+  "name": "Sanctioned Strike",
+  "from": "Guild Crow (Assassin)",
+  "container": "passive",
+  "rules": [],
+  "summary": "Death Attack's save button asks for Disadvantage against a creature you have a Dossier on (a contract or Case Target); from 9th, your first Sneak Attack each encounter on it has one more Sneak Attack die (under the hit). QoL Batch D.",
+  "manual": "A target named in a Guild contract with no Dossier: use the Dossier button to mark it.",
+  "confidence": "high"
+ },
+ "class-features/g4TX9rfHWpwW1xQm": {
+  "name": "Weapon Mastery",
+  "from": "Monk",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "weapon.unarmed",
+    "value": 1,
+    "weapon": "chosen"
+   }
+  ],
+  "weaponChoice": "1",
+  "summary": "Pick your monk weapon (asked when the feature is added): it uses your unarmed damage dice when they're bigger. QoL Batch D.",
+  "manual": "Stun Attack, Deflect and Death Strike work through it as if you were unarmed.",
+  "confidence": "high"
+ },
+ "class-features/Ej0G2PDVimJalpDb": {
+  "name": "Thousand Hands",
+  "from": "Monk",
+  "container": "passive",
+  "rules": [],
+  "summary": "A button: one unarmed blow (Primary column) against each targeted creature within your reach, once per encounter. QoL Batch D.",
+  "manual": "These blows have no Advantage or Disadvantage from any source: clear any the card shows. Stun Attack on up to four that hit (1 ki each).",
+  "confidence": "high"
+ },
+ "kits/MrnBoL13grjKz5wD#0": {
+  "name": "Mountain Communion",
+  "from": "Hermit (Monk)",
+  "container": "applies",
+  "rules": [],
+  "applies": [
+   {
+    "name": "Mountain Communion",
+    "target": "self",
+    "rounds": 1,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "adv.against.first",
+      "value": -1
+     }
+    ]
+   }
+  ],
+  "summary": "Stun Attack's save button asks for Disadvantage when you haven't moved this turn. From 9th, ending your turn without moving puts Mountain Communion on you (the first attack against you before your next turn has Disadvantage). QoL Batch D.",
+  "manual": "Fast Healing doubles after 12 hours' meditation outdoors.",
+  "confidence": "high"
+ },
+ "kits/ByyzVAg8zpdMEmbW#0": {
+  "name": "Dragon's Reflex",
+  "from": "Ascendant Dragon (Monk)",
+  "container": "passive",
+  "rules": [],
+  "summary": "The out-of-turn card reminds you of the natural rolls; Parrying Stance's d20 is a button (QoL Batch D).",
+  "confidence": "high",
+  "manual": ""
+ },
+ "kits/VSeb3BKHP3BDyXX1#0": {
+  "name": "Lift and Throw",
+  "from": "Iron Ox Wrestler (Monk)",
+  "container": "passive",
+  "rules": [],
+  "summary": "A creature you grapple: at the start of its turn you get a card to roll your primary unarmed damage. Use the feature to throw it (damage, Prone, the grapple ends). QoL Batch D.",
+  "manual": "9th level: a throw into another creature: roll the damage for it too.",
+  "confidence": "high"
+ },
+ "kits/4sWm57LGm7BhimnN#0": {
+  "name": "Opening Blow",
+  "from": "Pit Fighter (Monk)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.contest.dirty",
+    "value": "9:1"
+   }
+  ],
+  "summary": "A won grapple, overbear or Dirty Trick card has an Opening Blow button (once per round). From 9th: Advantage on Dirty Tricks, and a creature you grapple escapes with Disadvantage. QoL Batch D.",
+  "confidence": "high",
+  "manual": ""
+ },
+ "kits/Rb1ZvMykda14c3cX#0": {
+  "name": "Hard to Kill",
+  "from": "Survivor (Monk)",
+  "container": "passive",
+  "rules": [],
+  "summary": "The first drop below half HP each encounter readies one extra unarmed die: a button under your next unarmed hit. QoL Batch D.",
+  "manual": "9th level, Pit-Forged Fury: your primary unarmed attack can target up to 2 creatures within 5ft.",
+  "confidence": "high"
+ },
+ "kits/qxdZMNOBRYTEEdfD#0": {
+  "name": "Armoured Discipline",
+  "from": "Warrior Monk (Monk)",
+  "container": "passive",
+  "rules": [],
+  "summary": "In light armour or with a shield, AC is 10 + armour + shield + half the Monk table's AC bonus, with no Dexterity (the sheet works it out). QoL Batch D.",
+  "confidence": "high",
+  "manual": ""
  }
 }

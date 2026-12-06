@@ -53,6 +53,8 @@ import { registerBlast } from "./blast.mjs";
 import { registerLegion } from "./legion.mjs";
 import { registerArtificer } from "./artificer.mjs";
 import { registerMounted } from "./mounted.mjs";
+import { registerMonk } from "./monk.mjs";
+import { registerDruid } from "./druid.mjs";
 import { registerMetamagic } from "./metamagic.mjs";
 import { registerRedo } from "./redo.mjs";
 import { registerUndying } from "./undying.mjs";
@@ -138,6 +140,8 @@ Hooks.once("init", () => {
   registerLegion();
   registerArtificer();
   registerMounted();
+  registerMonk();
+  registerDruid();
   registerMetamagic();
   Object.assign(game.arneyan, { useItem, abilityScores, importActor: actor => importDialog(actor ?? null), calendar: () => ArneyanCalendar.open(), maps: () => ArneyanMapBrowser.open(), terrainEncounter });
 

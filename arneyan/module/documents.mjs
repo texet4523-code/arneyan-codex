@@ -240,7 +240,8 @@ export const WEAPON_TRAITS = {
 export function weaponTrait(word, type, weapon) {
   if (!weapon || !["slashing", "piercing", "bludgeoning"].includes(type)) return false;
   if (word === "weapons") return true;
-  if (weapon === "magic") return false;
+  // "sure": a weapon whose wielder ignores physical Resistance (Iron Sinews, 15th) counts as magic here too.
+  if (weapon === "magic" || weapon === "sure") return false;
   if (word === "non-magical") return true;
   const one = /^non-magical-(slashing|piercing|bludgeoning)$/.exec(word);
   if (one) return one[1] === type;
@@ -614,7 +615,7 @@ export class ArneyanActor extends Actor {
   }
 
   /** Saving throw. Pass a DC to show success or failure; concentration saves add their own Advantage. */
-  rollSave(key, event, { dc = null, concentration = false, disrupted = false, source = "", rollMode = null, noSecond = false } = {}) {
+  rollSave(key, event, { dc = null, concentration = false, disrupted = false, source = "", rollMode = null, noSecond = false, dis = "" } = {}) {
     const m = this.mods;
     const label = `${ARNEYAN.saves[key].label} Save${concentration ? " (Concentration)" : ""}`;
     let parts;
@@ -627,11 +628,14 @@ export class ArneyanActor extends Actor {
     let adv = m?.adv("adv.save", `adv.save.${key}`, ...(concentration ? ["adv.concentration"] : [])) ?? NONE;
     // Wounded by Nalwood: the Weave falters, Disadvantage to keep concentrating.
     if (concentration && disrupted) adv = { ...adv, values: [...(adv.values ?? []), -1], dis: [...(adv.dis ?? []), "Nalwood disrupts the Weave"] };
+    // Disadvantage the creature that forced the save gives it (Poisoner's Edge, Marked for Death: QoL Batch D): always
+    // applied, as the button that asked for the save said so.
+    const forced = String(dis ?? "").trim() ? { values: [-1], adv: [], dis: [String(dis).trim()], keep: true } : NONE;
     const lastChance = /^Last Chance/.test(String(source ?? ""));
     // Doubling Up (HB v0.10.103): a second Advantage on the same save gives +2.
     const doubled = doublingUpParts(adv);
     if (doubled.length) parts = [...parts, ...doubled];
-    const { mode, why } = advFrom(event, adv, ...(noSecond || lastChance ? [AUTO] : []));
+    const { mode, why } = advFrom(event, adv, forced, ...(noSecond || lastChance ? [AUTO] : []));
     const fail = m?.has(`fail.save.${key}`) ? m.sources(`fail.save.${key}`).join(", ") : "";
     return d20Roll({
       actor: this, kind: "save", mode, why, title: source ? `${label}: ${source}` : label, parts, target: dc, rollMode,
@@ -720,7 +724,11 @@ export class ArneyanActor extends Actor {
    */
   ownDice(item) {
     const own = item?.system?.damage;
-    if (item?.type !== "weapon" || !/^(unarmed strike|fist)$/i.test(item._source?.name ?? item.name)) return own;
+    if (item?.type !== "weapon") return own;
+    // A Monk's chosen monk weapon (Weapon Mastery: rule "weapon.unarmed") uses the unarmed dice when they're bigger.
+    let through = false;
+    try { through = (Number(this.mods?.forWeapon?.(item)?.mods?.sum?.("weapon.unarmed")) || 0) > 0; } catch { through = false; }
+    if (!through && !/^(unarmed strike|fist)$/i.test(item._source?.name ?? item.name)) return own;
     const best = this.mods?.dice?.("unarmed.dice");
     if (!best) return own;
     // The weapon's leading dice ("1d2+1" counts as 1d2; its "+1" is kept only if its own dice win).
@@ -1094,7 +1102,9 @@ export class ArneyanActor extends Actor {
       if (im) { d = 0; lines.push(`immune to ${label(im[0], ty)}`); }
       else {
         // Of several Resistances to the type (a halving one and a flat one), the one that takes off more.
-        const rs = ty ? t.resist.map(x => String(x).split(/\s+/)).filter(([w]) => w === ty || w === "all" || weaponTrait(w, ty, weapon)) : [];
+        // Iron Sinews (15th) and Cold Blood: Resistance to slashing, piercing and bludgeoning is ignored ("sure"); never immunity.
+        const sure = weapon === "sure" && ["slashing", "piercing", "bludgeoning"].includes(ty);
+        const rs = ty && !sure ? t.resist.map(x => String(x).split(/\s+/)).filter(([w]) => w === ty || w === "all" || weaponTrait(w, ty, weapon)) : [];
         const off = x => { const n = Number(x[x.length - 1]); return n ? Math.min(d, n) : d / 2; };
         const r = rs.length ? rs.reduce((best, x) => (off(x) > off(best) ? x : best)) : null;
         if (r) {
@@ -1783,6 +1793,8 @@ export class ArneyanItem extends Item {
     if (actor) await endOnAction(actor, "cast").catch(() => null);
     // Battle Caster (Spellblade, 9th): Arcane Cascade also follows a spell of 1st level or higher.
     if (actor?.type === "character" && sys.level >= 1) await battleCasterCascade(actor).catch(() => null);
+    // Living Bark (Druid 7th): a spell of 3rd level or higher gives Resistance 5 to physical damage (druid.mjs).
+    if (actor?.type === "character" && sys.level >= 3) await (await import("./druid.mjs")).livingBark(actor, sys.level).catch(err => console.warn("Arneyan | Living Bark", err));
     const cl = caster?.classLevel ?? actor?.system.spellcasting?.level ?? actor?.system.level ?? 1;
     const self = await this._applySelf(cl);
     const lines = [];
@@ -1899,6 +1911,8 @@ export class ArneyanItem extends Item {
       const dice = [...resolved.matchAll(/(\d*)d\d+/gi)].reduce((t, m) => t + (Number(m[1]) || 1), 0);
       if (dice) terms.push({ label: "Per healing die", value: `+${dice * perDie}` });
     }
+    // Turn of Seasons, Spring (spell.heal): each creature a spell heals regains this much more, once per casting.
+    if (heal && this.type === "spell") for (const p of actor?.mods?.parts?.("spell.heal") ?? []) if (Number(p.value)) terms.push({ label: p.label, value: `+${Number(p.value)}` });
     // Forest Vigour and the like (heal.reroll): a healing spell's dice at or below N are rerolled once.
     const healReroll = heal && this.type === "spell" ? (actor?.mods?.reroll("heal.reroll") ?? { value: 0, labels: [] }) : { value: 0, labels: [] };
     const base = wounded?.formula ?? this.system.damage;
@@ -2248,7 +2262,9 @@ export class ArneyanItem extends Item {
     if (["heal", "temp", "damage"].includes(act.kind) && act.formula) {
       const heal = act.kind !== "damage";
       const notes = [act.text, left, onSelf, act.kind === "temp" ? "Temporary HP: use the Temp HP button." : "", act.target === "self" ? `On ${actor?.name ?? "yourself"}: select your token (no targets), then Apply.` : ""].filter(Boolean);
-      return damageRoll({ actor, item: this, title, formula: act.formula, damageType: heal ? "healing" : (act.damageType || ""), rollData, notes });
+      // Ironhide's Dragon-kin Resilience: Primeval Will gives three times the Barbarian level, not twice.
+      const ironhide = this.name === "Primeval Will" && act.kind === "temp" && actor?.items?.some(i => ["ability", "feat"].includes(i.type) && i.name === "Dragon-kin Resilience");
+      return damageRoll({ actor, item: this, title, formula: ironhide ? "3*@cl" : act.formula, damageType: heal ? "healing" : (act.damageType || ""), rollData, notes: ironhide ? [...notes, "Dragon-kin Resilience: three times your Barbarian level."] : notes });
     }
     if (act.kind === "check" && act.ability && actor?.rollAbility) {
       // A Rogue's or Assassin's Hide sets how hidden the creature is, as the sheet's Hide box does (K2).
@@ -2278,7 +2294,14 @@ export class ArneyanItem extends Item {
       const own = act.formula ? Math.round(byLevel(act.formula, cl, rollData)) : 0;
       const anc = !own && sys.kind === "ancestry" && actor?.type === "character" ? actor.getRollData?.()?.ancDC?.[act.ability || ancestryAbility(this)] : null;
       const dc = own || sys.dc || anc || (actor?.type === "character" ? ((sys.kind === "action" ? actor.system.martialDC : null) || actor.system.classDC) : actor?.system?.spellDC) || "";
-      buttons = `<button type="button" class="arn-save-btn" data-save="${esc(act.save)}" data-dc="${dc}" data-source="${esc(this.name)}"><i class="fa-solid fa-shield-halved"></i> ${ARNEYAN.saveTypes[act.save] ?? act.save} save${dc ? ` DC ${dc}` : ""}</button>`;
+      // Disadvantage this creature puts on the save (Marked for Death, Mountain Communion), or may (Signature Style).
+      const { saveEdges } = await import("./edges.mjs");
+      const tgts = targetActors();
+      const edges = saveEdges(actor, this, act, tgts.length === 1 ? tgts[0] : null);
+      const dis = edges.auto.join("; ");
+      const label = `${ARNEYAN.saveTypes[act.save] ?? act.save} save${dc ? ` DC ${dc}` : ""}`;
+      buttons = `<button type="button" class="arn-save-btn" data-save="${esc(act.save)}" data-dc="${dc}" data-source="${esc(this.name)}"${dis ? ` data-dis="${esc(dis)}"` : ""}><i class="fa-solid fa-shield-halved"></i> ${label}${dis ? ` (Disadvantage: ${esc(dis)})` : ""}</button>`;
+      for (const o of edges.optional) buttons += `<button type="button" class="arn-save-btn" data-save="${esc(act.save)}" data-dc="${dc}" data-source="${esc(this.name)}" data-dis="${esc(o.reason)}"${o.flag ? ` data-edge-flag="${esc(o.flag)}" data-edge-actor="${esc(actor?.uuid ?? "")}"` : ""}><i class="fa-solid fa-shield-halved"></i> ${label} with Disadvantage (${esc(o.label)})</button>`;
     }
     // A reminder with a number worked out for you (Parry: half your Level, minimum 1, + Dexterity).
     const value = act.kind === "note" && act.formula ? (/d\d/i.test(act.formula) ? resolveFormula(act.formula, rollData) : String(byLevel(act.formula, cl, rollData))) : "";
@@ -2421,6 +2444,16 @@ export class ArneyanItem extends Item {
     if (actor?.type === "character" && this.name === "Construct Companion" && game.actors?.some?.(a => a.flags?.[SYS]?.companion?.master === actor.id && a.flags[SYS].companion.preset === "construct")) {
       const { constructBoost } = await import("./artificer.mjs");
       return constructBoost(actor);
+    }
+    // Iron Ox Wrestler, Lift and Throw: throw the creature you grapple (monk.mjs).
+    if (this.name === "Lift and Throw" && actor?.type === "character") {
+      const { throwGrappled } = await import("./monk.mjs");
+      return throwGrappled(actor, event);
+    }
+    // Turn of Seasons: choose today's season (druid.mjs).
+    if (this.name === "Turn of Seasons" && actor?.type === "character") {
+      const { chooseSeason } = await import("./druid.mjs");
+      return chooseSeason(actor);
     }
     // Undying Legion (Necromancer, 10th): once a day, the undead destroyed this encounter rise at half HP (legion.mjs).
     if (this.name === "Undying Legion" && actor?.type === "character") {

@@ -21,7 +21,65 @@
   "dc": null,
   "damage": "",
   "level": 6,
-  "className": "Druid"
+  "className": "Druid",
+  "rules": [],
+  "toggle": false,
+  "active": false,
+  "optionChoice": {
+   "label": "Season",
+   "max": "1",
+   "options": [
+    {
+     "name": "Spring",
+     "text": "Each creature healed by a spell you cast regains extra HP equal to your Wisdom modifier, once per casting.",
+     "rules": [
+      {
+       "key": "spell.heal",
+       "value": "max(0,@abilities.wis.mod)",
+       "when": "",
+       "label": "Spring (Turn of Seasons)"
+      }
+     ]
+    },
+    {
+     "name": "Summer",
+     "text": "Once per round, one creature your spell damages takes extra damage equal to your Wisdom modifier.",
+     "rules": [
+      {
+       "key": "spell.damage",
+       "value": "+max(0,@abilities.wis.mod)",
+       "when": "once per round, to one creature your spell damages",
+       "label": "Summer (Turn of Seasons)"
+      }
+     ]
+    },
+    {
+     "name": "Autumn",
+     "text": "Each creature that fails a save against your spell can't regain HP, and has Disadvantage on its next save against a spell of yours, until the end of its next turn.",
+     "rules": [
+      {
+       "key": "note.spell",
+       "value": "Autumn: each creature that fails a save against this spell can't regain HP, and has Disadvantage on its next save against a spell of yours, until the end of its next turn.",
+       "when": "",
+       "label": "Turn of Seasons"
+      }
+     ]
+    },
+    {
+     "name": "Winter",
+     "text": "Each creature your spell damages loses 10ft of speed until the end of its next turn.",
+     "rules": [
+      {
+       "key": "note.spell",
+       "value": "Winter: each creature this spell damages loses 10ft of speed until the end of its next turn.",
+       "when": "",
+       "label": "Turn of Seasons"
+      }
+     ]
+    }
+   ],
+   "value": []
+  }
  },
  "effects": [],
  "folder": "ZG8DQdeeseEzUuh9",

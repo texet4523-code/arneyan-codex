@@ -479,7 +479,7 @@ export function resolveFormula(formula, data = {}) {
  * Roll damage or healing and post our own card, with Apply buttons.
  * On a critical, add the maximum of the weapon's own dice. Advantage never applies to damage.
  */
-export async function damageRoll({ actor, item = null, title, formula, mod = 0, crit = false, damageType = "", terms = [], extra = "", rollData = null, notes = [], extras = [], include = [], ammo = "", spell = "", hits = null, misses = [], offhand = false, subdual = false, featureBonus = null, weaponDice = "" }) {
+export async function damageRoll({ actor, item = null, title, formula, mod = 0, crit = false, damageType = "", terms = [], extra = "", rollData = null, notes = [], extras = [], include = [], ammo = "", spell = "", hits = null, misses = [], offhand = false, subdual = false, featureBonus = null, weaponDice = "", weaponKind = "" }) {
   const data = rollData ?? actor?.getRollData?.() ?? {};
   const baseFormula = resolveFormula(formula || "0", data);
   const pieces = [{ label: item?.name ?? "Base", value: baseFormula }];
@@ -525,8 +525,13 @@ export async function damageRoll({ actor, item = null, title, formula, mod = 0, 
   // "magic" (a +N or a "magic" trait), "silver", "adamantine", "plain"; "" when it isn't a weapon.
   // The ammunition counts too: a silver arrow is silver, a +1 bolt is magic.
   const traits = `${item?._source?.name ?? item?.name ?? ""} ${item?.system?.traits ?? ""} ${ammo}`;
-  const weapon = item?.type !== "weapon" ? ""
-    : (Number(item.system.magic) > 0 || /\+\d/.test(ammo) || /(?<!non-)\bmagic(al)?\b/i.test(traits)) ? "magic"
+  // A feature can make a creature's weapon attacks count as magic (Iron Sinews, Iron Fists: rule "weapon.magic"), or
+  // ignore Resistance to slashing, piercing and bludgeoning ("weapon.sure": Iron Sinews from 15th; "sure" on the card).
+  const fw = item?.type === "weapon" ? (() => { try { return actor?.system?.mods?.forWeapon?.(item)?.mods ?? null; } catch { return null; } })() : null;
+  const ruled = k => (Number(actor?.system?.mods?.sum?.(k)) || 0) + (Number(fw?.sum?.(k)) || 0) > 0;
+  const weapon = weaponKind ? weaponKind : item?.type !== "weapon" ? ""
+    : ruled("weapon.sure") ? "sure"
+    : (Number(item.system.magic) > 0 || /\+\d/.test(ammo) || /(?<!non-)\bmagic(al)?\b/i.test(traits) || ruled("weapon.magic")) ? "magic"
     : /silver/i.test(traits) ? "silver" : /adamant/i.test(traits) ? "adamantine" : "plain";
   const type = healing ? "Healing" : (ARNEYAN.damageTypes[damageType] ?? "");
   const content = await foundry.applications.handlebars.renderTemplate(`systems/${SYS}/templates/chat/damage-card.hbs`, {

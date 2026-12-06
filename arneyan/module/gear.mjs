@@ -78,6 +78,11 @@ export async function useEquipment(item, event) {
   // A torch, lantern or Sunrod: using it lights it (or puts it out).
   if (s.light?.bright || s.light?.dim) return toggleLight(item);
   if (s.charges?.max > 0) return useCharges(item);
+  // A poison that coats a weapon (Blade Venom, Deadly Venom): put it on one (poisons.mjs, QoL Batch D).
+  if (item.actor) {
+    const { coatsWeapon, coatWeapon } = await import("./poisons.mjs");
+    if (coatsWeapon(item)) return coatWeapon(item, event);
+  }
   if (s.consumable?.use) return consume(item);
   return item.toChat();
 }

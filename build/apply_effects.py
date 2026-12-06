@@ -13,6 +13,10 @@ def rule(r):
     # For some weapons only ("two-handed", or "chosen": the weapons picked on the item); left out when it's for any.
     if r.get("weapon"):
         out["weapon"] = str(r["weapon"])
+    # Gates: only while a switch is on ("Rage"), or in some body armour ("none, light").
+    for k in ("during", "armour"):
+        if r.get(k):
+            out[k] = str(r[k])
     return out
 
 

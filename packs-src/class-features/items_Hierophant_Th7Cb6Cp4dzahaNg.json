@@ -21,7 +21,23 @@
   "dc": null,
   "damage": "",
   "level": 20,
-  "className": "Druid"
+  "className": "Druid",
+  "rules": [
+   {
+    "key": "immune",
+    "value": "poison, condition:poisoned",
+    "when": "",
+    "label": ""
+   },
+   {
+    "key": "note.save",
+    "value": "Hierophant: you are immune to disease.",
+    "when": "",
+    "label": ""
+   }
+  ],
+  "toggle": false,
+  "active": false
  },
  "effects": [],
  "folder": "ZG8DQdeeseEzUuh9",

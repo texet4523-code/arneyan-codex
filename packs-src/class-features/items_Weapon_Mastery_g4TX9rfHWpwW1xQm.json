@@ -21,7 +21,22 @@
   "dc": null,
   "damage": "",
   "level": 4,
-  "className": "Monk"
+  "className": "Monk",
+  "rules": [
+   {
+    "key": "weapon.unarmed",
+    "value": "1",
+    "when": "",
+    "label": "",
+    "weapon": "chosen"
+   }
+  ],
+  "toggle": false,
+  "active": false,
+  "weaponChoice": {
+   "max": "1",
+   "value": []
+  }
  },
  "effects": [],
  "folder": "F4ugkKNsZhwE5mHp",

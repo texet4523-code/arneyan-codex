@@ -15,13 +15,43 @@
   "uses": {
    "value": 1,
    "max": 1,
-   "per": "day"
+   "per": "day",
+   "formula": ""
   },
   "save": "",
   "dc": null,
   "damage": "",
   "level": 13,
-  "className": "Druid"
+  "className": "Druid",
+  "activities": [
+   {
+    "name": "Calm or stir the weather",
+    "kind": "note",
+    "formula": "",
+    "damageType": "",
+    "ability": "",
+    "save": "",
+    "text": "Once a day: calm or stir the weather within a mile of you for an hour. The weather you stir is never a storm for Call Lightning unless one was already near. (You know the weather a week ahead.)",
+    "minLevel": 0,
+    "maxLevel": 0,
+    "cost": 1,
+    "per": "",
+    "target": "self",
+    "removeConditions": false,
+    "bonus": "",
+    "count": "",
+    "weapons": "",
+    "disadvantage": "",
+    "disUntil": 0,
+    "damageBonus": "",
+    "noStack": "",
+    "targetLevel": "",
+    "reaction": false,
+    "noDamage": false,
+    "effect": "",
+    "spendAny": false
+   }
+  ]
  },
  "effects": [],
  "folder": "ZG8DQdeeseEzUuh9",

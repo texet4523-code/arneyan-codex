@@ -21,7 +21,17 @@
   "dc": null,
   "damage": "",
   "level": 2,
-  "className": "Assassin"
+  "className": "Assassin",
+  "rules": [
+   {
+    "key": "note.damage",
+    "value": "Quiet Kill: a creature your Sneak Attack drops to 0 HP makes no sound as it falls.",
+    "when": "",
+    "label": ""
+   }
+  ],
+  "toggle": false,
+  "active": false
  },
  "effects": [],
  "folder": "b3fiHSAW8zySsJZt",

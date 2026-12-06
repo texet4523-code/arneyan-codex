@@ -320,6 +320,8 @@ export function registerTurns() {
       if (log.cur === next && !again) return log;
       const { log: out, ended } = startTurn(log, next, { again });
       if (ended) await askRage(combat, combat.combatants.get(log.cur), ended).catch(err => console.warn("Arneyan | rage", err));
+      // A Hermit who ended its turn without moving (Mountain Communion, 9th: monk.mjs).
+      if (ended) await (await import("./monk.mjs")).afterTurnEnd(combat, combat.combatants.get(log.cur), ended).catch(err => console.warn("Arneyan | Mountain Communion", err));
       return out;
     });
   });

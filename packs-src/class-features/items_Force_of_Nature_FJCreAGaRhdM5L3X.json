@@ -25,8 +25,15 @@
   "rules": [
    {
     "key": "adv.save",
-    "value": "1",
-    "when": "vs spells and the magical powers of creatures: breath weapons, gazes and auras (while raging; at all times from 15th)",
+    "value": "1:1, 15:0",
+    "when": "vs spells and the magical powers of creatures: breath weapons, gazes and auras",
+    "label": "",
+    "during": "Rage"
+   },
+   {
+    "key": "adv.save",
+    "value": "15:1",
+    "when": "vs spells and the magical powers of creatures: breath weapons, gazes and auras",
     "label": ""
    }
   ],

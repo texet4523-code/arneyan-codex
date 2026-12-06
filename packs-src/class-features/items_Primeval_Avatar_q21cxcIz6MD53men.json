@@ -21,7 +21,32 @@
   "dc": null,
   "damage": "",
   "level": 20,
-  "className": "Barbarian"
+  "className": "Barbarian",
+  "rules": [
+   {
+    "key": "reach",
+    "value": "5",
+    "when": "",
+    "label": "",
+    "during": "Rage"
+   },
+   {
+    "key": "damage.melee",
+    "value": "4",
+    "when": "",
+    "label": "Primeval Avatar (Rage bonus doubled)",
+    "during": "Rage"
+   },
+   {
+    "key": "size.step",
+    "value": "1",
+    "when": "",
+    "label": "",
+    "during": "Rage"
+   }
+  ],
+  "toggle": false,
+  "active": false
  },
  "effects": [],
  "folder": "RN91L6Q7BHJcBlKX",

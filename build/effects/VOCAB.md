@@ -8,6 +8,8 @@ A **rule** is `{ "key": string, "value": string|number, "label": string (optiona
   For damage keys it may be dice, written with a leading sign: `"+1d6"`, `"+2"`.
 - `when`: a short condition ("vs undead", "while raging", "against traps"). A rule with `when` is NOT applied
   automatically; it is shown as a reminder note on the matching roll. Use it whenever the bonus is situational.
+- `during`: the name of one of the creature's switches (toggles); the rule counts only while it is on ("Rage": Savage Stride's speed).
+- `armour`: the body armour the rule allows, a comma list of `none`, `light`, `medium`, `heavy` (a shield doesn't count): Thick Hide's "none, light".
 - `label`: optional override of the source name shown in breakdowns.
 - `weapon`: the rule counts only on attack and damage rolls with weapons that fit; on any other roll it does nothing,
   or shows its `when` as a reminder. Values: `two-handed` (the Two-handed trait, or a Versatile weapon when its

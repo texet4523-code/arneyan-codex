@@ -359,12 +359,37 @@ export function scopeText(rule) {
  * Every active rule on an actor, with its source.
  * @returns {{key:string, value:any, when:string, label:string, source:string, data:object}[]}
  */
+/**
+ * Does a rule's gate let it count? `during`: the name of a switch (toggle) of the creature's that must be on ("Rage").
+ * `armour`: the body armour it may wear, a comma list of "none", "light", "medium", "heavy" (a shield doesn't count).
+ * A rule with neither always counts. Pure; never throws.
+ */
+export function ruleGateOpen(actor, r) {
+  try {
+    const items = [...(actor?.items ?? [])];
+    const during = String(r?.during ?? "").trim().toLowerCase();
+    if (during && !items.some(i => i.system?.toggle && i.system.active && String(i.name).trim().toLowerCase() === during)) return false;
+    const armour = String(r?.armour ?? "").trim().toLowerCase();
+    if (armour) {
+      const allowed = armour.split(/\s*,\s*/);
+      const body = items.filter(i => i.type === "armour" && i.system?.equipped && i.system.category !== "shield")
+        .sort((a, b) => (Number(b.system.ac) || 0) - (Number(a.system.ac) || 0))[0];
+      const cat = body ? String(body.system.category || "light") : "none";
+      if (!allowed.includes(cat)) return false;
+    }
+    return true;
+  } catch { return true; }
+}
+
 export function collectRules(actor, baseData = {}) {
   const out = [];
   const push = (rules, label, extra = {}, picks = []) => {
     const lvl = extra.cl ?? baseData.cl ?? baseData.level ?? 1;
     for (const r of rules ?? []) {
       if (!r?.key) continue;
+      // Only while a switch of the creature's is on ("Rage": Savage Stride's speed), or in some armour ("none, light":
+      // Thick Hide). Pure reads of the actor's items: never throws.
+      if (!ruleGateOpen(actor, r)) continue;
       // A value or text that steps up with level (Sneak Attack's dice, Iron Body's save bonus) at this class level;
       // a whole level table that gives nothing yet (Iron Mind before 9th) is left out.
       // A table in braces that starts above this level (Aura of Courage's allies, from 6th) is left out too.

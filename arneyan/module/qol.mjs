@@ -229,8 +229,14 @@ function reachRing(token) {
  * `applies` name) and the line. A Castellan's Ward (Shield of the Wall).
  */
 export const TURN_START = [
-  { item: "Shield of the Wall", apply: "Ward", text: "Ward: target an ally within 30ft that hasn't moved since the start of its last turn; the first attack against it before your next turn has Disadvantage." }
+  { item: "Shield of the Wall", apply: "Ward", text: "Ward: target an ally within 30ft that hasn't moved since the start of its last turn; the first attack against it before your next turn has Disadvantage." },
+  // The Monk's Body of Iron (9th): only while a condition it can end is on the Monk.
+  { item: "Ki: Body of Iron", act: "Body of Iron", when: a => [...(a.statuses ?? [])].some(id => BODY_OF_IRON.has(id)), text: "Body of Iron: spend 2 ki to end one condition on you (no action, even while incapacitated)." },
+  { item: "Ki: Body of Iron", act: "Body of Iron Made Whole", when: a => [...(a.statuses ?? [])].some(id => BODY_OF_IRON.has(id)), text: "Body of Iron (15th): spend 2 ki to end every condition on you and heal 4d8 HP." }
 ];
+
+/** The conditions Body of Iron ends ("Stunned, Paralysed, Poisoned, Frightened, Charmed and the like"). */
+const BODY_OF_IRON = new Set(["stunned", "paralysed", "poisoned", "frightened", "terrified", "charmed", "dazed", "blinded", "deafened", "confused", "fascinated", "shaken", "weakened", "slowed", "addled", "dazzled", "sickened", "restrained", "incapacitated"]);
 
 /** The start-of-turn lines and buttons for a creature's own features: [{ text, button }]. */
 export function turnStartFeatures(actor) {
@@ -238,6 +244,16 @@ export function turnStartFeatures(actor) {
   for (const t of TURN_START) {
     const item = [...(actor?.items ?? [])].find(i => ["ability", "feat"].includes(i.type) && i.name === t.item);
     if (!item) continue;
+    if (t.when && !t.when(actor)) continue;
+    // An option used from the card (the out-of-turn card's button): only one open at this level, and paid for.
+    if (t.act) {
+      const act = (item.availableActivities ?? []).find(a => a.name === t.act);
+      if (!act) continue;
+      const cost = Number(act.cost ?? 1), count = item.usesCount;
+      if (cost > 0 && count && count.value < cost) continue;
+      out.push({ text: t.text, button: `<button type="button" class="arn-oot-use" data-actor-uuid="${actor.uuid}" data-item-id="${item.id}" data-act="${foundry.utils.escapeHTML(t.act)}"><i class="fa-solid fa-bolt"></i> ${foundry.utils.escapeHTML(t.act)}</button>` });
+      continue;
+    }
     const idx = t.apply ? (item.system?.applies ?? []).findIndex(e => (e.name || item.name) === t.apply) : -1;
     const cl = Number([...(actor.items ?? [])].find(i => i.type === "class")?.system?.levels) || 1;
     out.push({ text: t.text, button: idx >= 0 ? `<button type="button" class="arn-apply-effect" data-item-uuid="${item.uuid}" data-index="${idx}" data-cl="${cl}"><i class="fa-solid fa-shield"></i> ${foundry.utils.escapeHTML(t.apply)}: apply to targets</button>` : "" });

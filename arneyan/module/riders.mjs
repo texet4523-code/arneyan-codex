@@ -13,6 +13,7 @@ import { weaponGroup, featureLevel } from "./effects.mjs";
 import { outcomeFor, damageRoll } from "./rolls.mjs";
 import { combatFor } from "./fight.mjs";
 import { markedBy } from "./turns.mjs";
+import { poisonOn, lethalDoseFree, poisonHit, lethalDose } from "./poisons.mjs";
 
 const SYS = "arneyan";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -27,7 +28,8 @@ const actOf = (item, name) => acts(item).find(a => a.name === name) ?? null;
 export const weaponDiceOf = weapon => (String(weapon?.system?.damage ?? "").match(/\d*d\d+/gi) ?? []).join("+");
 
 const SIZES = ["tiny", "small", "medium", "large", "huge", "gargantuan"];
-const sizeIdx = a => Math.max(0, SIZES.indexOf(a?.system?.details?.size ?? "medium"));
+// Primeval Avatar: one size larger while raging (rule "size.step", for Brutal and Savage Swing).
+const sizeIdx = a => Math.min(SIZES.length - 1, Math.max(0, SIZES.indexOf(a?.system?.details?.size ?? "medium")) + Math.max(0, Math.floor(Number(a?.system?.mods?.sum?.("size.step")) || 0)));
 
 /** The weapon group manoeuvre (Weapon Training) for a group. */
 export const GROUP_MANOEUVRE = {
@@ -76,10 +78,19 @@ export function ridersFor(actor, weapon, target, { melee = !weapon?.system?.rang
   // Barbarian, while raging: Brutal or Terrifying (the rage's style), and Cleaving Fury on a melee hit.
   if (raging(actor)) {
     const rs = feature(actor, "Rage Styles");
+    const bl = levelIn(actor, "Barbarian");
     const brutal = actOf(rs, "Brutal");
-    if (brutal && (!target || sizeIdx(target) <= sizeIdx(actor) + 1)) out.push({ key: "brutal", label: "Brutal", text: brutal.text, act: brutal, item: rs, times: levelIn(actor, "Barbarian") >= 8 ? 2 : 1 });
+    // Kits that replace a style (Drake's Followers: Drake's Fury for Brutal; Street Fighter: Cheap Shot for Terrifying).
+    const drake = feature(actor, "Drake's Fury"), cheap = feature(actor, "Cheap Shot");
+    // Wall-Breaker, Break the Line: a Brutal shove lets you step into the space it left (15ft shoves from 9th).
+    const btl = feature(actor, "Break the Line");
+    const btlText = btl ? ` Break the Line: when you shove it, you may step into the space it left as part of the same attack, provoking no Attacks of Opportunity${bl >= 9 ? "; your shoves move it 15ft" : ""}.` : "";
+    if (brutal && !drake && (!target || sizeIdx(target) <= sizeIdx(actor) + 1)) out.push({ key: "brutal", label: "Brutal", text: `${brutal.text}${btlText}`, act: brutal, item: rs, times: bl >= 8 ? 2 : 1 });
+    if (drake) for (const [kind, label] of [["trip", "Trip"], ["grapple", "Grapple"]])
+      out.push({ key: "drakes-fury", label: `Drake's Fury: ${label}`, text: `Drake's Fury (once a round while raging): a ${label} contest against the creature you hit, with Advantage.`, contest: kind, adv: "Drake's Fury", item: drake });
     const intim = feature(actor, "Intimidate");
-    if (actOf(rs, "Terrifying") && intim) out.push({ key: "terrifying", label: "Terrifying", text: actOf(rs, "Terrifying").text, use: intim, item: rs });
+    if (actOf(rs, "Terrifying") && intim && !cheap) out.push({ key: "terrifying", label: "Terrifying", text: actOf(rs, "Terrifying").text, use: intim, item: rs });
+    if (cheap) out.push({ key: "cheap-shot", label: "Cheap Shot: Dirty Trick", text: `Cheap Shot (once a round while raging): a Dirty Trick against the creature you hit${bl >= 9 ? ", with Advantage" : ""}.`, contest: "dirty", adv: bl >= 9 ? "Cheap Shot" : "", item: cheap });
     const cf = feature(actor, "Cleaving Fury");
     if (cf && melee && weaponDiceOf(weapon)) {
       // From 15th it adds your Rage bonus (+4 from 15th).
@@ -130,11 +141,52 @@ export function ridersFor(actor, weapon, target, { melee = !weapon?.system?.rang
   const ex = feature(actor, "Exploit"), exa = actOf(ex, "Exploit damage");
   if (exa) out.push({ key: "exploit", label: "Exploit dice", text: exa.text || "Exploit's extra dice (its conditions met: see the card).", damage: { formula: exa.formula, type: exa.damageType || weapon.system.damageType || "" }, item: ex });
   const sa = feature(actor, "Sneak Attack"), saa = actOf(sa, "Sneak Attack damage");
-  if (saa) out.push({ key: "sneak-attack", label: "Sneak Attack dice", text: saa.text || "Sneak Attack's extra dice.", damage: { formula: saa.formula, type: saa.damageType || weapon.system.damageType || "" }, item: sa, joins: ["first-blood"] });
+  // A Sneak Attack and the extra dice that go with it (one family: any of them can land on the same hit).
+  const saJoins = key => SA_FAMILY.filter(k => k !== key);
+  if (saa) out.push({ key: "sneak-attack", label: "Sneak Attack dice", text: saa.text || "Sneak Attack's extra dice.", damage: { formula: saa.formula, type: saa.damageType || weapon.system.damageType || "", sure: !!feature(actor, "Cold Blood") }, item: sa, joins: saJoins("sneak-attack") });
   const fb = feature(actor, "First Blood"), fba = acts(fb)[0];
-  if (fba && target) out.push({ key: "first-blood", label: "First Blood die", text: fba.text || "First Blood: one extra Sneak Attack die against a creature that hasn't acted yet.", damage: { formula: fba.formula, type: fba.damageType || weapon.system.damageType || "" }, item: fb, joins: ["sneak-attack"] });
+  if (fba && target) out.push({ key: "first-blood", label: "First Blood die", text: fba.text || "First Blood: one extra Sneak Attack die against a creature that hasn't acted yet.", damage: { formula: fba.formula, type: fba.damageType || weapon.system.damageType || "" }, item: fb, joins: saJoins("first-blood") });
+  if (saa) {
+    const al = levelIn(actor, "Assassin");
+    // Finishing Blow (10th): against a creature at half its HP or less.
+    const fin = feature(actor, "Finishing Blow");
+    const hp = target?.system?.attributes?.hp;
+    if (fin && hp && Number(hp.max) > 0 && Number(hp.value) <= Number(hp.max) / 2)
+      out.push({ key: "finishing-blow", label: "Finishing Blow die (1d6)", text: "Finishing Blow: a Sneak Attack against a creature at half its HP or less deals one extra Sneak Attack die.", damage: { formula: "1d6", type: weapon.system.damageType || "" }, item: fin, joins: saJoins("finishing-blow") });
+    // Guild Crow, Sanctioned Strike (9th): the first Sneak Attack each encounter against a contract target (a Dossier).
+    const sst = feature(actor, "Sanctioned Strike");
+    if (sst && al >= 9 && target && markedBy(target, actor, "Dossier") && actor.getFlag?.(SYS, "sanctioned") !== fightKey())
+      out.push({ key: "sanctioned-strike", label: "Sanctioned Strike die (1d6)", text: "Sanctioned Strike: your first Sneak Attack each encounter against a contract target deals one extra Sneak Attack die.", damage: { formula: "1d6", type: weapon.system.damageType || "" }, item: sst, perFight: "sanctioned", joins: saJoins("sanctioned-strike") });
+    // Veiled Operative, Clean Hands (9th): after a Hide that succeeded, the next Sneak Attack on a creature that can't see you.
+    const ch = feature(actor, "Clean Hands");
+    if (ch && al >= 9) out.push({ key: "clean-hands", label: "Clean Hands die (1d6)", text: "Only if the Hide you made after a Sneak Attack succeeded, and this creature can't see you: one extra Sneak Attack die.", damage: { formula: "1d6", type: weapon.system.damageType || "" }, item: ch, joins: saJoins("clean-hands") });
+  }
+  // Perfect Study (15th): study as part of an attack. Not a rider: it never takes the hit's rider.
+  const ps = feature(actor, "Perfect Study"), study = actOf(feature(actor, "Study"), "Study");
+  if (ps && study && target && !markedBy(target, actor, "Studied")) out.push({ key: "perfect-study", label: "Perfect Study: study it", text: "Perfect Study: you study the creature as part of this attack (target it, then apply Studied).", act: study, item: feature(actor, "Study"), free: true });
+  // Tideblade, Unsteady Ground (9th): a creature on unsteady ground makes a Reflex save or falls Prone (the player's call).
+  const ug = feature(actor, "Unsteady Ground");
+  if (ug && levelIn(actor, "Assassin") >= 9) out.push({ key: "unsteady-ground", label: "Unsteady Ground: Reflex save", text: "If it is swimming, in water above its knees, or on ice, a ledge or a pitching deck: it makes a Reflex save against your Class Save DC or falls Prone (or into the water).", save: "ref", item: ug, free: true });
+  // Survivor, Hard to Kill: after the first drop below half HP this encounter, the next unarmed hit deals an extra die.
+  const htk = feature(actor, "Hard to Kill");
+  if (htk && /^(unarmed strike|fist)$/i.test(weapon._source?.name ?? weapon.name) && actor.getFlag?.(SYS, "hardToKill")?.ready) {
+    const die = String(actor.ownDice?.(weapon) ?? weapon.system.damage ?? "").match(/d\d+/i)?.[0] ?? "d4";
+    out.push({ key: "hard-to-kill", label: `Hard to Kill die (1${die})`, text: "Hard to Kill: your first unarmed hit since you dropped below half HP this encounter deals an extra unarmed damage die.", damage: { formula: `1${die}`, type: weapon.system.damageType || "bludgeoning" }, item: htk, free: true, clears: "hardToKill" });
+  }
+  // Poison on the weapon (poisons.mjs), and Lethal Dose's first poisoned hit each encounter: not riders either.
+  const coat = poisonOn(weapon);
+  if (coat) {
+    out.push({ key: "poison", label: `${coat.name} (${coat.hits} hit${Number(coat.hits) === 1 ? "" : "s"} left)`, text: `Poisoned weapon: ${coat.name}'s save${coat.damage ? `, ${coat.damage} poison damage` : ""}${coat.poisoned ? " and Poisoned" : ""}. Counts this hit.`, poison: true, free: true, times: 99 });
+    if (lethalDoseFree(actor)) out.push({ key: "lethal-dose", label: "Lethal Dose (+1d6 poison)", text: "The first hit each encounter with a poisoned weapon also deals +1d6 poison damage (a Fortitude save against your Class Save DC negates it).", lethal: true, free: true });
+  }
   return out;
 }
+
+/** Sneak Attack and the extra dice that land with it. */
+const SA_FAMILY = ["sneak-attack", "first-blood", "finishing-blow", "sanctioned-strike", "clean-hands"];
+
+/** This fight's id ("none" outside one), for uses once an encounter. */
+const fightKey = () => (game.combat?.started ? game.combat.id : "none");
 
 /**
  * The Cantrip Spellstrike's dice with a kit's changes: Attuned Edge rerolls 1s ("r1") and rolls d6s from 9th; First
@@ -174,7 +226,7 @@ async function afterSpellstrike(actor) {
 /*  Used this round                             */
 /* -------------------------------------------- */
 
-const stampOf = actor => { const c = combatFor(actor); return c?.started ? `${c.id}.${c.round}` : null; };
+export const stampOf = actor => { const c = combatFor(actor); return c?.started ? `${c.id}.${c.round}` : null; };
 
 /** How many times each rider has been used this round: { key: n }. Outside a fight, nothing is counted. */
 export function usedThisRound(actor) {
@@ -184,10 +236,12 @@ export function usedThisRound(actor) {
 }
 
 /** Which riders are still free on this hit: { key: true }. `onCard` is the key already used on this hit, if any. */
-export function freeRiders(list, used = {}, onCard = null) {
+export function freeRiders(list, used = {}, onCard = null, freeOnCard = []) {
   const out = {};
   for (const r of list) {
     const left = (used[r.key] ?? 0) < (r.times ?? 1);
+    // Not a rider (a poison's save, Perfect Study): never limited by the hit's rider, once on each hit.
+    if (r.free) { out[r.key] = left && !(freeOnCard ?? []).includes(r.key); continue; }
     const fits = !onCard || onCard === r.key || (r.joins ?? []).includes(onCard) || (list.find(x => x.key === onCard)?.joins ?? []).includes(r.key);
     out[r.key] = left && fits && onCard !== r.key;
   }
@@ -213,8 +267,10 @@ function cardCrit(f) {
 
 export function ridersHtml(list, free) {
   if (!list.length) return "";
-  const buttons = list.map((r, i) => `<button type="button" class="arn-rider" data-index="${i}" ${free[r.key] ? "" : "disabled"} data-tooltip="${esc(r.text)}"><i class="fa-solid fa-plus"></i> ${esc(r.label)}</button>`).join("");
-  return `<div class="arn-riders"><div class="arn-tiny arn-muted">Riders on this hit (one, unless one names the other):</div>${buttons}</div>`;
+  const button = (r, i) => `<button type="button" class="arn-rider" data-index="${i}" ${free[r.key] ? "" : "disabled"} data-tooltip="${esc(r.text)}"><i class="fa-solid fa-${r.free ? "circle-plus" : "plus"}"></i> ${esc(r.label)}</button>`;
+  const riders = list.map((r, i) => (r.free ? "" : button(r, i))).join("");
+  const others = list.map((r, i) => (r.free ? button(r, i) : "")).join("");
+  return `<div class="arn-riders">${riders ? `<div class="arn-tiny arn-muted">Riders on this hit (one, unless one names the other):</div>${riders}` : ""}${others ? `<div class="arn-tiny arn-muted">Also on this hit:</div>${others}` : ""}</div>`;
 }
 
 /** A weapon's damage dice doubled ("1d8" gives "2d8"; "2d6+1d4" gives "4d6+2d4"). Pure. */
@@ -232,10 +288,12 @@ async function useRider(message, actor, weapon, target, r, ev) {
     if (done) await r.spend._spendUses(1);
   } else if (r.act) { done = await r.item._useActivity(r.act, ev); if (Array.isArray(done)) done = done.length > 0; }
   else if (r.use) done = await r.use.use(ev);
+  else if (r.poison) done = await poisonHit(actor, weapon, target);
+  else if (r.lethal) done = await lethalDose(actor, target);
   else if (r.contest) {
     // Counted once the contest's card is posted (a refusal, such as a size limit, posts none).
     const before = game.messages?.size ?? 0;
-    await (await import("./combat.mjs")).startContest(actor, r.contest, ev, { target });
+    await (await import("./combat.mjs")).startContest(actor, r.contest, ev, { target, adv: r.adv ?? "" });
     done = (game.messages?.size ?? 0) > before;
   }
   else if (r.damage) {
@@ -243,7 +301,8 @@ async function useRider(message, actor, weapon, target, r, ev) {
     // Extra dice from features and spells are rolled once and never maximised (Codex, Critical Hits).
     const cl = r.item ? featureLevel(actor, r.item) : 1;
     done = await damageRoll({ actor, item: r.item, title: `${r.item?.name ?? r.label}: ${r.label}`, formula: r.damage.formula, damageType: r.damage.type || "", crit: false,
-      rollData: { ...(actor.getRollData?.() ?? {}), cl }, notes: [r.text], hits: r.damage.other ? null : target ? [{ name: target.name, uuid: target.uuid }] : null });
+      rollData: { ...(actor.getRollData?.() ?? {}), cl }, notes: [r.text, ...(r.damage.sure ? ["Cold Blood: these dice ignore Resistance to physical damage (not immunity)."] : [])],
+      hits: r.damage.other ? null : target ? [{ name: target.name, uuid: target.uuid }] : null, ...(r.damage.sure ? { weaponKind: "sure" } : {}) });
   } else {
     const dc = r.save ? (actor.system?.classDC || "") : "";
     const save = r.save ? `<button type="button" class="arn-save-btn" data-save="${r.save}" data-dc="${dc}" data-source="${esc(r.label)}"><i class="fa-solid fa-shield-halved"></i> ${r.save === "fort" ? "Fortitude" : r.save === "will" ? "Will" : "Reflex"} save${dc ? ` DC ${dc}` : ""}</button>` : "";
@@ -258,7 +317,13 @@ async function useRider(message, actor, weapon, target, r, ev) {
     used[r.key] = (used[r.key] ?? 0) + 1;
     await actor.setFlag(SYS, "riders", { stamp, used }).catch(() => null);
   }
-  if (message.canUserModify?.(game.user, "update")) await message.update({ [`flags.${SYS}.rider`]: r.key }).catch(() => null);
+  // Once an encounter (Sanctioned Strike), or until the next drop below half HP (Hard to Kill).
+  if (r.perFight && actor.isOwner) await actor.setFlag(SYS, r.perFight, fightKey()).catch(() => null);
+  if (r.clears && actor.isOwner) await actor.setFlag(SYS, r.clears, { ...(actor.getFlag(SYS, r.clears) ?? {}), ready: false }).catch(() => null);
+  if (message.canUserModify?.(game.user, "update")) {
+    if (r.free) await message.update({ [`flags.${SYS}.ridersFree`]: [...new Set([...(message.flags?.[SYS]?.ridersFree ?? []), r.key])] }).catch(() => null);
+    else await message.update({ [`flags.${SYS}.rider`]: r.key }).catch(() => null);
+  }
   if (r.spellstrike) await afterSpellstrike(actor).catch(err => console.warn("Arneyan | spellstrike", err));
   return true;
 }
@@ -319,7 +384,7 @@ export function registerRiders() {
     try { target = t?.uuid ? fromUuidSync(t.uuid) : null; } catch { target = null; }
     const list = ridersFor(actor, weapon, target, { melee: f.melee !== undefined ? !!f.melee : !weapon.system.ranged });
     if (!list.length) return;
-    const free = freeRiders(list, usedThisRound(actor), f.rider ?? null);
+    const free = freeRiders(list, usedThisRound(actor), f.rider ?? null, f.ridersFree ?? []);
     const box = document.createElement("div");
     box.innerHTML = ridersHtml(list, free);
     const row = box.firstElementChild;

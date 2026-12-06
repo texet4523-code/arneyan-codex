@@ -39,16 +39,12 @@
       "key": "adv.against.first",
       "value": "-1",
       "when": "",
-      "label": ""
-     },
-     {
-      "key": "toggle.ends",
-      "value": "encounter",
-      "when": "",
-      "label": ""
+      "label": "",
+      "during": "Rage",
+      "armour": "medium, heavy"
      }
     ],
-    "toggle": true,
+    "toggle": false,
     "active": false
    },
    {

@@ -33,7 +33,39 @@
      "max": 0,
      "per": ""
     },
-    "save": ""
+    "save": "",
+    "activities": [
+     {
+      "name": "Dragon's Reflex (Parrying Stance)",
+      "kind": "roll",
+      "formula": "1d20",
+      "damageType": "",
+      "ability": "",
+      "save": "",
+      "text": "When you use Parrying Stance against a melee attack: on a natural {1:18, 9:17} or higher the attack misses. (Deflect: a natural {2:15, 9:13} or higher succeeds against a missile, whatever the attack roll.)",
+      "minLevel": 0,
+      "maxLevel": 0,
+      "cost": 0,
+      "per": "",
+      "target": "self",
+      "removeConditions": false,
+      "bonus": "",
+      "count": "",
+      "weapons": "",
+      "disadvantage": "",
+      "disUntil": 0,
+      "damageBonus": "",
+      "noStack": "",
+      "targetLevel": "",
+      "reaction": false,
+      "noDamage": false,
+      "effect": "",
+      "spendAny": false
+     }
+    ],
+    "rules": [],
+    "toggle": false,
+    "active": false
    },
    {
     "name": "Kiyo's Legacy",

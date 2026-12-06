@@ -280,8 +280,15 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       dexToAc = 0;
       dexLabel = "Dex (not added)";
     }
+    // The Warrior Monk's Armoured Discipline (HB): in light armour or with a shield, AC is 10 + the armour's bonus +
+    // the shield's + half the Monk table's AC bonus (table AC minus 10, rounded down); Dexterity does not add.
+    const tableAc = mods.best("ac.unarmoured");
+    const disciplined = tableAc !== null && (body ? body.system.category === "light" : shields.length > 0)
+      && (actor?.items ?? []).some(i => ["ability", "feat"].includes(i.type) && i.name === "Armoured Discipline");
+    if (disciplined) { dexToAc = 0; dexLabel = "Dex (not added: Armoured Discipline)"; }
     const acParts = [
       { label: acBaseLabel, value: acBase },
+      ...(disciplined ? [{ label: "Armoured Discipline (half the Monk table's AC bonus)", value: Math.max(0, Math.floor((tableAc - 10) / 2)) }] : []),
       ...(body ? [{ label: body.name, value: body.system.ac + body.system.magic }] : []),
       { label: dexLabel, value: dexToAc },
       ...shields.map(i => ({ label: i.name, value: i.system.ac + i.system.magic })),
@@ -470,7 +477,9 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
     for (const [k, v] of Object.entries(this.abilities)) ab[k] = { value: v.total ?? v.value, mod: v.mod };
     const meleeMagic = meleeMagicOf(this.parent);
     return { ...ab, abilities: ab, level: this.level, half: ARNEYAN.halfLevel(this.level), bth: this.bth, luck: this.luck.value, cl: this.level,
-      classDC: this.classDC ?? 0, martialDC: this.martialDC ?? 0, meleeMagic, ancDC: ancestryDCs(this.level, ab) };
+      classDC: this.classDC ?? 0, martialDC: this.martialDC ?? 0, meleeMagic, ancDC: ancestryDCs(this.level, ab),
+      // The best spell save DC (Land's Blessing: its uses save against your spell DC).
+      spellDC: this.spellDC ?? 0 };
   }
 }
 

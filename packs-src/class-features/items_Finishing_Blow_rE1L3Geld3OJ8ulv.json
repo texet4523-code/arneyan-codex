@@ -22,14 +22,7 @@
   "damage": "",
   "level": 10,
   "className": "Assassin",
-  "rules": [
-   {
-    "key": "note.damage",
-    "value": "Finishing Blow: a Sneak Attack against a creature at half its HP or less deals one extra Sneak Attack die.",
-    "when": "",
-    "label": ""
-   }
-  ],
+  "rules": [],
   "toggle": false,
   "active": false
  },

@@ -21,7 +21,17 @@
   "dc": null,
   "damage": "",
   "level": 7,
-  "className": "Assassin"
+  "className": "Assassin",
+  "rules": [
+   {
+    "key": "note.damage",
+    "value": "Killer's Step: if your Sneak Attack drops it to 0 HP (or when you Hide), you may move up to 15ft without provoking Attacks of Opportunity.",
+    "when": "",
+    "label": ""
+   }
+  ],
+  "toggle": false,
+  "active": false
  },
  "effects": [],
  "folder": "b3fiHSAW8zySsJZt",

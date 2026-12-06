@@ -21,7 +21,29 @@
   "dc": null,
   "damage": "",
   "level": 3,
-  "className": "Barbarian"
+  "className": "Barbarian",
+  "rules": [
+   {
+    "key": "weapon.magic",
+    "value": "1",
+    "when": "",
+    "label": ""
+   },
+   {
+    "key": "damage",
+    "value": "7:1, 15:2",
+    "when": "",
+    "label": ""
+   },
+   {
+    "key": "weapon.sure",
+    "value": "15:1",
+    "when": "",
+    "label": ""
+   }
+  ],
+  "toggle": false,
+  "active": false
  },
  "effects": [],
  "folder": "RN91L6Q7BHJcBlKX",

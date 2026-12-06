@@ -4701,5 +4701,159 @@
   },
   "confidence": "high",
   "why": "QoL Batch C: once per encounter, out of turn when initiative is rolled (the Make dialog spends it)."
+ },
+ "Land's Blessing|Druid": {
+  "activities": [
+   {
+    "name": "Forest: Roots",
+    "kind": "save",
+    "save": "ref",
+    "formula": "@spellDC",
+    "cost": 0,
+    "per": "encounter",
+    "target": "one",
+    "effect": "Restrained by roots",
+    "text": "Once per encounter, when you cast a spell of 1st level or higher: one creature within 60ft makes a Reflex save against your spell DC or is Restrained by roots until the end of its next turn."
+   },
+   {
+    "name": "Hills and mountains: Topple",
+    "kind": "save",
+    "save": "fort",
+    "formula": "@spellDC",
+    "cost": 0,
+    "per": "encounter",
+    "target": "one",
+    "effect": "Prone",
+    "text": "Once per encounter, a creature your spell of 1st level or higher damages makes a Fortitude save against your spell DC or falls Prone."
+   },
+   {
+    "name": "Marsh: Bog Fever",
+    "kind": "save",
+    "save": "fort",
+    "formula": "@spellDC",
+    "cost": 0,
+    "per": "encounter",
+    "target": "one",
+    "effect": "Poisoned (Land's Blessing)",
+    "text": "Once per encounter, a creature your spell of 1st level or higher damages makes a Fortitude save against your spell DC or is Poisoned until the end of its next turn."
+   },
+   {
+    "name": "Plains: Wind Step",
+    "kind": "note",
+    "cost": 0,
+    "per": "encounter",
+    "target": "self",
+    "text": "Once per encounter, right after you cast a spell of 1st level or higher: move up to 30ft; this movement provokes no Attacks of Opportunity."
+   },
+   {
+    "name": "Coast: Breaker",
+    "kind": "save",
+    "save": "fort",
+    "formula": "@spellDC",
+    "cost": 0,
+    "per": "encounter",
+    "target": "one",
+    "effect": "Prone",
+    "text": "Once per encounter, a creature your spell of 1st level or higher damages makes a Fortitude save against your spell DC or is pushed 15ft and knocked Prone."
+   },
+   {
+    "name": "Desert: Sandblast",
+    "kind": "save",
+    "save": "ref",
+    "formula": "@spellDC",
+    "cost": 0,
+    "per": "encounter",
+    "target": "one",
+    "effect": "Blinded by sand",
+    "text": "Once per encounter, a creature your spell of 1st level or higher damages makes a Reflex save against your spell DC or is Blinded by sand until the end of its next turn."
+   },
+   {
+    "name": "Frozen north: Hoarfrost",
+    "kind": "save",
+    "save": "fort",
+    "formula": "@spellDC",
+    "cost": 0,
+    "per": "encounter",
+    "target": "one",
+    "effect": "Frozen (Land's Blessing)",
+    "text": "Once per encounter, a creature your spell of 1st level or higher damages makes a Fortitude save against your spell DC or has its speed halved and can't act out of turn until the end of its next turn."
+   },
+   {
+    "name": "Underdark: Shadow Veil",
+    "kind": "note",
+    "cost": 0,
+    "per": "encounter",
+    "target": "self",
+    "text": "Once per encounter, right after you cast a spell of 1st level or higher: Hide as part of the same action, even in plain sight, if you are in dim light or darkness."
+   }
+  ],
+  "confidence": "high",
+  "why": "Land's Blessing (QoL Batch D): its option's once-an-encounter use, against your spell DC."
+ },
+ "Thousand Hands|Monk": {
+  "activities": [
+   {
+    "name": "Thousand Hands",
+    "kind": "attacks",
+    "weapons": "unarmed",
+    "count": "targets",
+    "cost": 1,
+    "text": "Once per encounter, as your action: one unarmed blow (Primary column) against each creature within your reach (target them all). No Advantage or Disadvantage from any source, and nothing adds an attack to them. Stun Attack on up to four that hit (1 ki each)."
+   }
+  ],
+  "uses": {
+   "max": 1,
+   "per": "encounter"
+  },
+  "confidence": "high",
+  "why": "QoL Batch D: once per encounter (the class text)."
+ },
+ "Dragon's Reflex|Ascendant Dragon (Monk)": {
+  "activities": [
+   {
+    "name": "Dragon's Reflex (Parrying Stance)",
+    "kind": "roll",
+    "formula": "1d20",
+    "cost": 0,
+    "target": "self",
+    "text": "When you use Parrying Stance against a melee attack: on a natural {1:18, 9:17} or higher the attack misses. (Deflect: a natural {2:15, 9:13} or higher succeeds against a missile, whatever the attack roll.)"
+   }
+  ],
+  "confidence": "high",
+  "why": "QoL Batch D: the d20 the kit adds to Parrying Stance."
+ },
+ "Green Road|Druid": {
+  "activities": [
+   {
+    "name": "Green Road",
+    "kind": "note",
+    "cost": 1,
+    "target": "self",
+    "text": "Once a day: step into a living tree and out of any tree you have touched before, however far, on the same plane. You may bring one willing creature."
+   }
+  ],
+  "uses": {
+   "max": 1,
+   "per": "day"
+  },
+  "confidence": "high",
+  "why": "QoL Batch D: a daily count."
+ },
+ "Weatherwise|Druid": {
+  "activities": [
+   {
+    "name": "Calm or stir the weather",
+    "kind": "note",
+    "cost": 1,
+    "target": "self",
+    "text": "Once a day: calm or stir the weather within a mile of you for an hour. The weather you stir is never a storm for Call Lightning unless one was already near. (You know the weather a week ahead.)"
+   }
+  ],
+  "uses": {
+   "max": 1,
+   "per": "day"
+  },
+  "confidence": "high",
+  "why": "QoL Batch D: a daily count."
  }
 }

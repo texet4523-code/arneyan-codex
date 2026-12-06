@@ -22,14 +22,7 @@
   "damage": "",
   "level": 7,
   "className": "Assassin",
-  "rules": [
-   {
-    "key": "damage",
-    "value": "+1d6",
-    "when": "first hit each encounter with a poisoned weapon (poison; Fortitude save negates)",
-    "label": ""
-   }
-  ],
+  "rules": [],
   "toggle": false,
   "active": false
  },

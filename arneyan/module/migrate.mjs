@@ -56,6 +56,8 @@ function plainRules(v) {
   const out = {};
   for (const [k, x] of Object.entries(v)) out[k] = plainRules(x);
   if ("key" in out && "value" in out && out.weapon === "") delete out.weapon;
+  // The same for the rule gates added in 0.10.156 (`during`, `armour`): blank reads as no field.
+  if ("key" in out && "value" in out) for (const k of ["during", "armour"]) if (out[k] === "") delete out[k];
   return out;
 }
 /**

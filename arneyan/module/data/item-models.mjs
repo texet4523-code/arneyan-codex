@@ -25,7 +25,7 @@ function base() {
  * ("two-handed", or "chosen": the weapons picked on the item, as Weapon Specialisation's): it counts only on attack
  * and damage rolls with a weapon that fits, and is a reminder (its `when`) on the rest.
  */
-export const ruleField = () => new SchemaField({ key: str(), value: str(), when: str(), label: str(), weapon: str() });
+export const ruleField = () => new SchemaField({ key: str(), value: str(), when: str(), label: str(), weapon: str(), during: str(), armour: str() });
 
 /** Effects an item gives: passive or switchable rules, and effects it puts on targets when used. */
 export function effectFields() {
