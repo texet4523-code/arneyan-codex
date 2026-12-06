@@ -34,6 +34,14 @@ BY_NAME = {
     ("class-features", "Steady Voice"): [{
         "key": "steady-voice", "name": "Steady Voice", "radius": 30, "who": "allies", "includeSelf": False,
         "rules": [{"key": "adv.save", "value": "1", "when": "vs fear and charm (if they can hear you)", "label": "Steady Voice"}]}],
+    # Knight, Expert in Arms (2nd; QoL Batch C): "always on, with no Command needed: allies within 30ft of you have
+    # Advantage on manoeuvre contests and on checks to resist being Grappled, Tripped or Disarmed".
+    ("class-features", "Expert in Arms"): [{
+        "key": "expert-in-arms", "name": "Expert in Arms", "radius": 30, "who": "allies", "includeSelf": False,
+        "rules": [{"key": "adv.contest", "value": "1", "label": "Expert in Arms"},
+                  {"key": "adv.resist.grapple", "value": "1", "label": "Expert in Arms"},
+                  {"key": "adv.resist.trip", "value": "1", "label": "Expert in Arms"},
+                  {"key": "adv.resist.disarm", "value": "1", "label": "Expert in Arms"}]}],
     ("class-features", "Divine Monolith"): [{
         "key": "monolith", "name": "Divine Monolith", "radius": [[1, 10], [22, 20]], "who": "allies", "includeSelf": False,
         "rules": [{"key": "adv.save.will", "value": "1", "label": "Divine Monolith"}, {"key": "adv.save", "value": "22:1", "label": "Divine Monolith"},

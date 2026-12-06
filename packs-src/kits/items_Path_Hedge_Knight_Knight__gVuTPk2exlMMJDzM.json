@@ -27,7 +27,7 @@
    {
     "name": "Steadfast Courage",
     "level": 1,
-    "description": "<p>You know the Embolden Command from 1st level rather than 9th. It reaches <strong>60ft</strong>, and companions and followers in range have <strong>Advantage on all saves</strong>. When you give Embolden, apply this in place of the usual Emboldened.</p>",
+    "description": "<p>Your Inspire also gives allies <strong>Advantage</strong> on <strong>Fortitude saves</strong>. From 9th level it gives <strong>Advantage</strong> on Fortitude and <strong>Will saves</strong>, and reaches <strong>60ft</strong>.</p>",
     "uses": {
      "value": 0,
      "max": 0,
@@ -39,14 +39,20 @@
     "active": false,
     "applies": [
      {
-      "name": "Emboldened (Steadfast Courage)",
+      "name": "Inspired (Steadfast Courage)",
       "target": "target",
       "rounds": "encounter",
       "statuses": [],
       "rules": [
        {
-        "key": "adv.save",
+        "key": "adv.save.fort",
         "value": "1",
+        "when": "",
+        "label": ""
+       },
+       {
+        "key": "adv.save.will",
+        "value": "1:0, 9:1",
         "when": "",
         "label": ""
        }
@@ -85,7 +91,17 @@
      "max": 0,
      "per": ""
     },
-    "save": ""
+    "save": "",
+    "rules": [
+     {
+      "key": "note.check",
+      "value": "Captain of Commoners: allied hirelings, followers and common folk who can see you have Advantage on morale checks.",
+      "when": "",
+      "label": "Captain of Commoners"
+     }
+    ],
+    "toggle": false,
+    "active": false
    },
    {
     "name": "Banner Without a Keep",

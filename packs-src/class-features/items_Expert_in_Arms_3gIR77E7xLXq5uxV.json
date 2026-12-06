@@ -21,7 +21,38 @@
   "dc": null,
   "damage": "",
   "level": 2,
-  "className": "Knight"
+  "className": "Knight",
+  "auras": [
+   {
+    "key": "expert-in-arms",
+    "name": "Expert in Arms",
+    "radius": 30,
+    "who": "allies",
+    "includeSelf": false,
+    "rules": [
+     {
+      "key": "adv.contest",
+      "value": "1",
+      "label": "Expert in Arms"
+     },
+     {
+      "key": "adv.resist.grapple",
+      "value": "1",
+      "label": "Expert in Arms"
+     },
+     {
+      "key": "adv.resist.trip",
+      "value": "1",
+      "label": "Expert in Arms"
+     },
+     {
+      "key": "adv.resist.disarm",
+      "value": "1",
+      "label": "Expert in Arms"
+     }
+    ]
+   }
+  ]
  },
  "effects": [],
  "folder": "CGUojR3z1P04gXa2",

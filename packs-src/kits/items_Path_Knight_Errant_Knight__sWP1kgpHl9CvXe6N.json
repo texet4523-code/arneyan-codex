@@ -33,7 +33,17 @@
      "max": 0,
      "per": ""
     },
-    "save": ""
+    "save": "",
+    "rules": [
+     {
+      "key": "note.check",
+      "value": "Universal Bearing: your Inspire works on creatures who can't understand your language, and reaches 60ft.",
+      "when": "",
+      "label": "Universal Bearing"
+     }
+    ],
+    "toggle": false,
+    "active": false
    },
    {
     "name": "Roads Well Travelled",
@@ -65,7 +75,17 @@
      "max": 0,
      "per": ""
     },
-    "save": ""
+    "save": "",
+    "rules": [
+     {
+      "key": "note.attack",
+      "value": "Far Challenge: your Challenge reaches 60ft.",
+      "when": "",
+      "label": "Far Challenge"
+     }
+    ],
+    "toggle": false,
+    "active": false
    },
    {
     "name": "Friends on Every Road",

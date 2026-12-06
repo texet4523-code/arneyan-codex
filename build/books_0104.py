@@ -3,8 +3,8 @@
 - Dragonborn: the draconic type, chosen at creation, sets both the breath weapon and the Resistance 5.
 - Traps (Codex, after Environmental Hazards): a page in Book I.
 - Class-only spells: school and components, as "Name (Level; School; Components)" in the class entries.
-- Knight kits: Steadfast Courage (Hedge Knights) and Wall-Forged Dread (Boldock Wall-Knights) written out in full,
-  each replacing the usual Embolden or Demoralise.
+- Knight kits: Steadfast Courage (Hedge Knights) and Wall-Forged Dread (Castellans): their automation (the book's
+  text is kept as written since HB v0.10.98).
 
 Running it twice changes nothing the second time.
 """
@@ -111,24 +111,24 @@ CLASS_ONLY_FOLDERS = {"Necromancer", "Warlock", "Witch"}
 # no uses of their own and carry the stronger version of the option's effect, applied in its place.
 KITS = {
     # Books v0.10.56 (R-B59): the Knight's kits are Paths ("Path: Hedge Knight"), and these come at the Path's levels.
+    # HB v0.10.98 (K325 to K330) rewrote both: Steadfast Courage adds Fortitude saves to Inspire (Fortitude and Will,
+    # and 60ft, from 9th), and Wall-Forged Dread only brings Demoralise to 5th. The book's own text is kept
+    # ("description": None); only the automation is set here (QoL Batch C, 6 Dec: the old v0.10.4 text had stayed).
     "Path: Hedge Knight (Knight)": {
-        "name": "Steadfast Courage", "level": 1, "replaces": "",
-        "description": "<p>You know the Embolden Command from 1st level rather than 9th. It reaches <strong>60ft</strong>, and "
-                       "companions and followers in range have <strong>Advantage on all saves</strong>. When you give "
-                       "Embolden, apply this in place of the usual Emboldened.</p>",
+        "name": "Steadfast Courage", "level": 1, "replaces": "", "description": None,
         "uses": {"value": 0, "max": 0, "per": ""}, "save": "",
-        "applies": [{"name": "Emboldened (Steadfast Courage)", "target": "target", "rounds": "encounter", "statuses": [],
-                     "rules": [{"key": "adv.save", "value": "1", "when": "", "label": ""}]}],
+        "applies": [{"name": "Inspired (Steadfast Courage)", "target": "target", "rounds": "encounter", "statuses": [],
+                     "rules": [{"key": "adv.save.fort", "value": "1", "when": "", "label": ""},
+                               {"key": "adv.save.will", "value": "1:0, 9:1", "when": "", "label": ""}]}],
         "kit_text": None,
     },
     "Path: Castellan (Knight)": {
-        "name": "Wall-Forged Dread", "level": 5, "replaces": "",
-        "description": "<p>You gain Demoralise at 5th level rather than 7th, and it is harsher: on a failed Will save, enemies "
-                       "stay <strong>Frightened</strong> of you while the Command lasts, not just until the end of their next "
-                       "turn. When you give Demoralise, apply this in place of the usual failed-save effect.</p>",
-        "uses": {"value": 0, "max": 0, "per": ""}, "save": "will",
-        "applies": [{"name": "Demoralised (Wall-Forged Dread, failed save)", "target": "target", "rounds": "encounter", "statuses": ["frightened"],
-                     "rules": []}],
+        "name": "Wall-Forged Dread", "level": 5, "replaces": "", "description": None,
+        "uses": {"value": 0, "max": 0, "per": ""}, "save": "",
+        # 7th: a creature Frightened by your Demoralise also can't willingly move closer to the ally you Ward. Offered
+        # beside the Command's own "Demoralised (failed save)" (documents.mjs _applyButtons).
+        "applies": [{"name": "Demoralised (failed save) (Wall-Forged Dread)", "target": "target", "rounds": "1", "statuses": ["frightened"],
+                     "rules": [{"key": "note.attack", "value": "Wall-Forged Dread (from the Castellan's 7th level): it can't willingly move closer to the ally the Castellan guards (Ward).", "when": "", "label": ""}]}],
         "kit_text": None,
     },
 }
@@ -208,8 +208,10 @@ def build():
         if feat is None:
             n["misses"].append(f"kit feature {k['name']}")
             continue
-        feat.update({"level": k["level"], "description": k["description"], "uses": dict(k["uses"]), "save": k["save"],
+        feat.update({"level": k["level"], "uses": dict(k["uses"]), "save": k["save"],
                      "applies": json.loads(json.dumps(k["applies"])), "replaces": k["replaces"]})
+        if k["description"] is not None:
+            feat["description"] = k["description"]
         if json.dumps(s) != before:
             _save(f, d); n["kits"] += 1
     return n

@@ -11733,5 +11733,252 @@
   "summary": "Two marked creatures at once (Marked Prey on each); a reminder of the save Disadvantage on Hunter's Tricks and traps.",
   "manual": "The save Disadvantage is the target's: roll it with Disadvantage.",
   "confidence": "high"
+ },
+ "kits/R1eV7jWfi2Jwwa8R#0": {
+  "name": "Warding Strike",
+  "from": "Wardblade (Spellblade)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Warding Strike",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "adv.against.first",
+      "value": -1
+     }
+    ]
+   }
+  ],
+  "summary": "When your Spellstrike hits: an ally within 10ft (every ally within 10ft from 9th) has Disadvantage on the first attack against it before your next turn.",
+  "manual": "Target the ally (allies from 9th) within 10ft, then apply it from the Spellstrike's follow-up card.",
+  "confidence": "high"
+ },
+ "kits/dWniHH5zutMXSbVj#2": {
+  "name": "Reinforced Frame",
+  "from": "Armourer (Artificer)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "ac",
+    "value": 1,
+    "label": "Reinforced Frame"
+   }
+  ],
+  "optionChoice": {
+   "label": "Resistance",
+   "max": "1",
+   "options": [
+    {
+     "name": "Acid",
+     "text": "Resistance 5 to acid.",
+     "rules": [
+      {
+       "key": "resist",
+       "value": "acid 5",
+       "label": "Reinforced Frame"
+      }
+     ]
+    },
+    {
+     "name": "Cold",
+     "text": "Resistance 5 to cold.",
+     "rules": [
+      {
+       "key": "resist",
+       "value": "cold 5",
+       "label": "Reinforced Frame"
+      }
+     ]
+    },
+    {
+     "name": "Fire",
+     "text": "Resistance 5 to fire.",
+     "rules": [
+      {
+       "key": "resist",
+       "value": "fire 5",
+       "label": "Reinforced Frame"
+      }
+     ]
+    },
+    {
+     "name": "Lightning",
+     "text": "Resistance 5 to lightning.",
+     "rules": [
+      {
+       "key": "resist",
+       "value": "lightning 5",
+       "label": "Reinforced Frame"
+      }
+     ]
+    },
+    {
+     "name": "Thunder",
+     "text": "Resistance 5 to thunder.",
+     "rules": [
+      {
+       "key": "resist",
+       "value": "thunder 5",
+       "label": "Reinforced Frame"
+      }
+     ]
+    }
+   ]
+  },
+  "summary": "The built suit: +1 AC and Resistance 5 to the type you choose (change it during a long rest).",
+  "manual": "Counted whenever you have the feature (it assumes you wear your built suit).",
+  "confidence": "medium"
+ },
+ "kits/KZnTCfeLuVUFgLSx#2": {
+  "name": "Reinforced Plating",
+  "from": "Construct Engineer (Artificer)",
+  "container": "passive",
+  "rules": [],
+  "optionChoice": {
+   "label": "The construct's Resistance",
+   "max": "1",
+   "options": [
+    {
+     "name": "Acid",
+     "text": "Your construct has Resistance 5 to acid.",
+     "rules": []
+    },
+    {
+     "name": "Cold",
+     "text": "Your construct has Resistance 5 to cold.",
+     "rules": []
+    },
+    {
+     "name": "Fire",
+     "text": "Your construct has Resistance 5 to fire.",
+     "rules": []
+    },
+    {
+     "name": "Lightning",
+     "text": "Your construct has Resistance 5 to lightning.",
+     "rules": []
+    },
+    {
+     "name": "Thunder",
+     "text": "Your construct has Resistance 5 to thunder.",
+     "rules": []
+    }
+   ]
+  },
+  "summary": "Your construct: +2 AC and Resistance 5 to the type you choose (on the construct's sheet).",
+  "manual": "",
+  "confidence": "high"
+ },
+ "kits/WtB20YgHDIiDxb5Q#0": {
+  "name": "Shield of the Wall",
+  "from": "Path: Castellan (Knight)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.save",
+    "value": 1,
+    "when": "vs being pushed or knocked Prone, while an ally is within 5ft (the ally too)",
+    "label": "Hold the Wall"
+   },
+   {
+    "key": "adv.resist.grapple",
+    "value": 1,
+    "when": "while an ally is within 5ft",
+    "label": "Hold the Wall"
+   },
+   {
+    "key": "adv.resist.trip",
+    "value": 1,
+    "when": "while an ally is within 5ft",
+    "label": "Hold the Wall"
+   },
+   {
+    "key": "adv.resist.disarm",
+    "value": 1,
+    "when": "while an ally is within 5ft",
+    "label": "Hold the Wall"
+   }
+  ],
+  "applies": [
+   {
+    "name": "Ward",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "adv.against.first",
+      "value": -1
+     }
+    ]
+   }
+  ],
+  "summary": "Ward: at the start of your turn, an ally within 30ft that hasn't moved since the start of its last turn: the first attack against it before your next turn has Disadvantage (the turn card offers it). Hold the Wall: reminders while an ally is within 5ft.",
+  "manual": "Whether the ally has moved; the ally beside you gets Hold the Wall's Advantage too.",
+  "confidence": "high"
+ },
+ "kits/dyinyq8LEyIkfGqO#0": {
+  "name": "Tourney Blade",
+  "from": "Path: Champion (Knight)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "attack",
+    "value": "{1:+max(1, floor(@abilities.cha.mod / 2)), 6:0}",
+    "when": "your first attack roll each round against your Challenged foe",
+    "label": "Tourney Blade (Honour Attack)"
+   }
+  ],
+  "summary": "Honour Attack from 1st with half your Charisma modifier (minimum 1); from 6th Honour Attack itself gives the full modifier.",
+  "manual": "Whether this is the first attack this round against the Challenged foe.",
+  "confidence": "medium"
+ },
+ "kits/gVuTPk2exlMMJDzM#3": {
+  "name": "Captain of Commoners",
+  "from": "Path: Hedge Knight (Knight)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "note.check",
+    "value": "Captain of Commoners: allied hirelings, followers and common folk who can see you have Advantage on morale checks.",
+    "label": "Captain of Commoners"
+   }
+  ],
+  "summary": "A reminder: allied hirelings, followers and common folk who can see you have Advantage on morale checks.",
+  "manual": "Their morale checks.",
+  "confidence": "high"
+ },
+ "kits/sWP1kgpHl9CvXe6N#0": {
+  "name": "Universal Bearing",
+  "from": "Path: Knight Errant (Knight)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "note.check",
+    "value": "Universal Bearing: your Inspire works on creatures who can't understand your language, and reaches 60ft.",
+    "label": "Universal Bearing"
+   }
+  ],
+  "summary": "A reminder on Inspire's reach (60ft) and who it works on.",
+  "manual": "Who is in range.",
+  "confidence": "high"
+ },
+ "kits/sWP1kgpHl9CvXe6N#3": {
+  "name": "Far Challenge",
+  "from": "Path: Knight Errant (Knight)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "note.attack",
+    "value": "Far Challenge: your Challenge reaches 60ft.",
+    "label": "Far Challenge"
+   }
+  ],
+  "summary": "A reminder: your Challenge reaches 60ft.",
+  "manual": "",
+  "confidence": "high"
  }
 }

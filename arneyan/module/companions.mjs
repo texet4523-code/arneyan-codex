@@ -45,7 +45,7 @@ export const COMPANION_PRESETS = {
     suggest: ["Warhorse, Light"],
     text: "A fully outfitted light warhorse with 15 HP plus twice your Knight level (HB v0.10.98)." },
   construct: { label: "Construct Companion (Artificer)", kind: "construct", feature: "Construct Companion",
-    text: "A Small construct: d8 Hit Dice equal to your Artificer level, AC 14 +1 per four levels, immune to poison, disease and sleep. It acts on your initiative and follows spoken commands; without one it takes no action." },
+    text: "A Small construct: d8 Hit Dice equal to your Artificer level, AC 14 +1 per four levels, immune to poison, disease and sleep. It acts straight after your turn and follows spoken commands; without one it takes no action. From 7th (Independent Action) it carries two weapon mounts, attacks once with either, and fights on without command if you fall." },
   // A Necromancer's raised dead (Animate Dead, Command Undead): each its own actor, so it follows its master from
   // scene to scene like any companion (Jacob's Well, 8 Nov). Undead Mastery caps how many.
   raisedUndead: { label: "Raised undead (Necromancer)", kind: "undead", feature: ["Master of the Dead", "Raise the Dead", "Animate Dead"], className: "Necromancer", undead: true,
@@ -151,6 +151,10 @@ export function companionStats(preset, master, base = {}, current = base) {
         "system.attributes.ac": 14 + Math.floor(lvl / 4) + ((master.items ?? []).some(i => i.name === "Reinforced Plating" || (i.type === "kit" && /construct engineer/i.test(i.name) && lvl >= 5)) ? 2 : 0), "system.attributes.attack": ARNEYAN.bth("martial", Math.min(lvl, 24)),
         "system.saves.fort": save, "system.saves.ref": save, "system.saves.will": save
       });
+      // Reinforced Plating (5th): Resistance 5 to the type picked on the Artificer's feature.
+      const plating = (master.items ?? []).find(i => i.name === "Reinforced Plating");
+      const pick = String((plating?.system?.optionChoice?.value ?? [])[0] ?? "").toLowerCase();
+      if (pick && lvl >= 5) out["system.details.resistances"] = `${pick} 5`;
       break;
     }
     case "raisedUndead": {
@@ -434,7 +438,10 @@ export function registerCompanions() {
   Hooks.once("ready", () => game.socket.on(SOCKET, onSocket));
   // A master's class level or maximum HP changes: its companions follow.
   Hooks.on("updateItem", (item, changes, options, userId) => {
-    if (userId !== game.user.id || item.type !== "class" || !foundry.utils.hasProperty(changes, "system.levels")) return;
+    // ...or a pick that sets a companion's stats (Reinforced Plating's Resistance).
+    const level = item.type === "class" && foundry.utils.hasProperty(changes, "system.levels");
+    const pick = item.name === "Reinforced Plating" && foundry.utils.hasProperty(changes, "system.optionChoice");
+    if (userId !== game.user.id || !(level || pick)) return;
     const master = item.parent;
     if (master?.type === "character" && !master.isToken) syncCompanions(master).catch(err => console.warn("Arneyan | companions", err));
   });

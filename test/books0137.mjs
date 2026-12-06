@@ -65,7 +65,7 @@ assert.ok(!advFirst(longtooth.rules) && /Prone/.test(longtooth.rules[0].value));
 assert.deepEqual([longtooth.uses.max, longtooth.uses.per], [1, "encounter"]);
 assert.ok(a("Shifter").choice.options.every(o => o.rules.some(r => r.key === "toggle.ends" && r.value === "encounter")), "the shift ends with the encounter");
 const dread = kit("Path: Castellan (Knight)").find(f => f.name === "Wall-Forged Dread");
-assert.deepEqual([dread.applies[0].statuses, dread.applies[0].rules.length], [["frightened"], 0]);
+assert.deepEqual([dread.applies[0].statuses, dread.applies[0].rules.length], [["frightened"], 1], "HB v0.10.98: the 7th-level line as a reminder");
 const M = await import("../arneyan/module/migrate.mjs");
 assert.equal(M.CLASS_REWORK, "0.10.148", "the class rework runs again for Cauldron Brews");
 assert.equal(M.SHIFT_REWORK, "0.10.79");

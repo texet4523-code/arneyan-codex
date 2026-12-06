@@ -4650,5 +4650,56 @@
   },
   "confidence": "high",
   "why": "HB Pact of the Sculptor: a free signature blast once per encounter, twice from 15th (Pact improves). The Eldritch Blast dialog spends it (blast.mjs)."
+ },
+ "Spell Surge|Spellblade": {
+  "activities": [
+   {
+    "name": "Spell Surge",
+    "kind": "attacks",
+    "count": "1",
+    "cost": 1,
+    "text": "Once per encounter, after casting a spell of 1st level or higher as your action: one weapon attack with your bonded weapon type as part of that action. It can carry a Cantrip Spellstrike."
+   }
+  ],
+  "uses": {
+   "max": 1,
+   "per": "encounter"
+  },
+  "confidence": "high",
+  "why": "QoL Batch C: once per encounter (the class text)."
+ },
+ "Twinned Strike|Spellblade": {
+  "activities": [
+   {
+    "name": "Twinned Strike",
+    "kind": "note",
+    "cost": 1,
+    "text": "Once per encounter: one Levelled Spellstrike delivers two different prepared spells through the same hit. Spend a slot for each; the target saves against each on its own; Spellstrike's bonus dice are added once, for the higher slot. On a miss both are lost."
+   }
+  ],
+  "uses": {
+   "max": 1,
+   "per": "encounter"
+  },
+  "confidence": "high",
+  "why": "QoL Batch C: once per encounter (the class text)."
+ },
+ "Master Artisan|Artificer": {
+  "activities": [],
+  "uses": {
+   "max": 1,
+   "per": "encounter"
+  },
+  "confidence": "high",
+  "why": "QoL Batch C: once per encounter one Kit ability costs no Ingenuity Points (the Make dialog spends it)."
+ },
+ "Rapid Deployment|Gadgeteer (Artificer)": {
+  "activities": [],
+  "uses": {
+   "max": 1,
+   "per": "encounter"
+  },
+  "confidence": "high",
+  "why": "QoL Batch C: once per encounter, out of turn when initiative is rolled (the Make dialog spends it)."
  }
 }

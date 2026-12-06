@@ -51,6 +51,8 @@ import { registerRerolls } from "./reroll.mjs";
 import { registerMarks } from "./marks.mjs";
 import { registerBlast } from "./blast.mjs";
 import { registerLegion } from "./legion.mjs";
+import { registerArtificer } from "./artificer.mjs";
+import { registerMounted } from "./mounted.mjs";
 import { registerMetamagic } from "./metamagic.mjs";
 import { registerRedo } from "./redo.mjs";
 import { registerUndying } from "./undying.mjs";
@@ -134,6 +136,8 @@ Hooks.once("init", () => {
   registerMarks();
   registerBlast();
   registerLegion();
+  registerArtificer();
+  registerMounted();
   registerMetamagic();
   Object.assign(game.arneyan, { useItem, abilityScores, importActor: actor => importDialog(actor ?? null), calendar: () => ArneyanCalendar.open(), maps: () => ArneyanMapBrowser.open(), terrainEncounter });
 

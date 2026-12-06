@@ -33,7 +33,17 @@
      "max": 0,
      "per": ""
     },
-    "save": ""
+    "save": "",
+    "rules": [
+     {
+      "key": "attack",
+      "value": "{1:+max(1, floor(@abilities.cha.mod / 2)), 6:0}",
+      "when": "your first attack roll each round against your Challenged foe",
+      "label": "Tourney Blade (Honour Attack)"
+     }
+    ],
+    "toggle": false,
+    "active": false
    },
    {
     "name": "Tourney Renown",

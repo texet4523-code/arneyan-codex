@@ -37,6 +37,8 @@ export const PROMPTS = [
   // Living Shield (an invocation; free for the Pact of the Chain): once a round, your servant within 5ft takes the hit.
   { item: ["Eldritch Invocations", "Free invocations"], label: "Living Shield", card: true, on: "hit", who: "self", need: "livingShield", text: "Living Shield (once a round): your servant within 5ft takes the hit instead." },
   { item: "Shield Brother", on: "hit", who: "ally", range: 5, text: "You take the hit instead (an ally beside you)." },
+  // Mounted Combatant (feat): once a round, when your mount is hit, you take the hit instead (mounted.mjs ties them).
+  { item: "Mounted Combatant", on: "hit", who: "ally", range: 5, need: "myMount", text: "Your mount was hit: take the hit instead (once a round)." },
   { item: "Scapegoat", on: "hit", who: "either", range: 60, need: "hexed", text: "Pass the damage to a creature under your Hex: it makes a Will save, and on a failure takes it instead." },
   { item: "Knight's Riposte", on: "attack", who: "ally", range: "reach", need: "challenger", text: "Your Challenged foe attacked an ally within your reach: one melee attack against it." },
   { item: "Channel Divinity (Charisma)", act: "Heaven's Answer: halve damage", on: "hurt", who: "self", text: "Heaven's Answer (2 uses): halve this damage, and all you take until the start of your next turn." },
@@ -161,6 +163,12 @@ export const TESTS = {
     return !me || !them || feetBetween(me, them) <= reachFeet(actor);
   },
   raging: actor => features(actor).some(i => i.system?.toggle && i.system.active && /^rage$/i.test(i.name)),
+  // The creature hit is the mount you're riding (mounted.mjs: the mount's token carries its rider's token id).
+  myMount: (actor, ev) => {
+    const by = ev.victimToken?.flags?.[SYS]?.riddenBy;
+    const me = by ? tokenIn(ev.victimToken.parent, actor) : null;
+    return !!me && me.id === by;
+  },
   // Living Shield: you have it (picked, or the Pact of the Chain's free one) and a servant of yours is within 5ft.
   livingShield: actor => {
     const picked = features(actor).find(i => i.name === "Eldritch Invocations")?.system?.optionChoice?.value ?? [];
@@ -224,7 +232,7 @@ async function askOnAttack(message, before) {
     const was = done[key];
     if (was === (hit ? "hit" : "miss")) continue;
     done[key] = hit ? "hit" : "miss";
-    const base = { melee: !!f.melee, ranged: !f.melee, magical: !!f.magical, crit: !!f.crit, attacker, attackerFeet: from ? feetBetween(from, tt) : undefined };
+    const base = { melee: !!f.melee, ranged: !f.melee, magical: !!f.magical, crit: !!f.crit, attacker, attackerFeet: from ? feetBetween(from, tt) : undefined, victimToken: tt };
     // "attack" (hit or miss) only the first time.
     const ons = [hit ? "hit" : "miss", ...(was ? [] : ["attack"])];
     // The one attacked.

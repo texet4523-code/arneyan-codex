@@ -33,7 +33,23 @@
      "max": 0,
      "per": ""
     },
-    "save": ""
+    "save": "",
+    "applies": [
+     {
+      "name": "Warding Strike",
+      "target": "target",
+      "rounds": "1",
+      "statuses": [],
+      "rules": [
+       {
+        "key": "adv.against.first",
+        "value": "-1",
+        "when": "",
+        "label": ""
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Ward-Reader",

@@ -66,6 +66,7 @@ After a long rest:
 
 Against this creature (when it is the target):
 - `adv.against` (+1: attacks against it have Advantage; -1: Disadvantage), `adv.against.melee`, `adv.against.ranged`
+- `adv.resist`, `adv.resist.<kind>` (grapple, trip, disarm, dirty, overbear): Advantage (+1) on the check to resist that manoeuvre (Expert in Arms, Hold the Wall)
 - `adv.against.first` (-1: the first attack against it each round has Disadvantage; books v0.10.26, K15), `adv.against.first.melee`
   (the first melee attack); with a number rule `against.first.count` (2: the first two attacks)
 - `adv.against.first.mine` (+1: the first attack each round against it by the creature whose feature put the effect

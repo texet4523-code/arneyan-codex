@@ -15,13 +15,43 @@
   "uses": {
    "value": 1,
    "max": 1,
-   "per": "encounter"
+   "per": "encounter",
+   "formula": ""
   },
   "save": "",
   "dc": null,
   "damage": "",
   "level": 20,
-  "className": "Spellblade"
+  "className": "Spellblade",
+  "activities": [
+   {
+    "name": "Twinned Strike",
+    "kind": "note",
+    "formula": "",
+    "damageType": "",
+    "ability": "",
+    "save": "",
+    "text": "Once per encounter: one Levelled Spellstrike delivers two different prepared spells through the same hit. Spend a slot for each; the target saves against each on its own; Spellstrike's bonus dice are added once, for the higher slot. On a miss both are lost.",
+    "minLevel": 0,
+    "maxLevel": 0,
+    "cost": 1,
+    "per": "",
+    "target": "",
+    "removeConditions": false,
+    "bonus": "",
+    "count": "",
+    "weapons": "",
+    "disadvantage": "",
+    "disUntil": 0,
+    "damageBonus": "",
+    "noStack": "",
+    "targetLevel": "",
+    "reaction": false,
+    "noDamage": false,
+    "effect": "",
+    "spendAny": false
+   }
+  ]
  },
  "effects": [],
  "folder": "UWcluhxFPVLtUddM",

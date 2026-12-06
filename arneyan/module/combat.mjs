@@ -52,6 +52,7 @@ const addKeys = (group, keys) => {
 addKeys("Numbers", ["ac.melee", "morale", "firearms.trained"]);
 addKeys("Multipliers and limits", ["no.target", "no.flanked", "no.offhand.dis"]);
 addKeys("Advantage (+1) or Disadvantage (-1)", ["adv.contest", "adv.contest.grapple", "adv.contest.trip", "adv.contest.disarm", "adv.contest.dirty", "adv.contest.overbear", "adv.contest.escape"]);
+addKeys("Advantage (+1) or Disadvantage (-1)", ["adv.resist", "adv.resist.grapple", "adv.resist.trip", "adv.resist.disarm", "adv.resist.dirty", "adv.resist.overbear"]);
 
 /* -------------------------------------------- */
 /*  Pure helpers (tested in test/combat.mjs)    */
@@ -713,9 +714,10 @@ export function bestChoice(actor, choices, kind) {
 
 async function contestRoll(actor, ab, { kind, role, vs, extraAdv = [], event = null, extra = {}, notes = [] }) {
   const c = contestParts(actor, ab, kind);
-  const keys = role === "attacker" ? ["adv.contest", `adv.contest.${kind}`] : [];
+  // Resisting: Advantage "on checks to resist being Grappled, Tripped or Disarmed" (Expert in Arms, Hold the Wall).
+  const keys = role === "attacker" ? ["adv.contest", `adv.contest.${kind}`] : ["adv.resist", `adv.resist.${kind}`];
   const own = actor.system?.mods?.adv(...keys) ?? NONE;
-  const sources = [c.adv, ...(keys.length ? [own] : []), ...extraAdv];
+  const sources = [c.adv, own, ...extraAdv];
   const values = sources.flatMap(s => s.values ?? []);
   // A contest works its Advantage out itself, so its card says it plainly (never "Might apply").
   const why = { adv: sources.flatMap(s => s.adv ?? []), dis: sources.flatMap(s => s.dis ?? []), auto: true };

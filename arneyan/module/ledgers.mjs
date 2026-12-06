@@ -125,19 +125,33 @@ export function knownOptions(actor) {
   return [...(at >= 0 ? html.slice(at) : "").matchAll(/<h4>([^<]+)<\/h4>/g)].map(m => clean(m[1])).filter(n => n && !note(n));
 }
 
-export async function addWork(actor, { name, on = "" }) {
+export async function addWork(actor, { name, on = "", lasts = null, ...extra }) {
   const kit = kitOf(actor), lvl = levelIn(actor, "Artificer");
   const lim = workshopLimit(kit, lvl, actor.system?.abilities?.int?.mod ?? 0);
   if (!lim || !name) return null;
   const list = workshopOf(actor);
   const at = now();
-  list.push({ id: newId(), name, on, at, until: endsAt(lim, at, lvl), lasts: lim.lasts });
+  // `lasts` overrides the kit's ("rest" for a Sustained Working infusion); `extra`: itemId, kind, reusable (artificer.mjs).
+  const how = lasts ?? lim.lasts;
+  list.push({ id: newId(), name, on, at, until: how === "hours" ? endsAt(lim, at, lvl) : null, lasts: how, ...extra });
   if (list.length > lim.max) ui.notifications?.warn?.(`${actor.name}: that's ${list.length} ${lim.what.toLowerCase()}, over the ${lim.max} you can have at once (extras go inert).`);
   return actor.setFlag(SYS, "workshop", list);
 }
 
+/** An infusion or suit mod on an item comes off when its entry ends (artificer.mjs). */
+async function undoOnItem(actor, entry) {
+  if (!entry?.itemId) return;
+  const item = actor.items?.get?.(entry.itemId);
+  if (!item) return;
+  const { infusionRemoval } = await import("./artificer.mjs");
+  const upd = infusionRemoval(item, entry.id);
+  if (upd) await item.update(upd);
+}
+
 export async function endWork(actor, id) {
-  return actor.setFlag(SYS, "workshop", workshopOf(actor).filter(x => x.id !== id));
+  const list = workshopOf(actor);
+  await undoOnItem(actor, list.find(x => x.id === id)).catch(err => console.warn("Arneyan | workshop", err));
+  return actor.setFlag(SYS, "workshop", list.filter(x => x.id !== id));
 }
 
 /** A long rest: what lasts until the next rest ends (Sustained Working infusions, suit mods turned on for the day). */
@@ -145,6 +159,7 @@ export async function afterRest(actor) {
   const list = workshopOf(actor);
   if (!list.length || !actor.isOwner) return;
   const keep = list.filter(x => x.lasts !== "rest");
+  for (const x of list.filter(e => e.lasts === "rest")) await undoOnItem(actor, x).catch(err => console.warn("Arneyan | workshop", err));
   if (keep.length !== list.length) await actor.setFlag(SYS, "workshop", keep);
 }
 
@@ -153,7 +168,7 @@ function workshopFor(actor) {
   const lim = workshopLimit(kit, lvl, actor.system?.abilities?.int?.mod ?? 0);
   if (!lim) return null;
   const t = now();
-  const rows = workshopOf(actor).map(x => ({ ...x, ended: x.until !== null && x.until !== undefined && t >= x.until,
+  const rows = workshopOf(actor).map(x => ({ ...x, usable: ["gadget", "formula"].includes(x.kind) || ["Gadgeteer", "Alchemist"].includes(kit), ended: x.until !== null && x.until !== undefined && t >= x.until,
     left: x.until ? (t >= x.until ? "ended" : `${Math.ceil((x.until - t) / 60)} min left`) : x.lasts === "rest" ? "until your next long rest" : "until used" }));
   return { kit, what: lim.what, max: lim.max, count: rows.filter(r => !r.ended).length, rows };
 }
@@ -183,6 +198,8 @@ export const LEDGER_ACTIONS = {
   illusionEnd(event, target) { return endIllusion(this.document, entryId(target)); },
   async workAdd() {
     const actor = this.document;
+    // A kit that makes things: the Make dialog (costs, Ingenuity Points, effects on items; artificer.mjs).
+    if (["Infuser", "Gadgeteer", "Alchemist", "Armourer"].includes(kitOf(actor))) return (await import("./artificer.mjs")).makeWork(actor);
     const known = knownOptions(actor);
     const kit = kitOf(actor);
     const gear = actor.items.filter(i => ["weapon", "armour", "equipment"].includes(i.type)).map(i => i.name);
@@ -193,7 +210,8 @@ export const LEDGER_ACTIONS = {
       buttons: [{ action: "ok", label: "Add", default: true, callback: (ev, btn) => ({ name: btn.form.querySelector("[name=name]").value.trim(), on: btn.form.querySelector("[name=on]")?.value ?? "" }) }, { action: "cancel", label: "Cancel" }], rejectClose: false });
     if (res?.name) await addWork(actor, res);
   },
-  workEnd(event, target) { return endWork(this.document, entryId(target)); }
+  workEnd(event, target) { return endWork(this.document, entryId(target)); },
+  async workUse(event, target) { return (await import("./artificer.mjs")).useWork(this.document, entryId(target)); }
 };
 
 async function promptText(title, label, value) {

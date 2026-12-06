@@ -257,6 +257,8 @@ export function weaponMatches(rule, item, opts = {}) {
   if (scope === "firearm") return firearmForGunslinger(item);
   // Unarmed strikes (the Monk's Iron Fists, books v0.10.41): Unarmed Strike, or the Catalogue's Fist (the pregens carry it).
   if (scope === "unarmed") return /^(unarmed strike|fist)$/i.test(item._source?.name ?? item.name ?? "");
+  // One weapon itself (an Artificer's infusion on it, QoL Batch C): "item:<its id>" (ids are case-sensitive).
+  if (scope.startsWith("item:")) return item.id === String(rule.weapon).trim().replace(/:remind$/i, "").slice(5);
   if (scope === "chosen") {
     const want = new Set((rule.names ?? []).map(weaponKey).filter(Boolean));
     return want.size > 0 && weaponKeys(item).some(k => want.has(k));

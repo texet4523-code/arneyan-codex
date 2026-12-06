@@ -33,7 +33,51 @@
      "max": 0,
      "per": ""
     },
-    "save": ""
+    "save": "",
+    "rules": [
+     {
+      "key": "adv.save",
+      "value": "1",
+      "when": "vs being pushed or knocked Prone, while an ally is within 5ft (the ally too)",
+      "label": "Hold the Wall"
+     },
+     {
+      "key": "adv.resist.grapple",
+      "value": "1",
+      "when": "while an ally is within 5ft",
+      "label": "Hold the Wall"
+     },
+     {
+      "key": "adv.resist.trip",
+      "value": "1",
+      "when": "while an ally is within 5ft",
+      "label": "Hold the Wall"
+     },
+     {
+      "key": "adv.resist.disarm",
+      "value": "1",
+      "when": "while an ally is within 5ft",
+      "label": "Hold the Wall"
+     }
+    ],
+    "toggle": false,
+    "active": false,
+    "applies": [
+     {
+      "name": "Ward",
+      "target": "target",
+      "rounds": "1",
+      "statuses": [],
+      "rules": [
+       {
+        "key": "adv.against.first",
+        "value": "-1",
+        "when": "",
+        "label": ""
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Siege Discipline",
@@ -59,25 +103,32 @@
    {
     "name": "Wall-Forged Dread",
     "level": 5,
-    "description": "<p>You gain Demoralise at 5th level rather than 7th, and it is harsher: on a failed <strong>Will save</strong>, enemies stay <strong>Frightened</strong> of you while the Command lasts, not just until the end of their next turn. When you give Demoralise, apply this in place of the usual failed-save effect.</p>",
+    "description": "<p>You gain Demoralise at 5th level rather than 7th.</p><p>7th level: an enemy <strong>Frightened</strong> by your Demoralise also can't willingly move closer to the ally you guard with Shield of the Wall.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
-    "save": "will",
+    "save": "",
     "rules": [],
     "toggle": false,
     "active": false,
     "applies": [
      {
-      "name": "Demoralised (Wall-Forged Dread, failed save)",
+      "name": "Demoralised (failed save) (Wall-Forged Dread)",
       "target": "target",
-      "rounds": "encounter",
+      "rounds": "1",
       "statuses": [
        "frightened"
       ],
-      "rules": []
+      "rules": [
+       {
+        "key": "note.attack",
+        "value": "Wall-Forged Dread (from the Castellan's 7th level): it can't willingly move closer to the ally the Castellan guards (Ward).",
+        "when": "",
+        "label": ""
+       }
+      ]
      }
     ],
     "replaces": ""

@@ -171,6 +171,17 @@ export function byLevel(spec, level, data = {}) {
 }
 
 /** Is this creature a Pact of the Chain servant whose Warlock has Pack Hunter (7th)? */
+/** Battle Caster's Broader Study (9th): after a spell of 1st level or higher, Arcane Cascade goes on the Spellblade. */
+async function battleCasterCascade(actor) {
+  const lvl = Number(actor.items.find(i => i.type === "class" && /^spellblade/i.test(i.name))?.system?.levels) || 0;
+  if (lvl < 9 || !actor.items.some(i => i.name === "Broader Study")) return;
+  const ac = actor.items.find(i => ["ability", "feat"].includes(i.type) && i.name === "Arcane Cascade");
+  const idx = (ac?.system?.applies ?? []).findIndex(e => (e.name || ac.name) === "Arcane Cascade");
+  if (idx < 0) return;
+  const { applyItemEffect } = await import("./chat.mjs");
+  await applyItemEffect(ac, idx, featureLevel(actor, ac), [actor]);
+}
+
 export function packHunter(actor) {
   const info = actor?.flags?.[SYS]?.summoned;
   if (!info?.casterUuid) return false;
@@ -1113,6 +1124,16 @@ export class ArneyanActor extends Actor {
       await relentless.update({ "system.uses.value": Math.max(0, (Number(relentless.system.uses.value) || 0) - 1) });
       lines.push("Relentless Endurance: drops to 1 HP instead");
     }
+    // The Armourer's Great Work, The Walking Fortress (20th): once per encounter, dropping to 0 HP, the suit keeps you
+    // standing at 1 HP (not optional: it happens by itself).
+    const fortressFight = !relentless && this.type === "character" && value <= 0 && before > 0 && !subdual
+      && this.items.some(i => i.type === "kit" && /^armourer/i.test(i.name)) && this.items.some(i => i.type === "ability" && i.name === "Great Work")
+      && (Number(this.items.find(i => i.type === "class" && /^artificer/i.test(i.name))?.system?.levels) || 0) >= 20 ? (game.combat?.started ? game.combat.id : "none") : null;
+    if (fortressFight && this.getFlag(SYS, "fortressIn") !== fortressFight) {
+      value = 1;
+      await this.setFlag(SYS, "fortressIn", fortressFight);
+      lines.push("The Walking Fortress: the suit keeps them standing at 1 HP (once this encounter)");
+    }
     // Fire on a troll (and the like): its Regeneration skips its next turn (regen.mjs, qol.mjs).
     const regenAuto = (() => { try { return game.settings.get(SYS, "autoRegen") !== false; } catch { return false; } })();
     const stopsRegen = dmg > 0 && regenAuto && game.combat?.started ? stoppingType(regenFor(this)?.regen, taken) : "";
@@ -1754,6 +1775,8 @@ export class ArneyanItem extends Item {
     // Casting ends hiding (once the spell is really cast: slots and uses checked).
     if (actor) await endHiding(actor, "casts a spell").catch(() => null);
     if (actor) await endOnAction(actor, "cast").catch(() => null);
+    // Battle Caster (Spellblade, 9th): Arcane Cascade also follows a spell of 1st level or higher.
+    if (actor?.type === "character" && sys.level >= 1) await battleCasterCascade(actor).catch(() => null);
     const cl = caster?.classLevel ?? actor?.system.spellcasting?.level ?? actor?.system.level ?? 1;
     const self = await this._applySelf(cl);
     const lines = [];
@@ -2063,7 +2086,13 @@ export class ArneyanItem extends Item {
   /** The "Apply ... to targets" buttons for effects this item puts on others (kept on an activity's card). */
   _applyButtons(cl, act = null) {
     const only = this._effectsFor(act);
-    return (this.system.applies ?? []).map((e, i) => (e.target === "self" || (only && !only.has(e.name || this.name)) ? "" : `<button type="button" class="arn-apply-effect" data-item-uuid="${this.uuid}" data-index="${i}" data-cl="${cl}"><i class="fa-solid fa-wand-sparkles"></i> Apply ${esc(e.name || this.name)} to targets</button>`)).join("");
+    const own = (this.system.applies ?? []).map((e, i) => (e.target === "self" || (only && !only.has(e.name || this.name)) ? "" : `<button type="button" class="arn-apply-effect" data-item-uuid="${this.uuid}" data-index="${i}" data-cl="${cl}"><i class="fa-solid fa-wand-sparkles"></i> Apply ${esc(e.name || this.name)} to targets</button>`)).join("");
+    // A kit feature that strengthens this option names its own version "<effect> (<feature>)" (a Hedge Knight's
+    // "Inspired (Steadfast Courage)"): offered beside it, to apply in its place.
+    const more = only?.size && this.actor ? [...this.actor.items].filter(i => i !== this).flatMap(i => (i.system?.applies ?? []).map((e, k) => ({ i, e, k })))
+      .filter(({ e }) => e.target !== "self" && / \(.+\)$/.test(e.name ?? "") && only.has(String(e.name).replace(/ \(.+\)$/, "")))
+      .map(({ i, e, k }) => `<button type="button" class="arn-apply-effect" data-item-uuid="${i.uuid}" data-index="${k}" data-cl="${featureLevel(this.actor, i)}"><i class="fa-solid fa-wand-sparkles"></i> Apply ${esc(e.name)} to targets (in its place)</button>`).join("") : "";
+    return own + more;
   }
 
   /** A class feature, kit feature or feat used out of turn (Riposte, Combat Reflexes): say so in chat. Nothing is tracked. */
@@ -2377,6 +2406,15 @@ export class ArneyanItem extends Item {
     if (this.name === "Ancestor's Call" && actor?.type === "character") {
       const { openSummon } = await import("./summons.mjs");
       return openSummon(this);
+    }
+    // An Artificer's kit: making things with Ingenuity Points (artificer.mjs); the construct's Ingenuity options.
+    if (actor?.type === "character" && ["Infuse Item", "Quickbuild Gadget", "Brew Formula", "Suit Mods", "Combat Alchemy"].includes(this.name)) {
+      const { makeWork } = await import("./artificer.mjs");
+      return makeWork(actor);
+    }
+    if (actor?.type === "character" && this.name === "Construct Companion" && game.actors?.some?.(a => a.flags?.[SYS]?.companion?.master === actor.id && a.flags[SYS].companion.preset === "construct")) {
+      const { constructBoost } = await import("./artificer.mjs");
+      return constructBoost(actor);
     }
     // Undying Legion (Necromancer, 10th): once a day, the undead destroyed this encounter rise at half HP (legion.mjs).
     if (this.name === "Undying Legion" && actor?.type === "character") {

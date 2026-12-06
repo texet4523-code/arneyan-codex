@@ -43,7 +43,42 @@
      "max": 0,
      "per": ""
     },
-    "save": ""
+    "save": "",
+    "rules": [],
+    "toggle": false,
+    "active": false,
+    "optionChoice": {
+     "label": "The construct's Resistance",
+     "max": "1",
+     "options": [
+      {
+       "name": "Acid",
+       "text": "Your construct has Resistance 5 to acid.",
+       "rules": []
+      },
+      {
+       "name": "Cold",
+       "text": "Your construct has Resistance 5 to cold.",
+       "rules": []
+      },
+      {
+       "name": "Fire",
+       "text": "Your construct has Resistance 5 to fire.",
+       "rules": []
+      },
+      {
+       "name": "Lightning",
+       "text": "Your construct has Resistance 5 to lightning.",
+       "rules": []
+      },
+      {
+       "name": "Thunder",
+       "text": "Your construct has Resistance 5 to thunder.",
+       "rules": []
+      }
+     ],
+     "value": []
+    }
    },
    {
     "name": "Independent Action",

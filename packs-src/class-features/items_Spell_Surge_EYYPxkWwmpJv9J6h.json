@@ -15,13 +15,43 @@
   "uses": {
    "value": 1,
    "max": 1,
-   "per": "encounter"
+   "per": "encounter",
+   "formula": ""
   },
   "save": "",
   "dc": null,
   "damage": "",
   "level": 10,
-  "className": "Spellblade"
+  "className": "Spellblade",
+  "activities": [
+   {
+    "name": "Spell Surge",
+    "kind": "attacks",
+    "formula": "",
+    "damageType": "",
+    "ability": "",
+    "save": "",
+    "text": "Once per encounter, after casting a spell of 1st level or higher as your action: one weapon attack with your bonded weapon type as part of that action. It can carry a Cantrip Spellstrike.",
+    "minLevel": 0,
+    "maxLevel": 0,
+    "cost": 1,
+    "per": "",
+    "target": "",
+    "removeConditions": false,
+    "bonus": "",
+    "count": "1",
+    "weapons": "",
+    "disadvantage": "",
+    "disUntil": 0,
+    "damageBonus": "",
+    "noStack": "",
+    "targetLevel": "",
+    "reaction": false,
+    "noDamage": false,
+    "effect": "",
+    "spendAny": false
+   }
+  ]
  },
  "effects": [],
  "folder": "UWcluhxFPVLtUddM",

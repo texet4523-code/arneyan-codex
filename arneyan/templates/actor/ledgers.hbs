@@ -27,7 +27,7 @@
   {{#each ledgers.workshop.rows}}
   <div class="arn-ledger-row" data-entry-id="{{id}}">
     <div class="arn-ledger-main"><strong {{#if ended}}class="arn-muted"{{/if}}>{{name}}</strong>{{#if on}} on {{on}}{{/if}} <span class="arn-tiny arn-muted">{{left}}</span></div>
-    {{#if @root.editable}}<a data-action="workEnd" data-tooltip="Used, ended or gone inert"><i class="fa-solid fa-xmark"></i></a>{{/if}}
+    {{#if @root.editable}}{{#if usable}}<a data-action="workUse" data-tooltip="Use it (its card)"><i class="fa-solid fa-hand-sparkles"></i></a> {{/if}}<a data-action="workEnd" data-tooltip="Used, ended or gone inert"><i class="fa-solid fa-xmark"></i></a>{{/if}}
   </div>
   {{else}}
   <p class="arn-tiny arn-muted">Nothing made yet.</p>

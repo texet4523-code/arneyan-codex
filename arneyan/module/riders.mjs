@@ -96,8 +96,36 @@ export function ridersFor(actor, weapon, target, { melee = !weapon?.system?.rang
   if (ss) {
     const cantrip = acts(ss).filter(a => /^Cantrip Spellstrike/.test(a.name)).at(-1);
     const levelled = acts(ss).filter(a => /^Levelled Spellstrike/.test(a.name));
-    for (const a of [cantrip, ...levelled].filter(Boolean)) out.push({ key: "spellstrike", label: a.name, text: a.text, damage: { formula: a.formula, type: a.damageType || "force", noCrit: true }, item: ss });
+    const sl = levelIn(actor, "Spellblade");
+    // Bladebound, Attuned Edge: reroll 1s on the Cantrip Spellstrike's dice (d6s from 9th).
+    const attuned = !!feature(actor, "Attuned Edge");
+    // Shadow Edge, First Cut: against an unaware target, one more Cantrip Spellstrike die, and Disadvantage on the
+    // Levelled Spellstrike's save (9th: also a creature that hasn't acted yet). The player says whether it applies.
+    const firstCut = !!feature(actor, "First Cut");
+    const unaware = sl >= 9 ? "unaware of you (surprised, or you are Hidden from it), or it hasn't acted yet this encounter" : "unaware of you (surprised, or you are Hidden from it)";
+    if (cantrip) {
+      const f = cantripFormula(cantrip.formula, { attuned, sixes: attuned && sl >= 9 });
+      out.push({ key: "spellstrike", label: cantrip.name.replace(/\(.*\)/, `(${f})`), text: `${cantrip.text}${attuned ? ` Attuned Edge: 1s are rerolled${sl >= 9 ? ", and the dice are d6s" : ""}.` : ""}`, damage: { formula: f, type: cantrip.damageType || "force", noCrit: true }, item: ss, spellstrike: true });
+      if (firstCut) {
+        const g = cantripFormula(cantrip.formula, { attuned, sixes: attuned && sl >= 9, extra: 1 });
+        out.push({ key: "spellstrike", label: `Cantrip Spellstrike, First Cut (${g})`, text: `Only if the target is ${unaware}: one more die.`, damage: { formula: g, type: cantrip.damageType || "force", noCrit: true }, item: ss, spellstrike: true });
+      }
+    }
+    for (const a of levelled) out.push({ key: "spellstrike", label: a.name, text: `${a.text}${firstCut ? ` First Cut: if the target is ${unaware}, it makes the spell's save with Disadvantage; and if this Spellstrike misses such a target, the spell and slot aren't lost until the end of your next turn.` : ""}`, damage: { formula: a.formula, type: a.damageType || "force", noCrit: true }, item: ss, spellstrike: true });
   }
+  // Knight: Knight's Favour (10th), an extra weapon damage die once a round (on your own hit or an ally's: the ally's
+  // button is on their card, below); Champion's Blow (Champion) and Honour Attack's 15th-level doubling on a hit on
+  // your Challenged foe (one doubling per hit).
+  const kf = feature(actor, "Knight's Favour");
+  if (kf && weaponDiceOf(weapon)) {
+    const die = weaponDiceOf(weapon).match(/d\d+/i)?.[0] ?? "d6";
+    out.push({ key: "knights-favour", label: "Knight's Favour die", text: `Knight's Favour: one extra weapon damage die (1${die}), once a round (yours or an ally's hit). It can land on the same hit as Inspire's extra die.`, damage: { formula: `1${die}`, type: weapon.system.damageType ?? "" }, item: kf, joins: ["champions-blow", "honour-doubled"] });
+  }
+  const challenged = target && markedBy(target, actor, "Challenged");
+  const cb = feature(actor, "Champion's Blow");
+  if (cb && challenged && weaponDiceOf(weapon) && (!cb.usesCount || cb.usesCount.value > 0)) out.push({ key: "champions-blow", label: "Champion's Blow: double the dice", text: "Your hit on your Challenged foe doubles the weapon's damage dice (flat modifiers are not doubled). Rolled here in place of the card's damage. One doubling per hit (not with a lance's charge).", doubled: true, spend: cb, item: cb, joins: ["knights-favour"] });
+  const ha = feature(actor, "Honour Attack");
+  if (ha && challenged && levelIn(actor, "Knight") >= 15 && weaponDiceOf(weapon) && ha.usesCount && ha.usesCount.value > 0) out.push({ key: "honour-doubled", label: "Honour Attack: double the dice", text: "Once per encounter, your first hit on your Challenged foe doubles the weapon's damage dice (flat modifiers are not doubled). Rolled here in place of the card's damage. One doubling per hit (not with a lance's charge).", doubled: true, spend: ha, item: ha, joins: ["knights-favour"] });
   // Rogue and Assassin: the extra dice (once a round).
   const ex = feature(actor, "Exploit"), exa = actOf(ex, "Exploit damage");
   if (exa) out.push({ key: "exploit", label: "Exploit dice", text: exa.text || "Exploit's extra dice (its conditions met: see the card).", damage: { formula: exa.formula, type: exa.damageType || weapon.system.damageType || "" }, item: ex });
@@ -106,6 +134,39 @@ export function ridersFor(actor, weapon, target, { melee = !weapon?.system?.rang
   const fb = feature(actor, "First Blood"), fba = acts(fb)[0];
   if (fba && target) out.push({ key: "first-blood", label: "First Blood die", text: fba.text || "First Blood: one extra Sneak Attack die against a creature that hasn't acted yet.", damage: { formula: fba.formula, type: fba.damageType || weapon.system.damageType || "" }, item: fb, joins: ["sneak-attack"] });
   return out;
+}
+
+/**
+ * The Cantrip Spellstrike's dice with a kit's changes: Attuned Edge rerolls 1s ("r1") and rolls d6s from 9th; First
+ * Cut adds a die. "2d4" with { attuned, extra: 1 } gives "3d4r1". Pure.
+ */
+export function cantripFormula(formula, { attuned = false, sixes = false, extra = 0 } = {}) {
+  return String(formula ?? "").replace(/(\d*)d(\d+)/i, (_, n, f) => `${(Number(n) || 1) + extra}d${sixes ? 6 : f}${attuned ? "r1" : ""}`);
+}
+
+/**
+ * After a Spellstrike hits: Arcane Cascade goes on the Spellblade (the book: it happens), and a card offers what the
+ * kit adds: Warding Strike on the targeted ally (allies from 9th) within 10ft, and Drift Step's free 10ft.
+ */
+async function afterSpellstrike(actor) {
+  const { applyItemEffect } = await import("./chat.mjs");
+  const lines = [], buttons = [];
+  const ac = feature(actor, "Arcane Cascade");
+  const ai = (ac?.system?.applies ?? []).findIndex(e => (e.name || ac.name) === "Arcane Cascade");
+  const sl = levelIn(actor, "Spellblade");
+  if (ai >= 0) {
+    await applyItemEffect(ac, ai, featureLevel(actor, ac), [actor]);
+    lines.push(`Arcane Cascade is on ${actor.name}: the first ${sl >= 9 ? "two attacks" : "attack"} against them before their next turn ${sl >= 9 ? "have" : "has"} Disadvantage.`);
+  }
+  const ws = feature(actor, "Warding Strike");
+  const wi = (ws?.system?.applies ?? []).findIndex(e => (e.name || ws.name) === "Warding Strike");
+  if (wi >= 0) {
+    lines.push(`Warding Strike: ${sl >= 9 ? "every ally" : "one ally"} within 10ft of you: the first attack against ${sl >= 9 ? "each" : "it"} before your next turn has Disadvantage.`);
+    buttons.push(`<button type="button" class="arn-apply-effect" data-item-uuid="${ws.uuid}" data-index="${wi}" data-cl="${featureLevel(actor, ws)}"><i class="fa-solid fa-shield"></i> Warding Strike: apply to the targeted ${sl >= 9 ? "allies" : "ally"}</button>`);
+  }
+  if (feature(actor, "Drift Step")) lines.push("Drift Step: you may move up to 10ft now, on top of your movement, without provoking Attacks of Opportunity.");
+  if (!lines.length) return null;
+  return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-wand-sparkles"></i> <span>Spellstrike hit</span></header><p>${lines.map(esc).join("</p><p>")}</p>${buttons.join("")}</div>` });
 }
 
 /* -------------------------------------------- */
@@ -144,15 +205,30 @@ export function cardHit(f) {
   return { hit: hits.length > 0, target: hits[0] ?? null };
 }
 
+/** Was this attack card a critical (on its first target hit, or its natural roll)? */
+function cardCrit(f) {
+  return !!(f.crit || Number(f.natural) === 20);
+}
+
 export function ridersHtml(list, free) {
   if (!list.length) return "";
   const buttons = list.map((r, i) => `<button type="button" class="arn-rider" data-index="${i}" ${free[r.key] ? "" : "disabled"} data-tooltip="${esc(r.text)}"><i class="fa-solid fa-plus"></i> ${esc(r.label)}</button>`).join("");
   return `<div class="arn-riders"><div class="arn-tiny arn-muted">Riders on this hit (one, unless one names the other):</div>${buttons}</div>`;
 }
 
+/** A weapon's damage dice doubled ("1d8" gives "2d8"; "2d6+1d4" gives "4d6+2d4"). Pure. */
+export const doubledDice = dice => String(dice ?? "").replace(/(\d*)d(\d+)/gi, (_, n, f) => `${2 * (Number(n) || 1)}d${f}`);
+
 async function useRider(message, actor, weapon, target, r, ev) {
   let done = null;
-  if (r.act) { done = await r.item._useActivity(r.act, ev); if (Array.isArray(done)) done = done.length > 0; }
+  if (r.doubled) {
+    // The hit's damage, with the weapon's dice doubled (its use spent first).
+    if (!(await r.spend._spendUses(1))) return false;
+    const f = message.flags?.[SYS] ?? {};
+    const crit = cardCrit(f);
+    done = await actor.rollDamage(weapon, { crit, hits: target ? [{ name: target.name, uuid: target.uuid }] : null, offhand: !!f.offhand, bonus: f.featureBonus ?? null, dice: doubledDice(f.weaponDice || weaponDiceOf(weapon)), noPowerAttack: !!f.noPowerAttack });
+    done = done !== false && done !== null;
+  } else if (r.act) { done = await r.item._useActivity(r.act, ev); if (Array.isArray(done)) done = done.length > 0; }
   else if (r.use) done = await r.use.use(ev);
   else if (r.contest) {
     // Counted once the contest's card is posted (a refusal, such as a size limit, posts none).
@@ -181,10 +257,53 @@ async function useRider(message, actor, weapon, target, r, ev) {
     await actor.setFlag(SYS, "riders", { stamp, used }).catch(() => null);
   }
   if (message.canUserModify?.(game.user, "update")) await message.update({ [`flags.${SYS}.rider`]: r.key }).catch(() => null);
+  if (r.spellstrike) await afterSpellstrike(actor).catch(err => console.warn("Arneyan | spellstrike", err));
   return true;
 }
 
+/**
+ * Knight's Favour on an ally's hit: on an attack card that hit, a button for each Knight the viewer plays (not the
+ * attacker) whose Favour is still free this round. It rolls one of the attacker's weapon dice for the creature hit.
+ */
+function favourForAllies(message, html, f, attacker, weapon, target) {
+  const knights = game.actors.filter(a => a.type === "character" && a !== attacker && a.isOwner && (!game.user.isGM || !a.hasPlayerOwner)
+    && feature(a, "Knight's Favour") && !(usedThisRound(a)["knights-favour"] >= 1));
+  const die = weaponDiceOf(weapon).match(/d\d+/i)?.[0];
+  if (!knights.length || !die) return;
+  const row = document.createElement("div");
+  row.className = "arn-riders arn-favour";
+  row.innerHTML = knights.map((k, i) => `<button type="button" data-index="${i}" data-tooltip="Once a round: one extra weapon damage die on an ally's hit."><i class="fa-solid fa-crown"></i> Knight's Favour from ${esc(k.name)} (1${die})</button>`).join("");
+  (html.querySelector(".arn-card") ?? html).appendChild(row);
+  row.querySelectorAll("button").forEach(btn => btn.addEventListener("click", async ev => {
+    ev.preventDefault();
+    const k = knights[Number(btn.dataset.index)];
+    if (!k || usedThisRound(k)["knights-favour"] >= 1) return ui.notifications.warn("Knight's Favour: once a round.");
+    btn.disabled = true;
+    const kf = feature(k, "Knight's Favour");
+    await damageRoll({ actor: k, item: kf, title: `Knight's Favour on ${attacker.name}'s hit`, formula: `1${die}`, damageType: weapon.system.damageType || "", crit: false,
+      notes: ["Knight's Favour: one extra weapon damage die on an ally's hit (once a round)."], hits: target ? [{ name: target.name, uuid: target.uuid }] : null });
+    const stamp = stampOf(k);
+    if (stamp) { const used = usedThisRound(k); used["knights-favour"] = (used["knights-favour"] ?? 0) + 1; await k.setFlag(SYS, "riders", { stamp, used }).catch(() => null); }
+  }));
+}
+
 export function registerRiders() {
+  // An ally's hit: Knight's Favour from a Knight you play.
+  Hooks.on("renderChatMessageHTML", (message, html) => {
+    const f = message.flags?.[SYS];
+    if (f?.kind !== "attack" || !f.itemId) return;
+    let attacker = null;
+    try { attacker = f.actorUuid ? fromUuidSync(f.actorUuid) : ChatMessage.getSpeakerActor(message.speaker); } catch { attacker = null; }
+    const weapon = attacker?.items?.get?.(f.itemId);
+    const { hit, target: t } = cardHit(f);
+    if (!attacker || !weapon || weapon.type !== "weapon" || !hit) return;
+    // Allies only: a character, or a creature on the players' side.
+    const friendly = attacker.type === "character" || (attacker.token?.disposition ?? attacker.prototypeToken?.disposition) === 1;
+    if (!friendly) return;
+    let target = null;
+    try { target = t?.uuid ? fromUuidSync(t.uuid) : null; } catch { target = null; }
+    favourForAllies(message, html, f, attacker, weapon, target);
+  });
   Hooks.on("renderChatMessageHTML", (message, html) => {
     const f = message.flags?.[SYS];
     if (f?.kind !== "attack" || !f.itemId) return;

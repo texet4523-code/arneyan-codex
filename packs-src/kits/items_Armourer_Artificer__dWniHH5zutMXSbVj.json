@@ -43,7 +43,84 @@
      "max": 0,
      "per": ""
     },
-    "save": ""
+    "save": "",
+    "rules": [
+     {
+      "key": "ac",
+      "value": "1",
+      "when": "",
+      "label": "Reinforced Frame"
+     }
+    ],
+    "toggle": false,
+    "active": false,
+    "optionChoice": {
+     "label": "Resistance",
+     "max": "1",
+     "options": [
+      {
+       "name": "Acid",
+       "text": "Resistance 5 to acid.",
+       "rules": [
+        {
+         "key": "resist",
+         "value": "acid 5",
+         "when": "",
+         "label": "Reinforced Frame"
+        }
+       ]
+      },
+      {
+       "name": "Cold",
+       "text": "Resistance 5 to cold.",
+       "rules": [
+        {
+         "key": "resist",
+         "value": "cold 5",
+         "when": "",
+         "label": "Reinforced Frame"
+        }
+       ]
+      },
+      {
+       "name": "Fire",
+       "text": "Resistance 5 to fire.",
+       "rules": [
+        {
+         "key": "resist",
+         "value": "fire 5",
+         "when": "",
+         "label": "Reinforced Frame"
+        }
+       ]
+      },
+      {
+       "name": "Lightning",
+       "text": "Resistance 5 to lightning.",
+       "rules": [
+        {
+         "key": "resist",
+         "value": "lightning 5",
+         "when": "",
+         "label": "Reinforced Frame"
+        }
+       ]
+      },
+      {
+       "name": "Thunder",
+       "text": "Resistance 5 to thunder.",
+       "rules": [
+        {
+         "key": "resist",
+         "value": "thunder 5",
+         "when": "",
+         "label": "Reinforced Frame"
+        }
+       ]
+      }
+     ],
+     "value": []
+    }
    },
    {
     "name": "Integrated Arms",

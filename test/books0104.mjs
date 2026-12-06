@@ -67,15 +67,17 @@ const classOnly = spells.filter(d => ["Necromancer", "Warlock", "Witch"].include
 assert.equal(classOnly.length, 33);
 assert.ok(classOnly.every(d => d.system.school && d.system.components), classOnly.filter(d => !d.system.school).map(d => d.name).join());
 
-// Knight kits: written out and automated. v0.10.4 to v0.10.24 they replaced Embolden or Demoralise; books v0.10.25
-// (R-B7) make them stronger versions of the Command options, with no uses and no replacing (test/rb7.mjs too).
+// Knight kits: automated. v0.10.4 to v0.10.24 they replaced Embolden or Demoralise; books v0.10.25 (R-B7) made them
+// stronger Command options; HB v0.10.98 rewrote them (QoL Batch C: the book's own text kept, test/rb7.mjs too).
 const hedge = one("kits", "Path: Hedge Knight (Knight)").system.features.find(f => f.name === "Steadfast Courage");
 assert.deepEqual([hedge.level, hedge.replaces, hedge.uses.max], [1, "", 0], "books v0.10.56: the Path's 1st-level feature");
 assert.equal(hedge.applies[0].rounds, "encounter");
-assert.deepEqual(hedge.applies[0].rules.map(r => `${r.key} ${r.value}`), ["adv.save 1"]);
+assert.deepEqual(hedge.applies[0].rules.map(r => `${r.key} ${r.value}`), ["adv.save.fort 1", "adv.save.will 1:0, 9:1"], "HB v0.10.98: Inspire adds Fortitude saves (and Will from 9th)");
+assert.match(hedge.description, /Your Inspire also gives allies/, "the book's own text");
 const wall = one("kits", "Path: Castellan (Knight)").system.features.find(f => f.name === "Wall-Forged Dread");
-assert.deepEqual([wall.level, wall.replaces, wall.save], [5, "", "will"]);
-assert.deepEqual(wall.applies.map(a => a.statuses), [["frightened"]], "books v0.10.36 (K43): Frightened while the Command lasts");
+assert.deepEqual([wall.level, wall.replaces, wall.save], [5, "", ""]);
+assert.deepEqual(wall.applies.map(a => [a.name, a.statuses, a.rounds]), [["Demoralised (failed save) (Wall-Forged Dread)", ["frightened"], "1"]], "HB v0.10.98: Demoralise at 5th; from 7th it also can't close on the warded ally");
+assert.match(wall.description, /You gain Demoralise at 5th level rather than 7th/, "the book's own text");
 assert.ok(strip(one("kits", "Path: Castellan (Knight)").system.description).includes("Wall-Forged Dread"), "the Path's text");
 assert.ok(/replaces: str\(\)/.test(fs.readFileSync(path.join(root, "module/data/item-models.mjs"), "utf8")), "kits keep the field");
 const prog = fs.readFileSync(path.join(root, "module/progression.mjs"), "utf8");

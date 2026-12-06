@@ -1,6 +1,32 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.154 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.155 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.155
+
+Artificer, Spellblade, Knight and mounted play: the third batch from the QoL review.
+
+- **Artificer:**
+  - **Make button** (each kit's 1st-level feature, or the Workshop's +): Infuse Item, Quickbuild Gadget, Brew Formula, or turn on a suit mod. It works out the Ingenuity Point cost, including Layered, Reflexive, Rapid Deployment, damaging formulas, Efficient Brewing and Combat Alchemy. Master Artisan makes one free each encounter.
+  - **Infusions and suit mods change their item while they last:** extra damage, AC, save bonuses, reach, and Advantage on that weapon's own rolls. An infused weapon counts as magic. Each comes off again when its time runs out, at a long rest, or when it's crossed off.
+  - **Gadgets and formulas** have a Use button on the Workshop list, with their save, damage, area and temporary HP. Volatile Mastery and Overclock are offered; a Reusable Chassis gadget stays built.
+  - **Armourer:** Reinforced Frame's +1 AC and chosen Resistance; Integrated Arms' second gauntlet from the Spark Caster's card; the Walking Fortress at 20th.
+  - **Construct Engineer:** the construct's chosen Resistance from Reinforced Plating, and its repair or damage boost for 1 Ingenuity Point.
+- **Spellblade:**
+  - After a Spellstrike hits, **Arcane Cascade** goes on you by itself. A card follows with **Warding Strike** for your targeted ally and **Drift Step's** free 10ft.
+  - **Attuned Edge** rerolls 1s (d6s from 9th) and **First Cut** adds a die on the Spellstrike buttons.
+  - Spell Surge and Twinned Strike have buttons, once an encounter. Battle Casters get Arcane Cascade from casting at 9th.
+- **Knight:**
+  - **Knight's Favour:** an extra die on your own hit, or a button on an ally's hit card, once a round.
+  - **Champion's Blow** and **Honour Attack's** 15th-level doubling roll the hit with the dice doubled.
+  - **Expert in Arms** is an aura: allies within 30ft have Advantage on manoeuvre contests and on resisting grapples, trips and disarms.
+  - **Castellan:** the Ward is offered on your turn card; Hold the Wall is a reminder. **Champion:** Tourney Blade's early Honour Attack. **Hedge Knight** and **Knight Errant:** reminders.
+- **Mounted play** (Token tools, horse icon: select the rider and target the mount):
+  - The rider sits on the mount and they move together.
+  - **The rider** gets Horsemanship's Advantage and manoeuvres, Mounted Combatant's Advantage reminder and the saddle features' reminders; a lance switches to its mounted mode.
+  - **The mount** gets its rider's benefits, including Mounted Champion's AC and saves.
+  - If the mount drops or falls Prone, the rider falls, with the Reflex save to land on their feet. Mounted Combatant offers to take a hit for the mount.
+- **Fixed (books as written):** two Knight Path features kept old text. Steadfast Courage now adds Fortitude saves to Inspire (and Will from 9th), and Wall-Forged Dread now only brings Demoralise to 5th, plus its 7th-level line. Undying Legion no longer logs a harmless console error.
 
 ## What's new in 0.10.154
 

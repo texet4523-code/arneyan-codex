@@ -137,7 +137,11 @@ export function feetBetween(a, b) {
 export function rangeOf(item) {
   const s = item?.system ?? {};
   // A longer reach from the wielder (a Bugbear's +5ft on melee attacks: the `reach` rule).
-  const more = Number(item?.actor?.system?.mods?.sum?.("reach")) || 0;
+  const m = item?.actor?.system?.mods;
+  // ...and from rules on this weapon alone (an Infuser's Reach Extended: scope "item:<id>").
+  let own = 0;
+  try { own = Number(m?.forWeapon?.(item)?.mods?.sum?.("reach")) || 0; } catch { own = 0; }
+  const more = (Number(m?.sum?.("reach")) || 0) + own;
   const reach = (/\breach\b/i.test(s.traits ?? "") ? 10 : 5) + more;
   const txt = String(s.range ?? "");
   const two = txt.match(/(\d+)\s*[–-]\s*(\d+)/);
@@ -220,6 +224,27 @@ function reachRing(token) {
 /*  Start of turn reminders                     */
 /* -------------------------------------------- */
 
+/**
+ * Features that do something at the start of their owner's turn (QoL Batch C): the item, the effect it offers (by its
+ * `applies` name) and the line. A Castellan's Ward (Shield of the Wall).
+ */
+export const TURN_START = [
+  { item: "Shield of the Wall", apply: "Ward", text: "Ward: target an ally within 30ft that hasn't moved since the start of its last turn; the first attack against it before your next turn has Disadvantage." }
+];
+
+/** The start-of-turn lines and buttons for a creature's own features: [{ text, button }]. */
+export function turnStartFeatures(actor) {
+  const out = [];
+  for (const t of TURN_START) {
+    const item = [...(actor?.items ?? [])].find(i => ["ability", "feat"].includes(i.type) && i.name === t.item);
+    if (!item) continue;
+    const idx = t.apply ? (item.system?.applies ?? []).findIndex(e => (e.name || item.name) === t.apply) : -1;
+    const cl = Number([...(actor.items ?? [])].find(i => i.type === "class")?.system?.levels) || 1;
+    out.push({ text: t.text, button: idx >= 0 ? `<button type="button" class="arn-apply-effect" data-item-uuid="${item.uuid}" data-index="${idx}" data-cl="${cl}"><i class="fa-solid fa-shield"></i> ${foundry.utils.escapeHTML(t.apply)}: apply to targets</button>` : "" });
+  }
+  return out;
+}
+
 export async function turnReminder(combat, c = combat.combatant) {
   if (!game.settings.get(SYS, "turnReminders")) return;
   const actor = c?.actor;
@@ -247,11 +272,14 @@ export async function turnReminder(combat, c = combat.combatant) {
     lines.push(`${({ burning: `${d?.label ?? "Burning"}: ${d?.formula ?? "1d6"} fire (card above)`, poisoned: d ? `${d.label}: ${d.formula} poison (card above), then a Fortitude save at the end of the turn` : "Poisoned: a Fortitude save at the end of the turn", confused: "Confused: roll 1d10 for what it does", bleeding: d ? `${d.label}: ${d.formula} (card above), then a Fortitude save at the end of the turn` : "Bleeding: a Fortitude save at the end of the turn" })[id]}.`);
   }
   if (actor.system.attributes?.stable === false && actor.system.attributes?.state === "dying") lines.push("Dying: loses 1 HP (card above).");
+  // A character's own features that act at the start of its turn (a Castellan's Ward): a line and the button.
+  const starts = secondTurn ? [] : turnStartFeatures(actor);
+  lines.push(...starts.map(x => x.text));
   if (!lines.length) return;
   const owners = game.users.filter(u => u.active && (u.isGM || actor.testUserPermission(u, "OWNER"))).map(u => u.id);
   return ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor, token: c.token }), whisper: owners,
-    content: `<div class="arn-card arn-report"><header class="arn-card-title"><i class="fa-solid fa-hourglass-start"></i> <span>${foundry.utils.escapeHTML(c.name)}'s turn</span></header><ul>${lines.map(l => `<li>${foundry.utils.escapeHTML(l)}</li>`).join("")}</ul></div>`
+    content: `<div class="arn-card arn-report"><header class="arn-card-title"><i class="fa-solid fa-hourglass-start"></i> <span>${foundry.utils.escapeHTML(c.name)}'s turn</span></header><ul>${lines.map(l => `<li>${foundry.utils.escapeHTML(l)}</li>`).join("")}</ul>${starts.map(x => x.button).join("")}</div>`
   });
 }
 
