@@ -240,7 +240,7 @@ assert.deepEqual(ilmater.uses, { value: 1, max: 1, per: "day", formula: "1:1, 9:
 assert.equal(ilmater.activities[0].formula, "{1:2, 5:3, 11:4, 17:5}d8 + @wis.mod", "one more die at 5th, 11th and 17th");
 assert.equal(kitFeat("Deity: Selûne (The Moonlit Veils) (Cleric)", "Granted Power (Selûne)").uses.formula, undefined, "Selûne: the dream widens instead");
 const akadi = kitFeat("Deity: Akadi (Cleric)", "Granted Power (Akadi)");
-assert.deepEqual([akadi.damage, akadi.damageType, akadi.save, akadi.uses.max], ["3d6", "lightning", "ref", 1]);
+assert.deepEqual([akadi.damage, akadi.damageType, akadi.save, akadi.uses.max], ["(3+floor((@cl+1)/6))d6", "lightning", "ref", 1]);
 // Books v0.10.26 (K15): Drake's Fury is Advantage on physical checks in natural wilderness, not +6 check buttons.
 assert.ok(!(kitFeat("Drake's Followers (Barbarian)", "Drake's Fury").activities ?? []).length, "Drake's Fury: no +6 check buttons");
 {
@@ -252,7 +252,7 @@ assert.ok(!(kitFeat("Drake's Followers (Barbarian)", "Drake's Fury").activities 
   await syncKitFeatures(actor, { ...kit, system: { ...kit.system, className: "Cleric" } });
   const got = created.find(c => c.name === "Granted Power (Akadi)");
   assert.ok(got, "granted");
-  assert.deepEqual([got.system.damage, got.system.damageType, got.system.save, got.system.uses.max], ["3d6", "lightning", "ref", 1]);
+  assert.deepEqual([got.system.damage, got.system.damageType, got.system.save, got.system.uses.max], ["(3+floor((@cl+1)/6))d6", "lightning", "ref", 1]);
 }
 
 /* The sheet shows Use for a feature that only has activities. */

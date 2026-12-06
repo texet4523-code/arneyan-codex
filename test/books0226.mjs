@@ -26,4 +26,10 @@ assert.ok(kf(vg, "Decipher Script (Intelligence)"));
 const C = await import("../arneyan/module/companions.mjs");
 assert.match(C.COMPANION_PRESETS.rangerCompanion.text, /Its Level is half your Ranger level/);
 assert.doesNotMatch(C.COMPANION_PRESETS.rangerCompanion.text, /Hit Dice|own initiative|costs your action/);
+/* Deity powers: daily dice gain one at 5th, 11th and 17th; a once-per-day power twice from 9th. */
+const deity = n => pack("kits").find(k => k.name === n).system.features.find(f => /^Granted Power/.test(f.name));
+assert.equal(deity("Deity: Akadi (Cleric)").damage, "(3+floor((@cl+1)/6))d6");
+assert.deepEqual([deity("Deity: Akadi (Cleric)").uses.per, deity("Deity: Akadi (Cleric)").uses.formula], ["day", "1:1, 9:2"]);
+assert.equal(deity("Deity: Bahamut (Cleric)").damage, "(2+floor((@cl+1)/6))d6");
+assert.equal(deity("Deity: Torm (The Enduring Duty) (Paladin)").uses.formula, "1:1, 9:2");
 console.log("books0226 ok");

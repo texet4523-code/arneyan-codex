@@ -2313,16 +2313,21 @@
  "Granted Power (Akadi)|Deity: Akadi (Cleric)": {
   "activities": [],
   "confidence": "high",
-  "why": "Once/day lightning strike: 3d6, Reflex save for half.",
-  "damage": "3d6",
+  "why": "Once/day lightning strike: 3d6, Reflex save for half. HB 0.10.127: the count tracks the once-per-day lightning strike (twice from 9th); the once-per-encounter push is by hand. Daily dice gain one at 5th, 11th and 17th.",
+  "damage": "(3+floor((@cl+1)/6))d6",
   "damageType": "lightning",
-  "save": "ref"
+  "save": "ref",
+  "uses": {
+   "max": 1,
+   "per": "day",
+   "formula": "1:1, 9:2"
+  }
  },
  "Granted Power (Akadi)|Deity: Akadi (Paladin)": {
   "activities": [],
   "confidence": "high",
   "why": "Once/day lightning strike: 3d6, Reflex save for half.",
-  "damage": "3d6",
+  "damage": "(3+floor((@cl+1)/6))d6",
   "damageType": "lightning",
   "save": "ref"
  },
@@ -2330,14 +2335,14 @@
   "activities": [],
   "confidence": "high",
   "why": "Once/day 15ft cone of the chosen type: 2d6, Reflex half (type left to the player).",
-  "damage": "2d6",
+  "damage": "(2+floor((@cl+1)/6))d6",
   "save": "ref"
  },
  "Granted Power (Kossuth)|Deity: Kossuth (Cleric)": {
   "activities": [],
   "confidence": "high",
   "why": "Once/day 15ft cone of fire: 2d6, Reflex half.",
-  "damage": "2d6",
+  "damage": "(2+floor((@cl+1)/6))d6",
   "damageType": "fire",
   "save": "ref"
  },
@@ -2345,7 +2350,7 @@
   "activities": [],
   "confidence": "high",
   "why": "Once/day 15ft cone of the chosen type: 2d6, Reflex half (type left to the player).",
-  "damage": "2d6",
+  "damage": "(2+floor((@cl+1)/6))d6",
   "save": "ref"
  },
  "Bloodline Awakening|Void-blooded (Sorcerer)": {

@@ -134,7 +134,10 @@ export function companionStats(preset, master, base = {}, current = base) {
       break;
     case "rangerCompanion":
       // HB v0.10.76 on: its Level is half the Ranger level (round up; ½ at 1st and 2nd), and it uses the block of an
-      // animal of that Level or lower as it stands (companionLevelCap), so nothing on the block changes.
+      // animal of that Level or lower as it stands (companionLevelCap). A companion made before 0.10.161 had Hit Dice and
+      // HP from the Ranger's level: it goes back to its own block.
+      if (base.hd && base.hd !== (current?.hd ?? base.hd)) out["system.hd"] = base.hd;
+      if (Number(base.attributes?.hp?.max) && Number(base.attributes.hp.max) !== Number(current?.attributes?.hp?.max ?? base.attributes.hp.max)) out["system.attributes.hp.max"] = Number(base.attributes.hp.max);
       break;
     case "birthrightMount":
       // HB v0.10.98 (K326 F6): HP 15 plus twice the Knight's level.

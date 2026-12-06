@@ -179,6 +179,9 @@ const ranger = makeActor(CharacterData, "character", {}, [cls("Ranger", 5), ab("
 assert.ok(C.presetsFor(ranger).some(p => p.key === "rangerCompanion") && !C.presetsFor(ranger).some(p => p.key === "witchFamiliar"));
 // HB v0.10.76 on: the companion keeps its own block (an animal of Level half the Ranger's, rounded up; ½ at 1st and 2nd).
 assert.deepEqual(C.companionStats("rangerCompanion", ranger, { hd: "2d8" }), {});
+// One made before 0.10.161 (3d8, 13 HP from the Ranger's level) goes back to its block (2d8, 9 HP).
+st = C.companionStats("rangerCompanion", ranger, { hd: "2d8", attributes: { hp: { max: 9 } } }, { hd: "3d8", attributes: { hp: { value: 13, max: 13 } } });
+assert.deepEqual([st["system.hd"], st["system.attributes.hp.max"], st["system.attributes.hp.value"]], ["2d8", 9, 9]);
 assert.deepEqual([1, 2, 3, 5, 6, 20].map(C.companionLevelCap), [0.5, 0.5, 2, 3, 3, 10]);
 assert.equal(C.averageHp("2d8"), 9); assert.equal(C.averageHp("10d12+50"), 115); assert.equal(C.maxHp("3d8+2"), 26); assert.equal(C.maxHp("—"), 0);
 const art = makeActor(CharacterData, "character", {}, [cls("Artificer", 8), ab("Construct Companion")]);

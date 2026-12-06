@@ -8,11 +8,11 @@ The Player's Handbook 0.10.125 to 0.10.127: Crushing Blow and Overlapping Shield
 
 - **Deity powers (Cleric and Paladin):**
   - A once-per-day Granted Power works twice per day from 9th level (still only once per encounter, by hand). Selûne's dream reaches two sleepers instead, as her row says.
-  - Daily powers that roll dice gain one more die at 5th, 11th and 17th level (Ilmater's healing, Auril's and Gruumsh's strikes, Kossuth's cone).
+  - Daily powers that roll dice gain one more die at 5th, 11th and 17th level (Ilmater's healing, Akadi's lightning, Bahamut's, Tiamat's and Kossuth's breath and cones, Auril's and Gruumsh's strikes). A Cleric of Akadi's count now tracks the daily lightning strike; the once-per-encounter push is by hand.
   - Bahamut's, Tiamat's and Auril's Smite die is +2d6 from 9th level.
   - The Cleric's Selûne, Silvanus and Asmodeus riders trigger when a creature fails a save against your spell (no new save), and Brigh's tempering when you cast a spell.
 - **Divine Mount:** 24 HP plus twice your Paladin level; if it dies, you can call another after a month.
-- **Beast Master:** the companion keeps its own stat block, of an animal of Level half your Ranger level (round up; ½ at 1st and 2nd). The companion window refuses a beast above that Level.
+- **Beast Master:** the companion keeps its own stat block, of an animal of Level half your Ranger level (round up; ½ at 1st and 2nd). The companion window refuses a beast above that Level, and a companion made before this update goes back to its own Hit Dice and HP.
 - **Archer:** Perfect Loose improves at 15th (Bent Path's 10th-level effect). The arrow options read as the Arrows table: Fire Arrow +3d6 from 15th, Broadhead has Armour Piercing, Exploding and Lightning are 15th tier.
 - **Rogue:** Evasive Manoeuvre's second attack from 15th.
 - **Gunslinger:** Stubborn is a note now (Grit rolls the HP for you, so the old button would have healed twice). Brace and Fire's card names the Fortitude save that stops the charge. Close Quarters' note says ranged attacks *for* an enemy within 5ft.
@@ -1964,8 +1964,8 @@ The **Companions** box on a character's sheet holds familiars, animal companions
 
 - Witch, Familiar: 1 HP per two Witch levels (minimum 1), AC 14.
 - Wizard, Summon Familiar: half your maximum HP.
-- Ranger (Beast Master), Bonded Companion: Hit Dice equal to half your Ranger level, rounded up.
-- Paladin, Divine Mount and Knight, Birthright Mount: a light warhorse (or a war pony for a small Paladin).
+- Ranger (Beast Master), Bonded Companion: an animal's own block, of Level half your Ranger level (round up; ½ at 1st and 2nd) or lower.
+- Paladin, Divine Mount and Knight, Birthright Mount: a light warhorse (or a war pony for a Small Paladin); the Divine Mount has 24 HP plus twice your Paladin level, the Birthright Mount 15 HP plus twice your Knight level.
 - Artificer (Construct Engineer), Construct Companion: built to its chassis (Guardian, Scout or Striker).
 - Any mount or pet: its Bestiary stat block.
 
