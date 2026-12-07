@@ -1,0 +1,51 @@
+{
+ "_id": "KuolrQQkAOfG5qjd",
+ "_key": "!items!KuolrQQkAOfG5qjd",
+ "name": "Cleave Passage",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-magic-swirl.svg",
+ "system": {
+  "description": "<p>Touch; your blade cuts a doorway <strong>5ft</strong> wide and <strong>8ft</strong> high through up to <strong>10ft</strong> of stone, wood, earth or metal. The passage lasts <strong>1 hour</strong>, then the material closes, pushing anything inside out the nearer side.</p><p class=\"arn-note\"><strong>Classes:</strong> Spellblade (class-only spell, from the class entry)</p>",
+  "source": {
+   "book": "phb",
+   "page": 0
+  },
+  "level": 5,
+  "className": "Spellblade",
+  "classes": [
+   "Spellblade"
+  ],
+  "school": "Transmutation",
+  "castingTime": "1 action",
+  "range": "Touch",
+  "duration": "",
+  "area": "",
+  "components": "S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "",
+  "saveEffect": "",
+  "damage": "",
+  "damageType": "",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "esvzNtEWBXMJLdHQ",
+ "sort": 28,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

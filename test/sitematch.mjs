@@ -63,7 +63,10 @@ const FOUNDRY_ONLY = ["Animate Dead (Greater)", "Bestow Curse (Greater)", "Bind 
   "Withering Glance",
   // HB 0.10.141 and 0.10.145: the Wizard's rituals and the Spellblade's edges.
   "Warding Circle", "Prepared Ground", "Siege Sigil", "Ward of the Last Word", "Pinning Edge", "Riven Edge", "Spellsunder",
-  "Thunderous Verdict"];
+  "Thunderous Verdict",
+  // HB 0.10.159: the Spellblade's 5th- to 7th-level spells.
+  "Severing Edge", "Mirror Blade", "Sealing Strike", "Cleave Passage", "Edge of Unmaking", "Arcane Aegis", "Phantom Arsenal",
+  "Bind the Blade", "Final Verdict", "Avatar of the Blade", "Duelling Circle", "Blade Gate"];
 const siteNames = new Set(siteSpells.map(s => norm(s.n)));
 const extra = [...spells.keys()].filter(n => !siteNames.has(n)).sort();
 check(JSON.stringify(extra) === JSON.stringify([...FOUNDRY_ONLY].sort()),

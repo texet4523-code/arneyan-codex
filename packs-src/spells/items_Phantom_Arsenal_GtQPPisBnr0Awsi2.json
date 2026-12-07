@@ -1,0 +1,51 @@
+{
+ "_id": "GtQPPisBnr0Awsi2",
+ "_key": "!items!GtQPPisBnr0Awsi2",
+ "name": "Phantom Arsenal",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-magic-swirl.svg",
+ "system": {
+  "description": "<p>Self; <strong>1 minute</strong>, concentration. Five spectral blades circle you. Once per round, when your Spellstrike hits, one blade strikes another creature you can see within <strong>30ft</strong> for <strong>3d8</strong> force damage (<strong>Reflex halves</strong>). The spell ends when the last blade is used.</p><p class=\"arn-note\"><strong>Classes:</strong> Spellblade (class-only spell, from the class entry)</p>",
+  "source": {
+   "book": "phb",
+   "page": 0
+  },
+  "level": 6,
+  "className": "Spellblade",
+  "classes": [
+   "Spellblade"
+  ],
+  "school": "Conjuration",
+  "castingTime": "1 action",
+  "range": "Self",
+  "duration": "",
+  "area": "",
+  "components": "V, S",
+  "concentration": true,
+  "ritual": false,
+  "prepared": false,
+  "save": "ref",
+  "saveEffect": "Half",
+  "damage": "3d8",
+  "damageType": "force",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "esvzNtEWBXMJLdHQ",
+ "sort": 40,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

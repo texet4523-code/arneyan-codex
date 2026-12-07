@@ -1,0 +1,51 @@
+{
+ "_id": "eFJVa4B9de7JnVc0",
+ "_key": "!items!eFJVa4B9de7JnVc0",
+ "name": "Arcane Aegis",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-magic-swirl.svg",
+ "system": {
+  "description": "<p>Self; <strong>1 minute</strong>, concentration. Choose one damage type: you have Resistance 10 to it. When a creature within your reach hits you with a melee attack, it takes <strong>2d8</strong> force damage.</p><p class=\"arn-note\"><strong>Classes:</strong> Spellblade (class-only spell, from the class entry)</p>",
+  "source": {
+   "book": "phb",
+   "page": 0
+  },
+  "level": 6,
+  "className": "Spellblade",
+  "classes": [
+   "Spellblade"
+  ],
+  "school": "Abjuration",
+  "castingTime": "1 action",
+  "range": "Self",
+  "duration": "",
+  "area": "",
+  "components": "V, S",
+  "concentration": true,
+  "ritual": false,
+  "prepared": false,
+  "save": "",
+  "saveEffect": "",
+  "damage": "2d8",
+  "damageType": "force",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "esvzNtEWBXMJLdHQ",
+ "sort": 36,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

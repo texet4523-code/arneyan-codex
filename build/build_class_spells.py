@@ -177,7 +177,7 @@ def build(icon):
         # "V, S, M; Ritual" (the Wizard's rituals, HB 0.10.141): the tag is the spell's, not a component.
         ritual = bool(re.search(r";\s*Ritual\s*$", comps))
         comps = re.sub(r";\s*Ritual\s*$", "", comps)
-        item("spells", name, "spell", {
+        data = {
             "description": desc, "source": {"book": "phb", "page": 0},
             "level": s["level"], "className": classes[0] if len(classes) == 1 else "",
             "classes": classes, "school": s.get("school", ""),
@@ -186,9 +186,20 @@ def build(icon):
             "concentration": bool(re.search(r"\bconcentration\b", text, re.I)), "ritual": ritual, "prepared": False,
             "save": save, "saveEffect": eff, "damage": dmg, "damageType": dtype,
             "reversible": False, "costly": "‡" in comps or bool(material and re.search(r"\b[gsp]p\b", material.group(1)))
-        }, icon("spell", ICON.get(home, "")), folder=folders[home], sort=i, key=f"class-only|{ITEM_IDS.get(name, name)}")   # a renamed spell keeps its id (item_ids.json)
+        }
+        data.update(FIELD_FIX.get(name, {}))
+        item("spells", name, "spell", data, icon("spell", ICON.get(home, "")), folder=folders[home], sort=i, key=f"class-only|{ITEM_IDS.get(name, name)}")   # a renamed spell keeps its id (item_ids.json)
         made.append(name)
     return made, skipped
+
+
+# Fields the text parser reads wrongly (HB 0.10.159): Avatar of the Blade's "Advantage on Fortitude saves" is its buff,
+# not a save; Sealing Strike ends the target's concentration, it needs none.
+FIELD_FIX = {
+    "Avatar of the Blade": {"save": "", "saveEffect": ""},   # its 1d8 force stays as the card's damage button, for each hit
+    "Sealing Strike": {"concentration": False},
+    "Duelling Circle": {"saveEffect": "Negates"},   # "On a failure" only: a save escapes it
+}
 
 
 def ordinal(n):

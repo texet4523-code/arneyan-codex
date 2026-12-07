@@ -22,7 +22,7 @@ const dir = new URL("../packs-src/class-features/", import.meta.url);
 const hv = fs.readdirSync(dir).filter(f => f.startsWith("items_Hag_s_Vigour")).map(f => JSON.parse(fs.readFileSync(new URL(f, dir), "utf8")));
 assert.deepEqual(hv.map(d => [d.name, d.system.level]).sort((a, b) => a[1] - b[1]), [["Hag's Vigour", 1], ["Hag's Vigour improves", 8]]);
 assert.ok(!M.DROPPED_FEATURES.has(`Compendium.arneyan.class-features.Item.${hv.find(d => d.name.endsWith("improves"))._id}`));
-assert.equal(M.CLASS_REWORK, "0.10.179");
+assert.equal(M.CLASS_REWORK, "0.10.180");
 console.log("OK Hag's Vigour");
 // Review fixes: a manoeuvre or martial feat that only says "your Class Save DC" uses Strength or Dexterity.
 {

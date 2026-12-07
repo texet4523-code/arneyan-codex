@@ -837,11 +837,11 @@
     "removeConditions": false
    },
    {
-    "name": "Levelled Spellstrike (3rd-4th)",
+    "name": "Levelled Spellstrike (3rd or higher)",
     "kind": "damage",
     "formula": "2d6",
     "damageType": "",
-    "text": "Expend a 3rd or 4th-level slot to deliver the spell on a hit, plus 2d6 bonus damage of its type (force if none).",
+    "text": "Expend a slot of 3rd level or higher to deliver the spell on a hit, plus 2d6 bonus damage of its type (force if none). Mirror Blade and Avatar of the Blade can be the spell: the hit lands and the spell starts.",
     "minLevel": 7,
     "cost": 0,
     "per": "round",

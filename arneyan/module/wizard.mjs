@@ -10,7 +10,7 @@
  * - Rote Learning (Apprentice kit): its 1st-level spell casts from any slot of 1st level or higher.
  * - Spell Mastery (20th): its spell needs no slot.
  *
- * The Spellblade writes its slots the same way (HB 0.10.145, K400), with one Open Slot and none of the Wizard's School
+ * The Spellblade writes its slots the same way (HB 0.10.145, K400), with one Open Slot (two from 10th, HB 0.10.159) and none of the Wizard's School
  * Focus, Rote Learning, Spell Mastery or ritual features; Warded Self (a spell that targets only you lasts twice as
  * long) is a note on the cast.
  *
@@ -38,7 +38,7 @@ const levelOf = cls => Number(cls?.system?.levels) || 0;
 
 /** How many slots may be left open (Open Slots: 1, 2 from 10th). Pure. */
 export function openCount(actor, cls) {
-  if (isSpellblade(cls)) return 1;
+  if (isSpellblade(cls)) return levelOf(cls) >= 10 ? 2 : 1;   // HB 0.10.159: two from 10th
   if (isNecromancer(cls)) return levelOf(cls) >= 10 ? 2 : 1;
   return feature(actor, "Open Slots") ? (levelOf(cls) >= 10 ? 2 : 1) : 0;
 }

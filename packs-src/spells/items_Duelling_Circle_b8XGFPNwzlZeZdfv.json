@@ -1,0 +1,51 @@
+{
+ "_id": "b8XGFPNwzlZeZdfv",
+ "_key": "!items!b8XGFPNwzlZeZdfv",
+ "name": "Duelling Circle",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-magic-swirl.svg",
+ "system": {
+  "description": "<p><strong>30ft</strong>-radius circle centred on you; <strong>1 minute</strong>, concentration.</p><ul><li>Name one creature in it: it makes a <strong>Will save</strong>.</li><li>On a failure, it can't leave the circle by any means, teleportation included, and creatures outside can't target it or you with attacks or spells.</li><li>Each round it can repeat the save at the end of its turn.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Spellblade (class-only spell, from the class entry)</p>",
+  "source": {
+   "book": "phb",
+   "page": 0
+  },
+  "level": 7,
+  "className": "Spellblade",
+  "classes": [
+   "Spellblade"
+  ],
+  "school": "Abjuration",
+  "castingTime": "1 action",
+  "range": "",
+  "duration": "",
+  "area": "30ft radius",
+  "components": "V, S",
+  "concentration": true,
+  "ritual": false,
+  "prepared": false,
+  "save": "will",
+  "saveEffect": "Negates",
+  "damage": "",
+  "damageType": "",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "circle",
+   "size": 30,
+   "width": 0,
+   "attached": false,
+   "fromSelf": true,
+   "lingering": true,
+   "rounds": "10",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "esvzNtEWBXMJLdHQ",
+ "sort": 45,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

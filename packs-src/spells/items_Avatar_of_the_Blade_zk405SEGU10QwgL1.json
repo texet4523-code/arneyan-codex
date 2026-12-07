@@ -1,0 +1,51 @@
+{
+ "_id": "zk405SEGU10QwgL1",
+ "_key": "!items!zk405SEGU10QwgL1",
+ "name": "Avatar of the Blade",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-magic-swirl.svg",
+ "system": {
+  "description": "<p>Self; <strong>1 minute</strong>, concentration.</p><ul><li>You become Large, your reach grows by <strong>5ft</strong>, your weapon attacks deal +<strong>1d8</strong> force damage, and you have <strong>Advantage</strong> on <strong>Fortitude saves</strong> and can't be knocked <strong>Prone</strong>.</li><li>You can cast it as the spell of a Levelled Spellstrike: the hit lands and the spell starts.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Spellblade (class-only spell, from the class entry)</p>",
+  "source": {
+   "book": "phb",
+   "page": 0
+  },
+  "level": 7,
+  "className": "Spellblade",
+  "classes": [
+   "Spellblade"
+  ],
+  "school": "Transmutation",
+  "castingTime": "1 action",
+  "range": "Self",
+  "duration": "",
+  "area": "",
+  "components": "V, S",
+  "concentration": true,
+  "ritual": false,
+  "prepared": false,
+  "save": "",
+  "saveEffect": "",
+  "damage": "1d8",
+  "damageType": "force",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "esvzNtEWBXMJLdHQ",
+ "sort": 42,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

@@ -1,6 +1,13 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.179 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.180 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.180
+
+Synced with the Player's Handbook 0.10.159 and Monsters & Treasure 0.10.108.
+
+- **Spellblade to 7th-level spells:** 5th-level slots at 13th, 6th at 16th and 7th at 19th (existing Spellblades get the new slots when the world updates). Levelled Spellstrike adds +2d6 for any slot of 3rd level or higher, and the Spellblade can leave two slots open from 10th.
+- **Twelve new Spellblade spells** (5th to 7th level), in the Spells compendium: Severing Edge, Mirror Blade, Sealing Strike, Cleave Passage, Edge of Unmaking, Arcane Aegis, Phantom Arsenal, Bind the Blade, Final Verdict, Avatar of the Blade, Duelling Circle and Blade Gate. Mirror Blade and Avatar of the Blade can be the spell of a Levelled Spellstrike.
 
 ## What's new in 0.10.179
 

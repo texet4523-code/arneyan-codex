@@ -1,0 +1,51 @@
+{
+ "_id": "3LXNcxVDwBGfoCiu",
+ "_key": "!items!3LXNcxVDwBGfoCiu",
+ "name": "Blade Gate",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-magic-swirl.svg",
+ "system": {
+  "description": "<p>Your blade cuts a door in the air to a place you have seen within <strong>100 miles</strong>. You and up to eight willing creatures step through; the gate closes after <strong>1 round</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Spellblade (class-only spell, from the class entry)</p>",
+  "source": {
+   "book": "phb",
+   "page": 0
+  },
+  "level": 7,
+  "className": "Spellblade",
+  "classes": [
+   "Spellblade"
+  ],
+  "school": "Conjuration",
+  "castingTime": "1 action",
+  "range": "",
+  "duration": "",
+  "area": "",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "",
+  "saveEffect": "",
+  "damage": "",
+  "damageType": "",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "esvzNtEWBXMJLdHQ",
+ "sort": 43,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

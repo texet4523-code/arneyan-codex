@@ -100,6 +100,7 @@ FLAGS = {
     "Prayer": {"fromSelf": True},                                        # "40ft radius centred on you"
     "Mordenkainen's Disjunction": {"fromSelf": True},                                   # "30ft-radius burst centred on you"
     "Leomund's Tiny Hut": {"fromSelf": True},                            # "a 10ft-radius dome centred on you, stationary"
+    "Duelling Circle": {"fromSelf": True},                               # "30ft-radius circle centred on you" (HB 0.10.159)
 }
 
 

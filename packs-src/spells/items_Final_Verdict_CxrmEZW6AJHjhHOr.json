@@ -1,0 +1,51 @@
+{
+ "_id": "CxrmEZW6AJHjhHOr",
+ "_key": "!items!CxrmEZW6AJHjhHOr",
+ "name": "Final Verdict",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-magic-swirl.svg",
+ "system": {
+  "description": "<p>Touch; one creature takes <strong>8d8</strong> force damage, and one spell of 6th level or lower affecting it ends (you choose); <strong>Fortitude halves</strong> the damage, but the spell still ends.</p><p class=\"arn-note\"><strong>Classes:</strong> Spellblade (class-only spell, from the class entry)</p>",
+  "source": {
+   "book": "phb",
+   "page": 0
+  },
+  "level": 7,
+  "className": "Spellblade",
+  "classes": [
+   "Spellblade"
+  ],
+  "school": "Evocation",
+  "castingTime": "1 action",
+  "range": "Touch",
+  "duration": "",
+  "area": "",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "fort",
+  "saveEffect": "Half",
+  "damage": "8d8",
+  "damageType": "force",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "esvzNtEWBXMJLdHQ",
+ "sort": 46,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

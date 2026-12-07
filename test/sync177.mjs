@@ -47,7 +47,7 @@ assert.ok(feat("Prototype Surge"));
 const W = await import("../arneyan/module/wizard.mjs");
 const sb = { type: "class", name: "Spellblade", system: { levels: 12 } };
 assert.ok(W.isWizard(sb) && W.isWizard({ type: "class", name: "Wizard" }) && !W.isWizard({ type: "class", name: "Sorcerer" }));
-assert.equal(W.openCount({ items: [] }, sb), 1, "one Open Slot, no Open Slots feature needed");
+assert.equal(W.openCount({ items: [] }, sb), 2, "Open Slots with no feature needed: two at 12th (HB 0.10.159)");
 assert.equal(W.openCount({ items: [] }, { type: "class", name: "Wizard", system: { levels: 12 } }), 0, "a Wizard without Open Slots");
 for (const [f, re] of [["documents.mjs", /wizard\|spellblade/], ["sheets.mjs", /wizard\|spellblade/]]) assert.match(src(f), re);
 assert.match(src("documents.mjs"), /Warded Self: \$\{selfOnly/);
@@ -67,7 +67,7 @@ for (const k of ["Cutting Verse|Bard", "Righteous Blow|Paladin", "Divine Blow (B
 assert.equal(activities["Spell Surge|Spellblade"].uses, undefined);
 assert.equal(activities["Blade Ascendant|Spellblade"].uses.per, "day");
 const M = await import("../arneyan/module/migrate.mjs");
-assert.equal(M.CLASS_REWORK, "0.10.179");
+assert.equal(M.CLASS_REWORK, "0.10.180");
 assert.deepEqual(M.RENAMED_FEATURES["Compendium.arneyan.class-features.Item.hqB8ZkPxk79nkJGu"], ["War Magic", "Blade Style"]);
 assert.deepEqual(M.RENAMED_FEATURES["Compendium.arneyan.class-features.Item.RdF8p3K5XMvVVQOp"], ["Extra Attack (Battle Priest only)", "Divine Blow (Battle Priest only)"]);
 
