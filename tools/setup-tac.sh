@@ -106,7 +106,8 @@ cat > "$HOME_DIR/backup.sh" <<'EOF'
 # Foundry is stopped for a few seconds so the world databases are copied whole.
 # - The worlds go into a dated archive; 14 days kept on the server.
 # - Once the "r2" rclone remote exists, the archive is copied to Cloudflare R2 (kept 14 days there too) and the art
-#   and other Data folders are mirrored there as one copy. Systems and modules reinstall themselves.
+#   and other Data folders are mirrored there as one copy. Systems and modules reinstall themselves; the bought
+#   battle maps (maps/, about 40 GB, kept on Kieran's PC too) stay out so R2 stays inside its free 10 GB.
 set -euo pipefail
 B=/home/ubuntu/backups; D=/home/ubuntu/foundrydata/Data; F="$B/tac-$(date +%F).tar.gz"
 sudo systemctl stop foundry
@@ -116,7 +117,7 @@ find "$B" -name 'tac-*.tar.gz' -mtime +14 -delete
 if rclone listremotes 2>/dev/null | grep -qx 'r2:'; then
   rclone copy "$F" r2:tac-backups/worlds/ --s3-no-check-bucket
   rclone delete r2:tac-backups/worlds/ --min-age 15d
-  rclone sync "$D" r2:tac-backups/data/ --s3-no-check-bucket --exclude '/systems/**' --exclude '/modules/**' --exclude '/worlds/**'
+  rclone sync "$D" r2:tac-backups/data/ --s3-no-check-bucket --exclude '/systems/**' --exclude '/modules/**' --exclude '/worlds/**' --exclude '/maps/**'
 fi
 EOF
 chmod +x "$HOME_DIR/backup.sh"
