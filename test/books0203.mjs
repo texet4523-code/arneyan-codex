@@ -70,7 +70,8 @@ assert.deepEqual([["Acrobatic Escape", 6], ["Disarming Strike", 4], ["Balestra",
   [["Acrobatic Escape", 6], ["Disarming Strike", 4], ["Balestra", 7], ["Relentless Assault", 9], ["Master Duelist", 10]]);
 assert.deepEqual(feat("Relentless Assault", "Swashbuckler").activities.map(a => a.formula), ["1d6", "2d6"]);
 assert.deepEqual(feat("Master Duelist", "Swashbuckler").applies.map(a => a.statuses[0]), ["frightened", "unbalanced", "shaken"]);
-assert.equal(feat("Opening Flourish", "Swashbuckler").rules[0].value, "+max(1,@abilities.cha.mod)");
+// 0.10.173 (C42): Opening Flourish is a button under the hit (riders.mjs), not a damage rule.
+assert.equal(feat("Opening Flourish", "Swashbuckler").rules.length, 0);
 assert.deepEqual(feat("Seeker", "Archer").optionChoice.options.map(o => o.rules[0].value), ["+max(0,@abilities.str.mod)", "+max(0,@abilities.int.mod)", "+max(0,@abilities.wis.mod)"]);
 assert.equal(feat("Grouping", "Archer").level, 9);
 assert.match(feat("Grouping", "Archer").rules[0].value, /one weapon damage die/);

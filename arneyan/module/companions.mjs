@@ -51,11 +51,14 @@ export const COMPANION_PRESETS = {
   raisedUndead: { label: "Raised undead (Necromancer)", kind: "undead", feature: ["Master of the Dead", "Raise the Dead", "Animate Dead"], className: "Necromancer", undead: true,
     suggest: ["Skeleton", "Zombie"],
     text: "A skeleton or zombie you animated (or an undead you commanded). It persists until destroyed or dismissed and counts towards your Undead Mastery cap: Necromancer level + Intelligence modifier in points (+5 from 15th); a skeleton or zombie is 1 point, a ghoul 2, a wight 3, a spectre 4, a skull lord 5. Put it on any scene from your sheet." },
+  // The Illusionist's Phantasm (C42, 6 Dec: "Phantasm needs a token"): an illusion made here, no Bestiary block.
+  phantasm: { label: "Phantasm (Illusionist)", kind: "illusion", feature: "Phantasm", className: "Illusionist",
+    text: "An illusory companion of Small size or smaller (your size from 5th), any shape. It acts on your turn at no cost, moves 30ft and can't attack or move objects. It has your AC and counts as your ally for flanking. One hit or damaging effect destroys it (a second from 15th). A creature that touches it makes a Will save against your Class Save DC to see through it. Re-form it beside you, as part of your action, for 1 Glamour." },
   other: { label: "A mount or pet", kind: "pet", any: true, suggest: ["Horse, Light", "Pony", "Mule", "Donkey", "Mastiff", "Black Cat"],
     text: "Its Bestiary stat block, unchanged." }
 };
 
-const KIND_LABEL = { familiar: "Familiar", companion: "Companion", mount: "Mount", construct: "Construct", pet: "Pet", undead: "Undead" };
+const KIND_LABEL = { familiar: "Familiar", companion: "Companion", mount: "Mount", construct: "Construct", pet: "Pet", undead: "Undead", illusion: "Phantasm" };
 
 /* -------------------------------------------- */
 /*  Stats                                       */
@@ -127,6 +130,14 @@ export function companionStats(preset, master, base = {}, current = base) {
       const wl = classLevel(master, "Witch");
       out["system.attributes.hp.max"] = wl >= 6 ? wl : Math.max(1, Math.floor(wl / 2));
       out["system.attributes.ac"] = wl >= 6 ? 16 : 14;
+      break;
+    }
+    case "phantasm": {
+      // Your AC; one hit destroys it (two from 15th); your size from 5th.
+      const il = classLevel(master, "Illusionist");
+      out["system.attributes.hp.max"] = il >= 15 ? 2 : 1;
+      out["system.attributes.ac"] = Number(ms.attributes?.ac?.value ?? ms.attributes?.ac) || 10;
+      out["system.details.size"] = il >= 5 ? (ms.details?.size ?? "medium") : "small";
       break;
     }
     case "wizardFamiliar":
@@ -223,6 +234,7 @@ export async function addCompanion(master, dropped = null) {
   const byName = new Map(index.map(e => [e.name, e]));
   const presetRows = presets.map((p, i) => `<label class="arn-comp-preset"><input type="radio" name="preset" value="${p.key}" ${i === 0 ? "checked" : ""}> <strong>${esc(p.label)}</strong><br><small class="arn-muted">${esc(p.text)}</small></label>`).join("");
   const options = p => {
+    if (p.kind === "illusion") return `<option value="illusion:phantasm">A phantasm of your design (rename it and give it a picture after)</option>`;
     if (p.kind === "construct") return Object.entries(CHASSIS).map(([k, c]) => `<option value="chassis:${k}">${esc(c.label)} (${esc(c.attack.name)} ${c.attack.damage}, ${esc(c.speed)})</option>`).join("");
     const names = [...new Set([...(dropped ? [dropped.name] : []), ...(p.suggest ?? [])])];
     return names.map(n => byName.get(n) ?? (dropped?.name === n ? { uuid: dropped.uuid, name: n } : null)).filter(Boolean).map(e => `<option value="${esc(e.uuid)}">${esc(e.name)}</option>`).join("");
@@ -247,6 +259,7 @@ export async function addCompanion(master, dropped = null) {
   if (!pick || typeof pick !== "object" || !pick.preset || !pick.creature) return;
   const msg = { action: "world.companion", masterUuid: master.uuid, preset: pick.preset, count: COMPANION_PRESETS[pick.preset]?.undead ? Math.min(20, Math.max(1, Math.floor(pick.count) || 1)) : 1 };
   if (pick.creature.startsWith("chassis:")) msg.chassis = pick.creature.slice(8);
+  else if (pick.creature.startsWith("illusion:")) msg.illusion = true;
   else msg.creatureUuid = pick.creature;
   return sendCompanion(msg);
 }
@@ -291,6 +304,14 @@ async function createCompanion(master, presetKey, { creatureUuid = "", chassis =
       system: { abilities: {}, level: lvl, hd: `${lvl}d8`, attributes: { hp: { value: 1, max: 1 }, ac: 14, speed: c.speed, attack: 0, morale: 12 },
         details: { type: "construct", size: "small", immunities: "poison, disease, sleep", description: `<p>${esc(preset.text)}</p>${c.note ? `<p>${esc(c.label)}: ${esc(c.note)}</p>` : ""}` } },
       items: [constructWeapon(chassis, lvl)]
+    };
+  } else if (preset.kind === "illusion") {
+    const il = Math.max(1, classLevel(master, "Illusionist"));
+    data = {
+      name: `Phantasm (${master.name}'s phantasm)`, type: "npc", img: "systems/arneyan/assets/icons/monster-ghost.svg",
+      system: { abilities: {}, level: 0, hd: "1d4", attributes: { hp: { value: 1, max: 1 }, ac: 10, speed: "30ft", attack: 0, morale: 12 },
+        details: { type: "illusion", size: "small", description: `<p>${esc(preset.text)}</p>${il >= 5 ? "<p>5th level: it flies if winged, and as part of your action you can see and hear through it within 120ft.</p>" : ""}` } },
+      items: []
     };
   } else {
     const src = await fromUuid(String(creatureUuid)).catch(() => null);

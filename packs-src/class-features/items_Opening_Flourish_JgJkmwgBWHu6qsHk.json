@@ -22,14 +22,7 @@
   "damage": "",
   "level": 1,
   "className": "Swashbuckler",
-  "rules": [
-   {
-    "key": "damage",
-    "value": "+max(1,@abilities.cha.mod)",
-    "when": "once per round, when you hit a creature with a melee weapon attack",
-    "label": ""
-   }
-  ],
+  "rules": [],
   "toggle": false,
   "active": false
  },

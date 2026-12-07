@@ -1,6 +1,19 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.172 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.173 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.173
+
+Fixes from the 6 Dec bridge fight.
+
+- **Hold Person and other save spells:** a card's effect button (*Apply Held*) now goes to the creatures that failed their save against the spell since it was cast, and leaves out those who saved. With no saves rolled yet, it uses your selection or targets as before; Alt-click always uses them.
+- **Change a kit on the sheet:** the shuffle icon on a kit's row picks another kit of the same class. The old kit's features go and the new one's come.
+- **Phantasm:** the Illusionist's Phantasm button makes the phantasm the first time (a companion with your AC, 1 HP, 2 from 15th, your size from 5th), and after that puts it on the map. If it was destroyed, the button re-forms it for 1 Glamour.
+- **Misdirect:** its out-of-turn prompt says the Glamour you have left and the Will save's DC.
+- **Opening Flourish:** a button under a melee hit on the attack card, with your Charisma bonus (once a round; twice with Every Move a Statement), instead of a reminder you had to tick.
+- **Duel's Rhythm:** the attack card says it in one line, not twice.
+- **Dash, Disengage, Dodge, Hide, Ready and Delay** are buttons in the Actions tab's combat tools (the rest stay under Basic actions).
+- A character with no weapon sees a note on the Actions tab saying where to get one.
 
 ## What's new in 0.10.172
 

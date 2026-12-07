@@ -25,7 +25,7 @@
   "rules": [
    {
     "key": "note.attack",
-    "value": "Duel's Rhythm: while exactly one enemy is within your reach, after you attack it you can move up to 10ft without using your speed; this movement doesn't provoke Attacks of Opportunity from it.",
+    "value": "Duel's Rhythm: after you attack the only enemy within your reach, move up to 10ft without using your speed (no Attacks of Opportunity from it).",
     "when": "",
     "label": ""
    },

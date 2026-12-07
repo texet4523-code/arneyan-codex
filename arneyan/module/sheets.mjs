@@ -154,6 +154,7 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
     form: { submitOnChange: true },
     actions: {
       rollAbility: ArneyanActorSheet.#rollAbility,
+      changeKit: ArneyanActorSheet.#changeKit,
       rollSave: ArneyanActorSheet.#rollSave,
       rollLuck: ArneyanActorSheet.#rollLuck,
       rollInit: ArneyanActorSheet.#rollInit,
@@ -704,6 +705,34 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
   }
   static #lastChance(event) { return this.document.lastChance(event); }
   static #revertShape() { return revertTransform(this.document); }
+  /**
+   * Change a kit (C42, 6 Dec: "No clear way to change a kit"): pick another kit of the same class; the old one and the
+   * features it gave go, the new one's come (as dropping a kit does).
+   */
+  static async #changeKit(event, target) {
+    const actor = this.document;
+    const old = actor.items.get(target.closest("[data-item-id]")?.dataset.itemId);
+    if (!old || old.type !== "kit" || !actor.isOwner) return;
+    const pack = game.packs.get("arneyan.kits");
+    const idx = pack ? await pack.getIndex({ fields: ["system.className"] }) : [];
+    const cls = String(old.system?.className ?? "");
+    const list = [...idx].filter(e => e.system?.className === cls && e.name !== old.name).sort((a, b) => a.name.localeCompare(b.name));
+    if (!list.length) return ui.notifications.info(`No other ${cls || "matching"} kits in the Kits compendium.`);
+    const esc = x => foundry.utils.escapeHTML(String(x ?? ""));
+    const pick = await foundry.applications.api.DialogV2.wait({ window: { title: `${actor.name}: change kit`, icon: "fa-solid fa-shuffle" }, classes: ["arneyan"], position: { width: 420 },
+      content: `<p>Now: <strong>${esc(old.name)}</strong>. Its features go and the new kit's come, as for your level.</p><label class="arn-field">New kit <select name="kit">${list.map(e => `<option value="${esc(e._id)}">${esc(e.name)}</option>`).join("")}</select></label>`,
+      buttons: [{ action: "ok", label: "Change kit", icon: "fa-solid fa-shuffle", default: true, callback: (ev, btn) => btn.form.elements.kit.value }, { action: "cancel", label: "Cancel" }],
+      rejectClose: false }).catch(() => null);
+    if (!pick || pick === "cancel" || pick === "ok") return;
+    const doc = await pack.getDocument(pick);
+    if (!doc) return;
+    const data = doc.toObject();
+    foundry.utils.setProperty(data, "_stats.compendiumSource", doc.uuid);
+    await old.delete();
+    await actor.createEmbeddedDocuments("Item", [data]);
+    ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><p><i class="fa-solid fa-shuffle"></i> ${esc(actor.name)} changes kit: ${esc(old.name)} to ${esc(doc.name)}.</p></div>` });
+  }
+
   static async #makeToken() {
     const { openTokenizer } = await import("./tokenizer.mjs");
     await openTokenizer(this.document);

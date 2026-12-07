@@ -2541,6 +2541,20 @@ export class ArneyanItem extends Item {
       const { openSummon } = await import("./summons.mjs");
       return openSummon(this);
     }
+    // The Illusionist's Phantasm (C42): put it on the map, or weave it the first time (companions.mjs).
+    if (this.name === "Phantasm" && actor?.type === "character" && actor.items.some(i => i.type === "class" && /^illusionist/i.test(i.name))) {
+      const C = await import("./companions.mjs");
+      const mine = C.companionsOf(actor).find(c => c.flags?.[SYS]?.companion?.preset === "phantasm");
+      if (!mine) return C.addCompanion(actor);
+      // Destroyed: re-form it beside you for 1 Glamour (the feature's own button spends it).
+      if ((Number(mine.system?.attributes?.hp?.value) || 0) <= 0) {
+        const act = this.availableActivities.find(a => /^re-form/i.test(a.name));
+        const paid = act ? await this._useActivity(act, event) : true;
+        if (!paid || (Array.isArray(paid) && !paid.length)) return null;
+        await mine.update({ "system.attributes.hp.value": Number(mine.system.attributes.hp.max) || 1 });
+      }
+      return C.placeCompanion(mine);
+    }
     // An Artificer's kit: making things with Ingenuity Points (artificer.mjs); the construct's Ingenuity options.
     if (actor?.type === "character" && ["Infuse Item", "Quickbuild Gadget", "Brew Formula", "Suit Mods", "Combat Alchemy"].includes(this.name)) {
       const { makeWork } = await import("./artificer.mjs");

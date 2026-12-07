@@ -2541,14 +2541,8 @@
   "name": "Opening Flourish",
   "from": "Swashbuckler",
   "container": "passive",
-  "rules": [
-   {
-    "key": "damage",
-    "value": "+max(1,@abilities.cha.mod)",
-    "when": "once per round, when you hit a creature with a melee weapon attack"
-   }
-  ],
-  "summary": "Charisma modifier (minimum 1) damage reminder, once per round on a melee weapon hit. HB v0.10.103.",
+  "rules": [],
+  "summary": "A button under the hit on the attack card (riders.mjs, C42): Charisma modifier (minimum 1), once per round on a melee weapon hit. HB v0.10.103.",
   "manual": "",
   "confidence": "high"
  },
@@ -2573,7 +2567,7 @@
   "rules": [
    {
     "key": "note.attack",
-    "value": "Duel's Rhythm: while exactly one enemy is within your reach, after you attack it you can move up to 10ft without using your speed; this movement doesn't provoke Attacks of Opportunity from it."
+    "value": "Duel's Rhythm: after you attack the only enemy within your reach, move up to 10ft without using your speed (no Attacks of Opportunity from it)."
    },
    {
     "key": "adv.save",
@@ -6049,14 +6043,8 @@
   "name": "Every Move a Statement",
   "from": "The Eltor Court (Swashbuckler)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "damage",
-    "value": "+max(1,@abilities.cha.mod)",
-    "when": "Opening Flourish on your first two melee weapon hits each round"
-   }
-  ],
-  "summary": "Opening Flourish applies to your first two hits each round. HB v0.10.103.",
+  "rules": [],
+  "summary": "Opening Flourish's button works on your first two hits each round (riders.mjs). HB v0.10.103.",
   "manual": "9th: if both hits are on the same creature, it has Disadvantage on its save against the Bravado on the second hit.",
   "confidence": "high"
  },

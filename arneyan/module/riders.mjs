@@ -137,6 +137,15 @@ export function ridersFor(actor, weapon, target, { melee = !weapon?.system?.rang
   if (cb && challenged && weaponDiceOf(weapon) && (!cb.usesCount || cb.usesCount.value > 0)) out.push({ key: "champions-blow", label: "Champion's Blow: double the dice", text: "Your hit on your Challenged foe doubles the weapon's damage dice (flat modifiers are not doubled). Rolled here in place of the card's damage. One doubling per hit (not with a lance's charge).", doubled: true, spend: cb, item: cb, joins: ["knights-favour"] });
   const ha = feature(actor, "Honour Attack");
   if (ha && challenged && levelIn(actor, "Knight") >= 15 && weaponDiceOf(weapon) && ha.usesCount && ha.usesCount.value > 0) out.push({ key: "honour-doubled", label: "Honour Attack: double the dice", text: "Once per encounter, your first hit on your Challenged foe doubles the weapon's damage dice (flat modifiers are not doubled). Rolled here in place of the card's damage. One doubling per hit (not with a lance's charge).", doubled: true, spend: ha, item: ha, joins: ["knights-favour"] });
+  // Swashbuckler: Opening Flourish, Charisma (minimum 1) on the first melee weapon hit each round (the first two with
+  // Every Move a Statement). Not a rider: a button under the hit (C42, 6 Dec: "forgot to add Opening Flourish").
+  const flo = feature(actor, "Opening Flourish");
+  if (flo && melee) {
+    const cha = Math.max(1, Number(actor.system?.abilities?.cha?.mod) || 0);
+    const two = !!feature(actor, "Every Move a Statement");
+    out.push({ key: "opening-flourish", label: `Opening Flourish (+${cha})`, text: `Once per round${two ? " (twice, Every Move a Statement)" : ""}, when you hit a creature with a melee weapon attack: your Charisma modifier (minimum 1) to the damage.`,
+      damage: { formula: String(cha), type: weapon.system.damageType || "" }, item: flo, free: true, times: two ? 2 : 1 });
+  }
   // Rogue and Assassin: the extra dice (once a round).
   const ex = feature(actor, "Exploit"), exa = actOf(ex, "Exploit damage");
   if (exa) out.push({ key: "exploit", label: `Exploit dice${exa.formula ? ` (+${exa.formula})` : ""}`, text: exa.text || "Exploit's extra dice (its conditions met: see the card).", damage: { formula: exa.formula, type: exa.damageType || weapon.system.damageType || "" }, item: ex });

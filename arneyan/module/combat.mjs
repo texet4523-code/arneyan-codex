@@ -1093,6 +1093,9 @@ export async function useBasicAction(actor, uuid, event) {
   return temp.toChat();
 }
 
+/** Basic actions shown as buttons in the combat tools, not only in the folded list. */
+export const QUICK_ACTIONS = ["Dash", "Disengage", "Dodge", "Hide", "Ready", "Delay"];
+
 /** What the Actions tab's combat tools show. */
 export function combatSheetContext(actor) {
   const isChar = actor.type === "character";
@@ -1105,6 +1108,10 @@ export function combatSheetContext(actor) {
       tip: kind === "escape" ? "Strength or Dexterity check against the grappler's Strength" : `Contest against your target: ${c.label}` })),
     unarmed: isChar,
     basic: actor.type === "character" ? basicActions(actor) : [],
+    // The common ones always in view (C42, 6 Dec: "How do I dash?").
+    // No weapon at all (C42, 6 Dec: Solass started with none): said on the sheet.
+    noWeapon: isChar && !(actor.items ?? []).some(i => i.type === "weapon" && !/^(unarmed strike|fist)$/i.test(i.name)),
+    quick: actor.type === "character" ? basicActions(actor).filter(a => QUICK_ACTIONS.includes(a.name)).sort((x, y) => QUICK_ACTIONS.indexOf(x.name) - QUICK_ACTIONS.indexOf(y.name)) : [],
     morale: actor.type === "npc" ? { score: actor.system.attributes.morale, bonus: actor.system.mods?.sum?.("morale") ?? 0 } : null,
     subdual: subdualOf(actor),
     guns: isChar && hasGun ? { trained: firearmsTrained(actor), flag: !!actor.flags?.[SYS]?.firearmsTrained } : null

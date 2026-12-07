@@ -926,3 +926,4 @@ a.arn-inline { background: color-mix(in srgb, #2d5a27 10%, transparent); border-
 }
 .arneyan a.inline-roll i, .arn-card a.inline-roll i { color: #2d5a27 !important; opacity: 0.75; margin-right: 3px; background: none !important; }
 .arneyan a.inline-roll:hover, .arn-card a.inline-roll:hover { background: color-mix(in srgb, #2d5a27 20%, transparent) !important; }
+.arneyan .arn-ct-icon { width: 14px; height: 14px; border: none; vertical-align: -2px; margin-right: 2px; }

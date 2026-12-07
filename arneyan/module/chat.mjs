@@ -377,6 +377,26 @@ function latestSave(actor, spell) {
   return null;
 }
 
+/**
+ * The saves rolled against a spell since its card was posted, latest per creature (C42, 6 Dec: Hold Person's Held went
+ * on a PC while the creature that failed was someone else): { failed: [uuid], saved: [uuid] }. Pure apart from the read.
+ */
+export function savesSince(spell, since = 0, messages = game.messages.contents) {
+  const seen = new Map();
+  for (const m of [...messages].reverse()) {
+    if ((m.timestamp ?? 0) < since) break;
+    const f = m.flags?.[SYS];
+    if (f?.kind !== "save" || !f.actorUuid || seen.has(f.actorUuid)) continue;
+    if (!spell || String(f.source ?? "").toLowerCase() !== String(spell).toLowerCase()) continue;
+    const o = outcomeFor((f.total ?? 0) + (f.luckBurned ?? 0), f.natural, f.target, "save", !!f.autoFail);
+    if (!o) continue;
+    seen.set(f.actorUuid, o === "success" || o === "nat20");
+  }
+  const failed = [], saved = [];
+  for (const [uuid, ok] of seen) (ok ? saved : failed).push(uuid);
+  return { failed, saved };
+}
+
 /** Who rolled a damage card, and with what. */
 function sourceOf(message) {
   const f = message.flags?.[SYS] ?? {};
@@ -612,6 +632,16 @@ function onRender(message, html) {
   on(".arn-apply-effect", async (ev, btn) => {
     const item = await fromUuid(btn.dataset.itemUuid);
     if (!item) return ui.notifications.warn("That spell or ability is no longer on the sheet.");
+    // A spell with a save: its effect goes to the creatures that failed it since this card (Alt-click: your targets).
+    if (item.system?.save && !ev.altKey) {
+      const { failed, saved } = savesSince(item.name, message.timestamp ?? 0);
+      if (failed.length) {
+        const actors = (await Promise.all(failed.map(u => fromUuid(u).catch(() => null)))).filter(a => a && creature(a));
+        if (saved.length) ui.notifications.info(`${saved.length} saved against ${item.name}: left out.`);
+        if (actors.length) return applyItemEffect(item, Number(btn.dataset.index), Number(btn.dataset.cl) || 1, actors);
+      }
+      if (saved.length && !failed.length) return ui.notifications.info(`Everyone who rolled saved against ${item.name}: no effect. (Alt-click to apply it anyway.)`);
+    }
     return applyItemEffect(item, Number(btn.dataset.index), Number(btn.dataset.cl) || 1, targetedThenSelected(message));
   });
 

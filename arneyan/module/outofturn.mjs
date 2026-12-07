@@ -34,8 +34,8 @@ export const PROMPTS = [
   { item: "The Last Word", on: "hit", who: "self", text: "The Last Word (once per encounter): this hit misses instead, no roll and no Flourish Manoeuvre. A melee attack: Riposte it if you have a Flourish Manoeuvre left this round (a critical hit if it hits)." },
   // Zindel of Mournas's Granted Power (once per day): take an ally's hit (a Paladin's reduced by its Charisma modifier).
   { item: "Granted Power (Zindel of Mournas)", on: "hit", who: "ally", range: 30, text: "Once per day: you take this hit's damage instead (a Paladin takes it reduced by its Charisma modifier)." },
-  { item: "Glamour", act: "Misdirect", on: "hit", who: "self", need: "glamour", text: "Misdirect (1 Glamour): it makes a Will save; on a failure the hit lands on a double and misses." },
-  { item: "Glamour", act: "Misdirect", on: "hit", who: "ally", range: 30, level: ["Illusionist", 5], need: "glamour", text: "Misdirect (1 Glamour, an ally within 30ft): it makes a Will save; on a failure the hit lands on a double and misses." },
+  { item: "Glamour", act: "Misdirect", on: "hit", who: "self", need: "glamour", text: "Misdirect: spend 1 Glamour ({left} left). The attacker makes a Will save, DC {dc}; on a failure the hit lands on an illusory double and misses. Click, then the attacker rolls the save from the card." },
+  { item: "Glamour", act: "Misdirect", on: "hit", who: "ally", range: 30, level: ["Illusionist", 5], need: "glamour", text: "Misdirect for an ally within 30ft: spend 1 Glamour ({left} left). The attacker makes a Will save, DC {dc}; on a failure the hit lands on an illusory double and misses. Click, then the attacker rolls the save from the card." },
   { item: "Deflect (Dexterity)", act: "Deflect", on: "hit", who: "self", need: "deflect", text: "Deflect: a Dexterity check against the attack roll; on a success it does no damage." },
   { item: "Parrying Stance", act: "Parrying Stance", on: "hit", who: "self", melee: true, text: "Add your Wisdom modifier to your AC against this attack (unarmed and unarmoured)." },
   // Ascendant Dragon, Dragon's Reflex: a natural roll that beats any attack roll.
@@ -109,7 +109,9 @@ export function optionsFor(actor, ev, tests = {}) {
     const luck = item.luckUseLeft > 0;
     if (cost > 0 && count && count.value < cost && !(cost === 1 && luck)) continue;
     if (!act && item.system?.uses?.max > 0 && count && count.value < 1 && !luck) continue;
-    out.push({ item, act, text: p.text, key: `${[p.item].flat().join("/")}|${p.act ?? p.label ?? ""}`, ...(p.reduce ? { reduce: p.reduce } : {}), ...(p.label ? { label: p.label } : {}), ...(p.card ? { card: true } : {}) });
+    // "{dc}": the creature's Class Save DC as a number; "{left}": the pool's points left (Misdirect, C42).
+    const text = String(p.text).replace("{dc}", String(actor.system?.classDC ?? "your Class Save DC")).replace("{left}", String(count?.value ?? ""));
+    out.push({ item, act, text, key: `${[p.item].flat().join("/")}|${p.act ?? p.label ?? ""}`, ...(p.reduce ? { reduce: p.reduce } : {}), ...(p.label ? { label: p.label } : {}), ...(p.card ? { card: true } : {}) });
   }
   // One button per option (Misdirect for yourself and for an ally is one option).
   return out.filter((o, i) => out.findIndex(x => x.key === o.key) === i);

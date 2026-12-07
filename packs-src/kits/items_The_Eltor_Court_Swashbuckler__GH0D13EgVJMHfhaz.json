@@ -34,14 +34,7 @@
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "damage",
-      "value": "+max(1,@abilities.cha.mod)",
-      "when": "Opening Flourish on your first two melee weapon hits each round",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    },

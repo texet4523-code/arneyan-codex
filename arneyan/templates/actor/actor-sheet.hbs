@@ -378,7 +378,7 @@
           <li data-item-id="{{id}}" draggable="true"><img src="{{img}}" alt=""><a class="arn-item-name" data-action="itemExpand" data-tooltip="Show details">{{name}}</a><span class="arn-muted arn-meta">Ancestry</span>{{> "systems/arneyan/templates/actor/item-controls.hbs" system=item.system}}{{#if expanded}}{{> "systems/arneyan/templates/actor/item-expand.hbs"}}{{/if}}</li>
           {{/each}}
           {{#each kits}}
-          <li data-item-id="{{id}}" draggable="true"><img src="{{img}}" alt=""><a class="arn-item-name" data-action="itemExpand" data-tooltip="Show details">{{name}}</a><span class="arn-muted arn-meta">Kit</span>{{> "systems/arneyan/templates/actor/item-controls.hbs" system=item.system}}{{#if expanded}}{{> "systems/arneyan/templates/actor/item-expand.hbs"}}{{/if}}</li>
+          <li data-item-id="{{id}}" draggable="true"><img src="{{img}}" alt=""><a class="arn-item-name" data-action="itemExpand" data-tooltip="Show details">{{name}}</a><span class="arn-muted arn-meta">Kit</span>{{#if @root.editable}}<a class="arn-ctl" data-action="changeKit" data-tooltip="Change kit: pick another kit of this class"><i class="fa-solid fa-shuffle"></i></a>{{/if}}{{> "systems/arneyan/templates/actor/item-controls.hbs" system=item.system}}{{#if expanded}}{{> "systems/arneyan/templates/actor/item-expand.hbs"}}{{/if}}</li>
           {{/each}}
         </ul>
 

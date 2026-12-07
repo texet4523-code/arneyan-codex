@@ -1,11 +1,18 @@
 {{!-- Combat tools (combat.mjs): contests, unarmed strikes, fighting defensively, morale, firearms training. --}}
 <section class="arn-combat-tools">
   <div class="arn-section-head"><h3>Combat</h3></div>
+  {{#if combat.noWeapon}}<p class="arn-hint"><i class="fa-solid fa-triangle-exclamation"></i> No weapon on this sheet: buy one with Starting gold (Inventory) or drag one from the Catalogue.</p>{{/if}}
   <div class="arn-ct-row">
     <span class="arn-ct-label" data-tooltip="Both sides roll; the higher total wins and ties go to the defender. Target one creature first.">Contests</span>
     {{#each combat.contests}}<button type="button" class="arn-btn small ghost" data-action="contest" data-kind="{{kind}}" data-tooltip="{{tip}}"><i class="fa-solid fa-{{icon}}"></i> {{label}}</button>{{/each}}
     {{#if combat.unarmed}}<button type="button" class="arn-btn small ghost" data-action="unarmedStrike" data-tooltip="1d2 + Strength, non-lethal by default"><i class="fa-solid fa-hand-fist"></i> Unarmed strike</button>{{/if}}
   </div>
+  {{#if combat.quick.length}}{{#if editable}}
+  <div class="arn-ct-row">
+    <span class="arn-ct-label" data-tooltip="The common actions; the rest are under Basic actions">Actions</span>
+    {{#each combat.quick}}<button type="button" class="arn-btn small ghost" data-action="basicAction" data-uuid="{{uuid}}" data-tooltip="{{#if needs}}Needs: {{needs}}. {{/if}}Use {{name}}"><img src="{{img}}" alt="" class="arn-ct-icon"> {{name}}</button>{{/each}}
+  </div>
+  {{/if}}{{/if}}
   {{#if combat.basic.length}}
   <details class="arn-basic-actions">
     <summary data-tooltip="The actions anyone can take (and the ones your feats and gear unlock). Use one from here; a switch like Charge or Dodge goes on the sheet when you use it.">Basic actions ({{combat.basic.length}})</summary>
