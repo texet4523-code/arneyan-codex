@@ -131,7 +131,7 @@ export async function openTokenizer(actor, { fromPortrait = false } = {}) {
   // Your last shape, border and background (Kieran, 7 Dec): remembered per player.
   const style = savedStyle();
   const s = { zoom: 1, x: 0, y: 0, ...style, portrait: !!fromPortrait };
-  let shapeTouched = false;
+  let shapeTouched = false, bgTouched = false, auto = false;
   let img = null, src = "", local = null;
   const start = actor.img && !/^icons\/svg\/|mystery-man/.test(actor.img) ? actor.img : "";
   const content = `<div class="arn-tokenizer">
@@ -165,14 +165,19 @@ export async function openTokenizer(actor, { fromPortrait = false } = {}) {
       const z = el?.querySelector("input[name=zoom]");
       if (z) z.value = "1";
       // Top-down art with a see-through background: square, no background, unless the shape was picked by hand here.
-      const clear = !shapeTouched && seeThrough(img);
+      const clear = !shapeTouched && !bgTouched && seeThrough(img);
+      const f = el?.querySelector("form") ?? el;
+      const sh = f?.querySelector("select[name=shape]"), bg = f?.querySelector("input[name=bgOn]");
       if (clear) {
         Object.assign(s, { shape: "square", bgOn: false });
-        const f = el?.querySelector("form") ?? el;
-        const sh = f?.querySelector("select[name=shape]"), bg = f?.querySelector("input[name=bgOn]");
-        if (sh) sh.value = "square";
-        if (bg) bg.checked = false;
+        auto = true;
+      } else if (auto && !shapeTouched && !bgTouched) {
+        // A plain picture after a see-through one: back to the player's own style.
+        Object.assign(s, { shape: style.shape, bgOn: style.bgOn });
+        auto = false;
       }
+      if (sh) sh.value = s.shape;
+      if (bg) bg.checked = s.bgOn;
       el?.querySelector(".arn-tk-auto")?.classList.toggle("hidden", !clear);
       redraw();
     } catch (err) {
@@ -207,6 +212,7 @@ export async function openTokenizer(actor, { fromPortrait = false } = {}) {
     };
     el.querySelectorAll(".arn-tokenizer input, .arn-tokenizer select").forEach(i => { if (i.type !== "file") i.addEventListener("input", read); });
     el.querySelector("select[name=shape]")?.addEventListener("input", () => { shapeTouched = true; });
+    el.querySelector("input[name=bgOn]")?.addEventListener("input", () => { bgTouched = true; });
     el.querySelector(".arn-tk-browse")?.addEventListener("click", () => {
       new (FP())({ type: "image", current: src || start, callback: path => setImage(path) }).render(true);
     });
@@ -254,8 +260,9 @@ export async function openTokenizer(actor, { fromPortrait = false } = {}) {
     rejectClose: false
   }).catch(() => null);
   if (go !== "save" && go !== "portrait") return null;
-  if (go === "save") saveStyle(s);
   if (!img) { ui.notifications.warn("No picture chosen: nothing saved."); return null; }
+  // The player's style, not what a see-through picture set by itself.
+  if (go === "save") saveStyle({ ...s, shape: auto && !shapeTouched ? style.shape : s.shape, bgOn: auto && !bgTouched ? style.bgOn : s.bgOn });
   if (go === "portrait") {
     try {
       const portrait = local ? await upload(local, tokenFileName(`${actor.name} portrait`, Date.now(), imageExt(local.type, local.name))) : src;

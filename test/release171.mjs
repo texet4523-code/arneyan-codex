@@ -15,5 +15,5 @@ assert.deepEqual(TK.savedStyle({}), { shape: "square", border: 8, color: "#c9a22
 assert.deepEqual(TK.savedStyle({ shape: "circle", border: 50, color: "red", bgOn: false, bg: "#000000" }), { shape: "circle", border: 30, color: "#c9a227", bgOn: false, bg: "#000000" });
 assert.equal(TK.seeThrough(null), false, "unreadable: not see-through");
 const tk = fs.readFileSync(new URL("../arneyan/module/tokenizer.mjs", import.meta.url), "utf8");
-assert.match(tk, /if \(go === "save"\) saveStyle\(s\);/);
+assert.match(tk, /if \(go === "save"\) saveStyle\(\{ \.\.\.s, shape: auto/);
 console.log("release171: ok");
