@@ -111,7 +111,7 @@ export function optionsFor(actor, ev, tests = {}) {
     if (!act && item.system?.uses?.max > 0 && count && count.value < 1 && !luck) continue;
     // "{dc}": the creature's Class Save DC as a number; "{left}": the pool's points left (Misdirect, C42).
     const dcNow = Number(actor.system?.classDC) || 0;
-    const text = String(p.text).replace("DC {dc}", dcNow ? `DC ${dcNow}` : "against your Class Save DC").replace("{left}", String(count?.value ?? "?"));
+    const text = String(p.text).replace(", DC {dc}", dcNow ? `, DC ${dcNow}` : " against your Class Save DC").replace("{left}", String(count?.value ?? "?"));
     out.push({ item, act, text, key: `${[p.item].flat().join("/")}|${p.act ?? p.label ?? ""}`, ...(p.reduce ? { reduce: p.reduce } : {}), ...(p.label ? { label: p.label } : {}), ...(p.card ? { card: true } : {}) });
   }
   // One button per option (Misdirect for yourself and for an ally is one option).
