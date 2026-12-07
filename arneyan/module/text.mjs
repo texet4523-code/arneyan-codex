@@ -28,7 +28,7 @@ export function rollableDice(html) {
     return part.replace(/(^|[^\w@\[{])(\d+d(?:4|6|8|10|12|20|100)(?:\s*[+-]\s*\d+(?!\s*(?:ft|feet|%)))?)(?![\w\]])(?!\s*(?:per\b|\/\s*level|for each|each level|×|x\s*\d|at\s+\d+(?:st|nd|rd|th)\b|from\s+\d+(?:st|nd|rd|th)\b))/gi,
       (m, pre, f, at) => {
         const before = part.slice(Math.max(0, at - 20), at + pre.length);
-        return /(?:max(?:imum)?|rising to|up to|increases? to)\s*$/i.test(before) ? m : `${pre}[[/r ${f.replace(/\s+/g, "")}]]{${f}}`;
+        return /(?:max(?:imum)?|rising to|rises? to|increases? to)\s*$/i.test(before) ? m : `${pre}[[/r ${f.replace(/\s+/g, "")}]]{${f}}`;
       });
   }).join("");
 }
