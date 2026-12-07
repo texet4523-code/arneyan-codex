@@ -1,6 +1,10 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.181 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.182 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.182
+
+- **Updated items stay updated:** the world update no longer keeps a copy of what it replaces, and its message has no **Put back what this update replaced** button. The copies older updates kept are cleared, items you put back before follow the books again from the next update, and the button goes from older messages. "Keep my edits" on an item still stops updates changing it.
 
 ## What's new in 0.10.181
 

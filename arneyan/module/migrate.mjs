@@ -17,8 +17,7 @@
  * flagged `flags.arneyan.keepCustom` (the item sheet's "Keep my edits" box) is never touched, nor is anything that
  * didn't come from a system compendium.
  *
- * 0.10.25: each item an update changes keeps a copy of what it replaced (flags.arneyan.before), and the GM's report
- * can put it all back; the report lists, per character, what's now automatic (so a bonus added by hand can come off);
+ * 0.10.25: the report lists, per character, what's now automatic (so a bonus added by hand can come off);
  * a character whose update failed is tried again the next time the world loads.
  */
 import { formulaUsesFor } from "./data/actor-models.mjs";
@@ -391,30 +390,18 @@ export function registerMigration() {
       const uuids = message.getFlag(SYS, "migrateKept") ?? [];
       const changed = [];
       const res = await forceUpdate(uuids, { changed, version: message.getFlag(SYS, "migrateVersion") ?? null });
-      // What it replaced can be put back from the same report (again, if it was put back before).
-      await message.update({ [`flags.${SYS}.migrateForced`]: true, [`flags.${SYS}.migratePutBack`]: false,
+      await message.update({ [`flags.${SYS}.migrateForced`]: true,
         [`flags.${SYS}.migrateChanged`]: [...new Set([...(message.getFlag(SYS, "migrateChanged") ?? []), ...changed])] });
       ui.notifications.info(`Updated ${res} item${res === 1 ? "" : "s"} from the compendiums.`);
     });
   });
-  // "Put back what this update replaced": every item the report's update (or its "Update these anyway") changed.
+  // 0.10.182 (Kieran, 7 Dec: "updated items should stay updated"): no more putting back. An older report's button goes.
   Hooks.on("renderChatMessageHTML", (message, html) => {
-    const btn = html?.querySelector?.(".arn-migrate-putback");
-    if (!btn || !game.user.isGM) return;
-    if (message.getFlag(SYS, "migratePutBack")) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-check"></i> Put back'; return; }
-    if (!(message.getFlag(SYS, "migrateChanged") ?? []).length) { btn.disabled = true; btn.dataset.tooltip = "Nothing changed yet: use Update these anyway first"; return; }
-    btn.addEventListener("click", async () => {
-      const ok = await foundry.applications.api.DialogV2.confirm({
-        window: { title: "Put back what the update replaced?" },
-        content: `<p>The items this update changed get back the rules, effects, uses and so on they had before it (uses left and anything picked since stay). Later updates leave what you put back alone; if the compendium changes it again, they list it under "Your edits kept".</p>`,
-        rejectClose: false
-      }).catch(() => false);
-      if (!ok) return;
-      btn.disabled = true;
-      const n = await putBack(message.getFlag(SYS, "migrateChanged") ?? [], message.getFlag(SYS, "migrateVersion") ?? null);
-      await message.setFlag(SYS, "migratePutBack", true);
-      ui.notifications.info(`Put back ${n} item${n === 1 ? "" : "s"} as they were before the update.`);
-    });
+    for (const el of html?.querySelectorAll?.(".arn-migrate-putback") ?? []) {
+      const meta = el.previousElementSibling;
+      if (meta?.classList?.contains("arn-card-meta") && /keeps a copy/.test(meta.textContent ?? "")) meta.remove();
+      el.remove();
+    }
   });
 }
 
@@ -557,9 +544,19 @@ export function becameAutomatic(before = {}, upd = {}) {
 }
 
 /**
- * 0.10.25: before an update replaces an item's mechanics, a copy of what it replaces goes on the item
- * (flags.arneyan.before: the version and the old values, as JSON so a later copy never merges with an older one).
- * "Put back what this update replaced" restores it. Adds to `notes.changed` (uuids) and `notes.automatic`.
+ * The old put-back copies and marks to clear (pure): an update entry for each item that still has one. A copy
+ * (flags.arneyan.before) goes, and so does a "put back" mark (flags.arneyan.putBack), so an item the GM once put back
+ * follows the books again.
+ */
+export function copiesToClear(items) {
+  return (items ?? []).filter(i => { const f = (i._source ?? i).flags?.[SYS] ?? {}; return f.before !== undefined || f.putBack !== undefined; })
+    .map(i => ({ _id: i.id ?? i._id, ...unset(`flags.${SYS}.before`), ...unset(`flags.${SYS}.putBack`) }));
+}
+
+/**
+ * What an update changed, for the GM's report: adds to `notes.changed` (uuids) and `notes.automatic`. Updated items stay
+ * updated (Kieran, 7 Dec 2026): 0.10.25 to 0.10.181 also kept a copy of what an update replaced, so it could be put
+ * back; 0.10.182 keeps none, and a world update clears the old copies.
  */
 export function keepCopies(items, updates, version, notes = null, label = null) {
   for (const u of updates) {
@@ -568,15 +565,6 @@ export function keepCopies(items, updates, version, notes = null, label = null) 
     const item = items.find(i => i.id === u._id);
     if (!item) continue;
     const src = item._source ?? item;
-    let data = {};
-    for (const k of keys) data[k] = clone(foundry.utils.getProperty(src, k) ?? null);
-    // A second update in the same version (the older items' pass, "Update these anyway") adds to the copy: the value
-    // from before the first one is the one to put back.
-    const prev = src.flags?.[SYS]?.before;
-    if (prev?.version === version) { try { data = { ...data, ...JSON.parse(prev.json) }; } catch { /* unreadable: start again */ } }
-    // An older report's "Update these anyway" doesn't replace a newer update's copy.
-    else if (prev?.version && version && foundry.utils.isNewerVersion?.(prev.version, version)) continue;
-    u[`flags.${SYS}.before`] = { version, json: JSON.stringify(data) };
     if (!notes) continue;
     notes.changed?.push(item.uuid);
     if (notes.automatic && becameAutomatic(src.system ?? {}, u)) {
@@ -587,62 +575,6 @@ export function keepCopies(items, updates, version, notes = null, label = null) 
   return updates;
 }
 
-/**
- * What play has changed since the update stays when it's put back: uses left (up to the restored maximum), and an
- * attribute or weapon picked; a kit's features keep theirs the same way.
- */
-function keepPlay(item, data) {
-  const cur = item._source?.system ?? item.system ?? {};
-  if (data["system.uses"] && cur.uses) {
-    const max = Number(data["system.uses"].max) || 0;
-    const left = Number(cur.uses.value) || 0;
-    data["system.uses"] = { ...data["system.uses"], value: max ? Math.max(0, Math.min(left, max)) : left };
-  }
-  if (data["system.abilityChoice"] && cur.abilityChoice?.value) {
-    const opts = data["system.abilityChoice"].options ?? [];
-    if (opts.includes(cur.abilityChoice.value)) data["system.abilityChoice"] = { ...data["system.abilityChoice"], value: cur.abilityChoice.value };
-  }
-  // A bonus moved by the 18 cap stays moved.
-  if (data["system.abilityChoice"] && cur.abilityChoice?.moved) data["system.abilityChoice"] = { ...data["system.abilityChoice"], moved: cur.abilityChoice.moved };
-  if (data["system.weaponChoice"] && cur.weaponChoice?.value?.length) data["system.weaponChoice"] = { ...data["system.weaponChoice"], value: [...cur.weaponChoice.value] };
-  // Options picked since (Eldritch Invocations): kept, where the restored list still has them.
-  if (data["system.optionChoice"]) {
-    const names = new Set((data["system.optionChoice"].options ?? []).map(o => o?.name));
-    const restored = data["system.optionChoice"].value ?? [];
-    const now = (cur.optionChoice?.value ?? []).filter(v => names.has(v));
-    // Both: a pick the update dropped (its option renamed) comes back with the option.
-    data["system.optionChoice"] = { ...data["system.optionChoice"], value: [...new Set([...now, ...restored.filter(v => names.has(v))])] };
-  }
-  if (Array.isArray(data["system.features"])) data["system.features"] = kitFeaturesFrom(cur.features ?? [], data["system.features"]);
-  return data;
-}
-
-/** "Put back what this update replaced": the items' mechanics as they were before `version`'s update. Returns how many. */
-export async function putBack(uuids = [], version = null) {
-  if (!game.user.isGM) return 0;
-  const items = (await Promise.all([...new Set(uuids)].map(u => fromUuid(u).catch(() => null)))).filter(i => i instanceof Item);
-  const byParent = new Map();
-  for (const i of items) {
-    const b = i.flags?.[SYS]?.before;
-    if (!b?.json || (version && b.version !== version)) continue;
-    let data;
-    try { data = JSON.parse(b.json); } catch { continue; }
-    keepPlay(i, data);
-    const paths = [...new Set([...(i.flags?.[SYS]?.putBack ?? []), ...Object.keys(data)])];
-    const k = i.parent ?? null;
-    byParent.set(k, [...(byParent.get(k) ?? []), { _id: i.id, ...data, [`flags.${SYS}.putBack`]: paths, ...unset(`flags.${SYS}.before`) }]);
-  }
-  let n = 0;
-  for (const [actor, ups] of byParent) {
-    // One sheet that fails doesn't stop the rest.
-    try {
-      if (actor) await actor.updateEmbeddedDocuments("Item", ups, { arneyanMigration: true });
-      else await Item.updateDocuments(ups, { arneyanMigration: true });
-      n += ups.length;
-    } catch (err) { console.warn(`Arneyan | put back: ${actor?.name ?? "Items directory"}`, err); }
-  }
-  return n;
-}
 
 function mergeNotes(notes, mine) {
   if (!notes) return;
@@ -1787,6 +1719,22 @@ export async function runMigration({ force = false, legacy = null } = {}) {
       console.warn("Arneyan | Spellblade step", err);
     }
   }
+  // 0.10.182 (Kieran, 7 Dec: "updated items should stay updated"): the copies older updates kept so they could be put
+  // back go, and so do the marks of what was put back (those items follow the books again), from every item on every
+  // sheet, unlinked token and the Items directory.
+  if (due) {
+    try {
+      const holders = [...game.actors, ...[...(game.scenes ?? [])].flatMap(s => [...(s.tokens ?? [])].filter(t => !t.actorLink && t.actor).map(t => t.actor))];
+      for (const actor of holders) {
+        const ups = copiesToClear(actor.items.contents ?? [...actor.items]);
+        if (ups.length) await actor.updateEmbeddedDocuments("Item", ups, { arneyanMigration: true }).catch(err => console.warn(`Arneyan | ${actor.name}`, err));
+      }
+      const loose = copiesToClear(game.items.contents ?? [...game.items]);
+      if (loose.length) await Item.implementation.updateDocuments(loose, { arneyanMigration: true }).catch(err => console.warn("Arneyan | copies", err));
+    } catch (err) {
+      console.warn("Arneyan | clearing copies", err);
+    }
+  }
   // 0.10.181 (Kieran, 7 Dec): a class renamed before keeps the books' name again, its new one shown on the sheet, so its
   // features and spells work (a renamed Necromancer wasn't one to the system). Every update, in case one slipped by.
   if (due) {
@@ -1953,7 +1901,6 @@ export async function runMigration({ force = false, legacy = null } = {}) {
       + (notes.kept.length ? `<p><strong>Your edits kept</strong> on ${notes.kept.length} item${notes.kept.length === 1 ? "" : "s"} (the compendium changed these too):</p><ul>${keptList}</ul><button type="button" class="arn-migrate-force"><i class="fa-solid fa-arrows-rotate"></i> Update these anyway</button>` : "")
       + (left ? `<p>${left} older item${left === 1 ? "" : "s"} left as ${left === 1 ? "it was" : "they were"}; you'll be asked again after the next update.</p>` : "")
       + (notes.failed.length ? `<p class="arn-bad"><strong>Couldn't update</strong> ${esc(nameList(notes.failed.map(f => f.name)))} (the browser console has the error). ${giveUp ? `After ${tries} tries ${notes.failed.length === 1 ? "it's" : "they're"} left until the next version.` : `${notes.failed.length === 1 ? "It's" : "They're"} tried again the next time the world loads.`}</p>` : "")
-      + (changed.length || notes.kept.length ? `<p class="arn-card-meta">Each item an update changes keeps a copy of what it replaced.</p><button type="button" class="arn-migrate-putback"><i class="fa-solid fa-clock-rotate-left"></i> Put back what this update replaced</button>` : "")
       + `</div>`;
     await ChatMessage.create({ whisper: gms, speaker: { alias: "The Arneyan Codex" }, content, flags: { [SYS]: { migrateKept: notes.kept.map(k => k.uuid), migrateChanged: changed, migrateVersion: version } } });
   }

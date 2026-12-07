@@ -315,12 +315,10 @@ assert.equal(M.fingerprint("rules", [{ when: "", label: "", value: "1", key: "ac
   console.warn = warn;
   const cb = rowan.items[0];
   assert.deepEqual(cb.system.rules, REROLL, "updated");
-  const before = cb.flags.arneyan.before;
-  assert.equal(before.version, "0.10.25");
-  assert.deepEqual(JSON.parse(before.json)["system.rules"], NOTE, "a copy of the old rules");
+  assert.ok(!("before" in (cb.flags.arneyan ?? {})), "no copy of the old rules (0.10.182: updated items stay updated)");
   const msg = chat.at(-1).content;
   assert.ok(msg.includes("Now automatic") && msg.includes("Rowan:</strong> Crushing Blow"), msg);
-  assert.ok(msg.includes("Couldn't update</strong> Big Wen") && msg.includes("arn-migrate-putback"), msg);
+  assert.ok(msg.includes("Couldn't update</strong> Big Wen") && !msg.includes("arn-migrate-putback") && !msg.includes("keeps a copy"), msg);
   assert.ok(!msg.includes("—"));
   assert.equal(res.failed, 1);
   assert.deepEqual(settings.migrateRetry, { version: "0.10.25", actors: ["w"], items: false, tries: 1 });
@@ -335,40 +333,17 @@ assert.equal(M.fingerprint("rules", [{ when: "", label: "", value: "1", key: "ac
   assert.deepEqual(settings.migrateRetry, {});
   assert.ok(chat.at(-1).content.includes("Tried again"));
   assert.equal(await M.runMigration(), null, "nothing due: nothing runs");
-  // Put back: the old rules, and the copy goes.
-  game.user = { isGM: true };
-  const n = await M.putBack([wen.items[0].uuid], "0.10.25");
-  assert.equal(n, 1);
-  assert.deepEqual(wen.items[0].system.rules, NOTE);
-  assert.ok(!("before" in wen.items[0].flags.arneyan));
-  assert.equal(await M.putBack([wen.items[0].uuid], "0.10.25"), 0, "nothing to put back twice");
   // What counts as newly automatic.
   assert.equal(M.becameAutomatic({ rules: NOTE }, { "system.rules": REROLL }), true);
   assert.equal(M.becameAutomatic({ rules: REROLL }, { "system.rules": [{ ...REROLL[0], value: "3" }] }), false, "the same rule, changed: not new");
   assert.equal(M.becameAutomatic({ applies: [] }, { "system.applies": [{ status: "frightened" }] }), true);
-  // Review fixes. A second update in the same version keeps the oldest value in the copy.
-  const twice = { id: "t", uuid: "Actor.x.Item.t", name: "Twice", _source: { system: { uses: { value: 1, max: 1 }, rules: NOTE }, flags: { arneyan: {} } } };
+  // No copies (0.10.182), and the old ones are cleared.
+  const twice = { id: "t", uuid: "Actor.x.Item.t", name: "Twice", _source: { system: { uses: { value: 1, max: 1 } }, flags: { arneyan: {} } } };
   const u1 = [{ _id: "t", "system.uses": { value: 1, max: 2 } }];
   M.keepCopies([twice], u1, "0.10.25");
-  twice._source.flags.arneyan.before = u1[0]["flags.arneyan.before"];
-  twice._source.system.uses = { value: 1, max: 2 };
-  const u2 = [{ _id: "t", "system.rules": REROLL, "system.uses": { value: 1, max: 3 } }];
-  M.keepCopies([twice], u2, "0.10.25");
-  const both = JSON.parse(u2[0]["flags.arneyan.before"].json);
-  assert.deepEqual(both["system.uses"], { value: 1, max: 1 }, "the uses from before the first update");
-  assert.deepEqual(both["system.rules"], NOTE, "and the rules from before the second");
-  // Put back keeps what play changed since (uses left, a weapon picked) and stops gear being filled in again.
-  const played = Object.assign(new FI(), { id: "p", uuid: "Actor.p.Item.p", name: "Spec", type: "ability", parent: null,
-    system: { uses: { value: 0, max: 3 }, weaponChoice: { max: "1", value: ["Maul"] } },
-    flags: { arneyan: { before: { version: "0.10.25", json: JSON.stringify({ "system.uses": { value: 2, max: 2 }, "system.weaponChoice": { max: "1", value: [] } }) } } } });
-  played._source = { system: played.system, flags: played.flags };
-  const ups = [];
-  globalThis.Item.updateDocuments = async u => { ups.push(...u); };
-  globalThis.fromUuid = async u => (u === played.uuid ? played : null);
-  assert.equal(await M.putBack([played.uuid], "0.10.25"), 1);
-  assert.deepEqual(ups[0]["system.uses"], { value: 0, max: 2 }, "uses left stay (within the old maximum)");
-  assert.deepEqual(ups[0]["system.weaponChoice"].value, ["Maul"], "the weapon picked stays");
-  assert.deepEqual(ups[0]["flags.arneyan.putBack"], ["system.uses", "system.weaponChoice"]);
+  assert.ok(!("flags.arneyan.before" in u1[0]), "no copy kept");
+  assert.equal(typeof M.putBack, "undefined", "no putting back");
+  assert.deepEqual(M.copiesToClear([{ id: "a", _source: { flags: { arneyan: { before: { version: "0.10.25", json: "{}" } } } } }, { id: "b", flags: { arneyan: {} } }, { id: "c", _source: { flags: { arneyan: { putBack: ["system.description"] } } } }]).map(u => u._id), ["a", "c"], "copies and put-back marks go");
   const bag = { type: "equipment", system: { container: { holds: false } }, flags: { arneyan: { putBack: ["system.container"] } } };
   assert.deepEqual(M.fillFrom(bag, { type: "equipment", system: { container: { holds: true, capacity: 10 } } }), {}, "a put-back container isn't filled in again");
   // A sheet that keeps failing: tried on three loads in all, then left until the next version.
