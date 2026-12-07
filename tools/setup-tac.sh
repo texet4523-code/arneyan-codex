@@ -24,8 +24,12 @@ printf '%s {\n  reverse_proxy localhost:30000\n}\n' "$DOMAIN" | sudo tee /etc/ca
 sudo systemctl restart caddy
 
 # Oracle's Ubuntu image blocks web ports in its own firewall too
-sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 80 -j ACCEPT
-sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 443 -j ACCEPT
+# (above its catch-all REJECT line, and only once)
+for P in 80 443; do
+  sudo iptables -C INPUT -m state --state NEW -p tcp --dport $P -j ACCEPT 2>/dev/null && continue
+  R=$(sudo iptables -L INPUT -n --line-numbers | awk '$2=="REJECT"{print $1; exit}')
+  sudo iptables -I INPUT "${R:-1}" -m state --state NEW -p tcp --dport $P -j ACCEPT
+done
 sudo -E apt-get -y install iptables-persistent && sudo netfilter-persistent save
 
 # Foundry
