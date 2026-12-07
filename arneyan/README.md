@@ -1,6 +1,10 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.171 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.172 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.172
+
+- **The tokenizer starts square** and remembers each player's last shape, border and background. A picture with a see-through background (top-down art) is made square with no background, unless you picked the shape yourself.
 
 ## What's new in 0.10.171
 

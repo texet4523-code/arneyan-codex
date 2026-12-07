@@ -9,4 +9,11 @@ const css = fs.readFileSync(new URL("../arneyan/styles/arneyan.css", import.meta
 assert.match(css, /\.arneyan a\.inline-roll/);
 const sum = fs.readFileSync(new URL("../arneyan/module/summons.mjs", import.meta.url), "utf8");
 assert.ok(!/getActiveTokens/.test(sum.slice(sum.indexOf('msg.kind === "rabble"'), sum.indexOf('msg.kind === "rabble"') + 1500)), "no canvas on the GM's side");
+// 0.10.172: the tokenizer starts square (Kieran, 7 Dec) and remembers each player's last style.
+const TK = await import("../arneyan/module/tokenizer.mjs");
+assert.deepEqual(TK.savedStyle({}), { shape: "square", border: 8, color: "#c9a227", bgOn: true, bg: "#1b1b1b" });
+assert.deepEqual(TK.savedStyle({ shape: "circle", border: 50, color: "red", bgOn: false, bg: "#000000" }), { shape: "circle", border: 30, color: "#c9a227", bgOn: false, bg: "#000000" });
+assert.equal(TK.seeThrough(null), false, "unreadable: not see-through");
+const tk = fs.readFileSync(new URL("../arneyan/module/tokenizer.mjs", import.meta.url), "utf8");
+assert.match(tk, /if \(go === "save"\) saveStyle\(s\);/);
 console.log("release171: ok");

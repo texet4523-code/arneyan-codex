@@ -90,12 +90,48 @@ async function upload(blob, name) {
   return res.path;
 }
 
+const STYLE_DEFAULT = { shape: "square", border: 8, color: "#c9a227", bgOn: true, bg: "#1b1b1b" };
+
+/** The player's last token style (a user flag), or the default (Kieran, 7 Dec: square): square, gold border, dark background. Pure apart from the read. */
+export function savedStyle(saved = null) {
+  const v = saved ?? (() => { try { return game.user?.getFlag?.(SYS, "tokenizerStyle") ?? null; } catch { return null; } })();
+  const out = { ...STYLE_DEFAULT };
+  if (v && typeof v === "object") {
+    if (v.shape === "circle" || v.shape === "square") out.shape = v.shape;
+    if (Number.isFinite(Number(v.border))) out.border = Math.min(30, Math.max(0, Number(v.border)));
+    if (/^#[0-9a-f]{6}$/i.test(v.color ?? "")) out.color = v.color;
+    if (typeof v.bgOn === "boolean") out.bgOn = v.bgOn;
+    if (/^#[0-9a-f]{6}$/i.test(v.bg ?? "")) out.bg = v.bg;
+  }
+  return out;
+}
+
+function saveStyle(s) {
+  const { shape, border, color, bgOn, bg } = s;
+  game.user?.setFlag?.(SYS, "tokenizerStyle", { shape, border, color, bgOn, bg })?.catch?.(() => null);
+}
+
+/** Does a picture have a see-through background (three or four corners clear)? False when it can't be read. */
+export function seeThrough(img) {
+  try {
+    const n = 16, c = document.createElement("canvas");
+    c.width = c.height = n;
+    const ctx = c.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, n, n);
+    const a = (x, y) => ctx.getImageData(x, y, 1, 1).data[3];
+    return [a(0, 0), a(n - 1, 0), a(0, n - 1), a(n - 1, n - 1)].filter(v => v < 16).length >= 3;
+  } catch { return false; }
+}
+
 /** Open the tokenizer for an actor (an owner only). */
 export async function openTokenizer(actor, { fromPortrait = false } = {}) {
   if (!actor?.isOwner) { ui.notifications.warn("You can only make a token for a character or creature you own."); return null; }
   if (!game.user.can("FILES_UPLOAD")) { ui.notifications.warn("Saving a token needs the \"Upload New Files\" permission: ask the GM to allow it for your role (Game Settings, Configure Permissions)."); return null; }
   const browse = game.user.can("FILES_BROWSE");
-  const s = { zoom: 1, x: 0, y: 0, shape: "circle", border: 8, color: "#c9a227", bgOn: true, bg: "#1b1b1b", portrait: !!fromPortrait };
+  // Your last shape, border and background (Kieran, 7 Dec): remembered per player.
+  const style = savedStyle();
+  const s = { zoom: 1, x: 0, y: 0, ...style, portrait: !!fromPortrait };
+  let shapeTouched = false;
   let img = null, src = "", local = null;
   const start = actor.img && !/^icons\/svg\/|mystery-man/.test(actor.img) ? actor.img : "";
   const content = `<div class="arn-tokenizer">
@@ -104,9 +140,10 @@ export async function openTokenizer(actor, { fromPortrait = false } = {}) {
       <div class="arn-tk-row">${browse ? `<button type="button" class="arn-tk-browse"><i class="fa-solid fa-folder-open"></i> From the server</button>` : ""}
         <label class="arn-tk-file button"><i class="fa-solid fa-upload"></i> From your computer<input type="file" accept="image/*" hidden></label></div>
       <label>Zoom <input type="range" name="zoom" min="0.3" max="4" step="0.01" value="1"></label>
-      <label>Shape <select name="shape"><option value="circle">Round</option><option value="square">Square</option></select></label>
-      <label>Border <input type="range" name="border" min="0" max="30" step="1" value="8"> <input type="color" name="color" value="#c9a227"></label>
-      <label><input type="checkbox" name="bgOn" checked> Background <input type="color" name="bg" value="#1b1b1b"></label>
+      <label>Shape <select name="shape"><option value="circle"${s.shape === "circle" ? " selected" : ""}>Round</option><option value="square"${s.shape === "square" ? " selected" : ""}>Square</option></select></label>
+      <label>Border <input type="range" name="border" min="0" max="30" step="1" value="${s.border}"> <input type="color" name="color" value="${esc(s.color)}"></label>
+      <label><input type="checkbox" name="bgOn"${s.bgOn ? " checked" : ""}> Background <input type="color" name="bg" value="${esc(s.bg)}"></label>
+      <p class="hint arn-tk-auto hidden">A see-through picture (top-down art): square with no background.</p>
       <label><input type="checkbox" name="portrait"${fromPortrait ? " checked" : ""}> Also use the picture as the portrait</label>
       <button type="button" class="arn-tk-reset"><i class="fa-solid fa-arrows-to-dot"></i> Centre</button>
       <p class="hint">Drag the picture to move it; scroll over it to zoom. Saved as a ${SIZE}px token in ${esc(tokenFolder())}.</p>
@@ -127,6 +164,16 @@ export async function openTokenizer(actor, { fromPortrait = false } = {}) {
       Object.assign(s, { zoom: 1, x: 0, y: 0 });
       const z = el?.querySelector("input[name=zoom]");
       if (z) z.value = "1";
+      // Top-down art with a see-through background: square, no background, unless the shape was picked by hand here.
+      const clear = !shapeTouched && seeThrough(img);
+      if (clear) {
+        Object.assign(s, { shape: "square", bgOn: false });
+        const f = el?.querySelector("form") ?? el;
+        const sh = f?.querySelector("select[name=shape]"), bg = f?.querySelector("input[name=bgOn]");
+        if (sh) sh.value = "square";
+        if (bg) bg.checked = false;
+      }
+      el?.querySelector(".arn-tk-auto")?.classList.toggle("hidden", !clear);
       redraw();
     } catch (err) {
       ui.notifications.warn(/^https?:/i.test(path) ? `${err.message}: a picture from another website often can't be used here. Download it and use From your computer.` : err.message);
@@ -159,6 +206,7 @@ export async function openTokenizer(actor, { fromPortrait = false } = {}) {
       redraw();
     };
     el.querySelectorAll(".arn-tokenizer input, .arn-tokenizer select").forEach(i => { if (i.type !== "file") i.addEventListener("input", read); });
+    el.querySelector("select[name=shape]")?.addEventListener("input", () => { shapeTouched = true; });
     el.querySelector(".arn-tk-browse")?.addEventListener("click", () => {
       new (FP())({ type: "image", current: src || start, callback: path => setImage(path) }).render(true);
     });
@@ -206,6 +254,7 @@ export async function openTokenizer(actor, { fromPortrait = false } = {}) {
     rejectClose: false
   }).catch(() => null);
   if (go !== "save" && go !== "portrait") return null;
+  if (go === "save") saveStyle(s);
   if (!img) { ui.notifications.warn("No picture chosen: nothing saved."); return null; }
   if (go === "portrait") {
     try {
