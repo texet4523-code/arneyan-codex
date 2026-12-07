@@ -12,8 +12,8 @@ export DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a
 sudo -E apt-get update && sudo -E apt-get -y upgrade
 sudo -E apt-get -y install unzip curl jq rclone ca-certificates gnupg debian-keyring debian-archive-keyring apt-transport-https
 
-# Node 22
-curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+# Node 24 (Foundry v14 needs 24 or later)
+curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
 sudo -E apt-get -y install nodejs
 
 # Caddy (HTTPS certificates are automatic)
