@@ -14,6 +14,8 @@
  * level, spell, used, school }], rote, mastery }. A Wizard with nothing written casts as before (with a reminder), so
  * an older character keeps working until its player writes.
  */
+import { unset } from "./compat.mjs";
+
 const SYS = "arneyan";
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
 const ORD = ["Cantrip", "1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th"];
@@ -108,8 +110,8 @@ export function matchUsed(written, level, usedCount) {
 }
 
 /** Store the written record whole (a level no longer there doesn't linger in the flag). */
-async function saveWritten(cls, written, extra = {}) {
-  await cls.update({ [`flags.${SYS}.-=written`]: null });
+async function saveWritten(cls, written, extra = {}, { whole = false } = {}) {
+  if (whole) await cls.update({ ...unset(`flags.${SYS}.written`) });
   return cls.update({ [`flags.${SYS}.written`]: written, ...extra });
 }
 
@@ -173,7 +175,8 @@ export async function writeSlots(actor, cls, draft = null) {
     ui.notifications.warn(open ? `Only ${open} slot${open === 1 ? "" : "s"} can be left open (Open Slots): fill the others.` : "Write a spell into every slot.");
     return writeSlots(actor, cls, res);
   }
-  const school = schools.map((sc, k) => ({ school: sc, level: Number(res[`school-level-${k}`]) || 1, spell: res[`school-spell-${k}`] || "", used: false, at: 0 }));
+  // A School Focus slot already spent today stays spent when you write again.
+  const school = schools.map((sc, k) => ({ school: sc, level: Number(res[`school-level-${k}`]) || 1, spell: res[`school-spell-${k}`] || "", used: !!before?.school?.[k]?.used, at: before?.school?.[k]?.at ?? 0 }));
   for (const s of school) {
     const sp = actor.items.get(s.spell);
     if (sp && sp.system.level > s.level) { ui.notifications.warn(`${sp.name} is ${ORD[sp.system.level]} level: it can't sit in a ${ORD[s.level]}-level slot.`); return writeSlots(actor, cls, res); }
@@ -183,7 +186,7 @@ export async function writeSlots(actor, cls, draft = null) {
   const spent = Array.from({ length: 10 }, (_, i) => Number(cls.system.slotsUsed?.[i]) || 0);
   for (const [l, list] of Object.entries(levels)) list.forEach((e, i) => { if (i < (spent[l] ?? 0)) Object.assign(e, { used: true, at: 1 }); });
   const written = { levels, school, rote: res.rote ?? before?.rote ?? "", mastery: res.mastery ?? before?.mastery ?? "", ritualQuick, due: false };
-  await saveWritten(cls, written);
+  await saveWritten(cls, written, {}, { whole: true });
   const names = id => actor.items.get(id)?.name ?? "open";
   ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-book-open"></i> <span>${esc(actor.name)} writes the day's spells</span></header>
     <ul>${Object.entries(levels).map(([l, list]) => `<li><strong>${ORD[l]}:</strong> ${list.map(e => esc(names(e.spell))).join(", ")}</li>`).join("")}${school.filter(s => s.spell).map(s => `<li><strong>${esc(s.school)} (${ORD[s.level]}):</strong> ${esc(names(s.spell))}</li>`).join("")}</ul></div>` });
