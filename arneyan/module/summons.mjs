@@ -551,7 +551,8 @@ export async function doSummonRequest(msg, senderId) {
     const kits = caster.items.filter(i => i.type === "kit").map(i => i.name);
     if (pactKind(kits) !== "chain") throw new Error("Call the Rabble is the Pact of the Chain's.");
     // They last until the encounter ends: only in a fight (the caster in a combat), so they have one to end with.
-    const own = (caster.getActiveTokens?.(false, true) ?? []).map(t => t.id);
+    // Token documents on every scene (the GM may be viewing another scene: no canvas).
+    const own = game.scenes.contents.flatMap(sc => sc.tokens.filter(t => t.actorId === caster.id).map(t => t.id));
     if (!(game.combats?.contents ?? []).some(c => c.combatants.some(cb => own.includes(cb.tokenId)))) throw new Error("Call the Rabble is for a fight: add the Warlock's token to the combat first.");
     const path = PACT_PATHS[pactPath(kits)];
     if (!path) throw new Error("No Path: give the Warlock its patron kit.");
