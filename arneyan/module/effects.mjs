@@ -808,28 +808,33 @@ export function breakdown(parts) {
 /* -------------------------------------------- */
 
 /** The default Active Effect data for an "applies" entry, ready to create on a target. */
-export async function effectDataFor(entry, item, { cl = 1, caster = null } = {}) {
+export async function effectDataFor(entry, item, { cl = 1, caster = null, factor = 1 } = {}) {
   const data0 = { cl, level: cl, half: ARNEYAN.halfLevel(cl) };
+  // Growth stops (HB 0.10.146): a spell's power (its rule values) grows only to caster level 4 + twice its level; its
+  // duration keeps the full caster level. `factor`: Warded Self doubles a self-only spell's duration (HB 0.10.145).
+  const lvl = item?.type === "spell" ? Number(item.system?.level) || 0 : 0;
+  const pcl = lvl >= 1 ? Math.min(Number(cl) || 0, 4 + 2 * lvl) : cl;
+  const dataP = { cl: pcl, level: pcl, half: ARNEYAN.halfLevel(pcl) };
   // Rolled durations and values ("1d4" rounds, "2d4" to a score) are rolled once, when applied.
-  const rollIf = async v => {
+  const rollIf = async (v, d = data0) => {
     const s = String(v ?? "").trim();
     if (!/\d*d\d/i.test(s)) return v;
-    try { return (await new Roll(s.replace(/@([\w.]+)/g, (_, p) => String(Number(getPath(data0, p)) || 0))).evaluate()).total; } catch { return 0; }
+    try { return (await new Roll(s.replace(/@([\w.]+)/g, (_, p) => String(Number(getPath(d, p)) || 0))).evaluate()).total; } catch { return 0; }
   };
   // "encounter": it lasts until the encounter ends (books v0.10.25: buffs last the encounter, not rounds by level).
   const encounter = String(entry.rounds ?? "").trim().toLowerCase() === "encounter";
   const roundsRaw = encounter ? 0 : await rollIf(byLevelTable(entry.rounds ?? 0, cl));
-  const rounds = Math.max(0, Math.floor(evalNumber(roundsRaw, data0)));
+  const rounds = Math.max(0, Math.floor(evalNumber(roundsRaw, data0) * (Number(factor) || 1)));
   const DAMAGEISH = /damage/;
   const rules = [];
-  for (const r of entry.rules ?? []) rules.push({ ...r, value: DAMAGEISH.test(r.key) ? r.value : String(await rollIf(r.value)) });
+  for (const r of entry.rules ?? []) rules.push({ ...r, value: DAMAGEISH.test(r.key) ? r.value : String(await rollIf(r.value, dataP)) });
   const data = {
     name: entry.name || item.name,
     img: item.img,
     origin: item.uuid,
     statuses: (entry.statuses ?? []).filter(s => s in ARNEYAN.conditions),
     description: item.system.description ?? "",
-    flags: { [SYS]: { rules, cl, sourceName: item.name, casterUuid: caster?.uuid ?? null, rounds, ...(entry.endsOn ? { endsOn: String(entry.endsOn) } : {}), ...(entry.ends ? { ends: String(entry.ends) } : {}) } }
+    flags: { [SYS]: { rules, cl: pcl, sourceName: item.name, casterUuid: caster?.uuid ?? null, rounds, ...(entry.endsOn ? { endsOn: String(entry.endsOn) } : {}), ...(entry.ends ? { ends: String(entry.ends) } : {}) } }
   };
   if (encounter) {
     // Ended by the end of the encounter the caster (or this creature) is in; out of combat, by the next one to end.

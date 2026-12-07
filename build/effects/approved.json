@@ -4655,7 +4655,7 @@
   "container": "passive",
   "rules": [],
   "summary": "Nothing automated. Updated for books v0.10.58.",
-  "manual": "Your bonded weapon counts as magical for overcoming resistance; rebonding after a 1-hour ritual. 9th: your Cantrip Spellstrike through it rolls d6s in place of d4s.",
+  "manual": "Your bonded weapon counts as magical for overcoming Resistance; rebonding after a 1-hour ritual (HB 0.10.145: no longer changes the Cantrip Spellstrike's dice).",
   "confidence": "high"
  },
  "kits/YMKl8Km3TxVRTqEl#0": {
@@ -6354,7 +6354,7 @@
     "rules": [
      {
       "key": "hp.temp",
-      "value": "min(15,5+@cl)"
+      "value": "min(11,5+@cl)"
      }
     ]
    }
@@ -6913,7 +6913,7 @@
      },
      {
       "key": "hp.temp",
-      "value": "1d8 + min(@cl, 10)"
+      "value": "1d8 + min(@cl, 8)"
      }
     ]
    }
@@ -7271,7 +7271,7 @@
      },
      {
       "key": "damage",
-      "value": "-min(4,max(1,floor(@cl/4)))",
+      "value": "-min(2,max(1,floor(@cl/4)))",
       "when": "Str-based attacks"
      }
     ]

@@ -50,7 +50,7 @@
     "rules": [
      {
       "key": "hp.temp",
-      "value": "min(15,5+@cl)",
+      "value": "min(11,5+@cl)",
       "when": "",
       "label": ""
      }

@@ -1,0 +1,51 @@
+{
+ "_id": "vP1ZX7tWhDbRaZzW",
+ "_key": "!items!vP1ZX7tWhDbRaZzW",
+ "name": "Prepared Ground",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-magic-swirl.svg",
+ "system": {
+  "description": "<p>Range <strong>60ft</strong>; a <strong>30ft</strong>-radius area for <strong>1 hour</strong>.</p><ul><li>Name any creatures you like as you cast.</li><li>The first time in a round that a creature you didn't name enters the area or starts its turn there, it takes <strong>2d6</strong> force damage and is <strong>Unbalanced</strong> until the end of its next turn; <strong>Reflex halves</strong> and avoids <strong>Unbalanced</strong>. <strong>3d6</strong> from 9th level, <strong>4d6</strong> from 15th.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard (class-only spell, from the class entry)</p>",
+  "source": {
+   "book": "phb",
+   "page": 0
+  },
+  "level": 3,
+  "className": "Wizard",
+  "classes": [
+   "Wizard"
+  ],
+  "school": "Evocation",
+  "castingTime": "1 action",
+  "range": "Range 60ft",
+  "duration": "",
+  "area": "30ft radius",
+  "components": "V, S, M",
+  "concentration": false,
+  "ritual": true,
+  "prepared": false,
+  "save": "ref",
+  "saveEffect": "Half",
+  "damage": "2d6",
+  "damageType": "force",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "circle",
+   "size": 30,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": true,
+   "rounds": "600",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "VgSAYUyp6mHzAWUy",
+ "sort": 17,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

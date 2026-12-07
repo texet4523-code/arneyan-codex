@@ -108,12 +108,14 @@ export function ridersFor(actor, weapon, target, { melee = !weapon?.system?.rang
     const cantrip = acts(ss).filter(a => /^Cantrip Spellstrike/.test(a.name)).at(-1);
     const levelled = acts(ss).filter(a => /^Levelled Spellstrike/.test(a.name));
     const sl = levelIn(actor, "Spellblade");
-    // Bladebound, Attuned Edge: reroll 1s on the Cantrip Spellstrike's dice (d6s from 9th).
-    const attuned = !!feature(actor, "Attuned Edge");
+    // Bladebound, Bladesong (HB 0.10.145, in place of Attuned Edge's dice): the creature the Spellstrike hits has
+    // Disadvantage on a Reflex save against its spell, while you wield only your bonded weapon in light armour or none.
+    const bladesong = !!feature(actor, "Bladesong");
+    const attuned = false;
     // Shadow Edge, First Cut: against an unaware target, one more Cantrip Spellstrike die, and Disadvantage on the
-    // Levelled Spellstrike's save (9th: also a creature that hasn't acted yet). The player says whether it applies.
+    // Levelled Spellstrike's save (9th: also a creature that can't see you). The player says whether it applies.
     const firstCut = !!feature(actor, "First Cut");
-    const unaware = sl >= 9 ? "unaware of you (surprised, or you are Hidden from it), or it hasn't acted yet this encounter" : "unaware of you (surprised, or you are Hidden from it)";
+    const unaware = sl >= 9 ? "unaware of you (surprised, or you are Hidden from it), or it can't see you" : "unaware of you (surprised, or you are Hidden from it)";
     if (cantrip) {
       const f = cantripFormula(cantrip.formula, { attuned, sixes: attuned && sl >= 9 });
       out.push({ key: "spellstrike", label: cantrip.name.replace(/\(.*\)/, `(${f})`), text: `${cantrip.text}${attuned ? ` Attuned Edge: 1s are rerolled${sl >= 9 ? ", and the dice are d6s" : ""}.` : ""}`, damage: { formula: f, type: cantrip.damageType || "force", noCrit: true }, item: ss, spellstrike: true });
@@ -122,7 +124,7 @@ export function ridersFor(actor, weapon, target, { melee = !weapon?.system?.rang
         out.push({ key: "spellstrike", label: `Cantrip Spellstrike, First Cut (${g})`, text: `Only if the target is ${unaware}: one more die.`, damage: { formula: g, type: cantrip.damageType || "force", noCrit: true }, item: ss, spellstrike: true });
       }
     }
-    for (const a of levelled) out.push({ key: "spellstrike", label: a.name, text: `${a.text}${firstCut ? ` First Cut: if the target is ${unaware}, it makes the spell's save with Disadvantage.` : ""} Declared before you roll; if the attack misses, the spell stays held on your blade (its slot spent) and your next hit with your bonded weapon type delivers it (HB 0.10.143).`, damage: { formula: a.formula, type: a.damageType || "force", noCrit: true }, item: ss, spellstrike: true });
+    for (const a of levelled) out.push({ key: "spellstrike", label: a.name, text: `${a.text}${firstCut ? ` First Cut: if the target is ${unaware}, it makes the spell's save with Disadvantage.` : ""}${bladesong ? " Bladesong (only your bonded weapon in hand, light armour or none): it makes any Reflex save against the spell with Disadvantage." : ""} Declared before you roll; if the attack misses, the spell stays held on your blade (its slot spent) and your next hit with your bonded weapon type delivers it (HB 0.10.143).`, damage: { formula: a.formula, type: a.damageType || "force", noCrit: true }, item: ss, spellstrike: true });
   }
   // Knight: Knight's Favour (10th), an extra weapon damage die once a round (on your own hit or an ally's: the ally's
   // button is on their card, below); Champion's Blow (Champion) and Honour Attack's 15th-level doubling on a hit on
@@ -270,7 +272,7 @@ async function afterSpellstrike(actor) {
   // with Wardblade's Shield and Sigil every ally adjacent to you while you carry a shield.
   const allyIdx = (ac?.system?.applies ?? []).findIndex(e => e.name === "Arcane Cascade (ally)");
   if (allyIdx >= 0) {
-    const shield = !!feature(actor, "Shield and Sigil") && [...actor.items].some(i => i.type === "armour" && i.system?.equipped && /shield|buckler|pavis/i.test(`${i.system?.category ?? ""} ${i.name}`));
+    const shield = !!feature(actor, "Shield and Sigil") && [...actor.items].some(i => i.type === "armour" && i.system?.equipped && i.system?.category === "shield");
     lines.push(`Arcane Cascade: ${sl >= 9 ? "every ally" : "one ally you choose"} within 10ft${shield ? ", and every ally adjacent to you (Shield and Sigil)" : ""}: the first attack against ${sl >= 9 || shield ? "each" : "it"} before your next turn has Disadvantage.`);
     buttons.push(`<button type="button" class="arn-apply-effect" data-item-uuid="${ac.uuid}" data-index="${allyIdx}" data-cl="${featureLevel(actor, ac)}"><i class="fa-solid fa-shield"></i> Arcane Cascade: apply to the targeted ${sl >= 9 || shield ? "allies" : "ally"}</button>`);
   }

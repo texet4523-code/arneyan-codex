@@ -60,7 +60,10 @@ const FOUNDRY_ONLY = ["Animate Dead (Greater)", "Bestow Curse (Greater)", "Bind 
   "Enervation", "Enslave", "Evil Eye", "False Life", "Fear (Mass)", "Feign Death", "Gentle Repose",
   "Ghoul Touch", "Halt Undead", "Harm", "Stumbling Curse", "Horrid Wilting", "Ill Omen", "Ray of Exhaustion",
   "Slay Living", "Symbol of Death", "Symbol of Pain", "Touch of Fatigue", "Vile Blight", "Wither Limb", "Withering Curse",
-  "Withering Glance"];
+  "Withering Glance",
+  // HB 0.10.141 and 0.10.145: the Wizard's rituals and the Spellblade's edges.
+  "Warding Circle", "Prepared Ground", "Siege Sigil", "Ward of the Last Word", "Pinning Edge", "Riven Edge", "Spellsunder",
+  "Thunderous Verdict"];
 const siteNames = new Set(siteSpells.map(s => norm(s.n)));
 const extra = [...spells.keys()].filter(n => !siteNames.has(n)).sort();
 check(JSON.stringify(extra) === JSON.stringify([...FOUNDRY_ONLY].sort()),

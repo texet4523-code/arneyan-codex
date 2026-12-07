@@ -4667,10 +4667,11 @@
   ],
   "uses": {
    "max": 1,
-   "per": "encounter"
+   "per": "encounter",
+   "formula": "1:1, 20:99"
   },
   "confidence": "high",
-  "why": "HB v0.10.143/v0.10.145: held on a miss; at 15th; Blade Ascendant lifts the limit."
+  "why": "HB v0.10.143/v0.10.145: held on a miss; at 15th; Blade Ascendant lifts the limit. From 20th (Blade Ascendant) the uses are effectively unlimited (99)."
  },
  "Master Artisan|Artificer": {
   "activities": [],

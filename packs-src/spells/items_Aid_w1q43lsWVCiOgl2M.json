@@ -63,7 +63,7 @@
      },
      {
       "key": "hp.temp",
-      "value": "1d8 + min(@cl, 10)",
+      "value": "1d8 + min(@cl, 8)",
       "when": "",
       "label": ""
      }

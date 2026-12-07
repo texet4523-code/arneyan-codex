@@ -41,7 +41,7 @@ assert.equal(storm.applies?.[0]?.rounds, "encounter", "the fly speed lasts the e
 /* A scroll read outside its tradition: the card names the plain caster level and DC. */
 const gear = fs.readFileSync(new URL("../arneyan/module/gear.mjs", import.meta.url), "utf8");
 const G = await import("../arneyan/module/gear.mjs");
-assert.equal(G.scrollOutsideNote({ system: { level: 3, save: "will" } }, 9, 17), "Read by someone outside its tradition: caster level 5, DC 15.");
-assert.equal(G.scrollOutsideNote({ system: { level: 3, save: "" } }, 9, 17), "Read by someone outside its tradition: caster level 5.");
+assert.equal(G.scrollOutsideNote({ system: { level: 3, save: "will" } }, 5, 17), "Read by someone outside its tradition: DC 15.");   // HB 0.10.150: only the DC differs
+assert.equal(G.scrollOutsideNote({ system: { level: 3, save: "" } }, 5, 17), "");
 assert.equal(G.scrollOutsideNote({ system: { level: 3, save: "will" } }, 5, 15), "", "a scroll of unknown origin reads the same for everyone");
 console.log("books0227 ok");

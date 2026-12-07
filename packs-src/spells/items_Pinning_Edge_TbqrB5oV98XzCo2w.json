@@ -1,0 +1,51 @@
+{
+ "_id": "TbqrB5oV98XzCo2w",
+ "_key": "!items!TbqrB5oV98XzCo2w",
+ "name": "Pinning Edge",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-magic-swirl.svg",
+ "system": {
+  "description": "<p>Touch; force pins one creature where it stands: its speed is 0 until the end of its next turn; <strong>Reflex negates</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Spellblade (class-only spell, from the class entry)</p>",
+  "source": {
+   "book": "phb",
+   "page": 0
+  },
+  "level": 2,
+  "className": "Spellblade",
+  "classes": [
+   "Spellblade"
+  ],
+  "school": "Evocation",
+  "castingTime": "1 action",
+  "range": "Touch",
+  "duration": "",
+  "area": "",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "ref",
+  "saveEffect": "Negates",
+  "damage": "",
+  "damageType": "",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "esvzNtEWBXMJLdHQ",
+ "sort": 11,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

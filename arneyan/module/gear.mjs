@@ -524,10 +524,10 @@ export const scrollCasterLevel = level => Math.max(1, 2 * (Number(level) || 0) -
 /** A scroll's line for a reader outside its tradition, when that reads differently ("" when it doesn't). */
 export function scrollOutsideNote(sp, cl, dc) {
   const lvl = Number(sp?.system?.level) || 0;
-  const plain = Math.max(1, 2 * lvl - 1), plainDc = 12 + lvl;
-  const hasDc = !!sp?.system?.save;
-  if (cl === plain && (!hasDc || dc === plainDc)) return "";
-  return `Read by someone outside its tradition: caster level ${plain}${hasDc ? `, DC ${plainDc}` : ""}.`;
+  const plainDc = 12 + lvl;
+  // The caster level is the same for every reader (HB 0.10.150); only the DC can differ.
+  if (!sp?.system?.save || dc === plainDc) return "";
+  return `Read by someone outside its tradition: DC ${plainDc}.`;
 }
 
 /**

@@ -19,7 +19,6 @@ import { unset, unsetKey } from "./compat.mjs";
 import { regenFor, stoppingType } from "./regen.mjs";
 import { attacksOf } from "./multiattack.mjs";
 
-/** Versatile's two-handed die: the leading dice one size up (d4 to d6, d6 to d8, d8 to d10, d10 to d12; 2d4 to 2d6). */
 /**
  * Growth stops (HB 0.10.146, K402): a spell's power grows with caster level only up to 4 + twice its level (6th for a
  * 1st-level spell, 20th for 8th and 9th). Cantrips grow by their own steps (5th, 11th, 17th). Pure.
@@ -29,6 +28,7 @@ export function growthCap(cl, spellLevel) {
   return lvl >= 1 ? Math.min(c, 4 + 2 * lvl) : c;
 }
 
+/** Versatile's two-handed die: the leading dice one size up (d4 to d6, d6 to d8, d8 to d10, d10 to d12; 2d4 to 2d6). */
 export function versatileStep(formula) {
   return String(formula ?? "").replace(/^(\d*)d(4|6|8|10)\b/i, (m, n, d) => `${n}d${{ 4: 6, 6: 8, 8: 10, 10: 12 }[d]}`);
 }
@@ -1829,14 +1829,14 @@ export class ArneyanItem extends Item {
    * Put this item's self effects on its owner; start concentration if needed. `fresh`: skip an effect of this item's
    * that is still on (a feature used again through another of its options doesn't stack a second copy).
    */
-  async _applySelf(cl, { fresh = false, only = null } = {}) {
+  async _applySelf(cl, { fresh = false, only = null, factor = 1 } = {}) {
     const actor = this.actor;
     if (!actor) return [];
     const created = [];
     for (const e of (this.system.applies ?? []).filter(x => x.target === "self" && (!only || only.has(x.name || this.name)))) {
       const name = e.name || this.name;
       if (fresh && (actor.effects ?? []).some?.(x => x.origin === this.uuid && x.name === name && !x.disabled)) continue;
-      created.push(...await applyEffectTo([actor], await effectDataFor(e, this, { cl, caster: actor })));
+      created.push(...await applyEffectTo([actor], await effectDataFor(e, this, { cl, caster: actor, factor })));
     }
     if (this.system.concentration) await startConcentration(actor, this, created);
     return created;
@@ -1871,9 +1871,7 @@ export class ArneyanItem extends Item {
       if (wrote && !wrote.ok) return null;
       if (wrote) wizardNote = wrote.note;
       else if (W) wizardNote = "Write your slots after a long rest (the Spells tab): until then any slot of the level is spent.";
-      // Spellblade, Warded Self (HB 0.10.145): a spell that targets only you lasts twice as long.
-      if (wizCls && /^spellblade\b/i.test(wizCls.name) && /^self$/i.test(String(sys.range ?? "").trim()) && !sys.template?.type)
-        wizardNote = [wizardNote, "Warded Self: it lasts twice as long."].filter(Boolean).join(" ");
+
       if (caster && sys.level > 0 && !wrote) {
         const slot = caster.slots[sys.level];
         if (slot.total <= 0) return ui.notifications.warn(`${caster.name} has no ${ARNEYAN.spellLevels[sys.level]}-level spell slots.`);
@@ -1909,9 +1907,16 @@ export class ArneyanItem extends Item {
     // Living Bark (Druid 7th): a spell of 3rd level or higher gives Resistance 5 to physical damage (druid.mjs).
     if (actor?.type === "character" && sys.level >= 3) await (await import("./druid.mjs")).livingBark(actor, sys.level).catch(err => console.warn("Arneyan | Living Bark", err));
     const cl = caster?.classLevel ?? actor?.system.spellcasting?.level ?? actor?.system.level ?? 1;
-    const self = await this._applySelf(cl);
+    // Spellblade, Warded Self (HB 0.10.145): a spell that targets only you lasts twice as long. A Self spell with no
+    // area always does; a Touch spell (or Haste, self only for a Spellblade) does when you are its only target.
+    const sbCaster = caster && /^spellblade\b/i.test(caster.name ?? "");
+    const selfOnly = /^self$/i.test(String(sys.range ?? "").trim()) && !sys.template?.type;
+    const touchSelf = /^touch$/i.test(String(sys.range ?? "").trim()) && [...(game.user?.targets ?? [])].every(t => t.actor === actor);
+    const warded = sbCaster && (selfOnly || touchSelf);
+    const wardNote = warded ? `Warded Self: ${selfOnly ? "it lasts" : "on yourself it lasts"} twice as long.` : "";
+    const self = await this._applySelf(cl, { factor: warded ? 2 : 1 });
     const lines = [];
-    if (caster) lines.push(`<p class="arn-card-meta">Cast as ${esc(caster.name)} ${caster.classLevel}${sys.level > 0 && !wizardNote ? ` · ${ARNEYAN.spellLevels[sys.level]}-level slot spent` : ""}${wizardNote ? ` · ${esc(wizardNote)}` : ""}</p>`);
+    if (caster) lines.push(`<p class="arn-card-meta">Cast as ${esc(caster.name)} ${caster.classLevel}${sys.level > 0 && !wizardNote ? ` · ${ARNEYAN.spellLevels[sys.level]}-level slot spent` : ""}${wizardNote ? ` · ${esc(wizardNote)}` : ""}${wardNote ? ` · ${esc(wardNote)}` : ""}</p>`);
     // Arcane Ward (Wizard 5th, books v0.10.25): a levelled spell gives temporary HP of (rule "cast.temp") x its level,
     // keeping the higher amount (it doesn't stack). It lasts until the encounter ends: the card says so.
     const ward = actor?.type === "character" && sys.level > 0 ? Math.floor(Number(actor.system.mods?.sum?.("cast.temp")) || 0) * sys.level : 0;

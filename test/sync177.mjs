@@ -50,7 +50,7 @@ assert.ok(W.isWizard(sb) && W.isWizard({ type: "class", name: "Wizard" }) && !W.
 assert.equal(W.openCount({ items: [] }, sb), 1, "one Open Slot, no Open Slots feature needed");
 assert.equal(W.openCount({ items: [] }, { type: "class", name: "Wizard", system: { levels: 12 } }), 0, "a Wizard without Open Slots");
 for (const [f, re] of [["documents.mjs", /wizard\|spellblade/], ["sheets.mjs", /wizard\|spellblade/]]) assert.match(src(f), re);
-assert.match(src("documents.mjs"), /Warded Self: it lasts twice as long/);
+assert.match(src("documents.mjs"), /Warded Self: \$\{selfOnly/);
 
 /* Named Extra Attacks keep their ids; Blade Style takes War Magic's. */
 const ids = JSON.parse(fs.readFileSync(new URL("../build/data/feature_ids.json", import.meta.url), "utf8")).features;
@@ -87,5 +87,23 @@ const ART = await import("../arneyan/module/art.mjs");
 assert.ok(ART.nameKeys("Sea Dragon, Wyrmling").includes(ART.artKey("Young Sea Dragon")));
 assert.ok(ART.nameKeys("Linnorm, Adult").includes(ART.artKey("Crag Linnorm")));
 assert.ok(ART.nameKeys("Linnorm, Ancient").includes(ART.artKey("Tor Linnorm")));
+
+/* Review fixes: Attuned Edge's old dice gone, First Cut's 9th step, Bladesong; effect power capped; Warded Self doubles. */
+assert.doesNotMatch(r, /attuned = !!feature/);
+assert.match(r, /or it can't see you/);
+assert.match(r, /Bladesong/);
+const E = src("effects.mjs");
+assert.match(E, /const pcl = lvl >= 1 \? Math\.min/);
+assert.match(E, /\* \(Number\(factor\) \|\| 1\)/);
+assert.match(src("documents.mjs"), /_applySelf\(cl, \{ factor: warded \? 2 : 1 \}\)/);
+const appr = JSON.parse(fs.readFileSync(new URL("../build/effects/approved.json", import.meta.url), "utf8"));
+assert.equal(appr["spells/fO0tkrelJMpMCTAh"].applies[0].rules[0].value, "min(11,5+@cl)", "Armour of Agathys: 11 at most");
+assert.equal(appr["spells/w1q43lsWVCiOgl2M"].applies[0].rules[2].value, "1d8 + min(@cl, 8)", "Aid: +8 at most");
+assert.equal(activities["Twinned Strike|Spellblade"].uses.formula, "1:1, 20:99");
+/* Class-only spells: the Spellblade's edges and the Wizard's rituals. */
+const spells = pack("spells");
+for (const n of ["Pinning Edge", "Riven Edge", "Spellsunder", "Thunderous Verdict"]) assert.deepEqual(spells.find(s => s.name === n)?.system.classes, ["Spellblade"], n);
+for (const n of ["Warding Circle", "Prepared Ground", "Siege Sigil", "Ward of the Last Word"]) assert.equal(spells.find(s => s.name === n)?.system.ritual, true, n);
+assert.equal(G.scrollOutsideNote({ system: { level: 3, save: "will" } }, 5, 15), "");
 
 console.log("sync177: ok");

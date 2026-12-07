@@ -51,7 +51,7 @@ assert.equal(sp("Fog Cloud").template.attached, false, "Fog Cloud (Obscuring Mis
 const approved = JSON.parse(fs.readFileSync(new URL("../build/effects/approved.json", import.meta.url), "utf8"));
 const aid = approved["spells/w1q43lsWVCiOgl2M"].applies[0].rules;
 assert.deepEqual(aid.map(r => r.key), ["attack", "save", "hp.temp"]);
-assert.equal(aid[2].value, "1d8 + min(@cl, 10)");
+assert.equal(aid[2].value, "1d8 + min(@cl, 8)");   // +8 at most from HB 0.10.146
 const E = await import("../arneyan/module/effects.mjs");
 
 /* Feats (R-S14). */

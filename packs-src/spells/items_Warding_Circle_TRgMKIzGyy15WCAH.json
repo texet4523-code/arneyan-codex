@@ -1,0 +1,51 @@
+{
+ "_id": "TRgMKIzGyy15WCAH",
+ "_key": "!items!TRgMKIzGyy15WCAH",
+ "name": "Warding Circle",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-magic-swirl.svg",
+ "system": {
+  "description": "<p>Touch; a <strong>10ft</strong>-radius circle chalked on the ground lasts <strong>1 hour per level</strong>.</p><ul><li>Choose one damage type as you cast.</li><li>Creatures inside have Resistance 5 to it and <strong>Advantage</strong> on saves against effects of that type.</li><li>A creature can spend its action to scuff the circle, which ends it.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard (class-only spell, from the class entry)</p>",
+  "source": {
+   "book": "phb",
+   "page": 0
+  },
+  "level": 2,
+  "className": "Wizard",
+  "classes": [
+   "Wizard"
+  ],
+  "school": "Abjuration",
+  "castingTime": "1 action",
+  "range": "Touch",
+  "duration": "",
+  "area": "10ft radius",
+  "components": "V, S, M",
+  "concentration": false,
+  "ritual": true,
+  "prepared": false,
+  "save": "",
+  "saveEffect": "",
+  "damage": "",
+  "damageType": "",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "circle",
+   "size": 10,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": true,
+   "rounds": "600*@cl",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "VgSAYUyp6mHzAWUy",
+ "sort": 12,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

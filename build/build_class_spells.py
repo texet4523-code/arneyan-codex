@@ -74,7 +74,9 @@ def _header(t):
     rest = re.match(r"^\s*(?:[—–-]|:)\s*(.+)$", t[j + 1:])
     if not rest:
         return None
-    return m.group(1).strip(), parts[0], (parts[1] if len(parts) > 1 else ""), (parts[2] if len(parts) > 2 else ""), rest.group(1).strip()
+    # A fourth part, "Ritual" (the Wizard's rituals, HB 0.10.141), rides on the components for build() to read.
+    comps = (parts[2] if len(parts) > 2 else "") + ("; Ritual" if any(p.lower() == "ritual" for p in parts[3:]) else "")
+    return m.group(1).strip(), parts[0], (parts[1] if len(parts) > 1 else ""), comps, rest.group(1).strip()
 
 
 def class_only(name):
@@ -93,6 +95,7 @@ def class_only(name):
         h = _header(t)
         if h:
             nm, lvl, school, comps, text = h
+            nm = nm.rstrip("‡†* ").strip()   # "Siege Sigil‡": the book's costly-component mark, not the name
             out.append((nm, LEVEL_WORD[lvl], text, school, comps))
     return out
 
@@ -130,7 +133,8 @@ def build(icon):
     have = existing()
     # name -> {level, text, classes, folder class, path note}
     spells = {}
-    for cls in ("Witch", "Necromancer"):
+    # The Wizard's rituals (HB 0.10.141) and the Spellblade's edges (HB 0.10.145) too.
+    for cls in ("Witch", "Necromancer", "Wizard", "Spellblade"):
         for name, lvl, text, school, comps in class_only(cls):
             s = spells.setdefault(name, {"level": lvl, "text": text, "classes": [], "home": cls, "notes": [], "school": school, "components": comps})
             s["classes"].append(cls)
@@ -168,13 +172,16 @@ def build(icon):
         desc += f'<p class="arn-note"><strong>Classes:</strong> {esc(", ".join(classes))} (class-only spell, from the class entry)</p>'
         material = re.search(r"\bMaterial:\s*([^.]+)", text)
         comps = s.get("components", "")
+        # "V, S, M; Ritual" (the Wizard's rituals, HB 0.10.141): the tag is the spell's, not a component.
+        ritual = bool(re.search(r";\s*Ritual\s*$", comps))
+        comps = re.sub(r";\s*Ritual\s*$", "", comps)
         item("spells", name, "spell", {
             "description": desc, "source": {"book": "phb", "page": 0},
             "level": s["level"], "className": classes[0] if len(classes) == 1 else "",
             "classes": classes, "school": s.get("school", ""),
             "castingTime": "1 action", "range": rng.group(1) if rng else "",
             "duration": "", "area": "", "components": re.sub(r"\s*\(.*\)\s*$", "", comps.replace("‡", "")).strip() if comps else ("M" if material else ""),
-            "concentration": bool(re.search(r"\bconcentration\b", text, re.I)), "ritual": False, "prepared": False,
+            "concentration": bool(re.search(r"\bconcentration\b", text, re.I)), "ritual": ritual, "prepared": False,
             "save": save, "saveEffect": eff, "damage": dmg, "damageType": dtype,
             "reversible": False, "costly": "‡" in comps or bool(material and re.search(r"\b[gsp]p\b", material.group(1)))
         }, icon("spell", ICON.get(home, "")), folder=folders[home], sort=i, key=f"class-only|{ITEM_IDS.get(name, name)}")   # a renamed spell keeps its id (item_ids.json)
