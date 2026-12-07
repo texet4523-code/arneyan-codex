@@ -54,11 +54,7 @@ for (const a of activities["Spellstrike|Spellblade"].activities.filter(a => /^Ca
   assert.doesNotMatch(a.text, /not a cantrip's own damage/);
 }
 
-/* Blade Ascendant (HB 0.10.155): the bonus dice for both twinned spells. */
-assert.match(activities["Blade Ascendant|Spellblade"].activities[0].text, /bonus dice are added for both spells/);
-assert.match(activities["Twinned Strike|Spellblade"].activities[0].text, /for both spells from 20th/);
-assert.match(src("riders.mjs"), /key: "twin-dice"/);
-assert.match(src("riders.mjs"), /item: ss, joins: \["spellstrike"\] \}\);/, "the second spell's dice go on the same hit");
+/* Blade Ascendant's both-spells dice (HB 0.10.155) went again in HB 0.10.158: see sync179.mjs. */
 assert.match(src("riders.mjs"), /Cantrip Spellstrike, First Cut: \$\{sp\.name\}/);
 
 /* Hexed Blow: a second button without Disadvantage against the Hex-Branded foe, as Righteous Blow. */
@@ -94,7 +90,4 @@ assert.equal(features.find(f => f.name === "Grave Slot")._id, "Oq1H0mb6dRLxSae6"
 assert.equal(features.find(f => f.name === "Kit" && f.system.className === "Necromancer")._id, "DkuZgEFObK3Vpt0f", "the Necromancer's Kit keeps its id");
 assert.match(activities["Master of the Dead|Necromancer"].activities[0].text, /a slot of 3rd level or higher each, whatever spell it holds/);
 assert.match(src("ledgers.mjs"), /pay it before you write your slots/);
-const M = await import("../arneyan/module/migrate.mjs");
-assert.equal(M.CLASS_REWORK, "0.10.178");
-
 console.log("OK sync 0.10.178");

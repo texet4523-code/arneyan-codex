@@ -136,9 +136,6 @@ export function ridersFor(actor, weapon, target, { melee = !weapon?.system?.rang
       }
     }
     for (const a of levelled) out.push({ key: "spellstrike", label: a.name, text: `${a.text}${firstCut ? ` First Cut: if the target is ${unaware}, it makes the spell's save with Disadvantage.` : ""}${bladesong ? " Bladesong (only your bonded weapon in hand, light armour or none): it makes any Reflex save against the spell with Disadvantage." : ""} Declared before you roll; if the attack misses, the spell stays held on your blade (its slot spent) and your next hit with your bonded weapon type delivers it (HB 0.10.143).`, damage: { formula: a.formula, type: a.damageType || "force", noCrit: true }, item: ss, spellstrike: true });
-    // Blade Ascendant (20th, HB v0.10.155): a twinned Levelled Spellstrike adds the bonus dice for both spells: the
-    // second spell's dice on their own button.
-    if (feature(actor, "Blade Ascendant")) for (const a of levelled) out.push({ key: "twin-dice", label: `Blade Ascendant: second spell, ${a.name}`, text: "Twinned Strike with Blade Ascendant: Spellstrike's bonus dice for the second spell too (the slot of that spell).", damage: { formula: a.formula, type: a.damageType || "force", noCrit: true }, item: ss, joins: ["spellstrike"] });
   }
   // Knight: Knight's Favour (10th), an extra weapon damage die once a round (on your own hit or an ally's: the ally's
   // button is on their card, below); Champion's Blow (Champion) and Honour Attack's 15th-level doubling on a hit on

@@ -1,6 +1,13 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.178 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.179 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.179
+
+Synced with the Player's Handbook 0.10.158 and Monsters & Treasure 0.10.108.
+
+- **Blade Ascendant:** Spellstrike's bonus dice are added once, for the higher slot, as before 0.10.178 (the second spell's dice button is gone), and its free Levelled Spellstrike of 4th level or lower is twice a day.
+- **Necromancer:** its Spell Progression line says to pay Soul Tax, then write your slots; nothing about preparing spells.
 
 ## What's new in 0.10.178
 

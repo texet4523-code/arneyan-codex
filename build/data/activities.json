@@ -4683,7 +4683,7 @@
     "name": "Twinned Strike",
     "kind": "note",
     "cost": 1,
-    "text": "Once per encounter (no limit from 20th, Blade Ascendant): one Levelled Spellstrike delivers two different spells from your slots through the same hit. Spend a slot for each; the target saves against each on its own; Spellstrike's bonus dice are added once, for the higher slot (for both spells from 20th, Blade Ascendant). On a miss both stay held and land together with your next hit."
+    "text": "Once per encounter (no limit from 20th, Blade Ascendant): one Levelled Spellstrike delivers two different spells from your slots through the same hit. Spend a slot for each; the target saves against each on its own; Spellstrike's bonus dice are added once, for the higher slot. On a miss both stay held and land together with your next hit."
    }
   ],
   "uses": {
@@ -4960,15 +4960,15 @@
     "name": "Blade Ascendant",
     "kind": "note",
     "cost": 1,
-    "text": "Twinned Strike has no limit: whenever you make a Levelled Spellstrike, you can twin it, spending a slot for each spell, and Spellstrike's bonus dice are added for both spells. Once per day, one Levelled Spellstrike of 4th level or lower costs no slot (this use)."
+    "text": "Twinned Strike has no limit: whenever you make a Levelled Spellstrike, you can twin it, spending a slot for each spell; Spellstrike's bonus dice are added once, for the higher slot. Twice per day, one Levelled Spellstrike of 4th level or lower costs no slot (this use)."
    }
   ],
   "uses": {
-   "max": 1,
+   "max": 2,
    "per": "day"
   },
   "confidence": "high",
-  "why": "HB v0.10.145: the capstone; the use is the free once-a-day Spellstrike."
+  "why": "HB v0.10.158: the capstone; the uses are the two free Levelled Spellstrikes a day."
  },
  "Prototype Surge|Artificer": {
   "activities": [
