@@ -915,7 +915,9 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
         rejectClose: false
       }).catch(() => null);
       // That level and the caster's own class list (F-B21 (11), Cora 6 Dec): the section's class, else the first caster's.
-      const cls = String(target.dataset.class ?? this.document.system.casters?.[0]?.name ?? "").replace(/\s*\(.*$/, "");
+      // Only a real class list (a monster's "Casts as..." section and the loose sections have none).
+      const named = String(target.dataset.class ?? "").replace(/\s*\(.*$/, "");
+      const cls = this.document.type === "npc" ? String(this.document.system.spellcasting?.className ?? "") : (this.document.items.some(i => i.type === "class" && i.name.replace(/\s*\(.*$/, "") === named) ? named : "");
       if (choice === "browse") return ArneyanBrowser.open({ tab: "spells", actor: this.document, filters: { level, ...(cls ? { class: cls } : {}) } });
       if (choice !== "custom") return;
     }
