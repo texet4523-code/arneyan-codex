@@ -383,8 +383,9 @@ function latestSave(actor, spell) {
  */
 export function savesSince(spell, since = 0, messages = game.messages.contents) {
   const seen = new Map();
-  for (const m of [...messages].reverse()) {
-    if ((m.timestamp ?? 0) < since) break;
+  for (const m of [...messages].slice(-120).reverse()) {
+    // The server's time, not the posting computer's clock (players' clocks differ).
+    if (postedAt(m) < since) continue;
     const f = m.flags?.[SYS];
     if (f?.kind !== "save" || !f.actorUuid || seen.has(f.actorUuid)) continue;
     if (!spell || String(f.source ?? "").toLowerCase() !== String(spell).toLowerCase()) continue;
@@ -396,6 +397,9 @@ export function savesSince(spell, since = 0, messages = game.messages.contents) 
   for (const [uuid, ok] of seen) (ok ? saved : failed).push(uuid);
   return { failed, saved };
 }
+
+/** When a message was posted, by the server's clock where it's known. */
+export const postedAt = m => Number(m?._stats?.createdTime ?? m?.timestamp ?? 0) || 0;
 
 /** Who rolled a damage card, and with what. */
 function sourceOf(message) {
@@ -634,7 +638,7 @@ function onRender(message, html) {
     if (!item) return ui.notifications.warn("That spell or ability is no longer on the sheet.");
     // A spell with a save: its effect goes to the creatures that failed it since this card (Alt-click: your targets).
     if (item.system?.save && !ev.altKey) {
-      const { failed, saved } = savesSince(item.name, message.timestamp ?? 0);
+      const { failed, saved } = savesSince(item.name, postedAt(message));
       if (failed.length) {
         const actors = (await Promise.all(failed.map(u => fromUuid(u).catch(() => null)))).filter(a => a && creature(a));
         if (saved.length) ui.notifications.info(`${saved.length} saved against ${item.name}: left out.`);

@@ -226,10 +226,10 @@ async function bestiaryIndex() {
 }
 
 /** Add a companion: pick what it is (from the character's features) and which creature. */
-export async function addCompanion(master, dropped = null) {
+export async function addCompanion(master, dropped = null, { only = "" } = {}) {
   if (!master?.isOwner || master.type !== "character" || master.isToken) return;
   if (!game.users.activeGM) return ui.notifications.warn("Adding a companion needs the GM online.");
-  const presets = presetsFor(master, { all: game.user.isGM });
+  const presets = presetsFor(master, { all: game.user.isGM }).filter(p => !only || p.key === only);
   const index = await bestiaryIndex();
   const byName = new Map(index.map(e => [e.name, e]));
   const presetRows = presets.map((p, i) => `<label class="arn-comp-preset"><input type="radio" name="preset" value="${p.key}" ${i === 0 ? "checked" : ""}> <strong>${esc(p.label)}</strong><br><small class="arn-muted">${esc(p.text)}</small></label>`).join("");

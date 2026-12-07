@@ -716,7 +716,9 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
     const pack = game.packs.get("arneyan.kits");
     const idx = pack ? await pack.getIndex({ fields: ["system.className"] }) : [];
     const cls = String(old.system?.className ?? "");
-    const list = [...idx].filter(e => e.system?.className === cls && e.name !== old.name).sort((a, b) => a.name.localeCompare(b.name));
+    // A Warlock's Pact and patron are both kits of the class: a Pact changes for a Pact, a patron for a patron.
+    const pact = n => /^Pact of the /i.test(String(n ?? ""));
+    const list = [...idx].filter(e => e.system?.className === cls && e.name !== old.name && pact(e.name) === pact(old.name)).sort((a, b) => a.name.localeCompare(b.name));
     if (!list.length) return ui.notifications.info(`No other ${cls || "matching"} kits in the Kits compendium.`);
     const esc = x => foundry.utils.escapeHTML(String(x ?? ""));
     const pick = await foundry.applications.api.DialogV2.wait({ window: { title: `${actor.name}: change kit`, icon: "fa-solid fa-shuffle" }, classes: ["arneyan"], position: { width: 420 },
@@ -728,7 +730,10 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
     if (!doc) return;
     const data = doc.toObject();
     foundry.utils.setProperty(data, "_stats.compendiumSource", doc.uuid);
-    await old.delete();
+    // The old kit's features go first (and are waited for), then the new kit's come.
+    const { removeGrants } = await import("./progression.mjs");
+    await old.delete({ arneyanGrant: true });
+    await removeGrants(actor, old);
     await actor.createEmbeddedDocuments("Item", [data]);
     ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><p><i class="fa-solid fa-shuffle"></i> ${esc(actor.name)} changes kit: ${esc(old.name)} to ${esc(doc.name)}.</p></div>` });
   }

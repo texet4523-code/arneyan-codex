@@ -2545,7 +2545,7 @@ export class ArneyanItem extends Item {
     if (this.name === "Phantasm" && actor?.type === "character" && actor.items.some(i => i.type === "class" && /^illusionist/i.test(i.name))) {
       const C = await import("./companions.mjs");
       const mine = C.companionsOf(actor).find(c => c.flags?.[SYS]?.companion?.preset === "phantasm");
-      if (!mine) return C.addCompanion(actor);
+      if (!mine) return C.addCompanion(actor, null, { only: "phantasm" });
       // Destroyed: re-form it beside you for 1 Glamour (the feature's own button spends it).
       if ((Number(mine.system?.attributes?.hp?.value) || 0) <= 0) {
         const act = this.availableActivities.find(a => /^re-form/i.test(a.name));
