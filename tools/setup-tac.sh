@@ -118,6 +118,6 @@ EOF
 chmod +x "$HOME_DIR/backup.sh"
 
 # Updater every 10 minutes; backup nightly
-( crontab -l 2>/dev/null; echo "*/10 * * * * $HOME_DIR/arneyan-update.sh >> $HOME_DIR/arneyan-update.log 2>&1"; echo "30 4 * * * $HOME_DIR/backup.sh >> $HOME_DIR/backup.log 2>&1" ) | crontab -
+( crontab -l 2>/dev/null || true; echo "*/10 * * * * $HOME_DIR/arneyan-update.sh >> $HOME_DIR/arneyan-update.log 2>&1"; echo "30 4 * * * $HOME_DIR/backup.sh >> $HOME_DIR/backup.log 2>&1" ) | crontab -
 "$HOME_DIR/arneyan-update.sh" || true
 echo "Done. Open https://$DOMAIN to enter the licence key and set the admin password."
