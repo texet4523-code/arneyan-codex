@@ -640,7 +640,13 @@ def build(pack="monsters", entries=None):
     for f in glob.glob(os.path.join(OUT, "classes", "items_*.json")):
         d = json.load(open(f))
         if d["system"].get("slotTable"):
-            CLASS_SLOTS.setdefault(d["name"], d["system"]["slotTable"])
+            table = d["system"]["slotTable"]
+            # HB 0.10.140 (R-S79): the Wizard's table carries one more slot of every level because its slots hold
+            # written spells. A monster that "casts as a wizard" writes no slots, so it keeps the table without that
+            # slot (the cautious reading, F-R32).
+            if d["name"] == "Wizard":
+                table = [[row[0]] + [max(0, n - 1) for n in row[1:]] for row in table]
+            CLASS_SLOTS.setdefault(d["name"], table)
     for g in OBJECT_FORMS:
         icon("form", g)
     load_spells()

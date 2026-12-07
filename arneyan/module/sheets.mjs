@@ -155,6 +155,7 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
     actions: {
       rollAbility: ArneyanActorSheet.#rollAbility,
       changeKit: ArneyanActorSheet.#changeKit,
+      writeSlots: ArneyanActorSheet.#writeSlots,
       rollSave: ArneyanActorSheet.#rollSave,
       rollLuck: ArneyanActorSheet.#rollLuck,
       rollInit: ArneyanActorSheet.#rollInit,
@@ -386,7 +387,10 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
             spells: await rows(list), foldKey: `${c.id}:${n}`, folded: this._folded.has(`${c.id}:${n}`)
           });
         }
-        spellSections.push({ ...c, levels, abilityLabel: c.npc ? "" : ARNEYAN.abilities[c.ability], modLabel: c.npc ? "" : signed(c.mod), dcTip: breakdown(c.dcParts) });
+        // A Wizard's slots and the spells written in them (wizard.mjs, HB 0.10.140).
+        const wcls = !c.npc && /^wizard\b/i.test(c.name) ? actor.items.get(c.id) : null;
+        const written = wcls ? (await import("./wizard.mjs")).writtenRows(actor, wcls) : null;
+        spellSections.push({ ...c, levels, abilityLabel: c.npc ? "" : ARNEYAN.abilities[c.ability], modLabel: c.npc ? "" : signed(c.mod), dcTip: breakdown(c.dcParts), wizard: !!wcls, written });
       }
     }
     const loose = spells.filter(s => !placed.has(s.id));
@@ -738,6 +742,11 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
     ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><p><i class="fa-solid fa-shuffle"></i> ${esc(actor.name)} changes kit: ${esc(old.name)} to ${esc(doc.name)}.</p></div>` });
   }
 
+  static async #writeSlots(event, target) {
+    const cls = this.document.items.get(target.dataset.classId);
+    return (await import("./wizard.mjs")).writeSlots(this.document, cls);
+  }
+
   static async #makeToken() {
     const { openTokenizer } = await import("./tokenizer.mjs");
     await openTokenizer(this.document);
@@ -1026,12 +1035,12 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
     return ArneyanBrowser.open({ tab, actor: this.document, filters });
   }
   /** Left-click a pip: get a slot back (filled circles grow left to right). Right-click (in _onRender): spend one. */
-  static #toggleSlot(event, target) {
+  static async #toggleSlot(event, target) {
     if (!this.isEditable) return;
     return this._changeSlots(target.dataset.classId, Number(target.dataset.level), -1);
   }
 
-  _changeSlots(classId, lvl, delta, { setUsed = null } = {}) {
+  async _changeSlots(classId, lvl, delta, { setUsed = null } = {}) {
     if (classId === "npc") {
       const sc = this.document.system.spellcasting;
       const total = this.document.system.casters?.[0]?.slots[lvl]?.total ?? 0;
@@ -1045,6 +1054,11 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
     const total = caster?.slots[lvl]?.total ?? 0;
     const used = Array.from({ length: 10 }, (_, i) => cls.system.slotsUsed?.[i] ?? 0);
     used[lvl] = Math.clamp(setUsed ?? (Math.min(used[lvl], total) + delta), 0, total);
+    // A Wizard's written slots follow the pips (Arcane Recovery brings a slot back with its spell).
+    if (/^wizard\b/i.test(cls.name) && cls.flags?.arneyan?.written?.levels) {
+      const { matchUsed } = await import("./wizard.mjs");
+      return cls.update({ "system.slotsUsed": used, "flags.arneyan.written": matchUsed(cls.flags.arneyan.written, lvl, used[lvl]) });
+    }
     return cls.update({ "system.slotsUsed": used });
   }
   /** Click an Exhaustion pip: set that level, or click the current top pip to go down one. */

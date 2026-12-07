@@ -1,6 +1,20 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.173 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.174 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.174
+
+The Wizard rework (Handbook 0.10.140 to 0.10.142).
+
+- **Slots hold spells:** after a long rest the Wizard gets a card (and the Spells tab a button) to **Write your slots**: one spell from the spellbook into each slot. A slot casts only its spell; the same spell can fill several slots, and a lower-level spell can sit in a higher slot. The Spells tab lists each slot and its spell, struck through once spent.
+- **Open Slots** (was Flexible Preparation): leave one slot open (two from 10th) and fill it with any book spell of that level or lower as you cast.
+- **School Focus:** an extra slot of any level you can cast, holding a spell of your school (a second from 10th).
+- **Rituals:** a Ritual written in a slot (or, from 6th, any Ritual in your book) casts as a ritual without spending the slot; Ritual Study picks one (two from 13th) that takes 1 minute.
+- **Rote Learning** casts its spell from any slot of its level or higher; **Spell Mastery** needs no slot. Arcane Recovery's slots come back holding their spells (tick the slot pips back).
+- **New features:** Your Master's Book, Decipher, Ritual Scholar, Held Rite. **Gone:** Potent Cantrips (a damaging cantrip still deals half on a save, now part of Spell Use), Cantrip Expertise and Ritual Adept. Existing Wizards change with the world update.
+- The Wizard's Spells Per Day table has one more slot of every level. A monster that casts as a wizard keeps the table without that slot.
+- A Wizard who hasn't written yet casts as before (any slot of the level), with a reminder on the card.
+- Also: Call the Rabble's wording, and ritual tags on 13 more spells (Tenser's Floating Disc no longer one).
 
 ## What's new in 0.10.173
 

@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-wizard-face.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Choose one spell of 3rd level or lower in your spellbook; it can deal damage. It is always prepared and doesn't count against your total, and you can cast it without expending a spell slot, as often as you like. It carries your name.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Choose one spell of 3rd level or lower in your spellbook; it can deal damage. You can cast it without a slot, as often as you like. It carries your name.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -28,7 +28,7 @@
  },
  "effects": [],
  "folder": "ZIH0gIdHjvUp1Jp5",
- "sort": 16,
+ "sort": 17,
  "ownership": {
   "default": 0
  },

@@ -788,7 +788,7 @@ export function spellFieldsFill(item, src) {
   return upd;
 }
 
-export const CLASS_REWORK = "0.10.170";   // 0.10.170, HB v0.10.138: the Chain's Call the Rabble, Pact Summons the Chain's alone, Drake's Fury's 9th-level line. Before: 0.10.167: a Warlock's Eldritch Invocations at 1st (its Pact's two invocations, F-R29). Before: 0.10.160, HB v0.10.124: Drake's Followers splits Drake's Instincts from Drake's Fury. Before: 0.10.148, HB v0.10.110: Illusionist and Wizard slot tables (15th to 18th), the Illusionist's always-prepared spells, the Glamourwright's Charisma. Before: 0.10.147, HB v0.10.108: the Chain's Unbroken Chain (9th) and Two servants (15th) swap places. Before: 0.10.146, Deadly Shot at 5th; 0.10.143, the Swashbuckler and Archer rebuilt, the Chain's Arrival kit entries
+export const CLASS_REWORK = "0.10.174";   // 0.10.174, HB v0.10.140 to v0.10.142: the Wizard rework (R-S79). Before: 0.10.170, HB v0.10.138: the Chain's Call the Rabble, Pact Summons the Chain's alone, Drake's Fury's 9th-level line. Before: 0.10.167: a Warlock's Eldritch Invocations at 1st (its Pact's two invocations, F-R29). Before: 0.10.160, HB v0.10.124: Drake's Followers splits Drake's Instincts from Drake's Fury. Before: 0.10.148, HB v0.10.110: Illusionist and Wizard slot tables (15th to 18th), the Illusionist's always-prepared spells, the Glamourwright's Charisma. Before: 0.10.147, HB v0.10.108: the Chain's Unbroken Chain (9th) and Two servants (15th) swap places. Before: 0.10.146, Deadly Shot at 5th; 0.10.143, the Swashbuckler and Archer rebuilt, the Chain's Arrival kit entries
 /** 0.10.167: an ancestry's weapon of choice (Half-Elf, Human) gets its pick on the sheet. */
 export const TRAIT_WEAPONS = "0.10.167";
 /** 0.10.169: a Warlock's Path and Pact spells, always known, are on the sheet (Kieran, 6 Dec). */
@@ -1327,7 +1327,9 @@ for (const [pack, id, from, to] of [
   ["class-features", "EZ6s3ZMJSTaAoxcI", ["Banish"], "Turn the Outsider"],
   ["class-features", "Sqxt8w1xDKWpnqaM", ["Surprise"], "Perfect Ambush"],
   ["class-features", "ILGtErOpERx5YO3t", ["Shadow Step"], "Killer's Step"],
-  ["spells", "sh0dTaLqWSwdpbzT", ["Hex of Stumbling"], "Stumbling Curse"]
+  ["spells", "sh0dTaLqWSwdpbzT", ["Hex of Stumbling"], "Stumbling Curse"],
+  // HB 0.10.140 (R-S79): the Wizard's Flexible Preparation is Open Slots.
+  ["class-features", "2mTkMP6h7bPlSVBh", ["Flexible Preparation"], "Open Slots"]
 
 ]) RENAMED_FEATURES[`Compendium.${SYS}.${pack}.Item.${id}`] = [from, to];
 // Books v0.10.49 (K57): the Mountaineering skill is Climb.
@@ -1378,6 +1380,8 @@ export const DROPPED_FEATURES = new Set(["Compendium.arneyan.class-features.Item
     // HB v0.10.72 (K146): the Rogue's 3rd-level Hide-and-Move-Silently line (now 1st) and Slippery; the Knight's Battle
     // Lord improves (Battle Lord's troop rules moved to Keeps & Kingdoms).
     "zwfxpS7JHuXSOVmN", "e8xjs8uHxKKAnpui", "VFZfr75GIfknqbqK",
+    // HB 0.10.140 (R-S79): the Wizard's Potent Cantrips (now on Spell Use), Cantrip Expertise and Ritual Adept.
+    "cVJOC5PNKdh7FG7X", "wSp3drjfzXCu5kzX", "7PaiaSQGpKZ6ZX5V",
     // HB v0.10.76 to v0.10.78 (B-F70, B-F71): the Ranger's Light Step; the Wizard's Arcane Ward improves and Second
     // School; the Illusionist's See Invisible, Arcane Analysis and Displacement; the Sorcerer's Wild Surge improves,
     // Blood Burn and Overchannel improves; the Cleric's one Turn Undead entry (Turn Undead improves, Turning Radiance),

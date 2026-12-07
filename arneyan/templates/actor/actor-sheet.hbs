@@ -274,7 +274,10 @@
             {{#if dc}}<span class="arn-chip gold" data-tooltip="{{dcTip}}">DC {{dc}}</span>{{/if}}
             {{#unless loose}}<span class="arn-muted">{{#if npc}}caster level {{classLevel}}{{else}}{{abilityLabel}} {{modLabel}} · caster level {{classLevel}}{{/if}}</span>{{/unless}}
             {{#if npcDay}}{{#if @root.editable}}<a class="arn-btn small ghost" data-action="npcNewDay" data-tooltip="Spell slots and innate uses back"><i class="fa-solid fa-sun"></i> New day</a>{{/if}}{{/if}}
+            {{#if wizard}}{{#if @root.editable}}<a class="arn-btn small {{#if written.due}}{{else}}ghost{{/if}}" data-action="writeSlots" data-class-id="{{id}}" data-tooltip="After a long rest: write one spell from your spellbook into each slot"><i class="fa-solid fa-feather"></i> Write your slots</a>{{/if}}{{/if}}
           </header>
+          {{#if wizard}}{{#if written}}<div class="arn-written">{{#each written.rows}}<div class="arn-written-row"><span class="arn-written-level">{{label}}</span>{{#each slots}}<span class="arn-chip {{#if used}}used{{/if}} {{#if open}}open{{/if}}" data-tooltip="{{#if used}}Spent{{else}}{{#if open}}Open: filled as you cast{{else}}Written: cast it from the list below{{/if}}{{/if}}">{{name}}</span>{{/each}}</div>{{/each}}</div>
+          {{else}}<p class="arn-hint">No spells written yet: use Write your slots (after a long rest). Until then any slot of a spell's level is spent.</p>{{/if}}{{/if}}
           {{#each levels}}
           <div class="arn-spell-level {{#if folded}}folded{{/if}}" data-fold-key="{{foldKey}}">
             <div class="arn-spell-level-head">

@@ -1,0 +1,33 @@
+{
+ "_id": "lVvX6o4C511L4e83",
+ "_key": "!items!lVvX6o4C511L4e83",
+ "name": "Ritual Scholar",
+ "type": "ability",
+ "img": "systems/arneyan/assets/icons/kit-wizard-face.svg",
+ "system": {
+  "description": "<ul><li><strong>Effect:</strong> You can cast any Ritual spell in your spellbook as a ritual without writing it into a slot. It still takes the extra <strong>10 minutes</strong>.</li><li><strong>Ritual Study:</strong> when you write your slots, choose one Ritual spell in your spellbook. Until you next write them, you can cast it as a ritual in <strong>1 minute</strong> instead of 10.</li><li>13th level: two such rituals.</li></ul>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/classes/wizard"
+  },
+  "kind": "class",
+  "uses": {
+   "value": 0,
+   "max": 0,
+   "per": ""
+  },
+  "save": "",
+  "dc": null,
+  "damage": "",
+  "level": 6,
+  "className": "Wizard"
+ },
+ "effects": [],
+ "folder": "ZIH0gIdHjvUp1Jp5",
+ "sort": 8,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

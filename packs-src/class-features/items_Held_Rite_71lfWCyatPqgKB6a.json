@@ -1,0 +1,33 @@
+{
+ "_id": "71lfWCyatPqgKB6a",
+ "_key": "!items!71lfWCyatPqgKB6a",
+ "name": "Held Rite",
+ "type": "ability",
+ "img": "systems/arneyan/assets/icons/kit-wizard-face.svg",
+ "system": {
+  "description": "<ul><li><strong>Effect:</strong> When you finish casting a ritual, you can hold its last words instead of releasing it. Within <strong>1 hour</strong> you can release it as your action, and it takes effect then.</li><li>You can hold one ritual at a time. It slips away unreleased if you take 10 or more damage from one source, fall unconscious or the hour passes.</li><li>20th level: you can hold two.</li></ul>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/classes/wizard"
+  },
+  "kind": "class",
+  "uses": {
+   "value": 0,
+   "max": 0,
+   "per": ""
+  },
+  "save": "",
+  "dc": null,
+  "damage": "",
+  "level": 17,
+  "className": "Wizard"
+ },
+ "effects": [],
+ "folder": "ZIH0gIdHjvUp1Jp5",
+ "sort": 16,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

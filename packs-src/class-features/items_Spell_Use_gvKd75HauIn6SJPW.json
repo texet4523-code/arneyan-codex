@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-wizard-face.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> You cast arcane spells as the Spells Per Day table shows, plus bonus slots from high Intelligence. You keep a spellbook: see Spellbooks in Spellcasting in Arneyan for your starting spells, the two you add each level and the cost of copying more.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> You cast arcane spells as the Spells Per Day table shows, plus bonus slots from high Intelligence. You keep a spellbook: see Spellbooks in Spellcasting in Arneyan for your starting spells and the cost of copying more.</li><li><strong>Slots hold spells:</strong> you keep no prepared list.</li><li>After each long rest, with your spellbook in hand, write one spell from it into each of your slots.</li><li>A slot casts only the spell written in it.</li><li>You can write the same spell into several slots, and a lower-level spell into a higher-level slot; its potency still scales with your caster level, as every spell's does.</li><li><strong>Rituals:</strong> a Ritual spell written in a slot can be cast as a ritual without spending that slot.</li><li><strong>Cantrips:</strong> a creature that saves against your damaging cantrip still takes half damage.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -21,7 +21,17 @@
   "dc": null,
   "damage": "",
   "level": 1,
-  "className": "Wizard"
+  "className": "Wizard",
+  "rules": [
+   {
+    "key": "note.spell",
+    "value": "Wizard cantrips: a creature that saves against your damaging cantrip still takes half damage.",
+    "when": "",
+    "label": ""
+   }
+  ],
+  "toggle": false,
+  "active": false
  },
  "effects": [],
  "folder": "ZIH0gIdHjvUp1Jp5",

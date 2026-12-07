@@ -2655,20 +2655,6 @@
   "manual": "Start-of-turn necrotic damage, the repeat saves, and no Disadvantage on saves against the Hex itself. From 24th (Scapegoat) a creature's first save against your Hex has Disadvantage.",
   "confidence": "medium"
  },
- "class-features/wSp3drjfzXCu5kzX": {
-  "name": "Cantrip Expertise",
-  "from": "Wizard",
-  "container": "passive",
-  "rules": [
-   {
-    "key": "cantrip.damage",
-    "value": "+max(0,@abilities.int.mod)"
-   }
-  ],
-  "summary": "Adds Int modifier to cantrip damage.",
-  "manual": "Does not stack with Cantrip Mastery.",
-  "confidence": "high"
- },
  "class-features/246pyapHNS7L8JaA": {
   "name": "Intelligence Bonus",
   "from": "Wizard",
@@ -10331,20 +10317,6 @@
   "manual": "Roll that save with Disadvantage.",
   "confidence": "high"
  },
- "class-features/cVJOC5PNKdh7FG7X": {
-  "name": "Potent Cantrips",
-  "from": "Wizard",
-  "container": "passive",
-  "rules": [
-   {
-    "key": "note.spell",
-    "value": "Potent Cantrips: a creature that saves against your damaging cantrip still takes half damage."
-   }
-  ],
-  "summary": "Reminder on spell cards: a damaging cantrip still deals half damage on a successful save.",
-  "manual": "Apply half the damage on a save.",
-  "confidence": "high"
- },
  "class-features/PJ5MK5QelQ5bm4Se": {
   "name": "Ambush Predator",
   "from": "Assassin",
@@ -13234,5 +13206,19 @@
   "manual": "Delivering a spell through a hit is done by hand.",
   "confidence": "high",
   "weaponChoice": "1"
+ },
+ "class-features/gvKd75HauIn6SJPW": {
+  "name": "Spell Use",
+  "from": "Wizard",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "note.spell",
+    "value": "Wizard cantrips: a creature that saves against your damaging cantrip still takes half damage."
+   }
+  ],
+  "summary": "HB 0.10.140 (R-S79): the cantrip half-damage reminder moved here from Potent Cantrips.",
+  "manual": "Apply half the damage on a save.",
+  "confidence": "high"
  }
 }

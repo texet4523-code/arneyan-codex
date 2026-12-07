@@ -25,7 +25,7 @@
   "area": "10ft radius",
   "components": "V, S, M",
   "concentration": false,
-  "ritual": false,
+  "ritual": true,
   "prepared": false,
   "save": "ref",
   "saveEffect": "Half",

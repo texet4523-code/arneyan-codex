@@ -1,0 +1,33 @@
+{
+ "_id": "2mTkMP6h7bPlSVBh",
+ "_key": "!items!2mTkMP6h7bPlSVBh",
+ "name": "Open Slots",
+ "type": "ability",
+ "img": "systems/arneyan/assets/icons/kit-wizard-face.svg",
+ "system": {
+  "description": "<ul><li><strong>Effect:</strong> When you write spells into your slots, you can leave one slot empty (two from 10th level).</li><li>When you cast a spell, you can fill an empty slot with any spell in your spellbook of that slot's level or lower, as part of the casting.</li><li>The book must be on you, not in your hand.</li><li>The slot then holds that spell until you next write your slots.</li></ul>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/classes/wizard"
+  },
+  "kind": "class",
+  "uses": {
+   "value": 0,
+   "max": 0,
+   "per": ""
+  },
+  "save": "",
+  "dc": null,
+  "damage": "",
+  "level": 1,
+  "className": "Wizard"
+ },
+ "effects": [],
+ "folder": "ZIH0gIdHjvUp1Jp5",
+ "sort": 2,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

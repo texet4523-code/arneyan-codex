@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-wizard-face.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Once per day, after <strong>10 minutes</strong> of study, regain expended spell slots with a combined level up to half your Wizard level (round up). None can be above 5th level.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Once per day, after <strong>10 minutes</strong> of study, regain expended spell slots with a combined level up to half your Wizard level (round up). None can be above 5th level. Each comes back holding the spell it held.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -54,7 +54,7 @@
  },
  "effects": [],
  "folder": "ZIH0gIdHjvUp1Jp5",
- "sort": 3,
+ "sort": 4,
  "ownership": {
   "default": 0
  },

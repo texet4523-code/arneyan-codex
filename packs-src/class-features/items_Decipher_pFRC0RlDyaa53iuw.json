@@ -1,0 +1,33 @@
+{
+ "_id": "pFRC0RlDyaa53iuw",
+ "_key": "!items!pFRC0RlDyaa53iuw",
+ "name": "Decipher",
+ "type": "ability",
+ "img": "systems/arneyan/assets/icons/kit-wizard-face.svg",
+ "system": {
+  "description": "<ul><li><strong>Effect:</strong> After <strong>10 minutes</strong> with any arcane writing (a spellbook, a scroll, a warded inscription, a glyph), you can read it as if by Read Magic, and you learn which spells or effects it holds without triggering them.</li><li>You can copy an arcane spell you find into your spellbook even if it isn't on the Wizard list, if it is on another arcane class's list and isn't class-only or a Path spell. It counts as a Wizard spell for you. Copying costs the usual time and gold.</li><li>9th level: <strong>once per day</strong>, when a creature within <strong>60ft</strong> casts an arcane spell you can see, make an Intelligence check (Hard). On a success you learn it, and can later copy it into your spellbook from memory, as if from a scroll.</li></ul>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/classes/wizard"
+  },
+  "kind": "class",
+  "uses": {
+   "value": 1,
+   "max": 1,
+   "per": "day"
+  },
+  "save": "",
+  "dc": null,
+  "damage": "",
+  "level": 3,
+  "className": "Wizard"
+ },
+ "effects": [],
+ "folder": "ZIH0gIdHjvUp1Jp5",
+ "sort": 5,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

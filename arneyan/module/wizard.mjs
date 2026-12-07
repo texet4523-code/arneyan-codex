@@ -1,0 +1,251 @@
+/**
+ * The Wizard's slots hold spells (HB 0.10.140 to 0.10.142, R-S79, K394). After each long rest the player writes one
+ * spell from the spellbook into each slot; a slot casts only its spell. The same spell can fill several slots, and a
+ * lower-level spell can sit in a higher slot.
+ * - Open Slots: one slot left empty (two from 10th) is filled with any book spell of its level or lower as it is cast.
+ * - School Focus: one extra slot (a second from 10th, Second School) of any level, holding a spell of that school.
+ * - Arcane Recovery brings slots back holding their spells (the slot pips: restoring one frees its last-used slot).
+ * - A Ritual spell written in a slot (or any Ritual in the book, Ritual Scholar from 6th) casts as a ritual without
+ *   spending a slot.
+ * - Rote Learning (Apprentice kit): its 1st-level spell casts from any slot of 1st level or higher.
+ * - Spell Mastery (20th): its spell needs no slot.
+ *
+ * Kept on the Wizard class item: flags.arneyan.written = { levels: { "1": [{ spell, used, open, at }] }, school: [{
+ * level, spell, used, school }], rote, mastery }. A Wizard with nothing written casts as before (with a reminder), so
+ * an older character keeps working until its player writes.
+ */
+const SYS = "arneyan";
+const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
+const ORD = ["Cantrip", "1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th"];
+
+export const isWizard = cls => cls?.type === "class" && /^wizard\b/i.test(String(cls.name ?? ""));
+const feature = (actor, name) => [...(actor?.items ?? [])].find(i => ["ability", "feat"].includes(i.type) && i.name === name) ?? null;
+const levelOf = cls => Number(cls?.system?.levels) || 0;
+
+/** How many slots may be left open (Open Slots: 1, 2 from 10th). Pure. */
+export function openCount(actor, cls) {
+  return feature(actor, "Open Slots") ? (levelOf(cls) >= 10 ? 2 : 1) : 0;
+}
+
+/** The School Focus schools picked (one, two from 10th). Pure. */
+export function focusSchools(actor) {
+  const f = feature(actor, "School Focus");
+  const v = f?.system?.optionChoice?.value;
+  return (Array.isArray(v) ? v : v ? [v] : []).map(String).filter(Boolean);
+}
+
+/** What was written, or null. */
+export const writtenOf = cls => cls?.flags?.[SYS]?.written ?? null;
+
+/**
+ * The slots to write: { level: count } from the caster's totals (the table, Intelligence bonus slots and extras).
+ * Pure: `caster` as actor.system.casters gives it.
+ */
+export function slotCounts(caster) {
+  const out = {};
+  for (let l = 1; l <= 9; l++) { const n = Number(caster?.slots?.[l]?.total) || 0; if (n > 0) out[l] = n; }
+  return out;
+}
+
+/** The book spells that fit a slot of this level (its level or lower, 1st or higher), by level then name. Pure. */
+export function bookFor(spells, level, school = "") {
+  return spells.filter(s => (Number(s.system?.level) || 0) >= 1 && (Number(s.system?.level) || 0) <= level && (!school || String(s.system?.school ?? "").toLowerCase() === school.toLowerCase()))
+    .sort((a, b) => (b.system.level - a.system.level) || a.name.localeCompare(b.name));
+}
+
+/** The Wizard's spells (its own and those with no class), the spellbook as the sheet holds it. */
+function bookOf(actor) {
+  return [...actor.items].filter(i => i.type === "spell" && (!i.system?.className || /^wizard$/i.test(i.system.className)));
+}
+
+/**
+ * Pick the slot a cast spends (pure): the lowest unused slot at the spell's level or higher holding it; else Rote
+ * Learning's any slot of 1st or higher; else the lowest open (empty) slot at its level or higher, filled as it is cast.
+ * Returns { kind: "level"|"school", level, index, fill } or null.
+ */
+export function pickSlot(written, spellId, spellLevel, { rote = "" } = {}) {
+  if (!written) return null;
+  const lv = Object.keys(written.levels ?? {}).map(Number).filter(l => l >= spellLevel).sort((a, b) => a - b);
+  for (const l of lv) {
+    const i = written.levels[l].findIndex(e => !e.used && e.spell === spellId);
+    if (i >= 0) return { kind: "level", level: l, index: i, fill: false };
+  }
+  const si = (written.school ?? []).findIndex(e => !e.used && e.spell === spellId && e.level >= spellLevel);
+  if (si >= 0) return { kind: "school", level: written.school[si].level, index: si, fill: false };
+  if (rote && rote === spellId) {
+    for (const l of lv) {
+      const i = written.levels[l].findIndex(e => !e.used);
+      if (i >= 0) return { kind: "level", level: l, index: i, fill: false, rote: true };
+    }
+  }
+  for (const l of lv) {
+    const i = written.levels[l].findIndex(e => !e.used && e.open && !e.spell);
+    if (i >= 0) return { kind: "level", level: l, index: i, fill: true };
+  }
+  return null;
+}
+
+/** Every slot unused again (a long rest); what was written stays as the starting choice. Pure. */
+export function freshDay(written) {
+  if (!written) return null;
+  const levels = Object.fromEntries(Object.entries(written.levels ?? {}).map(([l, list]) => [l, list.map(e => ({ ...e, used: false, at: 0, spell: e.open ? "" : e.spell }))]));
+  return { ...written, levels, school: (written.school ?? []).map(e => ({ ...e, used: false, at: 0 })), due: true };
+}
+
+/**
+ * The slot pips changed (Arcane Recovery, or a slot ticked by hand): match the written slots to `usedCount` at that
+ * level, freeing the most recently spent first or spending unused ones in order. Pure: a new written record.
+ */
+export function matchUsed(written, level, usedCount) {
+  if (!written?.levels?.[level]) return written;
+  const list = written.levels[level].map(e => ({ ...e }));
+  let used = list.filter(e => e.used).length;
+  while (used > usedCount) {
+    const last = list.filter(e => e.used).sort((a, b) => (b.at ?? 0) - (a.at ?? 0))[0];
+    last.used = false; last.at = 0; used--;
+  }
+  for (const e of list) { if (used >= usedCount) break; if (!e.used) { e.used = true; e.at = Date.now(); used++; } }
+  return { ...written, levels: { ...written.levels, [level]: list } };
+}
+
+/** The dialog: write a spell into each slot. Saves on the class item. */
+export async function writeSlots(actor, cls) {
+  if (!actor?.isOwner || !isWizard(cls)) return null;
+  const caster = actor.system.casters?.find(c => c.id === cls.id);
+  const counts = slotCounts(caster);
+  const book = bookOf(actor);
+  if (!Object.keys(counts).length) return ui.notifications.info(`${actor.name} has no spell slots yet.`);
+  const before = writtenOf(cls);
+  const open = openCount(actor, cls);
+  const schools = focusSchools(actor);
+  const prev = (l, i) => before?.levels?.[l]?.[i] ?? null;
+  const opt = (list, sel) => `<option value="">${open ? "Open (Open Slots)" : "(nothing)"}</option>` + list.map(s => `<option value="${s.id}"${s.id === sel ? " selected" : ""}>${esc(s.name)}${s.system.level ? ` (${ORD[s.system.level]})` : ""}${s.system.ritual ? " · Ritual" : ""}</option>`).join("");
+  const rows = Object.entries(counts).map(([l, n]) => {
+    const list = bookFor(book, Number(l));
+    const sels = Array.from({ length: n }, (_, i) => {
+      const p = prev(l, i);
+      return `<select name="slot-${l}-${i}">${opt(list, p && !p.open ? p.spell : "")}</select>`;
+    }).join("");
+    return `<div class="arn-write-row"><strong>${ORD[l]}</strong> <span class="arn-write-sels">${sels}</span></div>`;
+  }).join("");
+  const maxLevel = Math.max(...Object.keys(counts).map(Number));
+  const schoolRows = schools.map((sc, k) => {
+    const p = before?.school?.[k];
+    const lvls = Object.keys(counts).map(l => `<option value="${l}"${Number(p?.level) === Number(l) ? " selected" : ""}>${ORD[l]}</option>`).join("");
+    const list = bookFor(book, maxLevel, sc);
+    return `<div class="arn-write-row"><strong>${esc(sc)}</strong> slot <select name="school-level-${k}">${lvls}</select>
+      <select name="school-spell-${k}"><option value="">(nothing)</option>${list.map(s => `<option value="${s.id}"${s.id === p?.spell ? " selected" : ""}>${esc(s.name)} (${ORD[s.system.level]})</option>`).join("")}</select></div>`;
+  }).join("");
+  const rote = feature(actor, "Rote Learning"), mastery = levelOf(cls) >= 20 ? feature(actor, "Spell Mastery") : null;
+  const pickRow = (name, label, list, sel) => `<div class="arn-write-row"><strong>${esc(label)}</strong> <select name="${name}"><option value="">(choose)</option>${list.map(s => `<option value="${s.id}"${s.id === sel ? " selected" : ""}>${esc(s.name)}</option>`).join("")}</select></div>`;
+  const extras = [
+    rote ? pickRow("rote", "Rote Learning (a 1st-level spell, cast from any slot of 1st or higher)", book.filter(s => s.system.level === 1), before?.rote ?? "") : "",
+    mastery ? pickRow("mastery", "Spell Mastery (3rd level or lower, no slot)", book.filter(s => s.system.level >= 1 && s.system.level <= 3), before?.mastery ?? "") : "",
+    // Ritual Scholar's Ritual Study: one Ritual (two from 13th) cast as a ritual in 1 minute until you next write.
+    ...(feature(actor, "Ritual Scholar") ? Array.from({ length: levelOf(cls) >= 13 ? 2 : 1 }, (_, k) => pickRow(`quick-${k}`, "Ritual Study (cast as a ritual in 1 minute)", book.filter(s => s.system.ritual), (before?.ritualQuick ?? [])[k] ?? "")) : [])
+  ].join("");
+  const content = `<div class="arn-write">
+    <p>After a long rest, with your spellbook in hand, write one spell into each slot. A slot casts only its spell; the same spell can fill several slots, and a lower-level spell can sit in a higher slot.${open ? ` Leave ${open === 1 ? "one slot" : "up to two slots"} open (Open Slots) to fill as you cast.` : ""}</p>
+    ${rows}${schoolRows ? `<p class="arn-muted">School Focus: an extra slot of any level you can cast, holding a spell of your school.</p>${schoolRows}` : ""}${extras}</div>`;
+  const res = await foundry.applications.api.DialogV2.wait({
+    window: { title: `${actor.name}: write your slots`, icon: "fa-solid fa-book-open" }, classes: ["arneyan", "arn-write-app"], position: { width: 560 }, content,
+    buttons: [{ action: "ok", label: "Write", icon: "fa-solid fa-feather", default: true, callback: (ev, btn) => Object.fromEntries([...btn.form.elements].filter(e => e.name).map(e => [e.name, e.value])) },
+      { action: "cancel", label: "Cancel" }],
+    rejectClose: false
+  }).catch(() => null);
+  if (!res || typeof res !== "object") return null;
+  const levels = {};
+  let empty = 0;
+  for (const [l, n] of Object.entries(counts)) {
+    levels[l] = Array.from({ length: n }, (_, i) => {
+      const spell = res[`slot-${l}-${i}`] || "";
+      if (!spell) empty++;
+      return { spell, used: false, open: !spell, at: 0 };
+    });
+  }
+  if (empty > open) {
+    ui.notifications.warn(open ? `Only ${open} slot${open === 1 ? "" : "s"} can be left open (Open Slots): fill the others.` : "Write a spell into every slot.");
+    return writeSlots(actor, cls);
+  }
+  const school = schools.map((sc, k) => ({ school: sc, level: Number(res[`school-level-${k}`]) || 1, spell: res[`school-spell-${k}`] || "", used: false, at: 0 }));
+  for (const s of school) {
+    const sp = actor.items.get(s.spell);
+    if (sp && sp.system.level > s.level) { ui.notifications.warn(`${sp.name} is ${ORD[sp.system.level]} level: it can't sit in a ${ORD[s.level]}-level slot.`); return writeSlots(actor, cls); }
+  }
+  const ritualQuick = [res["quick-0"], res["quick-1"]].filter(Boolean);
+  const written = { levels, school, rote: res.rote ?? before?.rote ?? "", mastery: res.mastery ?? before?.mastery ?? "", ritualQuick, due: false };
+  await cls.update({ [`flags.${SYS}.written`]: written, "system.slotsUsed": Array(10).fill(0) });
+  const names = id => actor.items.get(id)?.name ?? "open";
+  ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-book-open"></i> <span>${esc(actor.name)} writes the day's spells</span></header>
+    <ul>${Object.entries(levels).map(([l, list]) => `<li><strong>${ORD[l]}:</strong> ${list.map(e => esc(names(e.spell))).join(", ")}</li>`).join("")}${school.filter(s => s.spell).map(s => `<li><strong>${esc(s.school)} (${ORD[s.level]}):</strong> ${esc(names(s.spell))}</li>`).join("")}</ul></div>` });
+  return written;
+}
+
+/**
+ * A Wizard casts a levelled spell: spend the slot it is written in. Returns { ok, note, slotLevel } where ok false
+ * means don't cast; null when the Wizard has written nothing (the old way: any slot of the spell's level).
+ */
+export async function castWritten(actor, cls, spell) {
+  const written = writtenOf(cls);
+  if (!written?.levels) return null;
+  const lvl = Number(spell.system?.level) || 0;
+  // Spell Mastery: no slot.
+  if (written.mastery && written.mastery === spell.id && levelOf(cls) >= 20) return { ok: true, note: "Spell Mastery: no slot spent." };
+  // A Ritual: written in a slot, or any Ritual in the book with Ritual Scholar, casts as a ritual without the slot.
+  const writtenAnywhere = Object.values(written.levels).some(list => list.some(e => e.spell === spell.id)) || (written.school ?? []).some(e => e.spell === spell.id);
+  if (spell.system?.ritual && (writtenAnywhere || feature(actor, "Ritual Scholar"))) {
+    const asRitual = await foundry.applications.api.DialogV2.confirm({ window: { title: `${spell.name}: as a ritual?` }, classes: ["arneyan"],
+      content: `<p>Cast ${esc(spell.name)} as a ritual: it takes ${(written.ritualQuick ?? []).includes(spell.id) ? "1 more minute (Ritual Study)" : "10 more minutes"} and spends no slot. No: cast it from its slot now.</p>`, rejectClose: false }).catch(() => false);
+    if (asRitual) return { ok: true, note: "Cast as a ritual: no slot spent." };
+  }
+  const p = pickSlot(written, spell.id, lvl, { rote: written.rote });
+  if (!p) {
+    ui.notifications.warn(`${spell.name} isn't written in an unused slot of ${ORD[lvl]} level or higher${openCount(actor, cls) ? ", and no open slot is left" : ""}. Write your slots after a long rest (Spells tab).`);
+    return { ok: false };
+  }
+  const now = Date.now();
+  const upd = foundry.utils.deepClone(written);
+  if (p.kind === "school") Object.assign(upd.school[p.index], { used: true, at: now });
+  else Object.assign(upd.levels[p.level][p.index], { used: true, at: now, ...(p.fill ? { spell: spell.id } : {}) });
+  const changes = { [`flags.${SYS}.written`]: upd };
+  if (p.kind === "level") {
+    const used = Array.from({ length: 10 }, (_, i) => cls.system.slotsUsed?.[i] ?? 0);
+    used[p.level] += 1;
+    changes["system.slotsUsed"] = used;
+  }
+  await cls.update(changes);
+  const where = p.kind === "school" ? `your ${upd.school[p.index].school} slot (${ORD[p.level]})` : `a ${ORD[p.level]}-level slot`;
+  return { ok: true, slotLevel: p.level, note: p.fill ? `Open Slots: written into ${where} as it is cast.` : p.rote ? `Rote Learning: cast from ${where}.` : `Cast from ${where}.` };
+}
+
+/** What the Spells tab shows for a Wizard: each slot and its spell. Pure apart from item lookups. */
+export function writtenRows(actor, cls) {
+  const w = writtenOf(cls);
+  if (!w?.levels) return null;
+  const name = id => actor.items.get(id)?.name ?? "";
+  const rows = Object.entries(w.levels).map(([l, list]) => ({ label: ORD[l], slots: list.map(e => ({ name: e.spell ? name(e.spell) : "Open", id: e.spell, used: !!e.used, open: !e.spell })) }));
+  for (const s of w.school ?? []) rows.push({ label: `${s.school} (${ORD[s.level]})`, slots: [{ name: s.spell ? name(s.spell) : "(nothing)", id: s.spell, used: !!s.used, open: !s.spell }] });
+  return { rows, due: !!w.due };
+}
+
+/** A long rest: every slot unused, and a card asking the Wizard to write the day's slots. */
+export async function restWizard(actor) {
+  for (const cls of actor.items.filter(isWizard)) {
+    const w = writtenOf(cls);
+    if (w) await cls.update({ [`flags.${SYS}.written`]: freshDay(w) });
+    ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), whisper: game.users.filter(u => actor.testUserPermission(u, "OWNER")).map(u => u.id),
+      content: `<div class="arn-card"><p><i class="fa-solid fa-book-open"></i> ${esc(actor.name)}: write today's spells into your slots.</p><button type="button" class="arn-write-slots" data-actor-uuid="${actor.uuid}" data-class-id="${cls.id}"><i class="fa-solid fa-feather"></i> Write your slots</button></div>` }).catch(() => null);
+  }
+}
+
+export function registerWizard() {
+  Hooks.on("renderChatMessageHTML", (message, html) => {
+    html.querySelectorAll?.(".arn-write-slots").forEach(btn => btn.addEventListener("click", async ev => {
+      ev.preventDefault();
+      const actor = await fromUuid(btn.dataset.actorUuid).catch(() => null);
+      const cls = actor?.items?.get(btn.dataset.classId);
+      if (!actor?.isOwner) return ui.notifications.warn("Only the Wizard's player can write their slots.");
+      return writeSlots(actor, cls);
+    }));
+  });
+}

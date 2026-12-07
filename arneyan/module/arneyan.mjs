@@ -34,6 +34,7 @@ import { registerPeriodicUses } from "./periodic.mjs";
 import { registerStairs } from "./stairs.mjs";
 import { registerTokenizer } from "./tokenizer.mjs";
 import { registerFallen } from "./fallen.mjs";
+import { registerWizard } from "./wizard.mjs";
 import { registerWorld } from "./world.mjs";
 import { registerArt } from "./art.mjs";
 import { registerBulkSelect } from "./bulkselect.mjs";
@@ -122,6 +123,7 @@ Hooks.once("init", () => {
   registerStairs();
   registerTokenizer();
   registerFallen();
+  registerWizard();
   registerWorld();
   registerArt();
   registerRedo();

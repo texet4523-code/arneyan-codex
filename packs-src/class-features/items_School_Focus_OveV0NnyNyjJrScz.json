@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-wizard-face.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Choose one school of magic (see Spellcasting in Arneyan); the choice is permanent.</li><li>When you prepare spells, prepare one extra spell of that school from your spellbook, of any level you can cast; it does not count against your prepared total.</li><li>You gain one extra spell slot of that spell's level, which can only cast that spell.</li><li>If your school has no spell of the level you want, take one of the nearest level below that it does have.</li><li>10th level (Second School): choose a second school, with a second extra spell and slot in the same way.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Choose one school of magic (see Spellcasting in Arneyan); the choice is permanent.</li><li>You gain one extra spell slot of any level you can cast, chosen when you write your slots; it must hold a spell of that school.</li><li>If your school has no spell of the level you want, take one of the nearest level below that it does have.</li><li>10th level (Second School): choose a second school, with a second extra slot in the same way.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -75,7 +75,7 @@
  },
  "effects": [],
  "folder": "ZIH0gIdHjvUp1Jp5",
- "sort": 2,
+ "sort": 3,
  "ownership": {
   "default": 0
  },

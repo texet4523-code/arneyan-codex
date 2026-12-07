@@ -1,0 +1,33 @@
+{
+ "_id": "xtjjBurlvrAIvqGC",
+ "_key": "!items!xtjjBurlvrAIvqGC",
+ "name": "Your Master's Book",
+ "type": "ability",
+ "img": "systems/arneyan/assets/icons/kit-wizard-face.svg",
+ "system": {
+  "description": "<ul><li><strong>Effect:</strong> Every Wizard learned from someone. Choose your master with the GM: a named wizard of your kit's tradition, and the school they were known for. You carry their spellbook as well as your own, written in their private hand and cipher.<ul><li>It holds the whole Wizard list. You can't cast from it or write its spells into your slots.</li><li>Each time you gain a Wizard level, you decipher two spells of a level you can cast and copy them into your own spellbook, free: these are the two spells every spellbook caster gains each level. One of the two must be of your master's school, if it has one of a level you can cast that you don't have yet.</li><li>Your master's rivals, debts, students and secrets come with the book, at the GM's call.</li><li>Losing the master's book costs you nothing you have already copied, but you can't decipher more until you get it back or find another master's work.</li></ul></li></ul>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/classes/wizard"
+  },
+  "kind": "class",
+  "uses": {
+   "value": 0,
+   "max": 0,
+   "per": ""
+  },
+  "save": "",
+  "dc": null,
+  "damage": "",
+  "level": 1,
+  "className": "Wizard"
+ },
+ "effects": [],
+ "folder": "ZIH0gIdHjvUp1Jp5",
+ "sort": 1,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}
