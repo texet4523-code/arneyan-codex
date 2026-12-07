@@ -23,9 +23,13 @@ export function rollableDice(html) {
     }
     if (inLink) return part;
     // A count is needed ("1d4", not a bare "d20" or "Hit Die d8"), and dice that scale ("1d6 per level", "max 10d6")
-    // stay words.
-    return part.replace(/(^|[^\w@\[{])(\d+d(?:4|6|8|10|12|20|100)(?:\s*[+-]\s*\d+(?!\s*(?:ft|feet|%)))?)(?![\w\]])(?!\s*(?:per\b|\/\s*level|for each|each level|×|x\s*\d))/gi,
-      (m, pre, f) => /max(?:imum)?\s*$/i.test(pre === "" ? "" : part.slice(0, part.indexOf(m) + pre.length)) ? m : `${pre}[[/r ${f.replace(/\s+/g, "")}]]{${f}}`);
+    // stay words. So do a level table's dice ("1d6 at 1st level, rising to 4d6 at 17th"): the feature's own button
+    // rolls the dice for your level (TAC playtest, 6 Dec: a 5th-level Rogue rolled the 17th-level dice).
+    return part.replace(/(^|[^\w@\[{])(\d+d(?:4|6|8|10|12|20|100)(?:\s*[+-]\s*\d+(?!\s*(?:ft|feet|%)))?)(?![\w\]])(?!\s*(?:per\b|\/\s*level|for each|each level|×|x\s*\d|at\s+\d+(?:st|nd|rd|th)\b|from\s+\d+(?:st|nd|rd|th)\b))/gi,
+      (m, pre, f, at) => {
+        const before = part.slice(Math.max(0, at - 20), at + pre.length);
+        return /(?:max(?:imum)?|rising to|up to|increases? to)\s*$/i.test(before) ? m : `${pre}[[/r ${f.replace(/\s+/g, "")}]]{${f}}`;
+      });
   }).join("");
 }
 

@@ -916,3 +916,13 @@ a.arn-inline { background: color-mix(in srgb, #2d5a27 10%, transparent); border-
 .arn-tokenizer .arn-tk-row > * { flex: 1; }
 .arn-tokenizer .arn-tk-file { justify-content: center; cursor: pointer; border: 1px solid var(--color-border-light-tertiary, #999); border-radius: 3px; padding: 2px 6px; }
 .arn-tokenizer .hint { font-size: 12px; opacity: .8; margin: 0; }
+
+/* Dice in item, feature and card text (TAC playtest, 6 Dec: "too dark and too confusing"): plain bold text with a
+   light dice icon, readable on the cream background, still clickable. */
+.arneyan a.inline-roll, .chat-message .arn-card a.inline-roll, .arn-card a.inline-roll {
+  background: color-mix(in srgb, #2d5a27 10%, transparent) !important; color: inherit !important;
+  border: 1px solid color-mix(in srgb, #2d5a27 30%, transparent) !important; border-radius: 4px;
+  padding: 0 4px; font-weight: 700; white-space: nowrap; box-shadow: none !important;
+}
+.arneyan a.inline-roll i, .arn-card a.inline-roll i { color: #2d5a27 !important; opacity: 0.75; margin-right: 3px; background: none !important; }
+.arneyan a.inline-roll:hover, .arn-card a.inline-roll:hover { background: color-mix(in srgb, #2d5a27 20%, transparent) !important; }

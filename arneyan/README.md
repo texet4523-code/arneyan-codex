@@ -1,6 +1,11 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.170 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.171 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.171
+
+- **Dice in descriptions are readable:** they show as bold text with a light dice icon instead of a dark chip. A level table's dice ("1d6 at 1st level, rising to 4d6 at 17th") are no longer clickable: use the feature's button on the card, which rolls the dice for your level.
+- Call the Rabble checks for the Warlock's fight without needing the GM's map open.
 
 ## What's new in 0.10.170
 
