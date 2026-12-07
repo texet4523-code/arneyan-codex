@@ -14,12 +14,13 @@
   <div class="arn-ci-body">
     {{#if (eq tab "overview")}}
       <dl class="arn-ci-facts">{{#each facts}}<dt>{{label}}</dt><dd>{{value}}</dd>{{/each}}</dl>
-      <h3>Level by level</h3>
+      {{#each progression}}<h3>{{title}}</h3><div class="arn-ci-book-table">{{{html}}}</div>{{/each}}
+      <h3>Level by level{{#if myLevel}} <span class="arn-muted">(your level {{myLevel}} highlighted)</span>{{/if}}</h3>
       <table class="arn-ci-levels">
         <thead><tr><th>Level</th><th>BtH</th><th>You gain</th><th>Feat</th>{{#each table.slotCols}}<th class="arn-ci-slot">{{this}}</th>{{/each}}</tr></thead>
         <tbody>
           {{#each table.rows}}
-          <tr><td>{{level}}</td><td>{{bth}}</td><td>{{gains}}</td><td>{{#if feat}}<i class="fa-solid fa-star" data-tooltip="A Feat at this level"></i>{{/if}}</td>{{#each slots}}<td class="arn-ci-slot">{{this}}</td>{{/each}}</tr>
+          <tr class="{{#if now}}arn-ci-now{{/if}}"><td>{{level}}</td><td>{{bth}}</td><td>{{gains}}</td><td>{{#if feat}}<i class="fa-solid fa-star" data-tooltip="A Feat at this level"></i>{{/if}}</td>{{#each slots}}<td class="arn-ci-slot">{{this}}</td>{{/each}}</tr>
           {{/each}}
         </tbody>
       </table>

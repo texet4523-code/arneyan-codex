@@ -141,7 +141,7 @@
         <span class="arn-chip strong">Level {{system.level}}</span>
         {{#each classes}}
         <span class="arn-classlevel" data-item-id="{{id}}">
-          <a data-action="classInfo" data-tooltip="What {{name}} is and does, level by level">{{name}}</a>
+          <a data-action="classInfo" data-tooltip="What {{name}} is and does, level by level">{{name}}</a><a class="arn-ctl" data-action="classInfo" data-tooltip="{{name}} Progression Table: what you have at each level"><i class="fa-solid fa-table-list"></i></a>
           <input class="arn-class-level" type="number" min="1" max="24" value="{{system.levels}}" data-item-id="{{id}}" data-tooltip="Type a new level to level up (or down)" {{#unless @root.editable}}disabled{{/unless}}>
           {{#if @root.editable}}<a class="arn-leveldown" data-action="levelDown" data-tooltip="Level down"><i class="fa-solid fa-circle-down"></i></a><a class="arn-levelup" data-action="levelUp" data-tooltip="Level up"><i class="fa-solid fa-circle-up"></i></a>{{/if}}
         </span>

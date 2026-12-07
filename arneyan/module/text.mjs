@@ -4,7 +4,26 @@
  * paragraph; any bullets after it (Arrow Repertoire's arrows, "From 3rd level: ...") stay a list.
  */
 export function tidyDescription(html) {
-  return rollableDice(tidyEffect(html));
+  return progressionLinks(rollableDice(tidyEffect(html)));
+}
+
+/**
+ * "see the Rogue Progression Table" becomes a link that opens the class's table (F-B21 (9), 7 Dec: "progression tables
+ * should be handy"). Only in the words, never inside a tag or an existing link.
+ */
+export function progressionLinks(html) {
+  const s = String(html ?? "");
+  if (!/Progression Table/.test(s)) return s;
+  let inLink = 0;
+  return s.split(/(<[^>]*>)/).map((part, i) => {
+    if (i % 2 === 1) {
+      if (/^<a\b/i.test(part)) inLink++;
+      else if (/^<\/a>/i.test(part)) inLink = Math.max(0, inLink - 1);
+      return part;
+    }
+    if (inLink) return part;
+    return part.replace(/\b([A-Z][a-z]+) Progression Table\b/g, (m, cls) => `<a class="arn-prog-link" data-class="${cls}">${m}</a>`);
+  }).join("");
 }
 
 /**
@@ -15,7 +34,12 @@ export function rollableDice(html) {
   const s = String(html ?? "");
   if (!/\d*d\d/i.test(s)) return s;
   let inLink = 0;
-  return s.split(/(<[^>]*>|\[\[[^\]]*\]\](?:\{[^}]*\})?|@\w+\[[^\]]*\](?:\{[^}]*\})?)/).map((part, i) => {
+  const pieces = s.split(/(<[^>]*>|\[\[[^\]]*\]\](?:\{[^}]*\})?|@\w+\[[^\]]*\](?:\{[^}]*\})?)/);
+  // The words around a piece, tags taken out ("<strong>1d6</strong> at 1st level": " at 1st level" follows the 1d6).
+  const words = k => (k % 2 === 1 && /^</.test(pieces[k]) ? "" : pieces[k] ?? "");
+  const textAfter = k => pieces.slice(k + 1, k + 6).map((p, j) => words(k + 1 + j)).join("").slice(0, 24);
+  const textBefore = k => pieces.slice(Math.max(0, k - 5), k).map((p, j) => words(Math.max(0, k - 5) + j)).join("").slice(-20);
+  return pieces.map((part, i) => {
     if (i % 2 === 1) {
       if (/^<a\b/i.test(part)) inLink++;
       else if (/^<\/a>/i.test(part)) inLink = Math.max(0, inLink - 1);
@@ -26,8 +50,10 @@ export function rollableDice(html) {
     // stay words. So do a level table's dice ("1d6 at 1st level, rising to 4d6 at 17th"): the feature's own button
     // rolls the dice for your level (TAC playtest, 6 Dec: a 5th-level Rogue rolled the 17th-level dice).
     return part.replace(/(^|[^\w@\[{])(\d+d(?:4|6|8|10|12|20|100)(?:\s*[+-]\s*\d+(?!\s*(?:ft|feet|%)))?)(?![\w\]])(?!\s*(?:per\b|\/\s*level|for each|each level|×|x\s*\d|at\s+\d+(?:st|nd|rd|th)\b|from\s+\d+(?:st|nd|rd|th)\b))/gi,
-      (m, pre, f, at) => {
-        const before = part.slice(Math.max(0, at - 20), at + pre.length);
+      (m, pre, f, at, str) => {
+        const before = (at === 0 ? textBefore(i) : "") + part.slice(Math.max(0, at - 20), at + pre.length);
+        const after = part.slice(at + m.length) + (at + m.length >= str.length ? textAfter(i) : "");
+        if (/^\s*(?:at|from)\s+\d+(?:st|nd|rd|th)\b/i.test(after)) return m;
         return /(?:max(?:imum)?|rising to|rises? to|increases? to)\s*$/i.test(before) ? m : `${pre}[[/r ${f.replace(/\s+/g, "")}]]{${f}}`;
       });
   }).join("");

@@ -50,6 +50,32 @@ export function bookKeyAttribute(html) {
   return m ? m[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim() : "";
 }
 
+/**
+ * The book's own level tables from a class's text (the Rogue's Backstab multiplier and Exploit damage, the Warlock's
+ * Spell Slot Progression), each with the heading above it: [{ title, html }]. Not the traits table or the "You gain"
+ * list (the Overview's own table has that). `level` marks the row in force at that level. Pure.
+ */
+export function bookTables(html, level = 0) {
+  const s = String(html ?? "");
+  const out = [];
+  const re = /(?:<h[2-4][^>]*>([\s\S]*?)<\/h[2-4]>\s*(?:<p>[\s\S]*?<\/p>\s*)*)?(<table[\s\S]*?<\/table>)/gi;
+  let m;
+  while ((m = re.exec(s))) {
+    const table = m[2];
+    const heads = [...table.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/gi)].map(h => h[1].replace(/<[^>]+>/g, "").trim());
+    if (!/^(lvl|level)$/i.test(heads[0] ?? "") || heads.some(h => /^you gain$/i.test(h))) continue;
+    // The row in force: the highest level at or below yours.
+    let marked = table;
+    if (level > 0) {
+      const rows = [...table.matchAll(/<tr>\s*<td[^>]*>\s*(?:<strong>)?(\d+)(?:<\/strong>)?\s*<\/td>/gi)].map(r => ({ at: r.index, n: Number(r[1]) }));
+      const now = rows.filter(r => r.n <= level).sort((a, b) => b.n - a.n)[0];
+      if (now) marked = table.slice(0, now.at) + "<tr class=\"arn-ci-now\">" + table.slice(now.at + 4);
+    }
+    out.push({ title: (m[1] ?? "").replace(/<[^>]+>/g, "").trim() || "Progression", html: marked });
+  }
+  return out;
+}
+
 export class ArneyanClassInfo extends HandlebarsApplicationMixin(ApplicationV2) {
   /** Open the details of a class (an Item of type class, from a compendium or a sheet). `actor`: offer "Add to". */
   static async open(cls, { actor = null } = {}) {
@@ -131,6 +157,11 @@ export class ArneyanClassInfo extends HandlebarsApplicationMixin(ApplicationV2) 
       kits.sort((a, b) => a.group.localeCompare(b.group) || a.name.localeCompare(b.name));
     }
     const table = levelRows(sys, names);
+    // The character's level in this class (opened from a sheet): its row stands out.
+    const mine = this.actor?.items?.find?.(i => i.type === "class" && baseName(i.name) === base);
+    const lvl = Number(mine?.system?.levels) || 0;
+    for (const r of table.rows) r.now = r.level === lvl;
+    const progression = await Promise.all(bookTables(sys.description, lvl).map(async t => ({ title: t.title, html: await enrich(t.html) })));
     const facts = [
       ["Hit Die", sys.hitDie],
       ["HP beyond 10th", `+${sys.hpBeyond10} a level, plus Constitution`],
@@ -143,7 +174,7 @@ export class ArneyanClassInfo extends HandlebarsApplicationMixin(ApplicationV2) 
       ["XP per level", 10]
     ].map(([label, value]) => ({ label, value }));
     return {
-      img: cls.img, name: cls.name, facts, table, levels, kits,
+      img: cls.img, name: cls.name, facts, table, levels, kits, progression, myLevel: lvl,
       sub: [`Hit Die ${sys.hitDie}`, ARNEYAN.bthProgressions[sys.bthProgression]?.label ?? "", sys.castingAbility ? `casts with ${ARNEYAN.abilities[sys.castingAbility]}` : ""].filter(Boolean).join(" · "),
       handbook: await enrich(sys.description)
     };
@@ -171,3 +202,27 @@ export class ArneyanClassInfo extends HandlebarsApplicationMixin(ApplicationV2) 
 
   static #onSheet() { this.cls?.sheet?.render(true); }
 }
+
+/** "the Rogue Progression Table" links in descriptions and cards open that class's window on its tables. */
+export function registerProgressionLinks() {
+  document.addEventListener("click", async ev => {
+    const a = ev.target?.closest?.("a.arn-prog-link");
+    if (!a) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    const name = a.dataset.class ?? "";
+    // The character whose sheet (or item) it was clicked on, for its level.
+    const app = foundry.applications.instances?.get?.(a.closest(".application")?.id ?? "");
+    const doc = app?.document;
+    const actor = doc instanceof Actor ? doc : doc?.parent instanceof Actor ? doc.parent : null;
+    let cls = actor?.items?.find(i => i.type === "class" && baseName(i.name) === name) ?? null;
+    if (!cls) {
+      const pack = game.packs.get(`${SYS}.classes`);
+      const e = pack ? [...(await pack.getIndex())].find(x => baseName(x.name) === name) : null;
+      cls = e ? await pack.getDocument(e._id) : null;
+    }
+    if (!cls) return ui.notifications.warn(`No ${name} class found.`);
+    return ArneyanClassInfo.open(cls, { actor });
+  }, true);
+}
+

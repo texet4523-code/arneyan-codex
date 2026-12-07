@@ -1,6 +1,12 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.175 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.176 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.176
+
+- **Progression tables at hand:** the table icon beside a class on the sheet (or its name) opens the class window with the book's own tables first (the Rogue's Backstab multiplier and Exploit damage, the Warlock's spell slots), and your level's row highlighted there and in the level-by-level table.
+- **"See the Rogue Progression Table"** (and every class's) in a feature's text is a link that opens it.
+- **Level-table dice in bold** ("**1d6** at 1st level, rising to **4d6** at 17th") are plain text now, not roll buttons; 0.10.171 missed the bold ones. Use the feature's button on the card for your level's dice.
 
 ## What's new in 0.10.175
 

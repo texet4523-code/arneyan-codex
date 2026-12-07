@@ -839,7 +839,7 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
     const item = this._itemFrom(target);
     if (!item) return null;
     const { ArneyanClassInfo } = await import("./classinfo.mjs");
-    return ArneyanClassInfo.open(item);
+    return ArneyanClassInfo.open(item, { actor: this.document });
   }
   static async #itemChoose(event, target) {
     const item = this._itemFrom(target);
