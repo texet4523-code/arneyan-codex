@@ -34,6 +34,53 @@ function holdsSystemPacks(folder) {
 
 const PACK_TABS = { equipment: "equipment", spells: "spells", actions: "actions", feats: "feats", "class-features": "features", skills: "skills", classes: "classes", ancestries: "ancestries", kits: "kits", monsters: "monsters" };
 
+/**
+ * A rename of a class item (pure): null when it isn't one or it passes as it is (the system's own, or not a book
+ * class); false for a player; else { displayName } to keep the books' name and show the new one ("" shows the books'
+ * name again).
+ */
+export function classRename(item, changes, options, isGM) {
+  if (item?.type !== "class" || !changes || !("name" in changes) || changes.name === item.name) return null;
+  if (options?.arneyanMigration || options?.arneyanCanonical) return null;
+  if (!isGM) return false;
+  if (!isBookClass(item)) return null;
+  const want = String(changes.name ?? "").trim();
+  // The books' name in other capitals ("necromancer") shows the books' name again.
+  return { displayName: want.toLowerCase() === String(item.name).toLowerCase() ? "" : want };
+}
+
+/** A class item from the system's classes compendium (its source says so). */
+export function isBookClass(item) {
+  const src = String(item?._stats?.compendiumSource ?? item?.flags?.core?.sourceId ?? "");
+  return src.startsWith(`Compendium.${SYS}.classes.`);
+}
+
+/**
+ * Class items renamed before 0.10.181 (pure): back to the books' name, the old one kept as the name the sheet shows.
+ * `names` maps a classes-compendium uuid to its name. [{ _id, name, "flags.arneyan.displayName" }].
+ */
+export function classNameFixes(items, names) {
+  const out = [];
+  const renamed = new Map();
+  for (const i of items ?? []) {
+    if (i?.type !== "class") continue;
+    const src = String(i._stats?.compendiumSource ?? i.flags?.core?.sourceId ?? "");
+    const want = names?.get?.(src);
+    if (!want || want === i.name) continue;
+    renamed.set(String(i.name).toLowerCase(), want);
+    out.push({ _id: i.id ?? i._id, name: want, [`flags.${SYS}.displayName`]: i.flags?.[SYS]?.displayName || i.name });
+  }
+  // The same actor's spells and features that recorded the old name as their class (granted spells do) take the
+  // books' name too, so they find their class again.
+  if (renamed.size) for (const i of items ?? []) {
+    if (i?.type === "class") continue;
+    const cn = String((i._source?.system ?? i.system)?.className ?? "");
+    const want = renamed.get(cn.toLowerCase());
+    if (want) out.push({ _id: i.id ?? i._id, "system.className": want });
+  }
+  return out;
+}
+
 export function registerProtection() {
   const refuse = (doc, options) => {
     if (!inSystemPack(doc) || options?.arneyanPackWrite) return;
@@ -46,13 +93,23 @@ export function registerProtection() {
     Hooks.on(`preDelete${type}`, (doc, options) => refuse(doc, options));
   }
 
-  // A class keeps its name: only the GM renames one (Jacob's Well, 8 Nov: "Neck-Romancer"). Its features, level-up
-  // and spell lists all go by the class's name, so a player's rename would quietly break them.
+  // A class keeps its name: only the GM renames one (Jacob's Well, 8 Nov: "Neck-Romancer"; Kieran, 7 Dec). Its features,
+  // level-up and spell lists all go by the class's name, so even the GM's rename of a class from the books only changes
+  // the name the sheet shows (flags.arneyan.displayName); the class itself keeps the books' name. The system's own
+  // renames (a migration) pass.
   Hooks.on("preUpdateItem", (item, changes, options, userId) => {
-    if (item.type !== "class" || !("name" in (changes ?? {})) || changes.name === item.name) return;
-    if (game.users?.get(userId)?.isGM ?? game.user?.isGM) return;
-    ui.notifications?.warn("Only the GM can rename a class.");
-    return false;
+    const r = classRename(item, changes, options, game.users?.get(userId)?.isGM ?? game.user?.isGM);
+    if (r === false) {
+      ui.notifications?.warn("Only the GM can rename a class.");
+      // The sheet sends its whole form: shown again with the class's name, so the next change isn't refused too.
+      for (const app of new Set([item._sheet, ...Object.values(item.apps ?? {})])) if (app?.rendered) app.render();
+      return false;
+    }
+    if (r) {
+      delete changes.name;
+      foundry.utils.setProperty(changes, `flags.${SYS}.displayName`, r.displayName);
+      ui.notifications?.info(r.displayName ? `The sheet shows "${r.displayName}"; the class stays ${item.name}, so its features keep working. Rename it "${item.name.toLowerCase()}" to show ${item.name} again.` : `The sheet shows ${item.name} again.`);
+    }
   });
 
   // The sidebar folders that hold the system's compendiums stay.

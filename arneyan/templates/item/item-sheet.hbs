@@ -2,7 +2,7 @@
   <header class="arn-header">
     <img class="arn-portrait small" src="{{item.img}}" data-edit="img" data-action="editImage" alt="{{item.name}}">
     <div class="arn-header-main">
-      <input class="arn-name" type="text" name="name" value="{{item.name}}" placeholder="Name" {{#if hideName}}disabled{{/if}}>
+      <input class="arn-name" type="text" name="name" value="{{item.name}}" placeholder="Name" {{#if lockName}}disabled{{/if}}>
       <div class="arn-subline">
         <span class="arn-chip strong">{{type}}</span>{{#if item.levelLabel}} <span class="arn-chip">{{item.levelLabel}}</span>{{/if}}
         <label>Book <select name="system.source.book">{{selectOptions config.books selected=source.source.book}}</select></label>

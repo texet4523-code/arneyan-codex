@@ -1202,6 +1202,8 @@ export class ArneyanItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       canForge: ["weapon", "armour"].includes(item.type),
       isGM: game.user.isGM,
       hideName: sys.identified === false && !game.user.isGM,
+      // A class keeps its name: only the GM renames one (0.10.181), so a player can't type one in.
+      lockName: (sys.identified === false || item.type === "class") && !game.user.isGM,
       hideScroll: sys.identified === false && !game.user.isGM,
       canHoldSpell: item.type === "equipment" && /^scroll\b/i.test(item._source.name) && !sys.scroll?.spell && this.isEditable,
       lightTimer: item.type === "equipment" && sys.light?.hours > 0 ? lightInfo(sys.light) : null,

@@ -588,7 +588,7 @@ async function changeClassLevel(actor, cls, target) {
 
   ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }), rolls: hpRolls,
-    content: `<div class="arn-card"><header class="arn-card-title">${esc(actor.name)}: ${esc(cls.name)} ${target}</header>
+    content: `<div class="arn-card"><header class="arn-card-title">${esc(actor.name)}: ${esc(cls.flags?.arneyan?.displayName || cls.name)} ${target}</header>
       <ul>${lines.join("")}</ul><p>+${luckGain} Luck (now ${luckAfter}).</p>
       ${newFeatures.length ? `<p><strong>New:</strong> ${newFeatures.map(esc).join(", ")}</p>` : ""}</div>`
   });

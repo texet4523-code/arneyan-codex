@@ -1787,6 +1787,24 @@ export async function runMigration({ force = false, legacy = null } = {}) {
       console.warn("Arneyan | Spellblade step", err);
     }
   }
+  // 0.10.181 (Kieran, 7 Dec): a class renamed before keeps the books' name again, its new one shown on the sheet, so its
+  // features and spells work (a renamed Necromancer wasn't one to the system). Every update, in case one slipped by.
+  if (due) {
+    try {
+      const { classNameFixes } = await import("./protect.mjs");
+      const pack = game.packs.get(`${SYS}.classes`);
+      const names = new Map(((await pack?.getIndex?.()) ?? []).map(e => [e.uuid ?? `Compendium.${SYS}.classes.Item.${e._id}`, e.name]));
+      const holders = [...game.actors, ...[...(game.scenes ?? [])].flatMap(s => [...(s.tokens ?? [])].filter(t => !t.actorLink && t.actor).map(t => t.actor))];
+      for (const actor of holders) {
+        const ups = classNameFixes(actor.items.contents ?? [...actor.items], names);
+        if (ups.length) await actor.updateEmbeddedDocuments("Item", ups, { arneyanMigration: true }).catch(err => console.warn(`Arneyan | ${actor.name}`, err));
+      }
+      const loose = classNameFixes(game.items.contents ?? [...game.items], names);
+      if (loose.length) await Item.implementation.updateDocuments(loose, { arneyanMigration: true }).catch(err => console.warn("Arneyan | class names", err));
+    } catch (err) {
+      console.warn("Arneyan | class names step", err);
+    }
+  }
   // M&T 0.10.90 (R-S24): sixteen monster Levels, in the world and on unlinked tokens.
   if (due && newerThan(LEVELS_0190, from) && !newerThan(LEVELS_0190, version)) {
     try {

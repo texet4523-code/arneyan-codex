@@ -1,6 +1,11 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.180 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.181 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.181
+
+- **Class names stay the books':** players can't rename a class. When the GM renames a class from the compendium, the character sheet and its level-up card show the new name but the class keeps its own, so its features, spells and slots keep working. Rename it to the books' name in small letters (for example "necromancer") to show the books' name again.
+- **Classes renamed before** go back to the books' name when the world updates, with the old name kept as the one the sheet shows; their spells that recorded the old name follow.
 
 ## What's new in 0.10.180
 
