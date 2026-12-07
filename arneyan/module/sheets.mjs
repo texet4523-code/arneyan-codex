@@ -914,7 +914,9 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
         buttons: [{ action: "browse", label: "Browse spells", icon: "fa-solid fa-book-atlas", default: true }, { action: "custom", label: "Custom spell", icon: "fa-solid fa-pen" }],
         rejectClose: false
       }).catch(() => null);
-      if (choice === "browse") return ArneyanBrowser.open({ tab: "spells", actor: this.document, filters: { level } });
+      // That level and the caster's own class list (F-B21 (11), Cora 6 Dec): the section's class, else the first caster's.
+      const cls = String(target.dataset.class ?? this.document.system.casters?.[0]?.name ?? "").replace(/\s*\(.*$/, "");
+      if (choice === "browse") return ArneyanBrowser.open({ tab: "spells", actor: this.document, filters: { level, ...(cls ? { class: cls } : {}) } });
       if (choice !== "custom") return;
     }
     const data = { name: `New ${CONFIG.Item.typeLabels?.[type] ? game.i18n.localize(CONFIG.Item.typeLabels[type]) : type}`, type };
@@ -1168,19 +1170,24 @@ export class ArneyanItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     sheet: { template: "systems/arneyan/templates/item/item-sheet.hbs", scrollable: [".arn-body"] }
   };
 
-  _activeTab = "details";
+  _activeTab = null;
 
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
     const item = this.document;
     const sys = item.system;
     const hasEffects = "rules" in sys;
+    // A spell opens on what it does, with its details as chips above (F-B21 (10), Cora 6 Dec).
+    const spell = item.type === "spell";
+    this._activeTab ??= spell ? "description" : "details";
     Object.assign(context, {
       item, system: sys, source: item._source.system, config: ARNEYAN, type: item.type,
       editable: this.isEditable,
       activeTab: this._activeTab,
-      tabs: [["details", "Details"], ...(hasEffects ? [["effects", "Effects"]] : []), ["description", "Description"]]
+      tabs: (spell ? [["description", "Description"], ["details", "Details"], ...(hasEffects ? [["effects", "Effects"]] : [])]
+        : [["details", "Details"], ...(hasEffects ? [["effects", "Effects"]] : []), ["description", "Description"]])
         .map(([id, label]) => ({ id, label, active: id === this._activeTab })),
+      descFacts: spell ? itemFacts(item) : [],
       hasEffects,
       description: await TextEditorImpl().enrichHTML(tidyDescription(sys.description), { relativeTo: item, rollData: item.actor?.getRollData?.() ?? {}, secrets: item.isOwner }),
       bthChoices: Object.fromEntries(Object.entries(ARNEYAN.bthProgressions).map(([k, v]) => [k, v.label])),

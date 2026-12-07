@@ -310,6 +310,7 @@
 
   <div class="arn-tab" data-tab="description" {{#unless (eq @root.activeTab "description")}}hidden{{/unless}}>
     <div class="arn-section-head"><h3>Description</h3>{{#if editable}}{{#unless hideName}}<a class="arn-btn small ghost" data-action="editText" data-field="system.description" data-label="Description"><i class="fa-solid fa-pen"></i> Edit</a>{{/unless}}{{/if}}</div>
+    {{#if descFacts.length}}<p class="arn-facts">{{#each descFacts}}<span class="arn-chip">{{this}}</span>{{/each}}</p>{{/if}}
     <div class="arn-prose">{{#if description}}{{{description}}}{{else}}<p class="arn-muted">No description yet.</p>{{/if}}</div>
   </div>
   </section>

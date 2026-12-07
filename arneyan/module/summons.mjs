@@ -334,6 +334,7 @@ async function pickSpell(actor, item, spec, req) {
   const multi = o => !!(o.totalLevels || o.units);
   const content = `<div class="arn-summon">
     <p>Caster level ${cl}: they stay for <strong>${formatSpan(secs)}</strong>${spec.concentration ? " while you concentrate" : ""}. ${esc(spec.note ?? "")}</p>
+    <p class="arn-muted">Where: ${item.system?.range ? `within the spell's range (${esc(item.system.range)}), ` : ""}in unoccupied spaces you can see; they are placed beside you on the map and act right after you.</p>
     ${spec.options.length > 1 ? `<fieldset class="arn-summon-opts">${spec.options.map((o, i) => `<label><input type="radio" name="option" value="${i}" ${i === 0 ? "checked" : ""}> ${esc(o.label)}</label>`).join("")}</fieldset>` : `<p class="arn-muted">${esc(spec.options[0].label)}${spec.options[0].totalLevels ? `: up to ${Math.min(cl, spec.options[0].totalLevels)} Levels in all.` : spec.options[0].units ? `: up to ${Math.max(1, Math.floor(cl / spec.options[0].units.per))} in all.` : ""}</p><input type="hidden" name="option" value="0">`}
     <input type="search" class="arn-summon-filter" placeholder="Filter by name or type">
     <ul class="arn-summon-list">${rows.map(e => `<li data-level="${creatureLevel(e.level, e.levelText)}" data-name="${esc(`${e.name} ${e.type}`.toLowerCase())}">

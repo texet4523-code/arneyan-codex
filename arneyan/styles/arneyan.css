@@ -937,3 +937,13 @@ a.arn-inline { background: color-mix(in srgb, #2d5a27 10%, transparent); border-
 .arneyan .arn-write-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0; }
 .arneyan .arn-write-sels { display: flex; flex-wrap: wrap; gap: 4px; }
 .arneyan .arn-write-sels select { max-width: 160px; }
+
+/* Text inside an opened row (F-B21 (2), 6 Dec: Gray Walter's Staff showed its bold-label bullets as a cramped grid):
+   the row's grid, flex, stripes and icon sizes are for the rows, not for the description's own lists. */
+.arneyan .arn-expand ul, .arneyan .arn-expand ol { display: block; margin: 4px 0 4px 1.2em; padding: 0; }
+.arneyan .arn-list .arn-expand li, .arneyan .arn-list.table .arn-expand li, .arneyan .arn-attacks .arn-expand li {
+  display: list-item; grid-template-columns: none; padding: 1px 0; background: none; border-radius: 0; flex-wrap: nowrap; gap: 0; align-items: initial;
+}
+.arneyan .arn-list .arn-expand li:hover, .arneyan .arn-list .arn-expand li:nth-child(even) { background: none; }
+.arneyan .arn-list .arn-expand li img { width: auto; height: auto; }
+.arneyan .arn-expand li > strong:first-child { margin-right: 4px; }
