@@ -36,9 +36,11 @@ export function rollableDice(html) {
   let inLink = 0;
   const pieces = s.split(/(<[^>]*>|\[\[[^\]]*\]\](?:\{[^}]*\})?|@\w+\[[^\]]*\](?:\{[^}]*\})?)/);
   // The words around a piece, tags taken out ("<strong>1d6</strong> at 1st level": " at 1st level" follows the 1d6).
+  // Only within one block: a new paragraph, list item or cell starts other words.
+  const BLOCK = /^<\/?(p|li|td|th|tr|br|h\d|ul|ol|div|table|tbody|thead)\b/i;
   const words = k => (k % 2 === 1 && /^</.test(pieces[k]) ? "" : pieces[k] ?? "");
-  const textAfter = k => pieces.slice(k + 1, k + 6).map((p, j) => words(k + 1 + j)).join("").slice(0, 24);
-  const textBefore = k => pieces.slice(Math.max(0, k - 5), k).map((p, j) => words(Math.max(0, k - 5) + j)).join("").slice(-20);
+  const textAfter = k => { let t = ""; for (let j = k + 1; j < Math.min(pieces.length, k + 7); j++) { if (BLOCK.test(pieces[j])) break; t += words(j); } return t.slice(0, 24); };
+  const textBefore = k => { let t = ""; for (let j = k - 1; j >= Math.max(0, k - 6); j--) { if (BLOCK.test(pieces[j])) break; t = words(j) + t; } return t.slice(-20); };
   return pieces.map((part, i) => {
     if (i % 2 === 1) {
       if (/^<a\b/i.test(part)) inLink++;

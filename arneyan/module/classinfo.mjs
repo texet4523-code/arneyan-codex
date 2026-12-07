@@ -58,12 +58,16 @@ export function bookKeyAttribute(html) {
 export function bookTables(html, level = 0) {
   const s = String(html ?? "");
   const out = [];
-  const re = /(?:<h[2-4][^>]*>([\s\S]*?)<\/h[2-4]>\s*(?:<p>[\s\S]*?<\/p>\s*)*)?(<table[\s\S]*?<\/table>)/gi;
-  let m;
-  while ((m = re.exec(s))) {
-    const table = m[2];
+  let prevEnd = 0;
+  for (const m of s.matchAll(/<table[\s\S]*?<\/table>/gi)) {
+    const table = m[0];
+    // Its title: the last heading between the table before it and this one.
+    const between = s.slice(prevEnd, m.index);
+    prevEnd = m.index + table.length;
     const heads = [...table.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/gi)].map(h => h[1].replace(/<[^>]+>/g, "").trim());
     if (!/^(lvl|level)$/i.test(heads[0] ?? "") || heads.some(h => /^you gain$/i.test(h))) continue;
+    const titles = [...between.matchAll(/<h[2-4][^>]*>([\s\S]*?)<\/h[2-4]>/gi)];
+    const title = (titles.at(-1)?.[1] ?? "").replace(/<[^>]+>/g, "").trim() || "Progression";
     // The row in force: the highest level at or below yours.
     let marked = table;
     if (level > 0) {
@@ -71,7 +75,7 @@ export function bookTables(html, level = 0) {
       const now = rows.filter(r => r.n <= level).sort((a, b) => b.n - a.n)[0];
       if (now) marked = table.slice(0, now.at) + "<tr class=\"arn-ci-now\">" + table.slice(now.at + 4);
     }
-    out.push({ title: (m[1] ?? "").replace(/<[^>]+>/g, "").trim() || "Progression", html: marked });
+    out.push({ title, html: marked });
   }
   return out;
 }
@@ -213,7 +217,7 @@ export function registerProgressionLinks() {
     const name = a.dataset.class ?? "";
     // The character whose sheet (or item) it was clicked on, for its level.
     const app = foundry.applications.instances?.get?.(a.closest(".application")?.id ?? "");
-    const doc = app?.document;
+    const doc = app?.document ?? app?.actor;
     const actor = doc instanceof Actor ? doc : doc?.parent instanceof Actor ? doc.parent : null;
     let cls = actor?.items?.find(i => i.type === "class" && baseName(i.name) === name) ?? null;
     if (!cls) {
