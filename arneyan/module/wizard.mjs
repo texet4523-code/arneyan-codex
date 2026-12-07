@@ -66,12 +66,11 @@ function bookOf(actor) {
 export function pickSlot(written, spellId, spellLevel, { rote = "" } = {}) {
   if (!written) return null;
   const lv = Object.keys(written.levels ?? {}).map(Number).filter(l => l >= spellLevel).sort((a, b) => a - b);
-  for (const l of lv) {
-    const i = written.levels[l].findIndex(e => !e.used && e.spell === spellId);
-    if (i >= 0) return { kind: "level", level: l, index: i, fill: false };
-  }
-  const si = (written.school ?? []).findIndex(e => !e.used && e.spell === spellId && e.level >= spellLevel);
-  if (si >= 0) return { kind: "school", level: written.school[si].level, index: si, fill: false };
+  // The lowest slot holding it, a School Focus slot included.
+  const holding = [];
+  for (const l of lv) { const i = written.levels[l].findIndex(e => !e.used && e.spell === spellId); if (i >= 0) holding.push({ kind: "level", level: l, index: i, fill: false }); }
+  (written.school ?? []).forEach((e, i) => { if (!e.used && e.spell === spellId && e.level >= spellLevel) holding.push({ kind: "school", level: e.level, index: i, fill: false }); });
+  if (holding.length) return holding.sort((a, b) => a.level - b.level || (a.kind === "level" ? -1 : 1))[0];
   if (rote && rote === spellId) {
     for (const l of lv) {
       const i = written.levels[l].findIndex(e => !e.used);
@@ -108,8 +107,14 @@ export function matchUsed(written, level, usedCount) {
   return { ...written, levels: { ...written.levels, [level]: list } };
 }
 
+/** Store the written record whole (a level no longer there doesn't linger in the flag). */
+async function saveWritten(cls, written, extra = {}) {
+  await cls.update({ [`flags.${SYS}.-=written`]: null });
+  return cls.update({ [`flags.${SYS}.written`]: written, ...extra });
+}
+
 /** The dialog: write a spell into each slot. Saves on the class item. */
-export async function writeSlots(actor, cls) {
+export async function writeSlots(actor, cls, draft = null) {
   if (!actor?.isOwner || !isWizard(cls)) return null;
   const caster = actor.system.casters?.find(c => c.id === cls.id);
   const counts = slotCounts(caster);
@@ -118,7 +123,8 @@ export async function writeSlots(actor, cls) {
   const before = writtenOf(cls);
   const open = openCount(actor, cls);
   const schools = focusSchools(actor);
-  const prev = (l, i) => before?.levels?.[l]?.[i] ?? null;
+  // What the player just picked (a refused try), else what was written before.
+  const prev = (l, i) => draft ? { spell: draft[`slot-${l}-${i}`] ?? "", open: !draft[`slot-${l}-${i}`] } : (before?.levels?.[l]?.[i] ?? null);
   const opt = (list, sel) => `<option value="">${open ? "Open (Open Slots)" : "(nothing)"}</option>` + list.map(s => `<option value="${s.id}"${s.id === sel ? " selected" : ""}>${esc(s.name)}${s.system.level ? ` (${ORD[s.system.level]})` : ""}${s.system.ritual ? " · Ritual" : ""}</option>`).join("");
   const rows = Object.entries(counts).map(([l, n]) => {
     const list = bookFor(book, Number(l));
@@ -165,16 +171,19 @@ export async function writeSlots(actor, cls) {
   }
   if (empty > open) {
     ui.notifications.warn(open ? `Only ${open} slot${open === 1 ? "" : "s"} can be left open (Open Slots): fill the others.` : "Write a spell into every slot.");
-    return writeSlots(actor, cls);
+    return writeSlots(actor, cls, res);
   }
   const school = schools.map((sc, k) => ({ school: sc, level: Number(res[`school-level-${k}`]) || 1, spell: res[`school-spell-${k}`] || "", used: false, at: 0 }));
   for (const s of school) {
     const sp = actor.items.get(s.spell);
-    if (sp && sp.system.level > s.level) { ui.notifications.warn(`${sp.name} is ${ORD[sp.system.level]} level: it can't sit in a ${ORD[s.level]}-level slot.`); return writeSlots(actor, cls); }
+    if (sp && sp.system.level > s.level) { ui.notifications.warn(`${sp.name} is ${ORD[sp.system.level]} level: it can't sit in a ${ORD[s.level]}-level slot.`); return writeSlots(actor, cls, res); }
   }
   const ritualQuick = [res["quick-0"], res["quick-1"]].filter(Boolean);
+  // Written again mid-day: the slots already spent stay spent (the first of each level, as many as the pips show).
+  const spent = Array.from({ length: 10 }, (_, i) => Number(cls.system.slotsUsed?.[i]) || 0);
+  for (const [l, list] of Object.entries(levels)) list.forEach((e, i) => { if (i < (spent[l] ?? 0)) Object.assign(e, { used: true, at: 1 }); });
   const written = { levels, school, rote: res.rote ?? before?.rote ?? "", mastery: res.mastery ?? before?.mastery ?? "", ritualQuick, due: false };
-  await cls.update({ [`flags.${SYS}.written`]: written, "system.slotsUsed": Array(10).fill(0) });
+  await saveWritten(cls, written);
   const names = id => actor.items.get(id)?.name ?? "open";
   ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-book-open"></i> <span>${esc(actor.name)} writes the day's spells</span></header>
     <ul>${Object.entries(levels).map(([l, list]) => `<li><strong>${ORD[l]}:</strong> ${list.map(e => esc(names(e.spell))).join(", ")}</li>`).join("")}${school.filter(s => s.spell).map(s => `<li><strong>${esc(s.school)} (${ORD[s.level]}):</strong> ${esc(names(s.spell))}</li>`).join("")}</ul></div>` });
@@ -186,11 +195,18 @@ export async function writeSlots(actor, cls) {
  * means don't cast; null when the Wizard has written nothing (the old way: any slot of the spell's level).
  */
 export async function castWritten(actor, cls, spell) {
-  const written = writtenOf(cls);
-  if (!written?.levels) return null;
+  const stored = writtenOf(cls);
   const lvl = Number(spell.system?.level) || 0;
   // Spell Mastery: no slot.
-  if (written.mastery && written.mastery === spell.id && levelOf(cls) >= 20) return { ok: true, note: "Spell Mastery: no slot spent." };
+  if (stored?.mastery && stored.mastery === spell.id && levelOf(cls) >= 20) return { ok: true, note: "Spell Mastery: no slot spent." };
+  if (!stored?.levels) return null;
+  // Slots gained since writing (a new level, more Intelligence) are open until the next long rest.
+  const written = foundry.utils.deepClone(stored);
+  const counts = slotCounts(actor.system.casters?.find(c => c.id === cls.id));
+  for (const [l, n] of Object.entries(counts)) {
+    const list = (written.levels[l] ??= []);
+    while (list.length < n) list.push({ spell: "", used: false, open: true, at: 0 });
+  }
   // A Ritual: written in a slot, or any Ritual in the book with Ritual Scholar, casts as a ritual without the slot.
   const writtenAnywhere = Object.values(written.levels).some(list => list.some(e => e.spell === spell.id)) || (written.school ?? []).some(e => e.spell === spell.id);
   if (spell.system?.ritual && (writtenAnywhere || feature(actor, "Ritual Scholar"))) {
@@ -204,16 +220,16 @@ export async function castWritten(actor, cls, spell) {
     return { ok: false };
   }
   const now = Date.now();
-  const upd = foundry.utils.deepClone(written);
+  const upd = written;
   if (p.kind === "school") Object.assign(upd.school[p.index], { used: true, at: now });
   else Object.assign(upd.levels[p.level][p.index], { used: true, at: now, ...(p.fill ? { spell: spell.id } : {}) });
-  const changes = { [`flags.${SYS}.written`]: upd };
+  const changes = {};
   if (p.kind === "level") {
     const used = Array.from({ length: 10 }, (_, i) => cls.system.slotsUsed?.[i] ?? 0);
     used[p.level] += 1;
     changes["system.slotsUsed"] = used;
   }
-  await cls.update(changes);
+  await saveWritten(cls, upd, changes);
   const where = p.kind === "school" ? `your ${upd.school[p.index].school} slot (${ORD[p.level]})` : `a ${ORD[p.level]}-level slot`;
   return { ok: true, slotLevel: p.level, note: p.fill ? `Open Slots: written into ${where} as it is cast.` : p.rote ? `Rote Learning: cast from ${where}.` : `Cast from ${where}.` };
 }

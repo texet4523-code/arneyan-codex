@@ -14,6 +14,8 @@ assert.deepEqual(W.pickSlot(w, "mm", 1), { kind: "level", level: 1, index: 0, fi
 assert.deepEqual(W.pickSlot(w, "web", 2), { kind: "level", level: 2, index: 1, fill: true }, "Open Slots");
 assert.deepEqual(W.pickSlot(w, "fb", 3), { kind: "school", level: 3, index: 0, fill: false }, "School Focus");
 assert.equal(W.pickSlot(w, "fb", 3, {}).kind, "school");
+// Review: a School Focus slot of a lower level is spent before a higher one holding the same spell.
+assert.deepEqual(W.pickSlot({ levels: { 5: [{ spell: "fb", used: false }] }, school: [{ level: 3, spell: "fb", used: false }] }, "fb", 3), { kind: "school", level: 3, index: 0, fill: false });
 assert.equal(W.pickSlot({ levels: { 1: [{ spell: "mm", used: true }] } }, "mm", 1), null, "spent");
 assert.deepEqual(W.pickSlot({ levels: { 2: [{ spell: "web", used: false }] } }, "sleep", 1, { rote: "sleep" }), { kind: "level", level: 2, index: 0, fill: false, rote: true }, "Rote Learning");
 assert.equal(W.pickSlot({ levels: { 1: [{ spell: "mm", used: false }] } }, "web", 2), null, "a 2nd-level spell never in a 1st-level slot");
@@ -35,4 +37,7 @@ assert.match(read("module/documents.mjs"), /W\.castWritten\(actor, wizCls, this\
 assert.match(read("module/documents.mjs"), /restWizard\(this\)/);
 assert.match(read("templates/actor/actor-sheet.hbs"), /data-action="writeSlots"/);
 assert.match(read("module/arneyan.mjs"), /registerWizard\(\)/);
+const ids = JSON.parse(fs.readFileSync(new URL("../build/data/feature_ids.json", import.meta.url), "utf8"));
+for (const k of ["Wizard|Decipher", "Wizard|Held Rite", "Wizard|Ritual Scholar", "Wizard|Your Master's Book", "Wizard|Open Slots"]) assert.ok(ids.features[k], k);
+assert.match(read("module/wizard.mjs"), /the slots already spent stay spent/);
 console.log("wizard174: ok");

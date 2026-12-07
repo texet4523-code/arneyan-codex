@@ -1849,6 +1849,7 @@ export class ArneyanItem extends Item {
     const sys = this.system;
     let dc = null;
     let caster = null;
+    let wizardNote = "";
     if (actor?.system.noCast) return ui.notifications.warn(`${actor.name} cannot cast spells right now (${actor.mods.sources("no.cast").join(", ")}).`);
     if (this._forsakenBlocked()) return null;
     if (actor && canvas?.scene) (await import("./qol.mjs")).warnSpellRange(actor, this);
@@ -1859,8 +1860,8 @@ export class ArneyanItem extends Item {
       const W = wizCls && /^wizard\b/i.test(wizCls.name) ? await import("./wizard.mjs") : null;
       const wrote = W ? await W.castWritten(actor, wizCls, this) : null;
       if (wrote && !wrote.ok) return null;
-      if (wrote) this._wizardNote = wrote.note;
-      else if (W) this._wizardNote = "Write your slots after a long rest (the Spells tab): until then any slot of the level is spent.";
+      if (wrote) wizardNote = wrote.note;
+      else if (W) wizardNote = "Write your slots after a long rest (the Spells tab): until then any slot of the level is spent.";
       if (caster && sys.level > 0 && !wrote) {
         const slot = caster.slots[sys.level];
         if (slot.total <= 0) return ui.notifications.warn(`${caster.name} has no ${ARNEYAN.spellLevels[sys.level]}-level spell slots.`);
@@ -1898,8 +1899,7 @@ export class ArneyanItem extends Item {
     const cl = caster?.classLevel ?? actor?.system.spellcasting?.level ?? actor?.system.level ?? 1;
     const self = await this._applySelf(cl);
     const lines = [];
-    if (caster) lines.push(`<p class="arn-card-meta">Cast as ${esc(caster.name)} ${caster.classLevel}${sys.level > 0 && !this._wizardNote ? ` · ${ARNEYAN.spellLevels[sys.level]}-level slot spent` : ""}${this._wizardNote ? ` · ${esc(this._wizardNote)}` : ""}</p>`);
-    delete this._wizardNote;
+    if (caster) lines.push(`<p class="arn-card-meta">Cast as ${esc(caster.name)} ${caster.classLevel}${sys.level > 0 && !wizardNote ? ` · ${ARNEYAN.spellLevels[sys.level]}-level slot spent` : ""}${wizardNote ? ` · ${esc(wizardNote)}` : ""}</p>`);
     // Arcane Ward (Wizard 5th, books v0.10.25): a levelled spell gives temporary HP of (rule "cast.temp") x its level,
     // keeping the higher amount (it doesn't stack). It lasts until the encounter ends: the card says so.
     const ward = actor?.type === "character" && sys.level > 0 ? Math.floor(Number(actor.system.mods?.sum?.("cast.temp")) || 0) * sys.level : 0;
