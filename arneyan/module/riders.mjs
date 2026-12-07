@@ -122,7 +122,7 @@ export function ridersFor(actor, weapon, target, { melee = !weapon?.system?.rang
         out.push({ key: "spellstrike", label: `Cantrip Spellstrike, First Cut (${g})`, text: `Only if the target is ${unaware}: one more die.`, damage: { formula: g, type: cantrip.damageType || "force", noCrit: true }, item: ss, spellstrike: true });
       }
     }
-    for (const a of levelled) out.push({ key: "spellstrike", label: a.name, text: `${a.text}${firstCut ? ` First Cut: if the target is ${unaware}, it makes the spell's save with Disadvantage; and if this Spellstrike misses such a target, the spell and slot aren't lost until the end of your next turn.` : ""}`, damage: { formula: a.formula, type: a.damageType || "force", noCrit: true }, item: ss, spellstrike: true });
+    for (const a of levelled) out.push({ key: "spellstrike", label: a.name, text: `${a.text}${firstCut ? ` First Cut: if the target is ${unaware}, it makes the spell's save with Disadvantage.` : ""} Declared before you roll; if the attack misses, the spell stays held on your blade (its slot spent) and your next hit with your bonded weapon type delivers it (HB 0.10.143).`, damage: { formula: a.formula, type: a.damageType || "force", noCrit: true }, item: ss, spellstrike: true });
   }
   // Knight: Knight's Favour (10th), an extra weapon damage die once a round (on your own hit or an ally's: the ally's
   // button is on their card, below); Champion's Blow (Champion) and Honour Attack's 15th-level doubling on a hit on
@@ -266,11 +266,20 @@ async function afterSpellstrike(actor) {
     await applyItemEffect(ac, ai, featureLevel(actor, ac), [actor]);
     lines.push(`Arcane Cascade is on ${actor.name}: the first ${sl >= 9 ? "two attacks" : "attack"} against them before their next turn ${sl >= 9 ? "have" : "has"} Disadvantage.`);
   }
-  const ws = feature(actor, "Warding Strike");
-  const wi = (ws?.system?.applies ?? []).findIndex(e => (e.name || ws.name) === "Warding Strike");
-  if (wi >= 0) {
-    lines.push(`Warding Strike: ${sl >= 9 ? "every ally" : "one ally"} within 10ft of you: the first attack against ${sl >= 9 ? "each" : "it"} before your next turn has Disadvantage.`);
-    buttons.push(`<button type="button" class="arn-apply-effect" data-item-uuid="${ws.uuid}" data-index="${wi}" data-cl="${featureLevel(actor, ws)}"><i class="fa-solid fa-shield"></i> Warding Strike: apply to the targeted ${sl >= 9 ? "allies" : "ally"}</button>`);
+  // Arcane Cascade also covers one ally within 10ft (every ally from 9th; HB 0.10.145, taking in Warding Strike), and
+  // with Wardblade's Shield and Sigil every ally adjacent to you while you carry a shield.
+  const allyIdx = (ac?.system?.applies ?? []).findIndex(e => e.name === "Arcane Cascade (ally)");
+  if (allyIdx >= 0) {
+    const shield = !!feature(actor, "Shield and Sigil") && [...actor.items].some(i => i.type === "armour" && i.system?.equipped && /shield|buckler|pavis/i.test(`${i.system?.category ?? ""} ${i.name}`));
+    lines.push(`Arcane Cascade: ${sl >= 9 ? "every ally" : "one ally you choose"} within 10ft${shield ? ", and every ally adjacent to you (Shield and Sigil)" : ""}: the first attack against ${sl >= 9 || shield ? "each" : "it"} before your next turn has Disadvantage.`);
+    buttons.push(`<button type="button" class="arn-apply-effect" data-item-uuid="${ac.uuid}" data-index="${allyIdx}" data-cl="${featureLevel(actor, ac)}"><i class="fa-solid fa-shield"></i> Arcane Cascade: apply to the targeted ${sl >= 9 || shield ? "allies" : "ally"}</button>`);
+  }
+  // Driving Strike (1st): a Strength melee Spellstrike can push (Prone, Fortitude negates, from 9th). Not a rider.
+  if (feature(actor, "Spellstrike") && sl >= 1) lines.push(`Driving Strike (if the hit was a melee attack that used Strength): push the target 5ft (10ft if it is your size or smaller); into a wall, a creature or a drop it takes 1d6 bludgeoning${sl >= 9 ? `; or instead knock it Prone (Fortitude save DC ${actor.system?.classDC ?? ""} negates)` : ""}.`);
+  // Ironclad: temporary HP equal to Strength modifier + the spell's level, in heavy armour.
+  if (feature(actor, "Ironclad") && [...actor.items].some(i => i.type === "armour" && i.system?.equipped && /heavy/i.test(String(i.system?.category ?? "")))) {
+    const str = Number(actor.system?.abilities?.str?.mod) || 0;
+    lines.push(`Ironclad: temporary HP equal to ${str} (Strength) plus the spell's level (0 for a Cantrip Spellstrike)${sl >= 9 ? "; while you have them you can't be pushed or knocked Prone" : ""}.`);
   }
   if (feature(actor, "Drift Step")) lines.push("Drift Step: you can move up to 10ft now, in addition to your movement, without provoking Attacks of Opportunity.");
   if (!lines.length) return null;

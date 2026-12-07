@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
  "system": {
-  "description": "<p><strong>Touch</strong>; one creature. Deals <strong>1d8 necrotic damage</strong> plus 1 per level (maximum +10), and it cannot regain HP until the end of its next turn. Undead are immune to the healing block.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Necromancer, Witch</p>",
+  "description": "<p><strong>Touch</strong>; one creature. Deals <strong>1d8 necrotic damage</strong> plus 1 per level (maximum +6), and it cannot regain HP until the end of its next turn. Undead are immune to the healing block.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Necromancer, Witch</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -30,7 +30,7 @@
   "prepared": false,
   "save": "",
   "saveEffect": "",
-  "damage": "1d8 + min(@cl, 10)",
+  "damage": "1d8 + min(@cl, 6)",
   "damageType": "necrotic",
   "reversible": false,
   "costly": false,
@@ -47,7 +47,7 @@
  },
  "effects": [],
  "folder": "VsAUk70wD0mZrvI4",
- "sort": 42,
+ "sort": 43,
  "ownership": {
   "default": 0
  },

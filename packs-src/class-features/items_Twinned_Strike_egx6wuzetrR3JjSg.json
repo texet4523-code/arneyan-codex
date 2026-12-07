@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-sword-spin.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Once per encounter, one Levelled Spellstrike delivers two different prepared spells through the same hit.</li><li>Spend a slot for each.</li><li>The target saves against each on its own, and Spellstrike's bonus dice are added once, for the higher slot.</li><li>On a miss both are lost.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Once per encounter, one Levelled Spellstrike delivers two different spells from your slots through the same hit.</li><li>Spend a slot for each.</li><li>The target saves against each on its own, and Spellstrike's bonus dice are added once, for the higher slot.</li><li>On a miss both stay held and land together with your next hit.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -21,7 +21,7 @@
   "save": "",
   "dc": null,
   "damage": "",
-  "level": 20,
+  "level": 15,
   "className": "Spellblade",
   "activities": [
    {
@@ -31,7 +31,7 @@
     "damageType": "",
     "ability": "",
     "save": "",
-    "text": "Once per encounter: one Levelled Spellstrike delivers two different prepared spells through the same hit. Spend a slot for each; the target saves against each on its own; Spellstrike's bonus dice are added once, for the higher slot. On a miss both are lost.",
+    "text": "Once per encounter (no limit from 20th, Blade Ascendant): one Levelled Spellstrike delivers two different spells from your slots through the same hit. Spend a slot for each; the target saves against each on its own; Spellstrike's bonus dice are added once, for the higher slot. On a miss both stay held and land together with your next hit.",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 1,
@@ -55,7 +55,7 @@
  },
  "effects": [],
  "folder": "UWcluhxFPVLtUddM",
- "sort": 12,
+ "sort": 9,
  "ownership": {
   "default": 0
  },

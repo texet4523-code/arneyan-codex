@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-third-eye.svg",
  "system": {
-  "description": "<p><strong>Range 120ft</strong>; you or a willing ally, and one enemy; <strong>1 minute</strong>.</p><ul><li>The ally can teleport to within <strong>30ft</strong> of the enemy.</li><li>For <strong>1 round</strong> nothing but each other can affect either of them: no help, no spells, no hazards (effects already on them carry on).</li><li>For the minute, once on each of its turns, each of them can roll with <strong>Advantage</strong> against the other, or give the other <strong>Disadvantage</strong> on a save against its own effect.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Wizard</p>",
+  "description": "<p><strong>Range 120ft</strong>; you or a willing ally, and one enemy; <strong>1 minute</strong>.</p><ul><li>The ally can teleport to within <strong>30ft</strong> of the enemy.</li><li>For <strong>1 round</strong> nothing but each other can affect either of them: no help, no spells, no hazards (effects already on them carry on).</li><li>For the minute, once on each of its turns, each of them can roll with <strong>Advantage</strong> against the other, or give the other <strong>Disadvantage</strong> on a save against its own effect.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Wizard, Witch</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -15,7 +15,8 @@
   "className": "",
   "classes": [
    "Cleric",
-   "Wizard"
+   "Wizard",
+   "Witch"
   ],
   "school": "Divination",
   "castingTime": "1 action",

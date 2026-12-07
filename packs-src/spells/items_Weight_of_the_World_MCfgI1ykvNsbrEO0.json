@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-transform.svg",
  "system": {
-  "description": "<p><strong>Range 120ft</strong>; one creature. Crushing gravity for an instant: <strong>4d12</strong> bludgeoning damage, and it is <strong>Bleeding</strong>, taking <strong>1d12</strong> a turn instead of <strong>1d4</strong>. On a failed save it is also <strong>Stunned</strong> (stun rule) and <strong>Dazzled</strong> for <strong>1 minute</strong>. On a success it takes half damage and no stun.</p><p class=\"arn-note\">It is also <strong>Bleeding</strong>, taking <strong>1d12</strong> a turn instead of <strong>1d4</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock</p>",
+  "description": "<p><strong>Range 120ft</strong>; one creature. Crushing gravity for an instant: <strong>4d12</strong> bludgeoning damage, and it is <strong>Bleeding</strong>, taking <strong>1d12</strong> a turn instead of <strong>1d4</strong>. On a failed save it is also <strong>Stunned</strong> (stun rule) and <strong>Dazzled</strong> for <strong>1 minute</strong>. On a success it takes half damage and no stun.</p><p class=\"arn-note\">It is also <strong>Bleeding</strong>, taking <strong>1d12</strong> a turn instead of <strong>1d4</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Sorcerer</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -15,7 +15,8 @@
   "className": "",
   "classes": [
    "Wizard",
-   "Warlock"
+   "Warlock",
+   "Sorcerer"
   ],
   "school": "Transmutation",
   "castingTime": "1 action",

@@ -74,9 +74,9 @@ const R = await import("../arneyan/module/riders.mjs");
 assert.equal(R.cantripFormula("2d4", { attuned: true }), "2d4r1", "Attuned Edge: reroll 1s");
 assert.equal(R.cantripFormula("2d4", { attuned: true, sixes: true }), "2d6r1", "9th: d6s");
 assert.equal(R.cantripFormula("2d4", { extra: 1 }), "3d4", "First Cut: one more die");
-assert.equal(activities["Spell Surge|Spellblade"].uses.per, "encounter");
+assert.equal(activities["Spell Surge|Spellblade"].uses, undefined, "every levelled cast from HB 0.10.144");
 assert.equal(activities["Twinned Strike|Spellblade"].uses.per, "encounter");
-assert.equal(kf("Wardblade (Spellblade)", "Warding Strike").applies[0].rules[0].key, "adv.against.first");
+assert.equal(pack("class-features").find(f => f.name === "Arcane Cascade").system.applies[1].name, "Arcane Cascade (ally)");
 assert.match(src("riders.mjs"), /afterSpellstrike/);
 assert.match(src("documents.mjs"), /battleCasterCascade/);
 

@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-transform.svg",
  "system": {
-  "description": "<p><strong>Range 60ft</strong>. One creature, or one nonmagical object up to a <strong>10ft cube</strong>, is reduced to fine dust; <strong>Reflex negates</strong>. A Wall of Force hit by the ray is destroyed. A creature's worn and carried gear is not affected.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer</p>",
+  "description": "<p><strong>Range 60ft</strong>; one creature takes <strong>1d6 force damage per level</strong> (maximum <strong>16d6</strong>); <strong>Reflex negates</strong>.</p><ul><li>A creature this drops to <strong>0 HP</strong> is reduced to fine dust; its worn and carried gear is not affected.</li><li>Or one nonmagical object up to a <strong>10ft cube</strong> turns to dust, with no save.</li><li>A Wall of Force hit by the ray is destroyed.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -28,8 +28,8 @@
   "prepared": false,
   "save": "ref",
   "saveEffect": "Negates",
-  "damage": "",
-  "damageType": "",
+  "damage": "(min(@cl, 16))d6",
+  "damageType": "force",
   "reversible": false,
   "costly": false,
   "template": {

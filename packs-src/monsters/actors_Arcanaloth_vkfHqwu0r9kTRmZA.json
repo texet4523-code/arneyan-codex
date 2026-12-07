@@ -235,7 +235,7 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
    "system": {
-    "description": "<p><strong>Range 150ft</strong>; missiles strike automatically, each dealing <strong>1d4+1 force damage</strong>. 1 missile per two levels (minimum 1, maximum 5); split among targets as you choose. <strong>No save</strong>; Shield blocks them.</p><p class=\"arn-note\">The damage button rolls every missile at one target. Split between targets, each missile deals <strong>1d4+1</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer, Spellblade, Necromancer</p>",
+    "description": "<p><strong>Range 150ft</strong>; missiles strike automatically, each dealing <strong>1d4+1 force damage</strong>. 1 missile per two levels (minimum 1, maximum 3); split among targets as you choose. <strong>No save</strong>; Shield blocks them.</p><p class=\"arn-note\">The damage button rolls every missile at one target. Split between targets, each missile deals <strong>1d4+1</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer, Spellblade, Necromancer</p>",
     "source": {
      "book": "phb",
      "page": 0,
@@ -652,7 +652,7 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-magic-shield.svg",
    "system": {
-    "description": "<p><strong>Range 60ft</strong>; extraplanar creatures (outsiders, elementals, summoned or conjured creatures) with a total of 2 Levels per caster level, within a <strong>30ft radius</strong> (lowest Level first).</p><ul><li>Each creature that fails a <strong>Will save</strong> is sent to its home plane and cannot return by its own power for <strong>24 hours</strong>; <strong>Will negates</strong>.</li><li>If you hold an item the creature hates or fears, its save has <strong>Disadvantage</strong>.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Cleric, Paladin, Warlock, Spellblade</p>",
+    "description": "<p><strong>Range 60ft</strong>; extraplanar creatures (outsiders, elementals, summoned or conjured creatures) with a total of 2 Levels per caster level (at most 24), within a <strong>30ft radius</strong> (lowest Level first).</p><ul><li>Each creature that fails a <strong>Will save</strong> is sent to its home plane and cannot return by its own power for <strong>24 hours</strong>; <strong>Will negates</strong>.</li><li>If you hold an item the creature hates or fears, its save has <strong>Disadvantage</strong>.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Cleric, Paladin, Warlock, Spellblade</p>",
     "source": {
      "book": "phb",
      "page": 0,
@@ -980,7 +980,7 @@
      "page": 0,
      "url": "https://arneyan-wiki.pages.dev/#/rules/spells/finger-of-death"
     },
-    "level": 7,
+    "level": 8,
     "className": "",
     "classes": [
      "Wizard",

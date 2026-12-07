@@ -50,7 +50,7 @@ assert.equal(sp("Doom Mark").system.concentration, true);
 const bh = sp("Bigby's Hand").system;
 assert.equal(bh.concentration, true);
 assert.equal(bh.save, "ref");
-assert.equal(bh.damage, "(max(1, min(floor(@cl/2), 10)))d8");
+assert.equal(bh.damage, "(max(1, min(floor(@cl/2), 7)))d8");   // 7d8 at most from HB 0.10.146
 assert.deepEqual(approved["spells/QVzdNF6DNXCpICzW"].applies[0].statuses, ["restrained"]);
 assert.ok(S.ATTACKER_SPELLS.includes("Bigby's Hand"));
 assert.ok(!S.ATTACKER_SPELLS.some(n => /Clenched|Crushing|Interposing/.test(n)));

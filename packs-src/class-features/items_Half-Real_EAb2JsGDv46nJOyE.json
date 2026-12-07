@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-domino-mask.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Damage your Illusion spells deal can drop a creature to <strong>0 HP</strong>, even where the spell calls its damage nonlethal (Phantasmal Force).</li><li>Shadow Monsters deals full damage to creatures that haven't seen through it, and half to those that have.</li><li>You always have Shadow Monsters prepared; it doesn't count against your prepared spells.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Damage your Illusion spells deal can drop a creature to <strong>0 HP</strong>, even where the spell calls its damage nonlethal (Phantasmal Force, Greater Phantasmal Force).</li><li>Shadow Monsters deals full damage to creatures that haven't seen through it, and half to those that have.</li><li>You always have Shadow Monsters prepared; it doesn't count against your prepared spells.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

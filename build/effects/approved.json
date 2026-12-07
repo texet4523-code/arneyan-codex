@@ -2185,10 +2185,22 @@
       "value": "1:1, 9:2"
      }
     ]
+   },
+   {
+    "name": "Arcane Cascade (ally)",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "adv.against.first",
+      "value": -1
+     }
+    ]
    }
   ],
-  "summary": "After a Spellstrike hits: until your next turn, the first attack against you has Disadvantage (the first two from 9th).",
-  "manual": "Apply it after a Spellstrike that hits.",
+  "summary": "After a Spellstrike hits: until your next turn, the first attack against you has Disadvantage (the first two from 9th), and the first attack against one ally within 10ft you choose (every ally from 9th; HB 0.10.145).",
+  "manual": "Apply it after a Spellstrike that hits; the ally part from the Spellstrike card's button, to the targeted allies.",
   "confidence": "high"
  },
  "class-features/c8cIjNbSP58apy0Z": {
@@ -11737,28 +11749,6 @@
   ],
   "summary": "Two marked creatures at once (Marked Prey on each); a reminder of the save Disadvantage on Hunter's Tricks and traps.",
   "manual": "The save Disadvantage is the target's: roll it with Disadvantage.",
-  "confidence": "high"
- },
- "kits/R1eV7jWfi2Jwwa8R#0": {
-  "name": "Warding Strike",
-  "from": "Wardblade (Spellblade)",
-  "container": "applies",
-  "applies": [
-   {
-    "name": "Warding Strike",
-    "target": "target",
-    "rounds": 1,
-    "statuses": [],
-    "rules": [
-     {
-      "key": "adv.against.first",
-      "value": -1
-     }
-    ]
-   }
-  ],
-  "summary": "When your Spellstrike hits: an ally within 10ft (every ally within 10ft from 9th) has Disadvantage on the first attack against it before your next turn.",
-  "manual": "Target the ally (allies from 9th) within 10ft, then apply it from the Spellstrike's follow-up card.",
   "confidence": "high"
  },
  "kits/dWniHH5zutMXSbVj#2": {

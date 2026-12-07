@@ -368,7 +368,7 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-charm.svg",
    "system": {
-    "description": "<p><strong>Range 90ft</strong>; <strong>15ft radius</strong>. Creatures with a total of <strong>2d4</strong> Levels + your caster level fall <strong>Unconscious</strong> for <strong>1d4</strong> minutes (lowest Level first; creatures of Level 5 or higher unaffected); damage wakes a sleeper. <strong>Will negates</strong>. Undead and constructs are immune.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Warlock, Sorcerer, Bard, Necromancer, Witch</p>",
+    "description": "<p><strong>Range 90ft</strong>; <strong>15ft radius</strong>.</p><ul><li>Creatures with a total of <strong>2d4</strong> Levels + your caster level (at most 6) fall <strong>Unconscious</strong> for <strong>1d4</strong> minutes (lowest Level first; creatures of Level 5 or higher unaffected); damage wakes a sleeper. <strong>Will negates</strong>.</li><li>Undead and constructs are immune.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Warlock, Sorcerer, Bard, Necromancer, Witch</p>",
     "source": {
      "book": "phb",
      "page": 0,
@@ -444,7 +444,7 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
    "system": {
-    "description": "<p><strong>60ft cone</strong>. Deals <strong>1d6 cold damage</strong> per level (maximum <strong>15d6</strong>); <strong>Reflex halves</strong>. Creatures reduced to <strong>0 HP</strong> or below are frozen solid. Unattended water in the area freezes.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer</p>",
+    "description": "<p><strong>60ft cone</strong>. Deals <strong>1d6 cold damage</strong> per level (maximum <strong>14d6</strong>); <strong>Reflex halves</strong>. Creatures reduced to <strong>0 HP</strong> or below are frozen solid. Unattended water in the area freezes.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer</p>",
     "source": {
      "book": "phb",
      "page": 0,
@@ -467,7 +467,7 @@
     "prepared": false,
     "save": "ref",
     "saveEffect": "Half",
-    "damage": "(min(@cl, 15))d6",
+    "damage": "(min(@cl, 14))d6",
     "damageType": "cold",
     "reversible": false,
     "costly": false,

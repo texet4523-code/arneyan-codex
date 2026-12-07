@@ -84,7 +84,7 @@ export const PACT_PATHS = PACT_DATA;
  * servant's HP is the table's. `level` is kept for callers. */
 export const pactDoubled = (tier, level = 99) => tier <= 2;
 /** Warlock level each tier unlocks at, and the slot level it spends (Tier 4 needs Pact Summons (Tier 4): a 5th-level slot). */
-export const PACT_TIERS = [{ tier: 1, level: 3, slot: 1 }, { tier: 2, level: 7, slot: 2 }, { tier: 3, level: 11, slot: 3 }, { tier: 4, level: 15, slot: 5 }];
+export const PACT_TIERS = [{ tier: 1, level: 3, slot: 1 }, { tier: 2, level: 6, slot: 2 }, { tier: 3, level: 9, slot: 3 }, { tier: 4, level: 15, slot: 5 }];
 /** A combat summons lasts 1 minute, a ritual summons (10 minutes to call) 1 hour. */
 export const PACT_MODES = { combat: { label: "Combat summons (your action, 1 minute)", seconds: MINUTE }, ritual: { label: "Ritual summons (10 minutes, lasts 1 hour)", seconds: HOUR },
   bound: { label: "Persistent Summon (a combat summons of your highest tier, no slot)", seconds: MINUTE } };

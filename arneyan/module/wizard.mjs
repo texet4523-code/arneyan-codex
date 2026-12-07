@@ -10,6 +10,10 @@
  * - Rote Learning (Apprentice kit): its 1st-level spell casts from any slot of 1st level or higher.
  * - Spell Mastery (20th): its spell needs no slot.
  *
+ * The Spellblade writes its slots the same way (HB 0.10.145, K400), with one Open Slot and none of the Wizard's School
+ * Focus, Rote Learning, Spell Mastery or ritual features; Warded Self (a spell that targets only you lasts twice as
+ * long) is a note on the cast.
+ *
  * Kept on the Wizard class item: flags.arneyan.written = { levels: { "1": [{ spell, used, open, at }] }, school: [{
  * level, spell, used, school }], rote, mastery }. A Wizard with nothing written casts as before (with a reminder), so
  * an older character keeps working until its player writes.
@@ -20,12 +24,16 @@ const SYS = "arneyan";
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
 const ORD = ["Cantrip", "1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th"];
 
-export const isWizard = cls => cls?.type === "class" && /^wizard\b/i.test(String(cls.name ?? ""));
+/** A class whose slots hold written spells: the Wizard, and the Spellblade from HB 0.10.145. */
+export const VANCIAN = /^(wizard|spellblade)\b/i;
+export const isWizard = cls => cls?.type === "class" && VANCIAN.test(String(cls.name ?? ""));
+const isSpellblade = cls => /^spellblade\b/i.test(String(cls?.name ?? ""));
 const feature = (actor, name) => [...(actor?.items ?? [])].find(i => ["ability", "feat"].includes(i.type) && i.name === name) ?? null;
 const levelOf = cls => Number(cls?.system?.levels) || 0;
 
 /** How many slots may be left open (Open Slots: 1, 2 from 10th). Pure. */
 export function openCount(actor, cls) {
+  if (isSpellblade(cls)) return 1;
   return feature(actor, "Open Slots") ? (levelOf(cls) >= 10 ? 2 : 1) : 0;
 }
 
@@ -55,9 +63,10 @@ export function bookFor(spells, level, school = "") {
     .sort((a, b) => (b.system.level - a.system.level) || a.name.localeCompare(b.name));
 }
 
-/** The Wizard's spells (its own and those with no class), the spellbook as the sheet holds it. */
-function bookOf(actor) {
-  return [...actor.items].filter(i => i.type === "spell" && (!i.system?.className || /^wizard$/i.test(i.system.className)));
+/** The class's spells (its own and those with no class), the spellbook as the sheet holds it. */
+function bookOf(actor, cls) {
+  const own = String(cls?.name ?? "Wizard").split(/\s*\(/)[0].toLowerCase();
+  return [...actor.items].filter(i => i.type === "spell" && (!i.system?.className || String(i.system.className).toLowerCase() === own));
 }
 
 /**
@@ -120,14 +129,14 @@ export async function writeSlots(actor, cls, draft = null) {
   if (!actor?.isOwner || !isWizard(cls)) return null;
   const caster = actor.system.casters?.find(c => c.id === cls.id);
   const counts = slotCounts(caster);
-  const book = bookOf(actor);
+  const book = bookOf(actor, cls);
   if (!Object.keys(counts).length) return ui.notifications.info(`${actor.name} has no spell slots yet.`);
   const before = writtenOf(cls);
   const open = openCount(actor, cls);
   const schools = focusSchools(actor);
   // What the player just picked (a refused try), else what was written before.
   const prev = (l, i) => draft ? { spell: draft[`slot-${l}-${i}`] ?? "", open: !draft[`slot-${l}-${i}`] } : (before?.levels?.[l]?.[i] ?? null);
-  const opt = (list, sel) => `<option value="">${open ? "Open (Open Slots)" : "(nothing)"}</option>` + list.map(s => `<option value="${s.id}"${s.id === sel ? " selected" : ""}>${esc(s.name)}${s.system.level ? ` (${ORD[s.system.level]})` : ""}${s.system.ritual ? " · Ritual" : ""}</option>`).join("");
+  const opt = (list, sel) => `<option value="">${open ? "Open (filled as you cast)" : "(nothing)"}</option>` + list.map(s => `<option value="${s.id}"${s.id === sel ? " selected" : ""}>${esc(s.name)}${s.system.level ? ` (${ORD[s.system.level]})` : ""}${s.system.ritual ? " · Ritual" : ""}</option>`).join("");
   const rows = Object.entries(counts).map(([l, n]) => {
     const list = bookFor(book, Number(l));
     const sels = Array.from({ length: n }, (_, i) => {

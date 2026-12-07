@@ -439,7 +439,7 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-holy-symbol.svg",
    "system": {
-    "description": "<p><strong>Range 60ft</strong>; a spectral weapon for <strong>1 round per level</strong>.</p><ul><li>Each round on your turn it strikes one creature within <strong>5ft</strong> of it automatically, no roll: <strong>1d6 + 1 per three levels force damage</strong> (maximum <strong>1d6+4</strong>).</li><li>You move it up to <strong>30ft</strong> per round.</li><li>AC 15, <strong>10 HP</strong>; destroyed by dispel.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Paladin</p>",
+    "description": "<p><strong>Range 60ft</strong>; a spectral weapon for <strong>1 round per level</strong>.</p><ul><li>Each round on your turn it strikes one creature within <strong>5ft</strong> of it automatically, no roll: <strong>1d6 + 1 per three levels force damage</strong> (maximum <strong>1d6+2</strong>).</li><li>You move it up to <strong>30ft</strong> per round.</li><li>AC 15, <strong>10 HP</strong>; destroyed by dispel.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Paladin</p>",
     "source": {
      "book": "phb",
      "page": 0,
@@ -462,7 +462,7 @@
     "prepared": false,
     "save": "",
     "saveEffect": "",
-    "damage": "1d6 + min(floor(@cl/3), 4)",
+    "damage": "1d6 + min(floor(@cl/3), 2)",
     "damageType": "force",
     "reversible": false,
     "costly": false,
@@ -499,7 +499,7 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
    "system": {
-    "description": "<p><strong>Range 30ft</strong>; one creature.</p><ul><li>It takes <strong>1d6 necrotic damage</strong> per two levels (minimum <strong>4d6</strong>, maximum <strong>10d6</strong>); <strong>Fortitude halves</strong>.</li><li>Plant creatures take maximum damage on a failed save and half of it on a success.</li><li>Undead and constructs are immune.</li><li>Nonmagical plants within <strong>5ft</strong> of the target wither and die.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Druid, Warlock, Witch, Necromancer</p>",
+    "description": "<p><strong>Range 30ft</strong>; one creature.</p><ul><li>It takes <strong>1d6 necrotic damage</strong> per two levels (minimum <strong>4d6</strong>, maximum <strong>6d6</strong>); <strong>Fortitude halves</strong>.</li><li>Plant creatures take maximum damage on a failed save and half of it on a success.</li><li>Undead and constructs are immune.</li><li>Nonmagical plants within <strong>5ft</strong> of the target wither and die.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Druid, Warlock, Witch, Necromancer</p>",
     "source": {
      "book": "phb",
      "page": 0,

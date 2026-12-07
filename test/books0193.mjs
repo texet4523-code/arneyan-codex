@@ -8,13 +8,13 @@ const dir = new URL("../packs-src/spells/", import.meta.url);
 const spells = Object.fromEntries(fs.readdirSync(dir).map(f => JSON.parse(fs.readFileSync(new URL(f, dir), "utf8")))
   .filter(s => s.system).map(s => [s.name, s.system]));
 const want = {
-  "Chill Touch": "1d8 + min(@cl, 10)",
+  "Chill Touch": "1d8 + min(@cl, 6)",
   "Circle of Death": "(max(1, min(floor(@cl/2), 8)))d6",
-  "Cloudkill": "(max(1, min(floor(@cl/2), 8)))d6",
+  "Cloudkill": "(max(1, min(floor(@cl/2), 7)))d6",
   "Insect Plague": "(max(1, min(floor(@cl/2), 6)))d6",
-  "Creeping Doom": "(max(1, min(floor(@cl/2), 10)))d6",
+  "Creeping Doom": "(max(1, min(floor(@cl/2), 9)))d6",
   "Incendiary Cloud": "(max(1, min(floor(@cl/2), 10)))d6",
-  "Shatter": "(max(1, min(floor(@cl/2), 5)))d6"
+  "Shatter": "(max(1, min(floor(@cl/2), 4)))d6"
 };
 for (const [n, f] of Object.entries(want)) assert.equal(spells[n].damage, f, n);
 assert.equal(spells["Circle of Death"].damageType, "necrotic");

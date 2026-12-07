@@ -448,7 +448,7 @@ export async function writeScroll(spell) {
   const pay = await DialogV2.wait({
     window: { title: `Write a scroll: ${spell.name}` }, classes: ["arneyan"],
     content: `<p>Writing it takes <strong>${time}</strong> and <strong>${priceText(cost)}</strong>${spell.system.costly ? " plus the spell's costly components" : ""}. You can write no more scrolls a month than your casting-stat modifier (minimum 1).</p>
-      <p class="arn-muted">The scroll keeps your caster level (${cl}) and spell DC${dc ? ` (${dc})` : ""}; read by someone outside its tradition it casts at caster level ${Math.max(1, 2 * (Number(spell.system?.level) || 0) - 1)} with DC ${12 + (Number(spell.system?.level) || 0)}.</p>`,
+      <p class="arn-muted">Its spell works at caster level ${scrollCasterLevel(spell.system?.level)} (the lowest that can cast it), whoever reads it. It keeps your spell DC${dc ? ` (${dc})` : ""}; read by someone outside its tradition it uses DC ${12 + (Number(spell.system?.level) || 0)}.</p>`,
     buttons: [
       { action: "pay", label: `Write it and pay ${priceText(cost)}`, icon: "fa-solid fa-coins", default: true },
       { action: "free", label: "Write it (paid already)", icon: "fa-solid fa-scroll" },
@@ -496,7 +496,9 @@ export async function readScroll(item, event) {
   if (!actor || !sp) return item.toChat();
   if (actor.system.noCast) return ui.notifications.warn(`${actor.name} cannot cast right now.`);
   const lvl = Number(sp.system?.level) || 0;
-  const cl = item.system.scroll.cl || Math.max(1, 2 * lvl - 1);
+  // HB 0.10.150 (K406): a scroll's spell works at the lowest caster level that can cast it (2 x spell level - 1),
+  // whoever reads it or wrote it. Its DC is still the writer's (Potency).
+  const cl = scrollCasterLevel(lvl);
   const dc = item.system.scroll.dc || 12 + lvl;
   if (!item.system.identified) {
     const casters = actor.system.casters ?? [];
@@ -510,12 +512,14 @@ export async function readScroll(item, event) {
     if (msg?.canUserModify?.(game.user, "update")) await msg.setFlag(SYS, "scroll", { actorUuid: actor.uuid, dc: 10 + lvl, castDc: dc, cl, ok, cast: ok, spell: foundry.utils.deepClone(sp) }).catch(() => null);
     if (!ok) return useUp(item);
   }
-  // A scroll keeps its writer's caster level and DC; read by someone outside its tradition (arcane, or divine and
-  // nature), it casts at caster level 2 x spell level - 1 with DC 12 + spell level (Spellcasting, Scrolls). Which
-  // tradition the reader has is the table's call, so the card says both.
+  // A scroll keeps its writer's DC; read by someone outside its tradition (arcane, or divine and nature) it uses DC 12 +
+  // spell level (Spellcasting, Scrolls). Which tradition the reader has is the table's call, so the card says both.
   await castSpellCard(actor, sp, { cl, dc, from: "a scroll", note: scrollOutsideNote(sp, cl, dc) });
   return useUp(item);
 }
+
+/** A scroll's caster level (HB 0.10.150): the lowest that can cast the spell, 2 x level - 1, at least 1. Pure. */
+export const scrollCasterLevel = level => Math.max(1, 2 * (Number(level) || 0) - 1);
 
 /** A scroll's line for a reader outside its tradition, when that reads differently ("" when it doesn't). */
 export function scrollOutsideNote(sp, cl, dc) {
@@ -533,8 +537,10 @@ export function scrollOutsideNote(sp, cl, dc) {
 export async function castSpellCard(actor, sp, { cl, dc, from, note = "" }) {
   // Casting ends what ends on a cast (Invisibility), from a scroll, a wand or an innate spell alike.
   await endOnAction(actor, "cast").catch(() => null);
-  const data = { cl, level: actor.system.level ?? cl };
   const s = sp.system ?? {};
+  // Growth stops (HB 0.10.146): its power grows only to caster level 4 + twice its level (documents.mjs growthCap).
+  const lvl0 = Number(s.level) || 0;
+  const data = { cl: lvl0 >= 1 ? Math.min(Number(cl) || 0, 4 + 2 * lvl0) : cl, level: actor.system.level ?? cl };
   const out = [`<p class="arn-card-meta">From ${esc(from)} · caster level ${cl}${s.save ? ` · DC ${dc}` : ""}</p>`];
   if (note) out.push(`<p class="arn-card-meta arn-muted">${esc(note)}</p>`);
   // A touch spell from a scroll or wand: an attack, not a save (touch.mjs); a cure heals an ally with neither.

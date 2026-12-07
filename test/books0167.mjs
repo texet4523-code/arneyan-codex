@@ -19,7 +19,7 @@ assert.equal(ward.folder, kit("Bladebound").folder);
 assert.ok(ward.system.description.includes("First taught in Aldori"));
 assert.ok(!ward.system.description.includes("Boldock"));
 assert.ok(drift.system.description.includes("Keepers' Road") && !drift.system.description.includes("Red Waste"));
-assert.ok(ward.system.features.filter(x => x.name !== "Reshapes")[0].description.includes("in addition to Arcane Cascade"));
+assert.ok(ward.system.features.filter(x => x.name !== "Reshapes")[0].description.includes("Arcane Cascade also covers every ally adjacent to you"));
 assert.equal(ward.system.features.filter(x => x.name !== "Reshapes")[1].rules[0].key, "adv.check");
 assert.equal(drift.system.features.filter(x => x.name !== "Reshapes")[1].rules[0].key, "adv.check");
 // L81: M&T item homes (the items M&T builds; the Catalogue's staples follow the Catalogue).

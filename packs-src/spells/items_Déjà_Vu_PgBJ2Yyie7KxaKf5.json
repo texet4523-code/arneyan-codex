@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-charm.svg",
  "system": {
-  "description": "<p><strong>Range 100ft</strong>; one creature.</p><ul><li>On a failed save, whatever it does on its next turn it must repeat on the turn after: the same attack against the same creature, the same move in the same direction.</li><li>If it can't repeat an action (a spent spell, a dead target), it acts freely but is <strong>Addled</strong> until its turn ends.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Warlock, Bard</p>",
+  "description": "<p><strong>Range 100ft</strong>; one creature.</p><ul><li>On a failed save, whatever it does on its next turn it must repeat on the turn after: the same attack against the same creature, the same move in the same direction.</li><li>If it can't repeat an action (a spent spell, a dead target), it acts freely but is <strong>Addled</strong> until its turn ends.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Warlock, Bard, Witch</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -17,7 +17,8 @@
    "Wizard",
    "Illusionist",
    "Warlock",
-   "Bard"
+   "Bard",
+   "Witch"
   ],
   "school": "Enchantment",
   "castingTime": "1 action",
@@ -47,7 +48,7 @@
  },
  "effects": [],
  "folder": "VsAUk70wD0mZrvI4",
- "sort": 52,
+ "sort": 53,
  "ownership": {
   "default": 0
  },

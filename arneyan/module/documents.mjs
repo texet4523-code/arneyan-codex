@@ -20,6 +20,15 @@ import { regenFor, stoppingType } from "./regen.mjs";
 import { attacksOf } from "./multiattack.mjs";
 
 /** Versatile's two-handed die: the leading dice one size up (d4 to d6, d6 to d8, d8 to d10, d10 to d12; 2d4 to 2d6). */
+/**
+ * Growth stops (HB 0.10.146, K402): a spell's power grows with caster level only up to 4 + twice its level (6th for a
+ * 1st-level spell, 20th for 8th and 9th). Cantrips grow by their own steps (5th, 11th, 17th). Pure.
+ */
+export function growthCap(cl, spellLevel) {
+  const lvl = Number(spellLevel) || 0, c = Number(cl) || 0;
+  return lvl >= 1 ? Math.min(c, 4 + 2 * lvl) : c;
+}
+
 export function versatileStep(formula) {
   return String(formula ?? "").replace(/^(\d*)d(4|6|8|10)\b/i, (m, n, d) => `${n}d${{ 4: 6, 6: 8, 8: 10, 10: 12 }[d]}`);
 }
@@ -1464,7 +1473,7 @@ export class ArneyanActor extends Actor {
     const items = [];
     for (const c of this.items.filter(i => i.type === "class")) items.push({ _id: c.id, "system.slotsUsed": Array(10).fill(0) });
     // A Wizard writes the day's spells into its slots (wizard.mjs): a card with the button, every slot unused.
-    if (this.items.some(i => i.type === "class" && /^wizard\b/i.test(i.name))) (await import("./wizard.mjs")).restWizard(this).catch(err => console.warn("Arneyan | wizard", err));
+    if (this.items.some(i => i.type === "class" && /^(wizard|spellblade)\b/i.test(i.name))) (await import("./wizard.mjs")).restWizard(this).catch(err => console.warn("Arneyan | wizard", err));
     for (const a of this.items.filter(i => ["ability", "feat"].includes(i.type) && ["day", "rest", "encounter"].includes(i.system.uses?.per) && i.system.uses.max > 0)) {
       items.push({ _id: a.id, "system.uses.value": a.system.uses.max });
     }
@@ -1857,11 +1866,14 @@ export class ArneyanItem extends Item {
       caster = this.caster;
       // A Wizard's slots hold spells (wizard.mjs, HB 0.10.140): the slot this spell is written in.
       const wizCls = caster && sys.level > 0 ? actor.items.get(caster.id) : null;
-      const W = wizCls && /^wizard\b/i.test(wizCls.name) ? await import("./wizard.mjs") : null;
+      const W = wizCls && /^(wizard|spellblade)\b/i.test(wizCls.name) ? await import("./wizard.mjs") : null;
       const wrote = W ? await W.castWritten(actor, wizCls, this) : null;
       if (wrote && !wrote.ok) return null;
       if (wrote) wizardNote = wrote.note;
       else if (W) wizardNote = "Write your slots after a long rest (the Spells tab): until then any slot of the level is spent.";
+      // Spellblade, Warded Self (HB 0.10.145): a spell that targets only you lasts twice as long.
+      if (wizCls && /^spellblade\b/i.test(wizCls.name) && /^self$/i.test(String(sys.range ?? "").trim()) && !sys.template?.type)
+        wizardNote = [wizardNote, "Warded Self: it lasts twice as long."].filter(Boolean).join(" ");
       if (caster && sys.level > 0 && !wrote) {
         const slot = caster.slots[sys.level];
         if (slot.total <= 0) return ui.notifications.warn(`${caster.name} has no ${ARNEYAN.spellLevels[sys.level]}-level spell slots.`);
@@ -1971,10 +1983,10 @@ export class ArneyanItem extends Item {
     const data = actor?.getRollData?.() ?? {};
     if (this.type === "spell" && actor?.type === "character") {
       const c = this.caster;
-      data.cl = c?.classLevel ?? actor.system.level;
+      data.cl = growthCap(c?.classLevel ?? actor.system.level, this.system.level);
       data.mod = c?.mod ?? 0;
     } else if (actor?.type === "npc") {
-      data.cl = actor.system.level;
+      data.cl = this.type === "spell" ? growthCap(actor.system.level, this.system.level) : actor.system.level;
     } else if (actor && ["ability", "feat"].includes(this.type)) {
       // A feature's damage that grows with its class level (Eldritch Blast: 1d6 at 1st up to 3d8 at 24th).
       data.cl = this.featureLevel;

@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-sword-spin.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> After a Spellstrike (cantrip or levelled) that hits, the first attack against you before your next turn has <strong>Disadvantage</strong>.</li><li>9th level: the first two attacks against you before your next turn have <strong>Disadvantage</strong>.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> After a Spellstrike (cantrip or levelled) that hits, the first attack against you before your next turn has <strong>Disadvantage</strong>, and so does the first attack against one ally within <strong>10ft</strong> of you that you choose.</li><li>9th level: the first two attacks against you before your next turn have <strong>Disadvantage</strong>, and so does the first attack against each ally within <strong>10ft</strong> of you.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -38,6 +38,20 @@
      {
       "key": "against.first.count",
       "value": "1:1, 9:2",
+      "when": "",
+      "label": ""
+     }
+    ]
+   },
+   {
+    "name": "Arcane Cascade (ally)",
+    "target": "target",
+    "rounds": "1",
+    "statuses": [],
+    "rules": [
+     {
+      "key": "adv.against.first",
+      "value": "-1",
       "when": "",
       "label": ""
      }

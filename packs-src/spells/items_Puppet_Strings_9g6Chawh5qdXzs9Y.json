@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-charm.svg",
  "system": {
-  "description": "<p><strong>Range 60ft</strong>; one creature; concentration, up to <strong>1 minute</strong>.</p><ul><li>On a failed save it is <strong>Slowed</strong>.</li><li>Each round you cast or keep it, you can make it move along a path you choose, or make one attack on a creature in its reach using your spell attack, for <strong>7d6</strong>.</li><li>It makes a <strong>Fortitude save</strong> at the end of each of its turns to cut the strings.</li><li>On a success it is <strong>Unbalanced</strong> for <strong>1 round</strong>.</li></ul><p class=\"arn-note\">One attack by the creature on one in its reach, using your spell attack.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist</p>",
+  "description": "<p><strong>Range 60ft</strong>; one creature; concentration, up to <strong>1 minute</strong>.</p><ul><li>On a failed save it is <strong>Slowed</strong>.</li><li>Each round you cast or keep it, you can make it move along a path you choose, or make one attack on a creature in its reach using your spell attack, for <strong>7d6</strong>.</li><li>It makes a <strong>Fortitude save</strong> at the end of each of its turns to cut the strings.</li><li>On a success it is <strong>Unbalanced</strong> for <strong>1 round</strong>.</li></ul><p class=\"arn-note\">One attack by the creature on one in its reach, using your spell attack.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Witch</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -15,7 +15,8 @@
   "className": "",
   "classes": [
    "Wizard",
-   "Illusionist"
+   "Illusionist",
+   "Witch"
   ],
   "school": "Enchantment",
   "castingTime": "1 action",
@@ -45,7 +46,7 @@
  },
  "effects": [],
  "folder": "Omw1ZY3EWjgKvwBc",
- "sort": 367,
+ "sort": 366,
  "ownership": {
   "default": 0
  },

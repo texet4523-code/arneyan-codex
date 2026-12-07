@@ -23,10 +23,10 @@ for (const [name, cls, id, old] of [["Master of the Dead", "Necromancer", "wUDfI
 const sc = read("spells").find(s => s.name === "Stumbling Curse");
 assert.ok(sc && !read("spells").some(s => s.name === "Hex of Stumbling"));
 assert.deepEqual(M.RENAMED_FEATURES[`Compendium.arneyan.spells.Item.${sc._id}`], [["Hex of Stumbling"], "Stumbling Curse"]);
-assert.equal(M.CLASS_REWORK, "0.10.174");
+assert.equal(M.CLASS_REWORK, "0.10.177");
 
-// Levels: War Magic at 2nd (K327 F11); Hag's Vigour stays at 1st (the Hit Die gives it; its heading sits under 8th).
-assert.equal(feat("War Magic", "Spellblade").system.level, 2);
+// Levels: Blade Style at 2nd (War Magic's place, HB 0.10.148); Hag's Vigour stays at 1st (the Hit Die gives it; its heading sits under 8th).
+assert.equal(feat("Blade Style", "Spellblade").system.level, 2);
 assert.equal(feat("Hag's Vigour", "Witch").system.level, 1);
 assert.ok(classes.find(c => c.name === "Witch").system.features.some(f => f.name === "Hag's Vigour" && f.level === 1));
 

@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-magic-portal.svg",
  "system": {
-  "description": "<p><strong>Range 10ft</strong>; one creature. Deals <strong>1d6 poison damage</strong> (+1 die at 5th, 11th and 17th level); <strong>Fortitude negates</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Druid, Wizard, Sorcerer</p>",
+  "description": "<p><strong>Range 10ft</strong>; one creature. Deals <strong>1d6 poison damage</strong> (+1 die at 5th, 11th and 17th level); <strong>Fortitude negates</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Druid, Wizard, Sorcerer, Spellblade</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,7 +16,8 @@
   "classes": [
    "Druid",
    "Wizard",
-   "Sorcerer"
+   "Sorcerer",
+   "Spellblade"
   ],
   "school": "Conjuration",
   "castingTime": "1 action",
@@ -46,7 +47,7 @@
  },
  "effects": [],
  "folder": "dTT7k26x8ayyUTNM",
- "sort": 19,
+ "sort": 20,
  "ownership": {
   "default": 0
  },

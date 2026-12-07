@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
  "system": {
-  "description": "<p><strong>Touch</strong>; one creature or corpse.</p><ul><li>You strip flesh from bone.</li><li>A living or undead creature takes <strong>1d6</strong> slashing damage, plus 1 per level (maximum +10).</li><li>On a natural 20 it is also <strong>Bleeding</strong>.</li><li>A creature this kills, or a corpse you touch, is left as bare bones: ready for Animate Dead's skeletons.</li><li>No effect on creatures without flesh.</li></ul><p class=\"arn-note\">On a natural 20 it is also <strong>Bleeding</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Necromancer</p>",
+  "description": "<p><strong>Touch</strong>; one creature or corpse.</p><ul><li>You strip flesh from bone.</li><li>A living or undead creature takes <strong>1d6</strong> slashing damage, plus 1 per level (maximum +6).</li><li>On a natural 20 it is also <strong>Bleeding</strong>.</li><li>A creature this kills, or a corpse you touch, is left as bare bones: ready for Animate Dead's skeletons.</li><li>No effect on creatures without flesh.</li></ul><p class=\"arn-note\">On a natural 20 it is also <strong>Bleeding</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Necromancer, Witch</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,7 +16,8 @@
   "classes": [
    "Wizard",
    "Warlock",
-   "Necromancer"
+   "Necromancer",
+   "Witch"
   ],
   "school": "Necromancy",
   "castingTime": "1 action",
@@ -46,7 +47,7 @@
  },
  "effects": [],
  "folder": "VsAUk70wD0mZrvI4",
- "sort": 60,
+ "sort": 61,
  "ownership": {
   "default": 0
  },

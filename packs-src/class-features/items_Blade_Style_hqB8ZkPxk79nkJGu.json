@@ -1,11 +1,11 @@
 {
  "_id": "hqB8ZkPxk79nkJGu",
  "_key": "!items!hqB8ZkPxk79nkJGu",
- "name": "War Magic",
+ "name": "Blade Style",
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-sword-spin.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> When you cast a cantrip as your action, you can make one weapon attack with your bonded weapon type straight afterwards. This attack is a plain weapon attack: it can't carry a Spellstrike.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Choose one way of fighting with your bonded weapon. You can change it when you gain a level.<ul><li><strong>Duelling:</strong> while you wield your bonded weapon in one hand and no other weapon, its hits deal +2 damage.</li><li><strong>Great Weapon:</strong> while you wield your bonded weapon in two hands, you reroll 1s on its damage dice once and use the new roll.</li><li><strong>Guard:</strong> while you wield your bonded weapon, you have +1 AC.</li></ul></li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -24,13 +24,13 @@
   "className": "Spellblade",
   "activities": [
    {
-    "name": "War Magic",
-    "kind": "attacks",
+    "name": "Blade Style",
+    "kind": "note",
     "formula": "",
     "damageType": "",
     "ability": "",
     "save": "",
-    "text": "After casting a cantrip as your action: one weapon attack with your bonded weapon type.",
+    "text": "Your chosen way of fighting with your bonded weapon (change it when you gain a level). Duelling: one-handed with no other weapon, its hits deal +2 damage. Great Weapon: two-handed, reroll 1s on its damage dice once. Guard: while you wield it, +1 AC.",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 0,
@@ -38,7 +38,7 @@
     "target": "",
     "removeConditions": false,
     "bonus": "",
-    "count": "1",
+    "count": "",
     "weapons": "",
     "disadvantage": "",
     "disUntil": 0,

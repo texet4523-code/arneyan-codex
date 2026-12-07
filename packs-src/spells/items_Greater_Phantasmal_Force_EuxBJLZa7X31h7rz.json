@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-domino-mask.svg",
  "system": {
-  "description": "<p><strong>Range 240ft</strong>; <strong>1 round per level</strong> (concentration).</p><ul><li>Create a moving phantasm up to Huge size, or a troop of up to ten Medium figures in a <strong>60ft cube</strong>: a cavalry charge, a collapsing wall, a diving dragon.</li><li>It moves and acts as you direct, at no action.</li><li>Once a round it can sweep a <strong>60ft line</strong> or a <strong>20ft</strong>-radius area: each creature there that believes it makes a <strong>Will save</strong>, taking <strong>1d6</strong> nonlethal psychic damage per two levels (maximum <strong>10d6</strong>) and falling <strong>Prone</strong> on a failure, or half damage on a success.</li><li>Creatures that believe it react as if it were real (they dodge, flee, take cover).</li><li>A creature that sees through it ignores it.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Illusionist</p>",
+  "description": "<p><strong>Range 240ft</strong>; <strong>1 round per level</strong> (concentration).</p><ul><li>Create a moving phantasm up to Huge size, or a troop of up to ten Medium figures in a <strong>60ft cube</strong>: a cavalry charge, a collapsing wall, a diving dragon.</li><li>It moves and acts as you direct, at no action.</li><li>Once a round it can sweep a <strong>60ft line</strong> or a <strong>20ft</strong>-radius area: each creature there that believes it makes a <strong>Will save</strong>, taking <strong>1d6</strong> nonlethal psychic damage per two levels (maximum <strong>7d6</strong>) and falling <strong>Prone</strong> on a failure, or half damage on a success.</li><li>Creatures that believe it react as if it were real (they dodge, flee, take cover).</li><li>A creature that sees through it ignores it.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Illusionist</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -27,7 +27,7 @@
   "prepared": false,
   "save": "will",
   "saveEffect": "Half damage and not Prone (a creature that sees through it ignores it)",
-  "damage": "(max(1, min(floor(@cl/2), 10)))d6",
+  "damage": "(max(1, min(floor(@cl/2), 7)))d6",
   "damageType": "psychic",
   "reversible": false,
   "costly": false,

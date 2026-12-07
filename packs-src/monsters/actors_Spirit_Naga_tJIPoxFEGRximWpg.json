@@ -341,7 +341,7 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-charm.svg",
    "system": {
-    "description": "<p><strong>Range 90ft</strong>; <strong>15ft radius</strong>. Creatures with a total of <strong>2d4</strong> Levels + your caster level fall <strong>Unconscious</strong> for <strong>1d4</strong> minutes (lowest Level first; creatures of Level 5 or higher unaffected); damage wakes a sleeper. <strong>Will negates</strong>. Undead and constructs are immune.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Warlock, Sorcerer, Bard, Necromancer, Witch</p>",
+    "description": "<p><strong>Range 90ft</strong>; <strong>15ft radius</strong>.</p><ul><li>Creatures with a total of <strong>2d4</strong> Levels + your caster level (at most 6) fall <strong>Unconscious</strong> for <strong>1d4</strong> minutes (lowest Level first; creatures of Level 5 or higher unaffected); damage wakes a sleeper. <strong>Will negates</strong>.</li><li>Undead and constructs are immune.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Warlock, Sorcerer, Bard, Necromancer, Witch</p>",
     "source": {
      "book": "phb",
      "page": 0,
@@ -617,7 +617,7 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
    "system": {
-    "description": "<p><strong>Range 30ft</strong>; one creature.</p><ul><li>It takes <strong>1d6 necrotic damage</strong> per two levels (minimum <strong>4d6</strong>, maximum <strong>10d6</strong>); <strong>Fortitude halves</strong>.</li><li>Plant creatures take maximum damage on a failed save and half of it on a success.</li><li>Undead and constructs are immune.</li><li>Nonmagical plants within <strong>5ft</strong> of the target wither and die.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Druid, Warlock, Witch, Necromancer</p>",
+    "description": "<p><strong>Range 30ft</strong>; one creature.</p><ul><li>It takes <strong>1d6 necrotic damage</strong> per two levels (minimum <strong>4d6</strong>, maximum <strong>6d6</strong>); <strong>Fortitude halves</strong>.</li><li>Plant creatures take maximum damage on a failed save and half of it on a success.</li><li>Undead and constructs are immune.</li><li>Nonmagical plants within <strong>5ft</strong> of the target wither and die.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Druid, Warlock, Witch, Necromancer</p>",
     "source": {
      "book": "phb",
      "page": 0,

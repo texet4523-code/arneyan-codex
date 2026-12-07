@@ -161,7 +161,7 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
    "system": {
-    "description": "<p><strong>Range 150ft</strong>; missiles strike automatically, each dealing <strong>1d4+1 force damage</strong>. 1 missile per two levels (minimum 1, maximum 5); split among targets as you choose. <strong>No save</strong>; Shield blocks them.</p><p class=\"arn-note\">The damage button rolls every missile at one target. Split between targets, each missile deals <strong>1d4+1</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer, Spellblade, Necromancer</p>",
+    "description": "<p><strong>Range 150ft</strong>; missiles strike automatically, each dealing <strong>1d4+1 force damage</strong>. 1 missile per two levels (minimum 1, maximum 3); split among targets as you choose. <strong>No save</strong>; Shield blocks them.</p><p class=\"arn-note\">The damage button rolls every missile at one target. Split between targets, each missile deals <strong>1d4+1</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer, Spellblade, Necromancer</p>",
     "source": {
      "book": "phb",
      "page": 0,
@@ -716,7 +716,7 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
    "system": {
-    "description": "<p><strong>60ft cone</strong>. Deals <strong>1d6 cold damage</strong> per level (maximum <strong>15d6</strong>); <strong>Reflex halves</strong>. Creatures reduced to <strong>0 HP</strong> or below are frozen solid. Unattended water in the area freezes.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer</p>",
+    "description": "<p><strong>60ft cone</strong>. Deals <strong>1d6 cold damage</strong> per level (maximum <strong>14d6</strong>); <strong>Reflex halves</strong>. Creatures reduced to <strong>0 HP</strong> or below are frozen solid. Unattended water in the area freezes.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer</p>",
     "source": {
      "book": "phb",
      "page": 0,
@@ -739,7 +739,7 @@
     "prepared": false,
     "save": "ref",
     "saveEffect": "Half",
-    "damage": "(min(@cl, 15))d6",
+    "damage": "(min(@cl, 14))d6",
     "damageType": "cold",
     "reversible": false,
     "costly": false,

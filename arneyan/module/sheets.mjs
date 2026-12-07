@@ -388,7 +388,7 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
           });
         }
         // A Wizard's slots and the spells written in them (wizard.mjs, HB 0.10.140).
-        const wcls = !c.npc && /^wizard\b/i.test(c.name) ? actor.items.get(c.id) : null;
+        const wcls = !c.npc && /^(wizard|spellblade)\b/i.test(c.name) ? actor.items.get(c.id) : null;
         const written = wcls ? (await import("./wizard.mjs")).writtenRows(actor, wcls) : null;
         spellSections.push({ ...c, levels, abilityLabel: c.npc ? "" : ARNEYAN.abilities[c.ability], modLabel: c.npc ? "" : signed(c.mod), dcTip: breakdown(c.dcParts), wizard: !!wcls, written });
       }
@@ -1059,7 +1059,7 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
     const used = Array.from({ length: 10 }, (_, i) => cls.system.slotsUsed?.[i] ?? 0);
     used[lvl] = Math.clamp(setUsed ?? (Math.min(used[lvl], total) + delta), 0, total);
     // A Wizard's written slots follow the pips (Arcane Recovery brings a slot back with its spell).
-    if (/^wizard\b/i.test(cls.name) && cls.flags?.arneyan?.written?.levels) {
+    if (/^(wizard|spellblade)\b/i.test(cls.name) && cls.flags?.arneyan?.written?.levels) {
       const { matchUsed } = await import("./wizard.mjs");
       return cls.update({ "system.slotsUsed": used, "flags.arneyan.written": matchUsed(cls.flags.arneyan.written, lvl, used[lvl]) });
     }

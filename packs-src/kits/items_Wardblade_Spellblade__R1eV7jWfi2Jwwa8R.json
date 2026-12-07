@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-sword-spin.svg",
  "system": {
-  "description": "<p>First taught in Aldori, where the spellblade tradition was born, and now to the wardens of the O.M.G.A. in Opal: Abjuration carried on the edge of a blade, so the people beside you keep standing.</p><ul><li><strong>Reshapes:</strong> Arcane Cascade.</li><li><strong>Warding Strike:</strong> when your Spellstrike hits, in addition to Arcane Cascade, choose one ally within <strong>10ft</strong> of you: the first attack against that ally before your next turn has <strong>Disadvantage</strong>.<ul><li>9th level: Warding Strike covers every ally within <strong>10ft</strong> of you.</li></ul></li><li><strong>Ward-Reader:</strong> <strong>Advantage</strong> on checks to notice, study and identify wards, glyphs and other protective magic.</li></ul>",
+  "description": "<p>First taught in Aldori, where the spellblade tradition was born, and now to the wardens of the O.M.G.A. in Opal: Abjuration carried on the edge of a blade, so the people beside you keep standing.</p><ul><li><strong>Reshapes:</strong> your armour (Shield and Sigil).</li><li><strong>Shield and Sigil:</strong> you are trained with shields, and you can cast with a shield in one hand and your bonded weapon in the other (the weapon performs the somatic component). While you carry a shield, Arcane Cascade also covers every ally adjacent to you, as well as the one you choose.<ul><li>9th level: your shield also counts as your bonded weapon type: a <strong>1d6</strong> bludgeoning weapon that uses Strength and can be thrown (range 20/<strong>60ft</strong>). You can Spellstrike through a shield bash or a thrown shield, and a thrown shield flies back to your hand at the end of your turn.</li></ul></li><li><strong>Ward-Reader:</strong> <strong>Advantage</strong> on checks to notice, study and identify wards, glyphs and other protective magic.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,7 +16,7 @@
    {
     "name": "Reshapes",
     "level": 1,
-    "description": "<p>Arcane Cascade.</p>",
+    "description": "<p>Your armour (Shield and Sigil).</p>",
     "uses": {
      "value": 0,
      "max": 0,
@@ -25,31 +25,15 @@
     "save": ""
    },
    {
-    "name": "Warding Strike",
+    "name": "Shield and Sigil",
     "level": 1,
-    "description": "<p>When your Spellstrike hits, in addition to Arcane Cascade, choose one ally within <strong>10ft</strong> of you: the first attack against that ally before your next turn has <strong>Disadvantage</strong>.</p><p>9th level: Warding Strike covers every ally within <strong>10ft</strong> of you.</p>",
+    "description": "<p>You are trained with shields, and you can cast with a shield in one hand and your bonded weapon in the other (the weapon performs the somatic component). While you carry a shield, Arcane Cascade also covers every ally adjacent to you, as well as the one you choose.</p><p>9th level: your shield also counts as your bonded weapon type: a <strong>1d6</strong> bludgeoning weapon that uses Strength and can be thrown (range 20/<strong>60ft</strong>). You can Spellstrike through a shield bash or a thrown shield, and a thrown shield flies back to your hand at the end of your turn.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
-    "save": "",
-    "applies": [
-     {
-      "name": "Warding Strike",
-      "target": "target",
-      "rounds": "1",
-      "statuses": [],
-      "rules": [
-       {
-        "key": "adv.against.first",
-        "value": "-1",
-        "when": "",
-        "label": ""
-       }
-      ]
-     }
-    ]
+    "save": ""
    },
    {
     "name": "Ward-Reader",

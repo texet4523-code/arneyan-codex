@@ -788,7 +788,7 @@ export function spellFieldsFill(item, src) {
   return upd;
 }
 
-export const CLASS_REWORK = "0.10.174";   // 0.10.174, HB v0.10.140 to v0.10.142: the Wizard rework (R-S79). Before: 0.10.170, HB v0.10.138: the Chain's Call the Rabble, Pact Summons the Chain's alone, Drake's Fury's 9th-level line. Before: 0.10.167: a Warlock's Eldritch Invocations at 1st (its Pact's two invocations, F-R29). Before: 0.10.160, HB v0.10.124: Drake's Followers splits Drake's Instincts from Drake's Fury. Before: 0.10.148, HB v0.10.110: Illusionist and Wizard slot tables (15th to 18th), the Illusionist's always-prepared spells, the Glamourwright's Charisma. Before: 0.10.147, HB v0.10.108: the Chain's Unbroken Chain (9th) and Two servants (15th) swap places. Before: 0.10.146, Deadly Shot at 5th; 0.10.143, the Swashbuckler and Archer rebuilt, the Chain's Arrival kit entries
+export const CLASS_REWORK = "0.10.177";   // 0.10.177, HB v0.10.143 to v0.10.153: the Spellblade rework (Vancian, Blade Style, Steel and Spell, Blade Ascendant, Ironclad), named Extra Attacks, Prototype Surge. Before: 0.10.174, HB v0.10.140 to v0.10.142: the Wizard rework (R-S79). Before: 0.10.170, HB v0.10.138: the Chain's Call the Rabble, Pact Summons the Chain's alone, Drake's Fury's 9th-level line. Before: 0.10.167: a Warlock's Eldritch Invocations at 1st (its Pact's two invocations, F-R29). Before: 0.10.160, HB v0.10.124: Drake's Followers splits Drake's Instincts from Drake's Fury. Before: 0.10.148, HB v0.10.110: Illusionist and Wizard slot tables (15th to 18th), the Illusionist's always-prepared spells, the Glamourwright's Charisma. Before: 0.10.147, HB v0.10.108: the Chain's Unbroken Chain (9th) and Two servants (15th) swap places. Before: 0.10.146, Deadly Shot at 5th; 0.10.143, the Swashbuckler and Archer rebuilt, the Chain's Arrival kit entries
 /** 0.10.167: an ancestry's weapon of choice (Half-Elf, Human) gets its pick on the sheet. */
 export const TRAIT_WEAPONS = "0.10.167";
 /** 0.10.169: a Warlock's Path and Pact spells, always known, are on the sheet (Kieran, 6 Dec). */
@@ -1124,7 +1124,11 @@ export const RENAMED_FEATURES = Object.fromEntries([
   ["G0I66J8JwKVyGyGR", "Arcane Analysis", "Arcane Analysis (Intelligence)"], ["x4BNaAofsl6URL2V", "Legend Lore (Charisma)", "Bardic Lore (Charisma)"],
   ["wZQ5eWYv2qvnVPGB", "Renown: Lodge of the March", "Renown: The Lodge"], ["lLoBEobcT6Ny5jhw", "3rd-Level Features", "Patron Boon (Curse)"],
   ["86ZftZ9zHtUjJ2lv", "7th-Level Features", "Patron Boon (Physical Change)"], ["Hg7eZciRYQeAHuNg", "Evil Eye", "Far Hex"],
-  ["ISiPTJE3KZ0U5ZxJ", "Patron Boon (Buff) improves", "Patron's Recipe improves"]
+  ["ISiPTJE3KZ0U5ZxJ", "Patron Boon (Buff) improves", "Patron's Recipe improves"],
+  // HB v0.10.145 and v0.10.148: Extra Attacks with their own names; Blade Style replaces War Magic.
+  ["1EXUcbGsNsp8hgFQ", "Extra Attack", "Cutting Verse"], ["2TigRpnh59PKb8Z0", "Extra Attack", "Righteous Blow"],
+  ["RdF8p3K5XMvVVQOp", "Extra Attack (Battle Priest only)", "Divine Blow (Battle Priest only)"],
+  ["IlnhFgJFRPISlsAf", "Extra Attack", "Steel and Spell"], ["hqB8ZkPxk79nkJGu", "War Magic", "Blade Style"]
 ].map(([id, from, to]) => [`Compendium.${SYS}.class-features.Item.${id}`, [from, to]]));
 // Books v0.10.41 (K49): the Warlock's Hex spell is Malediction (the Witch's Hex feature keeps its name).
 RENAMED_FEATURES[`Compendium.${SYS}.spells.Item.0zqPnCOdDm0Tb4IW`] = ["Hex", "Malediction"];

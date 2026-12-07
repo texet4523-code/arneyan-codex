@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
  "system": {
-  "description": "<p><strong>A 20ft radius around you that moves with you</strong>; concentration, up to <strong>1 minute</strong>.</p><ul><li>Loose objects whirl round you, giving you half cover.</li><li>Creatures in the area take <strong>6d4</strong> piercing when you cast it and each round you keep it, and a <strong>Reflex save</strong> halves it.</li><li>Allies who save take none.</li><li>Each round the radius can grow <strong>10ft</strong>, up to <strong>100ft</strong>.</li></ul><p class=\"arn-note\">When you cast it and each round you keep it. Allies who save take none.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Bard</p>",
+  "description": "<p><strong>A 20ft radius around you that moves with you</strong>; concentration, up to <strong>1 minute</strong>.</p><ul><li>Loose objects whirl round you, giving you half cover.</li><li>Creatures in the area take <strong>6d4</strong> piercing when you cast it and each round you keep it, and a <strong>Reflex save</strong> halves it.</li><li>Allies who save take none.</li><li>Each round the radius can grow <strong>10ft</strong>, up to <strong>100ft</strong>.</li></ul><p class=\"arn-note\">When you cast it and each round you keep it. Allies who save take none.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Bard, Sorcerer</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,7 +16,8 @@
   "classes": [
    "Wizard",
    "Warlock",
-   "Bard"
+   "Bard",
+   "Sorcerer"
   ],
   "school": "Evocation",
   "castingTime": "1 action",

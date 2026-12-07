@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
  "system": {
-  "description": "<p><strong>Range 60ft</strong>; concentration, up to <strong>1 minute</strong>.</p><ul><li>Each round you cast or keep it, make a spell attack.</li><li>A hit deals <strong>6d8</strong> necrotic damage and marks the creature: it is Weakened and has <strong>Disadvantage</strong> on <strong>Will saves</strong>.</li><li>When a marked creature drops, every other marked one is <strong>Unbalanced</strong> for <strong>1 round</strong>.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Cleric</p>",
+  "description": "<p><strong>Range 60ft</strong>; concentration, up to <strong>1 minute</strong>.</p><ul><li>Each round you cast or keep it, make a spell attack.</li><li>A hit deals <strong>6d8</strong> necrotic damage and marks the creature: it is Weakened and has <strong>Disadvantage</strong> on <strong>Will saves</strong>.</li><li>When a marked creature drops, every other marked one is <strong>Unbalanced</strong> for <strong>1 round</strong>.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Cleric, Witch</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,7 +16,8 @@
   "classes": [
    "Wizard",
    "Warlock",
-   "Cleric"
+   "Cleric",
+   "Witch"
   ],
   "school": "Necromancy",
   "castingTime": "1 action",

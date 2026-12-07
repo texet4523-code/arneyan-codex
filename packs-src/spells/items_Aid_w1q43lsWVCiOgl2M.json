@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Touch</strong>; one creature; <strong>1 minute per level</strong>. The target gains +1 to attack rolls and to saves against fear, and <strong>1d8</strong> <strong>temporary HP</strong> plus 1 per level (maximum +10), lost first when damaged. It stacks with Bless but not with itself.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Paladin</p>",
+  "description": "<p><strong>Touch</strong>; one creature; <strong>1 minute per level</strong>. The target gains +1 to attack rolls and to saves against fear, and <strong>1d8</strong> <strong>temporary HP</strong> plus 1 per level (maximum +8), lost first when damaged. It stacks with Bless but not with itself.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Paladin</p>",
   "source": {
    "book": "phb",
    "page": 0,

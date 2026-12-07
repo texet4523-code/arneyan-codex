@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
  "system": {
-  "description": "<p><strong>Touch</strong>; one living creature.</p><ul><li>Name a way it will die: acid, bludgeoning, cold, fire, lightning, necrotic, piercing, slashing or thunder.</li><li>On a failed save it takes 2 more damage of that type for <strong>1 minute</strong> (+1 per four levels).</li><li>If damage of that type drops a creature of Level 7 or lower to <strong>0 HP</strong>, it dies.</li><li>That is a kill effect: see the Codex.</li><li>On a success the weakness lasts <strong>1 round</strong> only.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Witch, Cleric</p>",
+  "description": "<p><strong>Touch</strong>; one living creature.</p><ul><li>Name a way it will die: acid, bludgeoning, cold, fire, lightning, necrotic, piercing, slashing or thunder.</li><li>On a failed save it takes 2 more damage of that type for <strong>1 minute</strong> (+1 per four levels, at most +3).</li><li>If damage of that type drops a creature of Level 7 or lower to <strong>0 HP</strong>, it dies.</li><li>That is a kill effect: see the Codex.</li><li>On a success the weakness lasts <strong>1 round</strong> only.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Witch, Cleric</p>",
   "source": {
    "book": "phb",
    "page": 0,

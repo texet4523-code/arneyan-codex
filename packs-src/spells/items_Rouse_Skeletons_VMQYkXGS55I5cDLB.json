@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
  "system": {
-  "description": "<p><strong>Range 60ft</strong>; a <strong>10ft</strong>-radius burst; concentration, up to <strong>1 minute</strong>.</p><ul><li>Grasping skeletal arms burst from the ground.</li><li>The area is difficult terrain, and creatures standing in it take <strong>2d6</strong> slashing (<strong>Reflex halves</strong>).</li><li>Each round you keep concentrating, you can move the area up to <strong>20ft</strong>, dealing the damage again in its new place.</li></ul><p class=\"arn-note\">Again in its new place each round you move the area.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Necromancer, Cleric</p>",
+  "description": "<p><strong>Range 60ft</strong>; a <strong>10ft</strong>-radius burst; concentration, up to <strong>1 minute</strong>.</p><ul><li>Grasping skeletal arms burst from the ground.</li><li>The area is difficult terrain, and creatures standing in it take <strong>2d6</strong> slashing (<strong>Reflex halves</strong>).</li><li>Each round you keep concentrating, you can move the area up to <strong>20ft</strong>, dealing the damage again in its new place.</li></ul><p class=\"arn-note\">Again in its new place each round you move the area.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Necromancer, Cleric, Witch</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -17,7 +17,8 @@
    "Wizard",
    "Warlock",
    "Necromancer",
-   "Cleric"
+   "Cleric",
+   "Witch"
   ],
   "school": "Necromancy",
   "castingTime": "1 action",

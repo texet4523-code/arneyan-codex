@@ -1,6 +1,20 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.176 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.177 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.177
+
+Synced with the Player's Handbook 0.10.153 and Monsters & Treasure 0.10.108.
+
+- **Spellblade rework:** it writes its slots after a long rest like the Wizard ("Write your slots" on the Spells tab), with one Open Slot; Warded Self doubles a self-only spell's duration on the card. Blade Style replaces War Magic, Steel and Spell replaces Extra Attack, and Blade Ascendant is the new capstone. A Levelled Spellstrike that misses stays held on the blade. After a Spellstrike hits, the card offers Arcane Cascade for an ally (Warding Strike is folded in), Driving Strike, and Ironclad's temporary HP. New Ironclad kit.
+- **Extra Attacks with their own names:** Cutting Verse (Bard), Righteous Blow (Paladin), Divine Blow (Battle Priest) and Steel and Spell, each with a second button for when its condition removes the Disadvantage.
+- **Spells stop growing** at caster level 4 + twice the spell's level (damage and healing worked out for you), and 31 spells show their book maximums.
+- **Scrolls** cast at the lowest caster level that can cast the spell (a Fireball scroll deals 5d6), and keep their own prices.
+- **Pact of the Chain:** Tier 2 servants at 6th and Tier 3 at 9th. Spell Surge works on every levelled cast. Disintegrate deals damage.
+- **Artificer:** Prototype Surge at 15th (once per encounter), and Overclock costs 1 Ingenuity Point from 15th.
+- **Spell lists:** the Sorcerer and Witch gain their 18 favoured-school spells; Fire Bolt deals 1d6.
+- **Monster art:** with the Pathfinder Bestiaries token pack, the seven imperial dragons' wyrmlings and all four Linnorm ages now get art.
+- **Existing characters** pick up the renamed and new features when the world updates.
 
 ## What's new in 0.10.176
 

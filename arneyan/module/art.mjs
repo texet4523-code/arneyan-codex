@@ -107,7 +107,11 @@ const STAND_INS = {
   "Merregon": ["Bearded Devil"], "Narzugon": ["Erinyes"], "Orthon": ["Horned Devil"], "Molydeus": ["Balor"], "Maw Demon": ["Dretch"],
   "Draegloth": ["Glabrezu"], "Death Kiss": ["Beholder"], "Eye of the Deep": ["Spectator"], "Wereraven": ["Wererat"], "Witherling": ["Ghoul"],
   ...Object.fromEntries(["Amethyst", "Sapphire", "Topaz"].flatMap(gem => ["Wyrmling", "Young", "Adult", "Ancient"].map(age =>
-    [`${gem} Dragon, ${age}`, [`Crystal Dragon, ${age === "Wyrmling" ? "Young" : age}`]])))
+    [`${gem} Dragon, ${age}`, [`Crystal Dragon, ${age === "Wyrmling" ? "Young" : age}`]]))),
+  // 0.10.177: the Pathfinder Bestiaries token pack has its imperial dragons from Young up, and named linnorms with no
+  // ages: a wyrmling uses its young art; a Linnorm takes a different linnorm by age (checked on TAC, 7 Dec).
+  ...Object.fromEntries(["Brine", "Forest", "Magma", "Sea", "Sky", "Sovereign", "Underworld"].map(k => [`${k} Dragon, Wyrmling`, [`Young ${k} Dragon`, `${k} Dragon, Young`]])),
+  "Linnorm, Wyrmling": ["Tarn Linnorm"], "Linnorm, Young": ["Fjord Linnorm"], "Linnorm, Adult": ["Crag Linnorm"], "Linnorm, Ancient": ["Tor Linnorm"]
 };
 for (const extra of [ALIASES_2024, STAND_INS]) for (const [name, alts] of Object.entries(extra)) ALIASES[name] = [...(ALIASES[name] ?? []), ...alts];
 

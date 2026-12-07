@@ -145,6 +145,9 @@ export function useDice(def, level, { volatile = false } = {}) {
 /** Overclock: roll the dice twice and keep the higher result. Pure. */
 export const overclock = dice => (dice ? `{${dice}, ${dice}}kh` : "");
 
+/** Overclock's extra Ingenuity Points: 2, or 1 from 15th level (Prototype Surge, HB v0.10.149). Pure. */
+export const overclockCost = level => (level >= 15 ? 1 : 2);
+
 /** Spend Ingenuity Points (or Master Artisan's use). False when there aren't enough. */
 async function pay(actor, cost, { free = false } = {}) {
   if (free) {
@@ -318,14 +321,16 @@ export async function useWork(actor, id, { paid = false } = {}) {
   const lvl = levelIn(actor);
   const volatile = !!feature(actor, "Volatile Mastery") && !!FORMULAS[entry.name];
   let dice = def ? useDice(def, lvl, { volatile }) : "";
-  // Overclock (6th): 2 more Ingenuity Points on a damaging effect, its dice rolled twice, the higher kept.
+  // Overclock (6th): 2 more Ingenuity Points on a damaging effect, its dice rolled twice, the higher kept (1 from 15th,
+  // Prototype Surge, HB v0.10.149).
   let over = false;
+  const overCost = overclockCost(lvl);
   const extra = entry.reusable && !paid ? 1 : 0;
   if (dice && feature(actor, "Overclock")) {
     over = await foundry.applications.api.DialogV2.confirm({ window: { title: `${entry.name}: Overclock?` }, classes: ["arneyan"],
-      content: `<p>Spend 2 more Ingenuity Points to roll ${esc(dice)} twice and keep the higher?</p>`, rejectClose: false }).catch(() => false);
+      content: `<p>Spend ${overCost} more Ingenuity Point${overCost === 1 ? "" : "s"} to roll ${esc(dice)} twice and keep the higher?</p>`, rejectClose: false }).catch(() => false);
   }
-  const cost = extra + (over ? 2 : 0);
+  const cost = extra + (over ? overCost : 0);
   if (cost && !(await pay(actor, cost))) return null;
   if (over) dice = overclock(dice);
   const dc = actor.system?.classDC ?? "";
@@ -343,7 +348,7 @@ export async function useWork(actor, id, { paid = false } = {}) {
   }
   if (def?.shock) lines.push(`Stunned only if its Level is ${Math.max(1, Math.floor(lvl / 2))} or lower; otherwise Shaken for 1 round.`);
   if (volatile && def?.harmful && def.dice) lines.push("Volatile Mastery: one more die.");
-  if (over) lines.push("Overclock: the dice are rolled twice and the higher kept (2 Ingenuity Points).");
+  if (over) lines.push(`Overclock: the dice are rolled twice and the higher kept (${overCost} Ingenuity Point${overCost === 1 ? "" : "s"}).`);
   if (entry.reusable) lines.push(`Reusable Chassis: it stays built${paid ? "" : " (1 Ingenuity Point spent)"}.`);
   if (!entry.reusable) await endWork(actor, id);
   return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-flask"></i> <span>${esc(entry.name)}</span></header><p>${lines.join("</p><p>")}</p>${buttons.join("")}</div>` });

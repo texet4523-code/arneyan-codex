@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-charm.svg",
  "system": {
-  "description": "<p><strong>A 30ft cone</strong>. On a failed save a creature sobs for <strong>1 minute</strong>: it can't act out of turn, and at the start of each of its turns it saves or is <strong>Slowed</strong> for that turn. On a success this lasts <strong>1 round</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Warlock, Bard</p>",
+  "description": "<p><strong>A 30ft cone</strong>. On a failed save a creature sobs for <strong>1 minute</strong>: it can't act out of turn, and at the start of each of its turns it saves or is <strong>Slowed</strong> for that turn. On a success this lasts <strong>1 round</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist, Warlock, Bard, Witch</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -17,7 +17,8 @@
    "Wizard",
    "Illusionist",
    "Warlock",
-   "Bard"
+   "Bard",
+   "Witch"
   ],
   "school": "Enchantment",
   "castingTime": "1 action",

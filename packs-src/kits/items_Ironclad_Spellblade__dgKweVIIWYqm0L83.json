@@ -1,0 +1,58 @@
+{
+ "_id": "dgKweVIIWYqm0L83",
+ "_key": "!items!dgKweVIIWYqm0L83",
+ "name": "Ironclad (Spellblade)",
+ "type": "kit",
+ "img": "systems/arneyan/assets/icons/kit-sword-spin.svg",
+ "system": {
+  "description": "<p>Plate, a blade, and a spell behind both: the armoured spellblades who hold a breach until it closes.</p><ul><li><strong>Reshapes:</strong> your armour (Ironclad).</li><li><strong>Ironclad:</strong> you are trained in heavy armour, and wearing it doesn't hinder your casting. When your Spellstrike hits while you wear heavy armour, you gain <strong>temporary HP</strong> equal to your Strength modifier plus the spell's level (a Cantrip Spellstrike counts as level 0).<ul><li>9th level: while you have these <strong>temporary HP</strong>, you can't be pushed or knocked <strong>Prone</strong>.</li></ul></li><li><strong>Smith's Eye:</strong> <strong>Advantage</strong> on checks to judge, repair or price armour and weapons.</li></ul>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/classes/spellblade"
+  },
+  "className": "Spellblade",
+  "features": [
+   {
+    "name": "Reshapes",
+    "level": 1,
+    "description": "<p>Your armour (Ironclad).</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
+   },
+   {
+    "name": "Ironclad",
+    "level": 1,
+    "description": "<p>You are trained in heavy armour, and wearing it doesn't hinder your casting. When your Spellstrike hits while you wear heavy armour, you gain <strong>temporary HP</strong> equal to your Strength modifier plus the spell's level (a Cantrip Spellstrike counts as level 0).</p><p>9th level: while you have these <strong>temporary HP</strong>, you can't be pushed or knocked <strong>Prone</strong>.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
+   },
+   {
+    "name": "Smith's Eye",
+    "level": 1,
+    "description": "<p><strong>Advantage</strong> on checks to judge, repair or price armour and weapons.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
+   }
+  ]
+ },
+ "effects": [],
+ "folder": "xfPAuHvlZnGs2uY5",
+ "sort": 5,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

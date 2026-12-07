@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-third-eye.svg",
  "system": {
-  "description": "<p><strong>Self</strong>; casting takes <strong>1 minute</strong>. Name a place, creature or object: you see a 1-minute vision of it as it is now (any distance on the same plane) or as it was at one moment within the past year. The vision is silent and cannot see through magical wards.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Cleric</p>",
+  "description": "<p><strong>Self</strong>; casting takes <strong>1 minute</strong>. Name a place, creature or object: you see a 1-minute vision of it as it is now (any distance on the same plane) or as it was at one moment within the past year. The vision is silent and cannot see through magical wards.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Cleric, Witch</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -15,7 +15,8 @@
   "className": "",
   "classes": [
    "Wizard",
-   "Cleric"
+   "Cleric",
+   "Witch"
   ],
   "school": "Divination",
   "castingTime": "1 action",
@@ -45,7 +46,7 @@
  },
  "effects": [],
  "folder": "Omw1ZY3EWjgKvwBc",
- "sort": 380,
+ "sort": 379,
  "ownership": {
   "default": 0
  },

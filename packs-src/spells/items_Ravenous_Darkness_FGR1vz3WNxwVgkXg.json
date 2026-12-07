@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
  "system": {
-  "description": "<p><strong>Range 120ft</strong>; a <strong>20ft</strong>-radius sphere of magical darkness with teeth; <strong>1 minute</strong>.</p><ul><li>Each creature in it, or that ends its turn there, saves or the teeth latch on: <strong>4d6</strong> bludgeoning, then <strong>1d6</strong> at the end of each of its turns while it stays.</li><li>A latched creature moves at half speed and can't step away.</li></ul><p class=\"arn-note\">Then <strong>1d6</strong> at the end of each of its turns while it stays.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Necromancer</p>",
+  "description": "<p><strong>Range 120ft</strong>; a <strong>20ft</strong>-radius sphere of magical darkness with teeth; <strong>1 minute</strong>.</p><ul><li>Each creature in it, or that ends its turn there, saves or the teeth latch on: <strong>4d6</strong> bludgeoning, then <strong>1d6</strong> at the end of each of its turns while it stays.</li><li>A latched creature moves at half speed and can't step away.</li></ul><p class=\"arn-note\">Then <strong>1d6</strong> at the end of each of its turns while it stays.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Necromancer, Witch</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,7 +16,8 @@
   "classes": [
    "Wizard",
    "Warlock",
-   "Necromancer"
+   "Necromancer",
+   "Witch"
   ],
   "school": "Necromancy",
   "castingTime": "1 action",

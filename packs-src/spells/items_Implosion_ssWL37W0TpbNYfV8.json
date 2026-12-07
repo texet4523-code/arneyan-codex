@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-transform.svg",
  "system": {
-  "description": "<p><strong>Range 30ft</strong>; concentration, up to <strong>1 minute</strong>. Each round, one creature with a solid body that you haven't targeted with this casting folds in on itself: 75 damage, and a <strong>Fortitude save</strong> halves it.</p><p class=\"arn-note\">One creature with a solid body each round, one you haven't targeted with this casting.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Druid</p>",
+  "description": "<p><strong>Range 30ft</strong>; concentration, up to <strong>1 minute</strong>. Each round, one creature with a solid body that you haven't targeted with this casting folds in on itself: 75 damage, and a <strong>Fortitude save</strong> halves it.</p><p class=\"arn-note\">One creature with a solid body each round, one you haven't targeted with this casting.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Druid, Sorcerer</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -15,7 +15,8 @@
   "className": "",
   "classes": [
    "Wizard",
-   "Druid"
+   "Druid",
+   "Sorcerer"
   ],
   "school": "Transmutation",
   "castingTime": "1 action",

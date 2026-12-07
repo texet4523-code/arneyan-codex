@@ -1,0 +1,89 @@
+{
+ "_id": "IlnhFgJFRPISlsAf",
+ "_key": "!items!IlnhFgJFRPISlsAf",
+ "name": "Steel and Spell",
+ "type": "ability",
+ "img": "systems/arneyan/assets/icons/kit-sword-spin.svg",
+ "system": {
+  "description": "<ul><li><strong>Effect:</strong> When you use your action to attack, make one additional attack with your bonded weapon type as part of it.</li><li>It has <strong>Disadvantage</strong> (see Extra attacks in The Arneyan Codex) unless it targets the creature your Spellstrike hit this round.</li><li>You can deliver your Spellstrike through either attack, still only one per round.</li><li>Steel and Spell counts as Extra Attack.</li></ul>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/classes/spellblade"
+  },
+  "kind": "class",
+  "uses": {
+   "value": 0,
+   "max": 0,
+   "per": ""
+  },
+  "save": "",
+  "dc": null,
+  "damage": "",
+  "level": 7,
+  "className": "Spellblade",
+  "activities": [
+   {
+    "name": "Steel and Spell",
+    "kind": "attacks",
+    "formula": "",
+    "damageType": "",
+    "ability": "",
+    "save": "",
+    "text": "One additional attack with your bonded weapon type as part of your attack action, with Disadvantage that no Advantage cancels. You can deliver your Spellstrike through either attack, still only one per round.",
+    "minLevel": 0,
+    "maxLevel": 0,
+    "cost": 0,
+    "per": "",
+    "target": "",
+    "removeConditions": false,
+    "bonus": "",
+    "count": "2",
+    "weapons": "",
+    "disadvantage": "extra",
+    "disUntil": 0,
+    "damageBonus": "",
+    "noStack": "",
+    "targetLevel": "",
+    "reaction": false,
+    "noDamage": false,
+    "effect": "",
+    "spendAny": false
+   },
+   {
+    "name": "Steel and Spell (it targets the creature your Spellstrike hit this round)",
+    "kind": "attacks",
+    "formula": "",
+    "damageType": "",
+    "ability": "",
+    "save": "",
+    "text": "It targets the creature your Spellstrike hit this round: the extra attack has no Disadvantage. You can deliver your Spellstrike through either attack, still only one per round.",
+    "minLevel": 0,
+    "maxLevel": 0,
+    "cost": 0,
+    "per": "",
+    "target": "",
+    "removeConditions": false,
+    "bonus": "",
+    "count": "2",
+    "weapons": "",
+    "disadvantage": "",
+    "disUntil": 0,
+    "damageBonus": "",
+    "noStack": "",
+    "targetLevel": "",
+    "reaction": false,
+    "noDamage": false,
+    "effect": "",
+    "spendAny": false
+   }
+  ]
+ },
+ "effects": [],
+ "folder": "UWcluhxFPVLtUddM",
+ "sort": 5,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

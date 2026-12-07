@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
  "system": {
-  "description": "<p><strong>Range 30ft</strong>; one creature; concentration, up to <strong>1 minute</strong>.</p><ul><li>It takes <strong>2d12</strong> lightning damage, and on a failed save it is held in place (speed 0) until the end of your next turn.</li><li>On a success it takes half damage and isn't held.</li><li>Each round you keep concentrating, it takes <strong>1d12</strong> more and stays held.</li><li>It can break free with a Strength check against your spell DC.</li></ul><p class=\"arn-note\">Each round you keep concentrating, it takes <strong>1d12</strong> more.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer, Warlock, Druid</p>",
+  "description": "<p><strong>Range 30ft</strong>; one creature; concentration, up to <strong>1 minute</strong>.</p><ul><li>It takes <strong>2d12</strong> lightning damage, and on a failed save it is held in place (speed 0) until the end of your next turn.</li><li>On a success it takes half damage and isn't held.</li><li>Each round you keep concentrating, it takes <strong>1d12</strong> more and stays held.</li><li>It can break free with a Strength check against your spell DC.</li></ul><p class=\"arn-note\">Each round you keep concentrating, it takes <strong>1d12</strong> more.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer, Warlock, Druid, Spellblade</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -17,7 +17,8 @@
    "Wizard",
    "Sorcerer",
    "Warlock",
-   "Druid"
+   "Druid",
+   "Spellblade"
   ],
   "school": "Evocation",
   "castingTime": "1 action",
