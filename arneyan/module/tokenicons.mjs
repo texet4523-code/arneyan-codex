@@ -56,7 +56,7 @@ function enlarge(token) {
   if (!icon) return;
   if (!big || big.arnIcon !== icon) {
     if (big) { fx.removeChild(big); big.destroy(); }
-    big = new PIXI.Sprite(globalThis.getTexture?.(icon) ?? PIXI.Texture.from(icon));
+    big = new PIXI.Sprite(foundry.canvas?.getTexture?.(icon) ?? PIXI.Texture.from(icon));
     big.name = "arn-big";
     big.arnIcon = icon;
     fx.addChild(big);
