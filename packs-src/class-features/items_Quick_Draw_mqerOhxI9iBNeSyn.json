@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-pistol-gun.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Drawing a loaded sidearm (pistol) doesn't use your one free object use this turn.</li><li>The weapon must already be loaded.</li><li>Drawing an unloaded weapon and loading it still takes your action.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Drawing a loaded sidearm (pistol) doesn't use your one free object use this turn.</li><li>The weapon must already be loaded.</li><li>Drawing an unloaded weapon and loading it still takes your action.</li><li><strong>Rifle in hand:</strong> you can hold a two-handed firearm in one hand to draw and fire a pistol with the other. Firing the two-handed firearm again needs both hands back on it, which costs nothing on your turn.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

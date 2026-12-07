@@ -3,7 +3,7 @@
  "_key": "!actors!r6b8rdng2cJa3baT",
  "name": "Elephant",
  "type": "npc",
- "img": "systems/arneyan/assets/icons/monster-ant.svg",
+ "img": "systems/arneyan/assets/icons/monster-elephant-head.svg",
  "system": {
   "abilities": {
    "str": {
@@ -73,7 +73,7 @@
   {
    "name": "Gore",
    "type": "weapon",
-   "img": "systems/arneyan/assets/icons/monster-ant.svg",
+   "img": "systems/arneyan/assets/icons/monster-elephant-head.svg",
    "system": {
     "description": "",
     "source": {
@@ -111,7 +111,7 @@
   {
    "name": "Trampling Charge",
    "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-ant.svg",
+   "img": "systems/arneyan/assets/icons/monster-elephant-head.svg",
    "system": {
     "description": "<p>If it moves at least <strong>20ft</strong> straight towards a target and hits, the target makes a @Check[fort|dc:18]{Fortitude save DC 18} or is knocked @Condition[prone]{Prone}, and the elephant may stomp it as part of the same action (<strong>3d10+6</strong>).</p>",
     "source": {
@@ -151,7 +151,7 @@
  "prototypeToken": {
   "name": "Elephant",
   "texture": {
-   "src": "systems/arneyan/assets/icons/monster-ant.svg"
+   "src": "systems/arneyan/assets/icons/monster-elephant-head.svg"
   },
   "actorLink": false,
   "width": 3,

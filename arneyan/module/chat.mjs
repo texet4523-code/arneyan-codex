@@ -35,7 +35,11 @@ function targetedThenSelected(message = null) {
   if (game.user.isGM) {
     const speaker = message?.speaker?.token ?? "";
     const picked = controlled.filter(t => t.id !== speaker);
-    if (picked.length && !(targets.length && picked.every(t => targets.includes(t)))) return picked.map(t => t.actor).filter(creature);
+    if (picked.length && !(targets.length && picked.every(t => targets.includes(t)))) {
+      // Said once, so a token still selected from moving it isn't hit by surprise.
+      if (targets.length) ui.notifications?.info?.(`Using your selection (${picked.map(t => t.name).join(", ")}), not your target. Deselect to use the target.`);
+      return picked.map(t => t.actor).filter(creature);
+    }
   }
   const list = targets.length ? targets : controlled;
   return list.map(t => t.actor).filter(creature);

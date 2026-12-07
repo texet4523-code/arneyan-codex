@@ -90,7 +90,7 @@
    },
    "text": {
     "format": 1,
-    "content": "<ul><li><strong>What It Is:</strong> a seventh, fluctuating stat separate from your six attributes: fate's favour and your character's raw survival instinct</li><li><strong>Starting Score:</strong> roll 4d6 drop lowest</li><li><strong>Burn:</strong> +1 per point spent on a d20 roll (attack, save or check; never damage)</li><li><strong>Luck Checks:</strong> roll d20 equal to or under your Luck when fate itself is in question (the only roll-under mechanic)</li><li><strong>Last Chance:</strong> once each time they are dying, a dying character may burn 1 Luck to make an immediate stabilisation roll (Fortitude save, DC 10); success stops the dying but leaves them unconscious</li><li><strong>Recovery:</strong> +1 on levelling up, plus GM rewards (including +1 for acting on a tenet), never from rest alone. Luck can never exceed 20</li></ul><p><em>See The Luck Stat for the complete mechanic and the GM's guidance on running it at the table.</em></p>"
+    "content": "<ul><li><strong>What It Is:</strong> a seventh, fluctuating stat separate from your six attributes: fate's favour and your character's raw survival instinct</li><li><strong>Starting Score:</strong> roll 4d6 drop lowest</li><li><strong>Burn:</strong> +1 per point spent on a d20 roll, up to 3 points on one roll (attack, save or check; never damage)</li><li><strong>Luck Checks:</strong> roll d20 equal to or under your Luck when fate itself is in question (the only roll-under mechanic)</li><li><strong>Last Chance:</strong> once each time they are dying, a dying character may burn 1 Luck to make an immediate stabilisation roll (Fortitude save, DC 10); success stops the dying but leaves them unconscious</li><li><strong>Recovery:</strong> +1 on levelling up, plus GM rewards (including +1 for acting on a tenet), never from rest alone. Luck can never exceed 20</li></ul><p><em>See The Luck Stat for the complete mechanic and the GM's guidance on running it at the table.</em></p>"
    },
    "sort": 500000,
    "ownership": {
@@ -451,7 +451,7 @@
    },
    "text": {
     "format": 1,
-    "content": "<ul><li><strong>Spend:</strong> each point of Luck spent adds +1 to a d20 roll (an attack roll, save, ability check or skill check, never damage).</li><li><strong>When:</strong> declare it after you roll, but before the GM describes the outcome.</li><li><strong>The cost:</strong> your Current Luck Score drops by the amount spent; your Starting Luck stays the same.</li></ul>"
+    "content": "<ul><li><strong>Spend:</strong> each point of Luck spent adds +1 to a d20 roll (an attack roll, save, ability check or skill check, never damage). You can spend up to 3 Luck on one roll.</li><li><strong>When:</strong> declare it after you roll, but before the GM describes the outcome.</li><li><strong>The cost:</strong> your Current Luck Score drops by the amount spent; your Starting Luck stays the same.</li></ul>"
    },
    "sort": 2400000,
    "ownership": {
@@ -527,7 +527,7 @@
    },
    "text": {
     "format": 1,
-    "content": "<p><em>Luck is a double-edged sword. A player who burns 5 points of Luck to land a killing blow on a boss might find themselves unable to pass a Luck check to avoid a pit trap ten minutes later. Remind your players: the more you lean on Fate, the faster she steps aside.</em></p>"
+    "content": "<p><em>Luck is a double-edged sword. A player who burns 3 points of Luck to land a killing blow on a boss might find themselves unable to pass a Luck check to avoid a pit trap ten minutes later. Remind your players: the more you lean on Fate, the faster she steps aside.</em></p>"
    },
    "sort": 2800000,
    "ownership": {

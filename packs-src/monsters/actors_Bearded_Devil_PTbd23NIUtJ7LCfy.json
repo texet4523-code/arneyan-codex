@@ -3,7 +3,7 @@
  "_key": "!actors!PTbd23NIUtJ7LCfy",
  "name": "Bearded Devil",
  "type": "npc",
- "img": "systems/arneyan/assets/icons/monster-bear-head.svg",
+ "img": "systems/arneyan/assets/icons/monster-devil-mask.svg",
  "system": {
   "abilities": {
    "str": {
@@ -73,7 +73,7 @@
   {
    "name": "Beard",
    "type": "weapon",
-   "img": "systems/arneyan/assets/icons/monster-bear-head.svg",
+   "img": "systems/arneyan/assets/icons/monster-devil-mask.svg",
    "system": {
     "description": "<p>On a hit: plus poison (see the creature's abilities).</p>",
     "source": {
@@ -111,7 +111,7 @@
   {
    "name": "Glaive",
    "type": "weapon",
-   "img": "systems/arneyan/assets/icons/monster-bear-head.svg",
+   "img": "systems/arneyan/assets/icons/monster-devil-mask.svg",
    "system": {
     "description": "",
     "source": {
@@ -149,7 +149,7 @@
   {
    "name": "Devil's Resilience",
    "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-bear-head.svg",
+   "img": "systems/arneyan/assets/icons/monster-devil-mask.svg",
    "system": {
     "description": "<p>Immune to fire and poison. Resistance 5 to cold. Cannot be @Condition[frightened]{Frightened}. Magic weapons or silver harm it fully; it has Resistance 5 against other weapons.</p>",
     "source": {
@@ -186,7 +186,7 @@
   {
    "name": "Poison Beard",
    "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-bear-head.svg",
+   "img": "systems/arneyan/assets/icons/monster-devil-mask.svg",
    "system": {
     "description": "<p>A creature hit makes a @Check[fort|dc:12]{Fortitude save DC 12} or is @Condition[poisoned]{Poisoned} for <strong>1 minute</strong>; while @Condition[poisoned]{Poisoned} this way it cannot regain HP.</p>",
     "source": {
@@ -223,7 +223,7 @@
   {
    "name": "Infernal Wound",
    "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-bear-head.svg",
+   "img": "systems/arneyan/assets/icons/monster-devil-mask.svg",
    "system": {
     "description": "<p>A creature hit by the glaive bleeds for <strong>1d10</strong> damage at the start of each of its turns until a creature spends an action to bind the wound (<strong>DC 10</strong> Wisdom check, First Aid/Healing) or it is magically healed.</p>",
     "source": {
@@ -260,7 +260,7 @@
   {
    "name": "Magic Resistance",
    "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-bear-head.svg",
+   "img": "systems/arneyan/assets/icons/monster-devil-mask.svg",
    "system": {
     "description": "<p><strong>Advantage</strong> on saves against spells and other magical effects.</p>",
     "source": {
@@ -306,7 +306,7 @@
  "prototypeToken": {
   "name": "Bearded Devil",
   "texture": {
-   "src": "systems/arneyan/assets/icons/monster-bear-head.svg"
+   "src": "systems/arneyan/assets/icons/monster-devil-mask.svg"
   },
   "actorLink": false,
   "width": 1,

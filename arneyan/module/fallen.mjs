@@ -4,6 +4,8 @@
  * - A dead monster's token is hidden from the players (world setting: hide, remove or leave). Healed back above 0,
  *   a token this hid shows again.
  */
+import { unset } from "./compat.mjs";
+
 const SYS = "arneyan";
 import { toggleCondition, statusesOf } from "./effects.mjs";
 
@@ -25,6 +27,9 @@ const actingGM = () => game.user.isGM && (game.users.activeGM?.id ?? game.user.i
 
 async function onDead(actor) {
   if (actor?.type !== "npc" || !actingGM()) return;
+  // Only monsters: a player's familiar, companion, mount or summons stays (summons vanish at 0 HP on their own).
+  const f = actor.flags?.[SYS] ?? {};
+  if (actor.hasPlayerOwner || f.companion || f.summoned) return;
   const mode = deadTokenMode();
   if (mode === "leave") return;
   // A moment so the table sees it fall.
@@ -39,7 +44,7 @@ async function onDead(actor) {
 async function onRevived(actor) {
   if (actor?.type !== "npc" || !actingGM()) return;
   for (const t of tokensOf(actor)) {
-    if (t.hidden && t.getFlag(SYS, "hiddenDead")) await t.update({ hidden: false, [`flags.${SYS}.-=hiddenDead`]: null }).catch(() => null);
+    if (t.hidden && t.getFlag(SYS, "hiddenDead")) await t.update({ hidden: false, ...unset(`flags.${SYS}.hiddenDead`) }).catch(() => null);
   }
 }
 

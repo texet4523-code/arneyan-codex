@@ -3,7 +3,7 @@
  "_key": "!actors!uxo1pX7fIPtRnhN1",
  "name": "Spore Servant",
  "type": "npc",
- "img": "systems/arneyan/assets/icons/monster-ant.svg",
+ "img": "systems/arneyan/assets/icons/monster-vine-whip.svg",
  "system": {
   "abilities": {
    "str": {
@@ -73,7 +73,7 @@
   {
    "name": "Claw ×2",
    "type": "weapon",
-   "img": "systems/arneyan/assets/icons/monster-ant.svg",
+   "img": "systems/arneyan/assets/icons/monster-vine-whip.svg",
    "system": {
     "description": "",
     "source": {
@@ -111,7 +111,7 @@
   {
    "name": "Template",
    "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-ant.svg",
+   "img": "systems/arneyan/assets/icons/monster-vine-whip.svg",
    "system": {
     "description": "<p>Any corpse a sovereign animates keeps its body and senses but loses its mind, voice and spells. Use its old stats, set its Intelligence to 2, give it the traits below, and drop its Level by 1. This block is a quaggoth spore servant.</p>",
     "source": {
@@ -148,7 +148,7 @@
   {
    "name": "Spore Nature",
    "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-ant.svg",
+   "img": "systems/arneyan/assets/icons/monster-vine-whip.svg",
    "system": {
     "description": "<p>Immune to poison; cannot be @Condition[blinded]{Blinded}, @Condition[charmed]{Charmed}, @Condition[frightened]{Frightened} or @Condition[paralysed]{Paralysed}.</p>",
     "source": {
@@ -188,7 +188,7 @@
  "prototypeToken": {
   "name": "Spore Servant",
   "texture": {
-   "src": "systems/arneyan/assets/icons/monster-ant.svg"
+   "src": "systems/arneyan/assets/icons/monster-vine-whip.svg"
   },
   "actorLink": false,
   "width": 1,

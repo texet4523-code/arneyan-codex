@@ -432,12 +432,12 @@ export async function luckCheck(actor, event) {
     flags: { [SYS]: { kind: "luck", natural: n, luck, mode, dice: (roll.dice?.[0]?.results ?? []).map(r => r.result) } } }, { rollMode: game.settings.get("core", "rollMode") });
 }
 
-/** Maximum of the dice in a formula, e.g. "1d8+1d6" gives 14. Used for critical hits. */
 /** A formula's dice alone, for a critical's second roll ("1d8 + 3" gives "1d8"; "2d6r1 + 1d4" gives "2d6r1 + 1d4"). Pure. */
 export function critDice(formula) {
   return [...String(formula ?? "").matchAll(/(\d*)d(\d+)((?:[a-z]+\d*)*)/gi)].map(m => m[0]).join(" + ");
 }
 
+/** Maximum of the dice in a formula, e.g. "1d8+1d6" gives 14. */
 export function maxOfDice(formula) {
   let total = 0;
   for (const m of String(formula).matchAll(/(\d*)d(\d+)/gi)) total += (Number(m[1]) || 1) * Number(m[2]);
@@ -482,7 +482,7 @@ export function resolveFormula(formula, data = {}) {
 
 /**
  * Roll damage or healing and post our own card, with Apply buttons.
- * On a critical, add the maximum of the weapon's own dice. Advantage never applies to damage.
+ * On a critical, roll the weapon's own dice again (or double one roll, the optional rule). Advantage never applies to damage.
  */
 export async function damageRoll({ actor, item = null, title, formula, mod = 0, crit = false, damageType = "", terms = [], extra = "", rollData = null, notes = [], extras = [], include = [], ammo = "", spell = "", hits = null, misses = [], offhand = false, subdual = false, featureBonus = null, weaponDice = "", weaponKind = "" }) {
   const data = rollData ?? actor?.getRollData?.() ?? {};
@@ -575,7 +575,10 @@ export async function damageRoll({ actor, item = null, title, formula, mod = 0, 
   }, { rollMode: game.settings.get("core", "rollMode") });
 }
 
-/** Burn Luck after a roll: +1 per point, declared before the outcome is described. */
+/** The most Luck one roll takes (HB v0.10.139, K392). */
+export const LUCK_PER_ROLL = 3;
+
+/** Burn Luck after a roll: +1 per point, up to 3 on one roll, declared before the outcome is described. */
 export async function burnLuck(message) {
   const flags = message.getFlag(SYS, "kind") ? message.flags[SYS] : null;
   if (!flags) return;
@@ -583,15 +586,19 @@ export async function burnLuck(message) {
   if (!actor?.isOwner) return ui.notifications.warn("Only the character's owner can burn their Luck.");
   const current = actor.system.luck.value;
   if (current <= 0) return ui.notifications.warn(`${actor.name} has no Luck left to burn.`);
+  // At most 3 Luck on one roll (HB v0.10.139, K392), counting what was burned on it already.
+  const room = LUCK_PER_ROLL - (Number(flags.luckBurned) || 0);
+  if (room <= 0) return ui.notifications.warn(`${LUCK_PER_ROLL} Luck is burned on this roll already: that's the most one roll takes.`);
+  const most = Math.min(current, room);
 
   const amount = await foundry.applications.api.DialogV2.prompt({
     window: { title: "Burn Luck" },
-    content: `<p>Current Luck: <strong>${current}</strong>. Each point adds +1 to this roll.</p>
-      <div class="form-group"><label>Points to burn</label><input type="number" name="amount" value="1" min="1" max="${current}" autofocus></div>`,
+    content: `<p>Current Luck: <strong>${current}</strong>. Each point adds +1 to this roll, up to ${LUCK_PER_ROLL} on one roll${room < LUCK_PER_ROLL ? ` (${room} more here)` : ""}.</p>
+      <div class="form-group"><label>Points to burn</label><input type="number" name="amount" value="1" min="1" max="${most}" autofocus></div>`,
     ok: { label: "Burn", callback: (event, button) => Number(button.form.elements.amount.value) }
   }).catch(() => null);
   if (!amount || amount < 1) return;
-  const spend = Math.min(amount, current);
+  const spend = Math.min(amount, most);
   await actor.update({ "system.luck.value": current - spend });
   if (message.canUserModify(game.user, "update")) return applyBurn(message, spend);
   // A card the GM's client rolled (a contest the player resists): the GM's client rewrites it.

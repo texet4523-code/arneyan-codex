@@ -550,8 +550,10 @@ export async function doSummonRequest(msg, senderId) {
     const lvl = lock?.system.levels ?? 0;
     const kits = caster.items.filter(i => i.type === "kit").map(i => i.name);
     if (pactKind(kits) !== "chain") throw new Error("Call the Rabble is the Pact of the Chain's.");
-    const path = PACT_PATHS[pactPath(kits)] ?? PACT_PATHS[String(msg.path)];
-    if (!path) throw new Error("No Path.");
+    // They last until the encounter ends: only in a fight (the caster in a combat), so they have one to end with.
+    if (!(game.combats?.contents ?? []).some(c => c.combatants.some(cb => cb.actorId === caster.id || cb.actor === caster))) throw new Error("Call the Rabble is for a fight: add the Warlock to the combat first.");
+    const path = PACT_PATHS[pactPath(kits)];
+    if (!path) throw new Error("No Path: give the Warlock its patron kit.");
     const n = rabbleCount(lvl);
     const want = (Array.isArray(msg.picks) ? msg.picks : []).slice(0, n).map(Number).filter(i => i >= 0 && i <= 2);
     if (want.length !== n) throw new Error(`Call the Rabble calls ${n}.`);
@@ -562,7 +564,8 @@ export async function doSummonRequest(msg, senderId) {
       const servant = path.pool[0][i];
       const entry = index.find(e => e.name === servant.creature);
       if (!entry) throw new Error(`${servant.creature} isn't in the Bestiary.`);
-      picks.push({ entry, count: count * (servant.count || 1), minion: true, servant });
+      // One creature a minion (the cautious reading, F-R31): a Manes pick is one manes, not the servant's three.
+      picks.push({ entry, count, minion: true, servant });
     }
     // 1 Patron Favour, spent here so a refused call costs nothing.
     const favour = caster.items.find(i => ["ability", "feat"].includes(i.type) && i.name === "Patron Favour");
@@ -755,6 +758,8 @@ async function placeSummon(caster, token, plan, now) {
     const init = Number.isFinite(cb?.initiative) ? cb.initiative - 0.01 : null;
     await combat.createEmbeddedDocuments("Combatant", made.map(t => ({ tokenId: t.id, sceneId: scene.id, actorId: t.actorId, initiative: init, flags: { [SYS]: { summonedBy: cb?.id ?? "" } } })), { arneyanSummon: true });
     if (combat.started) expires = { combat: combat.id, round: combat.round + Math.ceil(plan.seconds / roundSeconds()), turn: combat.turn ?? 0 };
+    // Until the encounter ends (Call the Rabble): tied to this combat even before it starts.
+    else if (plan.kind === "rabble") expires = { combat: combat.id, round: 99999, turn: 0 };
   }
   let rec = {
     id: foundry.utils.randomID(), name: names.join(", "),
@@ -766,7 +771,7 @@ async function placeSummon(caster, token, plan, now) {
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: caster }),
     content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-dragon"></i> <span>${esc(caster.name)} summons ${esc(rec.name)}</span></header>
-      <p>${esc(plan.name)}${plan.rolled ? ` (${esc(plan.rolled)} rolled: ${made.length})` : ""}. ${made.length} creature${made.length === 1 ? "" : "s"} beside ${esc(caster.name)}, for ${formatSpan(plan.seconds)}${plan.concentration ? " while concentrating" : ""}.${combat ? " They act straight after their summoner." : ""}</p>
+      <p>${esc(plan.name)}${plan.rolled ? ` (${esc(plan.rolled)} rolled: ${made.length})` : ""}. ${made.length} creature${made.length === 1 ? "" : "s"} beside ${esc(caster.name)}, ${plan.kind === "rabble" ? "until the encounter ends" : `for ${formatSpan(plan.seconds)}`}${plan.concentration ? " while concentrating" : ""}.${combat ? " They act straight after their summoner." : ""}</p>
       ${plan.note ? `<p class="arn-card-meta">${esc(plan.note)}</p>` : ""}${plan.arrival ? arrivalHtml(plan.arrival) : ""}</div>`
   });
   return rec;
@@ -1061,12 +1066,12 @@ export function registerSummons() {
   Hooks.on("preUpdateCombatant", (c, changes, options) => {
     if (!("initiative" in changes) || changes.initiative === null || options.arneyanSummon) return;
     const by = c.flags?.[SYS]?.summonedBy;
-    const m = by ? c.parent?.combatants?.get(by) : leaderOf(c);
+    const m = (by ? c.parent?.combatants?.get(by) : null) ?? leaderOf(c);
     if (Number.isFinite(m?.initiative)) changes.initiative = m.initiative - 0.01;
   });
   Hooks.on("updateCombatant", (c, changes) => {
     if (!game.users.activeGM?.isSelf || !("initiative" in changes) || !Number.isFinite(c.initiative)) return;
-    const follows = x => (x.flags?.[SYS]?.summonedBy ? x.flags[SYS].summonedBy === c.id : leaderOf(x)?.id === c.id);
+    const follows = x => x.flags?.[SYS]?.summonedBy === c.id || leaderOf(x)?.id === c.id;
     const followers = c.parent.combatants.filter(x => x.id !== c.id && follows(x) && x.initiative !== c.initiative - 0.01);
     if (followers.length) c.parent.updateEmbeddedDocuments("Combatant", followers.map(x => ({ _id: x.id, initiative: c.initiative - 0.01 })), { arneyanSummon: true }).catch(() => null);
   });

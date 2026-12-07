@@ -106,13 +106,13 @@ SIZE = {"tiny": ("tiny", 0.5), "small": ("small", 1), "medium": ("medium", 1), "
 # Token art: game-icons.net glyphs by name keyword, then by creature type.
 NAME_GLYPH = [
     (r"kobold", "lizardman"), (r"goblin|hobgoblin|bugbear", "goblin-head"), (r"orc|orog", "orc-head"), (r"troll", "troll"),
-    (r"dragon|drake|wyrm", "dragon-head"), (r"wyvern", "wyvern"), (r"wolf|worg|jackal", "wolf-head"), (r"bear", "bear-head"),
+    (r"dragon|drake|wyrm", "dragon-head"), (r"wyvern", "wyvern"), (r"wolf|worg|jackal", "wolf-head"), (r"bear(?!ded)", "bear-head"),
     (r"spider", "spider-face"), (r"skeleton", "skeleton"), (r"zombie", "shambling-zombie"), (r"ghost|spectre|specter|wraith|banshee|haunt|shadow", "ghost"),
     (r"vampire", "vampire-dracula"), (r"mummy", "mummy-head"), (r"giant", "giant"), (r"ogre", "ogre"), (r"snake|serpent|naga|cobra|viper|python", "snake"),
     (r"rat\b|rats\b", "rat"), (r"bat\b|bats\b", "bat"), (r"horse|pony|warhorse|mule|nightmare", "horse-head"), (r"boar", "boar"),
     (r"lion|tiger|panther|leopard|cat\b|sabre", "lion"), (r"eagle|hawk|vulture|raven|owl|bird|roc\b", "eagle-head"),
     (r"shark", "shark-fin"), (r"octopus|squid|kraken", "octopus"), (r"crab", "crab"), (r"scorpion", "scorpion"), (r"beetle", "beetle-shell"),
-    (r"wasp|bee\b|hornet", "wasp-sting"), (r"ant\b|ants\b", "ant"), (r"frog|toad", "frog"), (r"crocodile|alligator|lizard", "lizard-tongue"),
+    (r"wasp|bee\b|hornet", "wasp-sting"), (r"\bants?\b", "ant"), (r"frog|toad", "frog"), (r"crocodile|alligator|lizard", "lizard-tongue"),
     (r"mimic", "mimic-chest"), (r"ooze|pudding|jelly|slime|cube", "slime"), (r"golem", "golem-head"), (r"treant|tree|blight|shambling", "vine-whip"),
     (r"myconid|shrieker|fung|violet", "mushroom-gills"), (r"imp\b|quasit", "imp"), (r"devil|demon|fiend|balor|pit|marilith|hezrou|vrock|glabrezu", "devil-mask"),
     (r"angel|deva|planetar|solar", "angel-wings"), (r"pixie|sprite|dryad|fairy|satyr|nymph", "fairy"), (r"unicorn", "unicorn"), (r"pegasus", "pegasus"),
@@ -702,7 +702,7 @@ def build(pack="monsters", entries=None):
             segs = [sg for sg, _, _ in forms]
             first = next((int(x.group(1)) for x in (re.match(r".+?\s+([+-]\d+)\s*\(", s) for s in segs) if x), 0)
             items = []
-            prev = ""
+            group = []  # the attacks made together since the last "or"
             for seg, form, alt in forms:
                 auto = re.match(rf"(.+?)\s*\(hits automatically,\s*({DICE})\s*({TYPES})?\)\s*$", seg)
                 if auto:
@@ -716,10 +716,13 @@ def build(pack="monsters", entries=None):
                     if form:
                         w["system"]["traits"] = ", ".join(t for t in (w["system"]["traits"], f"{form} form only") if t)
                     # "axe +9 (2d12+5) or gore +9 (2d8+5)" (M&T v0.10.105, the Minotaur): one or the other, not both.
-                    elif alt and prev:
-                        w["system"]["description"] = (w["system"].get("description") or "") + f"<p>Used <strong>instead of</strong> the {prev}: one or the other, not both.</p>"
+                    elif alt and group:
+                        them = " and the ".join(group)
+                        w["system"]["description"] = (w["system"].get("description") or "") + f"<p>Used <strong>instead of</strong> the {them}: one or the other, not both.</p>"
+                    if alt:
+                        group = []
                     items.append(w)
-                    prev = w["name"].lower()
+                    group.append(re.sub(r"\s*[×x]\s?\d+\s*$", "", w["name"]).lower())
                 else:
                     nm = re.match(r"([^(]+)", seg).group(1).strip()
                     items.append(ability_item(nm[0].upper() + nm[1:], seg, img))

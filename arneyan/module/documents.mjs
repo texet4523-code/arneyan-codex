@@ -1032,7 +1032,8 @@ export class ArneyanActor extends Actor {
         const b = [];
         if (natural === 20) {
           const own = spellNat20(item);
-          b.push(`<p class="arn-card-meta"><i class="fa-solid fa-star"></i> Natural 20 (spells never crit): ${own ? esc(own) : sys.save ? "the target has Disadvantage on its save against this spell" : "the damage dice are at their maximum"}.</p>`);
+          const line = own ? esc(own) : sys.save ? "the target has Disadvantage on its save against this spell" : sys.damage && sys.damageType !== "healing" ? "the damage dice are at their maximum" : "";
+          if (line) b.push(`<p class="arn-card-meta"><i class="fa-solid fa-star"></i> Natural 20 (spells never crit): ${line}.</p>`);
         }
         if (cure && sys.damage) {
           b.push(`<button type="button" class="arn-touch-damage" data-as="undead"><i class="fa-solid fa-sun"></i> Damage the undead: ${esc(item.damageFormulaLabel())} radiant</button>`);
@@ -2015,7 +2016,7 @@ export class ArneyanItem extends Item {
       if (own) n20.push(`Natural 20: ${own}`);
       else if (this.system.save) n20.push("Natural 20 on the spell attack: the target has Disadvantage on its save against this spell.");
       else if (!heal) {
-        base = resolveFormula(base, this.damageRollData()).replace(/(\d+)d(\d+)(?:[a-z]+\d*)*/gi, (m, n, f) => String(Number(n) * Number(f)));
+        base = resolveFormula(base, this.damageRollData()).replace(/(\d*)d(\d+)(?:[a-z]+\d*)*/gi, (m, n, f) => String((Number(n) || 1) * Number(f)));
         n20.push("Natural 20 on the spell attack: its damage dice are at their maximum (spells never crit).");
       }
     }

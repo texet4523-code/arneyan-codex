@@ -3,7 +3,7 @@
  "_key": "!actors!8a7lh6P4tde441IY",
  "name": "Treant",
  "type": "npc",
- "img": "systems/arneyan/assets/icons/monster-ant.svg",
+ "img": "systems/arneyan/assets/icons/monster-vine-whip.svg",
  "system": {
   "abilities": {
    "str": {
@@ -73,7 +73,7 @@
   {
    "name": "Slam ×2",
    "type": "weapon",
-   "img": "systems/arneyan/assets/icons/monster-ant.svg",
+   "img": "systems/arneyan/assets/icons/monster-vine-whip.svg",
    "system": {
     "description": "",
     "source": {
@@ -111,9 +111,9 @@
   {
    "name": "Rock",
    "type": "weapon",
-   "img": "systems/arneyan/assets/icons/monster-ant.svg",
+   "img": "systems/arneyan/assets/icons/monster-vine-whip.svg",
    "system": {
-    "description": "<p>Used <strong>instead of</strong> the slam ×2: one or the other, not both.</p>",
+    "description": "<p>Used <strong>instead of</strong> the slam: one or the other, not both.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -149,7 +149,7 @@
   {
    "name": "Siege Monster",
    "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-ant.svg",
+   "img": "systems/arneyan/assets/icons/monster-vine-whip.svg",
    "system": {
     "description": "<p>Double damage against objects and structures.</p>",
     "source": {
@@ -186,7 +186,7 @@
   {
    "name": "Animate Trees",
    "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-ant.svg",
+   "img": "systems/arneyan/assets/icons/monster-vine-whip.svg",
    "system": {
     "description": "<p>Once per day, as its action, it animates up to two trees within <strong>60ft</strong>. They fight as treants (HD <strong>4d12</strong>, slam +9 (<strong>2d6+4</strong>)) for <strong>1 minute</strong>.</p>",
     "source": {
@@ -223,7 +223,7 @@
   {
    "name": "False Appearance",
    "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-ant.svg",
+   "img": "systems/arneyan/assets/icons/monster-vine-whip.svg",
    "system": {
     "description": "<p>While motionless, it is indistinguishable from a normal tree.</p>",
     "source": {
@@ -260,7 +260,7 @@
   {
    "name": "Vulnerable to Fire",
    "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-ant.svg",
+   "img": "systems/arneyan/assets/icons/monster-vine-whip.svg",
    "system": {
     "description": "<p>Takes double damage from fire.</p>",
     "source": {
@@ -297,7 +297,7 @@
   {
    "name": "Bark Hide",
    "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-ant.svg",
+   "img": "systems/arneyan/assets/icons/monster-vine-whip.svg",
    "system": {
     "description": "<p>Resistance 5 to bludgeoning and piercing damage.</p>",
     "source": {
@@ -337,7 +337,7 @@
  "prototypeToken": {
   "name": "Treant",
   "texture": {
-   "src": "systems/arneyan/assets/icons/monster-ant.svg"
+   "src": "systems/arneyan/assets/icons/monster-vine-whip.svg"
   },
   "actorLink": false,
   "width": 3,

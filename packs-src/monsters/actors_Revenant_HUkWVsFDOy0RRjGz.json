@@ -3,7 +3,7 @@
  "_key": "!actors!HUkWVsFDOy0RRjGz",
  "name": "Revenant",
  "type": "npc",
- "img": "systems/arneyan/assets/icons/monster-ant.svg",
+ "img": "systems/arneyan/assets/icons/monster-skeleton.svg",
  "system": {
   "abilities": {
    "str": {
@@ -73,7 +73,7 @@
   {
    "name": "Fist ×2",
    "type": "weapon",
-   "img": "systems/arneyan/assets/icons/monster-ant.svg",
+   "img": "systems/arneyan/assets/icons/monster-skeleton.svg",
    "system": {
     "description": "",
     "source": {
@@ -111,7 +111,7 @@
   {
    "name": "Undead Nature",
    "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-ant.svg",
+   "img": "systems/arneyan/assets/icons/monster-skeleton.svg",
    "system": {
     "description": "<p>Immune to poison, sleep, charm and fear.</p>",
     "source": {
@@ -148,7 +148,7 @@
   {
    "name": "Turn Immunity",
    "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-ant.svg",
+   "img": "systems/arneyan/assets/icons/monster-skeleton.svg",
    "system": {
     "description": "<p>Cannot be Turned.</p>",
     "source": {
@@ -185,7 +185,7 @@
   {
    "name": "Vengeful Tracker",
    "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-ant.svg",
+   "img": "systems/arneyan/assets/icons/monster-skeleton.svg",
    "system": {
     "description": "<p>Always knows the direction and distance of its killer. <strong>Advantage</strong> on attack rolls against that creature.</p>",
     "source": {
@@ -222,7 +222,7 @@
   {
    "name": "Vengeful Glare",
    "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-ant.svg",
+   "img": "systems/arneyan/assets/icons/monster-skeleton.svg",
    "system": {
     "description": "<p>Once per round, as part of its action, its killer within <strong>30ft</strong> makes a @Check[will|dc:17]{Will save DC 17} or is @Condition[paralysed]{Paralysed} until the end of its next turn.</p>",
     "source": {
@@ -259,7 +259,7 @@
   {
    "name": "Throttle",
    "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-ant.svg",
+   "img": "systems/arneyan/assets/icons/monster-skeleton.svg",
    "system": {
     "description": "<p>If both fists hit the same creature, it is grappled (escape <strong>DC 17</strong>) and takes <strong>2d6</strong> damage at the start of each of its turns while grappled.</p>",
     "source": {
@@ -296,7 +296,7 @@
   {
    "name": "Regeneration",
    "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-ant.svg",
+   "img": "systems/arneyan/assets/icons/monster-skeleton.svg",
    "system": {
     "description": "<p>Regains <strong>5 HP</strong> at the start of its turn. This stops for <strong>1 round</strong> if it takes fire or radiant damage.</p>",
     "source": {
@@ -333,7 +333,7 @@
   {
    "name": "Rejuvenation",
    "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-ant.svg",
+   "img": "systems/arneyan/assets/icons/monster-skeleton.svg",
    "system": {
     "description": "<p>If destroyed it rises again in <strong>24 hours</strong>, unless its killer is already dead.</p>",
     "source": {
@@ -373,7 +373,7 @@
  "prototypeToken": {
   "name": "Revenant",
   "texture": {
-   "src": "systems/arneyan/assets/icons/monster-ant.svg"
+   "src": "systems/arneyan/assets/icons/monster-skeleton.svg"
   },
   "actorLink": false,
   "width": 1,

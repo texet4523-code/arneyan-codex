@@ -80,4 +80,12 @@ assert.ok(hbs.lastIndexOf("{{/if}}", gearAt) > hbs.lastIndexOf("{{#if isCharacte
 // F-B21 (8): the GM's selection comes before an old target.
 const chat = fs.readFileSync(new URL("../arneyan/module/chat.mjs", import.meta.url), "utf8");
 assert.match(chat, /function targetedThenSelected\(message = null\)[\s\S]{0,600}game\.user\.isGM/);
+// R-S78 (HB v0.10.139): at most 3 Luck on one roll.
+const rolls = fs.readFileSync(new URL("../arneyan/module/rolls.mjs", import.meta.url), "utf8");
+assert.match(rolls, /export const LUCK_PER_ROLL = 3;/);
+assert.match(rolls, /const room = LUCK_PER_ROLL - \(Number\(flags\.luckBurned\) \|\| 0\)/);
+// Review: a player's companion, familiar or summons is never hidden as a dead monster.
+assert.match(fallen, /actor\.hasPlayerOwner \|\| f\.companion \|\| f\.summoned/);
+// Review: the "instead of" note names every attack made together before the "or".
+assert.ok(monsters.some(m => m.items.some(i => /instead of<\/strong> the [a-z ]+ and the /.test(i.system?.description ?? ""))));
 console.log("release170: ok");

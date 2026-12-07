@@ -148,7 +148,8 @@ async function grantSpellsNow(actor, cls, options) {
   const dups = wants.filter(w => w.dup && w.level <= level);
   const noted = dups.length ? (actor.getFlag?.(FLAG, "warlockTwins") ?? []) : [];
   const twins = dups.filter(w => !noted.includes(w.name));
-  if (twins.length) {
+  // Not during the world update (every Warlock at once): the next level-up or kit change says it.
+  if (twins.length && !options?.arneyanMigration) {
     await actor.setFlag(FLAG, "warlockTwins", [...noted, ...twins.map(w => w.name)]);
     ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }),
       content: `<div class="arn-card"><p><i class="fa-solid fa-book"></i> ${esc(actor.name)}: your Path and your Pact both give ${twins.map(w => `<strong>${esc(w.name)}</strong>`).join(", ")}. Choose another Warlock spell of ${twins.length === 1 ? "that level" : "those levels"} in its place (Spell Use, "Same spell twice").</p></div>` }).catch(() => null);

@@ -3,7 +3,7 @@
  "_key": "!actors!rEV8Syvb4TaRAoqg",
  "name": "Snapjaw Plant",
  "type": "npc",
- "img": "systems/arneyan/assets/icons/monster-ant.svg",
+ "img": "systems/arneyan/assets/icons/monster-vine-whip.svg",
  "system": {
   "abilities": {
    "str": {
@@ -73,7 +73,7 @@
   {
    "name": "Jaws",
    "type": "weapon",
-   "img": "systems/arneyan/assets/icons/monster-ant.svg",
+   "img": "systems/arneyan/assets/icons/monster-vine-whip.svg",
    "system": {
     "description": "",
     "source": {
@@ -111,7 +111,7 @@
   {
    "name": "Sweet Nectar",
    "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-ant.svg",
+   "img": "systems/arneyan/assets/icons/monster-vine-whip.svg",
    "system": {
     "description": "<p>Creatures within <strong>10ft</strong> that can smell make a @Check[will|dc:13]{Will save DC 13} or are drawn to the plant.</p>",
     "source": {
@@ -148,7 +148,7 @@
   {
    "name": "Snap Shut",
    "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-ant.svg",
+   "img": "systems/arneyan/assets/icons/monster-vine-whip.svg",
    "system": {
     "description": "<p>If its jaws hit, the target is grappled. The plant then deals <strong>2d8+4</strong> damage automatically at the start of each of its turns while it is grappled.</p>",
     "source": {
@@ -185,7 +185,7 @@
   {
    "name": "Fire Vulnerability",
    "type": "ability",
-   "img": "systems/arneyan/assets/icons/monster-ant.svg",
+   "img": "systems/arneyan/assets/icons/monster-vine-whip.svg",
    "system": {
     "description": "<p>Takes double damage from fire.</p>",
     "source": {
@@ -225,7 +225,7 @@
  "prototypeToken": {
   "name": "Snapjaw Plant",
   "texture": {
-   "src": "systems/arneyan/assets/icons/monster-ant.svg"
+   "src": "systems/arneyan/assets/icons/monster-vine-whip.svg"
   },
   "actorLink": false,
   "width": 2,
