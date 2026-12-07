@@ -89,3 +89,8 @@ for f in glob.glob(os.path.join(lib.OUT, "*", "*.json")):
     pack = os.path.basename(os.path.dirname(f))
     assert d.get("folder") in (None, *ids[pack]), f"bad folder ref: {f}"
 print("Documents per pack:", lib.STATS)
+
+# Coverage checker (R-F67): the books against the compendiums; its summary line goes on each sync row.
+cov = os.path.join(HERE, "coverage.py")
+if os.path.exists(cov):
+    subprocess.run([sys.executable, cov], cwd=ROOT, check=False)
