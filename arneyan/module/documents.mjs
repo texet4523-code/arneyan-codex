@@ -1911,7 +1911,8 @@ export class ArneyanItem extends Item {
     // area always does; a Touch spell (or Haste, self only for a Spellblade) does when you are its only target.
     const sbCaster = caster && /^spellblade\b/i.test(caster.name ?? "");
     const selfOnly = /^self$/i.test(String(sys.range ?? "").trim()) && !sys.template?.type;
-    const touchSelf = /^touch$/i.test(String(sys.range ?? "").trim()) && [...(game.user?.targets ?? [])].every(t => t.actor === actor);
+    const tgts = [...(game.user?.targets ?? [])];
+    const touchSelf = (/^touch$/i.test(String(sys.range ?? "").trim()) || /^haste$/i.test(this.name)) && tgts.length > 0 && tgts.every(t => t.actor === actor);
     const warded = sbCaster && (selfOnly || touchSelf);
     const wardNote = warded ? `Warded Self: ${selfOnly ? "it lasts" : "on yourself it lasts"} twice as long.` : "";
     const self = await this._applySelf(cl, { factor: warded ? 2 : 1 });

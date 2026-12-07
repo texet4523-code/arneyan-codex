@@ -8,7 +8,7 @@ import { burnLuck, damageRoll, outcomeFor, secondDie } from "./rolls.mjs";
 import { regenerate, turnReminder } from "./qol.mjs";
 import { unset } from "./compat.mjs";
 import { tickCounters, turnDamageFor, reapply } from "./counters.mjs";
-import { effectDataFor, applyEffectTo, endConcentration, onConcentrationDeleted, expireEffects, toggleCondition, statusesOf } from "./effects.mjs";
+import { effectDataFor, wardedFactor, applyEffectTo, endConcentration, onConcentrationDeleted, expireEffects, toggleCondition, statusesOf } from "./effects.mjs";
 import { skippedFor, phaseMarker, isSolo as soloRuns } from "./solo.mjs";
 
 const SYS = "arneyan";
@@ -153,14 +153,15 @@ export async function applyItemEffect(item, index, cl, actors) {
   if (item.type === "spell") actors = spellTargets(item.name, actors);
   if (!actors.length) return;
   const caster = item.actor;
-  const data = await effectDataFor(entry, item, { cl, caster });
+  const factor = wardedFactor(item, actors);
+  const data = await effectDataFor(entry, item, { cl, caster, factor });
   const mine = actors.filter(a => a.isOwner);
   let others = actors.filter(a => !a.isOwner);
   if (others.length && !gmOnline()) others = [];
   const created = await applyEffectTo(mine, data);
   await linkToConcentration(caster, item, created.map(e => e.uuid));
   // The GM rebuilds the effect from the item itself, so nothing arbitrary travels over the socket.
-  if (others.length) game.socket.emit(SOCKET, { action: "effect", actorUuids: others.map(a => a.uuid), itemUuid: item.uuid, index, cl, casterUuid: caster?.uuid });
+  if (others.length) game.socket.emit(SOCKET, { action: "effect", actorUuids: others.map(a => a.uuid), itemUuid: item.uuid, index, cl, factor, casterUuid: caster?.uuid });
   const rounds = data.flags?.[SYS]?.rounds;
   if (mine.length) report({ source: caster?.name ?? game.user.name, what: item.name, speaker: ChatMessage.getSpeaker({ actor: caster }) },
     mine.map(a => (data.statuses?.length && !created.some(e => e.parent?.uuid === a.uuid)) ? `${a.name} is immune to ${data.name}` : `${data.name} on ${a.name}${rounds ? ` for ${rounds} round${rounds === 1 ? "" : "s"}` : ""}${data.statuses?.length ? ` (${data.statuses.map(s => ARNEYAN.conditions[s]?.name ?? s).join(", ")})` : ""}`), "wand-sparkles");
@@ -291,7 +292,7 @@ async function onSocket(msg, senderId) {
     if (!(item instanceof Item) || !item.actor?.testUserPermission(sender, "OWNER")) return;
     const entry = item.system.applies?.[Number(msg.index)];
     if (!entry) return;
-    const data = await effectDataFor(entry, item, { cl: Math.clamp(Number(msg.cl) || 1, 1, 30), caster: item.actor });
+    const data = await effectDataFor(entry, item, { cl: Math.clamp(Number(msg.cl) || 1, 1, 30), caster: item.actor, factor: Math.clamp(Number(msg.factor) || 1, 1, 2) });
     const all = ((await Promise.all((msg.actorUuids ?? []).slice(0, 50).map(u => fromUuid(String(u)).catch(() => null)))).filter(a => a instanceof Actor && creature(a) && !a.pack));
     const actors = item.type === "spell" ? spellTargets(item.name, all, { notify: false }) : all;
     const created = await applyEffectTo(actors, data);

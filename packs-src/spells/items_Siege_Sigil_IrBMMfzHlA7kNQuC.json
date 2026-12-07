@@ -29,7 +29,7 @@
   "damage": "(min(@cl, 12))d8",
   "damageType": "force",
   "reversible": false,
-  "costly": false,
+  "costly": true,
   "template": {
    "type": "",
    "size": 0,

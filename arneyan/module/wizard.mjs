@@ -261,7 +261,7 @@ export async function restWizard(actor) {
   for (const cls of actor.items.filter(isWizard)) {
     // A Spellblade has no slots at 1st and 2nd level: nothing to write yet.
     const caster = (actor.system?.casters ?? []).find(c => c.id === cls.id);
-    if (caster && !Object.keys(slotCounts(caster)).length) continue;
+    if (!caster || !Object.keys(slotCounts(caster)).length) continue;
     const w = writtenOf(cls);
     if (w) await cls.update({ [`flags.${SYS}.written`]: freshDay(w) });
     ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), whisper: game.users.filter(u => actor.testUserPermission(u, "OWNER")).map(u => u.id),

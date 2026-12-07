@@ -106,4 +106,17 @@ for (const n of ["Pinning Edge", "Riven Edge", "Spellsunder", "Thunderous Verdic
 for (const n of ["Warding Circle", "Prepared Ground", "Siege Sigil", "Ward of the Last Word"]) assert.equal(spells.find(s => s.name === n)?.system.ritual, true, n);
 assert.equal(G.scrollOutsideNote({ system: { level: 3, save: "will" } }, 5, 15), "");
 
+/* Second check: Warded Self on Touch effects (and Haste), the duration's full caster level, Siege Sigil's cost. */
+const EF = await import("../arneyan/module/effects.mjs");
+const me = { id: "me" }, ally = { id: "ally" };
+const sbSpell = (name, range) => ({ type: "spell", name, actor: me, caster: { name: "Spellblade" }, system: { range, template: {} } });
+assert.equal(EF.wardedFactor(sbSpell("Stoneskin", "Touch"), [me]), 2);
+assert.equal(EF.wardedFactor(sbSpell("Stoneskin", "Touch"), [ally]), 1);
+assert.equal(EF.wardedFactor(sbSpell("Haste", "Range 30ft"), [me]), 2);
+assert.equal(EF.wardedFactor({ ...sbSpell("Stoneskin", "Touch"), caster: { name: "Wizard" } }, [me]), 1);
+assert.match(src("effects.mjs"), /durCl: cl/);
+assert.match(src("worldtime.mjs"), /durCl \?\? data\?\.flags/);
+assert.match(src("chat.mjs"), /factor: Math\.clamp\(Number\(msg\.factor\)/);
+assert.equal(spells.find(s => s.name === "Siege Sigil").system.costly, true);
+
 console.log("sync177: ok");

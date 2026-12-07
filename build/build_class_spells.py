@@ -95,7 +95,9 @@ def class_only(name):
         h = _header(t)
         if h:
             nm, lvl, school, comps, text = h
-            nm = nm.rstrip("‡†* ").strip()   # "Siege Sigil‡": the book's costly-component mark, not the name
+            if "‡" in nm:   # "Siege Sigil‡": the book's costly-component mark goes on the components, not the name
+                comps = "‡" + comps
+            nm = nm.rstrip("‡†* ").strip()
             out.append((nm, LEVEL_WORD[lvl], text, school, comps))
     return out
 

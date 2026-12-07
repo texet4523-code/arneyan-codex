@@ -808,6 +808,19 @@ export function breakdown(parts) {
 /* -------------------------------------------- */
 
 /** The default Active Effect data for an "applies" entry, ready to create on a target. */
+/**
+ * Warded Self (Spellblade, HB 0.10.145): a spell that targets only its caster lasts twice as long. 2 when a Spellblade's
+ * Self spell (no area), Touch spell or Haste (self only for a Spellblade) goes on the caster alone, else 1.
+ */
+export function wardedFactor(item, actors) {
+  if (item?.type !== "spell" || !actors?.length || !item.actor) return 1;
+  const c = item.caster;
+  if (!c || !/^spellblade\b/i.test(String(c.name ?? ""))) return 1;
+  const range = String(item.system?.range ?? "").trim();
+  const fits = /^touch$/i.test(range) || /^haste$/i.test(item.name) || (/^self$/i.test(range) && !item.system?.template?.type);
+  return fits && actors.every(a => a === item.actor) ? 2 : 1;
+}
+
 export async function effectDataFor(entry, item, { cl = 1, caster = null, factor = 1 } = {}) {
   const data0 = { cl, level: cl, half: ARNEYAN.halfLevel(cl) };
   // Growth stops (HB 0.10.146): a spell's power (its rule values) grows only to caster level 4 + twice its level; its
@@ -834,7 +847,7 @@ export async function effectDataFor(entry, item, { cl = 1, caster = null, factor
     origin: item.uuid,
     statuses: (entry.statuses ?? []).filter(s => s in ARNEYAN.conditions),
     description: item.system.description ?? "",
-    flags: { [SYS]: { rules, cl: pcl, sourceName: item.name, casterUuid: caster?.uuid ?? null, rounds, ...(entry.endsOn ? { endsOn: String(entry.endsOn) } : {}), ...(entry.ends ? { ends: String(entry.ends) } : {}) } }
+    flags: { [SYS]: { rules, cl: pcl, durCl: cl, ...(Number(factor) > 1 ? { factor: Number(factor) } : {}), sourceName: item.name, casterUuid: caster?.uuid ?? null, rounds, ...(entry.endsOn ? { endsOn: String(entry.endsOn) } : {}), ...(entry.ends ? { ends: String(entry.ends) } : {}) } }
   };
   if (encounter) {
     // Ended by the end of the encounter the caster (or this creature) is in; out of combat, by the next one to end.

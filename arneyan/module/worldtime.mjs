@@ -111,7 +111,7 @@ export function endsAtFor(data, now, { spellText = "", cl = 1, round = ROUND, so
   const span = lengthSeconds(d, round);
   if (span > 0) return start + span;
   if (spellText) {
-    const s = spellDurationSeconds(spellText, cl);
+    const s = spellDurationSeconds(spellText, cl) * (Number(f.factor) || 1);   // Warded Self doubles it
     if (s > 0) return now + s;
   }
   return null;
@@ -208,7 +208,8 @@ function spellSource(data, effect) {
   let item = null;
   try { item = fromUuidSync(origin); } catch { item = null; }
   if (item?.type !== "spell") return null;
-  const cl = Number(data?.flags?.[SYS]?.cl) || item.caster?.classLevel || item.actor?.system?.level || 1;
+  // The duration grows with the full caster level (durCl), not the power-capped one (cl; HB 0.10.146).
+  const cl = Number(data?.flags?.[SYS]?.durCl ?? data?.flags?.[SYS]?.cl) || item.caster?.classLevel || item.actor?.system?.level || 1;
   return { text: item.system?.description ?? "", cl };
 }
 
