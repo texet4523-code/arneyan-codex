@@ -551,7 +551,8 @@ export async function doSummonRequest(msg, senderId) {
     const kits = caster.items.filter(i => i.type === "kit").map(i => i.name);
     if (pactKind(kits) !== "chain") throw new Error("Call the Rabble is the Pact of the Chain's.");
     // They last until the encounter ends: only in a fight (the caster in a combat), so they have one to end with.
-    if (!(game.combats?.contents ?? []).some(c => c.combatants.some(cb => cb.actorId === caster.id || cb.actor === caster))) throw new Error("Call the Rabble is for a fight: add the Warlock to the combat first.");
+    const own = (caster.getActiveTokens?.(false, true) ?? []).map(t => t.id);
+    if (!(game.combats?.contents ?? []).some(c => c.combatants.some(cb => own.includes(cb.tokenId)))) throw new Error("Call the Rabble is for a fight: add the Warlock's token to the combat first.");
     const path = PACT_PATHS[pactPath(kits)];
     if (!path) throw new Error("No Path: give the Warlock its patron kit.");
     const n = rabbleCount(lvl);
@@ -751,7 +752,8 @@ async function placeSummon(caster, token, plan, now) {
   }
   const made = tokenData.length ? await scene.createEmbeddedDocuments("Token", tokenData) : [];
   // Straight after the caster in the caster's combat.
-  const combat = game.combats.find(c => c.scene?.id === scene.id && c.combatants.some(cb => cb.tokenId === token.id));
+  const combat = game.combats.find(c => c.scene?.id === scene.id && c.combatants.some(cb => cb.tokenId === token.id))
+    ?? game.combats.find(c => c.scene?.id === scene.id && c.combatants.some(cb => cb.actorId === caster.id));
   let expires = null;
   if (combat) {
     const cb = combat.combatants.find(x => x.tokenId === token.id);

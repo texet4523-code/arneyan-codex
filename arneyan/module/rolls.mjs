@@ -613,6 +613,9 @@ export async function burnLuck(message) {
 export async function applyBurn(message, spend, noteFor = null) {
   const flags = message.flags?.[SYS];
   if (!flags) return;
+  // At most 3 Luck on one roll, whichever client writes it (a GM-rolled card, two quick burns).
+  spend = Math.max(0, Math.min(spend, LUCK_PER_ROLL - (Number(flags.luckBurned) || 0)));
+  if (!spend) return;
   const burned = (flags.luckBurned || 0) + spend;
   const total = flags.total + burned;
   const outcome = outcomeFor(total, flags.natural, flags.target, flags.kind, false, flags.critAt ?? 20);

@@ -1623,7 +1623,7 @@ export async function runMigration({ force = false, legacy = null } = {}) {
     const P = await import("./progression.mjs");
     // The world update adds them for the GM: a feature with a choice (Eldritch Invocations) shows its Choose button on the
     // sheet for the player, instead of asking the GM.
-    const opts = { arneyanGrant: true, arneyanNoChoice: true };
+    const opts = { arneyanGrant: true, arneyanNoChoice: true, arneyanQuiet: true };
     await classRework(only ? game.actors.filter(a => only.actors.has(a.id)) : game.actors, fetch,
       { cls: (actor, cls, ids) => P.syncClassFeatures(actor, cls, opts, { only: ids }), kit: (actor, kit, ids) => P.syncKitFeatures(actor, kit, opts, { only: ids }),
         spells: (actor, cls) => P.syncGrantedSpells(actor, cls, opts) },

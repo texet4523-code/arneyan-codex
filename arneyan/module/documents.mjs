@@ -1032,7 +1032,7 @@ export class ArneyanActor extends Actor {
         const b = [];
         if (natural === 20) {
           const own = spellNat20(item);
-          const line = own ? esc(own) : sys.save ? "the target has Disadvantage on its save against this spell" : sys.damage && sys.damageType !== "healing" ? "the damage dice are at their maximum" : "";
+          const line = own ? esc(own) : sys.save ? "the target has Disadvantage on its save against this spell" : sys.damage && (sys.damageType !== "healing" || cure) ? "the damage dice are at their maximum" : "";
           if (line) b.push(`<p class="arn-card-meta"><i class="fa-solid fa-star"></i> Natural 20 (spells never crit): ${line}.</p>`);
         }
         if (cure && sys.damage) {
