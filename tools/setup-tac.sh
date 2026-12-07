@@ -10,7 +10,11 @@ HOME_DIR="/home/ubuntu"; APP="$HOME_DIR/foundry"; DATA="$HOME_DIR/foundrydata"
 export DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a
 
 sudo -E apt-get update && sudo -E apt-get -y upgrade
-sudo -E apt-get -y install unzip curl jq rclone ca-certificates gnupg debian-keyring debian-archive-keyring apt-transport-https
+sudo -E apt-get -y install unzip curl jq ca-certificates gnupg debian-keyring debian-archive-keyring apt-transport-https
+
+# rclone from rclone.org: Ubuntu's 1.60 gets "501 Not Implemented" from Cloudflare R2
+command -v rclone >/dev/null && rclone version | head -1 | grep -q 'v1\.6[0-4]' && sudo apt-get -y remove rclone
+command -v rclone >/dev/null || curl -fsSL https://rclone.org/install.sh | sudo bash
 
 # Node 24 (Foundry v14 needs 24 or later)
 curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
