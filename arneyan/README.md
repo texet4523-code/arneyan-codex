@@ -1,6 +1,16 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.174 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.175 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.175
+
+The rest of the 6 Dec playtest's display list.
+
+- **Conditions you can see:** status icons on tokens are half again as large, and a creature that is Unconscious, Paralysed or Stunned shows that icon large over its token, which is dimmed. A setting (*Conditions you can see*, per player) turns it off.
+- **Lists in descriptions** (a bullet starting with a bold label, as on Gray Walter's Staff) read as normal lists when a row is opened on the sheet, not a cramped grid.
+- **Spells open on their description**, with range, components and the rest as chips above it; Details is the second tab.
+- **A spell level's +** browses that level of your class's list, not every class.
+- **Summoning spells** say where the creatures appear (within the spell's range, in unoccupied spaces you can see) and that they act right after you. The Warlock's windows already did.
 
 ## What's new in 0.10.174
 
