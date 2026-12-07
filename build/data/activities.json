@@ -781,7 +781,7 @@
     "kind": "damage",
     "formula": "1d4",
     "damageType": "force",
-    "text": "Once per round, when you hit with your bonded weapon, you can choose to make that hit a Cantrip Spellstrike (you choose after it hits): extra force damage, or the damage type of an attack cantrip you know, at no slot cost. It adds only these dice, not a cantrip's own damage or effect. Once per round: one Spellstrike a round, through either attack.",
+    "text": "Once per round, when you hit with your bonded weapon, you can choose to make that hit a Cantrip Spellstrike (you choose after it hits): extra force damage, or the damage type of an attack cantrip you know, at no slot cost. If you deliver an attack cantrip you know, its own damage and effect land as well, resolving as that cantrip normally would. Once per round: one Spellstrike a round, through either attack.",
     "minLevel": 0,
     "cost": 0,
     "per": "round",
@@ -793,7 +793,7 @@
     "kind": "damage",
     "formula": "2d4",
     "damageType": "force",
-    "text": "Once per round, when you hit with your bonded weapon, you can choose to make that hit a Cantrip Spellstrike (you choose after it hits): extra force damage, or the damage type of an attack cantrip you know, at no slot cost. It adds only these dice, not a cantrip's own damage or effect. Once per round: one Spellstrike a round, through either attack.",
+    "text": "Once per round, when you hit with your bonded weapon, you can choose to make that hit a Cantrip Spellstrike (you choose after it hits): extra force damage, or the damage type of an attack cantrip you know, at no slot cost. If you deliver an attack cantrip you know, its own damage and effect land as well, resolving as that cantrip normally would. Once per round: one Spellstrike a round, through either attack.",
     "minLevel": 5,
     "cost": 0,
     "per": "round",
@@ -805,7 +805,7 @@
     "kind": "damage",
     "formula": "3d4",
     "damageType": "force",
-    "text": "Once per round, when you hit with your bonded weapon, you can choose to make that hit a Cantrip Spellstrike (you choose after it hits): extra force damage, or the damage type of an attack cantrip you know, at no slot cost. It adds only these dice, not a cantrip's own damage or effect. Once per round: one Spellstrike a round, through either attack.",
+    "text": "Once per round, when you hit with your bonded weapon, you can choose to make that hit a Cantrip Spellstrike (you choose after it hits): extra force damage, or the damage type of an attack cantrip you know, at no slot cost. If you deliver an attack cantrip you know, its own damage and effect land as well, resolving as that cantrip normally would. Once per round: one Spellstrike a round, through either attack.",
     "minLevel": 11,
     "cost": 0,
     "per": "round",
@@ -817,7 +817,7 @@
     "kind": "damage",
     "formula": "4d4",
     "damageType": "force",
-    "text": "Once per round, when you hit with your bonded weapon, you can choose to make that hit a Cantrip Spellstrike (you choose after it hits): extra force damage, or the damage type of an attack cantrip you know, at no slot cost. It adds only these dice, not a cantrip's own damage or effect. Once per round: one Spellstrike a round, through either attack.",
+    "text": "Once per round, when you hit with your bonded weapon, you can choose to make that hit a Cantrip Spellstrike (you choose after it hits): extra force damage, or the damage type of an attack cantrip you know, at no slot cost. If you deliver an attack cantrip you know, its own damage and effect land as well, resolving as that cantrip normally would. Once per round: one Spellstrike a round, through either attack.",
     "minLevel": 17,
     "cost": 0,
     "per": "round",
@@ -4005,7 +4005,7 @@
    {
     "name": "Animate Dead",
     "kind": "note",
-    "text": "Animate one corpse as a skeleton or zombie without a slot. Free uses a day (more cost a 3rd-level slot each, from 5th level):",
+    "text": "Animate one corpse as a skeleton or zombie without a slot. Free uses a day (more cost a slot of 3rd level or higher each, whatever spell it holds, from 5th level):",
     "minLevel": 0,
     "cost": 0,
     "per": "day",
@@ -4015,7 +4015,7 @@
    }
   ],
   "confidence": "high",
-  "why": "HB v0.10.86: Animate Dead's free uses a day (1, 2 at 5th, 3 at 10th, 4 at 15th, 5 at 20th); more cost a 3rd-level slot each from 5th. Undead Mastery and Soul Tax are text."
+  "why": "HB v0.10.86: Animate Dead's free uses a day (1, 2 at 5th, 3 at 10th, 4 at 15th, 5 at 20th); more cost a slot of 3rd level or higher each from 5th, whatever it holds (HB v0.10.156). Undead Mastery and Soul Tax are text."
  },
  "Command Undead|Necromancer": {
   "activities": [
@@ -4607,6 +4607,27 @@
   "confidence": "high",
   "why": "HB 0.10.103: once per encounter, twice from 9th (Pact improves). The attack card's Hex Brand button spends it (marks.mjs)."
  },
+ "Hexed Blow|Pact of the Blade (Warlock)": {
+  "activities": [
+   {
+    "name": "Hexed Blow",
+    "kind": "attacks",
+    "count": "2",
+    "disadvantage": "extra",
+    "cost": 0,
+    "text": "One more weapon attack as part of your attack action, with Disadvantage that no Advantage cancels. Hexed Blow counts as Extra Attack."
+   },
+   {
+    "name": "Hexed Blow (against your Hex-Branded foe)",
+    "kind": "attacks",
+    "count": "2",
+    "cost": 0,
+    "text": "The extra attack targets your Hex-Branded foe: it has no Disadvantage."
+   }
+  ],
+  "confidence": "high",
+  "why": "HB Pact of the Blade, Hexed Blow (7th), added for R-S88: Extra Attack with its own name and its own way round the Disadvantage, as Righteous Blow; the second button is for an attack on the Hex-Branded foe."
+ },
  "Dossier|Assassin": {
   "activities": [
    {
@@ -4662,7 +4683,7 @@
     "name": "Twinned Strike",
     "kind": "note",
     "cost": 1,
-    "text": "Once per encounter (no limit from 20th, Blade Ascendant): one Levelled Spellstrike delivers two different spells from your slots through the same hit. Spend a slot for each; the target saves against each on its own; Spellstrike's bonus dice are added once, for the higher slot. On a miss both stay held and land together with your next hit."
+    "text": "Once per encounter (no limit from 20th, Blade Ascendant): one Levelled Spellstrike delivers two different spells from your slots through the same hit. Spend a slot for each; the target saves against each on its own; Spellstrike's bonus dice are added once, for the higher slot (for both spells from 20th, Blade Ascendant). On a miss both stay held and land together with your next hit."
    }
   ],
   "uses": {
@@ -4939,7 +4960,7 @@
     "name": "Blade Ascendant",
     "kind": "note",
     "cost": 1,
-    "text": "Twinned Strike has no limit: whenever you make a Levelled Spellstrike, you can twin it, spending a slot for each spell. Once per day, one Levelled Spellstrike of 4th level or lower costs no slot (this use)."
+    "text": "Twinned Strike has no limit: whenever you make a Levelled Spellstrike, you can twin it, spending a slot for each spell, and Spellstrike's bonus dice are added for both spells. Once per day, one Levelled Spellstrike of 4th level or lower costs no slot (this use)."
    }
   ],
   "uses": {

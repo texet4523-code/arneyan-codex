@@ -41,7 +41,7 @@ function soulTaxFor(actor) {
   // "Half your total spell slots" (Raise the Dead): every casting class's levelled slots.
   const slots = (actor.system?.casters ?? []).flatMap(c => c.slots.filter(s => s.level > 0)).reduce((t, s) => t + s.total, 0);
   const t = soulTax(undead.map(c => undeadPoints(c.system?.level)), cap, slots);
-  return { ...t, overText: t.over ? `${t.over} point${t.over === 1 ? "" : "s"} beyond it need slots at dawn (a slot of each undead's points or higher; at most ${t.slotCap} slots), or you lose control of those` : "all of it free at dawn" };
+  return { ...t, overText: t.over ? `${t.over} point${t.over === 1 ? "" : "s"} beyond it need slots at dawn (a slot of each undead's points or higher; at most ${t.slotCap} slots), or you lose control of those; pay it before you write your slots, and a slot spent on it holds nothing today` : "all of it free at dawn" };
 }
 
 /* -------------------------------------------- */

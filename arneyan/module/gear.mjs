@@ -487,8 +487,9 @@ export function scrollCheckOk(f, dc) {
 
 /**
  * Read a scroll: no slot or components, but you must speak and gesture. Unidentified, it needs a casting-stat check
- * (Intelligence with none) against DC 10 + the spell's level, or it's wasted. It keeps its writer's caster level and DC;
- * one of unknown origin casts at caster level 2 × level − 1 (minimum 1) and DC 12 + level. Then it crumbles.
+ * (Intelligence with none) against DC 10 + the spell's level, or it's wasted. It casts at caster level 2 × level − 1
+ * (minimum 1, the lowest that can cast it) and keeps its writer's DC; one of unknown origin, or read outside its
+ * tradition, has DC 12 + level (HB v0.10.154). Then it crumbles.
  */
 export async function readScroll(item, event) {
   const actor = item.actor;

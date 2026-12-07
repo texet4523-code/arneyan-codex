@@ -1,0 +1,33 @@
+{
+ "_id": "Oq1H0mb6dRLxSae6",
+ "_key": "!items!Oq1H0mb6dRLxSae6",
+ "name": "Grave Slot",
+ "type": "ability",
+ "img": "systems/arneyan/assets/icons/kit-death-skull.svg",
+ "system": {
+  "description": "<ul><li><strong>Effect:</strong> You gain one extra spell slot of any level you can cast, chosen when you write your slots; it must hold a Necromancy spell.</li><li>If your spellbook has no Necromancy spell of the level you want, take one of the nearest level below that it does have.</li><li>It can pay Soul Tax like any slot.</li><li>10th level: a second Grave Slot, in the same way.</li></ul>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/classes/necromancer"
+  },
+  "kind": "class",
+  "uses": {
+   "value": 0,
+   "max": 0,
+   "per": ""
+  },
+  "save": "",
+  "dc": null,
+  "damage": "",
+  "level": 1,
+  "className": "Necromancer"
+ },
+ "effects": [],
+ "folder": "DqdJNaQd2J7f0YnS",
+ "sort": 1,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

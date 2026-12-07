@@ -119,12 +119,26 @@ export function ridersFor(actor, weapon, target, { melee = !weapon?.system?.rang
     if (cantrip) {
       const f = cantripFormula(cantrip.formula, { attuned, sixes: attuned && sl >= 9 });
       out.push({ key: "spellstrike", label: cantrip.name.replace(/\(.*\)/, `(${f})`), text: `${cantrip.text}${attuned ? ` Attuned Edge: 1s are rerolled${sl >= 9 ? ", and the dice are d6s" : ""}.` : ""}`, damage: { formula: f, type: cantrip.damageType || "force", noCrit: true }, item: ss, spellstrike: true });
+      // HB v0.10.154: an attack cantrip you know delivered this way lands its own damage and effect too, resolving as
+      // that cantrip normally would (its card follows the Spellstrike dice, which take its damage type).
+      for (const sp of attackCantrips(actor)) {
+        out.push({ key: "spellstrike", label: `Cantrip Spellstrike: ${sp.name} (${f} ${sp.system.damageType})`, text: `Cantrip Spellstrike delivering ${sp.name}: ${f} ${sp.system.damageType} through the strike, then ${sp.name}'s own damage and effect land on the creature hit, resolving as the cantrip normally would.`,
+          damage: { formula: f, type: sp.system.damageType, noCrit: true }, item: ss, spellstrike: true, cantrip: sp.uuid });
+        if (firstCut) {
+          const g = cantripFormula(cantrip.formula, { attuned, sixes: attuned && sl >= 9, extra: 1 });
+          out.push({ key: "spellstrike", label: `Cantrip Spellstrike, First Cut: ${sp.name} (${g} ${sp.system.damageType})`, text: `Only if the target is ${unaware}: one more die. Then ${sp.name}'s own damage and effect land on the creature hit.`,
+            damage: { formula: g, type: sp.system.damageType, noCrit: true }, item: ss, spellstrike: true, cantrip: sp.uuid });
+        }
+      }
       if (firstCut) {
         const g = cantripFormula(cantrip.formula, { attuned, sixes: attuned && sl >= 9, extra: 1 });
         out.push({ key: "spellstrike", label: `Cantrip Spellstrike, First Cut (${g})`, text: `Only if the target is ${unaware}: one more die.`, damage: { formula: g, type: cantrip.damageType || "force", noCrit: true }, item: ss, spellstrike: true });
       }
     }
     for (const a of levelled) out.push({ key: "spellstrike", label: a.name, text: `${a.text}${firstCut ? ` First Cut: if the target is ${unaware}, it makes the spell's save with Disadvantage.` : ""}${bladesong ? " Bladesong (only your bonded weapon in hand, light armour or none): it makes any Reflex save against the spell with Disadvantage." : ""} Declared before you roll; if the attack misses, the spell stays held on your blade (its slot spent) and your next hit with your bonded weapon type delivers it (HB 0.10.143).`, damage: { formula: a.formula, type: a.damageType || "force", noCrit: true }, item: ss, spellstrike: true });
+    // Blade Ascendant (20th, HB v0.10.155): a twinned Levelled Spellstrike adds the bonus dice for both spells: the
+    // second spell's dice on their own button.
+    if (feature(actor, "Blade Ascendant")) for (const a of levelled) out.push({ key: "twin-dice", label: `Blade Ascendant: second spell, ${a.name}`, text: "Twinned Strike with Blade Ascendant: Spellstrike's bonus dice for the second spell too (the slot of that spell).", damage: { formula: a.formula, type: a.damageType || "force", noCrit: true }, item: ss, joins: ["spellstrike"] });
   }
   // Knight: Knight's Favour (10th), an extra weapon damage die once a round (on your own hit or an ally's: the ally's
   // button is on their card, below); Champion's Blow (Champion) and Honour Attack's 15th-level doubling on a hit on
@@ -384,6 +398,7 @@ async function useRider(message, actor, weapon, target, r, ev) {
   }
   // Cancelled, or not enough uses: nothing counted, and the row stays as it was.
   if (!done) return false;
+  if (r.cantrip) await deliverCantrip(actor, r.cantrip, target).catch(err => console.warn("Arneyan | cantrip spellstrike", err));
   // Counted for the round, and on this hit.
   const stamp = stampOf(actor);
   if (stamp && actor.isOwner) {
@@ -485,4 +500,28 @@ export function registerRiders() {
       if (!ok) row.querySelectorAll(".arn-rider").forEach((b, i) => { b.disabled = before[i]; });
     }));
   });
+}
+
+/** The attack cantrips a character knows (HB v0.10.154): cantrips that deal damage to one creature, not an area or healing. Pure. */
+export function attackCantrips(actor) {
+  return (actor?.items ?? []).filter(i => i.type === "spell" && Number(i.system?.level) === 0 && i.system?.damage
+    && i.system.damageType && i.system.damageType !== "healing" && !i.system.template?.type)
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** A delivered attack cantrip's own card: its save, damage and effect buttons, for the creature the Spellstrike hit. */
+async function deliverCantrip(actor, uuid, target) {
+  const sp = await fromUuid(uuid);
+  if (!sp) return;
+  const c = sp.caster;
+  const dc = c?.dc ?? actor.system?.spellDC ?? null;
+  const cl = c?.classLevel ?? actor.system?.level ?? 1;
+  const head = `<p class="arn-card-meta">Delivered by Cantrip Spellstrike${target ? ` to ${esc(target.name)}` : ""}: no attack roll or action of its own; it resolves as the cantrip normally would.</p>`;
+  const { isTouchAttack } = await import("./touch.mjs");
+  // A touch cantrip's touch is the weapon hit: no second roll, its damage straight away.
+  if (isTouchAttack(sp)) {
+    await sp.toChat(head);
+    return sp.rollItemDamage({ hits: target ? [{ name: target.name, uuid: target.uuid }] : null });
+  }
+  return sp.toChat(head + sp._actionButtons({ dc, cl }));
 }

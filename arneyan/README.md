@@ -1,6 +1,16 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.177 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.178 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.178
+
+Synced with the Player's Handbook 0.10.156 and Monsters & Treasure 0.10.108.
+
+- **Necromancer:** it now writes its slots after a long rest like the Wizard ("Write your slots" on the Spells tab), with an Open Slot (two from 10th) and a Grave Slot for a Necromancy spell (a second from 10th). Pay Soul Tax before you write: a slot spent on it shows as Soul Tax and holds nothing that day. Extra Animate Dead uses take any slot of 3rd level or higher.
+- **Cantrip Spellstrike:** the hit's buttons include one for each attack cantrip you know; it rolls the Spellstrike dice in that cantrip's damage type, then posts the cantrip's own card (its save, damage and effect) for the creature hit.
+- **Blade Ascendant:** a twinned Levelled Spellstrike has a button for the second spell's bonus dice.
+- **Hexed Blow** (Pact of the Blade, 7th): its extra attack, with a second button with no Disadvantage against your Hex-Branded foe.
+- **Pact of the Chain servants** follow their table row: the Sprite shoots twice for 2d4 each (its sleep lasts until the end of the target's next turn), the Imp's sting deals 2d4, and the Gazer's Frost ray deals 2d6, one ray chosen and one random.
 
 ## What's new in 0.10.177
 

@@ -1473,7 +1473,7 @@ export class ArneyanActor extends Actor {
     const items = [];
     for (const c of this.items.filter(i => i.type === "class")) items.push({ _id: c.id, "system.slotsUsed": Array(10).fill(0) });
     // A Wizard writes the day's spells into its slots (wizard.mjs): a card with the button, every slot unused.
-    if (this.items.some(i => i.type === "class" && /^(wizard|spellblade)\b/i.test(i.name))) (await import("./wizard.mjs")).restWizard(this).catch(err => console.warn("Arneyan | wizard", err));
+    if (this.items.some(i => i.type === "class" && /^(wizard|spellblade|necromancer)\b/i.test(i.name))) (await import("./wizard.mjs")).restWizard(this).catch(err => console.warn("Arneyan | wizard", err));
     for (const a of this.items.filter(i => ["ability", "feat"].includes(i.type) && ["day", "rest", "encounter"].includes(i.system.uses?.per) && i.system.uses.max > 0)) {
       items.push({ _id: a.id, "system.uses.value": a.system.uses.max });
     }
@@ -1866,7 +1866,7 @@ export class ArneyanItem extends Item {
       caster = this.caster;
       // A Wizard's slots hold spells (wizard.mjs, HB 0.10.140): the slot this spell is written in.
       const wizCls = caster && sys.level > 0 ? actor.items.get(caster.id) : null;
-      const W = wizCls && /^(wizard|spellblade)\b/i.test(wizCls.name) ? await import("./wizard.mjs") : null;
+      const W = wizCls && /^(wizard|spellblade|necromancer)\b/i.test(wizCls.name) ? await import("./wizard.mjs") : null;
       const wrote = W ? await W.castWritten(actor, wizCls, this) : null;
       if (wrote && !wrote.ok) return null;
       if (wrote) wizardNote = wrote.note;
@@ -2363,7 +2363,7 @@ export class ArneyanItem extends Item {
     // Ancestral Calling): counted on the item now, refilled by a rest for "day" (Jacob's Well, 8 Nov).
     const own = this._ownCount(act);
     if (own) {
-      // Counted, never refused: going over is the player's to pay for (Animate Dead's extra corpses take a 3rd-level
+      // Counted, never refused: going over is the player's to pay for (Animate Dead's extra corpses take a 3rd-level-or-higher
       // slot each) or the GM's call. A daily count refills on a rest; weekly and monthly ones after 7 or 30 days.
       const when = act.per === "day" ? "today" : `this ${act.per}`;
       if (this.isOwner) await this.update({ [`flags.${SYS}.actUsed.${own.key}`]: own.used + 1, ...(own.span ? { [`flags.${SYS}.actSince.${own.key}`]: own.since } : {}) });

@@ -14,6 +14,10 @@
  * Focus, Rote Learning, Spell Mastery or ritual features; Warded Self (a spell that targets only you lasts twice as
  * long) is a note on the cast.
  *
+ * The Necromancer too (HB 0.10.156): one Open Slot (two from 10th), and a Grave Slot (a second from 10th), an extra slot
+ * of any level it can cast that holds a Necromancy spell (kept as a School Focus slot of Necromancy). Soul Tax is paid
+ * at dawn before writing: a slot already spent when the slots are written holds nothing that day.
+ *
  * Kept on the Wizard class item: flags.arneyan.written = { levels: { "1": [{ spell, used, open, at }] }, school: [{
  * level, spell, used, school }], rote, mastery }. A Wizard with nothing written casts as before (with a reminder), so
  * an older character keeps working until its player writes.
@@ -24,21 +28,24 @@ const SYS = "arneyan";
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
 const ORD = ["Cantrip", "1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th"];
 
-/** A class whose slots hold written spells: the Wizard, and the Spellblade from HB 0.10.145. */
-export const VANCIAN = /^(wizard|spellblade)\b/i;
+/** A class whose slots hold written spells: the Wizard, the Spellblade from HB 0.10.145, the Necromancer from 0.10.156. */
+export const VANCIAN = /^(wizard|spellblade|necromancer)\b/i;
 export const isWizard = cls => cls?.type === "class" && VANCIAN.test(String(cls.name ?? ""));
 const isSpellblade = cls => /^spellblade\b/i.test(String(cls?.name ?? ""));
+const isNecromancer = cls => /^necromancer\b/i.test(String(cls?.name ?? ""));
 const feature = (actor, name) => [...(actor?.items ?? [])].find(i => ["ability", "feat"].includes(i.type) && i.name === name) ?? null;
 const levelOf = cls => Number(cls?.system?.levels) || 0;
 
 /** How many slots may be left open (Open Slots: 1, 2 from 10th). Pure. */
 export function openCount(actor, cls) {
   if (isSpellblade(cls)) return 1;
+  if (isNecromancer(cls)) return levelOf(cls) >= 10 ? 2 : 1;
   return feature(actor, "Open Slots") ? (levelOf(cls) >= 10 ? 2 : 1) : 0;
 }
 
-/** The School Focus schools picked (one, two from 10th). Pure. */
-export function focusSchools(actor) {
+/** The School Focus schools picked (one, two from 10th); a Necromancer's Grave Slots are Necromancy's. Pure. */
+export function focusSchools(actor, cls = null) {
+  if (cls && isNecromancer(cls)) return feature(actor, "Grave Slot") ? (levelOf(cls) >= 10 ? ["Necromancy", "Necromancy"] : ["Necromancy"]) : [];
   const f = feature(actor, "School Focus");
   const v = f?.system?.optionChoice?.value;
   return (Array.isArray(v) ? v : v ? [v] : []).map(String).filter(Boolean);
@@ -98,8 +105,8 @@ export function pickSlot(written, spellId, spellLevel, { rote = "" } = {}) {
 /** Every slot unused again (a long rest); what was written stays as the starting choice. Pure. */
 export function freshDay(written) {
   if (!written) return null;
-  const levels = Object.fromEntries(Object.entries(written.levels ?? {}).map(([l, list]) => [l, list.map(e => ({ ...e, used: false, at: 0, spell: e.open ? "" : e.spell }))]));
-  return { ...written, levels, school: (written.school ?? []).map(e => ({ ...e, used: false, at: 0 })), due: true };
+  const levels = Object.fromEntries(Object.entries(written.levels ?? {}).map(([l, list]) => [l, list.map(({ tax, ...e }) => ({ ...e, used: false, at: 0, spell: e.open ? "" : e.spell, ...(tax ? { open: true } : {}) }))]));
+  return { ...written, levels, school: (written.school ?? []).map(({ tax, ...e }) => ({ ...e, used: false, at: 0 })), due: true };
 }
 
 /**
@@ -113,6 +120,8 @@ export function matchUsed(written, level, usedCount) {
   while (used > usedCount) {
     const last = list.filter(e => e.used).sort((a, b) => (b.at ?? 0) - (a.at ?? 0))[0];
     last.used = false; last.at = 0; used--;
+    // A Soul Tax slot given back is open again (as at the next dawn).
+    if (last.tax) { delete last.tax; last.open = true; last.spell = ""; }
   }
   for (const e of list) { if (used >= usedCount) break; if (!e.used) { e.used = true; e.at = Date.now(); used++; } }
   return { ...written, levels: { ...written.levels, [level]: list } };
@@ -133,13 +142,20 @@ export async function writeSlots(actor, cls, draft = null) {
   if (!Object.keys(counts).length) return ui.notifications.info(`${actor.name} has no spell slots yet.`);
   const before = writtenOf(cls);
   const open = openCount(actor, cls);
-  const schools = focusSchools(actor);
+  const schools = focusSchools(actor, cls);
+  const necro = isNecromancer(cls);
+  // Soul Tax applies when writing after a rest (or for the first time); written again mid-day, spent slots stay as they were.
+  const dawn = necro && (!before || !!before.due);
+  // Soul Tax (Necromancer): slots already spent at dawn hold nothing today. For anyone else, written again mid-day:
+  // the slots already spent stay spent (the first of each level, as many as the pips show).
+  const spent = Array.from({ length: 10 }, (_, i) => Number(cls.system.slotsUsed?.[i]) || 0);
   // What the player just picked (a refused try), else what was written before.
   const prev = (l, i) => draft ? { spell: draft[`slot-${l}-${i}`] ?? "", open: !draft[`slot-${l}-${i}`] } : (before?.levels?.[l]?.[i] ?? null);
   const opt = (list, sel) => `<option value="">${open ? "Open (filled as you cast)" : "(nothing)"}</option>` + list.map(s => `<option value="${s.id}"${s.id === sel ? " selected" : ""}>${esc(s.name)}${s.system.level ? ` (${ORD[s.system.level]})` : ""}${s.system.ritual ? " · Ritual" : ""}</option>`).join("");
   const rows = Object.entries(counts).map(([l, n]) => {
     const list = bookFor(book, Number(l));
     const sels = Array.from({ length: n }, (_, i) => {
+      if (dawn && i < (spent[l] ?? 0)) return `<em class="arn-muted">Soul Tax (spent)</em>`;
       const p = prev(l, i);
       return `<select name="slot-${l}-${i}">${opt(list, p && !p.open ? p.spell : "")}</select>`;
     }).join("");
@@ -150,8 +166,8 @@ export async function writeSlots(actor, cls, draft = null) {
     const p = before?.school?.[k];
     const lvls = Object.keys(counts).map(l => `<option value="${l}"${Number(p?.level) === Number(l) ? " selected" : ""}>${ORD[l]}</option>`).join("");
     const list = bookFor(book, maxLevel, sc);
-    return `<div class="arn-write-row"><strong>${esc(sc)}</strong> slot <select name="school-level-${k}">${lvls}</select>
-      <select name="school-spell-${k}"><option value="">(nothing)</option>${list.map(s => `<option value="${s.id}"${s.id === p?.spell ? " selected" : ""}>${esc(s.name)} (${ORD[s.system.level]})</option>`).join("")}</select></div>`;
+    return `<div class="arn-write-row"><strong>${necro ? "Grave Slot" : `${esc(sc)} slot`}</strong> <select name="school-level-${k}">${lvls}</select>
+      <select name="school-spell-${k}"><option value="">(nothing)</option>${necro ? `<option value="__tax"${p?.tax ? " selected" : ""}>Soul Tax (spent today)</option>` : ""}${list.map(s => `<option value="${s.id}"${s.id === p?.spell ? " selected" : ""}>${esc(s.name)} (${ORD[s.system.level]})</option>`).join("")}</select></div>`;
   }).join("");
   const rote = feature(actor, "Rote Learning"), mastery = levelOf(cls) >= 20 ? feature(actor, "Spell Mastery") : null;
   const pickRow = (name, label, list, sel) => `<div class="arn-write-row"><strong>${esc(label)}</strong> <select name="${name}"><option value="">(choose)</option>${list.map(s => `<option value="${s.id}"${s.id === sel ? " selected" : ""}>${esc(s.name)}</option>`).join("")}</select></div>`;
@@ -162,8 +178,9 @@ export async function writeSlots(actor, cls, draft = null) {
     ...(feature(actor, "Ritual Scholar") ? Array.from({ length: levelOf(cls) >= 13 ? 2 : 1 }, (_, k) => pickRow(`quick-${k}`, "Ritual Study (cast as a ritual in 1 minute)", book.filter(s => s.system.ritual), (before?.ritualQuick ?? [])[k] ?? "")) : [])
   ].join("");
   const content = `<div class="arn-write">
-    <p>After a long rest, with your spellbook in hand, write one spell into each slot. A slot casts only its spell; the same spell can fill several slots, and a lower-level spell can sit in a higher slot.${open ? ` Leave ${open === 1 ? "one slot" : "up to two slots"} open (Open Slots) to fill as you cast.` : ""}</p>
-    ${rows}${schoolRows ? `<p class="arn-muted">School Focus: an extra slot of any level you can cast, holding a spell of your school.</p>${schoolRows}` : ""}${extras}</div>`;
+    <p>After a long rest, with your spellbook in hand, write one spell into each slot. A slot casts only its spell; the same spell can fill several slots, and a lower-level spell can sit in a higher slot.${open ? ` Leave ${open === 1 ? "one slot" : "up to two slots"} open (${necro ? "Open Slot" : "Open Slots"}) to fill as you cast.` : ""}</p>
+    ${necro ? `<p class="arn-muted">Soul Tax comes first: tick the slots you spend on it on the Spells tab before you write (or choose Soul Tax for a Grave Slot). A slot spent on it holds nothing today.</p>` : ""}
+    ${rows}${schoolRows ? `<p class="arn-muted">${necro ? "Grave Slot: an extra slot of any level you can cast, holding a Necromancy spell (with none of that level in your book, one of the nearest level below)." : "School Focus: an extra slot of any level you can cast, holding a spell of your school."}</p>${schoolRows}` : ""}${extras}</div>`;
   const res = await foundry.applications.api.DialogV2.wait({
     window: { title: `${actor.name}: write your slots`, icon: "fa-solid fa-book-open" }, classes: ["arneyan", "arn-write-app"], position: { width: 560 }, content,
     buttons: [{ action: "ok", label: "Write", icon: "fa-solid fa-feather", default: true, callback: (ev, btn) => Object.fromEntries([...btn.form.elements].filter(e => e.name).map(e => [e.name, e.value])) },
@@ -175,6 +192,7 @@ export async function writeSlots(actor, cls, draft = null) {
   let empty = 0;
   for (const [l, n] of Object.entries(counts)) {
     levels[l] = Array.from({ length: n }, (_, i) => {
+      if (dawn && i < (spent[l] ?? 0)) return { spell: "", used: true, open: false, tax: true, at: 1 };
       const spell = res[`slot-${l}-${i}`] || "";
       if (!spell) empty++;
       return { spell, used: false, open: !spell, at: 0 };
@@ -185,20 +203,22 @@ export async function writeSlots(actor, cls, draft = null) {
     return writeSlots(actor, cls, res);
   }
   // A School Focus slot already spent today stays spent when you write again.
-  const school = schools.map((sc, k) => ({ school: sc, level: Number(res[`school-level-${k}`]) || 1, spell: res[`school-spell-${k}`] || "", used: !!before?.school?.[k]?.used, at: before?.school?.[k]?.at ?? 0 }));
+  const school = schools.map((sc, k) => {
+    // A Grave Slot can pay Soul Tax like any slot: spent, holding nothing today.
+    if (necro && res[`school-spell-${k}`] === "__tax") return { school: sc, level: Number(res[`school-level-${k}`]) || 1, spell: "", used: true, tax: true, at: 1 };
+    return { school: sc, level: Number(res[`school-level-${k}`]) || 1, spell: res[`school-spell-${k}`] || "", used: !!before?.school?.[k]?.used && !before?.school?.[k]?.tax, at: before?.school?.[k]?.at ?? 0 };
+  });
   for (const s of school) {
     const sp = actor.items.get(s.spell);
     if (sp && sp.system.level > s.level) { ui.notifications.warn(`${sp.name} is ${ORD[sp.system.level]} level: it can't sit in a ${ORD[s.level]}-level slot.`); return writeSlots(actor, cls, res); }
   }
   const ritualQuick = [res["quick-0"], res["quick-1"]].filter(Boolean);
-  // Written again mid-day: the slots already spent stay spent (the first of each level, as many as the pips show).
-  const spent = Array.from({ length: 10 }, (_, i) => Number(cls.system.slotsUsed?.[i]) || 0);
-  for (const [l, list] of Object.entries(levels)) list.forEach((e, i) => { if (i < (spent[l] ?? 0)) Object.assign(e, { used: true, at: 1 }); });
+  if (!dawn) for (const [l, list] of Object.entries(levels)) list.forEach((e, i) => { if (i < (spent[l] ?? 0)) Object.assign(e, { used: true, at: 1 }); });
   const written = { levels, school, rote: res.rote ?? before?.rote ?? "", mastery: res.mastery ?? before?.mastery ?? "", ritualQuick, due: false };
   await saveWritten(cls, written, {}, { whole: true });
   const names = id => actor.items.get(id)?.name ?? "open";
   ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-book-open"></i> <span>${esc(actor.name)} writes the day's spells</span></header>
-    <ul>${Object.entries(levels).map(([l, list]) => `<li><strong>${ORD[l]}:</strong> ${list.map(e => esc(names(e.spell))).join(", ")}</li>`).join("")}${school.filter(s => s.spell).map(s => `<li><strong>${esc(s.school)} (${ORD[s.level]}):</strong> ${esc(names(s.spell))}</li>`).join("")}</ul></div>` });
+    <ul>${Object.entries(levels).map(([l, list]) => `<li><strong>${ORD[l]}:</strong> ${list.map(e => e.tax ? "Soul Tax" : esc(names(e.spell))).join(", ")}</li>`).join("")}${school.filter(s => s.spell || s.tax).map(s => `<li><strong>${necro ? "Grave Slot" : esc(s.school)} (${ORD[s.level]}):</strong> ${s.tax ? "Soul Tax" : esc(names(s.spell))}</li>`).join("")}</ul></div>` });
   return written;
 }
 
@@ -242,8 +262,8 @@ export async function castWritten(actor, cls, spell) {
     changes["system.slotsUsed"] = used;
   }
   await saveWritten(cls, upd, changes);
-  const where = p.kind === "school" ? `your ${upd.school[p.index].school} slot (${ORD[p.level]})` : `a ${ORD[p.level]}-level slot`;
-  return { ok: true, slotLevel: p.level, note: p.fill ? `Open Slots: written into ${where} as it is cast.` : p.rote ? `Rote Learning: cast from ${where}.` : `Cast from ${where}.` };
+  const where = p.kind === "school" ? (isNecromancer(cls) ? `your Grave Slot (${ORD[p.level]})` : `your ${upd.school[p.index].school} slot (${ORD[p.level]})`) : `a ${ORD[p.level]}-level slot`;
+  return { ok: true, slotLevel: p.level, note: p.fill ? `${isNecromancer(cls) ? "Open Slot" : "Open Slots"}: written into ${where} as it is cast.` : p.rote ? `Rote Learning: cast from ${where}.` : `Cast from ${where}.` };
 }
 
 /** What the Spells tab shows for a Wizard: each slot and its spell. Pure apart from item lookups. */
@@ -251,8 +271,8 @@ export function writtenRows(actor, cls) {
   const w = writtenOf(cls);
   if (!w?.levels) return null;
   const name = id => actor.items.get(id)?.name ?? "";
-  const rows = Object.entries(w.levels).map(([l, list]) => ({ label: ORD[l], slots: list.map(e => ({ name: e.spell ? name(e.spell) : "Open", id: e.spell, used: !!e.used, open: !e.spell })) }));
-  for (const s of w.school ?? []) rows.push({ label: `${s.school} (${ORD[s.level]})`, slots: [{ name: s.spell ? name(s.spell) : "(nothing)", id: s.spell, used: !!s.used, open: !s.spell }] });
+  const rows = Object.entries(w.levels).map(([l, list]) => ({ label: ORD[l], slots: list.map(e => ({ name: e.tax ? "Soul Tax" : e.spell ? name(e.spell) : "Open", id: e.spell, used: !!e.used, open: !e.spell && !e.tax })) }));
+  for (const s of w.school ?? []) rows.push({ label: `${isNecromancer(cls) ? "Grave Slot" : s.school} (${ORD[s.level]})`, slots: [{ name: s.tax ? "Soul Tax" : s.spell ? name(s.spell) : "(nothing)", id: s.spell, used: !!s.used, open: !s.spell && !s.tax }] });
   return { rows, due: !!w.due };
 }
 
@@ -265,7 +285,7 @@ export async function restWizard(actor) {
     const w = writtenOf(cls);
     if (w) await cls.update({ [`flags.${SYS}.written`]: freshDay(w) });
     ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), whisper: game.users.filter(u => actor.testUserPermission(u, "OWNER")).map(u => u.id),
-      content: `<div class="arn-card"><p><i class="fa-solid fa-book-open"></i> ${esc(actor.name)}: write today's spells into your slots.</p><button type="button" class="arn-write-slots" data-actor-uuid="${actor.uuid}" data-class-id="${cls.id}"><i class="fa-solid fa-feather"></i> Write your slots</button></div>` }).catch(() => null);
+      content: `<div class="arn-card"><p><i class="fa-solid fa-book-open"></i> ${esc(actor.name)}: write today's spells into your slots.${isNecromancer(cls) ? " Pay Soul Tax first: tick the slots you spend on it on the Spells tab, then write." : ""}</p><button type="button" class="arn-write-slots" data-actor-uuid="${actor.uuid}" data-class-id="${cls.id}"><i class="fa-solid fa-feather"></i> Write your slots</button></div>` }).catch(() => null);
   }
 }
 

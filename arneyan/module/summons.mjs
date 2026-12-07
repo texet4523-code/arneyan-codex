@@ -649,8 +649,18 @@ export function servantAttackCount(name, stats) {
   const base = attackBase(name);
   if (!base || !stats) return null;
   const esc = base.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const m = new RegExp(`\\b${esc}\\s*\\+\\d+\\s*\\([^)]*\\)(\\s*[x×]\\s*(\\d+))?`, "i").exec(stats);
-  return m ? (m[2] ? Number(m[2]) : 1) : null;
+  const m = new RegExp(`\\b${esc}\\s*\\+\\d+(?:,\\s*(two|three|four)\\s+shots)?\\s*\\([^)]*\\)(\\s*[x×]\\s*(\\d+))?`, "i").exec(stats);
+  if (!m) return null;
+  if (m[1]) return { two: 2, three: 3, four: 4 }[m[1].toLowerCase()];
+  return m[3] ? Number(m[3]) : 1;
+}
+/** The damage the Shared Summons row gives this attack ("2d4" from "Shortbow +3, two shots (2d4 each, ..."); null when the row doesn't name it. */
+export function servantAttackDamage(name, stats) {
+  const base = attackBase(name);
+  if (!base || !stats) return null;
+  const esc = base.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const m = new RegExp(`\\b${esc}\\s*\\+\\d+(?:,\\s*\\w+\\s+shots)?\\s*\\(\\s*(\\d*d\\d+(?:\\s*[+\\-−]\\s*\\d+(?![\\dd]))?)`, "i").exec(stats);
+  return m ? m[1].replace(/\s+/g, "").replace("−", "-") : null;
 }
 export function servantAttackName(name, stats) {
   const n = servantAttackCount(name, stats);
@@ -658,7 +668,7 @@ export function servantAttackName(name, stats) {
   return n > 1 ? `${attackBase(name)} ×${n}` : attackBase(name);
 }
 /** Renames a servant's weapons so the attack count follows its table row. Weapons already listed once per attack (the Quasit's two Claws) are kept as they are. */
-export function applyServantAttacks(items, stats) {
+export function applyServantAttacks(items, stats, { damage = false, orig = null } = {}) {
   const groups = new Map();
   for (const it of items ?? []) if (it.type === "weapon") {
     const k = attackBase(it.name).toLowerCase();
@@ -671,7 +681,44 @@ export function applyServantAttacks(items, stats) {
     if (list.length === 1) setAttacks(list[0], n);
     else if (n === list.length) for (const it of list) setAttacks(it, 1);
   }
+  // Its damage follows the row too (HB v0.10.154: the Sprite's shots are 2d4 each; the Imp's sting 2d4). Called after
+  // Tier 1 and 2 doubling, so the row's dice are the final ones.
+  if (damage) {
+    for (const it of items ?? []) {
+      if (it.type !== "weapon" || !it.system) continue;
+      const d = servantAttackDamage(it.name, stats);
+      if (d) it.system.damage = d;
+    }
+    servantAbilities(items, stats, orig);
+  }
   return items;
+}
+/**
+ * A servant's abilities as its row reads them (HB v0.10.154): damage the row prints undoubled stays undoubled (the
+ * Gazer's Frost ray, 2d6 cold), the Gazer picks one of its two rays, and the Sprite's sleep lasts until the end of the
+ * target's next turn.
+ */
+function servantAbilities(items, stats, orig) {
+  const row = String(stats ?? "");
+  for (const it of items ?? []) {
+    if (it.type === "weapon" || !it.system) continue;
+    const was = orig?.get?.(it);
+    const type = String(it.system.damageType ?? "").trim();
+    if (was && was !== it.system.damage && type) {
+      const has = d => new RegExp(`\\b${String(d).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s+${type}\\b`, "i").test(row);
+      if (has(was) && !has(it.system.damage)) it.system.damage = was;
+    }
+    let d = String(it.system.description ?? "");
+    if (/one it chooses and one rolled at random/i.test(row)) {
+      d = d.replace(/Two random rays a turn/i, "Two rays a turn, one it chooses and one rolled at random,")
+        .replace(/two at random each turn/i, "two each turn: one it chooses, one at random");
+    }
+    if (/Unconscious until the end of its next turn/i.test(row) && /sleep/i.test(it.name)) {
+      d = d.replace(/for <strong>1d6<\/strong> hours/i, "until the end of its next turn").replace(/for 1d6 hours/i, "until the end of its next turn");
+      if (/the first hit/i.test(row) && !/first hit/i.test(d)) d = d.replace(/^<p>A creature hit/i, "<p>The first creature it hits each turn");
+    }
+    it.system.description = d;
+  }
 }
 
 /**
@@ -717,22 +764,24 @@ async function placeSummon(caster, token, plan, now) {
     if (plan.kind === "pact" || plan.kind === "rabble") pactPowers(data);
     // Call the Rabble: minions of the Shared Summons servants (their table's attacks; 1 HP).
     if (p.minion) {
-      if (p.servant) applyServantAttacks(data.items, p.servant.stats);
       foundry.utils.setProperty(data, "system.attributes.minion", true);
       foundry.utils.setProperty(data, "system.attributes.hp.value", 1);
       foundry.utils.setProperty(data, "system.attributes.hp.max", 1);
     }
-    if (plan.double) {
+    const orig = new Map((data.items ?? []).map(it => [it, it.system?.damage]));
+    // Call the Rabble's minions are Tier 1 servants: doubled as one, then their row's attacks (HB v0.10.138).
+    if (plan.double || (p.minion && p.servant)) {
       for (const it of data.items ?? []) {
         if (it.system?.damage) it.system.damage = doubleDice(it.system.damage);
         for (const b of it.system?.bonusDamage ?? []) b.formula = doubleDice(b.formula);
       }
     }
+    if (p.minion && p.servant) applyServantAttacks(data.items, p.servant.stats, { damage: true, orig });
     // A Warlock's servant has the HP and AC of its Shared Summons table (HB v0.10.103), and Servant's Vigour adds
     // temporary HP equal to the Warlock's level and +1 AC.
     if (plan.servant) {
       // How many times each attack is made follows the table too (HB v0.10.105: the Spined Devil throws one tail spine).
-      applyServantAttacks(data.items, plan.servant.stats);
+      applyServantAttacks(data.items, plan.servant.stats, { damage: true, orig });
       // What the Warlock's Pact and invocations give it (Bound Command, Servant's Fury, Honed Servant, Feeding Bond).
       data.items = [...(data.items ?? []), ...servantGifts(caster, plan)];
       const hp = data.system.attributes.hp;

@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-death-skull.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> You cast spells from the Necromancer spell list with the slots the Spell Progression table shows.</li><li><strong>Death Magic:</strong> your spell DC is 1 higher for your Necromancy spells.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> You cast spells from the Necromancer spell list with the slots the Spell Progression table shows.</li><li><strong>Death Magic:</strong> your spell DC is 1 higher for your Necromancy spells.</li><li><strong>Slots hold spells:</strong> you keep no prepared list.</li><li>After each long rest, with your spellbook in hand, write one spell from it into each of your slots.</li><li>A slot casts only the spell written in it.</li><li>You can write the same spell into several slots, and a lower-level spell into a higher-level slot; its potency still scales with your caster level, as every spell's does.</li><li><strong>Open Slot:</strong> when you write your slots, you can leave one slot empty (two from 10th level).</li><li>When you cast a spell, you can fill an empty slot with any spell in your spellbook of that slot's level or lower, as part of the casting.</li><li>The book must be on you, not in your hand.</li><li>The slot then holds that spell until you next write your slots.</li><li><strong>Rituals:</strong> a Ritual spell written in a slot can be cast as a ritual without spending that slot.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
