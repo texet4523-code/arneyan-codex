@@ -80,7 +80,7 @@ async function rollSavesFor(actors, { save = "", check = "", dc = null, concentr
   }
   if (others.length) {
     if (!gmOnline()) return;
-    game.socket.emit(SOCKET, { action: "save", actorUuids: others.map(a => a.uuid), save, check, dc, concentration: !!concentration, disrupted: !!disrupted, source: String(source).slice(0, 80), dis: String(dis ?? "").slice(0, 80) });
+    game.socket.emit(SOCKET, { action: "save", actorUuids: others.map(a => a.uuid), save, check, dc, concentration: !!concentration, disrupted: disrupted ? String(disrupted).slice(0, 40) : false, source: String(source).slice(0, 80), dis: String(dis ?? "").slice(0, 80) });
     ui.notifications.info(`The GM's client rolls for ${others.map(a => a.name).join(", ")}.`);
   }
 }
@@ -241,7 +241,7 @@ async function onSocket(msg, senderId) {
       try {
         const hp0 = actor.system.attributes?.hp ?? {};
         undo.push({ uuid: actor.uuid, value: hp0.value ?? 0, temp: hp0.temp ?? 0, subdual: actor.flags?.[SYS]?.subdual ?? 0, regenStopped: actor.flags?.[SYS]?.regenStopped ?? null, soloPhase: soloRuns(actor) ? (actor.flags?.[SYS]?.soloPhase ?? { n: 1, key: "" }) : null, name: actor.name });
-        const r = await actor.applyDamage(amount, { type: Object.hasOwn(ARNEYAN.damageTypes, type) ? type : "", mult, temp: !!msg.opts?.temp, weapon: WEAPON_KINDS.includes(msg.opts?.weapon) ? msg.opts.weapon : "", parts, spell: String(msg.opts?.spell ?? "").slice(0, 80), disrupt: !!msg.opts?.disrupt, subdual: msg.opts?.subdual === true && mult > 0 });
+        const r = await actor.applyDamage(amount, { type: Object.hasOwn(ARNEYAN.damageTypes, type) ? type : "", mult, temp: !!msg.opts?.temp, weapon: WEAPON_KINDS.includes(msg.opts?.weapon) ? msg.opts.weapon : "", parts, spell: String(msg.opts?.spell ?? "").slice(0, 80), disrupt: msg.opts?.disrupt ? String(msg.opts.disrupt).slice(0, 40) : false, subdual: msg.opts?.subdual === true && mult > 0 });
         lines.push(r.line ?? r.text);
       } catch (err) { console.warn(`Arneyan | Could not apply damage to ${actor.name}`, err); }
     }
@@ -283,7 +283,7 @@ async function onSocket(msg, senderId) {
       // Only creatures the sender can actually see on the map.
       const tok = actor.token ?? actor.getActiveTokens?.(false, true)?.[0];
       if (!tok || tok.hidden) continue;
-      if (save) await actor.rollSave(save, null, { dc, concentration: !!msg.concentration, disrupted: !!msg.disrupted && !!msg.concentration, source: String(msg.source ?? "").slice(0, 80), dis: String(msg.dis ?? "").slice(0, 80) });
+      if (save) await actor.rollSave(save, null, { dc, concentration: !!msg.concentration, disrupted: msg.concentration && msg.disrupted ? String(msg.disrupted).slice(0, 40) : false, source: String(msg.source ?? "").slice(0, 80), dis: String(msg.dis ?? "").slice(0, 80) });
       else if (check) await actor.rollAbility(check, null);
     }
   } else if (msg.action === "effect") {
@@ -337,7 +337,7 @@ async function applyBySaves(message, actors, user) {
   let parts = Array.isArray(flags.split) && flags.split.length > 1 ? flags.split.slice(0, 8).map(p => ({ type: String(p?.type ?? ""), amount: Number(p?.amount) }))
     .filter(p => (p.type === "" || Object.hasOwn(ARNEYAN.damageTypes, p.type)) && Number.isFinite(p.amount) && p.amount >= 0 && p.amount <= 9999) : null;
   if (!parts?.length) parts = null;
-  const base = { type, weapon: WEAPON_KINDS.includes(flags.weapon) ? flags.weapon : "", parts, spell: String(flags.spell ?? "").slice(0, 80), disrupt: !!flags.disrupt };
+  const base = { type, weapon: WEAPON_KINDS.includes(flags.weapon) ? flags.weapon : "", parts, spell: String(flags.spell ?? "").slice(0, 80), disrupt: flags.disrupt || false };
   if (failed.length) await applyDamageTo(failed, total, { ...base, mult: 1 }, { ...ctx, what: `${ctx.what || spell} (failed the save)` });
   if (saved.length && halfOrNone) await applyDamageTo(saved, total, { ...base, mult: halfOrNone }, { ...ctx, what: `${ctx.what || spell} (saved: ${halfOrNone === 1 ? "full damage" : "half"})` });
   if (saved.length && !halfOrNone) report(ctx, saved.map(a => `${a.name} saved: no damage`), "shield-halved");
@@ -529,7 +529,7 @@ function onRender(message, html) {
   on(".arn-item-damage", async (ev, btn) => {
     const item = await fromUuid(btn.dataset.itemUuid);
     if (!item) return ui.notifications.warn("That item is no longer on the sheet.");
-    return item.rollItemDamage();
+    return item.rollItemDamage({ disrupt: btn.dataset.disrupt ?? "" });
   });
 
   on(".arn-apply-dmg", async (ev, btn) => {
@@ -553,7 +553,7 @@ function onRender(message, html) {
     // Non-lethal: the button says, else the card's default (unarmed strikes).
     const subdual = mult > 0 && (btn.dataset.subdual !== undefined ? btn.dataset.subdual === "1" : !!flags.subdual);
     return applyDamageTo(actors, total, { type: box?.dataset.type ?? "", mult, temp: !!btn.dataset.temp, weapon: box?.dataset.weapon ?? "",
-      parts: mult > 0 && flags.split?.length > 1 ? flags.split : null, spell: flags.spell ?? "", disrupt: !!flags.disrupt, subdual }, sourceOf(message));
+      parts: mult > 0 && flags.split?.length > 1 ? flags.split : null, spell: flags.spell ?? "", disrupt: flags.disrupt || false, subdual }, sourceOf(message));
   });
 
   // Apply by saves: full damage to those who failed this spell's save, half (or none) to those who saved.
@@ -631,7 +631,7 @@ function onRender(message, html) {
       await E.spendEdge(by, btn.dataset.edgeFlag);
     }
     // data-dis: the creature that forced the save gives it Disadvantage (Poisoner's Edge, Marked for Death), naming why.
-    await rollSavesFor(actors, { save: btn.dataset.save, dc, concentration, disrupted: !!btn.dataset.disrupted, source: btn.dataset.source ?? "", event: ev, dis: btn.dataset.dis ?? "" });
+    await rollSavesFor(actors, { save: btn.dataset.save, dc, concentration, disrupted: btn.dataset.disrupted || false, source: btn.dataset.source ?? "", event: ev, dis: btn.dataset.dis ?? "" });
   });
 
   on(".arn-apply-effect", async (ev, btn) => {
@@ -680,7 +680,7 @@ function contextOptions(app, options) {
     const who = targetedThenSelected(m);
     if (!(await okToHurtOwn(who, mult))) return;
     applyDamageTo(who, f.total ?? m.rolls[0].total, { type: f.damageType ?? "", mult, weapon: f.weapon ?? "",
-      parts: mult > 0 && f.split?.length > 1 ? f.split : null, spell: f.spell ?? "", disrupt: !!f.disrupt, subdual: mult > 0 && (subdual ?? !!f.subdual) }, sourceOf(m));
+      parts: mult > 0 && f.split?.length > 1 ? f.split : null, spell: f.spell ?? "", disrupt: f.disrupt || false, subdual: mult > 0 && (subdual ?? !!f.subdual) }, sourceOf(m));
   };
   const add = (name, icon, mult, subdual) => options.push({ name, label: name, icon: `<i class="fa-solid ${icon}"></i>`, condition: canApply, callback: apply(mult, subdual) });
   add("Apply damage", "fa-burst", 1);

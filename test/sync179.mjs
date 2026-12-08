@@ -22,5 +22,5 @@ const necro = pack("classes").find(c => c.name === "Necromancer");
 assert.doesNotMatch(JSON.stringify(necro.system), /prepare spells equal to your level/i, "the Necromancer no longer prepares (F-R34)");
 assert.match(JSON.stringify(necro.system), /pay Soul Tax first, then write one spell/);
 const M = await import("../arneyan/module/migrate.mjs");
-assert.equal(M.CLASS_REWORK, "0.10.180");
+assert.equal(M.CLASS_REWORK, "0.10.183");
 console.log("OK sync 0.10.179");

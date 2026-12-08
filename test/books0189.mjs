@@ -39,7 +39,7 @@ for (const [n, c, id] of [["Divine Intervention", "Cleric", "PhdBHCSAzFgJFz5b"],
   ["Path, Patron and Pact", "Warlock", "KGUdCUGs7JdT7FUT"], ["Second Path gift", "Warlock", "ExQfX6J8B6CA1vbj"], ["Hag's Vigour", "Witch", "JuIQSx1fp9et1XBb"], ["Blood Burn", "Sorcerer", "WpKhYgjUj5yry3Hi"]])
   assert.equal(feat(n, c)._id, id, `${n} keeps its id`);
 const M = await import("../arneyan/module/migrate.mjs");
-assert.equal(M.CLASS_REWORK, "0.10.180");
+assert.equal(M.CLASS_REWORK, "0.10.183");
 for (const id of ["tKjUGhmoYFPguIGY", "4GElPAMUOsgjLcSl", "VkVLCNJ3it9jWN1i"]) assert.ok(M.DROPPED_FEATURES.has(`Compendium.arneyan.class-features.Item.${id}`), id);
 assert.ok(!M.DROPPED_FEATURES.has("Compendium.arneyan.class-features.Item.WpKhYgjUj5yry3Hi"), "Blood Burn is back");
 assert.deepEqual(M.RENAMED_FEATURES["Compendium.arneyan.class-features.Item.iG2fFKdcciI8ytpv"], ["Spellburn", "Metamagic"]);

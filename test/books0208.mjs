@@ -24,17 +24,17 @@ const hulk = S.applyServantAttacks(structuredClone(monster("Star Spawn Hulk").it
 assert.deepEqual(hulk.map(i => i.name), ["Slam"]);
 assert.equal(attacksOf(hulk[0]), 1);
 
-// The Chain: Unbroken Chain at 9th, Two servants at 15th.
+// The Chain: Unbroken Chain at 9th, Two servants at 17th (HB 0.10.161).
 const [chain] = pack("kits").filter(k => k.name === "Pact of the Chain (Warlock)");
 const at = n => chain.system.features.find(f => f.name === n)?.level;
 assert.equal(at("Unbroken Chain"), 9);
-assert.equal(at("Two servants"), 15);
-assert.equal(M.CLASS_REWORK, "0.10.180");
+assert.equal(at("Two servants"), 17);
+assert.equal(M.CLASS_REWORK, "0.10.183");
 {
   // An 11th-level Chain Warlock from before: had Two servants (9th), not Unbroken Chain (15th). The grant skips a
   // place a feature already holds (as syncKitFeatures does), and updates land on the items (as Foundry's do).
   const KIT = "Compendium.arneyan.kits.Item.chain";
-  const feats = [{ name: "Frame", level: 1 }, { name: "Unbroken Chain", level: 9 }, { name: "Two servants", level: 15 }];
+  const feats = [{ name: "Frame", level: 1 }, { name: "Unbroken Chain", level: 9 }, { name: "Two servants", level: 17 }];
   const fetch = async u => (u === KIT ? { system: { features: feats } } : null);
   const run = async (name, twoServants, lvl = 11) => {
     const cls = { id: "c1", uuid: `${name}.c1`, type: "class", name: "Warlock", flags: { arneyan: { reworked: M.CLASS_REWORK } }, system: { levels: lvl, features: [] }, update: async () => {} };
@@ -55,16 +55,16 @@ assert.equal(M.CLASS_REWORK, "0.10.180");
     return { got, notes, two: items.find(i => i.id === "b") };
   };
   // After the main pass (which re-keys an untouched feature and gives it its new level).
-  let r = await run("After", ["k1.2", 15]);
+  let r = await run("After", ["k1.2", 17]);
   assert.deepEqual(r.got, ["Unbroken Chain"], "Unbroken Chain is granted at 11th");
-  assert.deepEqual(r.notes.classLater.After, ["Two servants (now level 15)"], "the GM is told Two servants moved to 15th");
+  assert.deepEqual(r.notes.classLater.After, ["Two servants (now level 17)"], "the GM is told Two servants moved to 17th");
   // A feature the GM kept as edited (the main pass left it at its old place and level).
   r = await run("Kept", ["k1.1", 9]);
   assert.deepEqual(r.got, ["Unbroken Chain"], "its old place doesn't block Unbroken Chain");
-  assert.deepEqual([r.two.flags.arneyan.source, r.two.system.level], ["k1.2", 15]);
-  assert.deepEqual(r.notes.classLater.Kept, ["Two servants (now level 15)"]);
-  // 15th: had both; nothing to grant or tell.
-  r = await run("Old", ["k1.2", 15], 16);
+  assert.deepEqual([r.two.flags.arneyan.source, r.two.system.level], ["k1.2", 17]);
+  assert.deepEqual(r.notes.classLater.Kept, ["Two servants (now level 17)"]);
+  // 17th: had both; nothing to grant or tell.
+  r = await run("Old", ["k1.2", 17], 18);
   assert.deepEqual([r.got, r.notes.classLater], [[], {}]);
   // 5th: neither.
   r = await run("Young", null, 5);

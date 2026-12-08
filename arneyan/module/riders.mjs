@@ -387,7 +387,9 @@ async function useRider(message, actor, weapon, target, r, ev) {
     const cl = r.item ? featureLevel(actor, r.item) : 1;
     done = await damageRoll({ actor, item: r.item, title: `${r.item?.name ?? r.label}: ${r.label}`, formula: r.damage.formula, damageType: r.damage.type || "", crit: false,
       rollData: { ...(actor.getRollData?.() ?? {}), cl }, notes: [r.text, ...(r.damage.sure ? ["Cold Blood: these dice ignore Resistance to physical damage (not immunity)."] : [])],
-      hits: r.damage.other ? null : target ? [{ name: target.name, uuid: target.uuid }] : null, ...(r.damage.sure ? { weaponKind: "sure" } : {}) });
+      hits: r.damage.other ? null : target ? [{ name: target.name, uuid: target.uuid }] : null, ...(r.damage.sure ? { weaponKind: "sure" } : {}),
+      // Spellbreaker (HB 0.10.160): a creature concentrating on a spell makes the check from this hit with Disadvantage.
+      ...(r.spellstrike ? { disrupt: "Spellbreaker" } : {}) });
   } else {
     const dc = r.save ? (actor.system?.classDC || "") : "";
     const save = r.save ? `<button type="button" class="arn-save-btn" data-save="${r.save}" data-dc="${dc}" data-source="${esc(r.label)}"><i class="fa-solid fa-shield-halved"></i> ${r.save === "fort" ? "Fortitude" : r.save === "will" ? "Will" : "Reflex"} save${dc ? ` DC ${dc}` : ""}</button>` : "";
@@ -518,7 +520,7 @@ async function deliverCantrip(actor, uuid, target) {
   // A touch cantrip's touch is the weapon hit: no second roll, its damage straight away.
   if (isTouchAttack(sp)) {
     await sp.toChat(head);
-    return sp.rollItemDamage({ hits: target ? [{ name: target.name, uuid: target.uuid }] : null });
+    return sp.rollItemDamage({ hits: target ? [{ name: target.name, uuid: target.uuid }] : null, disrupt: "Spellbreaker" });
   }
-  return sp.toChat(head + sp._actionButtons({ dc, cl }));
+  return sp.toChat(head + sp._actionButtons({ dc, cl, disrupt: "Spellbreaker" }));
 }

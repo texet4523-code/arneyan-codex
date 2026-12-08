@@ -484,7 +484,7 @@ export function resolveFormula(formula, data = {}) {
  * Roll damage or healing and post our own card, with Apply buttons.
  * On a critical, roll the weapon's own dice again (or double one roll, the optional rule). Advantage never applies to damage.
  */
-export async function damageRoll({ actor, item = null, title, formula, mod = 0, crit = false, damageType = "", terms = [], extra = "", rollData = null, notes = [], extras = [], include = [], ammo = "", spell = "", hits = null, misses = [], offhand = false, subdual = false, featureBonus = null, weaponDice = "", weaponKind = "" }) {
+export async function damageRoll({ actor, item = null, title, formula, mod = 0, crit = false, damageType = "", terms = [], extra = "", rollData = null, notes = [], extras = [], include = [], ammo = "", spell = "", hits = null, misses = [], offhand = false, subdual = false, featureBonus = null, weaponDice = "", weaponKind = "", disrupt = "" }) {
   const data = rollData ?? actor?.getRollData?.() ?? {};
   const baseFormula = resolveFormula(formula || "0", data);
   const pieces = [{ label: item?.name ?? "Base", value: baseFormula }];
@@ -570,7 +570,9 @@ export async function damageRoll({ actor, item = null, title, formula, mod = 0, 
     speaker: ChatMessage.getSpeaker({ actor }),
     content,
     rolls,
-    flags: { [SYS]: { kind: healing ? "healing" : "damage", damageType, split: byType, weapon, crit, include, ammo, total, hits: hits ?? null, misses, spell: spell || (item?.type === "spell" ? item.name : ""), disrupt: /\bnalwood\b/i.test(item?.system?.traits ?? ""), itemUuid: item?.uuid ?? null, actorUuid: actor?.uuid ?? null, offhand: !!offhand, subdual: !!subdual && !healing, featureBonus: featureBonus ?? null, weaponDice: weaponDice || "",
+    flags: { [SYS]: { kind: healing ? "healing" : "damage", damageType, split: byType, weapon, crit, include, ammo, total, hits: hits ?? null, misses, spell: spell || (item?.type === "spell" ? item.name : ""), // What makes a concentration check from this damage harder: Nalwood (its trait), or Spellbreaker (HB 0.10.160: a
+      // Spellstrike hit on a concentrating creature). A name, shown on the check.
+      disrupt: disrupt || (/\bnalwood\b/i.test(item?.system?.traits ?? "") ? "Nalwood" : ""), itemUuid: item?.uuid ?? null, actorUuid: actor?.uuid ?? null, offhand: !!offhand, subdual: !!subdual && !healing, featureBonus: featureBonus ?? null, weaponDice: weaponDice || "",
       what: item?.name ?? String(title ?? "").replace(/:\s*(Damage|Healing)$/, "") } }
   }, { rollMode: game.settings.get("core", "rollMode") });
 }

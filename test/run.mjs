@@ -541,7 +541,7 @@ Object.assign(conc, { name: "Cultist", type: "npc", uuid: "Actor.c", update: asy
 conc.effects = [{ flags: { arneyan: { concentration: true } } }];
 Object.defineProperty(conc, "system", { value: { attributes: { hp: { value: 20, max: 20, temp: 0 } }, traits: { resist: [], immune: [], vuln: [] } } });
 await conc.applyDamage(6, { type: "piercing", weapon: "plain", disrupt: true });
-assert.ok(concCard?.content.includes('data-disrupted="1"') && concCard.content.includes("Nalwood"), "a Nalwood wound makes the concentration save harder");
+assert.ok(concCard?.content.includes('data-disrupted="Nalwood"') && concCard.content.includes("Nalwood"), "a Nalwood wound makes the concentration save harder");
 // The Catalogue compendium: no rules text as items, Linkbreaker in one piece, a torch, eight groups.
 const eqDocs = fs.readdirSync(edir).map(f => JSON.parse(fs.readFileSync(edir + f)));
 assert.ok(!eqDocs.some(d => ["Rules", "Availability", "Costly components", "Curses", "Selling"].includes(d.name)), "rules text isn't an item");

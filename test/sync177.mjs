@@ -67,7 +67,7 @@ for (const k of ["Cutting Verse|Bard", "Righteous Blow|Paladin", "Divine Blow (B
 assert.equal(activities["Spell Surge|Spellblade"].uses, undefined);
 assert.equal(activities["Blade Ascendant|Spellblade"].uses.per, "day");
 const M = await import("../arneyan/module/migrate.mjs");
-assert.equal(M.CLASS_REWORK, "0.10.180");
+assert.equal(M.CLASS_REWORK, "0.10.183");
 assert.deepEqual(M.RENAMED_FEATURES["Compendium.arneyan.class-features.Item.hqB8ZkPxk79nkJGu"], ["War Magic", "Blade Style"]);
 assert.deepEqual(M.RENAMED_FEATURES["Compendium.arneyan.class-features.Item.RdF8p3K5XMvVVQOp"], ["Extra Attack (Battle Priest only)", "Divine Blow (Battle Priest only)"]);
 

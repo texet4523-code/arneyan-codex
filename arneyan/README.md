@@ -1,6 +1,14 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.182 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.183 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.183
+
+Synced with the Player's Handbook 0.10.161.
+
+- **Spellblade, Spell Sight at 1st:** Spellstrike now carries Spell Sight. **Spellbreaker:** a creature your Spellstrike hits rolls its concentration save from the Spellstrike's damage (its bonus dice and a delivered cantrip's damage) with Disadvantage, and the concentration check names it. The weapon's own damage doesn't, nor does a Levelled Spellstrike spell rolled from its own card: the GM gives that check Disadvantage by hand.
+- **Spellblade, Spell Sight improves:** the 13th-level feature is renamed; characters who had Spell Sight keep the item under its new name.
+- **Warlock, Two servants at 17th:** the Pact of the Chain's second servant now comes at 17th, not 15th. A 15th or 16th-level Chain Warlock keeps one servant until 17th; the world update tells the GM.
 
 ## What's new in 0.10.182
 

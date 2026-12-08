@@ -577,6 +577,14 @@ export function deadlyShotDice(actor, item, formula) {
   return dice.join(" + ");
 }
 
+/** What made a concentration check harder (a damage card's or button's "disrupt"): Nalwood, Spellbreaker. Pure. */
+// What disrupts a concentration check (the prompt and the save's Disadvantage reason): only the books' names; anything
+// else (an old card's "1" or true, a stray socket value) reads as Nalwood.
+export const DISRUPTS = ["Nalwood", "Spellbreaker"];
+export function disruptName(d) { return DISRUPTS.includes(d) ? d : "Nalwood"; }
+/** Its line on the roll. Pure. */
+export function disruptLabel(d) { const n = disruptName(d); return n === "Nalwood" ? "Nalwood disrupts the Weave" : n === "Spellbreaker" ? "Spellbreaker: a Spellstrike hit" : n; }
+
 export class ArneyanActor extends Actor {
   async _preCreate(data, options, user) {
     if ((await super._preCreate(data, options, user)) === false) return false;
@@ -704,7 +712,8 @@ export class ArneyanActor extends Actor {
     }
     let adv = m?.adv("adv.save", `adv.save.${key}`, ...(concentration ? ["adv.concentration"] : [])) ?? NONE;
     // Wounded by Nalwood: the Weave falters, Disadvantage to keep concentrating.
-    if (concentration && disrupted) adv = { ...adv, values: [...(adv.values ?? []), -1], dis: [...(adv.dis ?? []), "Nalwood disrupts the Weave"] };
+    // Spellbreaker (HB 0.10.160): a Spellstrike hit gives the same Disadvantage.
+    if (concentration && disrupted) adv = { ...adv, values: [...(adv.values ?? []), -1], dis: [...(adv.dis ?? []), disruptLabel(disrupted)] };
     // Disadvantage the creature that forced the save gives it (Poisoner's Edge, Marked for Death: QoL Batch D): always
     // applied, as the button that asked for the save said so.
     const forced = String(dis ?? "").trim() ? { values: [-1], adv: [], dis: [String(dis).trim()], keep: true } : NONE;
@@ -1276,8 +1285,8 @@ export class ArneyanActor extends Actor {
       ChatMessage.create({
         speaker: ChatMessage.getSpeaker({ actor: this }),
         content: `<div class="arn-card"><header class="arn-card-title">${esc(this.name)}: hold concentration?</header>
-          <p>Took ${dmg} damage. Fortitude save, DC ${dc} (10 or half the damage).${disrupt ? " <strong>Nalwood:</strong> the Weave falters, Disadvantage." : ""}</p>
-          <button type="button" class="arn-save-btn" data-save="fort" data-dc="${dc}" data-concentration="1"${disrupt ? ' data-disrupted="1"' : ""} data-actor-uuid="${this.uuid}"><i class="fa-solid fa-shield-halved"></i> Roll Fortitude save</button></div>`
+          <p>Took ${dmg} damage. Fortitude save, DC ${dc} (10 or half the damage).${disrupt ? ` <strong>${esc(disruptName(disrupt))}:</strong> ${disruptName(disrupt) === "Spellbreaker" ? "a Spellstrike hit" : "the Weave falters"}, Disadvantage.` : ""}</p>
+          <button type="button" class="arn-save-btn" data-save="fort" data-dc="${dc}" data-concentration="1"${disrupt ? ` data-disrupted="${esc(disruptName(disrupt))}"` : ""} data-actor-uuid="${this.uuid}"><i class="fa-solid fa-shield-halved"></i> Roll Fortitude save</button></div>`
       });
     }
     // "Goblin takes 9 damage: 7 slashing, 2 fire (resists fire)", or "Goblin takes 7 slashing damage".
@@ -1798,7 +1807,7 @@ export class ArneyanItem extends Item {
   }
 
   /** Buttons for the chat card: save request, damage, effects. */
-  _actionButtons({ dc = null, cl = 1 } = {}) {
+  _actionButtons({ dc = null, cl = 1, disrupt = "" } = {}) {
     const sys = this.system;
     const out = [];
     // A touch spell: an attack roll in place of the save (touch.mjs). One that only harms has its damage and effects
@@ -1813,7 +1822,7 @@ export class ArneyanItem extends Item {
     }
     if (sys.damage) {
       const heal = sys.damageType === "healing";
-      out.push(`<button type="button" class="arn-item-damage" data-item-uuid="${this.uuid}"><i class="fa-solid fa-${heal ? "heart" : "burst"}"></i> ${heal ? "Roll healing" : "Roll damage"}: ${esc(this.damageFormulaLabel())}${(() => { const p = WOUNDED_DICE[this.name] ?? this.flags?.arneyan?.woundedDice; return Array.isArray(p) && p[1] ? ` (${esc(p[1])}s against the hurt)` : ""; })()}</button>`);
+      out.push(`<button type="button" class="arn-item-damage" data-item-uuid="${this.uuid}"${disrupt ? ` data-disrupt="${esc(disruptName(disrupt))}"` : ""}><i class="fa-solid fa-${heal ? "heart" : "burst"}"></i> ${heal ? "Roll healing" : "Roll damage"}: ${esc(this.damageFormulaLabel())}${(() => { const p = WOUNDED_DICE[this.name] ?? this.flags?.arneyan?.woundedDice; return Array.isArray(p) && p[1] ? ` (${esc(p[1])}s against the hurt)` : ""; })()}</button>`);
       // Handbook v0.10.6: "a Cause Wounds spell heals an undead instead".
       if (heal && CURES.has(this.name)) out.push(`<p class="arn-card-meta"><i class="fa-solid fa-skull"></i> Cast reversed on an undead, it heals: use Roll healing on it (no attack).</p>`);
     }
@@ -2011,7 +2020,7 @@ export class ArneyanItem extends Item {
   }
 
   /** Roll this spell or ability's damage (or healing). */
-  rollItemDamage({ hits = null, misses = [], crit = false, as = "" } = {}) {
+  rollItemDamage({ hits = null, misses = [], crit = false, as = "", disrupt = "" } = {}) {
     const actor = this.actor;
     // Bigger dice against a wounded creature (Toll the Dead: d4s, or d6s below its maximum HP), worked out from the
     // targets (Jacob's Well, 8 Nov): all wounded, the bigger dice; some, a note naming them.
@@ -2053,7 +2062,7 @@ export class ArneyanItem extends Item {
     const nonlethal = !heal && this.type === "spell" && /\bnonlethal\b/i.test(String(this.system.description ?? "").replace(/<[^>]+>/g, " "))
       && !(actor?.items ?? []).some(i => i.type === "ability" && i.name === "Half-Real");
     return damageRoll({
-      subdual: nonlethal,
+      subdual: nonlethal, disrupt: disrupt ? disruptName(disrupt) : "",
       actor, item: this, title: `${this.name}: ${heal ? "Healing" : as === "reversed" ? "Damage (reversed)" : as === "undead" ? "Damage to the undead" : "Damage"}`,
       formula: healReroll.value ? rerollDice(base, healReroll.value) : base, damageType, terms, rollData: this.damageRollData(), hits, misses, crit,
       notes: heal ? (healReroll.value ? [rerollNote(healReroll.labels, healReroll.value).replace("the weapon's damage dice", "the healing dice")] : [])

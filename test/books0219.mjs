@@ -51,22 +51,22 @@ const chainLock = (lvl, extra = []) => ({ name: "Vex", system: { abilities: { ch
   items: Object.assign([{ type: "class", name: "Warlock", system: { levels: lvl } }, { type: "kit", name: "Pact of the Chain (Warlock)" }, { type: "kit", name: "Asmodeus (Warlock)" },
     { type: "ability", name: "Two servants" }, { name: "Eldritch Invocations", system: { optionChoice: { value: extra } } }], { find: Array.prototype.find, some: Array.prototype.some, filter: Array.prototype.filter }) });
 const rec = { kind: "pact", tier: 3, name: "Bearded Devil", tokenIds: ["a"], actorIds: ["x"], endsAt: 60, expires: null };
-assert.equal(S.secondServant(chainLock(15), rec, { kind: "pact", chain: true, tier: 2 }), true, "a lower second servant joins");
-assert.equal(S.secondServant(chainLock(15), rec, { kind: "pact", chain: true, tier: 3 }), false, "the same tier replaces");
-assert.equal(S.secondServant(chainLock(15), rec, { kind: "pact", chain: true, tier: 4 }), false, "a higher tier replaces");
-assert.equal(S.secondServant(chainLock(14), rec, { kind: "pact", chain: true, tier: 2 }), false, "15th level");
+assert.equal(S.secondServant(chainLock(17), rec, { kind: "pact", chain: true, tier: 2 }), true, "a lower second servant joins");
+assert.equal(S.secondServant(chainLock(17), rec, { kind: "pact", chain: true, tier: 3 }), false, "the same tier replaces");
+assert.equal(S.secondServant(chainLock(17), rec, { kind: "pact", chain: true, tier: 4 }), false, "a higher tier replaces");
+assert.equal(S.secondServant(chainLock(16), rec, { kind: "pact", chain: true, tier: 2 }), false, "17th level (HB 0.10.161)");
 const both = S.mergeServants(rec, { name: "Imp", tier: 2, tokenIds: ["b"], actorIds: ["y"], endsAt: 120, expires: null });
 assert.deepEqual(both.tokenIds, ["a", "b"]);
 assert.equal(both.parts.length, 2);
 assert.equal(both.endsAt, 120, "the record lasts while either does");
-assert.equal(S.secondServant(chainLock(15), both, { kind: "pact", chain: true, tier: 1 }), false, "two at most");
+assert.equal(S.secondServant(chainLock(17), both, { kind: "pact", chain: true, tier: 1 }), false, "two at most");
 const gifts = S.servantGifts(chainLock(12, ["Servant's Fury", "Honed Servant", "Feeding Bond"]), { chain: true });
 assert.deepEqual(gifts.map(g => g.name), ["Bound Command", "Servant's Fury", "Honed Servant", "Feeding Bond"]);
 assert.equal(gifts[0].system.rules[0].value, "4", "Bound Command: the Warlock's Charisma on its attacks");
 assert.match(gifts[1].system.rules[0].value, /1d6 fire/, "Servant's Fury: the Path's kind (Infernal fire)");
 assert.equal(gifts[2].system.rules[0].key, "crit.range");
 assert.equal(S.servantGifts(chainLock(11, ["Honed Servant"]), { chain: false }).length, 0, "Honed Servant from 12th; Bound Command is the Chain's");
-assert.match(S.servantGifts(chainLock(15), { chain: true })[0].system.description, /one of them each round/, "Two servants: one of your choice each round");
+assert.match(S.servantGifts(chainLock(17), { chain: true })[0].system.description, /one of them each round/, "Two servants: one of your choice each round");
 assert.match(src("summons.mjs"), /Unbroken Chain[\s\S]{0,400}half its HP/);
 const O = await import("../arneyan/module/outofturn.mjs");
 const ls = O.PROMPTS.find(p => [p.item].flat().includes("Free invocations") && p.need === "livingShield");

@@ -37,5 +37,5 @@ const cls = lv => ({ type: "class", name: "Spellblade", system: { levels: lv } }
 assert.deepEqual([3, 9, 10, 20].map(l => W.openCount({ items: [] }, cls(l))), [1, 1, 2, 2]);
 assert.deepEqual(W.slotCounts({ slots: [null, { total: 5 }, { total: 5 }, { total: 4 }, { total: 4 }, { total: 3 }, { total: 2 }, { total: 1 }] }), { 1: 5, 2: 5, 3: 4, 4: 4, 5: 3, 6: 2, 7: 1 });
 const M = await import("../arneyan/module/migrate.mjs");
-assert.equal(M.CLASS_REWORK, "0.10.180");
+assert.equal(M.CLASS_REWORK, "0.10.183");
 console.log("OK sync 0.10.180");

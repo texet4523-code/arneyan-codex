@@ -737,7 +737,7 @@ async function placeSummon(caster, token, plan, now) {
   // The Shaman's spirit is a class companion, not a spell-made attacker: its own record ("spirit"), so a summoning
   // spell and the spirit don't replace each other.
   const key = recKey(plan.kind);
-  // Two servants (Pact of the Chain, 15th): a second pact servant at least one tier lower than the first joins the
+  // Two servants (Pact of the Chain, 17th from HB 0.10.161): a second pact servant at least one tier lower than the first joins the
   // first instead of replacing it. Each keeps its own time.
   const before = caster.getFlag(SYS, key);
   const second = secondServant(caster, before, plan);
@@ -831,13 +831,13 @@ async function placeSummon(caster, token, plan, now) {
 }
 
 /**
- * Two servants (Pact of the Chain, 15th: "the second at least one tier lower"): may this pact summons join the one
- * already there? Only a Chain Warlock of 15th, with one servant out (not two), and the new one lower. Pure.
+ * Two servants (Pact of the Chain, 17th from HB 0.10.161: "the second at least one tier lower"): may this pact summons join the one
+ * already there? Only a Chain Warlock of 17th, with one servant out (not two), and the new one lower. Pure.
  */
 export function secondServant(caster, rec, plan) {
   if (!rec || rec.kind !== "pact" || plan?.kind !== "pact" || !plan.chain || (rec.parts?.length ?? 1) >= 2) return false;
   const lvl = Number(caster?.items?.find?.(i => i.type === "class" && /^warlock/i.test(i.name))?.system?.levels) || 0;
-  if (lvl < 15 || !caster.items.some(i => i.type === "ability" && i.name === "Two servants")) return false;
+  if (lvl < 17 || !caster.items.some(i => i.type === "ability" && i.name === "Two servants")) return false;
   // "The second at least one tier lower": a second servant of the same or a higher tier replaces the first instead.
   return Number(plan.tier) < Number(rec.tier);
 }
@@ -865,8 +865,8 @@ export function servantGifts(caster, plan) {
   const path = pactPath(kits);
   const fury = { infernal: "fire", abyss: "acid", fey: "cold", goo: "psychic" }[path] ?? "";
   const out = [];
-  // Two servants (15th): Bound Command, Pack Hunter and the Summons invocations go to one servant of your choice each round.
-  const two = lvl >= 15 && caster.items.some(i => i.type === "ability" && i.name === "Two servants");
+  // Two servants (17th): Bound Command, Pack Hunter and the Summons invocations go to one servant of your choice each round.
+  const two = lvl >= 17 && caster.items.some(i => i.type === "ability" && i.name === "Two servants");
   const gift = (name, text, rules) => out.push({ name, type: "ability", img: "icons/svg/aura.svg", system: { description: `<p>${esc(text)}${two ? " With two servants out, this applies to one of them each round (your choice)." : ""}</p>`, kind: "monster", rules } });
   if (plan.chain) gift("Bound Command", `From ${caster.name}'s Pact of the Chain: +${cha} (Charisma) to its attack rolls, and +${cha} to the damage of one hit each round.`,
     [{ key: "attack", value: String(cha), when: "", label: "Bound Command" }, { key: "note.damage", value: `Bound Command: +${cha} to the damage of one hit this round.`, when: "", label: "" }]);
