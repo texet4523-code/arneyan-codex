@@ -1,6 +1,15 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.183 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.184 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.184
+
+Synced with the Player's Handbook 0.10.162.
+
+- **The Mortal Limit:** a character's attribute stops at 20 from ancestry, feats, items, spells and every other ordinary source, and the excess is lost. A class's permanent attribute reward (+1 at 15th and the like) can carry it to 22. The score's tooltip shows any points the cap took.
+- **Beyond the Mortal Limit:** in edit mode the GM has a **beyond** box under each score for an extraordinary source (legendary magic, a god's blessing, a bargain), added after the cap, with a box to name the source. Players can't change it. A score typed above 20 before this update keeps its points: the extra moves to **beyond**, noted as carried over.
+- **Great Old One, Star Spawn Hulk servant:** one Slam +12 (2d10+4), and no Psychic Discharge of its own: Psychic Discharge is its Arrival.
+- **Spellblade, Spell Sight improves:** its text now opens with what improves (your Spell Sight also reads what your blade touches).
 
 ## What's new in 0.10.183
 

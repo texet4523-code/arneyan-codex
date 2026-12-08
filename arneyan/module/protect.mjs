@@ -49,6 +49,26 @@ export function classRename(item, changes, options, isGM) {
   return { displayName: want.toLowerCase() === String(item.name).toLowerCase() ? "" : want };
 }
 
+/**
+ * Beyond the Mortal Limit (HB Character Creation): only the GM grants a boost past the cap. A player's change to it
+ * (beyond or beyondNote on any attribute) is dropped; the rest of the change goes through. Returns the keys dropped.
+ */
+export function beyondChanges(changes, isGM) {
+  if (isGM || !changes) return [];
+  const RE = /^system\.abilities\.\w+\.beyond(Note)?$/;
+  const dropped = [];
+  // Walks nested, dotted and mixed keys ({ "system.abilities.str": { beyond: 3 } }) and deletes the match where it is.
+  const walk = (o, pre) => {
+    for (const k of Object.keys(o ?? {})) {
+      const path = `${pre}${k}`, v = o[k];
+      if (RE.test(path)) { dropped.push(path); delete o[k]; continue; }
+      if (v && typeof v === "object" && !Array.isArray(v)) walk(v, `${path}.`);
+    }
+  };
+  walk(changes, "");
+  return dropped;
+}
+
 /** A class item from the system's classes compendium (its source says so). */
 export function isBookClass(item) {
   const src = String(item?._stats?.compendiumSource ?? item?.flags?.core?.sourceId ?? "");
@@ -110,6 +130,10 @@ export function registerProtection() {
       foundry.utils.setProperty(changes, `flags.${SYS}.displayName`, r.displayName);
       ui.notifications?.info(r.displayName ? `The sheet shows "${r.displayName}"; the class stays ${item.name}, so its features keep working. Rename it "${item.name.toLowerCase()}" to show ${item.name} again.` : `The sheet shows ${item.name} again.`);
     }
+  });
+
+  Hooks.on("preUpdateActor", (actor, changes, options, userId) => {
+    if (beyondChanges(changes, game.users?.get(userId)?.isGM ?? game.user?.isGM).length) ui.notifications?.warn("Only the GM can raise a score beyond the Mortal Limit.");
   });
 
   // The sidebar folders that hold the system's compendiums stay.

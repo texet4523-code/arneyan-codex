@@ -654,6 +654,13 @@ export function servantAttackCount(name, stats) {
   if (m[1]) return { two: 2, three: 3, four: 4 }[m[1].toLowerCase()];
   return m[3] ? Number(m[3]) : 1;
 }
+/** The attack bonus the Shared Summons row gives this attack (12 from "Slam +12 (2d10+4)"); null when the row doesn't name it. */
+export function servantAttackBonus(name, stats) {
+  const base = attackBase(name);
+  if (!base || !stats) return null;
+  const m = new RegExp(`\\b${base.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*\\+(\\d+)`, "i").exec(String(stats));
+  return m ? Number(m[1]) : null;
+}
 /** The damage the Shared Summons row gives this attack ("2d4" from "Shortbow +3, two shots (2d4 each, ..."); null when the row doesn't name it. */
 export function servantAttackDamage(name, stats) {
   const base = attackBase(name);
@@ -668,7 +675,7 @@ export function servantAttackName(name, stats) {
   return n > 1 ? `${attackBase(name)} ×${n}` : attackBase(name);
 }
 /** Renames a servant's weapons so the attack count follows its table row. Weapons already listed once per attack (the Quasit's two Claws) are kept as they are. */
-export function applyServantAttacks(items, stats, { damage = false, orig = null } = {}) {
+export function applyServantAttacks(items, stats, { damage = false, orig = null, attack = null } = {}) {
   const groups = new Map();
   for (const it of items ?? []) if (it.type === "weapon") {
     const k = attackBase(it.name).toLowerCase();
@@ -688,8 +695,20 @@ export function applyServantAttacks(items, stats, { damage = false, orig = null 
       if (it.type !== "weapon" || !it.system) continue;
       const d = servantAttackDamage(it.name, stats);
       if (d) it.system.damage = d;
+      // And its attack bonus (HB 0.10.162: the Star Spawn Hulk's Slam +12, the Bestiary's +14).
+      const b = servantAttackBonus(it.name, stats);
+      if (b != null && attack != null) {
+        const now = Number(attack) + (Number(it.system.magic) || 0) + (Number(it.system.attackBonus) || 0);
+        if (now !== b) it.system.attackBonus = (Number(it.system.attackBonus) || 0) + b - now;
+      }
     }
     servantAbilities(items, stats, orig);
+    // A power the row says it doesn't have as your servant (HB 0.10.162: "no Psychic Discharge of its own"; it is the
+    // Star Spawn Hulk's Arrival instead).
+    for (const m of String(stats ?? "").matchAll(/\bhas no ([A-Z][\w' -]*?) of its own\b/g)) {
+      const name = m[1].trim().toLowerCase();
+      for (let i = items.length - 1; i >= 0; i--) if (items[i]?.type !== "weapon" && String(items[i]?.name ?? "").trim().toLowerCase() === name) items.splice(i, 1);
+    }
   }
   return items;
 }
@@ -776,12 +795,12 @@ async function placeSummon(caster, token, plan, now) {
         for (const b of it.system?.bonusDamage ?? []) b.formula = doubleDice(b.formula);
       }
     }
-    if (p.minion && p.servant) applyServantAttacks(data.items, p.servant.stats, { damage: true, orig });
+    if (p.minion && p.servant) applyServantAttacks(data.items, p.servant.stats, { damage: true, orig, attack: data.system?.attributes?.attack });
     // A Warlock's servant has the HP and AC of its Shared Summons table (HB v0.10.103), and Servant's Vigour adds
     // temporary HP equal to the Warlock's level and +1 AC.
     if (plan.servant) {
       // How many times each attack is made follows the table too (HB v0.10.105: the Spined Devil throws one tail spine).
-      applyServantAttacks(data.items, plan.servant.stats, { damage: true, orig });
+      applyServantAttacks(data.items, plan.servant.stats, { damage: true, orig, attack: data.system?.attributes?.attack });
       // What the Warlock's Pact and invocations give it (Bound Command, Servant's Fury, Honed Servant, Feeding Bond).
       data.items = [...(data.items ?? []), ...servantGifts(caster, plan)];
       const hp = data.system.attributes.hp;

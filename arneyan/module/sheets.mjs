@@ -498,8 +498,9 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
       activeTab: this._activeTab,
       abilities: Object.entries(system.abilities).map(([k, v]) => ({
         key: k, label: ARNEYAN.abilities[k], abbr: ARNEYAN.abilityAbbr[k], value: v.base ?? v.value, total: v.total ?? v.value,
-        changed: (v.total ?? v.value) !== (v.base ?? v.value), mod: v.mod, modLabel: signed(v.mod),
+        changed: (v.total ?? v.value) !== (v.base ?? v.value) || (v.parts?.length ?? 0) > 1, mod: v.mod, modLabel: signed(v.mod),
         tip: v.parts ? breakdown(v.parts) : "", drain: actor._source.system.abilities?.[k]?.drain ?? 0, burn: actor._source.system.abilities?.[k]?.burn ?? 0,
+        beyond: actor._source.system.abilities?.[k]?.beyond ?? 0, beyondNote: actor._source.system.abilities?.[k]?.beyondNote ?? "",
         // Burned points (Spellburn, HB v0.10.86: Strength, Dexterity or Constitution): shown for a Sorcerer, or any
         // score with points burned already.
         burnable: ["str", "dex", "con"].includes(k) && (!!(actor._source.system.abilities?.[k]?.burn) || actor.items.some(i => i.type === "class" && /^sorcerer\b/i.test(i.name)) || actor.items.some(i => i.name === "Spellburn"))

@@ -40,7 +40,7 @@ assert.equal(gazer.find(i => i.name === "Eye Rays").system.damage, "2d6", "Frost
 assert.match(gazer.find(i => i.name === "Eye Rays").system.description, /one it chooses and one rolled at random/);
 assert.equal(servant("Hell Hound").find(i => i.name === "Breathe Fire").system.damage, "4d6", "a row that prints the doubled dice keeps them");
 assert.equal(servant("Spectator").find(i => i.name === "Eye Rays").system.damage, "6d10");
-assert.match(src("summons.mjs"), /applyServantAttacks\(data\.items, plan\.servant\.stats, \{ damage: true, orig \}\)/);
+assert.match(src("summons.mjs"), /applyServantAttacks\(data\.items, plan\.servant\.stats, \{ damage: true, orig(, attack: [^}]*)? \}\)/);
 
 /* Cantrip Spellstrike: an attack cantrip's own damage and effect land too (HB 0.10.154). */
 const R = await import("../arneyan/module/riders.mjs");

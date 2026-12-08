@@ -14,7 +14,10 @@ function abilitiesSchema() {
     // drain: points lost to a disease, a drain or the like, until restored. burn: Strength, Dexterity or Constitution
     // burned by Spellburn (HB v0.10.86): off the score for everything, Max HP and the death threshold included, back
     // with long rests.
-    out[k] = new SchemaField({ value: int(10, { min: 0, max: 30 }), drain: int(0, { min: 0, max: 30 }), burn: int(0, { min: 0, max: 30 }) });
+    // beyond and beyondNote: a boost past The Mortal Limit from an extraordinary source the GM notes (HB Character
+    // Creation: legendary magic, a god's blessing, a bargain), added after the cap.
+    out[k] = new SchemaField({ value: int(10, { min: 0, max: 30 }), drain: int(0, { min: 0, max: 30 }), burn: int(0, { min: 0, max: 30 }),
+      beyond: int(0, { min: 0, max: 10 }), beyondNote: str() });
   }
   return new SchemaField(out);
 }
@@ -40,6 +43,25 @@ export function abilityAfter(a, bonus = 0) {
   const total = Math.clamp(a.value + bonus - drain - burn, 0, 30);
   return { total, mod: ARNEYAN.abilityMod(total), modUnburned: ARNEYAN.abilityMod(total), modWhole: ARNEYAN.abilityMod(whole), drainMod: ARNEYAN.abilityMod(total) - ARNEYAN.abilityMod(whole),
     lost: [...(drain ? [{ label: "Drained", value: -drain }] : []), ...(burn ? [{ label: "Burned (Spellburn)", value: -burn }] : [])] };
+}
+
+/**
+ * The Mortal Limit (HB Character Creation): a character's score from its stored value and ordinary sources (ancestry,
+ * feats, items, spells) stops at 20, the excess lost; a class's permanent attribute reward can carry it past 20, to 22
+ * at most; an extraordinary source the GM notes (beyond) is added after the cap. Returns the score and the parts to
+ * show: the points lost to each cap and the extraordinary boost. Pure, for tests.
+ */
+export function mortalLimit(value, ordinary = 0, reward = 0, beyond = 0, note = "", penalty = 0) {
+  // Penalties (a curse, Reduce) come off after the cap, so a bonus the cap took can't swallow them.
+  const plain = value + ordinary;
+  const first = Math.min(plain, 20) + Math.min(0, Number(penalty) || 0);
+  const second = reward > 0 ? Math.min(first + reward, Math.max(22, first)) : first + reward;
+  const extra = Math.max(0, Number(beyond) || 0);
+  return { score: second + extra, parts: [
+    ...(plain > 20 ? [{ label: "The Mortal Limit: ordinary sources stop at 20", value: 20 - plain }] : []),
+    ...(first + reward > second ? [{ label: "The Mortal Limit: a class reward stops at 22", value: second - first - reward }] : []),
+    ...(extra ? [{ label: `Beyond the Mortal Limit${String(note ?? "").trim() ? ` (${String(note).trim()})` : ""}`, value: extra }] : [])
+  ] };
 }
 
 /** Prepare ability modifiers on any actor. */
@@ -220,13 +242,19 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
     // Attribute scores after rules (the stored score stays as typed).
     for (const [k, a] of Object.entries(s.abilities)) {
       a.base = a.value;
-      const after = abilityAfter(a, mods.sum(`ability.${k}`));
+      // The Mortal Limit: ordinary bonuses stop at 20, a class reward at 22, a GM's extraordinary boost on top.
+      const bonus = mods.parts(`ability.${k}`);
+      const pos = bonus.filter(p => p.value > 0), neg = bonus.filter(p => p.value < 0);
+      const reward = pos.filter(p => p.classReward).reduce((t, p) => t + p.value, 0);
+      const ordinary = pos.filter(p => !p.classReward).reduce((t, p) => t + p.value, 0);
+      const limit = mortalLimit(a.value, ordinary, reward, a.beyond, a.beyondNote, neg.reduce((t, p) => t + p.value, 0));
+      const after = abilityAfter(a, limit.score - a.value);
       a.total = after.total;
       a.mod = after.mod;
       a.modUnburned = after.modUnburned;
       a.modWhole = after.modWhole;
       a.drainMod = after.drainMod;
-      a.parts = [{ label: "Score", value: a.base }, ...mods.parts(`ability.${k}`), ...after.lost];
+      a.parts = [{ label: "Score", value: a.base }, ...bonus.map(({ label, value }) => ({ label, value })), ...limit.parts, ...after.lost];
     }
 
     // BtH and XP rate.

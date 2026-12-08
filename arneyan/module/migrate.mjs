@@ -1047,6 +1047,24 @@ export function dropLegendary(items) {
   return [...(items ?? [])].filter(i => i.type === "ability" && i.name === "Legendary Resistance"
     && /when it fails a save it may succeed instead/i.test(String(i.system?.description ?? "").replace(/<[^>]+>/g, ""))).map(i => i.id);
 }
+/**
+ * 0.10.184 (The Mortal Limit): a character's stored scores above 20 move their excess to beyond (at most 10, on top of
+ * any already there), with a note. The update, or null when nothing is above 20. Pure, for tests.
+ */
+export function beyondCarry(actor) {
+  if (actor?.type !== "character") return null;
+  const src = actor._source?.system?.abilities ?? actor.system?.abilities ?? {};
+  const up = {};
+  for (const [k, a] of Object.entries(src)) {
+    const v = Number(a?.value) || 0;
+    if (v <= 20) continue;
+    up[`system.abilities.${k}.value`] = 20;
+    up[`system.abilities.${k}.beyond`] = Math.min(10, (Number(a.beyond) || 0) + v - 20);
+    if (!String(a.beyondNote ?? "").trim()) up[`system.abilities.${k}.beyondNote`] = "carried over from before the Mortal Limit (0.10.184)";
+  }
+  return Object.keys(up).length ? up : null;
+}
+
 /** Class features books v0.10.38 renamed in place (B-F25, K45 and Fable M5): compendium entry -> [old name, new name]. */
 export const RENAMED_FEATURES = Object.fromEntries([
   // HB v0.10.160: the Spellblade's 13th-level Spell Sight is now Spell Sight improves (Spell Sight itself joined Spellstrike at 1st).
@@ -1753,6 +1771,18 @@ export async function runMigration({ force = false, legacy = null } = {}) {
       if (loose.length) await Item.implementation.updateDocuments(loose, { arneyanMigration: true }).catch(err => console.warn("Arneyan | class names", err));
     } catch (err) {
       console.warn("Arneyan | class names step", err);
+    }
+  }
+  // 0.10.184 (R-F79, The Mortal Limit): a character's typed score above 20 (a Manual, a Tome, a giant's belt written
+  // in by hand) would now stop at 20; its extra points move to Beyond the Mortal Limit, with a note, so nothing is lost.
+  if (due && newerThan("0.10.184", from) && !newerThan("0.10.184", version)) {
+    try {
+      for (const actor of game.actors ?? []) {
+        const up = beyondCarry(actor);
+        if (up) await actor.update(up, { arneyanMigration: true }).catch(err => console.warn(`Arneyan | ${actor.name}`, err));
+      }
+    } catch (err) {
+      console.warn("Arneyan | Mortal Limit step", err);
     }
   }
   // M&T 0.10.90 (R-S24): sixteen monster Levels, in the world and on unlinked tokens.

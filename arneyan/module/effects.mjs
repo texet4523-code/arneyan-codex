@@ -445,7 +445,9 @@ export function collectRules(actor, baseData = {}) {
       }
       rules = (rules ?? []).filter(r => !capped(r));
     }
-    push(rules, item.name, { cl, kind: item.type }, weaponPicks(item.system, cl));
+    // A class or kit feature (the 15th-level Strength Bonus and the like): its attribute bonus is a class reward, which
+    // The Mortal Limit lets past 20 (to 22).
+    push(rules, item.name, { cl, kind: item.type, ...(item.type === "ability" && cls && item.system?.kind !== "ancestry" ? { classFeature: true } : {}) }, weaponPicks(item.system, cl));
   }
   for (const { rule, label, cl } of itemBest.values()) push([rule], label, { cl });
   // Active Effects on the actor (spells, abilities and conditions applied to it).
@@ -584,7 +586,7 @@ export class ModSet {
       return this.#push(this.flags, key, { label: r.label, value: evalNumber(r.value, r.data), ...(FEATURE_KINDS.has(r.data?.kind) ? { feature: true } : {}) });
     }
     const n = evalNumber(r.value, r.data);
-    if (n) this.#push(this.numbers, key, { label: r.label, value: n });
+    if (n) this.#push(this.numbers, key, { label: r.label, value: n, ...(r.data?.classFeature && key.startsWith("ability.") ? { classReward: true } : {}) });
   }
 
   /** Sum of numeric rules for any of the keys. */
