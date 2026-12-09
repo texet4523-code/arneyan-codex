@@ -1,6 +1,10 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.191 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.192 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.192
+
+- **Token effects** (with the Token Magic FX module on): conditions show on the token. Burning tokens flicker orange, Invisible ones shimmer, a Raging Barbarian glows red, a concentrating caster glows pale blue, Frightened and Terrified tremble, Petrified turns to grey stone, Poisoned looks green. They come and go with the condition, everyone sees them, and the GM can switch them off in the settings ("Token effects"). Effects the GM puts on a token by hand are left alone. They follow the scene the GM has open; a scene the GM isn't viewing catches up when the GM opens it.
 
 ## What's new in 0.10.191
 
