@@ -1,6 +1,12 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.203 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.204 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.204
+
+- **Tougher or weaker:** select monsters and use the scales in the token tools: one Level up or down by Monsters & Treasure's Building Your Own table (HP and a hit's damage in proportion, AC and Attack by its columns, saves and spell DC with half its Level, and its Level for the encounter budget). Press again for another Level, or Back to normal. An unlinked monster's token changes on its own; a linked one changes its sheet. Between some Levels the table moves little (an orc from Level 3 to 4 gains +1 Attack, +1 damage a hit and +1 to saves), and the card says what changed. A Mythic creature is beyond the table and isn't changed; a creature at 0 HP isn't brought back.
+- **No damage twice:** applying a card's damage (or healing) to a creature that already took it from that card asks first, so a double click or a second Apply doesn't hurt it twice (a player's click on a monster is checked on the GM's side and left out, with a note). Undo the first and it's fresh again. Damage reports now name an unknown monster as its token does.
+- **Treasure plan:** the sack of coins in the token tools posts you a card: the party's Level and the hoard M&T suggests for it, with a button to roll it, each member's magic items, and what M&T's Magic Items by Level guide expects at that Level (who has nothing yet, who lacks a Rare from 13th).
 
 ## What's new in 0.10.203
 

@@ -10,7 +10,8 @@
 import { ARNEYAN } from "./config.mjs";
 import { outcomeFor } from "./rolls.mjs";
 import { partyMembers } from "./party.mjs";
-import { registerTreasure, postTreasure, treasureForActor, treasureForFoes, parseTreasureCode } from "./treasure.mjs";
+import { registerTreasure, postTreasure, treasureForActor, treasureForFoes, parseTreasureCode, treasurePlan } from "./treasure.mjs";
+import { adjustDialog } from "./adjust.mjs";
 import { registerHazards, EnvironmentTimers } from "./hazards.mjs";
 import { awardLuckDialog, revealNames } from "./gmqol.mjs";
 
@@ -460,6 +461,8 @@ function sceneControls(controls) {
   add("arnReaction", "Reaction Check (2d6 + the lead's Charisma)", "fa-solid fa-handshake", () => reactionCheckDialog(), 3);
   add("arnSession", "New session: per-session uses come back (a Halfling's Lucky, the Lucky feat)", "fa-solid fa-calendar-plus", () => newSession(), 4);
   add("arnReveal", "Reveal the selected unknown monsters' names (and every token of the same creature on the scene)", "fa-solid fa-circle-question", () => revealNames(), 6);
+  add("arnAdjust", "Tougher or weaker: the selected monsters a Level up or down (Building Your Own), or back to normal", "fa-solid fa-scale-unbalanced", () => adjustDialog(), 7);
+  add("arnTreasurePlan", "Treasure plan: the hoard for the party's Level, and its magic items against the guide", "fa-solid fa-sack-dollar", () => treasurePlan(), 8);
   add("arnLuck", "Luck for a tenet: +1 Luck (never above 20) for the party or the selected characters", "fa-solid fa-clover", () => awardLuckDialog(), 5);
 }
 

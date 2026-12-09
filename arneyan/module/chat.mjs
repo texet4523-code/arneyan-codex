@@ -3,6 +3,7 @@
  * and a socket so players can apply damage and effects to creatures they don't own.
  */
 import { ARNEYAN } from "./config.mjs";
+import { shownName } from "./names.mjs";
 import { spellTargets } from "./targeting.mjs";
 import { burnLuck, damageRoll, outcomeFor, secondDie } from "./rolls.mjs";
 import { regenerate, turnReminder } from "./qol.mjs";
@@ -110,6 +111,18 @@ const WEAPON_KINDS = ["", "plain", "silver", "adamantine", "magic", "sure"];
 
 export async function applyDamageTo(actors, amount, opts, ctx = {}) {
   if (!actors.length) return ui.notifications.warn("Select or target the tokens to apply this to.");
+  // The same card applied twice to the same creature (a double click, a second Apply): asked first (R-F80).
+  if (ctx.from) {
+    const sign = Math.sign(Number(opts?.mult) || 0);
+    // A second click before the first one's report is in (or back from the GM): left out without asking.
+    const key = a => `${ctx.from}:${sign}:${a.uuid}`;
+    const busy = actors.filter(a => pendingApply.has(key(a)));
+    if (busy.length) ui.notifications.info(`${busy.map(a => shownName(a)).join(", ")}: that is being applied already.`);
+    actors = await notTwice(actors.filter(a => !pendingApply.has(key(a))), ctx.from, Number(opts?.mult) || 0, { ask: !ctx.quiet });
+    if (!actors.length) return;
+    for (const a of actors) { pendingApply.add(key(a)); setTimeout(() => pendingApply.delete(key(a)), 10000); }
+    ctx = { ...ctx, mult: Number(opts?.mult) || 0 };
+  }
   // One click can make several report cards (yours and the GM's; failed and saved): Undo on any of them undoes all.
   ctx = { ...ctx, group: ctx.group ?? foundry.utils.randomID() };
   if (actors.some(a => !a.isOwner) && !gmOnline()) actors = actors.filter(a => a.isOwner);
@@ -127,23 +140,62 @@ export async function applyDamageTo(actors, amount, opts, ctx = {}) {
   // Everything the GM has to do goes in one message, so it reports as one card.
   if (others.length) {
     game.socket.emit(SOCKET, { action: "damage", actorUuids: others, amount, opts,
-      ctx: { source: String(ctx.source ?? "").slice(0, 80), what: String(ctx.what ?? "").slice(0, 80), whisper: ctx.whisper ?? null, blind: !!ctx.blind, group: ctx.group } });
+      ctx: { source: String(ctx.source ?? "").slice(0, 80), what: String(ctx.what ?? "").slice(0, 80), whisper: ctx.whisper ?? null, blind: !!ctx.blind, group: ctx.group, from: ctx.from ?? null, mult: Number(opts?.mult) || 0 } });
   }
-  report({ ...ctx, undo, appliedBy: ctx.appliedBy ?? game.user.id }, lines, opts?.mult < 0 ? "heart" : "burst");
+  await report({ ...ctx, undo, appliedBy: ctx.appliedBy ?? game.user.id }, lines, opts?.mult < 0 ? "heart" : "burst");
+  // Its own report is in now: the next click is checked against it (an Undo frees it at once). The GM's stay held a moment.
+  if (ctx.from) for (const e of undo) pendingApply.delete(`${ctx.from}:${Math.sign(Number(opts?.mult) || 0)}:${e.uuid}`);
+}
+
+/** Card, sign and creature being applied right now (a second click before the first is done). */
+const pendingApply = new Set();
+
+/**
+ * Who already took this card's damage (or healing), on report cards not undone since: [uuid]. `mult` > 0 is damage,
+ * < 0 healing; the two are counted apart (a card's damage, then its healing button, is no repeat). Pure on its inputs.
+ */
+export function alreadyApplied(messages, from, mult) {
+  const sign = Math.sign(Number(mult) || 0);
+  const out = new Set();
+  for (const m of messages) {
+    const f = m?.flags?.[SYS];
+    if (!f || f.appliedFrom !== from || f.undone || Math.sign(Number(f.appliedMult) || 0) !== sign) continue;
+    for (const e of f.undo ?? []) if (e?.uuid) out.add(e.uuid);
+  }
+  return out;
+}
+
+async function notTwice(actors, from, mult, { ask = true } = {}) {
+  const done = alreadyApplied(game.messages?.contents ?? [], from, mult);
+  const again = actors.filter(a => done.has(a.uuid));
+  if (!again.length) return actors;
+  // Worked out for someone else (a player's click on the GM's client): the repeats are left out, no question.
+  if (!ask) {
+    ui.notifications.info(`${again.map(a => shownName(a)).join(", ")} already took that: left out.`);
+    return actors.filter(a => !done.has(a.uuid));
+  }
+  const names = again.map(a => shownName(a)).join(", ");
+  const what = mult < 0 ? "healing" : "damage";
+  const yes = await foundry.applications.api.DialogV2.confirm({
+    window: { title: `Apply again?`, icon: "fa-solid fa-triangle-exclamation" }, classes: ["arneyan"],
+    content: `<p>${esc(names)} already took this card's ${what}${again.length < actors.length ? "; the others haven't" : ""}. Apply it to ${again.length > 1 ? "them" : "it"} again?</p>`,
+    yes: { label: "Yes, again" }, no: { label: again.length < actors.length ? "Only the others" : "No", default: true }, rejectClose: false
+  }).catch(() => false);
+  return yes ? actors : actors.filter(a => !done.has(a.uuid));
 }
 
 /** A public line in chat: "Wiz's Burning Hands: Goblin takes 7 fire damage." Hit point totals stay off it. */
 export function report(ctx, lines, icon = "burst") {
-  if (!lines.length) return;
+  if (!lines.length) return null;
   const who = [ctx.source, ctx.what].filter(Boolean);
   const head = who.length === 2 ? `${esc(who[0])}: ${esc(who[1])}` : esc(who[0] ?? "Applied");
   // A private or blind roll keeps its report private too.
-  ChatMessage.create({
+  return ChatMessage.create({
     speaker: ctx.speaker ?? ChatMessage.getSpeaker(),
     ...(ctx.whisper ? { whisper: ctx.whisper } : {}),
     ...(ctx.blind ? { blind: true, whisper: game.users.filter(u => u.isGM).map(u => u.id) } : {}),
     content: `<div class="arn-card arn-report"><header class="arn-card-title"><i class="fa-solid fa-${icon}"></i> <span>${head}</span></header><ul>${lines.map(l => `<li>${esc(l)}</li>`).join("")}</ul>${ctx.undo?.length ? `<button type="button" class="arn-undo" data-tooltip="Put their HP back as it was (the misclick on the wrong token)"><i class="fa-solid fa-rotate-left"></i> Undo</button>` : ""}</div>`,
-    ...(ctx.undo?.length ? { flags: { [SYS]: { undo: ctx.undo, appliedBy: ctx.appliedBy ?? game.user.id, ...(ctx.group ? { undoGroup: String(ctx.group).slice(0, 32) } : {}) } } } : {})
+    ...(ctx.undo?.length ? { flags: { [SYS]: { undo: ctx.undo, appliedBy: ctx.appliedBy ?? game.user.id, ...(ctx.group ? { undoGroup: String(ctx.group).slice(0, 32) } : {}), ...(ctx.from ? { appliedFrom: String(ctx.from).slice(0, 32), appliedMult: Number(ctx.mult) || 0 } : {}) } } } : {})
   });
 }
 
@@ -237,7 +289,12 @@ async function onSocket(msg, senderId) {
     }
     const lines = [];
     const undo = [];
+    // From a card: the GM's client checks again (it sees every report, blind ones too) and leaves out repeats.
+    const from = typeof msg.ctx?.from === "string" ? msg.ctx.from.slice(0, 32) : null;
+    const done = from ? alreadyApplied(game.messages.contents, from, mult) : new Set();
+    const skipped = [];
     for (const uuid of (msg.actorUuids ?? [msg.actorUuid]).slice(0, 50)) {
+      if (done.has(String(uuid))) { skipped.push(String(uuid)); continue; }
       const actor = await fromUuid(String(uuid)).catch(() => null);
       if (!(actor instanceof Actor) || !creature(actor) || actor.pack) continue;
       try {
@@ -251,7 +308,13 @@ async function onSocket(msg, senderId) {
     const whisper = Array.isArray(msg.ctx?.whisper) ? msg.ctx.whisper.filter(id => ids.has(id)) : null;
     report({ source: String(msg.ctx?.source || sender.name).slice(0, 80), what: String(msg.ctx?.what ?? "").slice(0, 80),
       speaker: ChatMessage.getSpeaker({ user: sender }), whisper: whisper?.length ? whisper : null, blind: !!msg.ctx?.blind, undo, appliedBy: sender.id,
-      group: typeof msg.ctx?.group === "string" ? msg.ctx.group.slice(0, 32) : null }, lines, mult < 0 ? "heart" : "burst");
+      group: typeof msg.ctx?.group === "string" ? msg.ctx.group.slice(0, 32) : null,
+      from, mult }, lines, mult < 0 ? "heart" : "burst");
+    if (skipped.length) {
+      const names = (await Promise.all(skipped.map(u => fromUuid(u).catch(() => null)))).filter(Boolean).map(a => shownName(a));
+      ChatMessage.create({ speaker: { alias: "Applied already" }, whisper: [sender.id, ...game.users.filter(u => u.isGM).map(u => u.id)],
+        content: `<p>${esc(names.join(", "))} already took that card's ${mult < 0 ? "healing" : "damage"}: left out. (Undo the first to apply it again.)</p>` });
+    }
   } else if (msg.action === "undo") {
     // Only the HP stored on those report cards (one click's), and only for whoever applied it (or a GM).
     const ids = Array.isArray(msg.messageIds) ? msg.messageIds.slice(0, 10) : [msg.messageId];
@@ -325,10 +388,10 @@ async function applyBySaves(message, actors, user) {
   const failed = [], saved = [], unknown = [];
   for (const a of actors) {
     const r = latestSave(a, spell);
-    if (!r) unknown.push(a.name);
+    if (!r) unknown.push(shownName(a));
     else (r.saved ? saved : failed).push(a);
   }
-  const ctx = { ...sourceOf(message), appliedBy: user?.id ?? game.user.id, group: foundry.utils.randomID() };
+  const ctx = { ...sourceOf(message), appliedBy: user?.id ?? game.user.id, group: foundry.utils.randomID(), quiet: user?.id !== game.user.id };
   if (unknown.length) {
     const text = `No save against ${spell || "this"} with a DC yet for ${unknown.join(", ")}: left out.`;
     if (user?.id === game.user.id) ui.notifications.warn(text); else report({ ...ctx, whisper: [user.id, ...game.users.filter(u => u.isGM).map(u => u.id)] }, [text], "shield-halved");
@@ -342,7 +405,7 @@ async function applyBySaves(message, actors, user) {
   const base = { type, weapon: WEAPON_KINDS.includes(flags.weapon) ? flags.weapon : "", parts, spell: String(flags.spell ?? "").slice(0, 80), disrupt: flags.disrupt || false };
   if (failed.length) await applyDamageTo(failed, total, { ...base, mult: 1 }, { ...ctx, what: `${ctx.what || spell} (failed the save)` });
   if (saved.length && halfOrNone) await applyDamageTo(saved, total, { ...base, mult: halfOrNone }, { ...ctx, what: `${ctx.what || spell} (saved: ${halfOrNone === 1 ? "full damage" : "half"})` });
-  if (saved.length && !halfOrNone) report(ctx, saved.map(a => `${a.name} saved: no damage`), "shield-halved");
+  if (saved.length && !halfOrNone) report(ctx, saved.map(a => `${shownName(a)} saved: no damage`), "shield-halved");
 }
 
 /** Put HP and temporary HP back as a report card stored them. */
@@ -408,8 +471,9 @@ export const postedAt = m => Number(m?._stats?.createdTime ?? m?.timestamp ?? 0)
 function sourceOf(message) {
   const f = message.flags?.[SYS] ?? {};
   const actor = ChatMessage.getSpeakerActor(message.speaker);
-  return { source: actor?.name ?? message.speaker?.alias ?? message.author?.name ?? "", what: f.what ?? "", speaker: message.speaker,
-    whisper: message.whisper?.length ? [...message.whisper] : null, blind: !!message.blind };
+  // The speaker's name as shown (an unknown monster's token name), and the card it came from (no repeats, R-F80).
+  return { source: message.speaker?.alias || actor?.name || message.author?.name || "", what: f.what ?? "", speaker: message.speaker,
+    whisper: message.whisper?.length ? [...message.whisper] : null, blind: !!message.blind, from: message.id };
 }
 
 /* -------------------------------------------- */

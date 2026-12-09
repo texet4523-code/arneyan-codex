@@ -500,6 +500,18 @@ function onRenderSheet(app, html) {
 export function registerTreasure() {
   Hooks.on("renderArneyanActorSheet", onRenderSheet);
   Hooks.on("renderChatMessageHTML", (message, html) => {
+    if (message.flags?.[SYS]?.kind === "treasurePlan") {
+      for (const b of html.querySelectorAll(".arn-tr-plan-roll")) {
+        b.hidden = !game.user.isGM;
+        b.addEventListener("click", ev => {
+          ev.preventDefault();
+          const code = String(b.dataset.code ?? "");
+          if (!/^[A-H]$/.test(code)) return;
+          postTreasure({ title: `Hoard ${code} (party Level ${b.dataset.level})`, parts: [{ code, lair: true, kind: "hoard" }] }).catch(err => console.error("Arneyan |", err));
+        });
+      }
+      return;
+    }
     if (message.flags?.[SYS]?.kind !== "treasure") return;
     for (const b of html.querySelectorAll(".arn-tr-stash")) {
       b.hidden = !game.user.isGM;
@@ -512,4 +524,84 @@ export function registerTreasure() {
       });
     }
   });
+}
+
+/* -------------------------------------------- */
+/*  Treasure planner (R-F80, Kieran 9 Dec)      */
+/* -------------------------------------------- */
+
+/** M&T's guide: a quest's hoard by party Level. Pure. */
+export function hoardForLevel(level) {
+  const l = Math.max(1, Math.floor(Number(level) || 1));
+  return l <= 3 ? "B" : l <= 5 ? "C" : l <= 8 ? "D" : l <= 12 ? "E" : l <= 16 ? "F" : l <= 20 ? "G" : "H";
+}
+
+/** M&T's Magic Items by Level, the step a party has reached (null below 5th). Pure. */
+export const ITEM_GUIDE = [
+  [5, "About one Uncommon item each, usually a +1 weapon, armour or shield."],
+  [10, "Front-liners have +1 or +2 armour or a shield; casters and skirmishers have a protective item (a Ring of Protection, Bracers of Defence or a cloak)."],
+  [13, "+2 weapons, armour and shields on front-liners, and one Rare item each."],
+  [17, "+3 on front-liners (the ceiling), a Very Rare item for the party, and a protective item on every character."],
+  [20, "Two Very Rare items each, and a Unique for the party."]
+];
+export const guideFor = level => [...ITEM_GUIDE].reverse().find(([l]) => Number(level) >= l) ?? null;
+
+/** A magic item's rarity: its "Rarity:" line, else its +N (+1 Uncommon, +2 Rare, +3 Very Rare); "" for mundane gear. Pure. */
+export function rarityOf(item) {
+  const d = String(item?.system?.description?.value ?? item?.system?.description ?? "");
+  const m = d.replace(/<[^>]+>/g, " ").match(/Rarity:\s*(Very Rare|Uncommon|Rare|Unique|Legendary|Artifact)/i);
+  if (m) return m[1].replace(/\b\w/g, c => c.toUpperCase()).replace("Very rare", "Very Rare");
+  const n = Number(item?.system?.magic) || 0;
+  return n >= 3 ? "Very Rare" : n === 2 ? "Rare" : n === 1 ? "Uncommon" : "";
+}
+
+/** Each member's magic items: [{ name, items: [{ name, rarity }], counts }]. Pure on its inputs. */
+export function magicByMember(members) {
+  return members.map(a => {
+    const items = [...(a.items ?? [])].filter(i => ["weapon", "armour", "equipment"].includes(i.type))
+      .map(i => ({ name: i.name, rarity: rarityOf(i) })).filter(i => i.rarity);
+    const counts = items.reduce((o, i) => ({ ...o, [i.rarity]: (o[i.rarity] ?? 0) + 1 }), {});
+    return { name: a.name, level: Number(a.system?.level) || 1, items, counts };
+  });
+}
+
+/** What a hoard holds, in words ("2d6 × 10 gp, 1d6 Lesser gems, 20% chance of one Uncommon item"). Pure. */
+export function hoardText(code) {
+  const h = HOARDS[code];
+  if (!h) return "";
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const bits = [`${String(h.coins).replace(" * ", " × ")} gp`];
+  if (h.gems) bits.push(`${h.gems.count} ${cap(h.gems.grade)} gems`);
+  if (h.art) bits.push(`${h.art.count} ${cap(h.art.grade)} art`);
+  for (const m of h.magic ?? []) bits.push(m.chance >= 100 ? `one ${RARITY_LABEL[m.rarity]} item` : `${m.chance}% chance of one ${RARITY_LABEL[m.rarity]} item`);
+  return bits.join(", ");
+}
+
+/** The GM's card: the hoard for the party's Level (with a button to roll it), and the magic items it has against M&T's guide. */
+export async function treasurePlan() {
+  if (!game.user.isGM) return;
+  const { partyMembers } = await import("./party.mjs");
+  let members = partyMembers();
+  if (!members.length) members = game.actors.filter(a => a.type === "character" && a.hasPlayerOwner);
+  if (!members.length) return ui.notifications.info("No party members or player characters.");
+  const rows = magicByMember(members);
+  const level = Math.round(rows.reduce((t, r) => t + r.level, 0) / rows.length);
+  const code = hoardForLevel(level);
+  const guide = guideFor(level);
+  const RANK = { Uncommon: 1, Rare: 2, "Very Rare": 3, Unique: 4, Legendary: 4, Artifact: 4 };
+  const best = r => Math.max(0, ...r.items.map(i => RANK[i.rarity] ?? 0));
+  // The plain checks the guide allows: an item each from 5th, a Rare each from 13th, a Very Rare in the party from 17th.
+  const short = [];
+  if (level >= 5) { const none = rows.filter(r => !r.items.length).map(r => r.name); if (none.length) short.push(`No magic item yet: ${none.join(", ")}.`); }
+  if (level >= 13) { const noRare = rows.filter(r => best(r) < 2).map(r => r.name); if (noRare.length) short.push(`No Rare item yet: ${noRare.join(", ")}.`); }
+  if (level >= 17 && !rows.some(r => best(r) >= 3)) short.push("No Very Rare item in the party yet.");
+  const list = rows.map(r => `<li><strong>${esc(r.name)}</strong> (Level ${r.level}): ${r.items.length ? r.items.map(i => `${esc(i.name)} <span class="arn-muted">${esc(i.rarity)}</span>`).join(", ") : '<span class="arn-muted">no magic items</span>'}</li>`).join("");
+  return ChatMessage.create({ speaker: { alias: "Treasure plan" }, whisper: game.users.filter(u => u.isGM).map(u => u.id),
+    content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-sack-dollar"></i> <span>Treasure plan: party Level ${level}</span></header>
+      <p>A quest that ends in a lair or a leader's den yields about one hoard of the party's Level: <strong>hoard ${code}</strong> (${esc(hoardText(code))}). The codes on lesser creatures are pocket change.</p>
+      <button type="button" class="arn-tr-plan-roll" data-code="${code}" data-level="${level}"><i class="fa-solid fa-dice"></i> Roll hoard ${code}</button>
+      <h4 class="arn-group">Magic items (only you see this)</h4><ul>${list}</ul>
+      ${guide ? `<p><strong>Guide at ${guide[0]}th:</strong> ${esc(guide[1])}</p>` : "<p>Below 5th level the guide asks for nothing yet.</p>"}
+      ${short.length ? `<p>${short.map(esc).join(" ")} Where the rolls fall short, the GM places what is missing.</p>` : ""}</div>`,
+    flags: { [SYS]: { kind: "treasurePlan" } } });
 }
