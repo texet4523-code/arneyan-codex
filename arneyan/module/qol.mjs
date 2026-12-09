@@ -131,6 +131,22 @@ export function feetBetween(a, b) {
 }
 
 /**
+ * Hovering a token with your own selected (Kieran, 9 Dec, in place of the reach ring): how far it is, counted as
+ * feetBetween counts it. Your selected token, or your character's token on this scene; square grids only.
+ */
+export function distanceLabel(token) {
+  // Only while hovered: core keeps the tooltip up, so a label left in it would go stale.
+  if (!token?.hover) return "";
+  const scene = token.document?.parent ?? canvas?.scene;
+  // Square grids only: feetBetween counts square steps (not gridless or hex).
+  if (!scene || scene.grid?.type !== (CONST.GRID_TYPES?.SQUARE ?? 1)) return "";
+  const own = canvas.tokens?.controlled ?? [];
+  const from = own.length === 1 ? own[0] : (own.length ? null : game.user?.character?.getActiveTokens?.(false, true)?.find(t => t.parent === scene)?.object);
+  if (!from || from === token || from.document?.parent !== scene) return "";
+  return `${feetBetween(from.document, token.document)}ft away`;
+}
+
+/**
  * A weapon's reach and range: { reach, normal, long }. Melee reach is 5ft (10ft with the Reach trait). A range of
  * "60–200 ft" is 60 normal, 200 long; a single "20 ft" (thrown, a sling) is 20 normal, 40 long (Disadvantage
  * beyond the listed range, up to twice it, as the pregen sheets print it).
@@ -197,28 +213,6 @@ function floatHp(actor, changes, options) {
       fill: p.fill(p.d), stroke: 0x000000, strokeThickness: 4, jitter: 0.25
     }));
   }
-}
-
-/* -------------------------------------------- */
-/*  Reach ring                                  */
-/* -------------------------------------------- */
-
-function reachRing(token) {
-  const old = token.children?.find?.(c => c.name === "arnReach");
-  if (old) { token.removeChild(old); old.destroy(); }
-  if (!token.controlled || !game.settings.get(SYS, "reachRing") || !token.actor?.isOwner) return;
-  // Creatures only: not item piles, storage, the party token or hazards.
-  if (!["character", "npc"].includes(token.actor.type) || token.actor.flags?.["item-piles"]?.data?.enabled || token.document?.flags?.["item-piles"]?.data?.enabled) return;
-  const weapons = token.actor.items.filter(i => i.type === "weapon" && i.system.equipped && !i.system.ranged);
-  const reach = weapons.some(w => /\breach\b/i.test(w.system.traits ?? "")) ? 10 : 5;
-  const grid = canvas.scene.grid;
-  const pad = (reach / (grid.distance || 5)) * grid.size;
-  const g = new PIXI.Graphics();
-  g.name = "arnReach";
-  g.lineStyle(2, 0xd4b062, 0.5);
-  g.drawRoundedRect(-pad, -pad, token.w + 2 * pad, token.h + 2 * pad, grid.size * 0.25);
-  g.eventMode = "none";
-  token.addChildAt(g, 0);
 }
 
 /* -------------------------------------------- */
@@ -388,16 +382,6 @@ export function registerQol() {
     name: "Floating damage and healing numbers", hint: "Applying damage or healing pops the number over the token (red for damage, green for healing).",
     scope: "world", config: true, type: Boolean, default: true
   });
-  game.settings.register(SYS, "reachRing", {
-    name: "Reach ring on your selected token", hint: "A faint square at your melee reach (5ft, 10ft with a Reach weapon), to see who you can hit or who can make an attack of opportunity. Also a switch in the token tools and Shift+R.",
-    scope: "client", config: true, type: Boolean, default: true, onChange: value => {
-      canvas?.tokens?.controlled.forEach(reachRing);
-      // The switch in the token tools keeps its own state: set it, so Shift+R and the settings window light it too.
-      const tool = ui.controls?.controls?.tokens?.tools?.arnReach;
-      if (tool) tool.active = !!value;
-      ui.controls?.render?.();
-    }
-  });
   game.settings.register(SYS, "autoRegen", {
     name: "Automatic regeneration", hint: "A creature with Regeneration regains its HP at the start of its turn (whispered to the GM). Damage its text names (fire on a troll) stops it for its next turn.",
     scope: "world", config: true, type: Boolean, default: true
@@ -407,16 +391,6 @@ export function registerQol() {
     scope: "world", config: true, type: Boolean, default: true
   });
   Hooks.on("updateActor", (actor, changes, options) => { try { floatHp(actor, changes, options); } catch (err) { console.warn("Arneyan | float", err); } });
-  Hooks.on("controlToken", token => { try { reachRing(token); } catch (err) { console.warn("Arneyan | reach", err); } });
-  // A switch in the token tools and a key (Shift+R by default) turn the reach outline on and off.
-  Hooks.on("getSceneControlButtons", controls => {
-    try {
-      const tokens = controls.tokens ?? controls.token ?? Object.values(controls).find(c => c?.name === "tokens");
-      if (!tokens?.tools) return;
-      tokens.tools.arnReach = { name: "arnReach", title: "Reach outline on your selected token", icon: "fa-regular fa-square", order: Object.keys(tokens.tools).length + 5,
-        toggle: true, active: game.settings.get(SYS, "reachRing"), visible: true, onChange: (event, active) => game.settings.set(SYS, "reachRing", active ?? !game.settings.get(SYS, "reachRing")) };
-    } catch (err) { console.warn("Arneyan | reach tool", err); }
-  });
   // The first time Walls is opened after loading, it opens on the wall brush (or the wall tool used last) rather than
   // the arrow, which only draws a selection box (Jacob's Well, 9 Nov: "it kept just selecting a box"). After that,
   // Foundry remembers whichever tool you pick.
@@ -438,16 +412,6 @@ export function registerQol() {
       if (pick) setTimeout(() => Promise.resolve((app.activate ?? app.initialize)?.call(app, { control: "walls", tool: pick })).catch(err => console.warn("Arneyan | wall tool", err)), 0);
     } catch (err) { console.warn("Arneyan | wall tool", err); }
   });
-  game.keybindings.register(SYS, "reachRing", {
-    name: "Reach outline on or off", hint: "Show or hide the faint square at your selected token's melee reach.",
-    editable: [{ key: "KeyR", modifiers: ["Shift"] }], onDown: () => { game.settings.set(SYS, "reachRing", !game.settings.get(SYS, "reachRing")); return true; }
-  });
-  // A token's sprite can be rebuilt (size or image changes): put the ring back if it went.
-  Hooks.on("refreshToken", (token, flags) => {
-    if (!token.controlled || !(flags?.refreshSize || flags?.redraw)) return;
-    if (flags.refreshSize || !token.children?.some?.(c => c.name === "arnReach")) try { reachRing(token); } catch (err) { /* drawing not ready */ }
-  });
-  Hooks.on("updateItem", item => { if (item.type === "weapon" && item.actor) for (const t of item.actor.getActiveTokens?.() ?? []) if (t.controlled) reachRing(t); });
   // Defeated monsters' turns are skipped (core's setting), switched on once for the world.
   Hooks.once("ready", async () => {
     if (!game.user.isGM || game.settings.get(SYS, "skipDefeatedSet")) return;
@@ -468,6 +432,10 @@ export function registerQol() {
     scope: "world", config: true, type: Boolean, default: true
   });
   Hooks.on("hoverToken", token => { try { showHealth(token); } catch (err) { console.warn("Arneyan | health word", err); } });
+  // The distance in the hovered token's tooltip: refresh it when your selection changes or either token moves.
+  const refreshHovered = () => { const t = canvas?.tokens?.hover; if (t) try { showHealth(t); } catch { /* only a convenience */ } };
+  Hooks.on("controlToken", refreshHovered);
+  Hooks.on("refreshToken", (token, flags) => { if (flags?.refreshPosition && canvas?.tokens?.hover) refreshHovered(); });
   Hooks.on("updateActor", actor => {
     for (const t of actor.getActiveTokens?.() ?? []) if (t.hover) try { showHealth(t); } catch { /* the label is only a convenience */ }
   });

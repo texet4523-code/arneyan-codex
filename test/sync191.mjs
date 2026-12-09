@@ -1,0 +1,33 @@
+// 0.10.191: the reach ring is gone (Kieran, 9 Dec); hovering a token shows how far it is from your selected one.
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import "./harness.mjs";
+for (const k of ["Actor", "Item", "Combatant", "ChatMessage"]) globalThis[k] ??= class {};
+globalThis.Hooks ??= { on() {}, once() {}, callAll() {} };
+const src = f => fs.readFileSync(new URL(`../arneyan/${f}`, import.meta.url), "utf8");
+for (const f of ["module/qol.mjs", "module/arneyan.mjs"]) assert.doesNotMatch(src(f), /reachRing|arnReach|Reach ring/, `${f} still has the reach ring`);
+assert.doesNotMatch(src("README.md"), /\*\*Reach ring:\*\*/, "the README feature list no longer offers it");
+assert.match(src("module/arneyan.mjs"), /distanceLabel\(this\)/, "the token tooltip shows the distance");
+
+const Q = await import("../arneyan/module/qol.mjs");
+globalThis.CONST = { ...(globalThis.CONST ?? {}), GRID_TYPES: { GRIDLESS: 0, SQUARE: 1 } };
+const scene = { grid: { type: 1, size: 100, distance: 5 } };
+const tok = (x, y, w = 1) => ({ hover: true, document: { x, y, width: w, height: w, parent: scene } });
+const me = tok(0, 0), them = tok(300, 100), big = tok(400, 200, 2);
+globalThis.canvas = { scene, tokens: { controlled: [me] } };
+globalThis.game = { ...(globalThis.game ?? {}), user: { character: null } };
+assert.equal(Q.distanceLabel(them), "15ft away");
+assert.equal(Q.distanceLabel(big), "20ft away", "counted to the nearest square of a Large creature");
+assert.equal(Q.distanceLabel(me), "", "not on your own token");
+canvas.tokens.controlled = [me, them];
+assert.equal(Q.distanceLabel(big), "", "nothing with two tokens selected");
+canvas.tokens.controlled = [];
+assert.equal(Q.distanceLabel(them), "", "nothing with none selected and no character");
+them.hover = false;
+assert.equal(Q.distanceLabel(them), "", "only on the hovered token");
+them.hover = true;
+canvas.tokens.controlled = [me]; scene.grid.type = 2;
+assert.equal(Q.distanceLabel(them), "", "nothing on a hex scene");
+scene.grid.type = 0;
+assert.equal(Q.distanceLabel(them), "", "nothing on a gridless scene");
+console.log("sync191 ok");

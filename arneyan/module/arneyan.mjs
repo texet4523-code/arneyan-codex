@@ -21,7 +21,7 @@ import { openForge } from "./forge.mjs";
 import { registerGear } from "./gear.mjs";
 import { registerAreas } from "./areas.mjs";
 import { registerAuras } from "./auras.mjs";
-import { registerQol, useItem, combatClass, healthLabel } from "./qol.mjs";
+import { registerQol, useItem, combatClass, healthLabel, distanceLabel } from "./qol.mjs";
 import { registerChargen, abilityScores } from "./chargen.mjs";
 import { registerCounters, drawTokenCounters } from "./counters.mjs";
 import { registerTransform, transformInto, revertTransform } from "./transform.mjs";
@@ -166,12 +166,16 @@ Hooks.once("init", () => {
       if (altHeld(event) && !this.layer?._draggedToken && this.document.disposition !== CONST.TOKEN_DISPOSITIONS?.SECRET) return true;
       return super._canHUD(user, event);
     }
-    // Hovering a monster: how hurt it looks (players), or its HP and AC with that word under them (GM), under the elevation in the tooltip.
+    // Hovering a monster: how hurt it looks (players), or its HP and AC with that word under them (GM), under the elevation in the tooltip;
+    // and how far it is from your selected token.
     _getTooltipText() {
       const base = super._getTooltipText?.() ?? "";
       let extra = "";
       try { extra = healthLabel(this); } catch { /* only a convenience */ }
-      return extra ? (base ? `${base}\n${extra}` : extra) : base;
+      // With a token of your own selected: how far this one is (Kieran, 9 Dec, in place of the reach ring).
+      let far = "";
+      try { far = distanceLabel(this); } catch { /* only a convenience */ }
+      return [base, extra, far].filter(Boolean).join("\n");
     }
     // Numbered conditions (Burning 2, Slowed 3) show their number on the icon.
     async _drawEffects(...args) {

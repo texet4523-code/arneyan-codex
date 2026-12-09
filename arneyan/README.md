@@ -1,6 +1,11 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.190 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.191 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.191
+
+- **Reach ring removed.** The faint square around your selected token is gone, with its switch and Shift+R.
+- **Distance on hover.** With your token selected, hovering another token shows how far away it is ("15ft away").
 
 ## What's new in 0.10.190
 
@@ -2100,7 +2105,7 @@ Each is built from the system's own class, ancestry, kit, features, feats, skill
 - **Damage goes to the ones hit:** an attack's damage card remembers which targets it hit; Apply puts it on those only (Alt-click to apply to your targets or selection instead). The card lists who was hit and who was missed.
 - **Apply by saves:** a spell's damage card has an **Apply by saves** button. Target the creatures that rolled their saves: those who failed take full damage, those who saved take half (or none, if the spell's save negates). A creature with no save against that spell yet is left out and named.
 - **Range and reach:** an attack past the weapon's listed range has Disadvantage up to twice that range ("60–200 ft" uses 200), and warns beyond it; a melee attack warns if the target is out of reach (5ft, 10ft with Reach). Casting a spell at a target out of its range warns too.
-- **Reach ring:** your selected token shows a faint square at your melee reach (switch off per player in the settings).
+- **Distance on hover:** with your token selected, hovering another shows how far away it is ("15ft away"), counted as movement is.
 - **Floating numbers:** damage and healing pop over the token (red, green, and blue for temporary HP).
 - **Undo:** every "who took what" card has an Undo button for the player who applied it (or the GM) that puts the HP back.
 - **Defeated monsters:** a monster at 0 HP is marked defeated in the tracker and its turns are skipped; healed above 0, it comes back.
