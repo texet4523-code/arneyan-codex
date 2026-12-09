@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-death-skull.svg",
  "system": {
-  "description": "<p>You are an army commander. The dead are your soldiers, your shield, and your instrument. You do not fight: you direct.</p><ul><li><strong>Reshapes:</strong> how your undead fight (Legion's Command).</li><li><strong>Legion's Command:</strong> Each squad within <strong>30ft</strong> of you makes one extra attack roll each round, with <strong>Disadvantage</strong>, which <strong>Advantage</strong> never cancels.<ul><li>As part of your action, direct all controlled undead to focus on a single target: the first of them to attack it each round has <strong>Advantage</strong>.</li></ul></li><li><strong>Endless Ranks:</strong> Your Undead Mastery cap increases by your Intelligence modifier in points (in addition to your base cap).<ul><li>During downtime, permanently bind undead worth up to half your Necromancer level in points (round up). They pay no Soul Tax but count towards your cap.</li><li>9th level: a squad's extra attack from Legion's Command has no <strong>Disadvantage</strong> against the creature you directed your undead to focus on, and your undead within <strong>30ft</strong> of you have <strong>Advantage</strong> on saves against spells and features that halt, bind or command undead.</li></ul></li></ul>",
+  "description": "<p>You are an army commander. The dead are your soldiers, your shield, and your instrument. You do not fight: you direct.</p><ul><li><strong>Reshapes:</strong> how your undead fight (Legion's Command).</li><li><strong>Legion's Command:</strong> Each squad within <strong>30ft</strong> of you makes one extra attack roll each round, with <strong>Disadvantage</strong>, which <strong>Advantage</strong> never cancels.<ul><li>As part of your action, direct all controlled undead to focus on a single target: while any of your undead are next to it, it can't move away from them without a <strong>Reflex save</strong> against your spell DC.</li></ul></li><li><strong>Endless Ranks:</strong> Your Undead Mastery cap increases by your Intelligence modifier in points (in addition to your base cap).<ul><li>During downtime, permanently bind undead worth up to half your Necromancer level in points (round up). They pay no Soul Tax but count towards your cap.</li><li>9th level: a squad's extra attack from Legion's Command has no <strong>Disadvantage</strong> against the creature you directed your undead to focus on, and your undead within <strong>30ft</strong> of you have <strong>Advantage</strong> on saves against spells and features that halt, bind or command undead.</li></ul></li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -27,13 +27,13 @@
    {
     "name": "Legion's Command",
     "level": 1,
-    "description": "<p>Each squad within <strong>30ft</strong> of you makes one extra attack roll each round, with <strong>Disadvantage</strong>, which <strong>Advantage</strong> never cancels.</p><p>As part of your action, direct all controlled undead to focus on a single target: the first of them to attack it each round has <strong>Advantage</strong>.</p>",
+    "description": "<p>Each squad within <strong>30ft</strong> of you makes one extra attack roll each round, with <strong>Disadvantage</strong>, which <strong>Advantage</strong> never cancels.</p><p>As part of your action, direct all controlled undead to focus on a single target: while any of your undead are next to it, it can't move away from them without a <strong>Reflex save</strong> against your spell DC.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
-    "save": ""
+    "save": "ref"
    },
    {
     "name": "Endless Ranks",

@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-witch-flight.svg",
  "system": {
-  "description": "<p>usable <strong>twice per day</strong>, and the target makes its save with <strong>Disadvantage</strong>. You can also use your Physical Change's daily power as well as the Curse.</p>",
+  "description": "<p>usable <strong>twice per day</strong>, and a creature that succeeds on its save against your Curse still suffers it until the end of its next turn. You can also use your Physical Change's daily power as well as the Curse.</p>",
   "source": {
    "book": "phb",
    "page": 0,

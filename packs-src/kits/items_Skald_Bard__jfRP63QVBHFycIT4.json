@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-lyre.svg",
  "system": {
-  "description": "<p>The war-song tradition of the Red Waste tribes and their allies at Treaty Hold: epic verse, battle cries and histories of the dead carried in memory, because paper doesn't survive the desert.</p><ul><li><strong>Reshapes:</strong> your Exalt.</li><li><strong>War Poem:</strong> <strong>once per round</strong>, each ally under your Exalt can reroll 1s on one weapon hit's damage dice.<ul><li>9th level: on every weapon hit.</li></ul></li><li><strong>Oral Historian:</strong> <strong>Advantage</strong> on Bardic Lore checks on oral histories, lineages, tribal politics and old wars.</li></ul>",
+  "description": "<p>The war-song tradition of the Red Waste tribes and their allies at Treaty Hold: epic verse, battle cries and histories of the dead carried in memory, because paper doesn't survive the desert.</p><ul><li><strong>Reshapes:</strong> your Exalt.</li><li><strong>War Poem:</strong> <strong>once per round</strong>, each ally under your Exalt can reroll 1s on one weapon hit's damage dice.<ul><li>9th level: on every weapon hit.</li></ul></li><li><strong>Oral Historian:</strong> after a night in a region's halls, you know its lineages, tribal feuds and old wars, and you can name any notable person's ancestors three generations back.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -72,21 +72,14 @@
    {
     "name": "Oral Historian",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on Bardic Lore checks on oral histories, lineages, tribal politics and old wars.</p>",
+    "description": "<p>After a night in a region's halls, you know its lineages, tribal feuds and old wars, and you can name any notable person's ancestors three generations back.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.check",
-      "value": "1",
-      "when": "Legend Lore on oral histories, lineages, tribal politics and old wars",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    }

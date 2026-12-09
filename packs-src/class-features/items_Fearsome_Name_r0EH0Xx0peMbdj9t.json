@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-barbarian.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> you have <strong>Advantage</strong> on checks to intimidate outside a fight, and lesser foes who know your name may parley or flee before one starts (the GM decides who counts as lesser).</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> creatures of lower Level than you who know your name won't start a fight with you unless cornered or ordered to; they parley or flee instead.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -22,14 +22,7 @@
   "damage": "",
   "level": 17,
   "className": "Barbarian",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": "1",
-    "when": "Intimidation outside a fight",
-    "label": ""
-   }
-  ],
+  "rules": [],
   "toggle": false,
   "active": false
  },

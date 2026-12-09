@@ -90,7 +90,8 @@ export function ridersFor(actor, weapon, target, { melee = !weapon?.system?.rang
       out.push({ key: "drakes-fury", label: `Drake's Fury: ${label}`, text: `Drake's Fury (while raging, once per round): a ${label} contest against the creature you hit, with Advantage.`, contest: kind, adv: "Drake's Fury", item: drake });
     const intim = feature(actor, "Intimidate");
     if (actOf(rs, "Terrifying") && intim && !cheap) out.push({ key: "terrifying", label: "Terrifying", text: actOf(rs, "Terrifying").text, use: intim, item: rs });
-    if (cheap) out.push({ key: "cheap-shot", label: "Cheap Shot: Dirty Trick", text: `Cheap Shot (while raging, once per round): a Dirty Trick against the creature you hit${bl >= 9 ? ", with Advantage" : ""}.`, contest: "dirty", adv: bl >= 9 ? "Cheap Shot" : "", item: cheap });
+    // HB v0.10.166: from 9th a Dirty Trick that lands also leaves it Dazed until the end of its next turn (no Advantage).
+    if (cheap) out.push({ key: "cheap-shot", label: "Cheap Shot: Dirty Trick", text: `Cheap Shot (while raging, once per round): a Dirty Trick against the creature you hit.${bl >= 9 ? " If it lands, the creature is also Dazed until the end of its next turn." : ""}`, contest: "dirty", item: cheap });
     const cf = feature(actor, "Cleaving Fury");
     if (cf && melee && weaponDiceOf(weapon)) {
       // From 15th it adds your Rage bonus (+4 from 15th).
@@ -156,7 +157,9 @@ export function ridersFor(actor, weapon, target, { melee = !weapon?.system?.rang
   if (flo && melee) {
     const cha = Math.max(1, Number(actor.system?.abilities?.cha?.mod) || 0);
     const two = !!feature(actor, "Every Move a Statement");
-    out.push({ key: "opening-flourish", label: `Opening Flourish (+${cha})`, text: `Once per round${two ? " (twice, Every Move a Statement)" : ""}, when you hit a creature with a melee weapon attack: your Charisma modifier (minimum 1) to the damage.`,
+    // HB v0.10.167: from 9th, both hits on one creature that fails the second hit's Bravado save: Taunt and Rattle both.
+    const both = two && levelIn(actor, "Swashbuckler") >= 9 ? " Every Move a Statement: when both hits land on the same creature and it fails its save against the Bravado on the second, it suffers both Taunt and Rattle." : "";
+    out.push({ key: "opening-flourish", label: `Opening Flourish (+${cha})`, text: `Once per round${two ? " (twice, Every Move a Statement)" : ""}, when you hit a creature with a melee weapon attack: your Charisma modifier (minimum 1) to the damage.${both}`,
       damage: { formula: String(cha), type: weapon.system.damageType || "" }, item: flo, free: true, times: two ? 2 : 1 });
   }
   // Rogue and Assassin: the extra dice (once a round).
@@ -221,7 +224,7 @@ export function ridersFor(actor, weapon, target, { melee = !weapon?.system?.rang
   }
   const gc = feature(actor, "Guild Contract");
   const gci = (gc?.system?.applies ?? []).findIndex(e => e.name === "Guild Mark");
-  if (gc && gci >= 0 && target) out.push({ key: "guild-contract", label: "Guild Contract: Guild Mark", text: `When your Exploit hits: the next ally to attack it before your next turn has Advantage.${levelIn(actor, "Rogue") >= 9 ? " From 9th every ally's first attack has it: give Advantage by hand after the first." : ""}`, applyIdx: gci, item: gc, free: true });
+  if (gc && gci >= 0 && target) out.push({ key: "guild-contract", label: "Guild Contract: Guild Mark", text: `When your Exploit hits: the next ally to hit it before your next turn deals your Exploit die as extra damage.${levelIn(actor, "Rogue") >= 9 ? " From 9th every ally's first hit on it does." : ""}`, applyIdx: gci, item: gc, free: true });
   // Watchman, Precision Placement: once per round, a firearm hit becomes a Called Shot (Leg; Arm too from 9th).
   const pp = feature(actor, "Precision Placement"), cs = feature(actor, "Called Shot");
   if (pp && isFirearm(weapon)) {

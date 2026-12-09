@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-sparkling-sabre.svg",
  "system": {
-  "description": "<p>Opal's most aggressive duelling school: attack as defence, momentum as armour. It is taught to the fleet's captains, and Lankhmar's Opal founders carried it there.</p><ul><li><strong>Reshapes:</strong> Relentless Assault.</li><li><strong>Committed Blade:</strong> from 1st level, <strong>once per round</strong>, when you hit a creature you've already hit since the start of your last turn (a Riposte counts), add <strong>1d4</strong> to the damage (<strong>1d6</strong> from 5th level). This isn't a rider.<ul><li>9th level: Relentless Assault's dice are d8s instead of d6s. Committed Blade still applies beside it.</li></ul></li><li><strong>Captain's Bearing:</strong> <strong>Advantage</strong> on Intimidation checks, and on Charisma checks with ships' officers, marines and navy captains.</li></ul>",
+  "description": "<p>Opal's most aggressive duelling school: attack as defence, momentum as armour. It is taught to the fleet's captains, and Lankhmar's Opal founders carried it there.</p><ul><li><strong>Reshapes:</strong> Relentless Assault.</li><li><strong>Committed Blade:</strong> from 1st level, <strong>once per round</strong>, when you hit a creature you've already hit since the start of your last turn (a Riposte counts), add <strong>1d4</strong> to the damage (<strong>1d6</strong> from 5th level). This isn't a rider.<ul><li>9th level: Relentless Assault's dice are d8s instead of d6s. Committed Blade still applies beside it.</li></ul></li><li><strong>Captain's Bearing:</strong> ships' officers, marines and navy captains start one step friendlier to you, and in a crisis a crew of strangers follows your orders.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -48,27 +48,14 @@
    {
     "name": "Captain's Bearing",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on Intimidation checks, and on Charisma checks with ships' officers, marines and navy captains.</p>",
+    "description": "<p>Ships' officers, marines and navy captains start one step friendlier to you, and in a crisis a crew of strangers follows your orders.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Intimidation",
-      "label": ""
-     },
-     {
-      "key": "adv.check",
-      "value": "1",
-      "when": "Charisma checks with ships' officers, marines and navy captains",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    }

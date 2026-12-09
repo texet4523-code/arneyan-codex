@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-cloak-dagger.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> The first melee attack against you each round has <strong>Disadvantage</strong>. It doesn't work while you are surprised.</li><li>15th level: the first two melee attacks against you each round have <strong>Disadvantage</strong>.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Once per round, out of turn, when a melee attack misses you, you can move up to <strong>10ft</strong> without provoking Attacks of Opportunity. It doesn't work while you are surprised.</li><li>15th level: <strong>twice per round</strong>.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -30,7 +30,7 @@
     "damageType": "",
     "ability": "",
     "save": "",
-    "text": "The first melee attack against you each round has Disadvantage (the first two from 15th). Not while you are surprised. Switch on the Evasive Manoeuvre toggle.",
+    "text": "Once per round (twice from 15th), out of turn, when a melee attack misses you, you can move up to 10ft without provoking Attacks of Opportunity. Not while you are surprised.",
     "minLevel": 0,
     "maxLevel": 0,
     "cost": 0,
@@ -51,21 +51,8 @@
     "spendAny": false
    }
   ],
-  "rules": [
-   {
-    "key": "adv.against.first.melee",
-    "value": "-1",
-    "when": "",
-    "label": ""
-   },
-   {
-    "key": "against.first.count",
-    "value": "1:1, 15:2",
-    "when": "",
-    "label": ""
-   }
-  ],
-  "toggle": true,
+  "rules": [],
+  "toggle": false,
   "active": false
  },
  "effects": [],

@@ -20,7 +20,8 @@ ABBR = {"str": "str", "dex": "dex", "con": "con", "int": "int", "wis": "wis", "c
 # Each Shifter lineage while shifted (only what its text gives as a number counts on its own; the rest are reminders).
 SHIFTED = {
     "Longtooth": [{"key": "note.attack", "value": "Longtooth: once per round, when you hit a creature an ally also threatens, it falls Prone if it is no larger than you (Fortitude save, Ancestry Save DC, Strength, negates).", "when": "", "label": ""}],
-    "Wildhunt": [{"key": "adv.skill", "value": "1", "when": "Perception or Survival involving scent or tracking", "label": ""}],
+    # HB v0.10.172: a scent trail up to a day old, with no check (was Advantage on scent and tracking).
+    "Wildhunt": [{"key": "note.check", "value": "Wildhunt (shifted): you follow a scent trail up to a day old with no check.", "when": "", "label": ""}],
     "Swiftstride": [{"key": "speed", "value": "15", "when": "", "label": ""}],
     # Books v0.10.38 (K45): Resistance 5 to one nonmagical weapon type, chosen when the lineage is taken (BEASTHIDE).
     # Temporary HP equal to your Constitution modifier each time you shift: given when the switch goes on (switch.temp).
@@ -137,6 +138,11 @@ CHOICE_POWERS = {
     "Automaton": {r"^2nd Generation": {"uses": DAY(1), "activities": [{"name": "Modular Repair", "kind": "heal", "formula": "1d8 + @con.mod", "target": "self", "cost": 1,
         "text": "Field maintenance: restore 1d8 + your Constitution modifier HP."}]},
         r"^1st Generation": {"rules": [{"key": "adv.save", "value": "1", "when": "vs forced shutdown, disable or override", "label": "1st Generation"}]}},
+    # HB v0.10.172 (R-S106): a Strongroar Goliath's Boast and an Abyssal Tiefling's Shifting Face, once a day each.
+    "Goliath": {r"^Tribe Greater Goliath": {"uses": DAY(), "activities": [{"name": "Boast", "kind": "note", "cost": 1,
+        "text": "Before a fight or a feat, boast aloud what you will do; the GM decides whether it is hard enough. If you do it, every ally who saw it regains 1 Luck. If you fail, you lose 1 Luck."}]}},
+    "Tiefling": {r"^Abyssal": {"uses": DAY(), "activities": [{"name": "Shifting Face", "kind": "note", "cost": 1,
+        "text": "Your features twist into a different face for an hour, and anyone who saw you before doesn't recognise you."}]}},
     "Elf": {r"^Saevren": {"uses": DAY(), "activities": [{"name": "Camouflage", "kind": "note", "cost": 1,
         "text": "As part of your movement in natural terrain: undetectable to passive notice until you move or act."}]},
         r"^Iiria": {"uses": DAY(), "activities": [{"name": "Sea Legs", "kind": "note", "cost": 1,
@@ -244,7 +250,9 @@ def build():
                 opts = []
                 for a, b in items(pre.group(1)):
                     key = a.split("-")[-1].strip()
-                    detail = " ".join(t for _, t in traits if re.search(rf"\b{re.escape(key)}\b", t))
+                    # The caste's own line: in its text ("Castes: Fire: ...") or named for it ("Earth: Strength-themed, ...",
+                    # HB v0.10.118; before 0.10.200 only the Fire caste got its resistance and perk).
+                    detail = " ".join(t for n_, t in traits if n_ == key or re.search(rf"\b{re.escape(key)}\b", t))
                     opts.append({"name": a, "text": (b + (". " + detail if detail else "")).strip(), "bonuses": bonuses(b), "rules": choice_rules(detail)})
                 label = "Caste" if d["name"] == "Genasi" else "Lineage"
                 choice = {"label": label, "options": opts}

@@ -335,7 +335,7 @@ export function attacksAgainst(actor, { melee = false, since = null, thisRound =
 }
 
 /**
- * "The first attack against it has Disadvantage" (K15: a shield used defensively, Evasive Manoeuvre, Arcane Cascade,
+ * "The first attack against it has Disadvantage" (K15: a shield used defensively, Arcane Cascade,
  * Tempered Armour): the target's `adv.against.first` (and, for a melee attack, `adv.against.first.melee`) rules that
  * still apply to this attack. Each counts its own `against.first.count` (same source; 1 if none). A short effect on the
  * creature (one that expires: a shield until your next turn) counts the attacks made since it was put on, whatever the
@@ -758,7 +758,7 @@ export async function startContest(actor, kind, event = null, { target: given = 
   // Weapon traits: Entangling (Trip and Grapple) and Sunder (Disarm) give Advantage when the attempt is made with it.
   const extraAdv = [];
   const notes = [];
-  // Advantage a feature gives this one attempt (Drake's Fury on a hit; Cheap Shot from 9th), named.
+  // Advantage a feature gives this one attempt (Drake's Fury on a hit), named.
   if (String(adv ?? "").trim()) extraAdv.push({ values: [1], adv: [String(adv).trim()], dis: [] });
   if (cfg.trait) {
     const w = actor.items.find(i => i.type === "weapon" && (actor.type === "npc" || i.system.equipped) && hasTrait(i, cfg.trait));

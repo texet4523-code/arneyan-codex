@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-wizard-face.svg",
  "system": {
-  "description": "<p>Trained in the Aldorethi tradition of the Silver Tower, or in the schools of Myllnoris and Eccria.</p><ul><li><strong>Reshapes:</strong> your spells' damage dice.</li><li><strong>Elemental Precision:</strong> reroll 1s on the damage dice of your spells that deal fire, cold, lightning or acid damage (once per die).<ul><li>9th level: reroll 1s and 2s.</li></ul></li><li><strong>Tower Theory:</strong> <strong>Advantage</strong> on Intelligence checks to recall magical theory and the history of the great schools.</li></ul>",
+  "description": "<p>Trained in the Aldorethi tradition of the Silver Tower, or in the schools of Myllnoris and Eccria.</p><ul><li><strong>Reshapes:</strong> your spells' damage dice.</li><li><strong>Elemental Precision:</strong> reroll 1s on the damage dice of your spells that deal fire, cold, lightning or acid damage (once per die).<ul><li>9th level: reroll 1s and 2s.</li></ul></li><li><strong>Tower Theory:</strong> <strong>ten minutes</strong> studying a spell's effect or a magic item tells you its school, its level and the tradition that made it.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -48,21 +48,14 @@
    {
     "name": "Tower Theory",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on Intelligence checks to recall magical theory and the history of the great schools.</p>",
+    "description": "<p>Ten minutes studying a spell's effect or a magic item tells you its school, its level and the tradition that made it.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.check.int",
-      "value": "1",
-      "when": "to recall magical theory and the history of the great schools",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    }

@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-sword-spin.svg",
  "system": {
-  "description": "<p>For you, Spellstrike is a tool for opening a fight on your terms, not sustaining one. It is taught to the Ashes of the Phoenix, who learn magic alongside the knife, and to the assassins at the heart of the Guild's slayers.</p><ul><li><strong>Reshapes:</strong> Spellstrike.</li><li><strong>First Cut:</strong> if your target is unaware of you (surprised, or you are Hidden from it) when you Spellstrike, a Cantrip Spellstrike deals one more die, and a Levelled Spellstrike's spell has <strong>Disadvantage</strong> on its save.<ul><li>9th level: First Cut also works against a creature that can't see you.</li></ul></li><li><strong>Quiet Blade:</strong> <strong>Advantage</strong> on Stealth checks to keep a Spellstrike unseen and unheard by anyone but its target.</li></ul>",
+  "description": "<p>For you, Spellstrike is a tool for opening a fight on your terms, not sustaining one. It is taught to the Ashes of the Phoenix, who learn magic alongside the knife, and to the assassins at the heart of the Guild's slayers.</p><ul><li><strong>Reshapes:</strong> Spellstrike.</li><li><strong>First Cut:</strong> if your target is unaware of you (surprised, or you are Hidden from it) when you Spellstrike, a Cantrip Spellstrike deals one more die, and a Levelled Spellstrike's spell has <strong>Disadvantage</strong> on its save.<ul><li>9th level: First Cut also works against a creature that can't see you.</li></ul></li><li><strong>Quiet Blade:</strong> your Spellstrike makes no sound or light: only its target knows magic struck it.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -38,21 +38,14 @@
    {
     "name": "Quiet Blade",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on Stealth checks to keep a Spellstrike unseen and unheard by anyone but its target.</p>",
+    "description": "<p>Your Spellstrike makes no sound or light: only its target knows magic struck it.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Stealth to keep a Spellstrike unseen and unheard by anyone but its target",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    }

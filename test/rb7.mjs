@@ -87,7 +87,7 @@ assert.equal(E.levelText("Go. {1:, 4:Also rally.}", 4), "Go. Also rally.");
   assert.equal(C.attacksAgainst(target, { melee: true }), 1, "one of them melee");
   game.messages = { contents: [] }; game.combat = null; game.combats = { contents: [] };
   const ev = feat("Evasive Manoeuvre", "Rogue");
-  assert.ok(ev.system.rules.some(r => r.key === "adv.against.first.melee" && Number(r.value) < 0));
+  assert.ok(!ev.system.rules.some(r => r.key === "adv.against.first.melee") && !ev.system.toggle, "HB v0.10.168: a 10ft slip on a miss (out of turn), no Disadvantage");
   const cascade = feat("Arcane Cascade", "Spellblade");
   assert.ok(cascade.system.applies[0].rules.some(r => r.key === "adv.against.first"));
   const docs = fs.readFileSync(new URL("../arneyan/module/documents.mjs", import.meta.url), "utf8");

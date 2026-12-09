@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-domino-mask.svg",
  "system": {
-  "description": "<p>A travelling entertainer with no school or patron.</p><ul><li><strong>Reshapes:</strong> your Glamour (a guard while an illusion runs).</li><li><strong>Showmanship:</strong> <strong>Advantage</strong> on Charisma checks to hold an audience while one of your illusions is running. While one of your illusions is running within <strong>30ft</strong> of you, the first attack against you each round has <strong>Disadvantage</strong>.<ul><li>9th level: the first two attacks.</li></ul></li><li><strong>New Face, New Town:</strong> <strong>Advantage</strong> on checks to set up a false identity in a new town, and on checks to recall lore about travelling performers and carnivals.</li></ul>",
+  "description": "<p>A travelling entertainer with no school or patron.</p><ul><li><strong>Reshapes:</strong> your Glamour (a decoy while an illusion runs).</li><li><strong>Showmanship:</strong> <strong>Advantage</strong> on Charisma checks to hold an audience while one of your illusions is running. Once per encounter, out of turn, when an attack hits you while one of your illusions is running within <strong>30ft</strong> of you, you can swap places with the illusion. The hit lands on the illusion instead, which ends it (a Phantasm takes the hit as normal).<ul><li>9th level: twice per encounter.</li></ul></li><li><strong>New Face, New Town:</strong> in a new town, in a day, you set up a false identity, with papers and a backstory the locals accept.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,7 +16,7 @@
    {
     "name": "Reshapes",
     "level": 1,
-    "description": "<p>Your Glamour (a guard while an illusion runs).</p>",
+    "description": "<p>Your Glamour (a decoy while an illusion runs).</p>",
     "uses": {
      "value": 0,
      "max": 0,
@@ -27,24 +27,18 @@
    {
     "name": "Showmanship",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on Charisma checks to hold an audience while one of your illusions is running. While one of your illusions is running within <strong>30ft</strong> of you, the first attack against you each round has <strong>Disadvantage</strong>.</p><p>9th level: the first two attacks.</p>",
+    "description": "<p><strong>Advantage</strong> on Charisma checks to hold an audience while one of your illusions is running.</p><ul><li>Once per encounter, out of turn, when an attack hits you while one of your illusions is running within <strong>30ft</strong> of you, you can swap places with the illusion.</li><li>The hit lands on the illusion instead, which ends it (a Phantasm takes the hit as normal).</li></ul><p>9th level: twice per encounter.</p>",
     "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
+     "value": 1,
+     "max": 1,
+     "per": "encounter"
     },
     "save": "",
     "rules": [
      {
       "key": "adv.check.cha",
       "value": "1",
-      "when": "to hold an audience while maintaining an illusion",
-      "label": ""
-     },
-     {
-      "key": "adv.against.first",
-      "value": "-1",
-      "when": "while you maintain an illusion",
+      "when": "to hold an audience while one of your illusions is running",
       "label": ""
      }
     ],
@@ -54,21 +48,14 @@
    {
     "name": "New Face, New Town",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on checks to set up a false identity in a new town, and on checks to recall lore about travelling performers and carnivals.</p>",
+    "description": "<p>In a new town, in a day, you set up a false identity, with papers and a backstory the locals accept.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.check",
-      "value": "1",
-      "when": "setting up a false identity in a new town; lore about travelling performers and carnivals",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    }

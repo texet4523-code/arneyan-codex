@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-domino-mask.svg",
  "system": {
-  "description": "<p>The High Elven school of Myllnoris, where illusion is the purest art: creation through perception.</p><ul><li><strong>Reshapes:</strong> your Phantasm.</li><li><strong>Wrought Phantasm:</strong> your Phantasm can speak in any voice you have heard and carry objects of up to 5 lb.<ul><li>9th level: you can keep two Phantasms; both act on your turn.</li></ul></li><li><strong>Art of Illusion:</strong> <strong>Advantage</strong> on Performance checks that use illusion as the medium.</li></ul>",
+  "description": "<p>The High Elven school of Myllnoris, where illusion is the purest art: creation through perception.</p><ul><li><strong>Reshapes:</strong> your Phantasm.</li><li><strong>Wrought Phantasm:</strong> your Phantasm can speak in any voice you have heard and carry objects of up to 5 lb.<ul><li>9th level: you can keep two Phantasms; both act on your turn.</li></ul></li><li><strong>Art of Illusion:</strong> your illusion shows earn as a skilled trade in any settlement, and a town you have performed in starts one step friendlier to you.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -38,21 +38,14 @@
    {
     "name": "Art of Illusion",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on Performance checks that use illusion as the medium.</p>",
+    "description": "<p>Your illusion shows earn as a skilled trade in any settlement, and a town you have performed in starts one step friendlier to you.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Performance using illusion as the medium",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    }

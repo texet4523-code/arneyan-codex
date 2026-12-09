@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-sword-spin.svg",
  "system": {
-  "description": "<p>First taught in Aldori, where the spellblade tradition was born, and now to the wardens of the O.M.G.A. in Opal: Abjuration carried on the edge of a blade, so the people beside you keep standing.</p><ul><li><strong>Reshapes:</strong> your armour (Shield and Sigil).</li><li><strong>Shield and Sigil:</strong> you are trained with shields, and you can cast with a shield in one hand and your bonded weapon in the other (the weapon performs the somatic component). While you carry a shield, Arcane Cascade also covers every ally adjacent to you, as well as the one you choose.<ul><li>9th level: your shield also counts as your bonded weapon type: a <strong>1d6</strong> bludgeoning weapon that uses Strength and can be thrown (range 20/<strong>60ft</strong>). You can Spellstrike through a shield bash or a thrown shield, and a thrown shield flies back to your hand at the end of your turn.</li></ul></li><li><strong>Ward-Reader:</strong> <strong>Advantage</strong> on checks to notice, study and identify wards, glyphs and other protective magic.</li></ul>",
+  "description": "<p>First taught in Aldori, where the spellblade tradition was born, and now to the wardens of the O.M.G.A. in Opal: Abjuration carried on the edge of a blade, so the people beside you keep standing.</p><ul><li><strong>Reshapes:</strong> your armour (Shield and Sigil).</li><li><strong>Shield and Sigil:</strong> you are trained with shields, and you can cast with a shield in one hand and your bonded weapon in the other (the weapon performs the somatic component). While you carry a shield, Arcane Cascade also covers every ally adjacent to you, as well as the one you choose.<ul><li>9th level: your shield also counts as your bonded weapon type: a <strong>1d6</strong> bludgeoning weapon that uses Strength and can be thrown (range 20/<strong>60ft</strong>). You can Spellstrike through a shield bash or a thrown shield, and a thrown shield flies back to your hand at the end of your turn.</li></ul></li><li><strong>Ward-Reader:</strong> you notice any ward or glyph within <strong>10ft</strong> of you, and know what triggers it and what it does.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -38,21 +38,14 @@
    {
     "name": "Ward-Reader",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on checks to notice, study and identify wards, glyphs and other protective magic.</p>",
+    "description": "<p>You notice any ward or glyph within <strong>10ft</strong> of you, and know what triggers it and what it does.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.check",
-      "value": "1",
-      "when": "to notice, study and identify wards, glyphs and other protective magic",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    }

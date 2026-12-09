@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-death-skull.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> Undead you control deal +1 damage on a hit and have +2 Max HP per Necromancer level. Once per encounter, one creature has <strong>Disadvantage</strong> on its save against a Necromancy spell you cast.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> Undead you control deal +1 damage on a hit and have +2 Max HP per Necromancer level. Once per encounter, a creature that fails its save against a Necromancy spell you cast can't regain HP until the end of its next turn.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -25,7 +25,7 @@
   "rules": [
    {
     "key": "note.spell",
-    "value": "Necrotic Aura: undead you control deal +1 damage on a hit and have +2 Max HP per Necromancer level. Once per encounter, one creature has Disadvantage on its save against a Necromancy spell you cast.",
+    "value": "Necrotic Aura: undead you control deal +1 damage on a hit and have +2 Max HP per Necromancer level. Once per encounter, a creature that fails its save against a Necromancy spell you cast can't regain HP until the end of its next turn.",
     "when": "",
     "label": ""
    }

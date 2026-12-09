@@ -20,8 +20,9 @@ assert.ok(ward.system.description.includes("First taught in Aldori"));
 assert.ok(!ward.system.description.includes("Boldock"));
 assert.ok(drift.system.description.includes("Keepers' Road") && !drift.system.description.includes("Red Waste"));
 assert.ok(ward.system.features.filter(x => x.name !== "Reshapes")[0].description.includes("Arcane Cascade also covers every ally adjacent to you"));
-assert.equal(ward.system.features.filter(x => x.name !== "Reshapes")[1].rules[0].key, "adv.check");
-assert.equal(drift.system.features.filter(x => x.name !== "Reshapes")[1].rules[0].key, "adv.check");
+// HB v0.10.171 (R-S105): their flavour perks are the GM's at the table, no Advantage reminder.
+assert.deepEqual(ward.system.features.filter(x => x.name !== "Reshapes")[1].rules, []);
+assert.deepEqual(drift.system.features.filter(x => x.name !== "Reshapes")[1].rules, []);
 // L81: M&T item homes (the items M&T builds; the Catalogue's staples follow the Catalogue).
 const eq = read("equipment");
 const item = n => eq.find(d => d.name === n);

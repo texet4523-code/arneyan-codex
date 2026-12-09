@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-sparkling-sabre.svg",
  "system": {
-  "description": "<p>The seafaring school of Opal's docks and merchant fleets: fast, pragmatic, built for the chaos of a boarding action, and more concerned with winning than with style. Free crews such as Moon's Free Company learn it too.</p><ul><li><strong>Reshapes:</strong> Parry and Riposte.</li><li><strong>Deckhand's Escape:</strong> after you Parry or Riposte, you can move up to <strong>10ft</strong>, ignoring difficult terrain.<ul><li>9th level: the move Deckhand's Escape gives you, and Acrobatic Escape's, can climb or swing on rigging, ropes and chandeliers without a check.</li></ul></li><li><strong>Dockside Rapport:</strong> <strong>Advantage</strong> on Seamanship checks and on Charisma checks with sailors, dock workers and maritime merchants.</li></ul>",
+  "description": "<p>The seafaring school of Opal's docks and merchant fleets: fast, pragmatic, built for the chaos of a boarding action, and more concerned with winning than with style. Free crews such as Moon's Free Company learn it too.</p><ul><li><strong>Reshapes:</strong> Parry and Riposte.</li><li><strong>Deckhand's Escape:</strong> after you Parry or Riposte, you can move up to <strong>10ft</strong>, ignoring difficult terrain.<ul><li>9th level: the move Deckhand's Escape gives you, and Acrobatic Escape's, can climb or swing on rigging, ropes and chandeliers without a check.</li></ul></li><li><strong>Dockside Rapport:</strong> in any port you find a berth and a passage, and dock workers tell you what's coming in.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -38,27 +38,14 @@
    {
     "name": "Dockside Rapport",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on Seamanship checks and on Charisma checks with sailors, dock workers and maritime merchants.</p>",
+    "description": "<p>In any port you find a berth and a passage, and dock workers tell you what's coming in.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Seamanship",
-      "label": ""
-     },
-     {
-      "key": "adv.check.cha",
-      "value": "1",
-      "when": "with sailors, dock workers or maritime merchants",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    }

@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-cloak-dagger.svg",
  "system": {
-  "description": "<p>An operative on the outer ring of the Veiled Ones' intelligence network, which works for the Violet Conclave: trusted to collect, verify and pass on information, and told no more about the order above you than you need.</p><ul><li><strong>Reshapes:</strong> Listen.</li><li><strong>Silent Tail:</strong> <strong>Advantage</strong> on checks to observe, tail or surveil a target without being noticed, and you follow speech through a wall or floor, up to <strong>30ft</strong> away, as if you were in the room. A creature you observed for at least <strong>10 minutes</strong> before the fight has <strong>Disadvantage</strong> on its attacks against you in the first round.<ul><li>9th level: that creature also has <strong>Disadvantage</strong> on its checks in contests against you in the first round.</li></ul></li><li><strong>Discreet Channels:</strong> <strong>Advantage</strong> on checks to collect, verify or pass on intelligence discreetly, and to give a plausible reason for being somewhere you shouldn't be.</li><li><strong>Decipher Script (Intelligence):</strong> as the Bard's Decipher Script. Reading arcane script is a Hard check, and you can't cast it. It never works on divine scrolls.</li></ul>",
+  "description": "<p>An operative on the outer ring of the Veiled Ones' intelligence network, which works for the Violet Conclave: trusted to collect, verify and pass on information, and told no more about the order above you than you need.</p><ul><li><strong>Reshapes:</strong> Listen.</li><li><strong>Silent Tail:</strong> <strong>Advantage</strong> on checks to observe, tail or surveil a target without being noticed, and you follow speech through a wall or floor, up to <strong>30ft</strong> away, as if you were in the room. Against a creature you observed for at least <strong>10 minutes</strong> before the fight, you know its weakest save, and your first Exploit against it each encounter deals one extra Exploit die.<ul><li>9th level: in the first round, every Exploit against that creature deals the extra die.</li></ul></li><li><strong>Discreet Channels:</strong> you can pass a message to any contact in the same city within an hour, unseen, and you always have a plausible reason ready for being somewhere you shouldn't be.</li><li><strong>Decipher Script (Intelligence):</strong> as the Bard's Decipher Script. Reading arcane script is a Hard check, and you can't cast it. It never works on divine scrolls.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -27,7 +27,7 @@
    {
     "name": "Silent Tail",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on checks to observe, tail or surveil a target without being noticed, and you follow speech through a wall or floor, up to <strong>30ft</strong> away, as if you were in the room. A creature you observed for at least <strong>10 minutes</strong> before the fight has <strong>Disadvantage</strong> on its attacks against you in the first round.</p><p>9th level: that creature also has <strong>Disadvantage</strong> on its checks in contests against you in the first round.</p>",
+    "description": "<p><strong>Advantage</strong> on checks to observe, tail or surveil a target without being noticed, and you follow speech through a wall or floor, up to <strong>30ft</strong> away, as if you were in the room. Against a creature you observed for at least <strong>10 minutes</strong> before the fight, you know its weakest save, and your first Exploit against it each encounter deals one extra Exploit die.</p><p>9th level: in the first round, every Exploit against that creature deals the extra die.</p>",
     "uses": {
      "value": 0,
      "max": 0,
@@ -36,15 +36,9 @@
     "save": "",
     "rules": [
      {
-      "key": "adv.check",
-      "value": "1",
-      "when": "to observe, tail or surveil a target unnoticed",
-      "label": ""
-     },
-     {
-      "key": "adv.against",
-      "value": "-1",
-      "when": "first round, from a creature you observed for 10+ minutes before the fight",
+      "key": "note.attack",
+      "value": "Silent Tail: against a creature you observed for 10 minutes before the fight you know its weakest save, and your first Exploit against it each encounter deals one extra Exploit die{1:, 9:; in the first round every Exploit against it does}.",
+      "when": "",
       "label": ""
      }
     ],
@@ -54,21 +48,14 @@
    {
     "name": "Discreet Channels",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on checks to collect, verify or pass on intelligence discreetly, and to give a plausible reason for being somewhere you shouldn't be.</p>",
+    "description": "<p>You can pass a message to any contact in the same city within an hour, unseen, and you always have a plausible reason ready for being somewhere you shouldn't be.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.check",
-      "value": "1",
-      "when": "to collect, verify or pass on intelligence discreetly; establishing a plausible reason to be where you shouldn't",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    },

@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-barbarian.svg",
  "system": {
-  "description": "<p>The raiding bands of the Red Waste and the Jotunas marches: ambush, speed and endurance.</p><ul><li><strong>Reshapes:</strong> Run Them Down is your Rage Style in place of Reckless.</li><li><strong>Run Them Down:</strong> while raging, <strong>once per round</strong>, out of turn, when a foe you can see moves away from you, move up to half your speed after it; if you end beside it, attack it once.<ul><li>9th level: you move up to your full speed, and if that attack hits, the foe makes a <strong>Fortitude save</strong> against your Class Save DC or is knocked <strong>Prone</strong>.</li></ul></li><li><strong>Raider's Eye:</strong> <strong>Advantage</strong> on Survival checks in harsh terrain, and on checks to read tribal markings and the signs of a raid.</li></ul>",
+  "description": "<p>The raiding bands of the Red Waste and the Jotunas marches: ambush, speed and endurance.</p><ul><li><strong>Reshapes:</strong> Run Them Down is your Rage Style in place of Reckless.</li><li><strong>Run Them Down:</strong> while raging, <strong>once per round</strong>, out of turn, when a foe you can see moves away from you, move up to half your speed after it; if you end beside it, attack it once.<ul><li>9th level: you move up to your full speed, and if that attack hits, the foe makes a <strong>Fortitude save</strong> against your Class Save DC or is knocked <strong>Prone</strong>.</li></ul></li><li><strong>Raider's Eye:</strong> you never get lost in desert, tundra or mountains, and one look at a raid's signs tells you who made it, how many and how long ago.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -49,21 +49,14 @@
    {
     "name": "Raider's Eye",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on Survival checks in harsh terrain, and on checks to read tribal markings and the signs of a raid.</p>",
+    "description": "<p>You never get lost in desert, tundra or mountains, and one look at a raid's signs tells you who made it, how many and how long ago.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Survival in harsh terrain; reading tribal markings and the signs of a raid",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    }

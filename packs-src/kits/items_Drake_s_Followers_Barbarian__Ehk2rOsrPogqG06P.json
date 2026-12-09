@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-barbarian.svg",
  "system": {
-  "description": "<p>Drake of the Last Watch is a name everyone knows: his strength and his bond with the natural world are legend across Arneyan.</p><ul><li>You train to fight like him and to stand for what he stood for.</li><li>Less a school, more a devotion.</li><li>Most of his followers are the half-orc warriors his temples train at Treaty Hold, and the keepers of the Nalwood's groves.</li></ul><ul><li><strong>Reshapes:</strong> Drake's Fury is your Rage Style in place of Brutal.</li><li><strong>Drake's Fury:</strong> while raging, <strong>once per round</strong>, when you hit, you can also make a Trip or Grapple contest against that creature as part of the hit, with <strong>Advantage</strong>.<ul><li>9th level: a creature you Trip or Grapple while raging also takes your Rage damage bonus.</li></ul></li><li><strong>Drake's Instincts:</strong> Primeval Instincts covers every physical check, not only those that could cost you HP, Exhaustion or your life.</li><li><strong>Legend's Path:</strong> <strong>Advantage</strong> on checks to identify, track or commune with natural creatures and places, and Drake's name opens doors wherever you go.</li></ul>",
+  "description": "<p>Drake of the Last Watch is a name everyone knows: his strength and his bond with the natural world are legend across Arneyan.</p><ul><li>You train to fight like him and to stand for what he stood for.</li><li>Less a school, more a devotion.</li><li>Most of his followers are the half-orc warriors his temples train at Treaty Hold, and the keepers of the Nalwood's groves.</li></ul><ul><li><strong>Reshapes:</strong> Drake's Fury is your Rage Style in place of Brutal.</li><li><strong>Drake's Fury:</strong> while raging, <strong>once per round</strong>, when you hit, you can also make a Trip or Grapple contest against that creature as part of the hit, with <strong>Advantage</strong>.<ul><li>9th level: a creature you Trip or Grapple while raging also takes your Rage damage bonus.</li></ul></li><li><strong>Drake's Instincts:</strong> Primeval Instincts covers every physical check, not only those that could cost you HP, Exhaustion or your life.</li><li><strong>Legend's Path:</strong> natural creatures that aren't hostile start one step friendlier to you, and Drake's name opens doors wherever you go.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -74,21 +74,14 @@
    {
     "name": "Legend's Path",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on checks to identify, track or commune with natural creatures and places, and Drake's name opens doors wherever you go.</p>",
+    "description": "<p>Natural creatures that aren't hostile start one step friendlier to you, and Drake's name opens doors wherever you go.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.check",
-      "value": "1",
-      "when": "to identify, track or commune with natural creatures and environments",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    }

@@ -224,7 +224,8 @@ function floatHp(actor, changes, options) {
  * `applies` name) and the line. A Castellan's Ward (Shield of the Wall).
  */
 export const TURN_START = [
-  { item: "Shield of the Wall", apply: "Ward", text: "Ward: target an ally within 30ft that hasn't moved since the start of its last turn; the first attack against it before your next turn has Disadvantage." },
+  // HB v0.10.166: the Ward gives temporary HP equal to your Knight level (was the first attack at Disadvantage).
+  { item: "Shield of the Wall", act: "Ward", text: "Ward: target an ally within 30ft that hasn't moved since the start of its last turn; it gains temporary HP equal to your Knight level until the start of your next turn." },
   // The Rogue's movement tricks (QoL Batch E): a line only.
   { item: "Cunning Step", text: "Cunning Step: once this round, you can move away from a creature in melee reach without provoking." },
   { item: "Fleet Shadow", text: "Fleet Shadow: once this round, you can Hide as part of your movement if you end it unseen (behind full cover or in heavy obscurement); running or charging doesn't hinder Hide or Move Silently." },

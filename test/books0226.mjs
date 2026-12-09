@@ -15,8 +15,8 @@ const kf = (kit, n) => kits[kit].system.features.find(x => x.name === n);
 const heavy = Object.keys(kits).find(n => /^Heavy Hand/.test(n));
 assert.match(strip(kf(heavy, "Crushing Blow").description), /[Rr]eroll each 1 or 2 on a two-handed weapon's damage dice once, and use the new roll/);
 const sw = Object.keys(kits).find(n => /^Shield-Wall/.test(n));
-assert.match(strip(kf(sw, "Overlapping Shields").description), /one adjacent ally you choose at the start of your turn/);
-assert.deepEqual((kf(sw, "Overlapping Shields").rules ?? []).map(r => [r.key, Number(r.value)]), [["adv.against.ranged", -1]], "yours by itself; the ally by hand");
+// HB v0.10.164 (R-S98): Overlapping Shields became Brace.
+assert.ok(!kf(sw, "Overlapping Shields") && kf(sw, "Brace"));
 
 /* The Veiled Gatherer's Decipher Script names its attribute now. */
 const vg = Object.keys(kits).find(n => /^Veiled Gatherer/.test(n));

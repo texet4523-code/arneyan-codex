@@ -58,9 +58,11 @@ assert.equal(kf("Fey Warden (Druid)", "Fey Warding").auras[0].minLevel, 9);
 assert.match(src("progression.mjs"), /\.\.\.\(f\.auras\?\.length \? \{ auras: foundry\.utils\.deepClone\(f\.auras\) \} : \{\}\)/);
 
 /* Reminders that were by hand */
-for (const [k, n] of [["Trapsmith (Rogue)", "Tomb-Wise"], ["Hunter (Ranger)", "Lone Hunter"], ["Raider (Barbarian)", "Raider's Eye"], ["Wild Warden (Ranger)", "Old Growth"], ["Smuggler (Rogue)", "Deckhand's Footing"]])
+for (const [k, n] of [["Hunter (Ranger)", "Lone Hunter"], ["Wild Warden (Ranger)", "Old Growth"], ["Smuggler (Rogue)", "Deckhand's Footing"]])
   assert.ok(kf(k, n).rules.length > 0, n);
+// HB v0.10.171 (R-S105): perks the GM applies, no Advantage reminder.
+for (const [k, n] of [["Trapsmith (Rogue)", "Tomb-Wise"], ["Raider (Barbarian)", "Raider's Eye"]]) assert.deepEqual(kf(k, n).rules, [], n);
 assert.ok(feat("Hit and Run").system.rules.some(r => r.key === "note.attack"));
-assert.ok(feat("Stillness of Mind").system.rules.some(r => r.key === "adv.skill"));
+assert.ok(!feat("Stillness of Mind").system.rules.length && feat("Stillness of Mind").system.uses.per === "day", "once a day, no Advantage");
 
 console.log("books0222 ok");

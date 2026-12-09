@@ -84,7 +84,8 @@ const approved = JSON.parse(fs.readFileSync(new URL("../build/effects/approved.j
   const cav = f("Outrider (Fighter)");
   assert.ok(cav.rules.length === 1 && cav.rules[0].key === "note.attack" && /Ride-By/.test(cav.rules[0].value), "HB v0.10.98: Ride-By, as a Knight");
   const guard = f("Liberator (Fighter)");
-  assert.deepEqual(guard.applies.map(a => [a.target, String(a.rounds), a.rules.map(r => `${r.key} ${r.value}`).join()]), [["target", "1", "adv.against -1"]]);
+  // HB v0.10.165 (R-S99): the next attack goes to the Liberator instead (a marker, no Disadvantage).
+  assert.deepEqual(guard.applies.map(a => [a.target, String(a.rounds), a.rules.map(r => `${r.key} ${r.value}`).join()]), [["target", "1", ""]]);
   const tenor = f("Mechanist (Gunslinger)");
   // HB v0.10.74 (K157): no Two-Gun Shot line any more; no Disadvantage on a Called Shot, and 10 Shots from 9th.
   assert.ok(/Called Shot/.test(tenor.rules[0].value) && /10 Shots/.test(tenor.rules[0].value) && !/Two-Gun Shot|\+1 damage|Armour Piercing/.test(tenor.rules[0].value));

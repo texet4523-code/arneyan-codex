@@ -5,7 +5,7 @@
  "type": "ancestry",
  "img": "systems/arneyan/assets/icons/ancestry-person.svg",
  "system": {
-  "description": "<p>Size Medium • Speed <strong>30ft</strong> • No special vision (Water Genasi: Low-Light Vision) • Constitution + caste attribute (see below)</p><ul><li><strong>Fire:</strong> +2 Con / +1 Cha, −1 Wis</li><li><strong>Earth:</strong> +2 Con / +1 Str, −1 Cha</li><li><strong>Water:</strong> +2 Con / +1 Wis, −1 Dex</li><li><strong>Air:</strong> +2 Con / +1 Dex, −1 Str</li></ul><p><strong><em>Traits</em></strong></p><ul><li><strong>Resistance 5</strong> to a damage type by caste.</li><li><strong>Doesn't</strong> need to breathe; can hold breath indefinitely.</li><li><strong>One</strong> Sorcerer cantrip themed to caste at creation.</li><li><strong>Castes:</strong> Fire: Charisma-themed, resist fire, <strong>Advantage</strong> on illusion/storytelling checks.</li><li><strong>Earth:</strong> Strength-themed, resist poison, <strong>Advantage</strong> on stonework/mountainous-terrain checks.</li><li><strong>Water:</strong> Wisdom-themed, resist cold, <strong>Advantage</strong> on swimming/sailing/open-water checks.</li><li><strong>Air:</strong> Dexterity-themed, resist lightning, <strong>Advantage</strong> on balance/falling/sudden-movement checks.</li></ul>",
+  "description": "<p>Size Medium • Speed <strong>30ft</strong> • No special vision (Water Genasi: Low-Light Vision) • Constitution + caste attribute (see below)</p><ul><li><strong>Fire:</strong> +2 Con / +1 Cha, −1 Wis</li><li><strong>Earth:</strong> +2 Con / +1 Str, −1 Cha</li><li><strong>Water:</strong> +2 Con / +1 Wis, −1 Dex</li><li><strong>Air:</strong> +2 Con / +1 Dex, −1 Str</li></ul><p><strong><em>Traits</em></strong></p><ul><li><strong>Resistance 5</strong> to a damage type by caste.</li><li><strong>Doesn't</strong> need to breathe; can hold breath indefinitely.</li><li><strong>One</strong> Sorcerer cantrip themed to caste at creation.</li><li><strong>Castes:</strong> Fire: Charisma-themed, resist fire, and at will you can light or snuff any nonmagical flame within <strong>10ft</strong>.</li><li><strong>Earth:</strong> Strength-themed, resist poison, and you never get lost underground or in mountains, and know whether stonework is sound by touch.</li><li><strong>Water:</strong> Wisdom-themed, resist cold, and you swim at your walking speed and can hold your breath for <strong>10 minutes</strong>.</li><li><strong>Air:</strong> Dexterity-themed, resist lightning, and you take no damage from a fall of <strong>30ft</strong> or less, and wind never knocks you <strong>Prone</strong>.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -45,7 +45,7 @@
    "options": [
     {
      "name": "Fire",
-     "text": "+2 Con / +1 Cha, −1 Wis. Fire: Charisma-themed, resist fire, Advantage on illusion/storytelling checks.",
+     "text": "+2 Con / +1 Cha, −1 Wis. Fire: Charisma-themed, resist fire, and at will you can light or snuff any nonmagical flame within 10ft.",
      "bonuses": {
       "con": 2,
       "cha": 1,
@@ -62,23 +62,36 @@
     },
     {
      "name": "Earth",
-     "text": "+2 Con / +1 Str, −1 Cha",
+     "text": "+2 Con / +1 Str, −1 Cha. Strength-themed, resist poison, and you never get lost underground or in mountains, and know whether stonework is sound by touch.",
      "bonuses": {
       "con": 2,
       "str": 1,
       "cha": -1
      },
-     "rules": []
+     "rules": [
+      {
+       "key": "resist",
+       "value": "poison 5",
+       "when": "",
+       "label": ""
+      }
+     ]
     },
     {
      "name": "Water",
-     "text": "+2 Con / +1 Wis, −1 Dex",
+     "text": "+2 Con / +1 Wis, −1 Dex. Wisdom-themed, resist cold, and you swim at your walking speed and can hold your breath for 10 minutes.",
      "bonuses": {
       "con": 2,
       "wis": 1,
       "dex": -1
      },
      "rules": [
+      {
+       "key": "resist",
+       "value": "cold 5",
+       "when": "",
+       "label": ""
+      },
       {
        "key": "sense",
        "value": "Low-Light",
@@ -89,13 +102,20 @@
     },
     {
      "name": "Air",
-     "text": "+2 Con / +1 Dex, −1 Str",
+     "text": "+2 Con / +1 Dex, −1 Str. Dexterity-themed, resist lightning, and you take no damage from a fall of 30ft or less, and wind never knocks you Prone.",
      "bonuses": {
       "con": 2,
       "dex": 1,
       "str": -1
      },
-     "rules": []
+     "rules": [
+      {
+       "key": "resist",
+       "value": "lightning 5",
+       "when": "",
+       "label": ""
+      }
+     ]
     }
    ]
   },

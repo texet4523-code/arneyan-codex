@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-fist.svg",
  "system": {
-  "description": "<p>The ascetics of the Hollow Mountain and other remote places, who practise alone, with no students and no lineage.</p><ul><li><strong>Reshapes:</strong> Iron Mind (you gain it at 1st level).</li><li><strong>Mountain Communion:</strong> if you haven't moved yet this turn when you make a Stun Attack, the target has <strong>Disadvantage</strong> on its save. Fast Healing doubles when you meditate outdoors in natural surroundings for <strong>12 hours</strong>.<ul><li>9th level: if you end your turn in the space where you started it, the first attack against you before your next turn has <strong>Disadvantage</strong>.</li></ul></li><li><strong>Unshaken Mind:</strong> from 8th level, when you succeed on a <strong>Will save</strong>, the creature that forced it has <strong>Disadvantage</strong> on its save against your next Stun Attack before the end of your next turn.</li></ul>",
+  "description": "<p>The ascetics of the Hollow Mountain and other remote places, who practise alone, with no students and no lineage.</p><ul><li><strong>Reshapes:</strong> Iron Mind (you gain it at 1st level).</li><li><strong>Mountain Communion:</strong> if you haven't moved yet this turn when you make a Stun Attack, it costs no ki. Fast Healing doubles when you meditate outdoors in natural surroundings for <strong>12 hours</strong>.<ul><li>9th level: if you end your turn in the space where you started it, you can't be pushed or knocked <strong>Prone</strong>, and you can use Parrying Stance one more time, until the start of your next turn.</li></ul></li><li><strong>Unshaken Mind:</strong> from 8th level, <strong>once per round</strong>, when you succeed on a <strong>Will save</strong>, you regain 1 ki.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -27,7 +27,7 @@
    {
     "name": "Mountain Communion",
     "level": 1,
-    "description": "<p>If you haven't moved yet this turn when you make a Stun Attack, the target has <strong>Disadvantage</strong> on its save. Fast Healing doubles when you meditate outdoors in natural surroundings for <strong>12 hours</strong>.</p><p>9th level: if you end your turn in the space where you started it, the first attack against you before your next turn has <strong>Disadvantage</strong>.</p>",
+    "description": "<p>If you haven't moved yet this turn when you make a Stun Attack, it costs no ki. Fast Healing doubles when you meditate outdoors in natural surroundings for <strong>12 hours</strong>.</p><p>9th level: if you end your turn in the space where you started it, you can't be pushed or knocked <strong>Prone</strong>, and you can use Parrying Stance one more time, until the start of your next turn.</p>",
     "uses": {
      "value": 0,
      "max": 0,
@@ -42,8 +42,8 @@
       "statuses": [],
       "rules": [
        {
-        "key": "adv.against.first",
-        "value": "-1",
+        "key": "note.save",
+        "value": "Mountain Communion: you can't be pushed or knocked Prone, and you can use Parrying Stance one more time, until the start of your next turn.",
         "when": "",
         "label": ""
        }
@@ -54,7 +54,7 @@
    {
     "name": "Unshaken Mind",
     "level": 1,
-    "description": "<p>From 8th level, when you succeed on a <strong>Will save</strong>, the creature that forced it has <strong>Disadvantage</strong> on its save against your next Stun Attack before the end of your next turn.</p>",
+    "description": "<p>From 8th level, <strong>once per round</strong>, when you succeed on a <strong>Will save</strong>, you regain 1 ki.</p>",
     "uses": {
      "value": 0,
      "max": 0,
@@ -64,7 +64,7 @@
     "rules": [
      {
       "key": "note.save",
-      "value": "{1:, 8:Unshaken Mind: when you succeed on a Will save, the creature that forced it has Disadvantage on its save against your next Stun Attack before the end of your next turn.}",
+      "value": "{1:, 8:Unshaken Mind: once per round, when you succeed on a Will save, you regain 1 ki.}",
       "when": "",
       "label": ""
      }

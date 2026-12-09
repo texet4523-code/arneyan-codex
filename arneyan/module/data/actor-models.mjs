@@ -103,14 +103,21 @@ export function meleeMagicOf(actor) {
 }
 
 /** What a uses formula can read: attribute modifiers (@dex.mod), @level, @half and @casting.mod. */
-function usesBase(s, classes) {
+/** The shield carried (Brace, HB v0.10.164): its AC bonus, and Brace's points (that + 1; none without a shield). */
+export function shieldData(actor) {
+  const ac = (actor?.items ?? []).filter(i => i.type === "armour" && i.system?.equipped && i.system?.category === "shield")
+    .reduce((m, i) => Math.max(m, Number(i.system.ac) || 0), 0);
+  return { ac, brace: ac > 0 ? ac + 1 : 0 };
+}
+
+function usesBase(s, classes, actor = null) {
   const ab = Object.fromEntries(Object.entries(s.abilities ?? {}).map(([k, v]) => [k, { value: v.total ?? v.value, mod: v.mod ?? ARNEYAN.abilityMod(v.total ?? v.value) }]));
   // "Your casting-stat modifier": the best among the casting classes.
   const casting = classes.filter(c => ab[castingAbilityOf(c)]).map(c => ab[castingAbilityOf(c)].mod);
   const level = s.level ?? Math.max(1, classes.reduce((t, c) => t + (c.system.levels || 0), 0));
   // Each casting class's own modifier too (@casting.illusionist: the Glamourwright's Charisma, the others' Intelligence).
   const byClass = Object.fromEntries(classes.filter(c => ab[castingAbilityOf(c)]).map(c => [String(c.name).toLowerCase().replace(/[^a-z]+/g, ""), ab[castingAbilityOf(c)].mod]));
-  return { ...ab, abilities: ab, level, half: ARNEYAN.halfLevel(level), casting: { mod: casting.length ? Math.max(...casting) : 0, ...byClass } };
+  return { ...ab, abilities: ab, level, half: ARNEYAN.halfLevel(level), casting: { mod: casting.length ? Math.max(...casting) : 0, ...byClass }, shield: shieldData(actor) };
 }
 
 /** The rule key for extra uses of a feature: "uses.extra.wild-shape" for Wild Shape. */
@@ -127,7 +134,7 @@ export function formulaUsesFor(actor, item) {
     const f = item?.system?.uses?.formula;
     if (!f || actor?.type !== "character") return null;
     const classes = (actor.items ?? []).filter(i => i.type === "class");
-    const base = usesBase(actor.system, classes);
+    const base = usesBase(actor.system, classes, actor);
     const max = usesMax(f, { ...base, cl: classLevelFor(item, classes, actor, base.level) }, item.system.uses.max ?? 0);
     return max > 0 ? max + usesExtra(actor.system?.mods, item.name) : max;
   } catch {
@@ -138,7 +145,7 @@ export function formulaUsesFor(actor, item) {
 /** Set uses.max on every item with a uses formula, from the character's numbers. Never throws. */
 function prepareFormulaUses(actor, s, classes) {
   try {
-    const base = usesBase(s, classes);
+    const base = usesBase(s, classes, actor);
     for (const i of actor.items ?? []) {
       const u = i.system?.uses;
       const extra = usesExtra(s.mods, i.name);

@@ -16,7 +16,7 @@ assert.equal(features.find(f => f.name === "Renown: Bloodline Seat")._id, "oJxxs
 assert.ok(!features.some(f => /^Sorcerer's Spark/.test(f.name)));
 const guard = packDocs("kits").find(k => k.name === "Liberator (Fighter)").system.features.find(f => f.name === "Guardian's Reach");
 assert.ok(/^<p>Once per round/.test(guard.description), guard.description);
-assert.equal(guard.applies[0].rules[0].key, "adv.against");
+assert.deepEqual(guard.applies[0].rules, [], "HB v0.10.165: a marker (the attack is made against the Liberator)");
 const imp = packDocs("monsters", "actors_").find(m => m.name === "Imp");
 const sting = imp.items.find(i => i.name === "Poison Sting").system;
 assert.ok(sting.description.includes("@Condition[poisoned|1]") && !/4 rounds/.test(sting.description), "the link puts Poisoned on as a venom");

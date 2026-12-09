@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-oak-leaf.svg",
  "system": {
-  "description": "<p>The circle of Rillifane's Grove under the Hierophant Myrah Arianel, which keeps the Forest of Myllnoris and has deep ties to its High Elven Council.</p><ul><li><strong>Reshapes:</strong> your saves (Fey Warding, beside Resist Elements from 2nd level).</li><li><strong>Fey Warding:</strong> <strong>Advantage</strong> on saves against charm, enchantment and fey magic.<ul><li>9th level: allies within <strong>10ft</strong> of you share it.</li></ul></li><li><strong>Warden's Kin:</strong> <strong>Advantage</strong> on checks to speak with or identify creatures of the deep forest, and Myllnoris's woodland wardens know you as an ally on sight.</li></ul>",
+  "description": "<p>The circle of Rillifane's Grove under the Hierophant Myrah Arianel, which keeps the Forest of Myllnoris and has deep ties to its High Elven Council.</p><ul><li><strong>Reshapes:</strong> your saves (Fey Warding, beside Resist Elements from 2nd level).</li><li><strong>Fey Warding:</strong> <strong>Advantage</strong> on saves against charm, enchantment and fey magic.<ul><li>9th level: allies within <strong>10ft</strong> of you share it.</li></ul></li><li><strong>Warden's Kin:</strong> creatures of the deep forest that aren't hostile start one step friendlier to you, and Myllnoris's woodland wardens know you as an ally on sight.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -66,21 +66,14 @@
    {
     "name": "Warden's Kin",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on checks to speak with or identify creatures of the deep forest, and Myllnoris's woodland wardens know you as an ally on sight.</p>",
+    "description": "<p>Creatures of the deep forest that aren't hostile start one step friendlier to you, and Myllnoris's woodland wardens know you as an ally on sight.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.check",
-      "value": "1",
-      "when": "to speak with or identify creatures of the deep forest",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    }

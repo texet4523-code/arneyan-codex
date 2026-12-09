@@ -1,6 +1,18 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.199 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.200 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.200
+
+Handbook 0.10.164 to 0.10.172 (the kit sweep, the Advantage sweep, and the skill and social pass).
+
+- **Shield-Wall's Brace:** Brace points on the sheet (your shield's AC bonus + 1, back when an encounter begins). When you or an ally beside you takes damage, your out-of-turn card offers Brace (for a hit only): 1d6 + half your Fighter level comes off it. Once a round (twice from 9th) is yours to keep to.
+- **Plain Advantage and Disadvantage swapped for sharper tricks**, and the system follows:
+  - **Out of turn:** the out-of-turn card now offers Evasive Manoeuvre (a 10ft slip when a melee attack misses), Showmanship (swap places with your illusion when hit), Armoured Fury (an Attack of Opportunity when an enemy in your reach attacks someone else) and the Liberator's Guardian's Reach (the next attack comes to you).
+  - **Card reminders:** Cheap Shot Dazes from 9th. Guild Contract's Exploit die goes on an ally's hit. Every Move a Statement can land Taunt and Rattle together. Hidden Talent, Coordinated Casting, Interrogator's Edge, Necrotic Aura and Silent Tail show on your cards.
+  - **Changed buttons:** the Castellan's Ward gives temporary HP. A Hermit's Stun Attack costs no ki before you move. Sanctioned Strike and Signature Style say what they do on Death Attack's card. Soul Snare's soul gives you a secret. Pack Tactics' first hit deals an extra die. Legion's Command holds its focus target in place. Horsemanship knocks a creature Prone (Fortitude save) when you and your mount both hit it. Serpent's Guard Shakes on a successful Parry; Unshaken Mind gives back 1 ki; Broader Study adds 1d6 force to your next hit; a Hermit at 9th who stays put can't be pushed or knocked Prone. Druid Autumn, the Witch's Hex at 15th and Patron's Curse follow the new book text. Deadweight adds a damage die.
+- **Skill and social perks:** about fifty kit and class lines that gave Advantage on checks now give a perk the GM applies, so their Advantage reminders are gone. Stillness of Mind, a Strongroar Goliath's Boast and an Abyssal Tiefling's Shifting Face each count once a day.
+- **Fixed:** an Earth, Water or Air Genasi now gets its caste's resistance and perk (only Fire did before).
 
 ## What's new in 0.10.199
 

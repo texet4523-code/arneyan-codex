@@ -63,7 +63,9 @@ assert.ok(feat("Survival Instincts (Wisdom)", "Ranger").system.rules.some(r => /
 const kitF = (k, n) => kits.find(x => x.name === k).system.features.find(f => f.name === n);
 assert.ok(!kitF("Hermit (Monk)", "Unshaken Mind").rules.some(r => r.key === "adv.save"), "no early Iron Mind");
 assert.match(kitF("Sharpshooter (Fighter)", "Dead Reckoning").rules[0].value, /ignore half cover \(not three-quarters cover\)/);
-assert.ok(kitF("Shield-Wall (Fighter)", "Overlapping Shields").rules.some(r => r.key === "adv.against.ranged"));
+// HB v0.10.164 (R-S98): Brace points in place of Overlapping Shields.
+assert.ok(!kitF("Shield-Wall (Fighter)", "Overlapping Shields"));
+assert.equal(kitF("Shield-Wall (Fighter)", "Brace").uses.formula, "@shield.brace");
 assert.match(act(feat("Channel Divinity (Charisma)", "Paladin"), "Smite").text, /Smites and spends a use, unless you choose not to/);
 const mm = feat("Metamagic", "Sorcerer").system.activities.find(a => a.name === "Free Metamagic");
 assert.equal(mm.per, "encounter"); assert.equal(mm.cost, 0);

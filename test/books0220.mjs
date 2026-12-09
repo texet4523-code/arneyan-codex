@@ -87,9 +87,10 @@ const auras = pack("class-features").find(f => f.name === "Expert in Arms").syst
 assert.deepEqual([auras[0].radius, auras[0].who, auras[0].rules.map(r => r.key)], [30, "allies", ["adv.contest", "adv.resist.grapple", "adv.resist.trip", "adv.resist.disarm"]]);
 assert.match(src("combat.mjs"), /\["adv\.resist", `adv\.resist\.\$\{kind\}`\]/, "resisting reads adv.resist");
 const wall = kf("Path: Castellan (Knight)", "Shield of the Wall");
-assert.equal(wall.applies[0].name, "Ward");
+// HB v0.10.166 (R-S100): the Ward gives temporary HP equal to the Knight level, from a button on the turn card.
+assert.ok(wall.activities.some(a => a.name === "Ward" && a.kind === "temp" && a.formula === "@cl"));
 const Q = await import("../arneyan/module/qol.mjs");
-assert.ok(Q.TURN_START.some(t => t.item === "Shield of the Wall" && t.apply === "Ward"));
+assert.ok(Q.TURN_START.some(t => t.item === "Shield of the Wall" && t.act === "Ward"));
 assert.ok(kf("Path: Champion (Knight)", "Tourney Blade").rules.some(r => r.key === "attack"));
 assert.match(src("documents.mjs"), /in its place/, "a Path's stronger Command effect beside the Command's own");
 
@@ -98,7 +99,7 @@ const M = await import("../arneyan/module/mounted.mjs");
 const feats = names => names.map(name => ({ type: "ability", name, system: { description: `<p>${name} text.</p>` } }));
 const knight = { items: feats(["Horsemanship (Dexterity)", "Saddle-Born", "Mounted Champion"]) };
 const rr = M.riderRules(knight);
-assert.ok(rr.some(r => r.key === "adv.attack.first.melee" && !r.when), "Horsemanship: Advantage on the first melee attack each round from the saddle");
+assert.ok(!rr.some(r => r.key === "adv.attack.first.melee") && rr.some(r => r.key === "note.attack" && /both hit the same creature/.test(r.value)), "HB v0.10.166: both hit, Prone; no Advantage from the saddle");
 assert.ok(rr.some(r => r.value.startsWith("Saddle-Born:")));
 const mr = M.mountRules(knight, { ac: 3, saves: { fort: 2, ref: 0, will: 4 } });
 assert.ok(mr.some(r => r.key === "ac" && r.value === "3") && mr.some(r => r.key === "save.will" && r.value === "4") && !mr.some(r => r.key === "save.ref"), "Mounted Champion: the rider's AC and saves when better");
@@ -115,7 +116,8 @@ assert.match(src("arneyan.mjs"), /registerArtificer\(\)/);
 // Review fixes: Deadweight stays a reminder on its own weapon; a Layered Infusion's two properties come off together and
 // "magical" only with the last; the Path variant's name keeps its own brackets.
 const dw = A.infusionChanges(sword, "Deadweight", A.INFUSIONS.Deadweight, "infusion", "e9");
-assert.equal(dw["system.rules"][0].weapon, "item:w1:remind");
+// HB v0.10.170: a damage-die note on that weapon's cards (no Advantage).
+assert.deepEqual([dw["system.rules"][0].key, dw["system.rules"][0].weapon], ["note.damage", "item:w1"]);
 const one = A.infusionChanges(sword, "Flametongue", A.INFUSIONS.Flametongue, "infusion", "L");
 const mid = { ...sword, system: { ...sword.system, bonusDamage: one["system.bonusDamage"], traits: one["system.traits"] }, flags: { arneyan: { infusions: one["flags.arneyan.infusions"] } } };
 const two = A.infusionChanges(mid, "Bloodhound's Edge", A.INFUSIONS["Bloodhound's Edge"], "infusion", "L");

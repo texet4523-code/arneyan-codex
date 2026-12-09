@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-cloak-dagger.svg",
  "system": {
-  "description": "<p>Survival-honed stealth from the Red Waste and the deep Nalwood: stillness, patience, and the strike from nowhere.</p><ul><li><strong>Reshapes:</strong> Hide.</li><li><strong>Stillness:</strong> on a turn you haven't moved, creatures have <strong>Disadvantage</strong> on Search checks to find you, and your Exploit range is <strong>60ft</strong> against a creature that has not seen you.<ul><li>9th level: after an Exploit from <strong>30ft</strong> or more away, you can Hide as part of the same action if you are behind cover or lightly obscured, and a miss doesn't reveal you.</li></ul></li><li><strong>Ghost of the Trail:</strong> <strong>Advantage</strong> on checks to cover your tracks, find or make a hidden camp and evade pursuit, in any terrain.</li></ul>",
+  "description": "<p>Survival-honed stealth from the Red Waste and the deep Nalwood: stillness, patience, and the strike from nowhere.</p><ul><li><strong>Reshapes:</strong> Hide.</li><li><strong>Stillness:</strong> on a turn you haven't moved, creatures have <strong>Disadvantage</strong> on Search checks to find you, and your Exploit range is <strong>60ft</strong> against a creature that has not seen you.<ul><li>9th level: after an Exploit from <strong>30ft</strong> or more away, you can Hide as part of the same action if you are behind cover or lightly obscured, and a miss doesn't reveal you.</li></ul></li><li><strong>Ghost of the Trail:</strong> tracks you cover can't be followed by mundane means, and a hidden camp you make is never stumbled on by chance.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -48,21 +48,14 @@
    {
     "name": "Ghost of the Trail",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on checks to cover your tracks, find or make a hidden camp and evade pursuit, in any terrain.</p>",
+    "description": "<p>Tracks you cover can't be followed by mundane means, and a hidden camp you make is never stumbled on by chance.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.check",
-      "value": "1",
-      "when": "to cover your tracks, find or make a hidden camp and evade pursuit",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    }

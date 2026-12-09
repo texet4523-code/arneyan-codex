@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-sword-spin.svg",
  "system": {
-  "description": "<p>You lean into the caster's half of the hybrid: less committed to the blade, more willing to cast outright when the moment calls for it.</p><ul><li><strong>Reshapes:</strong> your spell list (Broader Study).</li><li><strong>Broader Study:</strong> each time you gain access to a new spell level, add one Wizard-list spell of that level to your Spellblade list (not Polymorph; Haste on yourself only). You still use the Spellblade's slots and DC. After you cast a spell of 1st level or higher as your action, your next weapon attack before the end of your next turn has <strong>Advantage</strong>. Until 3rd level, a cantrip counts as such a spell.<ul><li>9th level: Arcane Cascade also triggers when you cast a spell of 1st level or higher, not only after a Spellstrike.</li></ul></li><li><strong>Scholar's Standing:</strong> <strong>Advantage</strong> on checks with wizards and mages' guilds, and on recalling arcane lore.</li></ul>",
+  "description": "<p>You lean into the caster's half of the hybrid: less committed to the blade, more willing to cast outright when the moment calls for it.</p><ul><li><strong>Reshapes:</strong> your spell list (Broader Study).</li><li><strong>Broader Study:</strong> each time you gain access to a new spell level, add one Wizard-list spell of that level to your Spellblade list (not Polymorph; Haste on yourself only). You still use the Spellblade's slots and DC. After you cast a spell of 1st level or higher as your action, your next weapon hit before the end of your next turn deals an extra <strong>1d6</strong> force damage. Until 3rd level, a cantrip counts as such a spell.<ul><li>9th level: Arcane Cascade also triggers when you cast a spell of 1st level or higher, not only after a Spellstrike.</li></ul></li><li><strong>Scholar's Standing:</strong> wizards' guilds let you use their libraries, and you copy spells into your spellbook at half cost.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -27,7 +27,7 @@
    {
     "name": "Broader Study",
     "level": 1,
-    "description": "<p>Each time you gain access to a new spell level, add one Wizard-list spell of that level to your Spellblade list (not Polymorph; Haste on yourself only).</p><ul><li>You still use the Spellblade's slots and DC.</li><li>After you cast a spell of 1st level or higher as your action, your next weapon attack before the end of your next turn has <strong>Advantage</strong>.</li><li>Until 3rd level, a cantrip counts as such a spell.</li></ul><p>9th level: Arcane Cascade also triggers when you cast a spell of 1st level or higher, not only after a Spellstrike.</p>",
+    "description": "<p>Each time you gain access to a new spell level, add one Wizard-list spell of that level to your Spellblade list (not Polymorph; Haste on yourself only).</p><ul><li>You still use the Spellblade's slots and DC.</li><li>After you cast a spell of 1st level or higher as your action, your next weapon hit before the end of your next turn deals an extra <strong>1d6</strong> force damage.</li><li>Until 3rd level, a cantrip counts as such a spell.</li></ul><p>9th level: Arcane Cascade also triggers when you cast a spell of 1st level or higher, not only after a Spellstrike.</p>",
     "uses": {
      "value": 0,
      "max": 0,
@@ -42,8 +42,8 @@
       "statuses": [],
       "rules": [
        {
-        "key": "adv.attack",
-        "value": "1",
+        "key": "note.damage",
+        "value": "Broader Study: your next weapon hit before the end of your next turn deals an extra 1d6 force damage.",
         "when": "",
         "label": ""
        }
@@ -54,21 +54,14 @@
    {
     "name": "Scholar's Standing",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on checks with wizards and mages' guilds, and on recalling arcane lore.</p>",
+    "description": "<p>Wizards' guilds let you use their libraries, and you copy spells into your spellbook at half cost.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.check",
-      "value": "1",
-      "when": "with wizards and mages' guilds, and recalling arcane lore",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    }

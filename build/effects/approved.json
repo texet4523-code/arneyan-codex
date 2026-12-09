@@ -1443,14 +1443,8 @@
  "class-features/N25afn6yXRGW2l6x": {
   "name": "Dossier",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "to track or tail a creature you made a successful Case Target check against (for a day)"
-   }
-  ],
-  "summary": "Passive: Advantage reminder on tracking or tailing a Cased creature. Its button puts a Dossier on the creature (until removed): it counts as studied for a Death Attack, and from 20th (Marked for Death) it makes its Death Attack save with Disadvantage (a reminder on its save).",
+  "rules": [],
+  "summary": "Its button puts a Dossier on the creature (until removed): it counts as studied for a Death Attack, and from 20th (Marked for Death) it makes its Death Attack save with Disadvantage (a reminder on its save). HB 0.10.171: knowing where it went is the GM's.",
   "manual": "It is your Studied target from the start of your next fight with it.",
   "confidence": "high",
   "from": "Assassin",
@@ -2295,10 +2289,10 @@
   "rules": [
    {
     "key": "note.spell",
-    "value": "Necrotic Aura: undead you control deal +1 damage on a hit and have +2 Max HP per Necromancer level. Once per encounter, one creature has Disadvantage on its save against a Necromancy spell you cast."
+    "value": "Necrotic Aura: undead you control deal +1 damage on a hit and have +2 Max HP per Necromancer level. Once per encounter, a creature that fails its save against a Necromancy spell you cast can't regain HP until the end of its next turn."
    }
   ],
-  "summary": "A reminder on spell cards. HB v0.10.79/v0.10.80 (B-F73, B-F74).",
+  "summary": "A reminder on spell cards. HB 0.10.169 (R-S103): a failed save stops its healing for a round, in place of Disadvantage.",
   "manual": "Controlled undead within 30ft: +1 damage per hit and +2 HP per Necromancer level.",
   "confidence": "medium"
  },
@@ -2409,7 +2403,7 @@
    }
   ],
   "summary": "Favoured enemy reminders: the extra weapon die on one hit each round (ignoring resistance), Advantage on tracking it. Updated for books v0.10.58.",
-  "manual": "It has Disadvantage on Hide checks against you, and its first attack against you each round has Disadvantage. One more favoured enemy at 9th, 13th, 17th and 21st.",
+  "manual": "It has Disadvantage on Hide checks against you, and you know its weakest save and any vulnerability it has on sight (HB 0.10.167). More favoured enemies at 6th, 9th and 15th.",
   "confidence": "high"
  },
  "class-features/5py4wbBwsuYInq2k": {
@@ -2505,33 +2499,18 @@
   "name": "Detect Secret/Concealed Doors",
   "from": "Rogue",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "to find secret or concealed doors"
-   }
-  ],
-  "summary": "Secret door Advantage reminder.",
-  "manual": "Free check when passing nearby.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
+  "manual": "",
   "confidence": "high"
  },
  "class-features/bThOBmOv1Dz4qCYE": {
   "name": "Evasive Manoeuvre",
   "from": "Rogue",
-  "container": "toggle",
-  "rules": [
-   {
-    "key": "adv.against.first.melee",
-    "value": -1
-   },
-   {
-    "key": "against.first.count",
-    "value": "1:1, 15:2"
-   }
-  ],
-  "summary": "Toggle: the first melee attack against you each round has Disadvantage (the first two from 20th).",
-  "manual": "Switch off while surprised (HB v0.10.71: ranged attacks no longer turn it off).",
+  "container": "passive",
+  "rules": [],
+  "summary": "HB 0.10.168 (R-S102): once per round, out of turn, when a melee attack misses you, move up to 10ft without provoking (twice from 15th); the out-of-turn card offers it on a miss.",
+  "manual": "Not while surprised.",
   "confidence": "high"
  },
  "class-features/bqEF33vO4Q00syjA": {
@@ -2664,7 +2643,7 @@
    }
   ],
   "summary": "Pick one: Disadvantage on attacks, on saves of one kind (a reminder on the hexed creature's saves) or on checks, for the encounter, on a failed Will save.",
-  "manual": "Start-of-turn necrotic damage, the repeat saves, and no Disadvantage on saves against the Hex itself. From 24th (Scapegoat) a creature's first save against your Hex has Disadvantage.",
+  "manual": "Start-of-turn necrotic damage, the repeat saves, and no Disadvantage on saves against the Hex itself. From 15th, a creature that ends your Hex with a successful save takes its necrotic damage one last time (HB 0.10.170).",
   "confidence": "medium"
  },
  "class-features/246pyapHNS7L8JaA": {
@@ -2775,14 +2754,8 @@
   "name": "Surveillance",
   "from": "Veiled Operative (Assassin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "surveilling or tailing a target without being noticed"
-   }
-  ],
-  "summary": "Advantage on checks (surveilling or tailing a target without being noticed). Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -2790,14 +2763,8 @@
   "name": "Crow's Papers",
   "from": "Guild Crow (Assassin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "Case Target when the dossier came from a Raven or Crow superior"
-   }
-  ],
-  "summary": "Advantage on checks (Case Target when the dossier came from a Raven or Crow superior). Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -2833,14 +2800,8 @@
   "name": "Open Contract",
   "from": "Wandering Blade (Assassin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "establishing credentials and negotiating contract terms with new clients"
-   }
-  ],
-  "summary": "Advantage on checks (establishing credentials and negotiating contract terms with new clients). Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -2863,14 +2824,8 @@
   "name": "Sea Cover",
   "from": "Tideblade (Assassin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "Disguise as sailors, dock workers or maritime merchants; disposing of evidence or a body at sea"
-   }
-  ],
-  "summary": "Advantage on checks (Disguise as sailors, dock workers or maritime merchants; disposing of evidence or a body at sea). Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -2913,14 +2868,8 @@
   "name": "Dragon Culture",
   "from": "Ironhide (Barbarian)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "dragon-kin customs, and identifying dragon-made or dwarf-made arms and armour"
-   }
-  ],
-  "summary": "Advantage on checks (Depsopteron culture, dragon-kin customs, or identifying Depsopteron-made arms and armour). Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -2945,14 +2894,8 @@
  "kits/iagNVJGoktjp6JX7#1": {
   "name": "Shield-Wall Veteran",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check.cha",
-    "value": 1,
-    "when": "with soldiers, mercenaries and watchmen"
-   }
-  ],
-  "summary": "Advantage on Cha checks with soldiers, mercenaries and watchmen. Shown as reminders. Updated for books v0.10.58 (R-B59 to R-B64).",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high",
   "from": "War Barbarian (Barbarian)"
@@ -2961,14 +2904,8 @@
   "name": "Legend's Path",
   "from": "Drake's Followers (Barbarian)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "to identify, track or commune with natural creatures and environments"
-   }
-  ],
-  "summary": "Advantage on checks (to identify, track or commune with natural creatures and environments). Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -2977,7 +2914,7 @@
   "from": "Street Fighter (Barbarian)",
   "container": "passive",
   "rules": [],
-  "summary": "Cheap Shot is a rider on your hits while raging (in place of Terrifying): a Dirty Trick, with Advantage from 9th. QoL Batch D.",
+  "summary": "Cheap Shot is a rider on your hits while raging (in place of Terrifying): a Dirty Trick; from 9th one that lands also leaves it Dazed until the end of its next turn (HB 0.10.166).",
   "confidence": "high",
   "manual": ""
  },
@@ -2985,14 +2922,8 @@
   "name": "Underground Network",
   "from": "Street Fighter (Barbarian)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "to navigate a city's underworld, read gang or faction markings, or find allies among its criminals"
-   }
-  ],
-  "summary": "Advantage on checks (navigating Mournas's underworld, recognising gang or faction markings, finding criminal allies). Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -3000,19 +2931,8 @@
   "name": "College Reputation",
   "from": "College of the Silver Pipes (Bard)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check.cha",
-    "value": 1,
-    "when": "when invoking the College's name or reputation"
-   },
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "Decipher Script on any written work"
-   }
-  ],
-  "summary": "Advantage on Cha checks (when invoking the College's name or reputation); Advantage on checks (Decipher Script on any written work). Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -3054,19 +2974,8 @@
   "name": "Maritime Voice",
   "from": "Shanty-Master (Bard)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Seamanship"
-   },
-   {
-    "key": "adv.check.cha",
-    "value": 1,
-    "when": "with sailors, pirates, dock workers and maritime merchants"
-   }
-  ],
-  "summary": "Advantage on skill checks (Seamanship); Advantage on Cha checks (with sailors, pirates, dock workers and maritime merchants). Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -3074,14 +2983,8 @@
   "name": "Oral Historian",
   "from": "Skald (Bard)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "Legend Lore on oral histories, lineages, tribal politics and old wars"
-   }
-  ],
-  "summary": "Advantage on checks (Legend Lore on Red Waste tribes, Treaty Hold politics, orc lineage and desert oral traditions). Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -3089,14 +2992,8 @@
   "name": "Silver Tongue",
   "from": "Courtier (Bard)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Deception, Persuasion and Etiquette in formal or courtly settings"
-   }
-  ],
-  "summary": "Advantage on skill checks (Deception, Persuasion and Etiquette in formal or courtly settings). Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -3104,14 +3001,8 @@
   "name": "Underground Voice",
   "from": "Street Poet (Bard)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "Legend Lore on Mournas's criminal history, underground movements or the Rebellion"
-   }
-  ],
-  "summary": "Advantage on checks (Legend Lore on Mournas's criminal history, underground movements or the Rebellion). Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -3873,14 +3764,8 @@
   "name": "Ancient Communion",
   "from": "Tree-Speaker (Druid)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "to commune with, identify or bargain with ancient or sentient plants"
-   }
-  ],
-  "summary": "Advantage on checks (communing with, identifying or negotiating with ancient or sentient plant life). Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -3888,14 +3773,8 @@
   "name": "Ancient Lore",
   "from": "Grove Healer (Druid)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "to find, identify and prepare healing herbs, and to treat poison and disease"
-   }
-  ],
-  "summary": "Advantage on checks with healing herbs and to treat poison and disease. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -3903,14 +3782,8 @@
   "name": "City's Wild",
   "from": "City Druid (Druid)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "to find shelter, safe passage or allies in a city through its wild things"
-   }
-  ],
-  "summary": "Advantage on checks (finding shelter, safe passage or allies in Mournas using urban nature). Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -3918,15 +3791,9 @@
   "name": "Deep Roots",
   "from": "Arcane Grove (Druid)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "to identify magic"
-   }
-  ],
-  "summary": "Advantage on checks to identify magic (a reminder). Dispel Magic is on your Druid list.",
-  "manual": "Add Dispel Magic to your spells.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
+  "manual": "",
   "confidence": "high"
  },
  "kits/rhTGYTzdz1190RhY#0": {
@@ -3963,14 +3830,8 @@
   "name": "Horizon Reader",
   "from": "Wanderer (Druid)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "Nature Lore in any kind of country after a full day in it"
-   }
-  ],
-  "summary": "Advantage on checks (Nature Lore in a region after a full day there). Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -4032,14 +3893,8 @@
   "name": "Warden's Kin",
   "from": "Fey Warden (Druid)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "to speak with or identify creatures of the deep forest"
-   }
-  ],
-  "summary": "Advantage on checks (communicating with or identifying deep forest creatures). Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -4186,8 +4041,8 @@
   "from": "Liberator (Fighter)",
   "container": "applies",
   "rules": [],
-  "summary": "Once per round, when an ally within your reach drops below half HP, move up to half your speed to stand beside them (out of turn, without provoking) and Apply Guardian's Reach to them: attacks against them have Disadvantage until the start of your next turn.",
-  "manual": "The move.",
+  "summary": "Once per round, when an ally you can see within 30ft drops below half HP, move up to half your speed towards it without provoking; if you end next to it, Apply Guardian's Reach: the next attack against it before the start of your next turn is made against you, against your AC (HB 0.10.165).",
+  "manual": "Redirecting the attack (the GM rolls it against you).",
   "confidence": "high",
   "applies": [
    {
@@ -4195,12 +4050,7 @@
     "target": "target",
     "rounds": 1,
     "statuses": [],
-    "rules": [
-     {
-      "key": "adv.against",
-      "value": -1
-     }
-    ]
+    "rules": []
    }
   ]
  },
@@ -4238,20 +4088,6 @@
   "summary": "Advantage on Cha checks with anyone who honours the Rebellion's memory. Shown as reminders. Updated for books v0.10.58.",
   "manual": "",
   "confidence": "high"
- },
- "kits/a9c6Lt8lNOCQtAZq#0": {
-  "name": "Overlapping Shields",
-  "from": "Shield-Wall (Fighter)",
-  "container": "passive",
-  "rules": [
-   {
-    "key": "adv.against.ranged",
-    "value": -1
-   }
-  ],
-  "summary": "Ranged attacks against you have Disadvantage.",
-  "manual": "Engine applies it to you only; the adjacent ally gets nothing automatic.",
-  "confidence": "medium"
  },
  "kits/jGVbG6ezuKWLMVAk#1": {
   "name": "Soldier's Rep",
@@ -4443,14 +4279,8 @@
  "kits/kulEToLobrTmUlBy#1": {
   "name": "Tower Insight",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "to identify or counter another illusionist's work, and Arcane Analysis on Aldorethi illusions"
-   }
-  ],
-  "summary": "Advantage on checks (to identify or counter another illusionist's work, and Arcane Analysis on Aldorethi illusions). Shown as reminders. Updated for books v0.10.58 (R-B59 to R-B64).",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high",
   "from": "Glamour Scholar (Illusionist)"
@@ -4459,14 +4289,8 @@
   "name": "Art of Illusion",
   "from": "Phantomsmith (Illusionist)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Performance using illusion as the medium"
-   }
-  ],
-  "summary": "Advantage on skill checks (Performance using illusion as the medium). Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -4489,30 +4313,10 @@
   "name": "Perfect Impersonation",
   "from": "Veilweaver (Illusionist)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "Disguise to impersonate a specific person"
-   }
-  ],
-  "summary": "Advantage on checks (Disguise to impersonate a specific person). Shown as reminders. Veilweaver's Mark on a creature that failed a Will save against your spell: Disadvantage on its next Will save against you this encounter.",
-  "manual": "The mark should end after its next Will save against you (remove it then); the engine counts any Will save.",
-  "confidence": "medium",
-  "applies": [
-   {
-    "name": "Veilweaver's Mark",
-    "target": "target",
-    "rounds": "encounter",
-    "statuses": [],
-    "rules": [
-     {
-      "key": "adv.save.will",
-      "value": -1
-     }
-    ]
-   }
-  ]
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder). Veilweaver's Mark is gone (Interrogator's Edge, HB 0.10.169).",
+  "manual": "",
+  "confidence": "medium"
  },
  "kits/kulEToLobrTmUlBy#0": {
   "name": "Precise Focus",
@@ -4537,50 +4341,19 @@
    {
     "key": "adv.check.cha",
     "value": 1,
-    "when": "to hold an audience while maintaining an illusion"
-   },
-   {
-    "key": "adv.against.first",
-    "value": -1,
-    "when": "while you maintain an illusion"
+    "when": "to hold an audience while one of your illusions is running"
    }
   ],
-  "summary": "Advantage on Cha checks to hold an audience while maintaining an illusion; Disadvantage on the first attack against you each round while you maintain an illusion (the first two from 9th). Shown as reminders. Updated for books v0.10.58.",
-  "manual": "The first attack against you is not given Disadvantage for you.",
-  "confidence": "high"
- },
- "kits/7SipgwkVCMcbQFBC#2": {
-  "name": "State Authority",
-  "from": "Veilweaver (Illusionist)",
-  "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Persuasion invoking O.M.G.A. authority; long-term social infiltration"
-   }
-  ],
-  "summary": "Advantage on skill checks (Persuasion invoking O.M.G.A. authority; long-term social infiltration). Shown as reminders.",
-  "manual": "",
+  "summary": "Advantage on Cha checks to hold an audience while an illusion runs (a reminder). HB 0.10.165: once per encounter (twice from 9th), out of turn, when hit while an illusion runs within 30ft, swap places with it and the hit lands on it; the out-of-turn card offers it.",
+  "manual": "The swap itself.",
   "confidence": "high"
  },
  "kits/ig2l7w2qrwlyVMag#1": {
   "name": "Street Smarts",
   "from": "Con Artist (Illusionist)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Deception"
-   },
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "identifying confidence schemes, forgeries or misdirection aimed at you"
-   }
-  ],
-  "summary": "Advantage on skill checks (Deception); Advantage on checks (identifying confidence schemes, forgeries or misdirection aimed at you). Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -4691,19 +4464,8 @@
   "name": "Ring Reader",
   "from": "Pit Fighter (Monk)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Intimidation before or during combat"
-   },
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "to read an opponent's fighting style in the first round"
-   }
-  ],
-  "summary": "Advantage on skill checks (Intimidation before or during combat); Advantage on checks (to read an opponent's fighting style in the first round). Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -4731,19 +4493,8 @@
   "name": "Survivor's Instinct",
   "from": "Survivor (Monk)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check.con",
-    "value": 1,
-    "when": "to resist exhaustion, extreme temperatures and starvation"
-   },
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "to recognise signs of another pit survivor"
-   }
-  ],
-  "summary": "+1 adv.check.con (to resist exhaustion, extreme temperatures and starvation); Advantage on checks (to recognise signs of another pit survivor). Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -4754,25 +4505,19 @@
   "rules": [
    {
     "key": "note.save",
-    "value": "{1:, 8:Unshaken Mind: when you succeed on a Will save, the creature that forced it has Disadvantage on its save against your next Stun Attack before the end of your next turn.}"
+    "value": "{1:, 8:Unshaken Mind: once per round, when you succeed on a Will save, you regain 1 ki.}"
    }
   ],
-  "summary": "From 8th level: a successful Will save sets up your next Stun Attack (a note).",
-  "manual": "Iron Mind from 1st level (the class feature's own effect). 8th level: after you succeed on a Will save, the creature that forced it has Disadvantage on its save against your next Stun Attack before the end of your next turn.",
+  "summary": "From 8th level: a successful Will save gives back 1 ki, once per round (a note on Will saves; HB 0.10.166).",
+  "manual": "",
   "confidence": "high"
  },
  "kits/QuBKSmSPZxKrjBOP#1": {
   "name": "Deathwatch",
   "from": "Grave Warden (Necromancer)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "to identify, research or communicate with undead"
-   }
-  ],
-  "summary": "Advantage on checks (to identify, research or communicate with undead). Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -5529,14 +5274,8 @@
   "name": "Back Alley Economics",
   "from": "Cutpurse (Rogue)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "to fence stolen goods, value loot on the black market, and find a city's back streets and shortcuts"
-   }
-  ],
-  "summary": "Advantage on checks (fencing stolen goods in Mournas, black-market valuation, navigating its back streets). Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -5571,14 +5310,8 @@
   "name": "Discreet Channels",
   "from": "Veiled Gatherer (Rogue)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "to collect, verify or pass on intelligence discreetly; establishing a plausible reason to be where you shouldn't"
-   }
-  ],
-  "summary": "Advantage on checks (to collect, verify or pass on intelligence discreetly; establishing a plausible reason to be where you shouldn't). Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -5601,14 +5334,8 @@
   "name": "Ghost of the Trail",
   "from": "Skulker (Rogue)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "to cover your tracks, find or make a hidden camp and evade pursuit"
-   }
-  ],
-  "summary": "Advantage on those checks. Updated for HB v0.10.72 (R-B94).",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -5617,8 +5344,8 @@
   "from": "Guild Robin (Rogue)",
   "container": "passive",
   "rules": [],
-  "summary": "Guild Mark on a target your Exploit hit: the next ally to attack it before your next turn has Advantage. On a Guild contract, one more try at a lock you failed (manual). Updated for books v0.10.58.",
-  "manual": "Guild Mark is meant for an ally's attack: the engine also counts yours if you attack it first.",
+  "summary": "Guild Mark on a target your Exploit hit: the next ally to hit it before your next turn deals your Exploit die as extra damage (every ally's first hit from 9th). HB 0.10.168.",
+  "manual": "The extra Exploit die on the ally's damage (a reminder on the mark).",
   "confidence": "medium",
   "applies": [
    {
@@ -5626,12 +5353,7 @@
     "target": "target",
     "rounds": 1,
     "statuses": [],
-    "rules": [
-     {
-      "key": "adv.against.first",
-      "value": 1
-     }
-    ]
+    "rules": []
    }
   ]
  },
@@ -5639,14 +5361,8 @@
   "name": "Guild Signal",
   "from": "Guild Robin (Rogue)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "gathering information for a Crow or Raven; identifying Guild members by signals"
-   }
-  ],
-  "summary": "Advantage on checks (gathering information for a Crow or Raven; identifying Guild members by signals). Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -5656,18 +5372,12 @@
   "container": "passive",
   "rules": [
    {
-    "key": "adv.check",
-    "value": 1,
-    "when": "to observe, tail or surveil a target unnoticed"
-   },
-   {
-    "key": "adv.against",
-    "value": -1,
-    "when": "first round, from a creature you observed for 10+ minutes before the fight"
+    "key": "note.attack",
+    "value": "Silent Tail: against a creature you observed for 10 minutes before the fight you know its weakest save, and your first Exploit against it each encounter deals one extra Exploit die{1:, 9:; in the first round every Exploit against it does}."
    }
   ],
-  "summary": "Advantage on checks (to observe, tail or surveil a target unnoticed); -1 adv.against (first round, from a creature you observed for 10+ minutes before the fight). Shown as reminders.",
-  "manual": "9th level: that creature also has Disadvantage on its saves against you in the first round. Speech through a wall or floor up to 30ft.",
+  "summary": "A reminder on your attacks (HB 0.10.165).",
+  "manual": "",
   "confidence": "medium"
  },
  "kits/xdIZvKbLrMXwMaWW#0": {
@@ -6001,19 +5711,8 @@
   "name": "Court Bearing",
   "from": "The Eltor Court (Swashbuckler)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Persuasion and Performance in formal social settings"
-   },
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "impressing nobles or attending court functions"
-   }
-  ],
-  "summary": "Advantage on skill checks (Persuasion and Performance in formal social settings); Advantage on checks (impressing nobles or attending court functions). Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -6021,19 +5720,8 @@
   "name": "Dockside Rapport",
   "from": "The Opal Way (Swashbuckler)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Seamanship"
-   },
-   {
-    "key": "adv.check.cha",
-    "value": 1,
-    "when": "with sailors, dock workers or maritime merchants"
-   }
-  ],
-  "summary": "Advantage on skill checks (Seamanship); Advantage on Cha checks (with sailors, dock workers or maritime merchants). Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -6042,27 +5730,16 @@
   "from": "The Eltor Court (Swashbuckler)",
   "container": "passive",
   "rules": [],
-  "summary": "Opening Flourish's button works on your first two hits each round (riders.mjs). HB v0.10.103.",
-  "manual": "9th: if both hits are on the same creature, it has Disadvantage on its save against the Bravado on the second hit.",
+  "summary": "Opening Flourish's button works on your first two hits each round (riders.mjs). From 9th, both hits on one creature that fails the second hit's Bravado save: Taunt and Rattle both (HB 0.10.167).",
+  "manual": "Taunt and Rattle both on a failed save against the second hit's Bravado (from 9th).",
   "confidence": "high"
  },
  "kits/pgZJVTJP9Y0acBj4#1": {
   "name": "Captain's Bearing",
   "from": "The Crimson Tide (Swashbuckler)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Intimidation"
-   },
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "Charisma checks with ships' officers, marines and navy captains"
-   }
-  ],
-  "summary": "Advantage on Intimidation, and on Charisma checks with ships' officers, marines and navy captains. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -6093,10 +5770,14 @@
   "rules": [
    {
     "key": "note.check",
-    "value": "Serpent's Guard: Advantage on Parry rolls{1:, 9:; when your Parry succeeds, the attacker is Shaken until the end of its next turn}."
+    "value": "Serpent's Guard: when your Parry succeeds, the attacker is Shaken until the end of its next turn."
+   },
+   {
+    "key": "note.damage",
+    "value": "{1:, 9:Serpent's Guard: your Riposte against a Shaken creature deals one extra weapon damage die.}"
    }
   ],
-  "summary": "Advantage on Parry rolls (use the Parry card's Advantage button); from 9th a successful Parry leaves the attacker Shaken. HB v0.10.103.",
+  "summary": "A successful Parry Shakes the attacker; from 9th a Riposte against a Shaken creature deals one extra weapon die (reminders; HB 0.10.167, no Advantage on Parry).",
   "manual": "",
   "confidence": "high",
   "approved": "Books v0.10.38 (B-F25)"
@@ -6105,33 +5786,16 @@
   "name": "Underclass Instinct",
   "from": "The Black Street (Swashbuckler)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "blending into underclass environments; selling stolen goods"
-   },
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Deception against guards"
-   }
-  ],
-  "summary": "Advantage on checks (blending into underclass environments; selling stolen goods); Advantage on skill checks (Deception against guards). Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
  "kits/gCASxDJKrZ51Vn5l#1": {
   "name": "Tower Theory",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check.int",
-    "value": 1,
-    "when": "to recall magical theory and the history of the great schools"
-   }
-  ],
-  "summary": "Advantage on checks (to recall magical theory and the history of the great schools). Shown as reminders. Updated for books v0.10.58 (R-B59 to R-B64).",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high",
   "from": "Tower Scholar (Wizard)"
@@ -6143,11 +5807,11 @@
   "rules": [
    {
     "key": "note.spell",
-    "value": "Coordinated Casting: {1:once per encounter, 9:twice per encounter}, a creature in melee with one of your allies has Disadvantage on its save against your spell."
+    "value": "Coordinated Casting: {1:once per encounter, 9:twice per encounter}, when your spell damages a creature in melee with one of your allies, that ally can make one weapon attack against it at once, out of turn."
    }
   ],
-  "summary": "A reminder note on the matching card.",
-  "manual": "The target's Disadvantage is not rolled for it.",
+  "summary": "A reminder note on spell cards (HB 0.10.165).",
+  "manual": "The ally's attack.",
   "confidence": "medium"
  },
  "kits/gCASxDJKrZ51Vn5l#0": {
@@ -6168,42 +5832,16 @@
   "name": "Guild Standing",
   "from": "Guild Mage (Wizard)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Persuasion with officials, soldiers and mages who answer to your guild or its patrons"
-   },
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "recalling your guild's ranks and leaders"
-   }
-  ],
-  "summary": "Advantage on skill checks (Persuasion invoking O.M.G.A.'s name with Opal's government or military); Advantage on checks (recalling the Guild's ranks or leadership). Shown as reminders.",
-  "manual": "",
-  "confidence": "high"
- },
- "kits/iFgtDPihXQ8YCTAV#1": {
-  "name": "Make It Work",
-  "from": "Hedge Wizard (Wizard)",
-  "container": "passive",
   "rules": [],
-  "summary": "Nothing automated (HB v0.10.78).",
-  "manual": "No focus for common components; once a day, with 10 minutes' work, stand in for a costed component worth 10 gp or less (the GM says what will do).",
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
+  "manual": "",
   "confidence": "high"
  },
  "kits/X6VhKo8j6GufXbbe#1": {
   "name": "Master's Name",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "with your master's peers, and on identifying magic made by your master's school"
-   }
-  ],
-  "summary": "Advantage on checks (with your master's peers, and on identifying magic made by your master's school). Shown as reminders. Updated for books v0.10.58 (R-B59 to R-B64).",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high",
   "from": "Apprentice (Wizard)"
@@ -6212,30 +5850,10 @@
   "name": "Tactical Eye",
   "from": "War-Caster (Wizard)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "estimating troop movements or battlefield tactics"
-   }
-  ],
-  "summary": "Advantage on checks (estimating troop movements or battlefield tactics). Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
- },
- "kits/iFgtDPihXQ8YCTAV#0": {
-  "name": "Unexpected Caster",
-  "from": "Hedge Wizard (Wizard)",
-  "container": "passive",
-  "rules": [
-   {
-    "key": "note.spell",
-    "value": "Unexpected Caster: once per encounter, with your first harmful spell of the fight, {1:one creature, 9:two creatures} that hasn't seen you cast a spell before saves against it with Disadvantage."
-   }
-  ],
-  "summary": "A reminder note on the matching card.",
-  "manual": "The target's Disadvantage.",
-  "confidence": "medium"
  },
  "spells/IX6WyX0ASPMtltU9": {
   "name": "Daze",
@@ -10276,14 +9894,14 @@
     "statuses": [],
     "rules": [
      {
-      "key": "adv.attack",
-      "value": 1
+      "key": "note.damage",
+      "value": "Broader Study: your next weapon hit before the end of your next turn deals an extra 1d6 force damage."
      }
     ]
    }
   ],
-  "summary": "After you cast a spell of 1st level or higher: Advantage on your next weapon attack.",
-  "manual": "Should end after one weapon attack (remove it then); the engine runs it out at the start of your next turn, not the end, and also counts touch spell attacks. Use it only after a spell of 1st level or higher.",
+  "summary": "After you cast a spell of 1st level or higher: your next weapon hit before the end of your next turn deals +1d6 force (a reminder on your damage; HB 0.10.168).",
+  "manual": "Remove it after the hit.",
   "confidence": "medium"
  },
  "kits/AUrBO8Zubm2Sk41v#0": {
@@ -10785,14 +10403,8 @@
   "name": "Practised at Court",
   "from": "Court Mage (Wizard)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "etiquette, protocol, or reading the political temperature of a room"
-   }
-  ],
-  "summary": "Advantage on checks (etiquette, protocol, or reading the political temperature of a room). Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -10811,13 +10423,13 @@
   "container": "passive",
   "rules": [
    {
-    "key": "adv.against.first",
-    "value": -1,
+    "key": "note.attack",
+    "value": "Armoured Fury: an enemy within your reach that attacks a creature other than you provokes an Attack of Opportunity from you.",
     "during": "Rage",
     "armour": "medium, heavy"
    }
   ],
-  "summary": "While Rage is on and you wear medium or heavy armour: the first attack against you each round has Disadvantage (no switch of its own any more). QoL Batch D.",
+  "summary": "While Rage is on in medium or heavy armour: a reminder that an enemy in your reach attacking someone else provokes an Attack of Opportunity (HB 0.10.165); the out-of-turn card offers it.",
   "manual": "9th level: the rest of the feature by hand.",
   "confidence": "high"
  },
@@ -10825,14 +10437,8 @@
   "name": "Bonded Lore",
   "from": "Bladebound (Spellblade)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "to identify weapons and the magic in them"
-   }
-  ],
-  "summary": "Advantage on checks to identify weapons and the magic in them. Shown as reminders. Updated for books v0.10.58.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -10892,14 +10498,8 @@
   "name": "Ward-Reader",
   "from": "Wardblade (Spellblade)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "to notice, study and identify wards, glyphs and other protective magic"
-   }
-  ],
-  "summary": "Advantage on checks to notice, study and identify wards, glyphs and other protective magic. Shown as reminders. Books v0.10.66.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -10907,14 +10507,8 @@
   "name": "Caravan Friend",
   "from": "Driftblade (Spellblade)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "to find work, passage or shelter with caravans, ship crews and other travelling companies"
-   }
-  ],
-  "summary": "Advantage on checks to find work, passage or shelter with caravans, ship crews and travelling companies. Shown as reminders. Books v0.10.66.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -11206,14 +10800,8 @@
  "kits/ioMzfnluzghImDnW#2": {
   "name": "Siege-Bound",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "about clan etiquette and military structure"
-   }
-  ],
-  "summary": "Advantage on checks (about clan etiquette and military structure). Shown as reminders. Updated for books v0.10.58 (R-B59 to R-B64).",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "manual": "",
   "confidence": "high",
   "from": "Wall-Breaker (Barbarian)"
@@ -11306,7 +10894,7 @@
    }
   ],
   "summary": "Your Patron Curse has two uses a day.",
-  "manual": "The target saves against the Curse with Disadvantage. You may use your Physical Change's daily power as well as the Curse.",
+  "manual": "A creature that succeeds on its save against your Curse still suffers it until the end of its next turn (HB 0.10.170).",
   "confidence": "high",
   "approved": "0.10.115 (F-R7 B3, Kieran 16 Nov)"
  },
@@ -11897,22 +11485,8 @@
     "label": "Hold the Wall"
    }
   ],
-  "applies": [
-   {
-    "name": "Ward",
-    "target": "target",
-    "rounds": 1,
-    "statuses": [],
-    "rules": [
-     {
-      "key": "adv.against.first",
-      "value": -1
-     }
-    ]
-   }
-  ],
-  "summary": "Ward: at the start of your turn, an ally within 30ft that hasn't moved since the start of its last turn: the first attack against it before your next turn has Disadvantage (the turn card offers it). Hold the Wall: reminders while an ally is within 5ft.",
-  "manual": "Whether the ally has moved; the ally beside you gets Hold the Wall's Advantage too.",
+  "summary": "Ward: at the start of your turn, an ally within 30ft that hasn't moved since the start of its last turn gains temporary HP equal to your Knight level until the start of your next turn (the turn card's Ward button; HB 0.10.166). Hold the Wall: reminders while an ally is within 5ft.",
+  "manual": "The temporary HP going at the start of your next turn.",
   "confidence": "high"
  },
  "kits/dyinyq8LEyIkfGqO#0": {
@@ -12163,7 +11737,7 @@
   "from": "Druid",
   "container": "passive",
   "rules": [],
-  "summary": "Each dawn a card asks for the day's season (or use the feature). Spring adds your Wisdom modifier to your healing spells; Summer's extra damage, Autumn and Winter are reminders on your spell cards. QoL Batch D.",
+  "summary": "Each dawn a card asks for the day's season (or use the feature). Spring adds your Wisdom modifier to your healing spells; Summer's extra damage, Autumn (no healing and necrotic equal to your Wisdom modifier, HB 0.10.170) and Winter are reminders on your spell cards.",
   "manual": "Summer: one creature, once per round. Autumn and Winter: by hand on the creatures affected.",
   "optionChoice": {
    "label": "Season",
@@ -12194,11 +11768,11 @@
     },
     {
      "name": "Autumn",
-     "text": "Each creature that fails a save against your spell can't regain HP, and has Disadvantage on its next save against a spell of yours, until the end of its next turn.",
+     "text": "Each creature that fails a save against your spell can't regain HP until the end of its next turn, and takes necrotic damage equal to your Wisdom modifier at the start of its next turn.",
      "rules": [
       {
        "key": "note.spell",
-       "value": "Autumn: each creature that fails a save against this spell can't regain HP, and has Disadvantage on its next save against a spell of yours, until the end of its next turn.",
+       "value": "Autumn: each creature that fails a save against this spell can't regain HP until the end of its next turn, and takes necrotic damage equal to your Wisdom modifier at the start of its next turn.",
        "label": "Turn of Seasons"
       }
      ]
@@ -12445,7 +12019,7 @@
   "from": "Assassin",
   "container": "passive",
   "rules": [],
-  "summary": "Death Attack's card offers a second save button with Disadvantage, once an encounter (when you use your signature weapon, poison or trigger). QoL Batch D.",
+  "summary": "A Death Attack in your signature style works on a target up to your Assassin level plus 4 (a reminder on Death Attack's card; HB 0.10.168).",
   "manual": "Note your signature weapon, poison or trigger on the sheet.",
   "confidence": "high"
  },
@@ -12505,7 +12079,7 @@
   "from": "Guild Crow (Assassin)",
   "container": "passive",
   "rules": [],
-  "summary": "Death Attack's save button asks for Disadvantage against a creature you have a Dossier on (a contract or Case Target); from 9th, your first Sneak Attack each encounter on it has one more Sneak Attack die (under the hit). QoL Batch D.",
+  "summary": "Against a creature you have a Dossier on (a contract or Case Target): one study is enough for a Death Attack, and on a successful save it is Bleeding (reminders on Death Attack's card); from 9th, your first Sneak Attack each encounter on it has one more Sneak Attack die (under the hit). HB 0.10.165 and 0.10.167.",
   "manual": "A target named in a Guild contract with no Dossier: use the Dossier button to mark it.",
   "confidence": "high"
  },
@@ -12547,13 +12121,13 @@
     "statuses": [],
     "rules": [
      {
-      "key": "adv.against.first",
-      "value": -1
+      "key": "note.save",
+      "value": "Mountain Communion: you can't be pushed or knocked Prone, and you can use Parrying Stance one more time, until the start of your next turn."
      }
     ]
    }
   ],
-  "summary": "Stun Attack's save button asks for Disadvantage when you haven't moved this turn. From 9th, ending your turn without moving puts Mountain Communion on you (the first attack against you before your next turn has Disadvantage). QoL Batch D.",
+  "summary": "A Stun Attack made before you have moved this turn costs no ki. From 9th, ending your turn where it started puts Mountain Communion on you (can't be pushed or knocked Prone, one more Parrying Stance). HB 0.10.165.",
   "manual": "Fast Healing doubles after 12 hours' meditation outdoors.",
   "confidence": "high"
  },
@@ -12703,44 +12277,26 @@
   "name": "Stillness of Mind",
   "from": "Monk",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Insight against lies"
-   }
-  ],
-  "summary": "The Advantage reminder on Insight. QoL Batch E.",
-  "manual": "An hour's meditation recalls anything you have seen or heard, word for word.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
+  "manual": "",
   "confidence": "high"
  },
  "class-features/r0EH0Xx0peMbdj9t": {
   "name": "Fearsome Name",
   "from": "Barbarian",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Intimidation outside a fight"
-   }
-  ],
-  "summary": "The Advantage reminder on Intimidation. QoL Batch E.",
-  "manual": "Lesser foes who know your name may parley or flee before a fight (the GM decides).",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
+  "manual": "",
   "confidence": "high"
  },
  "kits/DyqJzay9ToOTiIKD#0": {
   "name": "Tomb-Wise",
   "from": "Trapsmith (Rogue)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "about ruins, tombs, vaults and the people who built them"
-   }
-  ],
-  "summary": "The reminder on the right rolls. QoL Batch E.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "confidence": "high",
   "manual": ""
  },
@@ -12763,14 +12319,8 @@
   "name": "New Face, New Town",
   "from": "Mountebank (Illusionist)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "setting up a false identity in a new town; lore about travelling performers and carnivals"
-   }
-  ],
-  "summary": "The reminder on the right rolls. QoL Batch E.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "confidence": "high",
   "manual": ""
  },
@@ -12778,14 +12328,8 @@
   "name": "Raider's Eye",
   "from": "Raider (Barbarian)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Survival in harsh terrain; reading tribal markings and the signs of a raid"
-   }
-  ],
-  "summary": "The reminder on the right rolls. QoL Batch E.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "confidence": "high",
   "manual": ""
  },
@@ -12822,14 +12366,8 @@
   "name": "Quiet Blade",
   "from": "Shadow Edge (Spellblade)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Stealth to keep a Spellstrike unseen and unheard by anyone but its target"
-   }
-  ],
-  "summary": "The reminder on the right rolls. QoL Batch E.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "confidence": "high",
   "manual": ""
  },
@@ -12837,14 +12375,8 @@
   "name": "Scholar's Standing",
   "from": "Battle Caster (Spellblade)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "with wizards and mages' guilds, and recalling arcane lore"
-   }
-  ],
-  "summary": "The reminder on the right rolls. QoL Batch E.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "confidence": "high",
   "manual": ""
  },
@@ -12852,14 +12384,8 @@
   "name": "Trader's Eye",
   "from": "Glamourwright (Illusionist)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "appraising, identifying or haggling over magic items; passing off a mundane item as magical or a magic one as mundane"
-   }
-  ],
-  "summary": "The reminder on the right rolls. QoL Batch E.",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
   "confidence": "high",
   "manual": ""
  },
@@ -13209,6 +12735,52 @@
   ],
   "summary": "HB 0.10.140 (R-S79): the cantrip half-damage reminder moved here from Potent Cantrips.",
   "manual": "Apply half the damage on a save.",
+  "confidence": "high"
+ },
+ "kits/iFgtDPihXQ8YCTAV#2": {
+  "name": "Make It Work",
+  "from": "Hedge Wizard (Wizard)",
+  "container": "passive",
+  "rules": [],
+  "summary": "Nothing automated (HB v0.10.78).",
+  "manual": "No focus for common components; once a day, with 10 minutes' work, stand in for a costed component worth 10 gp or less (the GM says what will do).",
+  "confidence": "high"
+ },
+ "kits/7SipgwkVCMcbQFBC#3": {
+  "name": "State Authority",
+  "from": "Veilweaver (Illusionist)",
+  "container": "passive",
+  "rules": [],
+  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
+  "manual": "",
+  "confidence": "high"
+ },
+ "kits/7SipgwkVCMcbQFBC#2": {
+  "name": "Interrogator's Edge",
+  "from": "Veilweaver (Illusionist)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "note.spell",
+    "value": "Interrogator's Edge: a creature that fails a Will save against one of your Enchantment or Illusion spells answers {1:one question, 9:two questions} you ask it this encounter truthfully, without knowing it has."
+   }
+  ],
+  "summary": "A reminder on spell cards (HB 0.10.169, R-S103).",
+  "manual": "The answers (the GM's).",
+  "confidence": "high"
+ },
+ "kits/iFgtDPihXQ8YCTAV#1": {
+  "name": "Hidden Talent",
+  "from": "Hedge Wizard (Wizard)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "note.spell",
+    "value": "Hidden Talent: once per encounter, if no enemy has seen you cast a spell this encounter, your first harmful spell of the fight is cast as if from a slot {1:one level, 9:two levels} higher."
+   }
+  ],
+  "summary": "A reminder on spell cards (HB 0.10.165, R-S99).",
+  "manual": "Casting it higher.",
   "confidence": "high"
  }
 }

@@ -16,7 +16,7 @@ const un = feat("Untouchable", "Monk");
 assert.deepEqual([un.uses.max, un.uses.per, un.uses.formula ?? ""], [1, "encounter", ""], "HB v0.10.86: once an encounter, no 24th step");
 assert.ok(feat("Perfect Ambush", "Assassin").rules.some(r => r.key === "surprise.tier"));
 assert.ok(!/18th|23rd/.test(feat("Perfect Ambush", "Assassin").description));
-assert.ok(/Disadvantage/.test(feat("Signature Style", "Assassin").description));
+assert.ok(/plus 4/.test(feat("Signature Style", "Assassin").description), "HB v0.10.168: Level + 4, not Disadvantage");
 const codex = read("rules", "journal_").find(j => j.name === "Book I: Core Rules");
 const text = JSON.stringify(codex);
 assert.ok(text.includes("Saving again") && !text.includes("One try per encounter"), "the Codex journal has the new rule");

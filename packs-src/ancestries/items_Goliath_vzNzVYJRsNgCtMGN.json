@@ -5,7 +5,7 @@
  "type": "ancestry",
  "img": "systems/arneyan/assets/icons/ancestry-person.svg",
  "system": {
-  "description": "<p><strong>Size Large • Speed 30ft • No special vision • +2 Str / +1 Con, −1 Int</strong></p><p><strong><em>Traits</em></strong></p><ul><li><strong>Advantage</strong> on Strength checks to push, drag, lift or break against a smaller creature or object.</li><li><strong>Resistance 5 to cold.</strong></li><li><strong>Mountain Endurance</strong> (<strong>Advantage</strong> on <strong>Fortitude saves</strong> against exhaustion, forced marching and thin mountain air). Once per day, when hit: reduce the damage by <strong>1d12</strong> + Constitution modifier (1 Luck for extra use).</li><li><strong>Weapon training:</strong> Axe, Two-Handed; Maul; Javelin; Club, Great.</li></ul><p><strong><em>Subtypes</em></strong></p><ul><li><strong>Jotunas Goliath:</strong> Wisdom-themed, <strong>Advantage</strong> on Jotunas terrain/tribal-custom/true-giant-lineage checks, <strong>Advantage</strong> on Charisma checks towards Dul Khagul dwarves.</li><li><strong>Tribe Greater Goliath (Strongroar Lands):</strong> Charisma-themed, <strong>Advantage</strong> on Strongroar Lands terrain/custom checks, <strong>Advantage</strong> on Charisma checks towards Tenor Hold dwarves.</li></ul>",
+  "description": "<p><strong>Size Large • Speed 30ft • No special vision • +2 Str / +1 Con, −1 Int</strong></p><p><strong><em>Traits</em></strong></p><ul><li><strong>Advantage</strong> on Strength checks to push, drag, lift or break against a smaller creature or object.</li><li><strong>Resistance 5 to cold.</strong></li><li><strong>Mountain Endurance</strong> (<strong>Advantage</strong> on <strong>Fortitude saves</strong> against exhaustion, forced marching and thin mountain air). Once per day, when hit: reduce the damage by <strong>1d12</strong> + Constitution modifier (1 Luck for extra use).</li><li><strong>Weapon training:</strong> Axe, Two-Handed; Maul; Javelin; Club, Great.</li></ul><p><strong><em>Subtypes</em></strong></p><ul><li><strong>Jotunas Goliath:</strong> Wisdom-themed. Giant-Kin: true giants treat you as distant kin and won't attack you first, and dwarves start one step friendlier to you.</li><li><strong>Tribe Greater Goliath (Strongroar Lands):</strong> Charisma-themed. Boast: <strong>once per day</strong>, before a fight or a feat, boast aloud what you will do; the GM decides whether it is hard enough. If you do it, every ally who saw it regains 1 Luck. If you fail, you lose 1 Luck.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -62,15 +62,30 @@
    "options": [
     {
      "name": "Jotunas Goliath",
-     "text": "Wisdom-themed, Advantage on Jotunas terrain/tribal-custom/true-giant-lineage checks, Advantage on Charisma checks towards Dul Khagul dwarves.",
+     "text": "Wisdom-themed. Giant-Kin: true giants treat you as distant kin and won't attack you first, and dwarves start one step friendlier to you.",
      "bonuses": {},
      "rules": []
     },
     {
      "name": "Tribe Greater Goliath (Strongroar Lands)",
-     "text": "Charisma-themed, Advantage on Strongroar Lands terrain/custom checks, Advantage on Charisma checks towards Tenor Hold dwarves.",
+     "text": "Charisma-themed. Boast: once per day, before a fight or a feat, boast aloud what you will do; the GM decides whether it is hard enough. If you do it, every ally who saw it regains 1 Luck. If you fail, you lose 1 Luck.",
      "bonuses": {},
-     "rules": []
+     "rules": [],
+     "uses": {
+      "max": 1,
+      "value": 1,
+      "per": "day",
+      "formula": "",
+      "luck": 0
+     },
+     "activities": [
+      {
+       "name": "Boast",
+       "kind": "note",
+       "cost": 1,
+       "text": "Before a fight or a feat, boast aloud what you will do; the GM decides whether it is hard enough. If you do it, every ally who saw it regains 1 Luck. If you fail, you lose 1 Luck."
+      }
+     ]
     }
    ]
   },

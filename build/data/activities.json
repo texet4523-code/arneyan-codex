@@ -710,7 +710,7 @@
    {
     "name": "Mounted",
     "kind": "note",
-    "text": "Your mount charges, leaps and falls softly with no check. A mount that can attack does so as part of your action, with Advantage, and you have Advantage on your first melee attack each round from the saddle.",
+    "text": "Your mount charges, leaps and falls softly with no check. A mount that can attack does so as part of your action. When you and your mount both hit the same creature in a round, it makes a Fortitude save against your Class Save DC or is knocked Prone.",
     "minLevel": 0,
     "cost": 0,
     "per": "",
@@ -1217,7 +1217,7 @@
    {
     "name": "Evasive Manoeuvre",
     "kind": "note",
-    "text": "The first melee attack against you each round has Disadvantage (the first two from 15th). Not while you are surprised. Switch on the Evasive Manoeuvre toggle.",
+    "text": "Once per round (twice from 15th), out of turn, when a melee attack misses you, you can move up to 10ft without provoking Attacks of Opportunity. Not while you are surprised.",
     "minLevel": 0,
     "cost": 0,
     "per": "round",
@@ -1547,7 +1547,7 @@
     "name": "Hex: Attacks",
     "kind": "save",
     "save": "will",
-    "text": "A creature within {1:30ft, 10:60ft} (or within 30ft of your familiar from 10th) saves or has Disadvantage on attack rolls for the encounter, repeating the save each turn. {1:, 2:When a hexed creature drops to 0 HP, you can at once pass the Hex to another you can see within its range (no action; Passing Hex).} {1:, 5:Twin Hex: you can name a second creature in range; each saves on its own., 15:Twin Hex: you can name a second and a third creature in range; each saves on its own.} {1:, 15:A creature makes its first save against your Hex with Disadvantage.}",
+    "text": "A creature within {1:30ft, 10:60ft} (or within 30ft of your familiar from 10th) saves or has Disadvantage on attack rolls for the encounter, repeating the save each turn. {1:, 2:When a hexed creature drops to 0 HP, you can at once pass the Hex to another you can see within its range (no action; Passing Hex).} {1:, 5:Twin Hex: you can name a second creature in range; each saves on its own., 15:Twin Hex: you can name a second and a third creature in range; each saves on its own.} {1:, 15:When a creature ends your Hex with a successful save, it takes your Hex's necrotic damage one last time.}",
     "minLevel": 0,
     "cost": 0,
     "per": "",
@@ -1558,7 +1558,7 @@
     "name": "Hex: Saves",
     "kind": "save",
     "save": "will",
-    "text": "A creature within {1:30ft, 10:60ft} (or within 30ft of your familiar from 10th) saves or has Disadvantage on saving throws of one kind (Fortitude or Reflex or Will: your choice) for the encounter, repeating the save each turn. {1:, 2:When a hexed creature drops to 0 HP, you can at once pass the Hex to another you can see within its range (no action; Passing Hex).} {1:, 5:Twin Hex: you can name a second creature in range; each saves on its own., 15:Twin Hex: you can name a second and a third creature in range; each saves on its own.} {1:, 15:A creature makes its first save against your Hex with Disadvantage.}",
+    "text": "A creature within {1:30ft, 10:60ft} (or within 30ft of your familiar from 10th) saves or has Disadvantage on saving throws of one kind (Fortitude or Reflex or Will: your choice) for the encounter, repeating the save each turn. {1:, 2:When a hexed creature drops to 0 HP, you can at once pass the Hex to another you can see within its range (no action; Passing Hex).} {1:, 5:Twin Hex: you can name a second creature in range; each saves on its own., 15:Twin Hex: you can name a second and a third creature in range; each saves on its own.} {1:, 15:When a creature ends your Hex with a successful save, it takes your Hex's necrotic damage one last time.}",
     "minLevel": 0,
     "cost": 0,
     "per": "",
@@ -1569,7 +1569,7 @@
     "name": "Hex: Checks",
     "kind": "save",
     "save": "will",
-    "text": "A creature within {1:30ft, 10:60ft} (or within 30ft of your familiar from 10th) saves or has Disadvantage on attribute checks for the encounter, repeating the save each turn. {1:, 2:When a hexed creature drops to 0 HP, you can at once pass the Hex to another you can see within its range (no action; Passing Hex).} {1:, 5:Twin Hex: you can name a second creature in range; each saves on its own., 15:Twin Hex: you can name a second and a third creature in range; each saves on its own.} {1:, 15:A creature makes its first save against your Hex with Disadvantage.}",
+    "text": "A creature within {1:30ft, 10:60ft} (or within 30ft of your familiar from 10th) saves or has Disadvantage on attribute checks for the encounter, repeating the save each turn. {1:, 2:When a hexed creature drops to 0 HP, you can at once pass the Hex to another you can see within its range (no action; Passing Hex).} {1:, 5:Twin Hex: you can name a second creature in range; each saves on its own., 15:Twin Hex: you can name a second and a third creature in range; each saves on its own.} {1:, 15:When a creature ends your Hex with a successful save, it takes your Hex's necrotic damage one last time.}",
     "minLevel": 0,
     "cost": 0,
     "per": "",
@@ -4985,5 +4985,32 @@
   },
   "confidence": "high",
   "why": "HB v0.10.149 (K405): Prototype Surge at 15th, once per encounter. Make each ability as usual and take back the cheaper one's Ingenuity Points."
+ },
+ "Brace|Shield-Wall (Fighter)": {
+  "uses": {
+   "max": 3,
+   "formula": "@shield.brace",
+   "per": "encounter"
+  },
+  "activities": [
+   {
+    "name": "Brace",
+    "kind": "heal",
+    "formula": "1d6 + floor(@cl / 2)",
+    "cost": 1,
+    "text": "Once per round (twice from 9th), out of turn, when a hit lands on you or an ally adjacent to you: spend 1 Brace point to reduce its damage by 1d6 + half your Fighter level (apply it as healing to the one hit, no more than the hit took; the out-of-turn card does this for you)."
+   }
+  ]
+ },
+ "Shield of the Wall|Path: Castellan (Knight)": {
+  "activities": [
+   {
+    "name": "Ward",
+    "kind": "temp",
+    "formula": "@cl",
+    "cost": 0,
+    "text": "At the start of your turn, an ally within 30ft that hasn't moved since the start of its last turn gains temporary HP equal to your Knight level until the start of your next turn (target it, then Temp HP)."
+   }
+  ]
  }
 }

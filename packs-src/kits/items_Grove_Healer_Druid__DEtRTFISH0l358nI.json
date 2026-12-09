@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-oak-leaf.svg",
  "system": {
-  "description": "<p>The healers of the Cabal's oldest seat, the Nalwood under Arikh Evergreen, and the circles that learned from it.</p><ul><li><strong>Reshapes:</strong> your healing spells.</li><li><strong>Forest Vigour:</strong> reroll 1s on the healing dice of spells you cast.<ul><li>9th level: <strong>once per day</strong>, cast Cure Serious Wounds without expending a slot.</li></ul></li><li><strong>Ancient Lore:</strong> <strong>Advantage</strong> on checks to find, identify and prepare healing herbs, and to treat poison and disease.</li></ul>",
+  "description": "<p>The healers of the Cabal's oldest seat, the Nalwood under Arikh Evergreen, and the circles that learned from it.</p><ul><li><strong>Reshapes:</strong> your healing spells.</li><li><strong>Forest Vigour:</strong> reroll 1s on the healing dice of spells you cast.<ul><li>9th level: <strong>once per day</strong>, cast Cure Serious Wounds without expending a slot.</li></ul></li><li><strong>Ancient Lore:</strong> in the wild you always find enough herbs to treat poison and disease without a kit, and you know any herb's use on sight.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -77,21 +77,14 @@
    {
     "name": "Ancient Lore",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on checks to find, identify and prepare healing herbs, and to treat poison and disease.</p>",
+    "description": "<p>In the wild you always find enough herbs to treat poison and disease without a kit, and you know any herb's use on sight.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.check",
-      "value": "1",
-      "when": "to find, identify and prepare healing herbs, and to treat poison and disease",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    }

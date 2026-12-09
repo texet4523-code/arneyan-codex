@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-cloak-dagger.svg",
  "system": {
-  "description": "<p>The pickpockets of Mournas's lower districts, Opal's markets and any crowded city: not a guild member, just someone who learned the city's pockets before learning to read.</p><ul><li><strong>Reshapes:</strong> Pick Pocket and Snatch.</li><li><strong>Lost in the Crowd:</strong> right after a Pick Pocket in a crowd, success or not, you can Hide at once even while watched, and a crowd of 10 or more counts as cover for you. Your Snatch can take any item that isn't held in a hand or worn as armour.<ul><li>9th level: once per encounter, your Snatch can take an item held in a hand.</li></ul></li><li><strong>Back Alley Economics:</strong> <strong>Advantage</strong> on checks to fence stolen goods, value loot on the black market, and find a city's back streets and shortcuts.</li></ul>",
+  "description": "<p>The pickpockets of Mournas's lower districts, Opal's markets and any crowded city: not a guild member, just someone who learned the city's pockets before learning to read.</p><ul><li><strong>Reshapes:</strong> Pick Pocket and Snatch.</li><li><strong>Lost in the Crowd:</strong> right after a Pick Pocket in a crowd, success or not, you can Hide at once even while watched, and a crowd of 10 or more counts as cover for you. Your Snatch can take any item that isn't held in a hand or worn as armour.<ul><li>9th level: once per encounter, your Snatch can take an item held in a hand.</li></ul></li><li><strong>Back Alley Economics:</strong> in any city you find a fence who pays full value for stolen goods, and after a day there you know its back streets and shortcuts.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -41,21 +41,14 @@
    {
     "name": "Back Alley Economics",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on checks to fence stolen goods, value loot on the black market, and find a city's back streets and shortcuts.</p>",
+    "description": "<p>In any city you find a fence who pays full value for stolen goods, and after a day there you know its back streets and shortcuts.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.check",
-      "value": "1",
-      "when": "to fence stolen goods, value loot on the black market, and find a city's back streets and shortcuts",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    }

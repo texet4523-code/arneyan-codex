@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-sword-spin.svg",
  "system": {
-  "description": "<p>Plate, a blade, and a spell behind both: the armoured spellblades who hold a breach until it closes.</p><ul><li><strong>Reshapes:</strong> your armour (Ironclad).</li><li><strong>Ironclad:</strong> you are trained in heavy armour, and wearing it doesn't hinder your casting. When your Spellstrike hits while you wear heavy armour, you gain <strong>temporary HP</strong> equal to your Strength modifier plus the spell's level (a Cantrip Spellstrike counts as level 0).<ul><li>9th level: while you have these <strong>temporary HP</strong>, you can't be pushed or knocked <strong>Prone</strong>.</li></ul></li><li><strong>Smith's Eye:</strong> <strong>Advantage</strong> on checks to judge, repair or price armour and weapons.</li></ul>",
+  "description": "<p>Plate, a blade, and a spell behind both: the armoured spellblades who hold a breach until it closes.</p><ul><li><strong>Reshapes:</strong> your armour (Ironclad).</li><li><strong>Ironclad:</strong> you are trained in heavy armour, and wearing it doesn't hinder your casting. When your Spellstrike hits while you wear heavy armour, you gain <strong>temporary HP</strong> equal to your Strength modifier plus the spell's level (a Cantrip Spellstrike counts as level 0).<ul><li>9th level: while you have these <strong>temporary HP</strong>, you can't be pushed or knocked <strong>Prone</strong>.</li></ul></li><li><strong>Smith's Eye:</strong> you know the quality and fair price of any weapon or armour at a glance, and you repair them in half the time.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -38,7 +38,7 @@
    {
     "name": "Smith's Eye",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on checks to judge, repair or price armour and weapons.</p>",
+    "description": "<p>You know the quality and fair price of any weapon or armour at a glance, and you repair them in half the time.</p>",
     "uses": {
      "value": 0,
      "max": 0,

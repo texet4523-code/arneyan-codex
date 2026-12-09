@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-hood.svg",
  "system": {
-  "description": "<p>The Guild is the continent-wide network out of Opal; many members worship Mask. The Owl runs everything through Ravens, and Crows carry out the high-value work. Knowing who to kill and why is half the job.</p><ul><li><strong>Reshapes:</strong> Death Attack.</li><li><strong>Sanctioned Strike:</strong> a target named in a Guild contract, or one you have succeeded on a Case Target check against, has <strong>Disadvantage</strong> on its Death Attack save.<ul><li>9th level: your first Sneak Attack each encounter against that target deals one extra Sneak Attack die.</li></ul></li><li><strong>Crow's Papers:</strong> <strong>Advantage</strong> on Case Target checks when a Raven or Crow superior has given you the target's dossier, and you are recognised on sight by other Guild members as a Crow.</li></ul>",
+  "description": "<p>The Guild is the continent-wide network out of Opal; many members worship Mask. The Owl runs everything through Ravens, and Crows carry out the high-value work. Knowing who to kill and why is half the job.</p><ul><li><strong>Reshapes:</strong> Death Attack.</li><li><strong>Sanctioned Strike:</strong> against a target named in a Guild contract, or one you have succeeded on a Case Target check against, you need to have studied it only once to make a Death Attack, from 1st level. If it succeeds on its Death Attack save, it is also <strong>Bleeding</strong>.<ul><li>9th level: your first Sneak Attack each encounter against that target deals one extra Sneak Attack die.</li></ul></li><li><strong>Crow's Papers:</strong> with a Raven or Crow superior's dossier on a target, you know its home, its habits and one secret before you start, and you are recognised on sight by other Guild members as a Crow.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -27,7 +27,7 @@
    {
     "name": "Sanctioned Strike",
     "level": 1,
-    "description": "<p>A target named in a Guild contract, or one you have succeeded on a Case Target check against, has <strong>Disadvantage</strong> on its Death Attack save.</p><p>9th level: your first Sneak Attack each encounter against that target deals one extra Sneak Attack die.</p>",
+    "description": "<p>Against a target named in a Guild contract, or one you have succeeded on a Case Target check against, you need to have studied it only once to make a Death Attack, from 1st level. If it succeeds on its Death Attack save, it is also <strong>Bleeding</strong>.</p><p>9th level: your first Sneak Attack each encounter against that target deals one extra Sneak Attack die.</p>",
     "uses": {
      "value": 0,
      "max": 0,
@@ -41,21 +41,14 @@
    {
     "name": "Crow's Papers",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on Case Target checks when a Raven or Crow superior has given you the target's dossier, and you are recognised on sight by other Guild members as a Crow.</p>",
+    "description": "<p>With a Raven or Crow superior's dossier on a target, you know its home, its habits and one secret before you start, and you are recognised on sight by other Guild members as a Crow.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.check",
-      "value": "1",
-      "when": "Case Target when the dossier came from a Raven or Crow superior",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    }

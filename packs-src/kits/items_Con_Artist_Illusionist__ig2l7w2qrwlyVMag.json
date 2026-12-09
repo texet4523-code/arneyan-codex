@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-domino-mask.svg",
  "system": {
-  "description": "<p>Self-taught in the slums of any city, where illusion is survival and misdirection is currency.</p><ul><li><strong>Reshapes:</strong> your Glamour (a move with each trick).</li><li><strong>Distraction Work:</strong> you are Trained in Pick Pocket, and have <strong>Advantage</strong> on it while an illusion distracts the target. On a turn you use a Glamour trick, you can also move <strong>10ft</strong>.<ul><li>9th level: <strong>15ft</strong>.</li></ul></li><li><strong>Street Smarts:</strong> <strong>Advantage</strong> on Deception checks, and on spotting confidence schemes, forgeries and misdirection aimed at you.</li></ul>",
+  "description": "<p>Self-taught in the slums of any city, where illusion is survival and misdirection is currency.</p><ul><li><strong>Reshapes:</strong> your Glamour (a move with each trick).</li><li><strong>Distraction Work:</strong> you are Trained in Pick Pocket, and have <strong>Advantage</strong> on it while an illusion distracts the target. On a turn you use a Glamour trick, you can also move <strong>10ft</strong>.<ul><li>9th level: <strong>15ft</strong>.</li></ul></li><li><strong>Street Smarts:</strong> you always notice a forgery, a rigged game or a con aimed at you.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -48,27 +48,14 @@
    {
     "name": "Street Smarts",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on Deception checks, and on spotting confidence schemes, forgeries and misdirection aimed at you.</p>",
+    "description": "<p>You always notice a forgery, a rigged game or a con aimed at you.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Deception",
-      "label": ""
-     },
-     {
-      "key": "adv.check",
-      "value": "1",
-      "when": "identifying confidence schemes, forgeries or misdirection aimed at you",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    }

@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-barbarian.svg",
  "system": {
-  "description": "<p>The dragon-kin warriors of Deteron and the hardest of the Dul Khagul clans: fury carried on a hide that won't break.</p><ul><li><strong>Reshapes:</strong> Primeval Will (it gives more <strong>temporary HP</strong>).</li><li><strong>Dragon Line:</strong> at 1st level choose a line: fire (red, gold, brass), cold (white, silver), lightning (blue, bronze), poison (green) or acid (black, copper). A Dragonborn takes its own draconic type. The kit's damage type is your line's.</li><li><strong>Dragon-kin Resilience:</strong> <strong>Advantage</strong> on saves against your line's damage type. Primeval Will gives <strong>temporary HP</strong> equal to three times your Barbarian level.<ul><li>9th level: while raging, you have Resistance 5 to your line's damage type (Resistance 10 for a Dragonborn).</li></ul></li><li><strong>Dragon Culture:</strong> <strong>Advantage</strong> on checks involving dragon-kin customs, and on identifying dragon-made or dwarf-made arms and armour.</li></ul>",
+  "description": "<p>The dragon-kin warriors of Deteron and the hardest of the Dul Khagul clans: fury carried on a hide that won't break.</p><ul><li><strong>Reshapes:</strong> Primeval Will (it gives more <strong>temporary HP</strong>).</li><li><strong>Dragon Line:</strong> at 1st level choose a line: fire (red, gold, brass), cold (white, silver), lightning (blue, bronze), poison (green) or acid (black, copper). A Dragonborn takes its own draconic type. The kit's damage type is your line's.</li><li><strong>Dragon-kin Resilience:</strong> <strong>Advantage</strong> on saves against your line's damage type. Primeval Will gives <strong>temporary HP</strong> equal to three times your Barbarian level.<ul><li>9th level: while raging, you have Resistance 5 to your line's damage type (Resistance 10 for a Dragonborn).</li></ul></li><li><strong>Dragon Culture:</strong> you know the maker, age and origin of any dragon-made or dwarf-made arms and armour on sight, and dragon-kin start one step friendlier to you.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -157,21 +157,14 @@
    {
     "name": "Dragon Culture",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on checks involving dragon-kin customs, and on identifying dragon-made or dwarf-made arms and armour.</p>",
+    "description": "<p>You know the maker, age and origin of any dragon-made or dwarf-made arms and armour on sight, and dragon-kin start one step friendlier to you.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.check",
-      "value": "1",
-      "when": "dragon-kin customs, and identifying dragon-made or dwarf-made arms and armour",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    }

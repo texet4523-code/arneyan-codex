@@ -890,10 +890,10 @@ export class ArneyanActor extends Actor {
       if (tm) {
         const a = tm.adv("adv.against", ranged ? "adv.against.ranged" : "adv.against.melee");
         against = { values: a.values, adv: a.adv.map(l => `${targets[0].name}: ${l}`), dis: a.dis.map(l => `${targets[0].name}: ${l}`) };
-        // The first attack (or first few) against it (K15: Shield, Evasive Manoeuvre, Arcane Cascade), from the chat.
+        // The first attack (or first few) against it (K15: Shield, Arcane Cascade), from the chat.
         const fa = firstAgainst(targets[0].actor, { ranged, name: targets[0].name });
         const mk = markedFirst(this, targets[0].actor, { name: targets[0].name });
-        // Pack Tactics and Legion's Command's focus: Advantage from the creature's master (legion.mjs).
+        // Its master's features (legion.mjs): reminders now, no Advantage (HB v0.10.167, 0.10.169).
         const ma = masterAdvantage(this, targets[0].actor, { name: targets[0].name });
         notes.push(...ma.notes);
         against = { values: [...against.values, ...fa.values, ...mk.values, ...ma.values], adv: [...against.adv, ...fa.adv, ...mk.adv, ...ma.adv], dis: [...against.dis, ...fa.dis, ...mk.dis, ...ma.dis] };
@@ -2264,6 +2264,11 @@ export class ArneyanItem extends Item {
       }
     }
     if (!this._canSpend(cost)) return false;
+    // A count worked out from the character that comes to nothing (Brace with no shield): nothing to spend, never free.
+    if (cost > 0 && this.system.uses?.formula && this.actor?.type === "character" && !(Number(this.system.uses.max) > 0) && !this.system.uses?.pool) {
+      ui.notifications.warn(`${this.name} has no uses now.`);
+      return false;
+    }
     const c = this.usesCount;
     if (cost > 0 && c && c.value < cost) { const ok = await this._buyUseWithLuck(); if (ok) this._spentVia = "luck"; return ok; }
     if (cost > 0 && c) await c.item.update({ "system.uses.value": Math.max(0, c.value - cost) });
@@ -2438,6 +2443,12 @@ export class ArneyanItem extends Item {
     }
     // An innate spell that can't be cast now (Paralysed, silenced; not in the compendium) spends nothing.
     if (act.kind === "spell" && !(await this._innateReady(act))) return null;
+    // Hermit, Mountain Communion (HB v0.10.165): a Stun Attack made before you have moved this turn costs no ki.
+    if (act.name === "Stun Attack" && Number(act.cost ?? 1) > 0 && actor?.items?.some(i => ["ability", "feat"].includes(i.type) && i.name === "Mountain Communion")) {
+      const { turnInfo } = await import("./turns.mjs");
+      const t = turnInfo(actor);
+      if (t?.mine && !(Number(t.moved) > 0)) act = { ...act, cost: 0, text: `${act.text ? `${act.text} ` : ""}Mountain Communion: no ki (you haven't moved this turn).` };
+    }
     if (!(await this._spendFor(act))) return null;
     if (!(await this._spendActLuck(act))) return null;
     // An option with its own daily (weekly, monthly) count and no use of the item's (Animate Dead's free corpses,
@@ -2510,7 +2521,7 @@ export class ArneyanItem extends Item {
       const own = act.formula ? Math.round(byLevel(act.formula, cl, rollData)) : 0;
       const anc = !own && sys.kind === "ancestry" && actor?.type === "character" ? actor.getRollData?.()?.ancDC?.[act.ability || ancestryAbility(this)] : null;
       const dc = own || sys.dc || anc || (actor?.type === "character" ? ((sys.kind === "action" ? actor.system.martialDC : null) || actor.system.classDC) : actor?.system?.spellDC) || "";
-      // Disadvantage this creature puts on the save (Marked for Death, Mountain Communion), or may (Signature Style).
+      // Disadvantage this creature puts on the save (Marked for Death), and what its features add (Sanctioned Strike, Signature Style).
       const { saveEdges } = await import("./edges.mjs");
       const tgts = targetActors();
       const edges = saveEdges(actor, this, act, tgts.length === 1 ? tgts[0] : null);
@@ -2518,6 +2529,8 @@ export class ArneyanItem extends Item {
       const label = `${ARNEYAN.saveTypes[act.save] ?? act.save} save${dc ? ` DC ${dc}` : ""}`;
       buttons = `<button type="button" class="arn-save-btn" data-save="${esc(act.save)}" data-dc="${dc}" data-source="${esc(this.name)}"${dis ? ` data-dis="${esc(dis)}"` : ""}><i class="fa-solid fa-shield-halved"></i> ${label}${dis ? ` (Disadvantage: ${esc(dis)})` : ""}</button>`;
       for (const o of edges.optional) buttons += `<button type="button" class="arn-save-btn" data-save="${esc(act.save)}" data-dc="${dc}" data-source="${esc(this.name)}" data-dis="${esc(o.reason)}"${o.flag ? ` data-edge-flag="${esc(o.flag)}" data-edge-actor="${esc(actor?.uuid ?? "")}"` : ""}><i class="fa-solid fa-shield-halved"></i> ${label} with Disadvantage (${esc(o.label)})</button>`;
+      // What the creature's features add to this save (Sanctioned Strike's Bleeding, Signature Style's reach).
+      for (const n of edges.notes ?? []) buttons += `<p class="arn-card-meta">${esc(n)}</p>`;
     }
     // A reminder with a number worked out for you (Parry: half your Level, minimum 1, + Dexterity).
     const value = act.kind === "note" && act.formula ? (/d\d/i.test(act.formula) ? resolveFormula(act.formula, rollData) : String(byLevel(act.formula, cl, rollData))) : "";

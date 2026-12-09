@@ -8,16 +8,16 @@
  *   attack roll and deals one creature's damage, +1 for each other creature in it"): one attack per squad, from the
  *   panel. Skeletons and zombies form one squad together.
  * - Legion's Command (Wight Lord): each squad within 30ft makes one extra attack roll with Disadvantage (Advantage
- *   never cancels it; from 9th, none against the focus target), and a focus target: the first of your undead to attack
- *   it each round has Advantage.
+ *   never cancels it; from 9th, none against the focus target), and a focus target: while any of your undead are next
+ *   to it, it can't move away from them without a Reflex save against your spell DC (HB v0.10.169; it was Advantage).
  * - Undying Legion (Necromancer, 10th): once per day, every undead you controlled that was destroyed this encounter rises
  *   again with half its HP.
  * - Necrotic Aura (Necromancer, 6th): your raised undead get +2 Max HP per Necromancer level and +1 damage on a hit
  *   (companions.mjs keeps them in line).
  * - Soul Snare (Soul Binder): when a foe drops in an encounter, the Soul Binder's player gets a card to bind its soul,
  *   if they or their undead did it (once per round).
- * - Pack Tactics (Beast Master): the companion's first attack each round against its master's marked prey has
- *   Advantage, and the card reminds you that one hit a round can carry a Hunter's Trick.
+ * - Pack Tactics (Beast Master): the companion's first hit each round against its master's marked prey deals one extra
+ *   damage die (HB v0.10.167; it was Advantage), and one hit a round can carry a Hunter's Trick (reminders on the card).
  *
  * Nothing is rolled or applied without a click.
  */
@@ -114,12 +114,12 @@ function withinOf(master, members, feet) {
   return !theirs.length || theirs.some(t => feetBetween(me, t) <= feet);
 }
 
-/** Legion's Command: direct your undead on the creature you've targeted (the first of them to attack it each round has Advantage). */
+/** Legion's Command: direct your undead on the creature you've targeted (it can't move away from them without a Reflex save). */
 export async function focusLegion(master) {
   const t = [...(game.user.targets ?? [])][0];
   if (!t?.actor) return ui.notifications.warn("Target the creature to focus on first.");
   await master.setFlag(SYS, "legionFocus", t.actor.uuid);
-  return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: master }), content: `<div class="arn-card"><p><i class="fa-solid fa-crosshairs"></i> Legion's Command: ${esc(master.name)}'s undead focus on ${esc(t.name)}. The first of them to attack it each round has Advantage.</p></div>` });
+  return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: master }), content: `<div class="arn-card"><p><i class="fa-solid fa-crosshairs"></i> Legion's Command: ${esc(master.name)}'s undead focus on ${esc(t.name)}. While any of them are next to it, it can't move away from them without a Reflex save against ${esc(master.name)}'s spell DC${Number(master.system?.spellDC) ? ` (DC ${Number(master.system.spellDC)})` : ""}.</p></div>` });
 }
 
 /* -------------------------------------------- */
@@ -127,9 +127,9 @@ export async function focusLegion(master) {
 /* -------------------------------------------- */
 
 /**
- * Advantage an attacker gets from its master's features against one target, for rollAttack: Pack Tactics (a Beast
- * Master's companion, its first attack each round against the marked prey) and Legion's Command's focus (the first of
- * the undead to attack it each round). Marks the attack as used. Returns { values, adv, dis, notes }.
+ * What an attacker's master's features add against one target, for rollAttack. Since HB v0.10.167 and 0.10.169 neither
+ * gives Advantage: Pack Tactics is a reminder (the first hit each round on the marked prey deals one more damage die),
+ * and Legion's Command's focus holds the target in place (its card says so). Returns { values, adv, dis, notes }.
  */
 export function masterAdvantage(attacker, target, { name = "" } = {}) {
   const out = { ...NONE(), notes: [] };
@@ -137,23 +137,10 @@ export function masterAdvantage(attacker, target, { name = "" } = {}) {
   if (!info || !target) return out;
   const master = game.actors?.get(info.master);
   if (!master) return out;
-  // Companions aren't always in the encounter themselves: the round is their master's.
-  const stamp = roundKey(attacker) || roundKey(master);
   if (info.preset === "rangerCompanion" && feature(master, "Pack Tactics") && markedBy(target, master, "Marked Prey")) {
-    out.notes.push(`Pack Tactics: once per round, one hit on ${name || target.name} can carry ${master.name}'s Hunter's Trick in place of one of theirs.`);
-    if (!stamp || attacker.getFlag(SYS, "packFirst") !== stamp) {
-      if (stamp && attacker.isOwner) attacker.setFlag(SYS, "packFirst", stamp);
-      out.values.push(1);
-      out.adv.push(`Pack Tactics (first attack this round on ${master.name}'s marked prey)`);
-    }
+    out.notes.push(`Pack Tactics: the first hit each round on ${name || target.name} (${master.name}'s marked prey) deals one extra damage die, and once per round one hit can carry ${master.name}'s Hunter's Trick in place of one of theirs.`);
   }
-  if (info.preset === "raisedUndead" && feature(master, "Legion's Command") && master.getFlag(SYS, "legionFocus") === target.uuid) {
-    if (!stamp || master.getFlag(SYS, "focusUsed") !== stamp) {
-      if (stamp && master.isOwner) master.setFlag(SYS, "focusUsed", stamp);
-      out.values.push(1);
-      out.adv.push(`Legion's Command (the first of ${master.name}'s undead to attack the focus this round)`);
-    }
-  }
+  // Legion's Command's focus (HB v0.10.169): no Advantage now; it can't move away from your undead without a save.
   return out;
 }
 
@@ -196,7 +183,7 @@ async function soulSnareCard(binder, fallen) {
   const readers = game.users.filter(u => u.active && !u.isGM && binder.testUserPermission?.(u, "OWNER")).map(u => u.id);
   return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: binder }), whisper: readers.length ? readers : game.users.filter(u => u.isGM).map(u => u.id),
     content: `<div class="arn-card arn-oot"><header class="arn-card-title"><i class="fa-solid fa-ghost"></i> <span>${esc(binder.name)}: Soul Snare?</span></header>
-      <p>${esc(fallen.name)} dropped. If you or one of your undead did it (once per round), bind its soul: before passing on it gives one enemy Disadvantage on its next attack roll or save.${lvl >= 9 ? ` You gain ${temp} temporary HP (its Level).` : ""}</p>
+      <p>${esc(fallen.name)} dropped. If you or one of your undead did it (once per round), bind its soul: before passing on it tells you one thing about an enemy it fought beside (its weakest save, a Resistance, or what it means to do next; the GM answers).${lvl >= 9 ? ` You gain ${temp} temporary HP (its Level).` : ""}</p>
       <button type="button" class="arn-soul-snare" data-actor-uuid="${esc(binder.uuid)}" data-temp="${lvl >= 9 ? temp : 0}" data-name="${esc(fallen.name)}"><i class="fa-solid fa-ghost"></i> Bind its soul</button></div>` });
 }
 
@@ -382,7 +369,7 @@ export function registerLegion() {
       if (stamp) await binder.setFlag(SYS, "snareRound", stamp);
       const temp = Number(btn.dataset.temp) || 0;
       if (temp > (Number(binder.system.attributes?.hp?.temp) || 0)) await binder.update({ "system.attributes.hp.temp": temp });
-      await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: binder }), content: `<div class="arn-card"><p><i class="fa-solid fa-ghost"></i> Soul Snare: ${esc(binder.name)} binds ${esc(btn.dataset.name)}'s soul. Before passing on it gives one enemy Disadvantage on its next attack roll or save.${temp ? ` ${esc(binder.name)} gains ${temp} temporary HP.` : ""}</p></div>` });
+      await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: binder }), content: `<div class="arn-card"><p><i class="fa-solid fa-ghost"></i> Soul Snare: ${esc(binder.name)} binds ${esc(btn.dataset.name)}'s soul. Before passing on it tells ${esc(binder.name)} one thing about an enemy it fought beside: its weakest save, a Resistance, or what it means to do next.${temp ? ` ${esc(binder.name)} gains ${temp} temporary HP.` : ""}</p></div>` });
     }));
   });
 }

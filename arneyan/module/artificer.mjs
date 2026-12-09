@@ -54,7 +54,8 @@ export const INFUSIONS = {
   "Bloodhound's Edge": { on: "weapon", text: "Advantage on checks to track a creature it damaged in the last 24 hours.", rules: [{ key: "adv.check", value: "1", when: "to track a creature this weapon damaged in the last 24 hours" }] },
   "Reach Extended": { on: "melee", text: "+5ft reach.", rules: [{ key: "reach", value: "5", scoped: true }] },
   "Truth-Etched": { on: "tool", text: "Advantage on checks to detect forgeries, lies or magical disguises while in use.", rules: [{ key: "adv.check", value: "1", when: "to detect forgeries, lies or magical disguises with this tool" }] },
-  Deadweight: { on: "weapon", text: "Advantage on attacks against a Restrained, Prone or immobilised target.", rules: [{ key: "adv.attack", value: "1", when: "against a Restrained, Prone or otherwise immobilised target", scoped: true }] }
+  // HB v0.10.170: one extra damage die (was Advantage on the attack).
+  Deadweight: { on: "weapon", text: "+1 damage die against a Restrained, Prone or immobilised target.", rules: [{ key: "note.damage", value: "Deadweight: +1 damage die against a Restrained, Prone or immobilised target.", scoped: true }] }
 };
 
 export const SUIT_MODS = {

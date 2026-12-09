@@ -4,12 +4,12 @@
  *
  * - **Mount up / Dismount** (Token tools, horse icon): select the rider's token and target the mount's. The rider's
  *   token sits on the mount's, and they move together whichever one is moved ("it moves with your movement").
- * - While riding, the rider has a "Mounted" effect: Horsemanship's Advantage on the first melee attack each round and
+ * - While riding, the rider has a "Mounted" effect: Horsemanship (you and your mount both hit one creature: Fortitude or Prone; HB v0.10.166) and
  *   the mounted manoeuvres, Mounted Combatant's Advantage (a reminder: against an unmounted, smaller creature), and the
  *   saddle features' reminders (Saddle-Born, Lancer's Charge, Mounted Champion, Cavalry Strike, Mounted Dead Eye,
  *   Mounted Strike). A lance's Mounted mode is switched on (one-handed), and off again on dismounting.
  * - The mount has a "Ridden" effect from its rider's features: Advantage on saves against fear (Saddle-Born, Cavalry
- *   Strike), can't be Frightened (Mounted Combatant), attacks with Advantage (Horsemanship), and Mounted Champion's
+ *   Strike), can't be Frightened (Mounted Combatant), attacks as part of its rider's action (Horsemanship), and Mounted Champion's
  *   AC and saves (the rider's, when better: worked out as it mounts, and again when the rider's change).
  * - If the mount drops to 0 HP or falls Prone, the rider falls: a card with the Reflex save (DC 12) to land on their
  *   feet, else Prone in an adjacent space.
@@ -33,7 +33,8 @@ export const SADDLE_NOTES = ["Saddle-Born", "Lancer's Charge", "Mounted Champion
 export function riderRules(rider) {
   const out = [{ key: "note.attack", value: "Mounted: attackers choose you or your mount; area effects hit both. If your mount falls Prone or drops, you land Prone beside it (Reflex save DC 12 to land on your feet).", label: "Mounted" }];
   if (feature(rider, "Horsemanship (Dexterity)") || feature(rider, "Horsemanship")) {
-    out.push({ key: "adv.attack.first.melee", value: "1", label: "Horsemanship (from the saddle)" });
+    // HB v0.10.166: no Advantage from the saddle; you and your mount both hitting one creature knocks it Prone.
+    out.push({ key: "note.attack", value: "Horsemanship: when you and your mount both hit the same creature in a round, it makes a Fortitude save against your Class Save DC or is knocked Prone.", label: "Horsemanship" });
     out.push({ key: "note.attack", value: "Mounted manoeuvres: Mounted Charge (on a hit, a target no larger than your mount makes a Fortitude save against your Class Save DC or is knocked Prone; a lance still doubles its dice), Ride-By (your mount's remaining movement doesn't provoke from the creature you attacked), Overrun (once per round, in place of an attack, your mount moves through a smaller creature's space: Reflex save or Prone).", label: "Horsemanship" });
   }
   if (feature(rider, "Mounted Combatant")) out.push({ key: "adv.attack.first.melee", value: "1", when: "against an unmounted creature smaller than your mount", label: "Mounted Combatant" });
@@ -50,7 +51,8 @@ export function mountRules(rider, { ac = 0, saves = {} } = {}) {
   if (feature(rider, "Saddle-Born")) out.push({ key: "adv.save", value: "1", when: "vs fear and effects that would unseat its rider", label: "Saddle-Born" });
   if (feature(rider, "Cavalry Strike")) out.push({ key: "adv.save", value: "1", when: "vs fear", label: "Cavalry Strike" });
   if (feature(rider, "Mounted Combatant")) out.push({ key: "immune", value: "condition:frightened", label: "Mounted Combatant" });
-  if (feature(rider, "Horsemanship (Dexterity)") || feature(rider, "Horsemanship")) out.push({ key: "adv.attack", value: "1", label: "Horsemanship (attacks as part of its rider's action)" });
+  // HB v0.10.166: the mount attacks as part of its rider's action, with no Advantage.
+  if (feature(rider, "Horsemanship (Dexterity)") || feature(rider, "Horsemanship")) out.push({ key: "note.attack", value: "Horsemanship: it attacks as part of its rider's action. When it and its rider both hit the same creature in a round, that creature makes a Fortitude save against the rider's Class Save DC or is knocked Prone.", label: "Horsemanship" });
   if (feature(rider, "Mounted Champion")) {
     if (ac > 0) out.push({ key: "ac", value: String(ac), label: "Mounted Champion (the rider's AC)" });
     for (const [k, v] of Object.entries(saves)) if (v > 0) out.push({ key: `save.${k}`, value: String(v), label: "Mounted Champion (the rider's saves)" });

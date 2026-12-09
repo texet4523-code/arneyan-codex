@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-cloak-dagger.svg",
  "system": {
-  "description": "<p>The Guild is the continent-wide network out of Opal, working closely with Opal's government; many members worship Mask. Robins are its main force, trusted with most day-to-day jobs, and at this level the work is mostly theft and information.</p><ul><li><strong>Reshapes:</strong> Lockpicking and Exploit.</li><li><strong>Guild Contract:</strong> when your Exploit hits, the next ally to attack that target before your next turn has <strong>Advantage</strong>. It can land on the same hit as a Dirty Fighting contest.<ul><li>9th level: every ally's first attack against that target before your next turn has <strong>Advantage</strong>, and <strong>once per round</strong> you can pick a lock or slip a manacle as part of your movement.</li></ul></li><li><strong>Guild Signal:</strong> <strong>Advantage</strong> on checks to gather information for a Crow or Raven superior, and to recognise other Guild members by their signals and methods.</li></ul>",
+  "description": "<p>The Guild is the continent-wide network out of Opal, working closely with Opal's government; many members worship Mask. Robins are its main force, trusted with most day-to-day jobs, and at this level the work is mostly theft and information.</p><ul><li><strong>Reshapes:</strong> Lockpicking and Exploit.</li><li><strong>Guild Contract:</strong> when your Exploit hits, the next ally to hit that target before your next turn deals your Exploit die as extra damage. It can land on the same hit as a Dirty Fighting contest.<ul><li>9th level: every ally's first hit against that target before your next turn deals your Exploit die as extra damage, and <strong>once per round</strong> you can pick a lock or slip a manacle as part of your movement.</li></ul></li><li><strong>Guild Signal:</strong> in any city with a Guild presence, you make contact within an hour and can send or receive a message through it, and you recognise other Guild members by their signals and methods.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -27,7 +27,7 @@
    {
     "name": "Guild Contract",
     "level": 1,
-    "description": "<p>When your Exploit hits, the next ally to attack that target before your next turn has <strong>Advantage</strong>. It can land on the same hit as a Dirty Fighting contest.</p><p>9th level: every ally's first attack against that target before your next turn has <strong>Advantage</strong>, and <strong>once per round</strong> you can pick a lock or slip a manacle as part of your movement.</p>",
+    "description": "<p>When your Exploit hits, the next ally to hit that target before your next turn deals your Exploit die as extra damage. It can land on the same hit as a Dirty Fighting contest.</p><p>9th level: every ally's first hit against that target before your next turn deals your Exploit die as extra damage, and <strong>once per round</strong> you can pick a lock or slip a manacle as part of your movement.</p>",
     "uses": {
      "value": 0,
      "max": 0,
@@ -43,35 +43,21 @@
       "target": "target",
       "rounds": "1",
       "statuses": [],
-      "rules": [
-       {
-        "key": "adv.against.first",
-        "value": "1",
-        "when": "",
-        "label": ""
-       }
-      ]
+      "rules": []
      }
     ]
    },
    {
     "name": "Guild Signal",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on checks to gather information for a Crow or Raven superior, and to recognise other Guild members by their signals and methods.</p>",
+    "description": "<p>In any city with a Guild presence, you make contact within an hour and can send or receive a message through it, and you recognise other Guild members by their signals and methods.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.check",
-      "value": "1",
-      "when": "gathering information for a Crow or Raven; identifying Guild members by signals",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    }

@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-oak-leaf.svg",
  "system": {
-  "description": "<p>Druids who have walked close to the boundary between divine and arcane magic. They don't cross it, but they stand at the edge and look over. They work the Nalwood's arcane field and the magic-rich groves of the Forest of Myllnoris.</p><ul><li><strong>Reshapes:</strong> your spells (Verdant Power) and, from 6th level, Turn of Seasons.</li><li><strong>Verdant Power:</strong> <strong>once per round</strong>, one creature your spell damages takes extra damage equal to your Wisdom modifier. Once you have Turn of Seasons, this is in addition to the season you choose, and in Summer it applies to two creatures.<ul><li>9th level: three creatures in Summer.</li></ul></li><li><strong>Deep Roots:</strong> Dispel Magic joins your Druid list, and you have <strong>Advantage</strong> on checks to identify magic.</li></ul>",
+  "description": "<p>Druids who have walked close to the boundary between divine and arcane magic. They don't cross it, but they stand at the edge and look over. They work the Nalwood's arcane field and the magic-rich groves of the Forest of Myllnoris.</p><ul><li><strong>Reshapes:</strong> your spells (Verdant Power) and, from 6th level, Turn of Seasons.</li><li><strong>Verdant Power:</strong> <strong>once per round</strong>, one creature your spell damages takes extra damage equal to your Wisdom modifier. Once you have Turn of Seasons, this is in addition to the season you choose, and in Summer it applies to two creatures.<ul><li>9th level: three creatures in Summer.</li></ul></li><li><strong>Deep Roots:</strong> Dispel Magic joins your Druid list, and you know the school of any magic you touch.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -48,21 +48,14 @@
    {
     "name": "Deep Roots",
     "level": 1,
-    "description": "<p>Dispel Magic joins your Druid list, and you have <strong>Advantage</strong> on checks to identify magic.</p>",
+    "description": "<p>Dispel Magic joins your Druid list, and you know the school of any magic you touch.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.check",
-      "value": "1",
-      "when": "to identify magic",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    }

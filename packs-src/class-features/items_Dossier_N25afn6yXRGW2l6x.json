@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-hood.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> After a successful Case Target check you have <strong>Advantage</strong> on checks to track or tail that creature for a day, and it is your Studied target from the start of your next fight with it.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> After a successful Case Target check, for a day you always know which way that creature went and roughly how far ahead it is, and it is your Studied target from the start of your next fight with it.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -51,14 +51,7 @@
     "spendAny": false
    }
   ],
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": "1",
-    "when": "to track or tail a creature you made a successful Case Target check against (for a day)",
-    "label": ""
-   }
-  ],
+  "rules": [],
   "toggle": false,
   "active": false,
   "applies": [

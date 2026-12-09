@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-sword-spin.svg",
  "system": {
-  "description": "<p>Your bonded weapon is more than a tool: it is a partner, more attuned to you with every spell channelled through it. It is found among the bladesingers of Aldorethi, sworn to Daeric Khyrmin, and the lone masters who take one pupil and bond them to one blade.</p><ul><li><strong>Reshapes:</strong> Arcane Cascade.</li><li><strong>Bladesong:</strong> while you wield only your bonded weapon (nothing in your other hand) and wear light armour or none, you have +1 AC and +<strong>10ft</strong> speed, and the creature your Spellstrike hits has <strong>Disadvantage</strong> on any <strong>Reflex save</strong> against that Spellstrike's spell.<ul><li>9th level: <strong>once per round</strong>, when an attack against you that has <strong>Disadvantage</strong> from Arcane Cascade misses, you can move up to <strong>10ft</strong> at once. This movement doesn't provoke Attacks of Opportunity.</li></ul></li><li><strong>Attuned Edge:</strong> your bonded weapon counts as magical for overcoming Resistance. If it is lost or destroyed, you can bond a replacement of the same type after a 1-hour ritual at no cost.</li><li><strong>Bonded Lore:</strong> <strong>Advantage</strong> on checks to identify weapons and the magic in them.</li></ul>",
+  "description": "<p>Your bonded weapon is more than a tool: it is a partner, more attuned to you with every spell channelled through it. It is found among the bladesingers of Aldorethi, sworn to Daeric Khyrmin, and the lone masters who take one pupil and bond them to one blade.</p><ul><li><strong>Reshapes:</strong> Arcane Cascade.</li><li><strong>Bladesong:</strong> while you wield only your bonded weapon (nothing in your other hand) and wear light armour or none, you have +1 AC and +<strong>10ft</strong> speed, and the creature your Spellstrike hits has <strong>Disadvantage</strong> on any <strong>Reflex save</strong> against that Spellstrike's spell.<ul><li>9th level: <strong>once per round</strong>, when an attack against you that has <strong>Disadvantage</strong> from Arcane Cascade misses, you can move up to <strong>10ft</strong> at once. This movement doesn't provoke Attacks of Opportunity.</li></ul></li><li><strong>Attuned Edge:</strong> your bonded weapon counts as magical for overcoming Resistance. If it is lost or destroyed, you can bond a replacement of the same type after a 1-hour ritual at no cost.</li><li><strong>Bonded Lore:</strong> holding a weapon for a minute tells you its magic properties.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -52,21 +52,14 @@
    {
     "name": "Bonded Lore",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on checks to identify weapons and the magic in them.</p>",
+    "description": "<p>Holding a weapon for a minute tells you its magic properties.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.check",
-      "value": "1",
-      "when": "to identify weapons and the magic in them",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    }

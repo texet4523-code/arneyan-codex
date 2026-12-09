@@ -85,7 +85,8 @@ assert.ok(!feat("Finishing Blow").system.rules.length && !feat("Lethal Dose").sy
 
 /* Edges */
 assert.match(src("edges.mjs"), /Marked for Death \(your Dossier\)/);
-assert.match(src("edges.mjs"), /Mountain Communion \(you haven't moved this turn\)/);
+assert.doesNotMatch(src("edges.mjs"), /Mountain Communion \(you haven't moved this turn\)/, "HB v0.10.165: a free Stun Attack, not Disadvantage");
+assert.match(src("documents.mjs"), /Mountain Communion: no ki \(you haven't moved this turn\)/);
 assert.match(src("documents.mjs"), /const edges = saveEdges\(actor, this, act, tgts\.length === 1 \? tgts\[0\] : null\)/);
 
 /* Monk */

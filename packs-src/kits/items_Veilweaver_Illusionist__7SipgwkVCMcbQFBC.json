@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-domino-mask.svg",
  "system": {
-  "description": "<p>The Opal Mages Guild Association (O.M.G.A.) trains illusionists to serve Opal as spies, interrogators and propagandists.</p><ul><li><strong>Reshapes:</strong> your Eye for the False and Disguise.</li><li><strong>Perfect Impersonation:</strong> <strong>Advantage</strong> on Disguise checks to impersonate a specific person.</li><li><strong>Interrogator's Edge:</strong> a creature that fails a <strong>Will save</strong> against one of your Enchantment or Illusion spells has <strong>Disadvantage</strong> on its next <strong>Will save</strong> against you this encounter.<ul><li>9th level: on its next two <strong>Will saves</strong> against you.</li></ul></li><li><strong>State Authority:</strong> <strong>Advantage</strong> on Charisma checks that invoke the authority of a state or order you serve, and on long-term social infiltration.</li></ul>",
+  "description": "<p>The Opal Mages Guild Association (O.M.G.A.) trains illusionists to serve Opal as spies, interrogators and propagandists.</p><ul><li><strong>Reshapes:</strong> your Eye for the False and Disguise.</li><li><strong>Perfect Impersonation:</strong> after an hour studying a specific person, only those who know them closely get a check to see through your impersonation of them.</li><li><strong>Interrogator's Edge:</strong> a creature that fails a <strong>Will save</strong> against one of your Enchantment or Illusion spells answers one question you ask it this encounter truthfully, without knowing it has.<ul><li>9th level: two questions.</li></ul></li><li><strong>State Authority:</strong> officials of the state or order you serve treat your word as an order from your superior, unless it plainly contradicts theirs.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -27,69 +27,49 @@
    {
     "name": "Perfect Impersonation",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on Disguise checks to impersonate a specific person.</p>",
+    "description": "<p>After an hour studying a specific person, only those who know them closely get a check to see through your impersonation of them.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.check",
-      "value": "1",
-      "when": "Disguise to impersonate a specific person",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
-    "active": false,
-    "applies": [
-     {
-      "name": "Veilweaver's Mark",
-      "target": "target",
-      "rounds": "encounter",
-      "statuses": [],
-      "rules": [
-       {
-        "key": "adv.save.will",
-        "value": "-1",
-        "when": "",
-        "label": ""
-       }
-      ]
-     }
-    ]
+    "active": false
    },
    {
     "name": "Interrogator's Edge",
     "level": 1,
-    "description": "<p>A creature that fails a <strong>Will save</strong> against one of your Enchantment or Illusion spells has <strong>Disadvantage</strong> on its next <strong>Will save</strong> against you this encounter.</p><p>9th level: on its next two <strong>Will saves</strong> against you.</p>",
+    "description": "<p>A creature that fails a <strong>Will save</strong> against one of your Enchantment or Illusion spells answers one question you ask it this encounter truthfully, without knowing it has.</p><p>9th level: two questions.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
-    "save": "will"
+    "save": "will",
+    "rules": [
+     {
+      "key": "note.spell",
+      "value": "Interrogator's Edge: a creature that fails a Will save against one of your Enchantment or Illusion spells answers {1:one question, 9:two questions} you ask it this encounter truthfully, without knowing it has.",
+      "when": "",
+      "label": ""
+     }
+    ],
+    "toggle": false,
+    "active": false
    },
    {
     "name": "State Authority",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on Charisma checks that invoke the authority of a state or order you serve, and on long-term social infiltration.</p>",
+    "description": "<p>Officials of the state or order you serve treat your word as an order from your superior, unless it plainly contradicts theirs.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Persuasion invoking O.M.G.A. authority; long-term social infiltration",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    }

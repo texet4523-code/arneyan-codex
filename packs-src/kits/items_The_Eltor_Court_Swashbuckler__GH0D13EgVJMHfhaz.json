@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-sparkling-sabre.svg",
  "system": {
-  "description": "<p>The refined court-fencing of Eltor: every fight a performance, every wound a statement. It is learned too in Holfast's halls and among the high elves of Myllnoris.</p><ul><li><strong>Reshapes:</strong> Opening Flourish.</li><li><strong>Every Move a Statement:</strong> Opening Flourish applies to your first two hits each round.<ul><li>9th level: when you hit the same creature with both of those hits, it has <strong>Disadvantage</strong> on the save against the Bravado you use on that second hit.</li></ul></li><li><strong>Court Bearing:</strong> <strong>Advantage</strong> on Persuasion and Performance checks in formal settings, and on checks to impress nobles at court.</li></ul>",
+  "description": "<p>The refined court-fencing of Eltor: every fight a performance, every wound a statement. It is learned too in Holfast's halls and among the high elves of Myllnoris.</p><ul><li><strong>Reshapes:</strong> Opening Flourish.</li><li><strong>Every Move a Statement:</strong> Opening Flourish applies to your first two hits each round.<ul><li>9th level: when you hit the same creature with both of those hits and it fails its save against the Bravado you use on that second hit, it suffers both Taunt and Rattle.</li></ul></li><li><strong>Court Bearing:</strong> at any court you secure an audience with a noble within a day.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -27,7 +27,7 @@
    {
     "name": "Every Move a Statement",
     "level": 1,
-    "description": "<p>Opening Flourish applies to your first two hits each round.</p><p>9th level: when you hit the same creature with both of those hits, it has <strong>Disadvantage</strong> on the save against the Bravado you use on that second hit.</p>",
+    "description": "<p>Opening Flourish applies to your first two hits each round.</p><p>9th level: when you hit the same creature with both of those hits and it fails its save against the Bravado you use on that second hit, it suffers both Taunt and Rattle.</p>",
     "uses": {
      "value": 0,
      "max": 0,
@@ -41,27 +41,14 @@
    {
     "name": "Court Bearing",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on Persuasion and Performance checks in formal settings, and on checks to impress nobles at court.</p>",
+    "description": "<p>At any court you secure an audience with a noble within a day.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Persuasion and Performance in formal social settings",
-      "label": ""
-     },
-     {
-      "key": "adv.check",
-      "value": "1",
-      "when": "impressing nobles or attending court functions",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    }

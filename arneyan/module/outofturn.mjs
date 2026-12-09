@@ -11,6 +11,7 @@ import { feetBetween } from "./qol.mjs";
 import { statusesOf } from "./effects.mjs";
 import { outcomeFor } from "./rolls.mjs";
 import { reachFeet, markedBy, movementFeet } from "./turns.mjs";
+import { shieldData } from "./data/actor-models.mjs";
 
 const SYS = "arneyan";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -29,6 +30,10 @@ export const PROMPTS = [
   { item: "Flourish Manoeuvres", act: "Acrobatic Escape", on: "hit", who: "self", text: "Acrobatic Escape: halve this attack's damage, then move up to 10ft without provoking." },
   { item: "Flourish Manoeuvres", act: "Cut Off", on: "attack", who: "ally", need: "bravado", text: "Cut Off: it failed its save against your Bravado this round or last and made an attack roll (weapon or spell) against an ally within your reach: one melee attack against it." },
   { item: "Uncanny Dodge", act: "Uncanny Dodge", on: "hit", who: "self", text: "Halve the damage (an attacker you can see)." },
+  // The Advantage sweep (HB v0.10.165 to 0.10.168): Evasive Manoeuvre, Showmanship, Armoured Fury.
+  { item: "Evasive Manoeuvre", on: "miss", who: "self", melee: true, text: "Evasive Manoeuvre (once per round, twice from 15th; not while surprised): move up to 10ft without provoking Attacks of Opportunity." },
+  { item: "Showmanship", on: "hit", who: "self", text: "Showmanship (once per encounter, twice from 9th): if one of your illusions is running within 30ft, swap places with it; the hit lands on the illusion instead, which ends it (a Phantasm takes the hit as normal)." },
+  { item: "Armoured Fury", on: "attack", who: "ally", need: "armouredFury", text: "Armoured Fury: it attacked someone other than you from within your reach while you rage in medium or heavy armour: an Attack of Opportunity against it." },
   // Swashbuckler: Perfect Parry (15th) and The Last Word (20th, once per encounter).
   { item: "Perfect Parry", label: "Perfect Parry", card: true, on: "hit", who: "self", melee: true, text: "Perfect Parry: if your Parry roll is a natural 16 or higher, it succeeds whatever the attack roll was, and you also Riposte, at no cost." },
   { item: "The Last Word", on: "hit", who: "self", text: "The Last Word (once per encounter): this hit misses instead, no roll and no Flourish Manoeuvre. A melee attack: Riposte it if you have a Flourish Manoeuvre left this round (a critical hit if it hits)." },
@@ -53,7 +58,8 @@ export const PROMPTS = [
   { item: "Path, Patron and Pact", act: "Hellfire Rebuke", on: "hurt", who: "self", text: "Hellfire Rebuke: if a creature damaged you, it takes fire damage, no save." },
   { item: "Primeval Will", act: "Primeval Will", on: "half", who: "self", text: "Temporary HP equal to twice your Barbarian level (three times with Dragon-kin Resilience) until the encounter ends." },
   { item: "Lay on Hands", act: "Mercy's Reach", on: "down", who: "ally", range: "aura", text: "Mercy's Reach: spend Lay on Hands points on it at once, with no touch, and end one condition on it." },
-  { item: "Guardian's Reach", on: "belowHalf", who: "ally", range: "reach", text: "Move up to half your speed to stand beside it, without provoking; attacks against it have Disadvantage until the start of your next turn." },
+  // Liberator (HB v0.10.165): an ally within 30ft; ending beside it, the next attack against it is made against you.
+  { item: "Guardian's Reach", on: "belowHalf", who: "ally", range: 30, text: "Move up to half your speed towards it (your full speed from 9th), without provoking. If you end next to it, the next attack against it before the start of your next turn is made against you instead, against your AC." },
   { item: "Combat Reflexes", act: "Attack of Opportunity", orItem: true, on: "leave", who: "self", text: "Attack of Opportunity: one melee attack (it left your reach; moving past or through it counts too, and Disengage prevents it)." },
   { item: "Run Them Down", on: "leave", who: "self", need: "raging", text: "Move up to half your speed after it; if you end beside it, attack it once." },
   { item: "Hold Ground", on: "endNear", who: "self", text: "Move 5ft without provoking. If you end that move next to an ally, its first attack before your next turn has Disadvantage." },
@@ -61,8 +67,16 @@ export const PROMPTS = [
   { item: "Brace and Fire", on: "charge", who: "self", text: "If it charged you: one ranged attack against it before it reaches you (Dead Eye applies). If it hits, it makes a Fortitude save against your Class Save DC or its charge stops." },
   // Ancestry traits (Character Creation).
   { item: "Stonebraced", on: "hit", who: "self", need: "crit", text: "Stonebraced (once per day): treat this critical hit as a normal hit." },
-  { item: "Mountain Endurance", on: "hurt", who: "self", reduce: "1d12 + @con.mod", text: "Mountain Endurance (once per day, when hit): reduce the damage by 1d12 + your Constitution modifier (never more than the hit did)." }
+  { item: "Mountain Endurance", on: "hurt", who: "self", reduce: "1d12 + @con.mod", text: "Mountain Endurance (once per day, when hit): reduce the damage by 1d12 + your Constitution modifier (never more than the hit did)." },
+  // Shield-Wall, Brace (HB v0.10.164): 1 Brace point, a hit on you or an ally beside you reduced by 1d6 + half your
+  // Fighter level (once per round, twice from 9th). The points: shield's AC bonus + 1, back when an encounter begins.
+  // Not counted for you: once a round (twice from 9th), and only for a hit (the card comes for any damage).
+  { item: "Brace", on: "hurt", who: "self", need: "brace", reduce: actor => braceDice(actor), text: "Brace (1 Brace point; once per round, twice from 9th; a hit only, not other damage): reduce this hit's damage by 1d6 + half your Fighter level (never more than the hit did)." },
+  { item: "Brace", on: "allyHurt", who: "ally", range: 5, need: "brace", reduce: actor => braceDice(actor), text: "Brace (1 Brace point; once per round, twice from 9th; a hit only, not other damage): reduce the hit on your ally beside you by 1d6 + half your Fighter level (never more than the hit did)." }
 ];
+
+/** Brace's reduction: 1d6 + half the Fighter level (round down). */
+export const braceDice = actor => { const h = Math.floor(levelIn(actor, "Fighter") / 2); return h > 0 ? `1d6 + ${h}` : "1d6"; };
 
 /* -------------------------------------------- */
 /*  Who could use what                          */
@@ -112,7 +126,7 @@ export function optionsFor(actor, ev, tests = {}) {
     // "{dc}": the creature's Class Save DC as a number; "{left}": the pool's points left (Misdirect, C42).
     const dcNow = Number(actor.system?.classDC) || 0;
     const text = String(p.text).replace(", DC {dc}", dcNow ? `, DC ${dcNow}` : " against your Class Save DC").replace("{left}", String(count?.value ?? "?"));
-    out.push({ item, act, text, key: `${[p.item].flat().join("/")}|${p.act ?? p.label ?? ""}`, ...(p.reduce ? { reduce: p.reduce } : {}), ...(p.label ? { label: p.label } : {}), ...(p.card ? { card: true } : {}) });
+    out.push({ item, act, text, key: `${[p.item].flat().join("/")}|${p.act ?? p.label ?? ""}`, ...(p.reduce ? { reduce: typeof p.reduce === "function" ? p.reduce(actor) : p.reduce } : {}), ...(p.label ? { label: p.label } : {}), ...(p.card ? { card: true } : {}) });
   }
   // One button per option (Misdirect for yourself and for an ally is one option).
   return out.filter((o, i) => out.findIndex(x => x.key === o.key) === i);
@@ -129,7 +143,7 @@ function readers(actor) {
 }
 
 export function promptHtml(actor, what, options) {
-  const rows = options.map(o => `<div class="arn-oot-row"><button type="button" class="arn-oot-use" data-actor-uuid="${esc(actor.uuid)}" data-item-id="${esc(o.item.id)}" data-act="${esc(o.act?.name ?? "")}"${o.card ? ` data-card="${esc(o.label ?? "")}" data-text="${esc(o.text)}"` : ""}${o.reduce ? ` data-reduce="${esc(o.reduce)}" data-cap="${Number(o.cap) || 0}" data-after="${Number(o.after) || 0}"` : ""}>`
+  const rows = options.map(o => `<div class="arn-oot-row"><button type="button" class="arn-oot-use" data-actor-uuid="${esc(actor.uuid)}" data-item-id="${esc(o.item.id)}" data-act="${esc(o.act?.name ?? "")}"${o.card ? ` data-card="${esc(o.label ?? "")}" data-text="${esc(o.text)}"` : ""}${o.reduce ? ` data-reduce="${esc(o.reduce)}" data-cap="${Number(o.cap) || 0}" data-after="${Number(o.after) || 0}"${o.target ? ` data-target-uuid="${esc(o.target)}"` : ""}` : ""}>`
     + `<i class="fa-solid fa-bolt"></i> ${esc(o.act?.name ?? o.label ?? o.item.name)}</button> <span class="arn-tiny">${esc(o.text)}</span></div>`).join("");
   return `<div class="arn-card arn-oot"><header class="arn-card-title"><i class="fa-solid fa-hand"></i> <span>${esc(actor.name)}: out of turn?</span></header>
     <p>${esc(what)}</p>${rows}<p class="arn-card-meta">Only if you want it, and only one out-of-turn use a round unless a feature says otherwise.</p></div>`;
@@ -174,6 +188,14 @@ export const TESTS = {
     return !me || !them || feetBetween(me, them) <= reachFeet(actor);
   },
   raging: actor => features(actor).some(i => i.system?.toggle && i.system.active && /^rage$/i.test(i.name)),
+  // Brace: a shield carried and a Brace point left (no shield: no points, never free).
+  brace: (actor, ev, item) => shieldData(actor).brace > 0 && (Number(item?.system?.uses?.value) || 0) >= 1,
+  // Armoured Fury: raging in medium or heavy armour, and the attacker within your reach (the ally needn't be).
+  armouredFury: (actor, ev) => {
+    if (!TESTS.raging(actor) || !(actor?.items ?? []).some(i => i.type === "armour" && i.system?.equipped && ["medium", "heavy"].includes(i.system?.category))) return false;
+    const scene = sceneOf(actor), me = tokenIn(scene, actor), them = ev.attacker ? tokenIn(scene, ev.attacker) : null;
+    return !me || !them || feetBetween(me, them) <= reachFeet(actor);
+  },
   // The creature hit is the mount you're riding (mounted.mjs: the mount's token carries its rider's token id).
   myMount: (actor, ev) => {
     const by = ev.victimToken?.flags?.[SYS]?.riddenBy;
@@ -272,7 +294,7 @@ export async function onHurt(actor, { before, after, max }) {
   let posted = 0;
   const half = (Number(max) || 0) / 2;
   // Primeval Will: "to half your HP or less"; Guardian's Reach: "below half HP".
-  const ons = (self) => [self ? "hurt" : null, self && before > half && after <= half ? "half" : null, !self && before >= half && after < half ? "belowHalf" : null, !self && before > 0 && after <= 0 ? "down" : null].filter(Boolean);
+  const ons = (self) => [self ? "hurt" : "allyHurt", self && before > half && after <= half ? "half" : null, !self && before >= half && after < half ? "belowHalf" : null, !self && before > 0 && after <= 0 ? "down" : null].filter(Boolean);
   if (actor.type === "character") {
     // A reduction (Mountain Endurance) is never more than this hit took.
     const options = ons(true).flatMap(on => optionsFor(actor, { on, self: true }, TESTS)).map(o => (o.reduce ? { ...o, cap: before - after, after } : o));
@@ -281,8 +303,10 @@ export async function onHurt(actor, { before, after, max }) {
   if (!me) return posted;
   for (const pc of pcs(scene).filter(p => p.id !== me.id && sameSide(p, me))) {
     const feet = feetBetween(pc, me);
-    const options = ons(false).flatMap(on => optionsFor(pc.actor, { on, self: false, feet }, TESTS));
-    if (options.length) { await post(pc.actor, `${actor.name} ${after <= 0 ? "drops to 0 HP" : "drops below half its HP"} (${feet}ft from you).`, options); posted++; }
+    // A reduction for an ally (Brace) works on the ally's HP, never more than this hit took.
+    const options = ons(false).flatMap(on => optionsFor(pc.actor, { on, self: false, feet }, TESTS)).map(o => (o.reduce ? { ...o, cap: before - after, after, target: actor.uuid } : o));
+    const what = after <= 0 && before > 0 ? "drops to 0 HP" : before >= half && after < half ? "drops below half its HP" : `takes ${before - after} damage`;
+    if (options.length) { await post(pc.actor, `${actor.name} ${what} (${feet}ft from you).`, options); posted++; }
   }
   return posted;
 }
@@ -367,6 +391,19 @@ export function registerOutOfTurn() {
         const { resolveFormula } = await import("./rolls.mjs");
         const roll = await new Roll(resolveFormula(btn.dataset.reduce, actor.getRollData?.() ?? {})).evaluate();
         const back = Math.min(roll.total, Number(btn.dataset.cap) || 0);
+        // An ally's hit (Brace): healed back on the ally, through the GM where the player doesn't own it.
+        const other = btn.dataset.targetUuid && btn.dataset.targetUuid !== actor.uuid ? await fromUuid(btn.dataset.targetUuid).catch(() => null) : null;
+        if (other) {
+          const { applyDamageTo } = await import("./chat.mjs");
+          // Below 0 HP it goes back to where the hit would have left it (as for your own), not up from 0.
+          const was = Number(btn.dataset.after) || 0, to = was + back;
+          let line = `${back} HP back`;
+          if (was < 0 && to <= 0) {
+            if (other.isOwner) await other.update({ "system.attributes.hp.value": to });
+            else line = `its HP should be ${to} (the GM sets it)`;
+          } else await applyDamageTo([other], was < 0 ? to : back, { mult: -1 }, { source: item.name, what: `${other.name} braced` });
+          return roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(item.img)}" alt=""> <span>${esc(item.name)}</span></header><p>The hit on ${esc(other.name)} is reduced by ${roll.total}: ${line}${back < roll.total ? ` (all the hit took)` : ""}.</p></div>` });
+        }
         // Healing below 0 HP starts from 0 (Codex), so from there it heals to where the hit would have left it.
         const after = Number(btn.dataset.after) || 0;
         if (after < 0 && after + back <= 0) await actor.update({ "system.attributes.hp.value": after + back });

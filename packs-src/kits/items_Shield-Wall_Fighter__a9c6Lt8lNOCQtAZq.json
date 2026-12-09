@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-swordman.svg",
  "system": {
-  "description": "<p>The shield-walls of Dul Khagul and its Jotunas allies, the Boldock Wall, and any drilled company that fights shoulder to shoulder.</p><ul><li><strong>Reshapes:</strong> you always take Shield Guard (Weapon Training), and Overlapping Shields joins it.</li><li><strong>Overlapping Shields:</strong> while you carry a shield, ranged attacks against you and one adjacent ally you choose at the start of your turn have <strong>Disadvantage</strong>.<ul><li>9th level: Overlapping Shields covers every ally adjacent to you.</li></ul></li><li><strong>Drilled:</strong> <strong>Advantage</strong> on etiquette checks with soldiers and dwarven clans, and you are trusted on sight by any company that fights in a shield-wall.</li></ul>",
+  "description": "<p>The shield-walls of Dul Khagul and its Jotunas allies, the Boldock Wall, and any drilled company that fights shoulder to shoulder.</p><ul><li><strong>Reshapes:</strong> you always take Shield Guard (Weapon Training), and Brace joins it.</li><li><strong>Brace:</strong> while you carry a shield, you have Brace points equal to its AC bonus + 1 (2 for a Medium shield, 3 for a Large one, 4 for a Tower Shield). You regain them when an encounter begins.<ul><li>Once per round, out of turn, when a hit lands on you or an ally adjacent to you, you can spend 1 Brace point to reduce its damage by <strong>1d6</strong> + half your Fighter level (round down).</li><li>9th level: you can use Brace <strong>twice per round</strong>, spending 1 point each time.</li></ul></li><li><strong>Drilled:</strong> <strong>Advantage</strong> on etiquette checks with soldiers and dwarven clans, and you are trusted on sight by any company that fights in a shield-wall.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,7 +16,7 @@
    {
     "name": "Reshapes",
     "level": 1,
-    "description": "<p>You always take Shield Guard (Weapon Training), and Overlapping Shields joins it.</p>",
+    "description": "<p>You always take Shield Guard (Weapon Training), and Brace joins it.</p>",
     "uses": {
      "value": 0,
      "max": 0,
@@ -25,25 +25,45 @@
     "save": ""
    },
    {
-    "name": "Overlapping Shields",
+    "name": "Brace",
     "level": 1,
-    "description": "<p>While you carry a shield, ranged attacks against you and one adjacent ally you choose at the start of your turn have <strong>Disadvantage</strong>.</p><p>9th level: Overlapping Shields covers every ally adjacent to you.</p>",
+    "description": "<p>While you carry a shield, you have Brace points equal to its AC bonus + 1 (2 for a Medium shield, 3 for a Large one, 4 for a Tower Shield). You regain them when an encounter begins.</p><p>Once per round, out of turn, when a hit lands on you or an ally adjacent to you, you can spend 1 Brace point to reduce its damage by <strong>1d6</strong> + half your Fighter level (round down).</p><p>9th level: you can use Brace <strong>twice per round</strong>, spending 1 point each time.</p>",
     "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
+     "value": 3,
+     "max": 3,
+     "per": "encounter",
+     "formula": "@shield.brace"
     },
     "save": "",
-    "rules": [
+    "activities": [
      {
-      "key": "adv.against.ranged",
-      "value": "-1",
-      "when": "",
-      "label": ""
+      "name": "Brace",
+      "kind": "heal",
+      "formula": "1d6 + floor(@cl / 2)",
+      "damageType": "",
+      "ability": "",
+      "save": "",
+      "text": "Once per round (twice from 9th), out of turn, when a hit lands on you or an ally adjacent to you: spend 1 Brace point to reduce its damage by 1d6 + half your Fighter level (apply it as healing to the one hit, no more than the hit took; the out-of-turn card does this for you).",
+      "minLevel": 0,
+      "maxLevel": 0,
+      "cost": 1,
+      "per": "",
+      "target": "",
+      "removeConditions": false,
+      "bonus": "",
+      "count": "",
+      "weapons": "",
+      "disadvantage": "",
+      "disUntil": 0,
+      "damageBonus": "",
+      "noStack": "",
+      "targetLevel": "",
+      "reaction": false,
+      "noDamage": false,
+      "effect": "",
+      "spendAny": false
      }
-    ],
-    "toggle": false,
-    "active": false
+    ]
    },
    {
     "name": "Drilled",

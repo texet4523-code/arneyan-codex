@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-wizard-face.svg",
  "system": {
-  "description": "<p>Tutored by a single master rather than any institution: no lecture hall, no cohort, just a master's attention and very high expectations.</p><ul><li><strong>Reshapes:</strong> your slots.</li><li><strong>Rote Learning:</strong> choose one 1st-level spell in your spellbook, drilled until you could cast it asleep. You can cast it from any slot of its level or higher, whatever spell that slot holds. When damage makes you lose any spell you are casting, you keep its slot.<ul><li>9th level: also one 2nd-level and one 3rd-level spell.</li></ul></li><li><strong>Master's Name:</strong> <strong>Advantage</strong> on checks with your master's peers, and on identifying magic made by your master's school.</li></ul>",
+  "description": "<p>Tutored by a single master rather than any institution: no lecture hall, no cohort, just a master's attention and very high expectations.</p><ul><li><strong>Reshapes:</strong> your slots.</li><li><strong>Rote Learning:</strong> choose one 1st-level spell in your spellbook, drilled until you could cast it asleep. You can cast it from any slot of its level or higher, whatever spell that slot holds. When damage makes you lose any spell you are casting, you keep its slot.<ul><li>9th level: also one 2nd-level and one 3rd-level spell.</li></ul></li><li><strong>Master's Name:</strong> your master's peers take you in as a guest, and you know magic made by your master's school on sight.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -41,21 +41,14 @@
    {
     "name": "Master's Name",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on checks with your master's peers, and on identifying magic made by your master's school.</p>",
+    "description": "<p>Your master's peers take you in as a guest, and you know magic made by your master's school on sight.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.check",
-      "value": "1",
-      "when": "with your master's peers, and on identifying magic made by your master's school",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    }
