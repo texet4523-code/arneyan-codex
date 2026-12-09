@@ -969,6 +969,47 @@ export function lowLightFix(actor, items = actor?.items ?? []) {
  * old value takes the new one. A GM's own numbers stay.
  */
 export const LEVELS_0190 = "0.10.138";
+/**
+ * M&T 0.10.109 and 0.10.110 (R-S95, R-S96): the Damage targets step up at Levels 11 and 17, and 22 monsters hit harder.
+ * A world copy (or an unlinked token's) of a Bestiary monster takes the compendium's new damage on each attack or power
+ * still at its old value (a GM's own numbers stay), and a solo's "as a normal creature" cap still at the old target
+ * takes the new one.
+ */
+export const DAMAGE_0185 = "0.10.185";
+const DAMAGE_RETUNE = {
+  "Abominable Yeti": { "Claw ×2": "1d6+4" }, "Death Knight": { "Greatsword ×2": "2d6+4" },
+  "Fire Giant": { Greatsword: "4d6+6", Boulder: "3d6+6" }, "Frost Giant": { "Two-handed axe": "4d6+6", Boulder: "3d8+6" },
+  "Horned Devil": { Fork: "1d8+4", Tail: "1d8+4", "Hurl Flame": "4d6" }, Marid: { "Trident ×2": "1d6+4", "Water Jet": "6d6" },
+  "Marsh Giant": { "Barbed harpoon": "4d6+6", "Thrown harpoon": "3d8+6" }, "Stone Giant": { Club: "4d6+6", Boulder: "3d8+6" },
+  "Slaad, Grey": { "Greatsword ×2": "1d6+2", Claw: "1d10+2" }, Tyrannosaurus: { Bite: "2d12+3", Tail: "1d8+3" },
+  ...Object.fromEntries(["Amethyst", "Blue", "Diabolic", "Empyreal", "Ghost", "Gold", "Magma", "Sapphire", "Silver", "Sovereign", "Underworld"]
+    .map(c => [`${c} Dragon, Young`, { Bite: "2d8+1", "Claw ×2": "1d6+1" }])),
+  "Shadow Dragon": { Bite: "2d8+1", "Claw ×2": "1d6+1" }
+};
+/** The changes for one world monster against its compendium entry `src`: { items, update } or null. Pure, for tests. */
+export function damageRetune(actor, src) {
+  if (!actor || !src) return null;
+  const old = DAMAGE_RETUNE[src.name] ?? {};
+  const items = [];
+  for (const it of actor.items ?? []) {
+    const was = old[it.name];
+    if (!was || String(it.system?.damage ?? "") !== was || it.flags?.arneyan?.keepCustom) continue;
+    const now = [...(src.items ?? [])].find(i => i.name === it.name && i.type === it.type);
+    if (!now || now.system?.damage === was) continue;
+    // A power's text: only its dice change, so a GM's own wording stays.
+    const text = String(it.system?.description ?? "");
+    items.push({ _id: it.id ?? it._id, "system.damage": now.system.damage,
+      ...(it.type !== "weapon" && text.includes(was) ? { "system.description": text.split(was).join(now.system.damage) } : {}) });
+  }
+  const CAP = /(Damage target for its Level in a round \()(\d+)(\))/;
+  const desc = String(actor.system?.details?.description ?? ""), want = CAP.exec(String(src.system?.details?.description ?? ""));
+  const have = CAP.exec(desc);
+  // Only a cap still at the old target for its Level (27 from 11th to 20th, then 28 to 30); a GM's own number stays.
+  const lvl = Number(src.system?.level), oldCap = lvl >= 11 && lvl <= 20 ? 27 : { 21: 28, 22: 29, 23: 29, 24: 30 }[lvl];
+  const update = have && want && have[2] !== want[2] && Number(have[2]) === oldCap && Number(actor.system?.level) === lvl
+    ? { "system.details.description": desc.replace(CAP, `$1${want[2]}$3`) } : {};
+  return items.length || Object.keys(update).length ? { items, update } : null;
+}
 export const LEVEL_MOVES = new Map([
   ["oz0Vpe42kH99pz15", [3, 4, {fort:1,ref:3,will:2}, {fort:2,ref:4,will:3}]],   // Allip
   ["b9YdEsbhMqT7c5Ov", [4, 5, {fort:2,ref:3,will:2}, {fort:2,ref:3,will:2}]],   // Apparition
@@ -1804,6 +1845,30 @@ export async function runMigration({ force = false, legacy = null } = {}) {
       console.warn("Arneyan | M&T 0.10.90 step", err);
     }
   }
+  // M&T 0.10.109 and 0.10.110 (R-S95, R-S96): the new Damage targets and the 22 monsters that hit harder.
+  if (due && newerThan(DAMAGE_0185, from) && !newerThan(DAMAGE_0185, version)) {
+    try {
+      const holders = [...game.actors, ...[...(game.scenes ?? [])].flatMap(s => [...(s.tokens ?? [])].filter(t => !t.actorLink && t.actor).map(t => t.actor))];
+      const bestiary = x => typeof x === "string" && (x.startsWith(`Compendium.${SYS}.monsters.`) || x.startsWith(`Compendium.${SYS}.kk-monsters.`));
+      for (const actor of holders) {
+        if (actor.type !== "npc") continue;
+        try {
+          const own = actor._stats?.compendiumSource ?? actor.flags?.core?.sourceId ?? "";
+          const src = bestiary(own) ? own : String((actor.isToken ? actor.baseActor : null)?._stats?.compendiumSource ?? "");
+          if (!bestiary(src)) continue;
+          const r = damageRetune(actor, await fetch(src));
+          if (!r) continue;
+          if (r.items.length) await actor.updateEmbeddedDocuments("Item", r.items, { arneyanMigration: true });
+          if (Object.keys(r.update).length) await actor.update(r.update, { arneyanMigration: true });
+          if (!actor.isToken) (notes.damage ??= []).push(actor.name);
+        } catch (err) {
+          console.warn(`Arneyan | damage targets: ${actor.name}`, err);
+        }
+      }
+    } catch (err) {
+      console.warn("Arneyan | M&T 0.10.110 step", err);
+    }
+  }
   // HB 0.10.95 (R-S18, R-S12, R-S14, R-S15): Low-Light Vision for eleven ancestries; name what left the books.
   if (due && newerThan(BOOKS_0195, from) && !newerThan(BOOKS_0195, version)) {
     try {
@@ -1903,8 +1968,8 @@ export async function runMigration({ force = false, legacy = null } = {}) {
   const overCap = [...new Set(notes.overCap ?? [])];
   const vision = [...new Set(notes.vision ?? [])];
   const ancestry = [...new Set(notes.ancestry ?? [])];
-  const sight = [...new Set(notes.sight ?? [])], gone = [...new Set(notes.gone ?? [])], levels = [...new Set(notes.levels ?? [])];
-  if (ancestry.length || vision.length || levels.length || sight.length || gone.length || overCap.length || res.items || res.world || notes.kept.length || left || notes.failed.length || scored.length || classAdded.length || classGone.length || classLater.length || kitReplaced.length || thief.length || phased.length || kkSolo.length) {
+  const sight = [...new Set(notes.sight ?? [])], gone = [...new Set(notes.gone ?? [])], levels = [...new Set(notes.levels ?? [])], hitHarder = [...new Set(notes.damage ?? [])];
+  if (ancestry.length || vision.length || levels.length || hitHarder.length || sight.length || gone.length || overCap.length || res.items || res.world || notes.kept.length || left || notes.failed.length || scored.length || classAdded.length || classGone.length || classLater.length || kitReplaced.length || thief.length || phased.length || kkSolo.length) {
     const gms = game.users.filter(u => u.isGM).map(u => u.id);
     const extra = res.world ? ` and ${res.world} in the Items directory` : "";
     const keptList = notes.kept.slice(0, 40).map(k => `<li>${esc(k.label)} (${esc(k.fields.join(", "))})</li>`).join("") + (notes.kept.length > 40 ? `<li>and ${notes.kept.length - 40} more</li>` : "");
@@ -1921,6 +1986,7 @@ export async function runMigration({ force = false, legacy = null } = {}) {
       + (kkSolo.length ? `<p><strong>Keeps &amp; Kingdoms v0.5.4</strong> (the Kingfissure Worm is on Running a Solo): updated ${esc(nameList(kkSolo))}. A copy still on 375 HP now has 110 a phase, and the two lines that spoke of Bloodied, where they still stood as printed, speak of a phase change. Nothing else of yours on it was touched.</p>` : "")
       + (thief.length ? `<p><strong>Thief Skills</strong> (books v0.10.49): added to ${esc(nameList(thief))} (a Rogue: Lockpicking, Traps, Pick Pocket and Climb; an Assassin: Traps). Mountaineering is now Climb. The Rogue's old Open Locks, Pick Pocket, Find/Disable/Set Trap and Climb checks are now these skills.</p>` : "")
       + (classLater.length ? `<p><strong>Now at a higher level</strong> (Handbook changes): these features now come later than these characters' level. Remove them until the character reaches it:</p><ul>${classLater.slice(0, 40).map(([who, names]) => `<li><strong>${esc(who)}:</strong> ${esc(nameList([...new Set(names)]))}</li>`).join("")}</ul>` : "")
+      + (hitHarder.length ? `<p><strong>Hit harder</strong> (Monsters &amp; Treasure v0.10.110: the new Damage targets; attacks you'd changed kept yours): ${esc(nameList(hitHarder))}.</p>` : "")
       + (levels.length ? `<p><strong>New Levels</strong> (Monsters &amp; Treasure v0.10.90; their saves follow the Level, other stats unchanged): ${esc(nameList(levels))}.</p>` : "")
       + (vision.length ? `<p><strong>Vision</strong> (Handbook v0.10.117: Drow, Duergar and Deep Gnomes have Deep darkvision; Bugbears, Half-Orcs, Hobgoblins and Orcs Low-Light Vision; Kobolds Darkvision 60ft; several peoples no special vision; Water Genasi Low-Light Vision; Tieflings see as their family does): ${esc(nameList(vision))}. Their ancestry, and their senses line where it still said the old vision, now match the book. Ancestry traits already on their sheets (the old sunlight lines) keep their old words: apply the ancestry again to refresh them.</p>` : "")
       + (ancestry.length ? `<p><strong>Ancestry traits</strong> (their once-a-day powers now have uses and buttons, with 1 Luck for another use where the book allows; Bite and Horns are weapons on the sheet): ${esc(nameList(ancestry))}. Uses already spent today count as full until the next rest.</p>` : "")

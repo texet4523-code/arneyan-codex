@@ -1,6 +1,14 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.184 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.185 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.185
+
+Synced with Monsters & Treasure 0.10.110.
+
+- **Damage targets step up:** a monster's Damage target is now 32 at Levels 11 to 16 and 38 at 17 to 20 (39 to 41 above), so high-tier foes keep their bite. A solo run as a normal creature has its attacks capped at the new figure.
+- **22 monsters hit harder** to match: the Young dragons (Blue, Sapphire, Magma, Underworld, Ghost, Silver, Gold, Amethyst, Diabolic, Empyreal, Sovereign) and the Shadow Dragon, the Marsh, Frost and Stone Giants and the Fire Giant, the Tyrannosaurus, the Abominable Yeti, the Death Knight, the Horned Devil, the Grey Slaad and the Marid. Their Attack, HP, AC and Level are unchanged.
+- Monsters already placed in a world update when the world does, unless you've edited them.
 
 ## What's new in 0.10.184
 

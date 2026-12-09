@@ -84,7 +84,7 @@
     "slots": 0,
     "price": "",
     "equipped": true,
-    "damage": "1d6+4",
+    "damage": "2d8+6",
     "damageType": "piercing",
     "ability": "str",
     "ranged": false,
@@ -113,7 +113,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-fire-silhouette.svg",
    "system": {
-    "description": "<p>As its action instead of its attacks, it blasts a <strong>60ft line</strong> of water; creatures in it make a @Check[ref|dc:21]{Reflex save DC 21} or take @Damage[6d6 bludgeoning]{6d6 bludgeoning damage} and are pushed <strong>20ft</strong>, half and not pushed on a success.</p>",
+    "description": "<p>As its action instead of its attacks, it blasts a <strong>60ft line</strong> of water; creatures in it make a @Check[ref|dc:21]{Reflex save DC 21} or take @Damage[8d6 bludgeoning]{8d6 bludgeoning damage} and are pushed <strong>20ft</strong>, half and not pushed on a success.</p>",
     "source": {
      "book": "mt",
      "page": 0
@@ -126,7 +126,7 @@
     },
     "save": "ref",
     "dc": 21,
-    "damage": "6d6",
+    "damage": "8d6",
     "damageType": "bludgeoning",
     "level": 0,
     "className": "",
