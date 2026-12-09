@@ -15,4 +15,7 @@ assert.deepEqual(F.fxDiff(new Set(["burning", "poisoned"]), new Set(["poisoned",
 assert.deepEqual(F.fxDiff(new Set(["burning"]), new Set(["poisoned"]), false), { add: [], remove: ["poisoned"] }, "setting off clears ours");
 // The last condition removed: the effects say none, even while core's actor.statuses still has it.
 assert.deepEqual([...F.wantedFx({ statuses: new Set(["burning"]), items: [], effects: [] })], [], "read from the effects, not a stale actor.statuses");
+// 0.10.196: Dead greys the token, and only that.
+assert.deepEqual([...F.wantedFx(actor(["dead", "burning"], [rage]))], ["dead"], "a corpse shows only Dead");
+assert.ok(F.TOKEN_FX.dead?.[0]?.saturation === 0);
 console.log("sync192 ok");

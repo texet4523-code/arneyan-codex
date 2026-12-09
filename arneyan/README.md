@@ -1,6 +1,10 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.195 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.196 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.196
+
+- **Dead tokens turn grey** (with Token Magic FX on), under the Dead skull, and lose any other glow or tint. A monster marked Dead is still hidden from the players a moment later, as before (the "Dead monsters' tokens" setting: hide, remove or leave); a character, companion or summons stays on the map, greyed.
 
 ## What's new in 0.10.195
 

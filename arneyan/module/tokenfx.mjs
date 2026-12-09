@@ -1,6 +1,6 @@
 /**
  * Token effects (Kieran, 9 Dec): conditions and states show on the token through Token Magic FX, when that module is
- * on. Burning flickers orange, Invisible shimmers, Raging glows red, Concentrating glows pale blue, Frightened and
+ * on. Dead turns grey, Burning flickers orange, Invisible shimmers, Raging glows red, Concentrating glows pale blue, Frightened and
  * Terrified tremble, Petrified turns to grey stone, Poisoned has a green tint.
  *
  * - Optional: without Token Magic FX nothing happens, and nothing else depends on it.
@@ -31,6 +31,8 @@ export const TOKEN_FX = {
   frightened: [{ filterType: "transform", padding: 10,
     animated: { translationX: { active: true, loopDuration: 140, val1: -0.012, val2: 0.012, animType: "syncCosOscillation" } } }],
   petrified: [{ filterType: "adjustment", saturation: 0, brightness: 0.85, contrast: 1.15, gamma: 1, red: 1, green: 1, blue: 1, alpha: 1, animated: {} }],
+  // Dead (Kieran, 9 Dec): the token goes grey and dark under its skull.
+  dead: [{ filterType: "adjustment", saturation: 0, brightness: 0.6, contrast: 1.05, gamma: 1, red: 1, green: 1, blue: 1, alpha: 1, animated: {} }],
   poisoned: [{ filterType: "adjustment", saturation: 1, brightness: 1, contrast: 1, gamma: 1, red: 0.75, green: 1.15, blue: 0.7, alpha: 1, animated: {} }]
 };
 
@@ -54,6 +56,8 @@ export function wantedFx(actor) {
     if (TOKEN_FX[k]) out.add(k);
   }
   if (isRaging(actor)) out.add("raging");
+  // The dead show only that: no flames or glow on a corpse.
+  if (out.has("dead")) return new Set(["dead"]);
   return out;
 }
 
@@ -104,7 +108,7 @@ const syncScene = () => { if (canvas?.ready) for (const t of canvas.tokens.place
 
 export function registerTokenFx() {
   game.settings.register(SYS, "tokenEffects", {
-    name: "Token effects", hint: "With Token Magic FX on: Burning tokens flicker orange, Invisible ones shimmer, Raging glows red, Concentrating glows blue, Frightened trembles, Petrified turns to stone, Poisoned looks green.",
+    name: "Token effects", hint: "With Token Magic FX on: Dead tokens turn grey, Burning tokens flicker orange, Invisible ones shimmer, Raging glows red, Concentrating glows blue, Frightened trembles, Petrified turns to stone, Poisoned looks green.",
     scope: "world", config: true, type: Boolean, default: true, onChange: () => syncScene()
   });
   const fromEffect = effect => { const a = effect?.parent; if (a?.documentName === "Actor") syncActor(a); };
