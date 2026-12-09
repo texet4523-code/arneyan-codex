@@ -33,6 +33,7 @@ export function versatileStep(formula) {
   return String(formula ?? "").replace(/^(\d*)d(4|6|8|10)\b/i, (m, n, d) => `${n}d${{ 4: 6, 6: 8, 8: 10, 10: 12 }[d]}`);
 }
 import { tidyDescription } from "./text.mjs";
+import { shownName } from "./names.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 const SYS = "arneyan";
@@ -1156,7 +1157,7 @@ export class ArneyanActor extends Actor {
       if (temp) {
         const newTemp = Math.max(hp.temp ?? 0, amount);
         await this.update({ "system.attributes.hp.temp": newTemp });
-        return { text: `${this.name} gains ${amount} temporary HP`, line: `${this.name} gains ${amount} temporary HP` };
+        return { text: `${shownName(this)} gains ${amount} temporary HP`, line: `${shownName(this)} gains ${amount} temporary HP` };
       }
       // Healing a creature below 0 HP first sets it to 0, then adds the rest (Codex, Death & Dying).
       const value = Math.min(maxHp, Math.max(0, before) + amount);
@@ -1167,14 +1168,14 @@ export class ArneyanActor extends Actor {
       await this.update({ "system.attributes.hp.value": value, ...(sub ? { "flags.arneyan.subdual": subLeft } : {}) }, { arneyanDowned: true });
       await this._syncDowned(before);
       const subText = sub ? `, ${sub - subLeft} non-lethal damage gone` : "";
-      return { text: `${this.name} heals ${value - before} HP (now ${value}/${maxHp})${subText}`, line: `${this.name} is healed for ${value - before} HP${subText}` };
+      return { text: `${shownName(this)} heals ${value - before} HP (now ${value}/${maxHp})${subText}`, line: `${shownName(this)} is healed for ${value - before} HP${subText}` };
     }
     const t = this.system.traits ?? { resist: [], immune: [], vuln: [] };
     // Immune to a particular spell (Shield stops Magic Missile): nothing gets through. A renamed spell's old name
     // still names it (HB 0.10.110: Jorhim's Magic Missile).
     const spellKey = n => { const l = String(n).toLowerCase().replace(/\s*\((?:at will|\d+\/day)\)$/, ""); return (SPELL_ALIASES[l] ?? l).toLowerCase(); };
     if (spell && (t.immune ?? []).some(x => /^spell:/i.test(String(x)) && spellKey(String(x).slice(6)) === spellKey(spell))) {
-      const text = `${this.name} is immune to ${spell}: no damage`;
+      const text = `${shownName(this)} is immune to ${spell}: no damage`;
       return { text, line: text };
     }
     if (mult !== 1) lines.push(mult === 0.5 ? "halved" : "doubled");
@@ -1269,7 +1270,7 @@ export class ArneyanActor extends Actor {
       const down = value <= 0;
       ChatMessage.create({
         speaker: ChatMessage.getSpeaker({ actor: this }),
-        content: `<div class="arn-card"><header class="arn-card-title">${esc(this.name)}: casting under threat?</header>
+        content: `<div class="arn-card"><header class="arn-card-title">${esc(shownName(this))}: casting under threat?</header>
           <p>Took ${dmg} damage on their own turn. If it came while they were casting a spell (not a cantrip): ${down ? "they are down, so the spell is lost with its slot, with no save." : `Fortitude save, DC ${dc} (10 or half the damage), or the spell is lost with its slot.`}</p>
           ${down ? "" : `<button type="button" class="arn-save-btn" data-save="fort" data-dc="${dc}" data-source="Casting Under Threat" data-actor-uuid="${this.uuid}"><i class="fa-solid fa-shield-halved"></i> Roll Fortitude save</button>`}</div>`
       });
@@ -1279,12 +1280,12 @@ export class ArneyanActor extends Actor {
     const steady = dmg > 0 ? (this.mods?.best?.("concentration.ignore") ?? 0) : 0;
     if (dmg > 0 && dmg <= steady && this.effects.some(e => e.flags?.[SYS]?.concentration)) {
       ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: this }),
-        content: `<div class="arn-card"><p>${esc(this.name)} took ${dmg} damage: concentration holds (${steady} or less never breaks it).</p></div>` });
+        content: `<div class="arn-card"><p>${esc(shownName(this))} took ${dmg} damage: concentration holds (${steady} or less never breaks it).</p></div>` });
     } else if (dmg > 0 && this.effects.some(e => e.flags?.[SYS]?.concentration)) {
       const dc = Math.max(10, Math.floor(dmg / 2));
       ChatMessage.create({
         speaker: ChatMessage.getSpeaker({ actor: this }),
-        content: `<div class="arn-card"><header class="arn-card-title">${esc(this.name)}: hold concentration?</header>
+        content: `<div class="arn-card"><header class="arn-card-title">${esc(shownName(this))}: hold concentration?</header>
           <p>Took ${dmg} damage. Fortitude save, DC ${dc} (10 or half the damage).${disrupt ? ` <strong>${esc(disruptName(disrupt))}:</strong> ${disruptName(disrupt) === "Spellbreaker" ? "a Spellstrike hit" : "the Weave falters"}, Disadvantage.` : ""}</p>
           <button type="button" class="arn-save-btn" data-save="fort" data-dc="${dc}" data-concentration="1"${disrupt ? ` data-disrupted="${esc(disruptName(disrupt))}"` : ""} data-actor-uuid="${this.uuid}"><i class="fa-solid fa-shield-halved"></i> Roll Fortitude save</button></div>`
       });
@@ -1292,7 +1293,7 @@ export class ArneyanActor extends Actor {
     // "Goblin takes 9 damage: 7 slashing, 2 fire (resists fire)", or "Goblin takes 7 slashing damage".
     const typed = taken.filter(x => x.amount > 0 || taken.length === 1);
     const kinds = typed.length > 1 ? `damage: ${typed.map(x => `${x.amount} ${x.type || "untyped"}`).join(", ")}` : `${typed[0]?.type ? `${typed[0].type} ` : ""}damage`;
-    const what = `${this.name} takes ${rolledDmg} ${subdual ? "non-lethal " : ""}${kinds}${lines.length ? ` (${lines.join(", ")})` : ""}${after.length ? `; ${toHp} to HP after ${after.join(" and ")}` : ""}`;
+    const what = `${shownName(this)} takes ${rolledDmg} ${subdual ? "non-lethal " : ""}${kinds}${lines.length ? ` (${lines.join(", ")})` : ""}${after.length ? `; ${toHp} to HP after ${after.join(" and ")}` : ""}`;
     const ko = subdual && value > 0 && (Number(this.flags?.[SYS]?.subdual) || 0) >= value;
     // A solo's real HP after the update (a new phase at full HP, or held at 1 for the round).
     const shown = soloNow ? Number(this.system.attributes.hp.value) : value;

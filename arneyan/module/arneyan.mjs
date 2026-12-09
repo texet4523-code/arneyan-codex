@@ -34,7 +34,7 @@ import { registerPeriodicUses } from "./periodic.mjs";
 import { registerStairs } from "./stairs.mjs";
 import { registerTokenizer } from "./tokenizer.mjs";
 import { registerFallen } from "./fallen.mjs";
-import { registerGmQol } from "./gmqol.mjs";
+import { registerGmQol, trueNameOf } from "./gmqol.mjs";
 import { registerWizard } from "./wizard.mjs";
 import { registerTokenIcons } from "./tokenicons.mjs";
 import { registerTokenFx } from "./tokenfx.mjs";
@@ -183,7 +183,10 @@ Hooks.once("init", () => {
       // With a token of your own selected: how far this one is (Kieran, 9 Dec, in place of the reach ring).
       let far = "";
       try { far = distanceLabel(this); } catch { /* only a convenience */ }
-      return [base, extra, far].filter(Boolean).join("\n");
+      // An unknown monster (R-F80): its real name, for the GM only.
+      let real = "";
+      try { real = trueNameOf(this.document); } catch { /* only a convenience */ }
+      return [base, real ? `(${real})` : "", extra, far].filter(Boolean).join("\n");
     }
     // Numbered conditions (Burning 2, Slowed 3) show their number on the icon.
     async _drawEffects(...args) {

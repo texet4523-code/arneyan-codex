@@ -12,8 +12,12 @@
  *   (with surprise bonuses) with the lowest Search DC among the hiding ambushers (an Assassin's Surprise counts its
  *   Hide one tier higher, books v0.10.35), or, when nobody hid, a Difficulty Tiers DC (Moderate 12 for a quiet approach, Hard 15 for a prepared ambush). The GM can mark the
  *   surprised, who lose the surprise round (round 1; the condition comes off when round 2 begins).
+ * - Hidden as the fight starts (R-F80, 9 Dec): when a combat begins, the GM gets a card with every combatant that is
+ *   hiding, its Search DC, and who on the other side spots it with passive awareness (and who doesn't), with buttons
+ *   to end the hiding of one that is spotted and to hide a monster's token from the players while nobody sees it.
  */
 import { ARNEYAN } from "./config.mjs";
+import { shownName } from "./names.mjs";
 import { toggleCondition, statusesOf } from "./effects.mjs";
 import { HIDE_TIERS, HIDE_IDS, hideTier, sensesOf, surpriseAwareness } from "./awareness.mjs";
 
@@ -46,7 +50,7 @@ export async function setHideTier(actor, tier, total = null) {
 export async function endHiding(actor, why = "") {
   if (!actor?.isOwner || !hideState(actor)) return false;
   await setHideTier(actor, null);
-  if (why) await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>${esc(actor.name)} ${esc(why)} and is no longer hidden.</p>` });
+  if (why) await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>${esc(shownName(actor))} ${esc(why)} and is no longer hidden.</p>` });
   return true;
 }
 
@@ -253,7 +257,42 @@ async function onSocket(msg, senderId) {
   if (tier) await postNotice(actor, tier, String(msg.sceneId ?? ""));
 }
 
+/** The hiders in a combat as it starts: [{ actor, token, tier, rows }] (rows: noticeRows). Pure on its inputs. */
+export function hiddenAtStart(combatants, tokens) {
+  const out = [];
+  for (const c of combatants) {
+    const actor = c.actor, tier = hideState(actor);
+    if (!actor || !tier) continue;
+    out.push({ actor, token: c.token ?? null, tier, rows: noticeRows(actor, tier, tokens) });
+  }
+  return out;
+}
+
+async function startCard(combat) {
+  // combatStart runs on the client that began the fight (a GM's).
+  if (!game.user.isGM || !game.settings.get(SYS, "hiddenAtStart")) return;
+  const scene = combat.scene ?? [...combat.combatants].find(c => c.token)?.token?.parent ?? canvas?.scene;
+  const list = hiddenAtStart([...combat.combatants], [...(scene?.tokens ?? [])]);
+  if (!list.length) return;
+  const blocks = list.map(h => {
+    const name = h.token?.name ?? shownName(h.actor);
+    const spot = h.rows.filter(r => r.spots), miss = h.rows.filter(r => !r.spots);
+    const npc = h.actor.type === "npc" && !h.actor.hasPlayerOwner;
+    const btns = [spot.length ? `<button type="button" class="arn-start-reveal" data-actor-uuid="${esc(h.actor.uuid)}"><i class="fa-solid fa-eye"></i> It's spotted: end its hiding</button>` : "",
+      npc && !spot.length && h.token && !h.token.hidden ? `<button type="button" class="arn-start-tokenhide" data-token-uuid="${esc(h.token.uuid)}"><i class="fa-solid fa-eye-slash"></i> Hide its token from the players</button>` : ""].join("");
+    return `<h4 class="arn-group">${esc(name)}: ${esc(h.tier.label)}, Search DC ${h.tier.dc}</h4>`
+      + `<p>${spot.length ? `Spotted by ${spot.map(r => `${esc(r.name)} (${r.awareness})`).join(", ")}.` : "Nobody on the other side spots it."}${miss.length ? ` Not by ${miss.map(r => `${esc(r.name)} (${r.awareness})`).join(", ")}.` : ""}</p>${btns}`;
+  }).join("");
+  return ChatMessage.create({ speaker: { alias: "Hidden as the fight starts" }, whisper: gmIds(),
+    content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-user-ninja"></i> <span>Hidden as the fight starts</span></header><div class="arn-card-meta">Their Hide results against each enemy's passive awareness (only you see this).</div>${blocks}</div>` });
+}
+
 export function registerStealth() {
+  game.settings.register(SYS, "hiddenAtStart", {
+    name: "Hidden as the fight starts", hint: "When a combat begins, whisper the GM who is hiding, their Search DC, and which enemies spot them with passive awareness.",
+    scope: "world", config: true, type: Boolean, default: true
+  });
+  Hooks.on("combatStart", combat => { startCard(combat).catch(err => console.warn("Arneyan | hidden at start", err)); });
   Hooks.once("ready", () => game.socket.on(SOCKET, onSocket));
   if (game.arneyan) Object.assign(game.arneyan, { hide: rollHide, search: rollSearch, surprise: surpriseDialog });
   Hooks.on("renderChatMessageHTML", (message, html) => {
@@ -261,6 +300,17 @@ export function registerStealth() {
     root?.querySelectorAll(".arn-hide-set").forEach(b => b.addEventListener("click", ev => { ev.preventDefault(); b.disabled = true; onHideSet(b).finally(() => setTimeout(() => { b.disabled = false; }, 1500)); }));
     root?.querySelectorAll(".arn-search-found").forEach(b => b.addEventListener("click", ev => { ev.preventDefault(); onSearchFound(b); }));
     root?.querySelectorAll(".arn-surprise-mark").forEach(b => b.addEventListener("click", ev => { ev.preventDefault(); onSurpriseMark(b); }));
+    root?.querySelectorAll(".arn-start-reveal").forEach(b => b.addEventListener("click", async ev => {
+      ev.preventDefault();
+      const actor = await fromUuid(b.dataset.actorUuid).catch(() => null);
+      if (actor && (await endHiding(actor, "is spotted as the fight starts"))) b.disabled = true;
+    }));
+    root?.querySelectorAll(".arn-start-tokenhide").forEach(b => b.addEventListener("click", async ev => {
+      ev.preventDefault();
+      if (!game.user.isGM) return;
+      const tok = await fromUuid(b.dataset.tokenUuid).catch(() => null);
+      if (tok) { await tok.update({ hidden: true }); b.disabled = true; }
+    }));
   });
   Hooks.on("updateCombat", (combat, changes) => {
     // Round 1 is the surprise round; it's over when round 2 (or later) begins.

@@ -999,3 +999,6 @@ a.arn-inline { background: color-mix(in srgb, #2d5a27 10%, transparent); border-
 #combat-dock .arn-delayed { opacity: .75; }
 #combat-dock .arn-delayed-tag { position: absolute; top: 2px; left: 50%; transform: translateX(-50%); margin: 0; z-index: 2; }
 .chat-message .arn-death-note h4.arn-group { font-size: 14px; border-bottom: 1px solid #c9c2b2; margin: 6px 0 3px; }
+/* R-F80 second batch: the GM's odds under a card or a save button. */
+.chat-message .arn-odds { margin: 3px 0 0; padding: 2px 6px; font-size: 11px; color: #5b4a1e; background: #f6efd8; border: 1px dashed #c9b37a; border-radius: 3px; }
+.chat-message .arn-odds i { margin-right: 3px; opacity: .7; }

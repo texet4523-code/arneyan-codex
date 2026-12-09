@@ -20,6 +20,7 @@
  * are. Unticked, it is a normal creature of its Level: one turn, its HP once, none of the above.
  */
 import { ARNEYAN } from "./config.mjs";
+import { shownName } from "./names.mjs";
 import { unset } from "./compat.mjs";
 import { statusesOf } from "./effects.mjs";
 import { combatFor, isCombatantOf, stampRunOut } from "./fight.mjs";
@@ -172,7 +173,7 @@ async function turnEnded(actor, combat, { form = false } = {}) {
     flags: { [SYS]: { shookOff: { ids: off }, encounter: combat?.id ?? "", ...(combat ? { expires: { combat: combat.id, round: round + 2, turn: 0 } } : {}),
       rules: CONTROL.map(id => ({ key: "immune", value: `condition:${id}`, when: "", label: "Shook it off" })) } }
   }]));
-  await card(actor, `<header class="arn-card-title"><i class="fa-solid fa-person-rays"></i> <span>${esc(actor.name)} shakes off ${esc(names.join(", "))}</span></header>
+  await card(actor, `<header class="arn-card-title"><i class="fa-solid fa-person-rays"></i> <span>${esc(shownName(actor))} shakes off ${esc(names.join(", "))}</span></header>
     <p>A solo throws off what stops it acting after two of its turns${before >= 1 ? " (one, the second time in a fight)" : ""}. Nothing of the kind can affect it until the end of the following round${before >= 1 ? "" : "; the next one it shakes off after one of its turns"}.</p>`);
 }
 
@@ -255,7 +256,7 @@ async function phaseStartedNow(actor, n) {
   }]));
   const va = villainFor(actor, n);
   const max = Number(actor.system.attributes.hp.max) || 0;
-  await card(actor, `<header class="arn-card-title"><i class="fa-solid fa-layer-group"></i> <span>${esc(actor.name)}: phase ${n} of 3</span></header>
+  await card(actor, `<header class="arn-card-title"><i class="fa-solid fa-layer-group"></i> <span>${esc(shownName(actor))}: phase ${n} of 3</span></header>
     <p>At 0 HP its next phase starts at full HP (${max}); damage beyond 0 is lost. Every condition and hostile effect on it ends${ends.length ? ` (${esc(ends.map(e => e.name).join(", "))})` : ""}${n === 2 ? `, and its breath weapons and other limited-use abilities recover${uses.length ? ` (${esc(actor.items.filter(i => uses.some(u => u._id === i.id)).map(i => i.name).join(", "))})` : ""}; spells don't` : "; nothing recovers this time"}. For the rest of this round, damage can't take it below 1 HP.${n === 3 ? " At 0 HP in this phase, it dies." : ""}</p>
     ${va ? `<p><strong>Villain action:</strong> ${esc(va.name)}, straight after the turn that started this phase (use it from its sheet).</p>` : ""}`);
 }
@@ -344,7 +345,7 @@ export async function villainUsed(item) {
   if (!actor) return;
   const { combat, first } = villainFight(actor);
   if (!combat) {
-    await card(actor, `<header class="arn-card-title"><i class="fa-solid fa-skull"></i> <span>${esc(actor.name)}: ${esc(item.name)}</span></header><p>Outside a started fight: nothing to skip in the tracker.</p>`);
+    await card(actor, `<header class="arn-card-title"><i class="fa-solid fa-skull"></i> <span>${esc(shownName(actor))}: ${esc(item.name)}</span></header><p>Outside a started fight: nothing to skip in the tracker.</p>`);
     return;
   }
   await tryIt("villain", () => actor.setFlag(SYS, "villainRound", { combat: combat.id, round: combat.round }));
@@ -353,7 +354,7 @@ export async function villainUsed(item) {
   const now = Number(combat.turn) || 0;
   const gone = twin && at >= 0 && at < now;
   const current = twin && at === now;
-  await card(actor, `<header class="arn-card-title"><i class="fa-solid fa-skull"></i> <span>${esc(actor.name)}: ${esc(item.name)}</span></header>
+  await card(actor, `<header class="arn-card-title"><i class="fa-solid fa-skull"></i> <span>${esc(shownName(actor))}: ${esc(item.name)}</span></header>
     <p>${gone ? "Its second turn this round has already gone; the GM decides what it gives up." : "It skips its second turn this round (the tracker passes over it)."} Each once a fight; a phase change doesn't bring them back.</p>`);
   // Used at the start of its own second turn: that turn ends now.
   if (current && activeGM()) await passSecondTurn(combat, twin);

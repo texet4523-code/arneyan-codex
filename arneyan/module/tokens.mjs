@@ -374,14 +374,23 @@ function scheduleNumbering(scene) {
   numbering.set(scene.id, setTimeout(async () => {
     numbering.delete(scene.id);
     // (In the order they were placed: tokens have no creation time, but the scene keeps them in that order.)
+    // An unknown monster (gmqol.mjs) is numbered by its real name, and shows the same number on its unknown one.
     const list = scene.tokens.contents.map((t, i) => ({ t, i })).filter(({ t }) => !t.actorLink && t.actor?.type === "npc").map(({ t, i }) => ({
-      id: t.id, name: t.name, order: t._stats?.createdTime ?? Number.MAX_SAFE_INTEGER, idx: i,
+      id: t.id, name: t.flags?.[SYS]?.trueName ?? t.name, order: t._stats?.createdTime ?? Number.MAX_SAFE_INTEGER, idx: i,
       base: baseName(game.actors.get(t.actorId)?.prototypeToken?.name || t.actor?.name || "")
     }));
-    const upd = duplicateNames(list).map(({ id, name }) => ({ _id: id, name }));
+    const upd = duplicateNames(list).map(({ id, name }) => {
+      const t = scene.tokens.get(id), unknown = t?.flags?.[SYS]?.trueName;
+      if (!unknown) return { _id: id, name };
+      const n = String(name).match(NUMBERED)?.[2];
+      return { _id: id, name: n ? `${baseName(t.name)} (${n})` : baseName(t.name), [`flags.${SYS}.trueName`]: name };
+    });
     if (upd.length) await scene.updateEmbeddedDocuments("Token", upd).catch(err => console.warn("Arneyan | numbering", err));
   }, 300));
 }
+
+/** Number again after a change of names (an unknown monster revealed). */
+export const renumber = scene => scheduleNumbering(scene);
 
 export function registerTokens() {
   registerVisionModes();

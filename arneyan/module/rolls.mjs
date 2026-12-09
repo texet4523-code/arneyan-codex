@@ -110,7 +110,8 @@ export async function d20Roll({ actor, title, parts = [], mode = 0, why = null, 
   }
   extra = { ...extra, crit, critAt };
   const outcome = targets.length > 1 ? (natural === 20 ? "nat20" : natural === 1 ? "nat1" : "") : outcomeFor(roll.total, natural, target ?? targets[0]?.ac, kind, !!autoFail, critAt);
-  const flags = { kind, natural, target: target ?? targets[0]?.ac ?? null, targets, total: roll.total, bonus, luckBurned: 0, autoFail: !!autoFail, ...extra };
+  // advMode: the Advantage it was rolled with, for the GM's odds (gmqol.mjs); `mode` stays the second-die marker.
+  const flags = { kind, natural, target: target ?? targets[0]?.ac ?? null, targets, total: roll.total, bonus, advMode: mode, luckBurned: 0, autoFail: !!autoFail, ...extra };
   // After-the-roll Advantage or Disadvantage can change what the footer should be (damage buttons after a natural 1),
   // so each version of it is kept on the card for secondDie: a natural 1, a critical, a hit, a miss, unknown.
   // With Advantage or Disadvantage already, the other button cancels it (back to the first die); never a Disadvantage

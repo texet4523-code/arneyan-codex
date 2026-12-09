@@ -1,6 +1,12 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.200 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.201 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.201
+
+- **Unknown monsters:** a hostile monster's new token shows only what it is ("Unknown undead", "Unknown humanoid") on its token, in the combat tracker and on its chat cards (damage reports, morale, solo phases), until you reveal it. Select one and click the question mark in the token tools: every token of that creature on the scene gets its name (numbered, if there are several). Hovering it shows you (the GM) its real name. Neutral creatures, and a kind already known on the scene, keep their names. A few cards (an ability's own card, its item names) can still give it away. Setting "Unknown monsters".
+- **Hidden as the fight starts:** when a combat begins, you get a card only you can see with everyone who is hiding, their Search DC, and which enemies spot them with passive awareness. Buttons end a spotted creature's hiding, or hide a monster's token from the players while nobody sees it.
+- **Odds for the GM:** under a roll made against a number (an attack against AC, a save against a DC) you see what the die needed and the chance it had; under a save button, each targeted creature's chance to make it. Players don't see these. Setting "Odds for the GM".
 
 ## What's new in 0.10.200
 

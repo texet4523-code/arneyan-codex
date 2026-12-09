@@ -12,6 +12,7 @@
  * - Firearms: Misfire Threshold, the natural 1 catastrophe, Reliable, Silent Mechanism and training.
  */
 import { senseTypes } from "./compat.mjs";
+import { shownName } from "./names.mjs";
 import { ARNEYAN } from "./config.mjs";
 import { d20Roll, damageRoll, modeFromEvent } from "./rolls.mjs";
 import { endEncounterEffects, statusesOf, toggleCondition } from "./effects.mjs";
@@ -642,7 +643,7 @@ export async function fightDefensively(actor, mode) {
     name: `Fighting defensively (${d.label})`, img: "icons/svg/shield.svg", description: `<p>${d.text}</p>`,
     flags: { [SYS]: { rules: d.rules, defensive: mode, sourceName: "Dual Wielding & Shields", ...(expires ? { expires } : {}) } }
   }]);
-  ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-shield-halved"></i> <span>${esc(actor.name)} fights defensively</span></header><p>${esc(d.label)}: ${esc(d.text)}</p></div>` });
+  ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-shield-halved"></i> <span>${esc(shownName(actor))} fights defensively</span></header><p>${esc(d.label)}: ${esc(d.text)}</p></div>` });
 }
 
 /* -------------------------------------------- */
@@ -923,7 +924,7 @@ export async function rollMorale(actor, { group = [] } = {}) {
   const roll = await new Roll("2d6").evaluate();
   const r = moraleResult(score, bonus, roll.total);
   const parts = [`Morale ${score}`, ...(m?.parts("morale") ?? []).map(p => `${p.value >= 0 ? "+" : ""}${p.value} ${p.label}`)];
-  const who = group.length > 1 ? `${actor.name} (×${group.length})` : actor.name;
+  const who = group.length > 1 ? `${shownName(actor).replace(/\s*\(\d+\)$/, "")} (×${group.length})` : shownName(actor);
   return ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }), rolls: [roll], flags: { [SYS]: { kind: "morale", breaks: r.breaks } },
     content: `<div class="arn-card arn-morale"><header class="arn-card-title"><i class="fa-solid fa-flag"></i> <span>${esc(who)}: Morale Check</span></header>

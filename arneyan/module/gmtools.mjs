@@ -12,7 +12,7 @@ import { outcomeFor } from "./rolls.mjs";
 import { partyMembers } from "./party.mjs";
 import { registerTreasure, postTreasure, treasureForActor, treasureForFoes, parseTreasureCode } from "./treasure.mjs";
 import { registerHazards, EnvironmentTimers } from "./hazards.mjs";
-import { awardLuckDialog } from "./gmqol.mjs";
+import { awardLuckDialog, revealNames } from "./gmqol.mjs";
 
 const SYS = "arneyan";
 const SOCKET = `system.${SYS}`;
@@ -459,6 +459,7 @@ function sceneControls(controls) {
   add("arnEnvironment", "Environmental hazards: breath, drowning, heat and cold, falls, diseases and venoms", "fa-solid fa-temperature-half", () => EnvironmentTimers.open(), 2);
   add("arnReaction", "Reaction Check (2d6 + the lead's Charisma)", "fa-solid fa-handshake", () => reactionCheckDialog(), 3);
   add("arnSession", "New session: per-session uses come back (a Halfling's Lucky, the Lucky feat)", "fa-solid fa-calendar-plus", () => newSession(), 4);
+  add("arnReveal", "Reveal the selected unknown monsters' names (and every token of the same creature on the scene)", "fa-solid fa-circle-question", () => revealNames(), 6);
   add("arnLuck", "Luck for a tenet: +1 Luck (never above 20) for the party or the selected characters", "fa-solid fa-clover", () => awardLuckDialog(), 5);
 }
 

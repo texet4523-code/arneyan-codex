@@ -9,14 +9,21 @@
  * 10. Conditions in any text: Ctrl-click a condition link (or a condition word with a hover card) to put it on the
  *     selected tokens; the hover card has an Apply button.
  * 11. Post to chat from the right-click menu of an item or journal entry, in the sidebar or a compendium.
+ * Second batch (0.10.201):
+ *  2. Unknown monsters: a monster's new token shows its type ("Unknown undead") until the GM reveals it; one reveal
+ *     names every token of that creature on the scene.
+ *  5. Hidden as the fight starts: stealth.mjs (startCard).
+ *  7. The odds, for the GM: what a roll needed on the die and its chance; each targeted creature's chance to save.
  */
 import { ARNEYAN } from "./config.mjs";
-import { toggleCondition } from "./effects.mjs";
+import { toggleCondition, doublingUpParts } from "./effects.mjs";
 import { reapply, counterKind } from "./counters.mjs";
 import { luckForDeed } from "./gear.mjs";
 import { partyMembers } from "./party.mjs";
 import { itemToChat } from "./expand.mjs";
 import { unset } from "./compat.mjs";
+import { modeFromEvent } from "./rolls.mjs";
+import { shownName } from "./names.mjs";
 
 const SYS = "arneyan";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -338,6 +345,156 @@ function postMenu(kind) {
 }
 
 /* -------------------------------------------- */
+/*  2. Unknown monsters (second batch)          */
+/* -------------------------------------------- */
+
+/** The name a monster shows until the GM reveals it: "Unknown undead" from its type, else "Unknown creature". Pure. */
+export function mystifiedName(type) {
+  const w = String(type ?? "").trim().split(/[\s(,/]+/)[0]?.toLowerCase() ?? "";
+  return /^[a-z][a-z-]*$/.test(w) && w !== "unknown" ? `Unknown ${w}` : "Unknown creature";
+}
+
+/** Should a new token start unknown? A hostile monster's (not a character's, a companion or a summon), not one whose
+ *  kind is already known on this scene (a copy of a revealed goblin, a re-created token). */
+export function shouldMystify(doc, scene = doc?.parent) {
+  const a = doc?.actor;
+  if (!a || a.type !== "npc" || a.hasPlayerOwner || doc.flags?.[SYS]?.trueName) return false;
+  if (a.flags?.[SYS]?.companion || a.flags?.[SYS]?.summoned || doc.flags?.[SYS]?.summoned || doc.flags?.[SYS]?.transformed) return false;
+  if (doc.disposition !== CONST.TOKEN_DISPOSITIONS.HOSTILE) return false;
+  const known = [...(scene?.tokens ?? [])].some(t => t.id !== doc.id && t.actorId === doc.actorId && !t.flags?.[SYS]?.trueName && t.actor?.type === "npc");
+  return !known;
+}
+
+/** Two different unknown creatures of one type on a scene: the second is "Unknown humanoid B", so their numbers don't clash. Pure. */
+export function kindLabel(name, actorId, tokens) {
+  const kinds = [];
+  for (const t of tokens) {
+    if (!t.flags?.[SYS]?.trueName || !String(t.name ?? "").startsWith(name)) continue;
+    const rest = String(t.name).slice(name.length).replace(/\s*\(\d+\)$/, "").trim();
+    if (!kinds.some(k => k.id === t.actorId)) kinds.push({ id: t.actorId, letter: rest });
+  }
+  const mine = kinds.find(k => k.id === actorId);
+  if (mine) return mine.letter ? `${name} ${mine.letter}` : name;
+  if (!kinds.length) return name;
+  const used = new Set(kinds.map(k => k.letter || "A"));
+  const letter = "BCDEFGHIJKLMNOPQRSTUVWXYZ".split("").find(l => !used.has(l)) ?? "Z";
+  return `${name} ${letter}`;
+}
+
+/** Before a token is made (the GM's client): it arrives unknown, so its real name never reaches the players. */
+function mystifyBefore(doc, data, options, userId) {
+  if (userId !== game.user.id || !game.user.isGM || !setting("mystify", true) || !shouldMystify(doc)) return;
+  const name = kindLabel(mystifiedName(doc.actor.system?.details?.type), doc.actorId, [...(doc.parent?.tokens ?? [])]);
+  if (name !== doc.name) doc.updateSource({ name, [`flags.${SYS}.trueName`]: doc.name });
+}
+
+/** Reveal the selected monsters' names, and every other token of the same creature on the scene (once you know one goblin...). */
+export async function revealNames(tokens = canvas?.tokens?.controlled ?? []) {
+  if (!game.user.isGM) return;
+  const picked = tokens.map(t => t.document ?? t).filter(d => d.flags?.[SYS]?.trueName);
+  if (!picked.length) return ui.notifications.info("Select the unknown monsters to reveal (their tokens).");
+  const kinds = new Set(picked.map(d => d.actorId));
+  const scene = picked[0].parent;
+  const all = [...(scene?.tokens ?? [])].filter(d => d.flags?.[SYS]?.trueName && kinds.has(d.actorId));
+  const names = [...new Set(all.map(d => d.flags[SYS].trueName.replace(/\s*\(\d+\)$/, "")))];
+  await scene.updateEmbeddedDocuments("Token", all.map(d => ({ _id: d.id, name: d.flags[SYS].trueName, ...unset(`flags.${SYS}.trueName`) })));
+  (await import("./tokens.mjs")).renumber(scene);
+  return ChatMessage.create({ speaker: { alias: "Revealed" }, content: `<div class="arn-card"><p><i class="fa-solid fa-circle-question"></i> Now you know what you face: ${esc(names.join(", "))}.</p></div>` });
+}
+
+/** The GM's line for a mystified token's tooltip: its real name. */
+export const trueNameOf = doc => (game.user?.isGM ? doc?.flags?.[SYS]?.trueName ?? "" : "");
+
+/* -------------------------------------------- */
+/*  7. The odds (GM only)                       */
+/* -------------------------------------------- */
+
+/** The chance that d20 + `bonus` meets `target` (a natural 20 always does, a 1 never), with Advantage or Disadvantage. Pure. */
+export function chanceOf(bonus, target, mode = 0) {
+  let n = 0;
+  for (let d = 1; d <= 20; d++) if (d === 20 || (d !== 1 && d + bonus >= target)) n++;
+  const p = n / 20;
+  return mode > 0 ? 1 - (1 - p) ** 2 : mode < 0 ? p * p : p;
+}
+
+/** The number the die needed (2 to 20). Pure. */
+export const neededOn = (bonus, target) => Math.min(20, Math.max(2, Math.ceil(target - bonus)));
+const pct = p => `${Math.round(p * 100)}%`;
+
+/** A creature's save bonus and Advantage for one kind ("fort", "ref", "will"), as its save roll would have them. */
+export function saveOdds(actor, key) {
+  const parts = actor?.type === "npc" ? actor.system?.saveList?.find?.(x => x.key === key)?.parts : actor?.system?.saves?.[key]?.parts;
+  if (!Array.isArray(parts)) return null;
+  const m = actor.system?.mods;
+  // A save it fails outright (Paralysed and Reflex): no chance.
+  if (m?.has?.(`fail.save.${key}`)) return { bonus: 0, mode: 0, fail: true };
+  const adv = m?.adv?.("adv.save", `adv.save.${key}`) ?? { values: [] };
+  const extra = doublingUpParts(adv).reduce((t, x) => t + (Number(x.value) || 0), 0);
+  const bonus = parts.reduce((t, x) => t + (Number(x.value) || 0), 0) + extra;
+  return { bonus, mode: modeFromEvent(null, adv.values ?? []) };
+}
+
+function oddsLines(message) {
+  const f = message.flags?.[SYS] ?? {};
+  const lines = [];
+  // A d20 roll against a number: what the die needed and the chance it had.
+  if (Number.isFinite(Number(f.bonus)) && f.total !== undefined && !f.autoFail) {
+    // A second die added afterwards (Advantage by hand): it gives the roll its mode, or cancels the one it had.
+    const was = Math.sign(Number(f.advMode) || 0), sd = Math.sign(Number(f.secondDie) || 0);
+    const mode = sd ? (was && sd === -was ? 0 : sd) : was, bonus = Number(f.bonus);
+    const goals = (f.targets ?? []).filter(t => Number.isFinite(Number(t.ac))).map(t => ({ name: t.name ?? "", n: Number(t.ac) }));
+    if (!goals.length && Number.isFinite(Number(f.target)) && f.target !== null) goals.push({ name: "", n: Number(f.target) });
+    if (goals.length) lines.push(goals.map(g => `${g.name ? `${esc(g.name)}: ` : ""}needed ${neededOn(bonus, g.n)}+ on the die (${pct(chanceOf(bonus, g.n, mode))}${mode ? `, with ${mode > 0 ? "Advantage" : "Disadvantage"}` : ""})`).join("; "));
+  }
+  return lines;
+}
+
+function saveButtonOdds(message, root) {
+  const uuids = message.flags?.[SYS]?.saveTargets ?? [];
+  if (!uuids.length) return;
+  const actors = uuids.map(u => { try { return fromUuidSync(u); } catch { return null; } }).filter(a => a?.documentName === "Actor");
+  const seen = new Set();
+  for (const b of root.querySelectorAll(".arn-save-btn[data-save][data-dc]")) {
+    const key = b.dataset.save, dc = Number(b.dataset.dc), forced = !!b.dataset.dis;
+    if (!dc || seen.has(`${key}|${dc}|${forced}`)) continue;
+    seen.add(`${key}|${dc}|${forced}`);
+    const parts = actors.map(a => {
+      const o = saveOdds(a, key);
+      if (!o) return null;
+      if (o.fail) return `${esc(shownName(a))} 0%`;
+      const mode = forced ? (o.mode > 0 ? 0 : -1) : o.mode;
+      return `${esc(shownName(a))} ${pct(chanceOf(o.bonus, dc, mode))}`;
+    }).filter(Boolean);
+    if (!parts.length) continue;
+    const line = document.createElement("div");
+    line.className = "arn-odds";
+    line.innerHTML = `<i class="fa-solid fa-percent" inert></i> To save (GM only): ${parts.join(", ")}`;
+    b.after(line);
+  }
+}
+
+function showOdds(message, html) {
+  if (!game.user?.isGM || !setting("gmOdds", true)) return;
+  const root = html instanceof HTMLElement ? html : html?.[0];
+  if (!root || root.querySelector(".arn-odds")) return;
+  const lines = oddsLines(message);
+  if (lines.length) {
+    const div = document.createElement("div");
+    div.className = "arn-odds";
+    div.innerHTML = `<i class="fa-solid fa-percent" inert></i> Odds (GM only): ${lines.join(" ")}`;
+    (root.querySelector(".message-content") ?? root).append(div);
+  }
+  saveButtonOdds(message, root);
+}
+
+/** Remember who was targeted when a card with save buttons was made (the odds per creature, for the GM). */
+function rememberSaveTargets(message, data, options, userId) {
+  if (userId !== game.user.id || !/arn-save-btn/.test(String(data?.content ?? message.content ?? ""))) return;
+  const uuids = [...(game.user.targets ?? [])].map(t => t.actor?.uuid).filter(Boolean);
+  if (uuids.length) message.updateSource({ [`flags.${SYS}.saveTargets`]: uuids.slice(0, 12) });
+}
+
+/* -------------------------------------------- */
 
 export function registerGmQol() {
   game.settings.register(SYS, "deathReminders", {
@@ -356,5 +513,17 @@ export function registerGmQol() {
   Hooks.once("setup", patchDock);
   Hooks.once("ready", () => { patchDock(); for (const p of ui.combatDock?.portraits ?? []) p.renderInner?.()?.catch?.(() => null); });
   Hooks.on("getItemContextOptions", postMenu("Item"));
+  // Second batch: unknown monsters, the odds.
+  game.settings.register(SYS, "mystify", {
+    name: "Unknown monsters", hint: "A monster's new token shows as \"Unknown undead\" (its type) until the GM reveals it (token tools, the question mark). Revealing one reveals every token of the same creature on the scene.",
+    scope: "world", config: true, type: Boolean, default: true
+  });
+  game.settings.register(SYS, "gmOdds", {
+    name: "Odds for the GM", hint: "Chat cards show the GM what a roll needed on the die and the chance it had, and each targeted creature's chance to make a save.",
+    scope: "world", config: true, type: Boolean, default: true
+  });
+  Hooks.on("preCreateToken", mystifyBefore);
+  Hooks.on("preCreateChatMessage", rememberSaveTargets);
+  Hooks.on("renderChatMessageHTML", (message, html) => { try { showOdds(message, html); } catch (err) { console.warn("Arneyan | odds", err); } });
   Hooks.on("getJournalEntryContextOptions", postMenu("JournalEntry"));
 }
