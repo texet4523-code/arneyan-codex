@@ -981,3 +981,14 @@ a.arn-inline { background: color-mix(in srgb, #2d5a27 10%, transparent); border-
 .arneyan .arn-strip-item.low { border-color: var(--arn-red); background: var(--arn-red-soft); }
 .arneyan .arn-strip-label { color: var(--arn-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .03em; }
 .arneyan .arn-list .arn-now-chip { margin-left: 4px; font-size: 11px; }
+
+/* R-F80: the hover card's Apply button, Delayed in the tracker, Luck picks, the death note. */
+.arn-hovercard .arn-hc-apply { display: block; width: auto; margin: 4px 0 2px; padding: 2px 8px; line-height: 20px; font-size: 12px;
+  background: #2d5a27; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+.arn-hovercard .arn-hc-apply:hover { background: #3c7534; }
+.combat-tracker li.combatant.arn-delayed, #combat li.combatant.arn-delayed { opacity: .75; }
+.arn-delayed-tag { margin-left: 6px; padding: 0 5px; border-radius: 3px; font-size: 10px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .04em; background: #8a6d1f; color: #fff; vertical-align: middle; }
+.arn-luck-pick { display: flex; gap: 6px; align-items: center; margin: 2px 0; }
+.arn-luck-pick .arn-hint { margin-left: auto; }
+.arn-death-note h4.arn-group { margin-top: 6px; }

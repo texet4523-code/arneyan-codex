@@ -6,6 +6,7 @@
  * - A dead monster leaves the combat (Kieran, 9 Dec; world setting: remove it, or keep it with its turns skipped).
  */
 import { unset } from "./compat.mjs";
+import { deathReminder } from "./gmqol.mjs";
 
 const SYS = "arneyan";
 import { toggleCondition, statusesOf } from "./effects.mjs";
@@ -39,6 +40,8 @@ const actingGM = () => game.user.isGM && (game.users.activeGM?.id ?? game.user.i
 
 async function onDead(actor) {
   if (actor?.type !== "npc" || !actingGM()) return;
+  // Its traits that happen on death, for the GM (R-F80), before a removed token takes them away.
+  await deathReminder(actor).catch(err => console.warn("Arneyan | death reminder", err));
   // Only monsters: a player's familiar, companion, mount or summons stays (summons vanish at 0 HP on their own).
   const f = actor.flags?.[SYS] ?? {};
   if (actor.hasPlayerOwner || f.companion || f.summoned) return;

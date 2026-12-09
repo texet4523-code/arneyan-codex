@@ -34,6 +34,7 @@ import { registerPeriodicUses } from "./periodic.mjs";
 import { registerStairs } from "./stairs.mjs";
 import { registerTokenizer } from "./tokenizer.mjs";
 import { registerFallen } from "./fallen.mjs";
+import { registerGmQol } from "./gmqol.mjs";
 import { registerWizard } from "./wizard.mjs";
 import { registerTokenIcons } from "./tokenicons.mjs";
 import { registerTokenFx } from "./tokenfx.mjs";
@@ -129,6 +130,7 @@ Hooks.once("init", () => {
   registerStairs();
   registerTokenizer();
   registerFallen();
+  registerGmQol();
   registerWizard();
   registerTokenIcons();
   registerTokenFx();

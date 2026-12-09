@@ -1,6 +1,14 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.197 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.198 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.198
+
+- **Death reminders:** when a monster dies, the GM gets a card only they can see with its traits that happen on its death (Death Burst, Death Throes, Rejuvenation, a troll's Regeneration, Relentless), with their save and damage buttons ready. Setting "Death reminders".
+- **Luck for a tenet, for several at once:** a clover in the GM's token tools lists the party (and any selected characters) with their Luck; tick who acted on a tenet at real cost and each gets +1, never above 20. Luck still never comes back with rest.
+- **Delay:** on its turn a combatant can wait (the hourglass on its row in the combat tracker, or right-click it). It is marked Delayed; **Act now** puts it straight after the current turn (after any that share the current one's initiative). If it waits until its place comes round again, it acts there as usual.
+- **Conditions from any text:** Ctrl-click (Cmd on a Mac) a condition link to put it on your selected tokens, whatever is targeted. Condition words with a hover card get an **Apply to selected** button, and Ctrl-clicking the word does the same.
+- **Post to chat** from the right-click menu of an item or journal entry, in the sidebar or a compendium (journal entries: GM only). Unidentified gear still isn't shown.
 
 ## What's new in 0.10.197
 

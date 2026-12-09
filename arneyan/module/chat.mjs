@@ -11,6 +11,7 @@ import { tickCounters, turnDamageFor, reapply } from "./counters.mjs";
 import { effectDataFor, wardedFactor, applyEffectTo, endConcentration, onConcentrationDeleted, expireEffects, toggleCondition, statusesOf } from "./effects.mjs";
 import { skippedFor, phaseMarker, isSolo as soloRuns } from "./solo.mjs";
 import { conditionImg } from "./condart.mjs";
+import { putCondition, selectedThenTargeted } from "./gmqol.mjs";
 
 const SYS = "arneyan";
 const SOCKET = `system.${SYS}`;
@@ -850,13 +851,10 @@ function onBodyClick(event) {
     const speaker = canvas?.tokens?.controlled?.[0]?.actor ?? game.user.character ?? null;
     damageRoll({ actor: speaker, title: el.textContent.trim(), formula: el.dataset.formula, damageType: el.dataset.type, spell: el.dataset.spell ?? "" });
   } else if (el.classList.contains("arn-inline-condition")) {
-    const actors = targetedThenSelected();
+    // Ctrl-click (Cmd on a Mac): the selected tokens, whatever is targeted (R-F80).
+    const actors = event.ctrlKey || event.metaKey ? selectedThenTargeted() : targetedThenSelected();
     if (!actors.length) return ui.notifications.warn("Target or select the tokens first.");
-    for (const a of actors) {
-      if (!a.isOwner) { ui.notifications.warn(`You don't control ${a.name}.`); continue; }
-      const value = Number(el.dataset.value) || 0;
-      Promise.resolve(toggleCondition(a, el.dataset.condition, true, { value: value || 1 })).then(() => (value ? reapply(a, el.dataset.condition, value) : null));
-    }
+    putCondition(actors, el.dataset.condition, Number(el.dataset.value) || 0).catch(err => console.warn("Arneyan | condition", err));
   }
 }
 
