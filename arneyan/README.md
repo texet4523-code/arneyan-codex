@@ -1,6 +1,10 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.196 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.197 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.197
+
+- **Dead monsters leave the fight:** a monster that dies during a combat is taken out of the combat tracker (a moment after it falls), as well as hidden. A player's companion, mount or summons stays. The GM can keep dead monsters in the tracker instead, marked defeated with their turns skipped (setting "Dead monsters in combat"). A monster healed back up (or a killing blow undone) goes back into the fight with its initiative, if that fight is still running. Marking a monster defeated in the tracker counts as Dead.
 
 ## What's new in 0.10.196
 
