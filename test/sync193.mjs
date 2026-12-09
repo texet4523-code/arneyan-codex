@@ -32,4 +32,13 @@ const g = A.areaGeom({ shapes: [{ type: "cone", x: 100, y: 50, radius: 300, rota
 assert.deepEqual([g.x, g.y, g.len, g.rotation], [100, 50, 300, 90]);
 const e = A.areaEnd(g);
 assert.ok(Math.abs(e.x - 100) < 1e-6 && Math.abs(e.y - 350) < 1e-6, "a cone pointing down ends 300px below");
+// 0.10.194, from the TAC pass: the books' "Sword, Long" names; explosions drawn larger to fill their area.
+assert.equal(A.weaponAnim(w("Sword, Short")).files[0], "jb2a.shortsword.melee");
+assert.equal(A.weaponAnim(w("Axe, Two-Handed")).files[0], "jb2a.greataxe.melee.standard.white");
+assert.equal(A.weaponAnim(w("Sword, Rapier")).files[0], "jb2a.rapier.melee");
+assert.equal(A.weaponAnim(w("Crossbow, Light"), { ranged: true }).files[0], "jb2a.bolt.physical.orange");
+assert.equal(A.weaponAnim(w("Kitchen Knife (Dagger)")).files[0], "jb2a.dagger.melee.02.white");
+assert.equal(A.weaponAnim(w("Sword, Two-Handed")).files[0], "jb2a.greatsword.melee.standard.white");
+assert.equal(A.burstScale("jb2a.fireball.explosion.orange"), 1.6);
+assert.equal(A.burstScale("jb2a.shatter.blue"), 1);
 console.log("sync193 ok");

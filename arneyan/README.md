@@ -1,6 +1,15 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.193 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.194 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.194
+
+From a full test of the token effects and animations on the test world:
+
+- **Fireball's blast fills its area** (and the other explosions): it was about half the size.
+- **Weapons named the books' way** ("Sword, Short", "Axe, Two-Handed", "Club, Great") play their own swing.
+- **Raging glows more strongly** red.
+- A touch spell that misses plays nothing.
 
 ## What's new in 0.10.193
 

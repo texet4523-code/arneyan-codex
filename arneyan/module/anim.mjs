@@ -38,8 +38,8 @@ export const WEAPON_ANIM = [
   [/\bbow\b|longbow|shortbow|arrow/i, { shot: ["jb2a.arrow.physical.white", "jb2a.arrow.physical"] }],
   [/sling|pistol|musket|rifle|blunderbuss|firearm|\bgun\b|bullet/i, { shot: ["jb2a.bullet.01.orange", "jb2a.bullet"] }],
   [/dagger|knife|dirk|stiletto/i, { melee: ["jb2a.dagger.melee.02.white", "jb2a.dagger.melee"], thrown: ["jb2a.dagger.throw.01.white", "jb2a.dagger.throw"] }],
-  [/greatsword|great sword|claymore|zweihander/i, { melee: ["jb2a.greatsword.melee.standard.white", "jb2a.melee_attack.03.greatsword"] }],
-  [/greataxe|great axe/i, { melee: ["jb2a.greataxe.melee.standard.white", "jb2a.melee_attack.03.greataxe"] }],
+  [/greatsword|great sword|claymore|zweihander|two-handed sword|flamberg/i, { melee: ["jb2a.greatsword.melee.standard.white", "jb2a.melee_attack.03.greatsword"] }],
+  [/greataxe|great axe|two-handed axe/i, { melee: ["jb2a.greataxe.melee.standard.white", "jb2a.melee_attack.03.greataxe"] }],
   [/handaxe|hand axe|hatchet|throwing axe/i, { melee: ["jb2a.handaxe.melee.standard.white", "jb2a.melee_attack.02.handaxe"] }],
   [/battleaxe|battle axe|\baxe\b/i, { melee: ["jb2a.melee_attack.02.battleaxe", "jb2a.greataxe.melee.standard.white"] }],
   [/maul|warhammer|war hammer|hammer|pick/i, { melee: ["jb2a.hammer.melee.01.white", "jb2a.melee_attack.02.warhammer"] }],
@@ -63,7 +63,8 @@ const SHOT_DEFAULT = ["jb2a.arrow.physical.white", "jb2a.ranged.01.projectile"];
 
 /** A weapon's animation: { kind: "melee" | "shot" | "on", files }. `far`: the target is beyond reach (a throw). */
 export function weaponAnim(item, { ranged = false, far = false } = {}) {
-  const name = String(item?.name ?? "");
+  // The books list weapons as "Sword, Long" and "Axe, Two-Handed": read them as "Long Sword", "Two-Handed Axe".
+  const name = String(item?.name ?? "").replace(/^([^,(]+),\s*([^(]+?)\s*(\(|$)/, "$2 $1 $3").trim();
   const thrown = /\bthrown\b/i.test(String(item?.system?.traits ?? ""));
   const row = WEAPON_ANIM.find(([re]) => re.test(name))?.[1] ?? {};
   if (row.on) return { kind: "on", files: row.on };
@@ -199,11 +200,14 @@ export function playAttack(message) {
     const on = firstFile(spellFiles(spell, "on")) ?? firstFile(spellFiles(spell, "bolt"));
     if (!on) return;
     const seq = new Sequence();
+    let n = 0;
     for (const t of targets) {
       const tok = tokenOf(fromUuidSync(t.uuid));
-      if (tok && hitOf(t)) seq.effect().file(on).atLocation(tok).scaleToObject(1.5);
+      if (tok && hitOf(t)) { seq.effect().file(on).atLocation(tok).scaleToObject(1.5); n++; }
     }
-    return play(seq);
+    // A touch that missed plays nothing.
+    if (n) play(seq);
+    return;
   }
   const item = actor?.items?.get?.(f.itemId);
   if (!item) return;
@@ -287,6 +291,9 @@ export function areaEnd(g) {
   return { x: g.x + Math.cos(r) * g.len, y: g.y + Math.sin(r) * g.len };
 }
 
+/** How much larger to draw a burst file than its area. */
+export function burstScale(file) { return /explosion/i.test(String(file ?? "")) ? 1.6 : 1; }
+
 /** An area just placed (areas.mjs onPlace): the spell's animation over it; a lingering one loops until removed. */
 export function playArea(d, actor, area) {
   // Foundry 13's templates are dragged into place after they're made: no animation where it starts.
@@ -304,7 +311,8 @@ export function playArea(d, actor, area) {
     const beam = firstFile(SPELL_ANIM[d.spell]?.beam);
     if (beam && from) seq.effect().file(beam).atLocation(from).stretchTo({ x: g.x, y: g.y }).waitUntilFinished(-600);
     const burst = !d.lingering ? firstFile(spellFiles(spell, "burst")) : null;
-    if (burst) seq.effect().file(burst).atLocation({ x: g.x, y: g.y }).size(size || 300);
+    // JB2A's explosions have empty space round the blast: drawn larger so the blast fills the area (TAC, 9 Dec).
+    if (burst) seq.effect().file(burst).atLocation({ x: g.x, y: g.y }).size((size || 300) * burstScale(burst));
   }
   if (d.lingering) {
     const loop = firstFile(spellFiles(spell, "loop"));
