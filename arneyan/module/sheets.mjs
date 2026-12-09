@@ -14,7 +14,8 @@ import { openForge, toggleTrait, traitList, withMode } from "./forge.mjs";
 import { ammoFor, toggleLight, toggleMode, writeScroll, luckForDeed, castFromItem, blankScrollLevel, spellByName, lightInfo, canSplinter, splinterShield } from "./gear.mjs";
 import { bestiarySource, refreshFromBestiary } from "./refresh.mjs";
 import { compendiumSourceOf } from "./migrate.mjs";
-import { combatSheetContext, combatSheetActions, isLight } from "./combat.mjs";
+import { combatSheetContext, combatSheetActions, isLight, isReactionFeature } from "./combat.mjs";
+import { itemTables, nowLevel } from "./levelnow.mjs";
 import { combatById, roundsLeftOf } from "./fight.mjs";
 import { itemFacts, bindItemWindows, itemToChat, hiddenFromPlayer } from "./expand.mjs";
 import { tidyDescription } from "./text.mjs";
@@ -145,6 +146,31 @@ function canHold(container, item, actor) {
 /** Character sheet tabs a player can hide (Jacob's Well, 8 Nov). */
 const HIDEABLE_TABS = [["spells", "Spells"], ["skills", "Skills"], ["gear", "Inventory"], ["effects", "Effects"], ["downtime", "Downtime"], ["bio", "Biography"]];
 const hiddenTabsOf = actor => new Set((actor?.getFlag?.("arneyan", "hiddenTabs") ?? []).filter(id => HIDEABLE_TABS.some(([t]) => t === id)));
+
+/**
+ * The resource strip at the top of a character's sheet (R-F67): HP and temporary HP, slots left by level, the class
+ * pools (Patron Favour, Ki, Ingenuity, Glamour...: any feature others spend from), and Luck. Pure but for the actor's
+ * own data, for tests: [{ label, value (HTML), tip, low }].
+ */
+export function resourceStrip(actor, sections = []) {
+  const e = s => foundry.utils.escapeHTML(String(s ?? ""));
+  const sys = actor.system ?? {}, hp = sys.attributes?.hp ?? {};
+  const out = [{ label: "HP", value: `<strong>${e(hp.value ?? 0)}</strong>/${e(hp.max ?? 0)}${Number(hp.temp) > 0 ? ` <span class="arn-muted">(+${e(hp.temp)} temp)</span>` : ""}`, low: Number(hp.value) <= Number(hp.max) / 4 }];
+  const ORD = ["", "1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th"];
+  const withSlots = sections.filter(c => (c.levels ?? []).some(l => !l.isCantrip && l.total > 0));
+  for (const c of withSlots) {
+    const lv = (c.levels ?? []).filter(l => !l.isCantrip && l.total > 0);
+    out.push({ label: withSlots.length > 1 ? `${c.name} slots` : "Slots", value: lv.map(l => `${ORD[l.level]} <strong>${e(l.left)}</strong>/${e(l.total)}`).join(" · "), tip: "Spell slots left today", low: lv.every(l => !l.left) });
+  }
+  const items = [...(actor.items ?? [])];
+  const pools = new Set(items.map(i => String(i.system?.uses?.pool ?? "").trim()).filter(Boolean));
+  for (const name of pools) {
+    const p = items.find(i => ["ability", "feat"].includes(i.type) && i.name === name && Number(i.system?.uses?.max) > 0);
+    if (p) out.push({ label: name, value: `<strong>${e(p.system.uses.value)}</strong>/${e(p.system.uses.max)}`, tip: `${name}: what your features spend`, low: !(Number(p.system.uses.value) > 0) });
+  }
+  out.push({ label: "Luck", value: `<strong>${e(sys.luck?.value ?? 0)}</strong>`, tip: "Luck: burn points to add +1 each to any roll. It never comes back with rest." });
+  return out;
+}
 
 export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   static DEFAULT_OPTIONS = {
@@ -278,7 +304,23 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
     };
     // Options open at this level (an ability whose options have all closed, Parrying Stance from 5th, has no Use button).
     const acts = i => (i.availableActivities ?? i.system.activities ?? []).length;
-    const row = async i => ({ item: i, id: i.id, acts: acts(i), touch: isTouchAttack(i), touchSave: TOUCH_THEN_SAVE.has(i.name), usesLabel: i.type === "spell" ? innateLeft(i) : "", pool: poolLabel(i), expanded: open(i), facts: open(i) ? itemFacts(i) : [], desc: open(i) ? await enrich(i.system.description, i) : "" });
+    // Has a Use button (R-F67: one test for the Actions and Features tabs).
+    const actionable = i => i.system.kind === "action" || i.system.uses?.max > 0 || !!i.system.uses?.pool || i.system.save || i.system.damage || i.system.toggle || i.system.applies?.length || acts(i);
+    // "2d6 at your level" beside a feature whose dice step up (R-F67, Kieran 9 Dec).
+    // A bare number says what it counts ("Unarmed attacks 3"); dice read on their own ("2d6"). The tooltip has them all.
+    const nowTag = i => {
+      if (!["ability", "feat"].includes(i.type)) return { now: "", nowAll: "" };
+      const lvl = nowLevel(i);
+      if (lvl == null) return { now: "", nowAll: "" };
+      const live = itemTables(i.system, lvl, i.name, i.availableActivities ?? null).filter(x => x.value !== "" && x.value != null);
+      if (!live.length) return { now: "", nowAll: "" };
+      // A table's label without levelnow's "(how many)" or the feature's own name: "Unarmed attacks", not "Twin Nock".
+      const clean = x => { const l = String(x.label ?? "").replace(/\s*\((?:how many|bonus|extra damage)\)$/, "").trim(); return l === i.name ? "" : l; };
+      const t = live[0], named = clean(t);
+      const now = /d\d/i.test(t.value) || !named ? `${t.value} at your level` : `${named} ${t.value} at your level`;
+      return { now, nowAll: live.length > 1 ? live.map(x => `${x.label} ${x.value}`).join(" · ") : "" };
+    };
+    const row = async i => ({ item: i, id: i.id, acts: acts(i), usable: !!actionable(i), ...nowTag(i), source: i.levelLabel ?? "", touch: isTouchAttack(i), touchSave: TOUCH_THEN_SAVE.has(i.name), usesLabel: i.type === "spell" ? innateLeft(i) : "", pool: poolLabel(i), expanded: open(i), facts: open(i) ? itemFacts(i) : [], desc: open(i) ? await enrich(i.system.description, i) : "" });
     const rows = async list => Promise.all(list.map(row));
 
     // Weapons with their attack bonus and damage worked out.
@@ -356,13 +398,23 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
     // Great Work) replaces it on the sheet: the class's placeholder copy isn't listed twice (C32, R-F57).
     const replaced = replacedByKit(actor.items);
     const abilityGroups = {};
+    // A character's features in the standard's four groups, in this order (R-F67): Use, Out of turn, Always on,
+    // Reminders. A creature's keep their own grouping.
+    const FOUR = { use: "Use", react: "Out of turn", auto: "Always on", note: "Reminders" };
+    const groupOf = a => {
+      if (!isCharacter) return a.system.className || (a.system.kind === "monster" ? "Special Abilities" : "Other Abilities");
+      if (isReactionFeature(a)) return FOUR.react;
+      if (actionable(a)) return FOUR.use;
+      if ((a.system.rules ?? []).length) return FOUR.auto;
+      return FOUR.note;
+    };
+    for (const g of isCharacter ? Object.values(FOUR) : []) abilityGroups[g] = [];
     for (const a of byType("ability").filter(i => i.system.kind !== "action" && !replaced.has(i.id)).sort((x, y) => (x.system.level ?? 1) - (y.system.level ?? 1) || sort(x, y))) {
-      const g = a.system.className || (a.system.kind === "monster" ? "Special Abilities" : "Other Abilities");
-      (abilityGroups[g] ??= []).push(a);
+      (abilityGroups[groupOf(a)] ??= []).push(a);
     }
     const groups = [];
-    for (const [name, list] of Object.entries(abilityGroups)) groups.push({ name, rows: await rows(list) });
-    const actionable = i => i.system.kind === "action" || i.system.uses?.max > 0 || !!i.system.uses?.pool || i.system.save || i.system.damage || i.system.toggle || i.system.applies?.length || acts(i);
+    const HINT = { [FOUR.use]: "Features with a Use button.", [FOUR.react]: "Used out of turn: a prompt comes up when it can be used.", [FOUR.auto]: "Applied for you, always.", [FOUR.note]: "Judgement calls: you apply these yourself." };
+    for (const [name, list] of Object.entries(abilityGroups)) if (list.length) groups.push({ name, hint: HINT[name] ?? "", auto: name === FOUR.auto, rows: await rows(list) });
     const combatAbilities = await rows([...byType("ability"), ...byType("feat")].filter(actionable));
 
     // Spells: one section per casting class, PF2e style, with slot pips per level.
@@ -573,6 +625,7 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
       const clsList = actor.items.filter(i => i.type === "class");
       context.levelReady = clsList.length > 0 && (system.level ?? 0) < ARNEYAN.maxLevel && system.attributes.xp >= system.xpRate;
       context.levelReadyClass = clsList.length === 1 ? clsList[0].id : "";
+      context.strip = resourceStrip(actor, spellSections);
       context.nwpLeft = 0;
       // Starting gold: once rolled, only the GM sees the button (players can't farm it).
       context.canStartingGold = this.isEditable && canRunStartingWealth(actor, game.user);

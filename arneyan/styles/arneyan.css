@@ -972,3 +972,9 @@ a.arn-inline { background: color-mix(in srgb, #2d5a27 10%, transparent); border-
 .arn-card .arn-card-cost i { color: var(--arn-gold, #9a7b2f); margin-right: 2px; }
 .arn-card .arn-card-title { position: relative; }
 .arn-card .arn-card-hide { margin-left: auto; padding: 0 4px; color: var(--arn-muted, #6b6457); cursor: pointer; }
+/* The resource strip at the top of a character's sheet (R-F67). */
+.arneyan .arn-strip { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 4px 0 2px; font-size: 12px; }
+.arneyan .arn-strip-item { padding: 1px 7px; border: 1px solid var(--arn-border); border-radius: 10px; background: var(--arn-surface); white-space: nowrap; }
+.arneyan .arn-strip-item.low { border-color: var(--arn-red); background: var(--arn-red-soft); }
+.arneyan .arn-strip-label { color: var(--arn-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .03em; }
+.arneyan .arn-list .arn-now-chip { margin-left: 4px; font-size: 11px; }

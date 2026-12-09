@@ -1,6 +1,15 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.188 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.189 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.189
+
+The Sheet & Card Standard, second part of the classes group: the character sheet.
+
+- **Features tab in four groups,** the same for every class: **Use** (features with a button), **Out of turn** (prompted when they can be used), **Always on** (applied for you, with the bolt), **Reminders** (judgement calls you apply). Monsters keep their own groups.
+- **Each row** shows where it comes from ("Warlock 1st · Pact of the Chain"), its uses or its pool's ("Patron Favour 2/3"), and a Use button wherever there is something to use (a Path gift that spends Favour now has one on the Features tab too).
+- **Your level's number beside the name:** "2d6 at your level" on Exploit, Sneak Attack, Rage and the rest, on features and feats.
+- **Resource strip** under the XP bar: HP and temporary HP, slots left by level, the pools your features spend (Patron Favour, Ki, Glamour...) and Luck. Low HP or an empty pool stands out.
 
 ## What's new in 0.10.188
 

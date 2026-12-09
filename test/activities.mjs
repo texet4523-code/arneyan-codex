@@ -257,7 +257,9 @@ assert.ok(!(kitFeat("Drake's Followers (Barbarian)", "Drake's Fury").activities 
 
 /* The sheet shows Use for a feature that only has activities. */
 const tpl = fs.readFileSync(new URL("../arneyan/templates/actor/abilities-list.hbs", import.meta.url), "utf8");
-assert.ok(tpl.includes("item.system.applies.length acts"), "Use shows only while an option is open at this level (0.10.109)");
+// 0.10.189 (R-F67): one test for both tabs, worked out in sheets.mjs (actionable: its options open at this level).
+assert.ok(tpl.includes("{{else if usable}}"), "Use shows only while an option is open at this level (0.10.109)");
+assert.match(fs.readFileSync(new URL("../arneyan/module/sheets.mjs", import.meta.url), "utf8"), /const actionable = i => [^\n]*acts\(i\)/);
 
 /* Every activity is a known kind; attacks have a count. */
 const KINDS = new Set(["heal", "temp", "damage", "check", "save", "note", "roll", "attacks", "burn"]);

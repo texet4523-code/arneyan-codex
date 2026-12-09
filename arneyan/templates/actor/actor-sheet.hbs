@@ -158,6 +158,7 @@
         <div class="arn-bar"><div style="width: {{xpPct}}%"></div></div>
         {{#if levelReady}}{{#if editable}}<a class="arn-btn small arn-levelup-ready" data-action="levelUpReady" data-tooltip="Enough XP for the next level: spend it on one level"><i class="fa-solid fa-circle-up"></i> Level up</a>{{else}}<span class="arn-chip strong"><i class="fa-solid fa-circle-up"></i> Ready to level up</span>{{/if}}{{/if}}
       </div>
+      {{#if strip.length}}<div class="arn-strip" aria-label="Resources">{{#each strip}}<span class="arn-strip-item{{#if low}} low{{/if}}" {{#if tip}}data-tooltip="{{tip}}"{{/if}}><span class="arn-strip-label">{{label}}</span> {{{value}}}</span>{{/each}}</div>{{/if}}
       {{else}}
       <div class="arn-subline">
         {{#if editMode}}
@@ -397,8 +398,10 @@
           <li data-item-id="{{id}}" draggable="true">
             <img src="{{item.img}}" alt="">
             <a class="arn-item-name" data-action="itemExpand">{{item.name}}</a>
-            <span class="arn-muted arn-meta">{{item.system.path}}{{#each item.system.alsoPaths}}, {{this}}{{/each}}{{#if item.system.levelTaken}} · taken at level {{item.system.levelTaken}}{{/if}}{{#if item.system.uses.max}} · {{item.system.uses.value}}/{{item.system.uses.max}} {{lookup @root.config.usesPer item.system.uses.per}}{{/if}}{{#if item.system.rules.length}} · <i class="fa-solid fa-bolt" data-tooltip="Applies automatically"></i>{{/if}}</span>
-            {{#if (or item.system.uses.max acts item.system.applies.length)}}<button type="button" class="arn-btn small" data-action="itemUse">Use</button>{{/if}}
+            {{#if now}}<span class="arn-now-chip" data-tooltip="{{#if nowAll}}{{nowAll}}{{else}}Yours now{{/if}}; it changes as you level">{{now}}</span>{{/if}}
+            <span class="arn-muted arn-meta">{{item.system.path}}{{#each item.system.alsoPaths}}, {{this}}{{/each}}{{#if item.system.levelTaken}} · taken at level {{item.system.levelTaken}}{{/if}}{{#if pool}} · {{pool}}{{else if item.system.uses.max}} · {{item.system.uses.value}}/{{item.system.uses.max}} {{lookup @root.config.usesPer item.system.uses.per}}{{/if}}{{#unless usable}}{{#if item.system.rules.length}} · <i class="fa-solid fa-bolt" data-tooltip="Applies automatically"></i>{{/if}}{{/unless}}</span>
+            {{#if item.system.toggle}}<a class="arn-switch {{#if item.system.active}}on{{/if}}" data-action="itemUse"><span></span></a>
+            {{else if usable}}<button type="button" class="arn-btn small" data-action="itemUse">Use</button>{{/if}}
             {{> "systems/arneyan/templates/actor/item-controls.hbs" system=item.system}}
             {{#if expanded}}{{> "systems/arneyan/templates/actor/item-expand.hbs"}}{{/if}}
           </li>
