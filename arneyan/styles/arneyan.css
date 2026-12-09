@@ -233,7 +233,8 @@
 .arneyan .arn-controls a.on { color: var(--arn-accent); }
 .arneyan .arn-expand { flex-basis: 100%; grid-column: 1 / -1; background: var(--arn-surface); border-left: 3px solid var(--arn-accent); border-radius: 0 6px 6px 0; padding: 6px 10px; margin: 2px 0 4px; font-size: 13px; }
 .arneyan .arn-expand p { margin: 3px 0; }
-.arneyan h4.arn-group { font-size: 12px; color: var(--arn-gold); margin: 10px 0 2px; border: none; font-weight: 700; }
+/* The Features tab's groups (R-F67): headings that read as headings. */
+.arneyan h4.arn-group { font-size: 14px; color: var(--arn-gold); margin: 12px 0 4px; padding-bottom: 2px; border: none; border-bottom: 1px solid var(--arn-border); font-weight: 700; letter-spacing: .03em; }
 .arneyan .arn-skills .arn-roll-btn { min-width: 2.8em; }
 .arneyan .arn-slots { display: flex; align-items: center; gap: 10px; padding: 6px 10px; margin: 8px 0; background: var(--arn-surface); border: 1px solid var(--arn-border); border-radius: 6px; font-size: 12px; }
 .arneyan .arn-slots .arn-browse { margin-left: auto; }
@@ -974,7 +975,9 @@ a.arn-inline { background: color-mix(in srgb, #2d5a27 10%, transparent); border-
 .arn-card .arn-card-hide { margin-left: auto; padding: 0 4px; color: var(--arn-muted, #6b6457); cursor: pointer; }
 /* The resource strip at the top of a character's sheet (R-F67). */
 .arneyan .arn-strip { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 4px 0 2px; font-size: 12px; }
-.arneyan .arn-strip-item { padding: 1px 7px; border: 1px solid var(--arn-border); border-radius: 10px; background: var(--arn-surface); white-space: nowrap; }
+.arneyan .arn-strip-item { padding: 1px 7px; border: 1px solid var(--arn-border); border-radius: 10px; background: var(--arn-surface); color: var(--arn-ink); white-space: nowrap; }
+.arneyan .arn-strip-item strong { color: var(--arn-head); }
+
 .arneyan .arn-strip-item.low { border-color: var(--arn-red); background: var(--arn-red-soft); }
 .arneyan .arn-strip-label { color: var(--arn-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .03em; }
 .arneyan .arn-list .arn-now-chip { margin-left: 4px; font-size: 11px; }

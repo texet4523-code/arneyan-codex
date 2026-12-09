@@ -40,7 +40,17 @@ export function itemTables(sys, level, name = "", activities = null) {
     const now = steps[0][0] > level ? "" : byLevelTable(table, level);
     out.push({ label, value: now === "" ? "" : `${sign}${now}${after ? ` ${after}` : ""}`, from: steps[0][0], steps, full: label });
   };
-  for (const a of activities ?? sys?.activities ?? []) {
+  // `activities`: the ones open to this character (an item's availableActivities). Those come resolved for the level
+  // ("2d6"), so the tables are read from the item's own, matched by name (found on TAC, 0.10.189: no Exploit chip).
+  const raw = sys?.activities ?? [];
+  const same = (r, a, k) => (r?.[k] ?? null) === (a?.[k] ?? null);
+  const match = a => {
+    if (!a?.name) return a;
+    const named = raw.filter(r => r?.name === a.name);
+    return named.find(r => same(r, a, "kind") && same(r, a, "minLevel") && same(r, a, "maxLevel")) ?? (named.length === 1 ? named[0] : a);
+  };
+  const list = activities ? activities.map(match) : raw;
+  for (const a of list) {
     // The activity's short name: "Smite: +1d8 radiant (2d8 from 15th)" reads "Smite" (its colon part kept if two collide).
     const nm = String(a?.name || name || "").replace(/\s*[(].*$/, "").replace(/\s*:\s*[+-]?\d.*$/, "").trim() || String(name);
     for (const [k, suffix] of [["formula", ""], ["count", " (how many)"], ["bonus", " (bonus)"], ["damageBonus", " (extra damage)"]]) {

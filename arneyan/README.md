@@ -1,6 +1,12 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.189 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.190 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.190
+
+- **"At your level" chips show again.** Features such as Exploit now show what they do at your current level (for example "2d6 at your level").
+- **Resource strip is readable.** HP, slots and pools now show their numbers on the sheet header.
+- **Clearer feature groups.** The Use, Out of turn, Always on and Reminders headings are larger.
 
 ## What's new in 0.10.189
 

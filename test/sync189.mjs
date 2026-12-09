@@ -33,4 +33,12 @@ assert.match(tpl, /\{\{#if source\}\}\{\{source\}\}/, "the source line on the ro
 assert.match(tpl, /\{\{#if pool\}\} · \{\{pool\}\}/, "a Path gift shows its pool's count");
 assert.match(tpl, /\{\{#if \.\.\/auto\}\} · <i class="fa-solid fa-bolt"[^\n]*\{\{else if @root\.isNpc\}\}\{\{#if item\.system\.rules\.length\}\}/, "the bolt in Always on, and on a creature's rules");
 assert.match(src("templates/actor/actor-sheet.hbs"), /<div class="arn-strip" aria-label="Resources">/);
+// The open activities come resolved for the level ("2d6"): the tables are read from the item's own (TAC, 0.10.189).
+const L = await import("../arneyan/module/levelnow.mjs");
+const sys = { activities: [{ name: "Exploit damage", kind: "damage", formula: "1:1d6, 5:2d6, 13:3d6, 17:4d6" }] };
+assert.deepEqual(L.itemTables(sys, 5, "Exploit", [{ name: "Exploit damage", formula: "2d6" }]).map(t => t.value), ["2d6"]);
+// Two entries with one name (Cauldron Brews' Hag's Remedy): the open one is read, not the first.
+const twin = { activities: [{ name: "Brew", kind: "note", maxLevel: 8 }, { name: "Brew", kind: "heal", minLevel: 9, formula: "9:2d8, 13:4d8" }] };
+assert.deepEqual(L.itemTables(twin, 13, "Brew", [{ name: "Brew", kind: "heal", minLevel: 9, formula: "4d8" }]).map(t => t.value), ["4d8"]);
+assert.match(src("styles/arneyan.css"), /\.arn-strip-item \{[^}]*color: var\(--arn-ink\)/, "the strip's text shows on the dark header");
 console.log("sync189 ok");
