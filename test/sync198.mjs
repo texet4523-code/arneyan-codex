@@ -73,3 +73,13 @@ assert.match(read("chat.mjs"), /event\.ctrlKey \|\| event\.metaKey \? selectedTh
 assert.match(read("gmtools.mjs"), /"arnLuck"/);
 assert.match(read("gmqol.mjs"), /getItemContextOptions[\s\S]*getJournalEntryContextOptions/);
 console.log("sync198 ok");
+// 0.10.199: the combat dock gets the same buttons; Post to chat speaks as the user.
+{
+  const g = fs.readFileSync(new URL("../arneyan/module/gmqol.mjs", import.meta.url), "utf8");
+  assert.match(g, /CONFIG\.combatTrackerDock\?\.CombatantPortrait\?\.prototype/);
+  assert.match(g, /Hooks\.once\("setup", patchDock\)/);
+  assert.match(g, /doc\.toChat\("", \{ speaker: \{ alias: game\.user\.name \} \}\)/);
+  const d = fs.readFileSync(new URL("../arneyan/module/documents.mjs", import.meta.url), "utf8");
+  assert.match(d, /speaker: speaker \?\? ChatMessage\.getSpeaker\(\{ actor: this\.actor \}\)/);
+  console.log("sync199 ok");
+}

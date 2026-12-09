@@ -98,7 +98,9 @@ export function luckPicks(members, controlledActorIds) {
 
 export async function awardLuckDialog() {
   if (!game.user.isGM) return;
-  const members = partyMembers();
+  // The party; with no party folder, every character a player owns.
+  const party = partyMembers();
+  const members = party.length ? party : game.actors.filter(a => a.type === "character" && a.hasPlayerOwner);
   // The selected characters, party or not.
   for (const t of canvas?.tokens?.controlled ?? []) if (t.actor?.type === "character" && !members.includes(t.actor)) members.push(t.actor);
   if (!members.length) return ui.notifications.warn("No party members or selected characters.");
@@ -198,6 +200,48 @@ function onRenderTracker(app, html) {
   }
 }
 
+/**
+ * The combat dock (the Combat Tracker Dock module): the same Delay and Act now buttons on each portrait, with a
+ * Delayed badge. Its portraits redraw themselves (CONFIG.combatTrackerDock.CombatantPortrait#renderInner).
+ */
+function dockPortrait(portrait) {
+  const el = portrait?.element, c = portrait?.combatant, combat = c?.parent;
+  if (!el || !c || !combat) return;
+  el.querySelectorAll(".arn-dock-btn, .arn-delayed-tag").forEach(x => x.remove());
+  el.classList.toggle("arn-delayed", isDelayed(c));
+  const bar = el.querySelector(".combatant-buttons");
+  const add = (icon, tip, fn) => {
+    if (!bar) return;
+    const i = document.createElement("i");
+    i.className = `fa-solid ${icon} arn-dock-btn`;
+    i.dataset.tooltip = tip;
+    i.setAttribute("aria-label", tip);
+    // The portrait acts on a mouse press (select the token): the button's press stays the button's.
+    for (const ev of ["mousedown", "pointerdown", "dblclick", "contextmenu"]) i.addEventListener(ev, e => e.stopPropagation());
+    i.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); fn(); });
+    bar.append(i);
+  };
+  if (canDelay(combat, c)) add("fa-hourglass-half", "Delay: act later this round", () => delayTurn(combat));
+  if (!isDelayed(c)) return;
+  const tag = document.createElement("span");
+  tag.className = "arn-delayed-tag";
+  tag.textContent = "Delayed";
+  (el.querySelector(".combatant-wrapper") ?? el).append(tag);
+  if ((game.user.isGM || c.isOwner) && combat.combatant?.id !== c.id) add("fa-play", "Act now: straight after the current turn", () => actNow(combat, c));
+}
+
+function patchDock() {
+  const P = CONFIG.combatTrackerDock?.CombatantPortrait?.prototype;
+  if (!P || typeof P.renderInner !== "function" || P.renderInner.arnDelay) return;
+  const orig = P.renderInner;
+  P.renderInner = async function (...args) {
+    const out = await orig.apply(this, args);
+    try { dockPortrait(this); } catch (err) { console.warn("Arneyan | dock delay", err); }
+    return out;
+  };
+  P.renderInner.arnDelay = true;
+}
+
 function combatantMenu(app, options) {
   if (!Array.isArray(options) || hasEntry(options, "Act now")) return;
   const of = li => (app.viewed ?? game.combat)?.combatants?.get((li?.dataset ?? li?.[0]?.dataset)?.combatantId);
@@ -286,7 +330,8 @@ function postMenu(kind) {
       const doc = await entryDoc(app, li).catch(() => null);
       if (!doc) return;
       if (!game.user.isGM && !doc.pack && !doc.testUserPermission?.(game.user, "OBSERVER")) return ui.notifications.warn(`You can't see all of ${doc.name}.`);
-      if (kind === "Item") return itemToChat(doc);
+      // Shown by the user, not by whichever token happens to be selected.
+      if (kind === "Item") return doc.system?.identified === false ? itemToChat(doc) : doc.toChat("", { speaker: { alias: game.user.name } });
       return postJournal(doc);
     }));
   };
@@ -307,6 +352,9 @@ export function registerGmQol() {
     const c = combat.combatant;
     if (isDelayed(c)) c.update(unset(`flags.${SYS}.delayed`)).catch(() => null);
   });
+  // At setup, before the dock draws its first portraits; at ready, any it drew already are redrawn with the buttons.
+  Hooks.once("setup", patchDock);
+  Hooks.once("ready", () => { patchDock(); for (const p of ui.combatDock?.portraits ?? []) p.renderInner?.()?.catch?.(() => null); });
   Hooks.on("getItemContextOptions", postMenu("Item"));
   Hooks.on("getJournalEntryContextOptions", postMenu("JournalEntry"));
 }

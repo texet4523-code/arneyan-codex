@@ -1847,13 +1847,13 @@ export class ArneyanItem extends Item {
    * The item's card. `cost`: a use's cost line (R-F67), shown under the source line, before what it does; a card that
    * isn't a use (Show in chat) has none. The description is open, the buttons (`extraHtml`) under it.
    */
-  async toChat(extraHtml = "", { flags = {}, cost = null, use = false } = {}) {
+  async toChat(extraHtml = "", { flags = {}, cost = null, use = false, speaker = null } = {}) {
     const description = await foundry.applications.ux.TextEditor.implementation.enrichHTML(tidyDescription(this.system.description, this), { rollData: this.actor?.getRollData?.() ?? {}, relativeTo: this });
     const content = await foundry.applications.handlebars.renderTemplate("systems/arneyan/templates/chat/item-card.hbs", {
       item: this, config: ARNEYAN, description, extraHtml, open: true, cost: cost == null ? "" : costHtml(cost), page: this.system.source?.page, book: this.system.source?.book, url: this.system.source?.url
     });
     // Whispered only as a use (never Show in chat), and never with a button the players need (a save to roll).
-    return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: this.actor }), content, ...(use ? cardWhisper(this.actor, content) : {}), flags: { arneyan: { itemUuid: this.uuid, ...flags } } });
+    return ChatMessage.create({ speaker: speaker ?? ChatMessage.getSpeaker({ actor: this.actor }), content, ...(use ? cardWhisper(this.actor, content) : {}), flags: { arneyan: { itemUuid: this.uuid, ...flags } } });
   }
 
   /** A use card's header: icon, title and the source line ("Warlock 1st · Pact of the Chain"). */

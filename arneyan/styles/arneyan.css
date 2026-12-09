@@ -989,6 +989,13 @@ a.arn-inline { background: color-mix(in srgb, #2d5a27 10%, transparent); border-
 .combat-tracker li.combatant.arn-delayed, #combat li.combatant.arn-delayed { opacity: .75; }
 .arn-delayed-tag { margin-left: 6px; padding: 0 5px; border-radius: 3px; font-size: 10px; font-weight: 600; text-transform: uppercase;
   letter-spacing: .04em; background: #8a6d1f; color: #fff; vertical-align: middle; }
-.arn-luck-pick { display: flex; gap: 6px; align-items: center; margin: 2px 0; }
-.arn-luck-pick .arn-hint { margin-left: auto; }
+.application .arn-luck-pick { display: flex; flex-direction: row; gap: 8px; align-items: center; justify-content: flex-start; margin: 2px 0;
+  padding: 3px 4px; text-align: left; border: 0; background: none; }
+.application .arn-luck-pick input[type=checkbox] { flex: 0 0 auto; width: auto; height: auto; margin: 0; }
+.application .arn-luck-pick .arn-hint { margin-left: auto; }
 .arn-death-note h4.arn-group { margin-top: 6px; }
+#combat-dock .arn-dock-btn { cursor: pointer; font-size: 0.9em; opacity: .8; }
+#combat-dock .arn-dock-btn:hover { opacity: 1; color: #f0c674; }
+#combat-dock .arn-delayed { opacity: .75; }
+#combat-dock .arn-delayed-tag { position: absolute; top: 2px; left: 50%; transform: translateX(-50%); margin: 0; z-index: 2; }
+.chat-message .arn-death-note h4.arn-group { font-size: 14px; border-bottom: 1px solid #c9c2b2; margin: 6px 0 3px; }

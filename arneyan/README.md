@@ -1,6 +1,13 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.198 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.199 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.199
+
+- **Delay in the combat dock:** the portraits along the top of the screen get the same hourglass (Delay) and Act now buttons as the combat tracker, with a Delayed badge.
+- **Luck for a tenet** lists every character a player owns when the world has no party folder, and its list is laid out in rows.
+- **Post to chat** from the sidebar or a compendium shows the card under your name, not under whichever token is selected.
+- The death reminder's trait names are a readable size.
 
 ## What's new in 0.10.198
 
