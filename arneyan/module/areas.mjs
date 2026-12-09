@@ -14,6 +14,7 @@
 import { auraCard, evalRadius } from "./auras.mjs";
 import { combatFor, combatOnScene } from "./fight.mjs";
 import { durationData } from "./duration.mjs";
+import { playArea } from "./anim.mjs";
 
 const SYS = "arneyan";
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
@@ -246,6 +247,7 @@ async function onPlace(btn) {
     return ui.notifications.warn("Couldn't place the area. On Foundry 14, players need permission to create templates (Configure Settings → User Permissions).");
   }
   if (!area) return;
+  try { playArea(d, actor, area); } catch (err) { console.warn("Arneyan | area animation", err); }
   if (d.lingering) await linkConcentration(actor, d.spell, area.uuid);
   const inside = creaturesIn(area);
   targetAll(inside);

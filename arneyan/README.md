@@ -1,6 +1,10 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.192 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.193 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.193
+
+- **Animations** (with the Sequencer and JB2A modules on): attacks and spells play on the map. A weapon swings from the attacker to each target (sword, axe, hammer, claws, a bite), a bow or crossbow shoots, and a miss lands beside the target. Spells at a target fire their bolt (Fire Bolt, Jorhim's Magic Missile, Scorching Ray) or play on it (Sacred Flame, Cure Light Wounds); touch spells play on the ones they hit. An area plays as it is placed (Foundry 14): Fireball's bead then its blast, Burning Hands' and Cone of Cold's cones, Lightning Bolt's line. A lingering area (Fog Cloud, Stinking Cloud, Web) loops until it is removed. A spell with no animation of its own gets one by damage type. Private and blind rolls play nothing. The GM can switch them off in the settings ("Animations").
 
 ## What's new in 0.10.192
 

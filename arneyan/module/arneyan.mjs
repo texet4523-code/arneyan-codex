@@ -37,6 +37,7 @@ import { registerFallen } from "./fallen.mjs";
 import { registerWizard } from "./wizard.mjs";
 import { registerTokenIcons } from "./tokenicons.mjs";
 import { registerTokenFx } from "./tokenfx.mjs";
+import { registerAnimations } from "./anim.mjs";
 import { registerProgressionLinks } from "./classinfo.mjs";
 import { registerWorld } from "./world.mjs";
 import { registerArt } from "./art.mjs";
@@ -130,6 +131,7 @@ Hooks.once("init", () => {
   registerWizard();
   registerTokenIcons();
   registerTokenFx();
+  registerAnimations();
   registerProgressionLinks();
   registerWorld();
   registerArt();
