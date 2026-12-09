@@ -1,6 +1,10 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.202 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.203 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.203
+
+- **Unknown monsters:** revealing a creature now really renames it in the combat tracker (0.10.202's fix read the names too late).
 
 ## What's new in 0.10.202
 

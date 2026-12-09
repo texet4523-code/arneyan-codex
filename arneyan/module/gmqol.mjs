@@ -405,10 +405,11 @@ export async function revealNames(tokens = canvas?.tokens?.controlled ?? []) {
   const kinds = new Set(picked.map(d => d.actorId));
   const scene = picked[0].parent;
   const all = [...(scene?.tokens ?? [])].filter(d => d.flags?.[SYS]?.trueName && kinds.has(d.actorId));
-  const names = [...new Set(all.map(d => d.flags[SYS].trueName.replace(/\s*\(\d+\)$/, "")))];
-  await scene.updateEmbeddedDocuments("Token", all.map(d => ({ _id: d.id, name: d.flags[SYS].trueName, ...unset(`flags.${SYS}.trueName`) })));
-  // A combatant keeps the name its token had when it joined: the fights on this scene learn it too.
+  const names = [...new Set(all.map(d => String(d.flags[SYS].trueName).replace(/\s*\(\d+\)$/, "")))];
+  // (Read before the update, which takes the flag away.)
   const real = new Map(all.map(d => [d.id, d.flags[SYS].trueName]));
+  await scene.updateEmbeddedDocuments("Token", all.map(d => ({ _id: d.id, name: real.get(d.id), ...unset(`flags.${SYS}.trueName`) })));
+  // A combatant keeps the name its token had when it joined: the fights on this scene learn it too.
   for (const c of game.combats ?? []) {
     const upd = [...c.combatants].filter(cb => real.has(cb.tokenId) && (!cb.sceneId || cb.sceneId === scene.id)).map(cb => ({ _id: cb.id, name: real.get(cb.tokenId) }));
     if (upd.length) await c.updateEmbeddedDocuments("Combatant", upd).catch(err => console.warn("Arneyan | reveal", err));

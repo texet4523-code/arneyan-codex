@@ -65,4 +65,6 @@ assert.deepEqual(S.hiddenAtStart([{ actor: { flags: {}, effects: [], statuses: n
 // 0.10.202 (found on TAC): tokens placed together count each other; a reveal renames the combatants too.
 assert.match(src("gmqol.mjs"), /pendingUnknown\.filter\(p => p\.scene === sid\)/);
 assert.match(src("gmqol.mjs"), /updateEmbeddedDocuments\("Combatant", upd\)/);
+// 0.10.203 (found on TAC): the real names are read before the reveal's update takes the flag away.
+{ const g = src("gmqol.mjs"); assert.ok(g.indexOf("const real = new Map(all.map") < g.indexOf('updateEmbeddedDocuments("Token", all.map')); }
 console.log("sync201 ok");
