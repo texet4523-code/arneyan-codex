@@ -64,6 +64,7 @@ import { registerMetamagic } from "./metamagic.mjs";
 import { registerRedo } from "./redo.mjs";
 import { registerUndying } from "./undying.mjs";
 import { registerDiceTray } from "./dicetray.mjs";
+import { registerHovercards } from "./hovercard.mjs";
 
 const SYS = "arneyan";
 
@@ -133,6 +134,7 @@ Hooks.once("init", () => {
   registerRedo();
   registerUndying();
   registerDiceTray();
+  registerHovercards();
   registerImport();
   registerBulkSelect();
   registerWindows();

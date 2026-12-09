@@ -3,8 +3,41 @@
  * as a lone bullet with a label (Jacob's Well, 8 Nov: "formatted weird"). The first "Effect:" bullet becomes a plain
  * paragraph; any bullets after it (Arrow Repertoire's arrows, "From 3rd level: ...") stay a list.
  */
-export function tidyDescription(html) {
-  return progressionLinks(rollableDice(tidyEffect(html)));
+import { GLOSSARY, GLOSSARY_FORMS } from "./glossary-data.mjs";
+import { withLevelNow } from "./levelnow.mjs";
+
+export function tidyDescription(html, item = null) {
+  const s = progressionLinks(rollableDice(tidyEffect(html)));
+  return glossaryTerms(item ? withLevelNow(s, item) : s);
+}
+
+/**
+ * Rules terms get a hover card (Kieran, 9 Dec: "hovercard tool tips and read more for key words like restrained").
+ * The wiki's own terms and words (glossary-data.mjs): conditions, Advantage, rider, Class Save DC, the manoeuvres and
+ * traits. Each becomes <span class="arn-term" data-term="Restrained">; hovercard.mjs shows the book's entry and a Read
+ * more link to the rule on the wiki. Only in the words, never inside a tag, a link, an inline roll or an @-link.
+ */
+// "Burning Hands" is a spell, not the Burning condition.
+const TERM_RE = new RegExp(`(?<![\\w-])(${GLOSSARY_FORMS.map(([f]) => f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\w-])(?! (?:Hands|Fireball)\\b)`, "g");
+const TERM_OF = new Map(GLOSSARY_FORMS);
+export function glossaryTerms(html) {
+  const s = String(html ?? "");
+  if (!GLOSSARY_FORMS.length) return s;
+  let inLink = 0, inTerm = 0;
+  return s.split(/(<[^>]*>|\[\[[^\]]*\]\](?:\{[^}]*\})?|@\w+\[[^\]]*\](?:\{[^}]*\})?)/).map((part, i) => {
+    if (i % 2 === 1) {
+      if (/^<a\b|^<h\d\b|^<button\b/i.test(part)) inLink++;
+      else if (/^<\/(?:a|h\d|button)>/i.test(part)) inLink = Math.max(0, inLink - 1);
+      if (/^<span\b[^>]*\barn-term\b/i.test(part)) inTerm++;
+      else if (inTerm && /^<\/span>/i.test(part)) inTerm--;
+      return part;
+    }
+    if (inLink || inTerm) return part;
+    return part.replace(TERM_RE, m => {
+      const key = TERM_OF.get(m);
+      return key && GLOSSARY[key] ? `<span class="arn-term" data-term="${key.replace(/"/g, "&quot;")}">${m}</span>` : m;
+    });
+  }).join("");
 }
 
 /**

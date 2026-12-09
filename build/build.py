@@ -53,6 +53,7 @@ print('pregens:', _pg['made'], 'made;', len(_pg['missing']), 'not in a compendiu
 print('roll tables:', __import__('build_tables').build())
 print('terrain encounters (A3):', __import__('build_terrain').build(), 'creatures')
 print('pact servants (Shared Summons):', __import__('build_pact').build())
+print('rules terms with hover cards (entries, words):', __import__('build_glossary').build())
 print('readable descriptions:', __import__('build_readable').build(), 'documents')
 print('wild shape forms:', __import__('build_wild_forms').build())
 

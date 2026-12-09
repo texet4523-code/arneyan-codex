@@ -1,6 +1,11 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.185 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.186 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.186
+
+- **Your level's number:** a feature that grows with level now tells you what you have. On your own sheet, item sheet and chat card it shows a line at the top ("At your level (5th): Exploit 2d6"), and after the book's "1d6 at 1st level, rising to 4d6 at 17th" a chip with yours ("yours: 2d6"). Both follow you as you level. The book's words stay as written. Cantrips too ("+1 die at 5th, 11th and 17th"); a levelled spell's "at 5th" is a slot level, so it is left alone.
+- **Hover cards for rules terms:** conditions (Restrained, Prone, Frightened and the rest), Advantage and Disadvantage, riders, Class Save DC, combat manoeuvres and the like have a dotted underline. Hover over one (or tap it on a touch screen) for the book's entry, with **Read more** opening that rule on the wiki in a new tab. The same terms as the wiki's own cards.
 
 ## What's new in 0.10.185
 

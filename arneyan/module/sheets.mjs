@@ -261,7 +261,7 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
     // Only the 1st level so far (one class at 1st): its HP is the full Hit Die + Con, with no roll to make.
     const firstOnly = actor.items.filter(i => i.type === "class").reduce((n, c) => n + (Number(c.system.levels) || 0), 0) <= 1;
     // `doc`: the item a description belongs to, so its text knows what it is (K333's Class Save DC number for a manoeuvre).
-    const enrich = (html, doc = actor) => TextEditorImpl().enrichHTML(tidyDescription(html), { rollData: actor.getRollData(), relativeTo: doc, secrets: actor.isOwner });
+    const enrich = (html, doc = actor) => TextEditorImpl().enrichHTML(tidyDescription(html, doc && doc !== actor && doc.documentName === "Item" ? doc : null), { rollData: actor.getRollData(), relativeTo: doc, secrets: actor.isOwner });
 
     // Rows with an expandable description.
     const innateLeft = i => {
@@ -420,7 +420,7 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
       const spells = await Promise.all((s.itemSpells ?? []).map(async e => ({ name: e.name, cost: e.cost, short: s.charges?.max ? s.charges.value < e.cost : false, ...(await spellText(i, e)) })));
       const scrollKey = `${i.id}:scroll`;
       return {
-        expanded: this._expanded.has(i.id), facts: this._expanded.has(i.id) ? itemFacts(i) : [], desc: this._expanded.has(i.id) ? await enrich(s.description) : "",
+        expanded: this._expanded.has(i.id), facts: this._expanded.has(i.id) ? itemFacts(i) : [], desc: this._expanded.has(i.id) ? await enrich(s.description, i) : "",
         scrollKey, scrollDesc: s.scroll?.spell && this._expanded.has(scrollKey) ? await enrich(s.scroll.spell.system?.description ?? "") : "",
         id: i.id, name: i.name, img: i.img, qty: s.quantity ?? 1, isWand: !!s.itemSpells?.length,
         charges: s.charges?.max ? `${s.charges.value}/${s.charges.max}` : "", recharge: !!s.charges?.max,
@@ -1192,7 +1192,7 @@ export class ArneyanItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
         .map(([id, label]) => ({ id, label, active: id === this._activeTab })),
       descFacts: spell ? itemFacts(item) : [],
       hasEffects,
-      description: await TextEditorImpl().enrichHTML(tidyDescription(sys.description), { relativeTo: item, rollData: item.actor?.getRollData?.() ?? {}, secrets: item.isOwner }),
+      description: await TextEditorImpl().enrichHTML(tidyDescription(sys.description, item), { relativeTo: item, rollData: item.actor?.getRollData?.() ?? {}, secrets: item.isOwner }),
       bthChoices: Object.fromEntries(Object.entries(ARNEYAN.bthProgressions).map(([k, v]) => [k, v.label])),
       spellLevelChoices: Object.fromEntries(ARNEYAN.spellLevels.map((l, i) => [i, l])),
       damageChoices: { "": "None", ...ARNEYAN.damageTypes },
