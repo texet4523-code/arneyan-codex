@@ -1,6 +1,10 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.201 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.202 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.202
+
+- **Unknown monsters, two fixes from testing:** different creatures of the same type placed together are told apart ("Unknown humanoid" and "Unknown humanoid B"), and revealing a creature renames it in the combat tracker too, not only on its token.
 
 ## What's new in 0.10.201
 

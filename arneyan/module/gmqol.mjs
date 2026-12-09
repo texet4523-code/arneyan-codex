@@ -381,11 +381,20 @@ export function kindLabel(name, actorId, tokens) {
   return `${name} ${letter}`;
 }
 
+const pendingUnknown = [];
+
 /** Before a token is made (the GM's client): it arrives unknown, so its real name never reaches the players. */
 function mystifyBefore(doc, data, options, userId) {
   if (userId !== game.user.id || !game.user.isGM || !setting("mystify", true) || !shouldMystify(doc)) return;
-  const name = kindLabel(mystifiedName(doc.actor.system?.details?.type), doc.actorId, [...(doc.parent?.tokens ?? [])]);
-  if (name !== doc.name) doc.updateSource({ name, [`flags.${SYS}.trueName`]: doc.name });
+  // Tokens placed together (an encounter) aren't on the scene yet when the next one is made: they count too.
+  const sid = doc.parent?.id ?? "";
+  const batch = pendingUnknown.filter(p => p.scene === sid).map(p => p.token);
+  const name = kindLabel(mystifiedName(doc.actor.system?.details?.type), doc.actorId, [...(doc.parent?.tokens ?? []), ...batch]);
+  if (name === doc.name) return;
+  const real = doc.name;
+  doc.updateSource({ name, [`flags.${SYS}.trueName`]: real });
+  pendingUnknown.push({ scene: sid, token: { actorId: doc.actorId, name, flags: { [SYS]: { trueName: real } } } });
+  setTimeout(() => pendingUnknown.shift(), 3000);
 }
 
 /** Reveal the selected monsters' names, and every other token of the same creature on the scene (once you know one goblin...). */
@@ -398,6 +407,12 @@ export async function revealNames(tokens = canvas?.tokens?.controlled ?? []) {
   const all = [...(scene?.tokens ?? [])].filter(d => d.flags?.[SYS]?.trueName && kinds.has(d.actorId));
   const names = [...new Set(all.map(d => d.flags[SYS].trueName.replace(/\s*\(\d+\)$/, "")))];
   await scene.updateEmbeddedDocuments("Token", all.map(d => ({ _id: d.id, name: d.flags[SYS].trueName, ...unset(`flags.${SYS}.trueName`) })));
+  // A combatant keeps the name its token had when it joined: the fights on this scene learn it too.
+  const real = new Map(all.map(d => [d.id, d.flags[SYS].trueName]));
+  for (const c of game.combats ?? []) {
+    const upd = [...c.combatants].filter(cb => real.has(cb.tokenId) && (!cb.sceneId || cb.sceneId === scene.id)).map(cb => ({ _id: cb.id, name: real.get(cb.tokenId) }));
+    if (upd.length) await c.updateEmbeddedDocuments("Combatant", upd).catch(err => console.warn("Arneyan | reveal", err));
+  }
   (await import("./tokens.mjs")).renumber(scene);
   return ChatMessage.create({ speaker: { alias: "Revealed" }, content: `<div class="arn-card"><p><i class="fa-solid fa-circle-question"></i> Now you know what you face: ${esc(names.join(", "))}.</p></div>` });
 }

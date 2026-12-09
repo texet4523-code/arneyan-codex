@@ -62,4 +62,7 @@ const S = await import("../arneyan/module/stealth.mjs");
 assert.equal(typeof S.hiddenAtStart, "function");
 assert.match(src("stealth.mjs"), /Hooks\.on\("combatStart"/);
 assert.deepEqual(S.hiddenAtStart([{ actor: { flags: {}, effects: [], statuses: new Set() } }], []), [], "nobody hiding: no card");
+// 0.10.202 (found on TAC): tokens placed together count each other; a reveal renames the combatants too.
+assert.match(src("gmqol.mjs"), /pendingUnknown\.filter\(p => p\.scene === sid\)/);
+assert.match(src("gmqol.mjs"), /updateEmbeddedDocuments\("Combatant", upd\)/);
 console.log("sync201 ok");
