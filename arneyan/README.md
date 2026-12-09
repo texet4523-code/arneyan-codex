@@ -1,6 +1,17 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.187 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.188 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.188
+
+The Sheet & Card Standard, first part of the classes group: every use of a class or kit feature posts a card of the same shape.
+
+- **Source line:** under the name, where it comes from and when ("Warlock 1st · Pact of the Chain", "Rogue 13th"), on sheets and cards.
+- **Cost line, always:** what the use cost and what's left, the same words for every pool: "Cost: 1 Patron Favour (2 left)", "Cost: 1 use (1 of 3 left)", "Cost: 1 Patron Favour (2 left), 2 Luck", or "No cost". Switching Rage on shows its use; switching off says "No cost".
+- **Card order:** name and source, cost, what it does (open), then the buttons.
+- **The GM's monsters:** a monster's card the GM posts goes to the GM only. A player's summon or companion stays public.
+- **Hide any card:** the GM has an eye in every card's header: hide it from the players, or show it again.
+- **Encounter over:** when a fight ends, one card says whose per-encounter uses came back and which switches (Rage) ended.
 
 ## What's new in 0.10.187
 

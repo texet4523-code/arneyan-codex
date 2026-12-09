@@ -113,7 +113,8 @@ function doc(type, name, system = {}, parent = null, id = null) {
 {
   assert.equal(doc("ability", "Keen Senses", { kind: "ancestry", level: 1, className: "Elf (High)" }).levelLabel, "Ancestry trait");
   assert.equal(doc("ability", "My trick", { kind: "other", level: 1, className: "" }).levelLabel, "", "no class: no 'Level 1'");
-  assert.equal(doc("ability", "Turn Undead", { kind: "class", level: 2, className: "Cleric" }).levelLabel, "Cleric · Level 2");
+  assert.equal(doc("ability", "Turn Undead", { kind: "class", level: 2, className: "Cleric" }).levelLabel, "Cleric 2nd");
+  assert.equal(doc("ability", "Call the Rabble", { kind: "class", level: 1, className: "Pact of the Chain (Warlock)" }).levelLabel, "Warlock 1st · Pact of the Chain", "R-F67 source line");
 }
 
 /* ---------------- 2. Starting gold: once for players, a running total, no double freebies ---------------- */

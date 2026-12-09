@@ -1522,6 +1522,52 @@ export class ArneyanActor extends Actor {
   }
 }
 
+/** "1st", "2nd", "13th". */
+const ordinalOf = n => `${n}${n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
+
+/**
+ * A class or kit feature's source line (the Sheet & Card Standard, R-F67): "Warlock 1st · Pact of the Chain" for a kit
+ * feature ("Pact of the Chain (Warlock)"), "Rogue 1st" for a class one, "" with no class. Pure, for tests.
+ */
+export function sourceLine(className, level) {
+  const from = String(className ?? "").trim();
+  if (!from) return "";
+  const m = from.match(/^(.*?)\s*\(([^()]+)\)\s*$/);
+  const cls = m ? m[2].trim() : from, kit = m ? m[1].trim() : "";
+  const lv = Number(level) > 0 ? ` ${ordinalOf(Number(level))}` : "";
+  return `${cls}${lv}${kit ? ` · ${kit}` : ""}`;
+}
+
+/**
+ * A use card's cost line (R-F67: always shown, the same words for every pool): "Cost: 1 Patron Favour (2 left)",
+ * "Cost: 1 use (2 of 3 left)", "Cost: its own count (1 of 1 left this encounter)", "No cost". `counted`: the item's
+ * usesCount before spending; `extra`: other things spent ("2 Luck"). Pure, for tests.
+ */
+export function costText(counted, cost = 0, { own = "", per = "", extra = [] } = {}) {
+  const parts = [];
+  const n = Number(cost) || 0;
+  if (n > 0 && counted) {
+    const left = Math.max(0, counted.value - n);
+    parts.push(counted.label === "uses" ? `${n} use${n === 1 ? "" : "s"} (${left} of ${counted.max} left)` : `${n} ${counted.label} (${left} left)`);
+  } else if (own) parts.push(`its own count (${own})`);
+  else if (per) parts.push(`once per ${per}`);
+  parts.push(...extra.filter(Boolean));
+  return parts.length ? `Cost: ${parts.join(", ")}` : "No cost";
+}
+/** The cost line as the card shows it. */
+export const costHtml = (text) => `<p class="arn-card-cost"><i class="fa-solid fa-coins" inert></i> ${foundry.utils.escapeHTML(String(text ?? ""))}</p>`;
+
+/**
+ * Who sees a card (R-F67, K381 "Everyone, GM can hide"): public, except the GM's own monster cards, which go to the GM
+ * only; a player's summon or companion stays public.
+ */
+export function cardWhisper(actor, html = "") {
+  if (!game.user?.isGM || !actor || actor.type === "character" || actor.hasPlayerOwner) return {};
+  // A card with a save for the players to roll, or an effect for them to apply, stays public.
+  if (/arn-save-btn|arn-apply|arn-touch/.test(String(html))) return {};
+  return { whisper: ChatMessage.getWhisperRecipients("GM").map(u => u.id) };
+}
+
 export class ArneyanItem extends Item {
   /** Where a feature or feat comes from and the level it arrives at, for sheets and chat ("Cleric · Level 3"). */
   get levelLabel() {
@@ -1529,9 +1575,8 @@ export class ArneyanItem extends Item {
     if (this.type === "ability") {
       if (sys.kind === "ancestry") return "Ancestry trait";
       // A custom ability with no class or kit says nothing (no "Level 1" for something made by hand).
-      const from = sys.className || "";
-      if (!from) return "";
-      return [from, sys.level > 0 ? `Level ${sys.level}` : ""].filter(Boolean).join(" · ");
+      // The standard's source line (R-F67): "Warlock 1st · Pact of the Chain", "Rogue 1st".
+      return sourceLine(sys.className, sys.level);
     }
     if (this.type === "feat") return ["Feat", [sys.path, ...(sys.alsoPaths ?? [])].filter(Boolean).join(", "), sys.levelTaken > 0 ? `taken at level ${sys.levelTaken}` : ""].filter(Boolean).join(" · ");
     if (this.type === "kit") return [sys.className, "Kit"].filter(Boolean).join(" · ");
@@ -1798,12 +1843,23 @@ export class ArneyanItem extends Item {
     }
   }
 
-  async toChat(extraHtml = "", { flags = {} } = {}) {
+  /**
+   * The item's card. `cost`: a use's cost line (R-F67), shown under the source line, before what it does; a card that
+   * isn't a use (Show in chat) has none. The description is open, the buttons (`extraHtml`) under it.
+   */
+  async toChat(extraHtml = "", { flags = {}, cost = null, use = false } = {}) {
     const description = await foundry.applications.ux.TextEditor.implementation.enrichHTML(tidyDescription(this.system.description, this), { rollData: this.actor?.getRollData?.() ?? {}, relativeTo: this });
     const content = await foundry.applications.handlebars.renderTemplate("systems/arneyan/templates/chat/item-card.hbs", {
-      item: this, config: ARNEYAN, description, extraHtml, open: !extraHtml, page: this.system.source?.page, book: this.system.source?.book, url: this.system.source?.url
+      item: this, config: ARNEYAN, description, extraHtml, open: true, cost: cost == null ? "" : costHtml(cost), page: this.system.source?.page, book: this.system.source?.book, url: this.system.source?.url
     });
-    return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: this.actor }), content, flags: { arneyan: { itemUuid: this.uuid, ...flags } } });
+    // Whispered only as a use (never Show in chat), and never with a button the players need (a save to roll).
+    return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: this.actor }), content, ...(use ? cardWhisper(this.actor, content) : {}), flags: { arneyan: { itemUuid: this.uuid, ...flags } } });
+  }
+
+  /** A use card's header: icon, title and the source line ("Warlock 1st · Pact of the Chain"). */
+  _cardHead(title = this.name) {
+    const src = this.levelLabel;
+    return `<header class="arn-card-title"><img src="${esc(this.img)}" alt=""> <span>${esc(title)}</span></header>${src ? `<div class="arn-card-meta">${esc(src)}</div>` : ""}`;
   }
 
   /** Buttons for the chat card: save request, damage, effects. */
@@ -2149,6 +2205,20 @@ export class ArneyanItem extends Item {
     return `${n} temporary HP.`;
   }
 
+  /**
+   * The cost line for a use just spent (R-F67): `counted` is the count before it. Says so when Patron's Hand paid or
+   * Luck bought the use, and when the pool isn't on the character ("not tracked").
+   */
+  _costLine(counted, cost = 0, opts = {}) {
+    const via = this._spentVia;
+    this._spentVia = null;
+    if (via === "hand") return `Cost: Patron's Hand, no Patron Favour${counted ? ` (${counted.value} left)` : ""}`;
+    if (via === "luck") return `Cost: 1 Luck for another use${counted ? ` (no ${counted.label} left)` : ""}`;
+    const pool = this.system?.uses?.pool;
+    if (Number(cost) > 0 && !counted && pool) return `Cost: ${cost} ${pool} (not tracked: ${this.actor?.name ?? "the character"} has no ${pool})`;
+    return costText(counted, cost, opts);
+  }
+
   /** "2 of 3 uses left" ("2 of 3 Patron Favour left"), after spending `cost`. */
   static usesLeftText(c, cost = 0) {
     return c ? `${Math.max(0, c.value - cost)} of ${c.max} ${c.label} left` : "";
@@ -2182,18 +2252,20 @@ export class ArneyanItem extends Item {
 
   /** Spend `cost` uses from this feature or its pool; false (with a warning) when there aren't enough. */
   async _spendUses(cost = 1) {
+    // What paid, for the card's cost line: Patron's Hand or a use bought with Luck (else the uses themselves).
+    this._spentVia = null;
     // Patron's Hand (Warlock 10th): once an encounter, one Path gift costs no Patron Favour.
     if (cost > 0 && this.system.uses?.pool === "Patron Favour" && this.actor) {
       const hand = this.actor.items.find(i => i.type === "ability" && i.name === "Patron's Hand");
       if (hand && (Number(hand.system.uses?.value) || 0) > 0) {
         const free = await DialogV2.confirm({ window: { title: this.name, icon: "fa-solid fa-hand-sparkles" }, classes: ["arneyan"],
           content: `<p>Use Patron's Hand, so ${esc(this.name)} costs no Patron Favour (once per encounter)?</p>`, rejectClose: false }).catch(() => false);
-        if (free) return hand._spendUses(1);
+        if (free) { const ok = await hand._spendUses(1); if (ok) this._spentVia = "hand"; return ok; }
       }
     }
     if (!this._canSpend(cost)) return false;
     const c = this.usesCount;
-    if (cost > 0 && c && c.value < cost) return this._buyUseWithLuck();
+    if (cost > 0 && c && c.value < cost) { const ok = await this._buyUseWithLuck(); if (ok) this._spentVia = "luck"; return ok; }
     if (cost > 0 && c) await c.item.update({ "system.uses.value": Math.max(0, c.value - cost) });
     return true;
   }
@@ -2391,11 +2463,14 @@ export class ArneyanItem extends Item {
     const rollData = { ...(actor?.getRollData?.() ?? {}), cl, spent: spent ?? cost };
     const title = `${this.name}: ${act.name}`;
     const counted = this.usesCount;
-    const left = cost > 0 && counted ? ArneyanItem.usesLeftText(counted) : act._ownLeft ? act._ownLeft : act.per ? `Its own count (per ${act.per})` : "";
+    // `counted` is after this use was spent; the line says what it cost and what's left.
+    // (Unless Patron's Hand or Luck paid: then the count wasn't touched.)
+    const before = counted && cost > 0 && !this._spentVia ? { ...counted, value: counted.value + cost } : counted;
+    const left = this._costLine(cost > 0 ? before : null, cost, { own: act._ownLeft || "", per: cost > 0 ? "" : act.per || "", extra: Number(act.luck) > 0 ? [`${Number(act.luck)} Luck`] : [] });
     const onSelf = self.length ? `On ${actor.name}: ${self.map(e => e.name).join(", ")}` : "";
-    const meta = [act.text ? `<p>${esc(act.text)}</p>` : "", left ? `<p class="arn-card-meta">${esc(left)}</p>` : "", onSelf ? `<p class="arn-card-meta">${esc(onSelf)}</p>` : "", this._strainedLine(), allegianceLine(this)].join("");
+    const meta = [costHtml(left), act.text ? `<p>${esc(act.text)}</p>` : "", onSelf ? `<p class="arn-card-meta">${esc(onSelf)}</p>` : "", this._strainedLine(), allegianceLine(this)].join("");
     // An innate spell (an ancestry's): cast without a slot, at character level, its DC the Ancestry Save DC.
-    if (act.kind === "spell" && act.formula && actor) return this._castInnate(act, left);
+    if (act.kind === "spell" && act.formula && actor) return this._castInnate(act, left === "No cost" ? "" : left.replace(/^Cost: /, ""));
     if (act.removeConditions && actor?.isOwner) {
       const gone = actor.effects.filter(e => [...(e.statuses ?? [])].some(s => ARNEYAN.conditions[s] && !["dead", "concentrating"].includes(s)));
       if (gone.length) await actor.deleteEmbeddedDocuments("ActiveEffect", gone.map(e => e.id));
@@ -2411,7 +2486,7 @@ export class ArneyanItem extends Item {
       // A Rogue's or Assassin's Hide sets how hidden the creature is, as the sheet's Hide box does (K2).
       // (The Actions compendium's Hide, whose check is "Dexterity (Stealth)", too.)
       if (/^hide$/i.test(String(act.name ?? "").trim()) || (/^hide$/i.test(String(this.name).trim()) && act.ability === "dex")) return rollHide(actor, event, { text: act.text });
-      await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(this.img)}" alt=""> <span>${esc(title)}</span></header>${meta}</div>` });
+      await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), ...cardWhisper(actor), content: `<div class="arn-card">${this._cardHead(title)}${meta}</div>` });
       const bonus = byLevel(act.bonus, cl, rollData);
       return actor.rollAbility(act.ability, event, bonus ? { bonus, label: this.name } : {});
     }
@@ -2419,7 +2494,7 @@ export class ArneyanItem extends Item {
     if (act.kind === "roll" && act.formula) {
       const roll = await new Roll(resolveFormula(act.formula, rollData)).evaluate();
       const rollMode = act.target === "gm" ? "blindroll" : game.settings.get("core", "rollMode");
-      const msg = await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(this.img)}" alt=""> <span>${esc(title)}</span></header>${meta}</div>` },
+      const msg = await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `<div class="arn-card">${this._cardHead(title)}${meta}</div>` },
         { rollMode });
       // Its result rolls on a table (the Sorcerer's Corruption, M&T v0.10.48): drawn the same way, blind for the GM's.
       const name = tableFor(act.tables, roll.total);
@@ -2447,7 +2522,8 @@ export class ArneyanItem extends Item {
     // A reminder with a number worked out for you (Parry: half your Level, minimum 1, + Dexterity).
     const value = act.kind === "note" && act.formula ? (/d\d/i.test(act.formula) ? resolveFormula(act.formula, rollData) : String(byLevel(act.formula, cl, rollData))) : "";
     const shown = value ? `<p class="arn-card-meta"><strong>${esc(value)}</strong></p>` : "";
-    return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(this.img)}" alt=""> <span>${esc(title)}</span></header>${meta}${shown}${buttons}${this._applyButtons(cl, act)}</div>`, flags: { arneyan: { itemUuid: this.uuid } } });
+    const body = `<div class="arn-card">${this._cardHead(title)}${meta}${shown}${buttons}${this._applyButtons(cl, act)}</div>`;
+    return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), ...cardWhisper(actor, body), content: body, flags: { arneyan: { itemUuid: this.uuid } } });
   }
 
   /**
@@ -2519,7 +2595,7 @@ export class ArneyanItem extends Item {
     if (!(await this._spendActLuck(act, { check: true }))) return null;
     const notes = [];
     if (act.text) notes.push(`${this.name}: ${act.text}`);
-    if (cost > 0 && this.usesCount) notes.push(ArneyanItem.usesLeftText(this.usesCount, cost));
+    notes.push(costText(cost > 0 ? this.usesCount : null, cost, { per: cost > 0 ? "" : act.per || "", extra: Number(act.luck) > 0 ? [`${Number(act.luck)} Luck`] : [] }));
     // Combat Dominance: only against creatures of Level up to half yours.
     if (act.targetLevel === "half") {
       const cap = Math.floor((actor.system.level ?? lvl) / 2);
@@ -2652,6 +2728,7 @@ export class ArneyanItem extends Item {
     // Switchable abilities (Rage, a stance): using one flips it.
     if (sys.toggle) {
       const on = !sys.active;
+      const countedOn = on ? this.usesCount : null;
       if (on && (this.usesCount || sys.uses?.pool)) {
         if (!(await this._spendUses(1))) return;
         await this.update({ "system.active": true });
@@ -2661,7 +2738,9 @@ export class ArneyanItem extends Item {
       if (on) await this._reacted();
       // Temporary HP each time it's switched on (a Beasthide Shifter's Constitution modifier).
       const temp = on ? await this._switchTemp() : "";
-      return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(this.img)}" alt=""> <span>${esc(this.name)}</span></header><p>${on ? "Switched on" : "Switched off"}.${temp ? ` ${esc(temp)}` : ""}</p></div>` });
+      // R-F67: the cost line on switching on (Rage's use), "No cost" switching off.
+      const cost = on ? costHtml(this._costLine(countedOn, countedOn || sys.uses?.pool ? 1 : 0)) : costHtml("No cost");
+      return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), ...cardWhisper(actor), content: `<div class="arn-card">${this._cardHead()}${cost}<p>${on ? "Switched on" : "Switched off"}.${temp ? ` ${esc(temp)}` : ""}</p></div>`, flags: { arneyan: { itemUuid: this.uuid } } });
     }
     const counted = this.usesCount;
     if (!(await this._spendUses(1))) return;
@@ -2676,10 +2755,9 @@ export class ArneyanItem extends Item {
     const cl = actor?.type === "character" ? this.featureLevel : (actor?.system.level ?? 1);
     const self = await this._applySelf(cl);
     const lines = [];
-    if (counted) lines.push(`<p class="arn-card-meta">${esc(ArneyanItem.usesLeftText(counted, 1))}</p>`);
     if (self.length) lines.push(`<p class="arn-card-meta">On ${esc(actor.name)}: ${self.map(e => esc(e.name)).join(", ")}</p>`);
     lines.push(this._actionButtons({ dc, cl }));
-    return this.toChat(lines.join(""));
+    return this.toChat(lines.join(""), { use: true, cost: this._costLine(counted, counted || sys.uses?.pool ? 1 : 0, { per: counted ? "" : sys.uses?.per || "" }) });
   }
 }
 

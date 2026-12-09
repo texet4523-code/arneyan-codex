@@ -8,6 +8,7 @@
   </div>
   {{else if item.levelLabel}}<div class="arn-card-meta">{{item.levelLabel}}</div>
   {{/if}}
+  {{{cost}}}
   <details class="arn-card-desc" {{#if open}}open{{/if}}><summary>Description</summary>{{{description}}}</details>
   {{{extraHtml}}}
   {{#if url}}<a class="arn-page-link" href="{{url}}" target="_blank" rel="noopener"><i class="fa-solid fa-book-open"></i> Read in the rule book</a>

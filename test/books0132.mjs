@@ -10,7 +10,7 @@ globalThis.ui = { notifications: { warn: m => warnings.push(m), info: () => {}, 
 globalThis.ChatMessage = { create: async d => { posted.push(d); return d; }, getSpeaker: () => ({}) };
 for (const k of ["Actor", "Item", "Combatant"]) globalThis[k] ??= class {};
 globalThis.game.user.targets = new Set();
-foundry.applications.handlebars = { renderTemplate: async (p, ctx) => `${ctx.extraHtml ?? ""}` };
+foundry.applications.handlebars = { renderTemplate: async (p, ctx) => `${ctx.cost ?? ""}${ctx.extraHtml ?? ""}` };
 
 const IM = await import("../arneyan/module/data/item-models.mjs");
 const { ArneyanItem } = await import("../arneyan/module/documents.mjs");
@@ -120,7 +120,7 @@ function warlockWith(favourLeft, powers) {
   posted.length = 0;
   await gift._useAbility({});
   assert.equal(favour.system.uses.value, 1, "the Dark Gift took 1 Patron Favour");
-  assert.ok(posted.at(-1).content.includes("1 of 3 Patron Favour left"), posted.at(-1).content);
+  assert.ok(posted.at(-1).content.includes("Cost: 1 Patron Favour (1 left)"), posted.at(-1).content);
   await fury._useAbility({});
   assert.equal(favour.system.uses.value, 0, "switching the Patron Feature on took the last one");
   assert.equal(fury.system.active, true);

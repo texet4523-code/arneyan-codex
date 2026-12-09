@@ -967,3 +967,8 @@ a.arn-inline { background: color-mix(in srgb, #2d5a27 10%, transparent); border-
 /* Your level's number (levelnow.mjs, Kieran 9 Dec). */
 .arn-now { margin: 0 0 6px; padding: 3px 8px; border-left: 3px solid var(--arn-accent, #2d5a27); background: var(--arn-green-soft, #d9ead3); border-radius: 3px; }
 .arn-now-chip { display: inline-block; padding: 0 5px; border-radius: 8px; background: var(--arn-green-soft, #d9ead3); color: var(--arn-head, #1a3320); font-weight: 600; font-size: .92em; white-space: nowrap; }
+/* Use cards (R-F67): the cost line, and the GM's hide toggle in the header. */
+.arn-card .arn-card-cost { margin: 2px 0 4px; font-size: 12px; font-weight: 600; color: var(--arn-head, #1a3320); }
+.arn-card .arn-card-cost i { color: var(--arn-gold, #9a7b2f); margin-right: 2px; }
+.arn-card .arn-card-title { position: relative; }
+.arn-card .arn-card-hide { margin-left: auto; padding: 0 4px; color: var(--arn-muted, #6b6457); cursor: pointer; }

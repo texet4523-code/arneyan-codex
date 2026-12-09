@@ -414,8 +414,35 @@ function sourceOf(message) {
 /*  Card buttons                                */
 /* -------------------------------------------- */
 
+/**
+ * The GM's hide toggle on every card (R-F67, K381 "Everyone, GM can hide"): an eye in the card's header whispers it to
+ * the GM, or shows it to everyone again.
+ */
+function hideToggle(message, html) {
+  if (!game.user?.isGM) return;
+  const head = html.querySelector(".arn-card .arn-card-title");
+  if (!head || head.querySelector(".arn-card-hide")) return;
+  // Hidden: whispered to GMs only. A card whispered to a player (an out-of-turn prompt) isn't the GM's to toggle.
+  const gmIds = new Set(game.users.filter(u => u.isGM).map(u => u.id));
+  const w = message.whisper ?? [];
+  if (w.length && !w.every(id => gmIds.has(id))) return;
+  const hidden = w.length > 0;
+  const b = document.createElement("a");
+  b.className = "arn-card-hide";
+  b.dataset.tooltip = hidden ? "Only the GM sees this: show it to everyone" : "Hide this card from the players";
+  b.innerHTML = `<i class="fa-solid ${hidden ? "fa-eye-slash" : "fa-eye"}" inert></i>`;
+  b.addEventListener("click", ev => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    const gms = ChatMessage.getWhisperRecipients("GM").map(u => u.id);
+    message.update({ whisper: hidden ? [] : gms, [`flags.${SYS}.hiddenByGM`]: !hidden }).catch(err => ui.notifications.error(err.message));
+  });
+  head.append(b);
+}
+
 function onRender(message, html) {
   const flags = message.flags?.[SYS] ?? {};
+  hideToggle(message, html);
   const on = (sel, fn) => html.querySelectorAll(sel).forEach(el => el.addEventListener("click", ev => {
     ev.preventDefault();
     if (el.dataset.busy) return;

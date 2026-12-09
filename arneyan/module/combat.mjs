@@ -959,7 +959,7 @@ export function isReactionItem(item, act = null) {
  * switches that last the encounter (Rage) go off. One update per creature. Returns how many items were reset. Week
  * uses are left to the players (see the README).
  */
-export async function resetEncounterUses(combat) {
+export async function resetEncounterUses(combat, report = null) {
   const seen = new Set();
   let n = 0;
   for (const c of combat?.combatants ?? []) {
@@ -975,7 +975,12 @@ export async function resetEncounterUses(combat) {
       if (u) u["system.active"] = false; else updates.push({ _id: i.id, "system.active": false });
     }
     if (!updates.length) continue;
-    try { await actor.updateEmbeddedDocuments("Item", updates); n += updates.length; } catch (err) { console.warn(`Arneyan | encounter uses: ${actor.name}`, err); }
+    try {
+      await actor.updateEmbeddedDocuments("Item", updates);
+      n += updates.length;
+      // What came back, for the card (R-F67: nothing silent): "Aria: Rage, Second Wind".
+      if (report && actor.type === "character") report.push(`${actor.name}: ${updates.map(u => actor.items.get(u._id)?.name).filter(Boolean).join(", ")}`);
+    } catch (err) { console.warn(`Arneyan | encounter uses: ${actor.name}`, err); }
   }
   return n;
 }
@@ -1281,7 +1286,13 @@ export function registerCombat() {
   // The fight is over: "per encounter" uses come back (the active GM does it, once).
   Hooks.on("deleteCombat", combat => {
     if (!game.users.activeGM?.isSelf) return;
-    resetEncounterUses(combat).catch(err => console.warn("Arneyan | encounter uses", err));
+    const report = [];
+    resetEncounterUses(combat, report).then(() => {
+      // One card for the table: whose "per encounter" uses came back, and switches that ended (R-F67: nothing silent).
+      if (!report.length) return;
+      const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
+      return ChatMessage.create({ speaker: { alias: "Encounter over" }, content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-flag-checkered" inert></i> <span>Encounter over</span></header><p class="arn-card-meta">Per-encounter uses are back, and switches that last the encounter (Rage) are off:</p><ul>${report.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>` });
+    }).catch(err => console.warn("Arneyan | encounter uses", err));
     // Effects that last the encounter (Commands, Exalt, a rage's) end with it.
     endEncounterEffects(combat).catch(err => console.warn("Arneyan | encounter effects", err));
   });
