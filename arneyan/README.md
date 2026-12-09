@@ -1,6 +1,10 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.204 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.205 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.205
+
+- **Treasure plan card:** its "Magic items" heading now matches the hoard cards, and each item's rarity shows in brackets, as in "Dreadknell (Rare)".
 
 ## What's new in 0.10.204
 

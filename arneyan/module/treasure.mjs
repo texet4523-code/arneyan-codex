@@ -595,12 +595,12 @@ export async function treasurePlan() {
   if (level >= 5) { const none = rows.filter(r => !r.items.length).map(r => r.name); if (none.length) short.push(`No magic item yet: ${none.join(", ")}.`); }
   if (level >= 13) { const noRare = rows.filter(r => best(r) < 2).map(r => r.name); if (noRare.length) short.push(`No Rare item yet: ${noRare.join(", ")}.`); }
   if (level >= 17 && !rows.some(r => best(r) >= 3)) short.push("No Very Rare item in the party yet.");
-  const list = rows.map(r => `<li><strong>${esc(r.name)}</strong> (Level ${r.level}): ${r.items.length ? r.items.map(i => `${esc(i.name)} <span class="arn-muted">${esc(i.rarity)}</span>`).join(", ") : '<span class="arn-muted">no magic items</span>'}</li>`).join("");
+  const list = rows.map(r => `<li><strong>${esc(r.name)}</strong> (Level ${r.level}): ${r.items.length ? r.items.map(i => `${esc(i.name)} <span class="arn-muted">(${esc(i.rarity)})</span>`).join(", ") : '<span class="arn-muted">no magic items</span>'}</li>`).join("");
   return ChatMessage.create({ speaker: { alias: "Treasure plan" }, whisper: game.users.filter(u => u.isGM).map(u => u.id),
-    content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-sack-dollar"></i> <span>Treasure plan: party Level ${level}</span></header>
+    content: `<div class="arn-card arn-treasure"><header class="arn-card-title"><i class="fa-solid fa-sack-dollar"></i> <span>Treasure plan: party Level ${level}</span></header>
       <p>A quest that ends in a lair or a leader's den yields about one hoard of the party's Level: <strong>hoard ${code}</strong> (${esc(hoardText(code))}). The codes on lesser creatures are pocket change.</p>
       <button type="button" class="arn-tr-plan-roll" data-code="${code}" data-level="${level}"><i class="fa-solid fa-dice"></i> Roll hoard ${code}</button>
-      <h4 class="arn-group">Magic items (only you see this)</h4><ul>${list}</ul>
+      <h4>Magic items (only you see this)</h4><ul>${list}</ul>
       ${guide ? `<p><strong>Guide at ${guide[0]}th:</strong> ${esc(guide[1])}</p>` : "<p>Below 5th level the guide asks for nothing yet.</p>"}
       ${short.length ? `<p>${short.map(esc).join(" ")} Where the rolls fall short, the GM places what is missing.</p>` : ""}</div>`,
     flags: { [SYS]: { kind: "treasurePlan" } } });
