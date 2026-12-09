@@ -96,7 +96,8 @@ unzip -q "$TMP/arneyan.zip" -d "$TMP/new"
 NEW="$TMP/new"; [ -f "$NEW/system.json" ] || NEW="$TMP/new/arneyan"
 [ "$(jq -r .version "$NEW/system.json")" = "$LATEST" ] || { echo "Unexpected zip layout"; exit 1; }
 sudo systemctl stop foundry
-rm -rf "$SYS.old"; [ -d "$SYS" ] && mv "$SYS" "$SYS.old"
+# The previous version is kept outside Data/systems (Foundry flags a second "arneyan" in there as invalid).
+rm -rf "$SYS.old" /home/ubuntu/arneyan.old; [ -d "$SYS" ] && mv "$SYS" /home/ubuntu/arneyan.old
 mv "$NEW" "$SYS"
 sudo systemctl start foundry
 rm -rf "$TMP"
