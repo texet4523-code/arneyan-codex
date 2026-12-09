@@ -85,7 +85,9 @@ cat > "$HOME_DIR/arneyan-update.sh" <<'EOF'
 # Installs the latest Arneyan release when nobody is connected, then restarts Foundry (TAC relaunches itself).
 set -euo pipefail
 SYS="/home/ubuntu/foundrydata/Data/systems/arneyan"
-LATEST=$(curl -fsSL https://api.github.com/repos/texet4523-code/arneyan-codex/releases/latest | jq -r .tag_name | sed 's/^v//')
+# The release's own system.json (a plain download, so checking every minute hits no GitHub API limit).
+LATEST=$(curl -fsSL https://github.com/texet4523-code/arneyan-codex/releases/latest/download/system.json | jq -r .version)
+[ -n "$LATEST" ] && [ "$LATEST" != null ] || exit 0
 HAVE=$(jq -r .version "$SYS/system.json" 2>/dev/null || echo none)
 [ "$LATEST" = "$HAVE" ] && exit 0
 USERS=$(curl -fsS http://localhost:30000/api/status 2>/dev/null | jq -r '.users // 0' || echo 0)
@@ -127,7 +129,7 @@ fi
 EOF
 chmod +x "$HOME_DIR/backup.sh"
 
-# Updater every 10 minutes; backup nightly
-( crontab -l 2>/dev/null || true; echo "*/10 * * * * $HOME_DIR/arneyan-update.sh >> $HOME_DIR/arneyan-update.log 2>&1"; echo "30 4 * * * $HOME_DIR/backup.sh >> $HOME_DIR/backup.log 2>&1" ) | crontab -
+# Updater every minute (one at a time); backup nightly
+( crontab -l 2>/dev/null || true; echo "* * * * * flock -n /tmp/arneyan-update.lock $HOME_DIR/arneyan-update.sh >> $HOME_DIR/arneyan-update.log 2>&1"; echo "30 4 * * * $HOME_DIR/backup.sh >> $HOME_DIR/backup.log 2>&1" ) | crontab -
 "$HOME_DIR/arneyan-update.sh" || true
 echo "Done. Open https://$DOMAIN to enter the licence key and set the admin password."
