@@ -1,6 +1,13 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.186 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.187 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.187
+
+Synced with the Player's Handbook 0.10.163.
+
+- **Pact of the Chain, Horned Devil:** the Infernal Tier 4 Warden now hits as its Monsters & Treasure block does: fork 2d8+6, tail 2d6+6, Hurl Flame 6d6 (a summoned one had the old weapon dice with the new Hurl Flame).
+- **Shapeshifter, Beast Shape table:** the Tyrannosaurus reads bite 2d12+7, tail 1d8+7, as the form already rolled.
 
 ## What's new in 0.10.186
 
