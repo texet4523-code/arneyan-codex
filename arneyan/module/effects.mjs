@@ -12,6 +12,7 @@ import { combatFor, combatOnScene, isCombatantOf, stampRunOut } from "./fight.mj
 import { durationData } from "./duration.mjs";
 import { unset } from "./compat.mjs";
 import { WEAPON_GROUPS } from "./data/weapon-groups.mjs";
+import { conditionImg } from "./condart.mjs";
 
 const SYS = "arneyan";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1002,7 +1003,7 @@ export async function toggleCondition(actor, id, active, { overlay = false, valu
   if (typeof actor.toggleStatusEffect === "function") return actor.toggleStatusEffect(id, { active: true, overlay });
   {
     const c = ARNEYAN.conditions[id];
-    return actor.createEmbeddedDocuments("ActiveEffect", [{ name: c.name, img: `systems/${SYS}/assets/conditions/${id}.svg`, statuses: [id] }]);
+    return actor.createEmbeddedDocuments("ActiveEffect", [{ name: c.name, img: conditionImg(id), statuses: [id] }]);
   }
 }
 
@@ -1016,7 +1017,7 @@ export async function startConcentration(actor, item, linked = []) {
   await endConcentration(actor);
   const [effect] = await actor.createEmbeddedDocuments("ActiveEffect", [{
     name: `Concentrating: ${item.name}`,
-    img: `systems/${SYS}/assets/conditions/concentrating.svg`,
+    img: conditionImg("concentrating"),
     origin: item.uuid,
     statuses: ["concentrating"],
     flags: { [SYS]: { concentration: true, linked: linked.map(e => e.uuid), sourceName: item.name } }

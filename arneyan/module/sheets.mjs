@@ -21,6 +21,7 @@ import { itemFacts, bindItemWindows, itemToChat, hiddenFromPlayer } from "./expa
 import { tidyDescription } from "./text.mjs";
 import { isTouchAttack, TOUCH_THEN_SAVE } from "./touch.mjs";
 import { worldSheetContext, WORLD_SHEET_ACTIONS, dropOnCompanions, timeLeftLabel } from "./world.mjs";
+import { conditionImg } from "./condart.mjs";
 
 const { HandlebarsApplicationMixin, ApplicationV2, DialogV2 } = foundry.applications.api;
 const { ActorSheetV2, ItemSheetV2 } = foundry.applications.sheets;
@@ -486,7 +487,7 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
     // Conditions and effects.
     const statuses = statusesOf(actor);
     const conditions = Object.entries(ARNEYAN.conditions).filter(([, c]) => !c.system).map(([id, c]) => ({
-      id, name: c.name, text: c.text, img: `systems/${SYS}/assets/conditions/${id}.svg`, active: statuses.has(id)
+      id, name: c.name, text: c.text, img: conditionImg(id), active: statuses.has(id)
     }));
     const hasStatuses = e => (e.statuses?.size ?? e.statuses?.length ?? 0) > 0;
     const effects = actor.effects.contents.filter(e => !hasStatuses(e) || e.flags?.[SYS]?.rules?.length || e.flags?.[SYS]?.concentration).map(e => {

@@ -23,6 +23,7 @@ import { ARNEYAN } from "./config.mjs";
 import { unset } from "./compat.mjs";
 import { statusesOf } from "./effects.mjs";
 import { combatFor, isCombatantOf, stampRunOut } from "./fight.mjs";
+import { conditionImg } from "./condart.mjs";
 
 const SYS = "arneyan";
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
@@ -167,7 +168,7 @@ async function turnEnded(actor, combat, { form = false } = {}) {
   const old = actor.effects.filter(e => e.flags?.[SYS]?.shookOff).map(e => e.id);
   if (old.length) await tryIt("immunity", () => actor.deleteEmbeddedDocuments("ActiveEffect", old.filter(x => actor.effects.has(x))));
   await tryIt("immunity", () => actor.createEmbeddedDocuments("ActiveEffect", [{
-    name: "Shook it off", img: `systems/${SYS}/assets/conditions/${off.find(id => CONTROL.includes(id)) ?? "stunned"}.svg`, origin: actor.uuid,
+    name: "Shook it off", img: conditionImg(off.find(id => CONTROL.includes(id)) ?? "stunned"), origin: actor.uuid,
     flags: { [SYS]: { shookOff: { ids: off }, encounter: combat?.id ?? "", ...(combat ? { expires: { combat: combat.id, round: round + 2, turn: 0 } } : {}),
       rules: CONTROL.map(id => ({ key: "immune", value: `condition:${id}`, when: "", label: "Shook it off" })) } }
   }]));
@@ -250,7 +251,7 @@ async function phaseStartedNow(actor, n) {
   const old = actor.effects.filter(e => e.flags?.[SYS]?.phase).map(e => e.id);
   if (old.length) await tryIt("phase", () => actor.deleteEmbeddedDocuments("ActiveEffect", old.filter(id => actor.effects.has(id))));
   await tryIt("phase", () => actor.createEmbeddedDocuments("ActiveEffect", [{
-    name: `Phase ${n} of 3`, img: `systems/${SYS}/assets/conditions/phase.svg`, statuses: ["phase"], origin: actor.uuid, flags: { [SYS]: { phase: n } }
+    name: `Phase ${n} of 3`, img: conditionImg("phase"), statuses: ["phase"], origin: actor.uuid, flags: { [SYS]: { phase: n } }
   }]));
   const va = villainFor(actor, n);
   const max = Number(actor.system.attributes.hp.max) || 0;
@@ -266,7 +267,7 @@ export async function phaseMarker(actor) {
   if (old.length === (n > 1 ? 1 : 0) && (n === 1 || Number(old[0].flags[SYS].phase) === n)) return;
   if (old.length) await tryIt("phase", () => actor.deleteEmbeddedDocuments("ActiveEffect", old.map(e => e.id).filter(id => actor.effects.has(id))));
   if (n > 1) await tryIt("phase", () => actor.createEmbeddedDocuments("ActiveEffect", [{
-    name: `Phase ${n} of 3`, img: `systems/${SYS}/assets/conditions/phase.svg`, statuses: ["phase"], origin: actor.uuid, flags: { [SYS]: { phase: n } }
+    name: `Phase ${n} of 3`, img: conditionImg("phase"), statuses: ["phase"], origin: actor.uuid, flags: { [SYS]: { phase: n } }
   }]));
 }
 

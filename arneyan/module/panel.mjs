@@ -7,6 +7,7 @@ import { ARNEYAN } from "./config.mjs";
 import { appliedEffects } from "./effects.mjs";
 import { adjustCondition, badgeOf, counterKind, removeCondition } from "./counters.mjs";
 import { lightInfo } from "./gear.mjs";
+import { conditionImg } from "./condart.mjs";
 
 const SYS = "arneyan";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -30,14 +31,14 @@ function entries(actor) {
     const what = status === "burning" ? "stacks (1d6 each)" : status === "bleeding" ? "wounds (1d4 each)" : status === "poisoned" ? "venom (1d6 a turn)" : "rounds left";
     const rules = (f.rules ?? []).map(r => `${r.key} ${r.value}${r.when ? ` (${r.when})` : ""}`).join(", ");
     out.push({
-      kind: "effect", id: e.uuid, img: e.img || (status ? `systems/${SYS}/assets/conditions/${status}.svg` : "icons/svg/aura.svg"),
+      kind: "effect", id: e.uuid, img: e.img || (status ? conditionImg(status) : "icons/svg/aura.svg"),
       name: e.name, badge, cond: !!cond, status: counted ? status : "",
       tip: `<strong>${esc(e.name)}</strong>${f.sourceName ? `<br><em>from ${esc(f.sourceName)}</em>` : ""}${cond ? `<br>${esc(cond.text)}` : ""}${rules ? `<br>${esc(rules)}` : ""}${badge ? `<br>${badge} ${what}` : ""}<br><small>${counted ? "Left-click +1 · right-click −1 · Shift + right-click removes" : "Right-click to remove"}</small>`
     });
   }
   const ex = actor.system?.attributes?.exhaustion ?? 0;
   if (actor.type === "character" && ex > 0) {
-    out.push({ kind: "exhaustion", img: `systems/${SYS}/assets/conditions/exhaustion.svg`, name: "Exhaustion", badge: String(ex), cond: true,
+    out.push({ kind: "exhaustion", img: conditionImg("exhaustion"), name: "Exhaustion", badge: String(ex), cond: true,
       tip: `<strong>Exhaustion ${ex}</strong><br>${esc(ARNEYAN.exhaustion[ex] ?? "")}<br><small>Right-click to lower by one</small>` });
   }
   const inv = actor.system?.inventory;

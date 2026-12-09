@@ -1,6 +1,11 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.194 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.195 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.195
+
+- **Condition icons redrawn** as stickers: a dark picture with a thick pale outline, easy to read on any map. Clearer pictures for Prone (a falling figure), Deafened, Shaken, Stunned, Dazed and Incapacitated.
+- **Your own condition art:** put a picture named after a condition in your world's **art/conditions** folder (for example `prone.webp` or `burning.png`) and it is used everywhere in place of the system's: the token HUD, tokens, sheets and cards. The GM's client looks in the folder when the world loads; conditions already on creatures change over.
 
 ## What's new in 0.10.194
 

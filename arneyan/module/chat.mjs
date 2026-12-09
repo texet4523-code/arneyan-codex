@@ -10,6 +10,7 @@ import { unset } from "./compat.mjs";
 import { tickCounters, turnDamageFor, reapply } from "./counters.mjs";
 import { effectDataFor, wardedFactor, applyEffectTo, endConcentration, onConcentrationDeleted, expireEffects, toggleCondition, statusesOf } from "./effects.mjs";
 import { skippedFor, phaseMarker, isSolo as soloRuns } from "./solo.mjs";
+import { conditionImg } from "./condart.mjs";
 
 const SYS = "arneyan";
 const SOCKET = `system.${SYS}`;
@@ -934,7 +935,7 @@ export function registerChat() {
 /** Conditions as token status effects. */
 export function registerConditions() {
   CONFIG.statusEffects = Object.entries(ARNEYAN.conditions).map(([id, c]) => ({
-    id, _id: `arneyan${id}`.padEnd(16, "0").slice(0, 16), name: c.name, img: `systems/${SYS}/assets/conditions/${id}.svg`, description: `<p>${c.text}</p>`,
+    id, _id: `arneyan${id}`.padEnd(16, "0").slice(0, 16), name: c.name, img: conditionImg(id), description: `<p>${c.text}</p>`,
     hud: id !== "concentrating"
   }));
   CONFIG.specialStatusEffects.DEFEATED = "dead";

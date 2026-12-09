@@ -9,6 +9,7 @@ import { statusesOf } from "./effects.mjs";
 import { putOutData } from "./gear.mjs";
 import { worldPartyContext, WORLD_PARTY_ACTIONS } from "./world.mjs";
 import { confirmRestInFight } from "./fight.mjs";
+import { conditionImg } from "./condart.mjs";
 
 const { HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -227,7 +228,7 @@ export class ArneyanPartySheet extends HandlebarsApplicationMixin(ActorSheetV2) 
         ac: s.attributes?.ac?.value ?? "-", luck: s.luck?.value ?? "-", speed: s.attributes?.speedNow ?? "-", awareness: s.attributes?.awareness?.value ?? "-",
         exhaustion: s.attributes?.exhaustion ?? 0,
         xp: s.attributes?.xp ?? 0, xpRate: s.xpRate ?? 10, levelReady: (s.attributes?.xp ?? 0) >= (s.xpRate ?? 10),
-        conditions: [...st].map(id => ({ id, name: ARNEYAN.conditions[id]?.name ?? id, img: `systems/${SYS}/assets/conditions/${id}.svg` }))
+        conditions: [...st].map(id => ({ id, name: ARNEYAN.conditions[id]?.name ?? id, img: conditionImg(id) }))
       };
     });
     const sort = (a, b) => (a.sort || 0) - (b.sort || 0) || a.name.localeCompare(b.name);

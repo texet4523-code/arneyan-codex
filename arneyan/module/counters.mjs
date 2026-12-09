@@ -14,6 +14,7 @@
  */
 import { ARNEYAN } from "./config.mjs";
 import { combatById, roundsLeftOf } from "./fight.mjs";
+import { conditionImg } from "./condart.mjs";
 
 const SYS = "arneyan";
 /** A damaging poison's start-of-turn damage (Codex Conditions, books v0.10.25: flat, no longer rising). */
@@ -71,7 +72,7 @@ async function create(actor, id) {
   if (typeof actor.toggleStatusEffect === "function") await actor.toggleStatusEffect(id, { active: true });
   else {
     const c = ARNEYAN.conditions[id];
-    await actor.createEmbeddedDocuments("ActiveEffect", [{ name: c.name, img: `systems/${SYS}/assets/conditions/${id}.svg`, statuses: [id] }]);
+    await actor.createEmbeddedDocuments("ActiveEffect", [{ name: c.name, img: conditionImg(id), statuses: [id] }]);
   }
   return carriers(actor, id)[0] ?? null;
 }
@@ -185,7 +186,7 @@ export function drawTokenCounters(token) {
     const id = conditionOf(e);
     if (!id || e.disabled) continue;
     const b = badgeOf(e);
-    if (b) want.set(`conditions/${id}.svg`, b);
+    if (b) want.set(id, b);
   }
   if (!want.size) return;
   const temp = actor.temporaryEffects ?? [];
@@ -194,9 +195,11 @@ export function drawTokenCounters(token) {
   const indexed = new Set(sprites.map(c => c.zIndex)).size === sprites.length && sprites.length > 1;
   for (const sprite of sprites) {
     const byIndex = indexed && Number.isInteger(sprite.zIndex) ? temp[sprite.zIndex] : null;
-    const idx = byIndex && conditionOf(byIndex) ? `conditions/${conditionOf(byIndex)}.svg` : null;
+    const idx = byIndex && conditionOf(byIndex) ? conditionOf(byIndex) : null;
     const src = textureSrc(sprite);
-    const key = idx && want.has(idx) ? idx : (idx ? null : [...want.keys()].find(k => src.includes(k)));
+    // By picture: the condition's current one (a world's own art) or the system's.
+    const shows = id => { const img = conditionImg(id); return (img && src.includes(img)) || src.includes(`conditions/${id}.svg`); };
+    const key = idx && want.has(idx) ? idx : (idx ? null : [...want.keys()].find(shows));
     if (!key) continue;
     sprite.children?.filter(c => c.name === "arnCount").forEach(c => { sprite.removeChild(c); c.destroy(true); });
     const w = sprite.texture?.width || 100, h = sprite.texture?.height || 100;

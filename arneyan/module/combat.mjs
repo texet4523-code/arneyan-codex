@@ -18,6 +18,7 @@ import { endEncounterEffects, statusesOf, toggleCondition } from "./effects.mjs"
 import { feetBetween, rangeOf } from "./qol.mjs";
 import { combatFor } from "./fight.mjs";
 import { turnHints } from "./turns.mjs";
+import { conditionImg } from "./condart.mjs";
 
 const SYS = "arneyan";
 const SOCKET = `system.${SYS}`;
@@ -830,7 +831,7 @@ function contestCard(kind, attacker, target, att, def, won, attAb, defAb, { redo
 async function applyContestWin(kind, target, attacker, contest = {}) {
   const done = { effects: [], prone: false, dirty: "", removed: [] };
   if (kind === "grapple") {
-    const [e] = await target.createEmbeddedDocuments("ActiveEffect", [{ name: `Grappled by ${attacker.name}`, img: `systems/${SYS}/assets/conditions/restrained.svg`, statuses: ["restrained"],
+    const [e] = await target.createEmbeddedDocuments("ActiveEffect", [{ name: `Grappled by ${attacker.name}`, img: conditionImg("restrained"), statuses: ["restrained"],
       description: "<p>Restrained by a grapple. Break free with a Strength or Dexterity check contested by the grappler's Strength, as an action.</p>",
       flags: { [SYS]: { grappledBy: attacker.uuid, sourceName: "Grapple" } } }]);
     if (e) done.effects.push(e.id);
@@ -839,7 +840,7 @@ async function applyContestWin(kind, target, attacker, contest = {}) {
     done.prone = !statusesOf(target).has("prone");
     await toggleCondition(target, "prone", true);
   } else if (kind === "dirty") {
-    const [e] = await target.createEmbeddedDocuments("ActiveEffect", [{ name: `Dirty Trick (${attacker.name})`, img: `systems/${SYS}/assets/conditions/blinded.svg`, statuses: ["blinded"],
+    const [e] = await target.createEmbeddedDocuments("ActiveEffect", [{ name: `Dirty Trick (${attacker.name})`, img: conditionImg("blinded"), statuses: ["blinded"],
       flags: { [SYS]: { value: 1, sourceName: "Dirty Trick" } } }]);
     if (e) done.effects.push(e.id);
     // Once per fight: remembered for this combat only.
@@ -1029,7 +1030,7 @@ export async function syncSubdual(actor) {
   const ko = actor.effects.filter(e => e.flags?.[SYS]?.subdualKO);
   if (state === "ko" && !ko.length) {
     // An origin keeps it apart from the plain Unconscious that going down and getting back up adds and removes.
-    await actor.createEmbeddedDocuments("ActiveEffect", [{ name: "Knocked out (non-lethal)", img: `systems/${SYS}/assets/conditions/unconscious.svg`, statuses: ["unconscious"], origin: actor.uuid,
+    await actor.createEmbeddedDocuments("ActiveEffect", [{ name: "Knocked out (non-lethal)", img: conditionImg("unconscious"), statuses: ["unconscious"], origin: actor.uuid,
       description: "<p>Non-lethal damage has reached current HP: Unconscious, not dying. Damage or an ally's action rouses it; Smelling Salts too.</p>",
       flags: { [SYS]: { subdualKO: true, sourceName: "Non-lethal damage" } } }]);
   } else if (state !== "ko" && ko.length) {
