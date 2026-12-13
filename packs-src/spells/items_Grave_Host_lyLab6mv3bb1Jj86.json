@@ -1,0 +1,51 @@
+{
+ "_id": "lyLab6mv3bb1Jj86",
+ "_key": "!items!lyLab6mv3bb1Jj86",
+ "name": "Grave Host",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
+ "system": {
+  "description": "<p>Range <strong>60ft</strong>; up to one corpse or skeleton per level (maximum 15).</p><ul><li>Each rises as a skeleton or zombie (your choice for each) that obeys you for <strong>1 hour</strong> and acts on your turn.</li><li>They don't count towards your Undead Mastery cap, and crumble to dust when the spell ends.</li><li>Material: a handful of grave dirt.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Necromancer (class-only spell, from the class entry)</p>",
+  "source": {
+   "book": "phb",
+   "page": 0
+  },
+  "level": 7,
+  "className": "Necromancer",
+  "classes": [
+   "Necromancer"
+  ],
+  "school": "Necromancy",
+  "castingTime": "1 action",
+  "range": "Range 60ft",
+  "duration": "",
+  "area": "",
+  "components": "V, S, M",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "",
+  "saveEffect": "",
+  "damage": "",
+  "damageType": "",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "",
+   "size": 0,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "bOqH8dr0GIRGNGw4",
+ "sort": 47,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

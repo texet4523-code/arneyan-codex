@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-transform.svg",
  "system": {
-  "description": "<p><strong>Range 60ft</strong>; one creature with a fixed body (not an ooze).</p><ul><li>Extra limbs and eyes burst from it: <strong>1d6</strong> piercing damage per level (maximum <strong>12d6</strong>), and a <strong>Fortitude save</strong> halves it.</li><li>Each creature within <strong>30ft</strong> that sees it, the target included, makes a <strong>Will save</strong> or is <strong>Sickened</strong> for <strong>1 round</strong>.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Druid, Warlock, Sorcerer</p>",
+  "description": "<p><strong>Range 60ft</strong>; one creature with a fixed body (not an ooze).</p><ul><li>Extra limbs and eyes burst from it: <strong>1d6</strong> piercing damage per level (maximum <strong>12d6</strong>), and a <strong>Fortitude save</strong> halves it.</li><li>Each creature within <strong>30ft</strong> that sees it, the target included, makes a <strong>Will save</strong> or is <strong>Sickened</strong> for <strong>1 round</strong>.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Sorcerer</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -15,7 +15,6 @@
   "className": "",
   "classes": [
    "Wizard",
-   "Druid",
    "Warlock",
    "Sorcerer"
   ],

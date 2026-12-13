@@ -5,17 +5,16 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-transform.svg",
  "system": {
-  "description": "<p><strong>Self</strong>. For <strong>24 hours</strong> you gain extra spell slots totalling 6 spell levels (for example three 2nd-level slots, or two 3rd-level slots). You cannot gain slots above 3rd level, and you can benefit from this spell <strong>once a day</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer</p>",
+  "description": "<p><strong>Self</strong>. For <strong>24 hours</strong> you gain extra spell slots totalling 6 spell levels (for example three 2nd-level slots, or two 3rd-level slots). You cannot gain slots above 3rd level, and you can benefit from this spell <strong>once a day</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard</p>",
   "source": {
    "book": "phb",
    "page": 0,
    "url": "https://arneyan-wiki.pages.dev/#/rules/spells/rarys-mnemonic-enhancer"
   },
   "level": 4,
-  "className": "",
+  "className": "Wizard",
   "classes": [
-   "Wizard",
-   "Sorcerer"
+   "Wizard"
   ],
   "school": "Transmutation",
   "castingTime": "1 action",

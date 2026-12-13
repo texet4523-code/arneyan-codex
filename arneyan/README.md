@@ -1,6 +1,18 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.205 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.206 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.206
+
+Synced with the Player's Handbook 0.10.173 to 0.10.178:
+- **Hand-picked spell lists:** each class's spell choices are exactly its list in the Handbook. Some spells moved between lists (the Necromancer, Bard, Druid, Sorcerer, Cleric and Illusionist).
+- **Warlock:** the spell choices are the 111 spells on the new Warlock Spell List. Burning Hands, Scorching Ray and Fireball are no longer Warlock spells. Path spells such as Enslave and Slay Living stay always known, but aren't offered as choices.
+- **Pact of the Sculptor:** its 5th- and 6th-level Pact spells, Halvard's Wall of Force and Orrin's Disintegrate, are now given as they unlock.
+- **More high-level spells:**
+  - the Sorcerer gains Earthquake, Whirlwind, Animal Shapes and Repel Metal or Stone at 8th;
+  - the Witch gains Creeping Doom, and the Necromancer gains Resurrection;
+  - new 7th-level spells: Soul Reaping and Grave Host for the Necromancer, Wildwood Surge and Earth Maw for the Druid. The Druid's two apply Restrained on a failed save.
+- **Damage types:** Disrupt Undead deals force damage, and Final Sacrifice deals necrotic.
 
 ## What's new in 0.10.205
 

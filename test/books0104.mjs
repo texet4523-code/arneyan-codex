@@ -64,7 +64,7 @@ for (const n of ["Animate Dead (Greater)", "Create Greater Undead", "Symbol of D
 assert.ok(strip(spells.find(d => d.name === "Animate Dead (Greater)").system.description).includes("black onyx, as Animate Dead"));
 const folders = Object.fromEntries(all("spells").filter(d => !d.system).map(d => [d._id, d.name]));
 const classOnly = spells.filter(d => ["Necromancer", "Warlock", "Witch"].includes(folders[d.folder]) && d.name !== "Eldritch Blast");
-assert.equal(classOnly.length, 33);
+assert.equal(classOnly.length, 35);   // HB 0.10.178: Soul Reaping and Grave Host
 assert.ok(classOnly.every(d => d.system.school && d.system.components), classOnly.filter(d => !d.system.school).map(d => d.name).join());
 
 // Knight kits: automated. v0.10.4 to v0.10.24 they replaced Embolden or Demoralise; books v0.10.25 (R-B7) made them

@@ -1,0 +1,63 @@
+{
+ "_id": "Ugwqu9tBVpyR55uV",
+ "_key": "!items!Ugwqu9tBVpyR55uV",
+ "name": "Wildwood Surge",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-oak-leaf.svg",
+ "system": {
+  "description": "<p><strong>Range 120ft</strong>; <strong>40ft radius</strong>; <strong>concentration, up to 1 minute</strong>.</p><ul><li>Roots and thorned trees burst from the ground; the area is difficult terrain for creatures you choose.</li><li>When you cast it, and at the start of each of your turns, each creature you choose in the area takes <strong>4d8</strong> piercing damage and is <strong>Restrained</strong> until the start of your next turn; <strong>Reflex halves and avoids Restrained</strong>.</li><li>When the spell ends, the trees stay as ordinary woodland.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Druid</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/wildwood-surge"
+  },
+  "level": 7,
+  "className": "Druid",
+  "classes": [
+   "Druid"
+  ],
+  "school": "Nature",
+  "castingTime": "1 action",
+  "range": "Range 120ft",
+  "duration": "",
+  "area": "40ft radius",
+  "components": "V, S",
+  "concentration": true,
+  "ritual": false,
+  "prepared": false,
+  "save": "ref",
+  "saveEffect": "Half",
+  "damage": "4d8",
+  "damageType": "piercing",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "circle",
+   "size": 40,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": true,
+   "rounds": "10",
+   "sizeFormula": ""
+  },
+  "applies": [
+   {
+    "name": "Caught in the Wildwood",
+    "target": "target",
+    "rounds": "1",
+    "statuses": [
+     "restrained"
+    ],
+    "rules": []
+   }
+  ]
+ },
+ "effects": [],
+ "folder": "Omw1ZY3EWjgKvwBc",
+ "sort": 381,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

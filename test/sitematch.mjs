@@ -66,7 +66,9 @@ const FOUNDRY_ONLY = ["Animate Dead (Greater)", "Bestow Curse (Greater)", "Bind 
   "Thunderous Verdict",
   // HB 0.10.159: the Spellblade's 5th- to 7th-level spells.
   "Severing Edge", "Mirror Blade", "Sealing Strike", "Cleave Passage", "Edge of Unmaking", "Arcane Aegis", "Phantom Arsenal",
-  "Bind the Blade", "Final Verdict", "Avatar of the Blade", "Duelling Circle", "Blade Gate"];
+  "Bind the Blade", "Final Verdict", "Avatar of the Blade", "Duelling Circle", "Blade Gate",
+  // HB 0.10.178: the Necromancer's 7th-level spells.
+  "Soul Reaping", "Grave Host"];
 const siteNames = new Set(siteSpells.map(s => norm(s.n)));
 const extra = [...spells.keys()].filter(n => !siteNames.has(n)).sort();
 check(JSON.stringify(extra) === JSON.stringify([...FOUNDRY_ONLY].sort()),

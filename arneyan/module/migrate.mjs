@@ -724,7 +724,7 @@ export const CLASS_REWORK = "0.10.183";   // 0.10.183, HB v0.10.160 and v0.10.16
 /** 0.10.167: an ancestry's weapon of choice (Half-Elf, Human) gets its pick on the sheet. */
 export const TRAIT_WEAPONS = "0.10.167";
 /** 0.10.169: a Warlock's Path and Pact spells, always known, are on the sheet (Kieran, 6 Dec). */
-export const WARLOCK_SPELLS = "0.10.169";
+export const WARLOCK_SPELLS = "0.10.206";   // 0.10.169: Path and Pact spells granted; 0.10.206: the Sculptor's Wall of Force and Disintegrate (runs once more)
 /** 0.10.156: a kit's Reshapes line that swaps a class feature ("Armoured Fury takes Thick Hide's place") now replaces it. */
 export const KIT_REPLACES = "0.10.157";   // 0.10.156: kit swaps listed; 0.10.157: Patron's Change claws added too (runs once more for both)
 

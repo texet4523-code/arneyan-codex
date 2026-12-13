@@ -413,7 +413,7 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
    "system": {
-    "description": "<p><strong>Touch</strong>; one creature. Heals <strong>1d8</strong> HP plus 1 per level (maximum +5), up to its maximum HP. Cast reversed (Cause Light Wounds): deals <strong>1d8</strong> necrotic damage plus 1 per level (maximum +5).</p><p class=\"arn-note\"><strong>Reversible:</strong> may be cast as its opposite with the same slot.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Druid, Paladin, Witch</p>",
+    "description": "<p><strong>Touch</strong>; one creature. Heals <strong>1d8</strong> HP plus 1 per level (maximum +5), up to its maximum HP. Cast reversed (Cause Light Wounds): deals <strong>1d8</strong> necrotic damage plus 1 per level (maximum +5).</p><p class=\"arn-note\"><strong>Reversible:</strong> may be cast as its opposite with the same slot.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Druid, Paladin, Witch, Bard</p>",
     "source": {
      "book": "phb",
      "page": 0,
@@ -425,7 +425,8 @@
      "Cleric",
      "Druid",
      "Paladin",
-     "Witch"
+     "Witch",
+     "Bard"
     ],
     "school": "Necromancy",
     "castingTime": "1 action",
@@ -475,17 +476,16 @@
    "type": "spell",
    "img": "systems/arneyan/assets/icons/spell-magic-swirl.svg",
    "system": {
-    "description": "<p><strong>Range 30ft</strong>; <strong>1 minute</strong>. One object or location you look at is revealed as radiating Good, Evil, Law or Chaos, or none of these. Does not work on creatures.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Druid</p>",
+    "description": "<p><strong>Range 30ft</strong>; <strong>1 minute</strong>. One object or location you look at is revealed as radiating Good, Evil, Law or Chaos, or none of these. Does not work on creatures.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric</p>",
     "source": {
      "book": "phb",
      "page": 0,
      "url": "https://arneyan-wiki.pages.dev/#/rules/spells/detect-alignment"
     },
     "level": 0,
-    "className": "",
+    "className": "Cleric",
     "classes": [
-     "Cleric",
-     "Druid"
+     "Cleric"
     ],
     "school": "Divine / Nature",
     "castingTime": "1 action",

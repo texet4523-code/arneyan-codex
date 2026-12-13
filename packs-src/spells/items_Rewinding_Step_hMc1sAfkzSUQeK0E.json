@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-transform.svg",
  "system": {
-  "description": "<p><strong>Self</strong>; <strong>10 minutes</strong>. Your spot becomes an anchor. While you're within <strong>500ft</strong> of it, you can return there at once as your movement, and the spell ends. It fails if the spot is taken or if anyone would come with you.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer, Warlock, Cleric</p>",
+  "description": "<p><strong>Self</strong>; <strong>10 minutes</strong>. Your spot becomes an anchor. While you're within <strong>500ft</strong> of it, you can return there at once as your movement, and the spell ends. It fails if the spot is taken or if anyone would come with you.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer, Warlock</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,8 +16,7 @@
   "classes": [
    "Wizard",
    "Sorcerer",
-   "Warlock",
-   "Cleric"
+   "Warlock"
   ],
   "school": "Transmutation",
   "castingTime": "1 action",

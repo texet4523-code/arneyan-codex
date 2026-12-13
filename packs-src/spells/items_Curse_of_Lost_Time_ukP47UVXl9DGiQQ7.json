@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
  "system": {
-  "description": "<p><strong>Touch</strong>.</p><ul><li><strong>A living creature</strong> ages in a moment.</li><li>On a failed save it is Weakened and <strong>Unbalanced</strong> for <strong>1 hour</strong>.</li><li>On a success that lasts <strong>1 round</strong> only.</li><li>Ageless creatures are immune.</li><li><strong>A construct</strong> takes <strong>4d6</strong> damage (<strong>Fortitude halves</strong>).</li><li>On a failure it can't be repaired for <strong>1 hour</strong>.</li><li><strong>A mundane object</strong> rusts or rots: <strong>4d6</strong> damage, and it can't be repaired until Remove Curse.</li></ul><p class=\"arn-note\">A construct or a mundane object only. A living creature takes no damage.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Druid, Warlock, Witch</p>",
+  "description": "<p><strong>Touch</strong>.</p><ul><li><strong>A living creature</strong> ages in a moment.</li><li>On a failed save it is Weakened and <strong>Unbalanced</strong> for <strong>1 hour</strong>.</li><li>On a success that lasts <strong>1 round</strong> only.</li><li>Ageless creatures are immune.</li><li><strong>A construct</strong> takes <strong>4d6</strong> damage (<strong>Fortitude halves</strong>).</li><li>On a failure it can't be repaired for <strong>1 hour</strong>.</li><li><strong>A mundane object</strong> rusts or rots: <strong>4d6</strong> damage, and it can't be repaired until Remove Curse.</li></ul><p class=\"arn-note\">A construct or a mundane object only. A living creature takes no damage.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Warlock, Witch, Necromancer</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -15,9 +15,9 @@
   "className": "",
   "classes": [
    "Wizard",
-   "Druid",
    "Warlock",
-   "Witch"
+   "Witch",
+   "Necromancer"
   ],
   "school": "Necromancy",
   "castingTime": "1 action",

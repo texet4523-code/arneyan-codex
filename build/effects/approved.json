@@ -12782,5 +12782,43 @@
   "summary": "A reminder on spell cards (HB 0.10.165, R-S99).",
   "manual": "Casting it higher.",
   "confidence": "high"
+ },
+ "spells/Ugwqu9tBVpyR55uV": {
+  "name": "Wildwood Surge",
+  "from": "Spell L7",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Caught in the Wildwood",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [
+     "restrained"
+    ],
+    "rules": []
+   }
+  ],
+  "summary": "HB 0.10.178 (R-S112): Restrained on a failed Reflex save (on casting and at the start of each of your turns); the book's \"until the start of your next turn\" ends here at the end of the target's next turn.",
+  "manual": "Difficult terrain for creatures you choose; repeat damage each turn while you concentrate.",
+  "confidence": "high"
+ },
+ "spells/5azkqplI9GOv5UhD": {
+  "name": "Earth Maw",
+  "from": "Spell L7",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Buried",
+    "target": "target",
+    "rounds": 0,
+    "statuses": [
+     "restrained"
+    ],
+    "rules": []
+   }
+  ],
+  "summary": "HB 0.10.178 (R-S112): Restrained, buried to the waist, on a failed Reflex save, until it escapes (Strength check against your spell DC, 1 action).",
+  "manual": "Escape check; structures take double damage.",
+  "confidence": "high"
  }
 }

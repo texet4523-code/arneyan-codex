@@ -3,20 +3,21 @@
  "_key": "!items!B45tgnwRutkwJFEr",
  "name": "Repel Metal or Stone",
  "type": "spell",
- "img": "systems/arneyan/assets/icons/spell-oak-leaf.svg",
+ "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
  "system": {
-  "description": "<p><strong>Self</strong>; cone <strong>60ft</strong> long, <strong>1 round per level</strong>. Each round, unattended metal or stone objects of 100 lb or less in the cone are hurled <strong>30ft</strong> away; metal or stone items held by creatures are flung <strong>30ft</strong> unless the holder succeeds on a Strength check vs spell DC; creatures in heavy metal armour are pushed <strong>20ft</strong> and fall <strong>Prone</strong>. <strong>No save</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Druid</p>",
+  "description": "<p><strong>Self</strong>; cone <strong>60ft</strong> long, <strong>1 round per level</strong>. Each round, unattended metal or stone objects of 100 lb or less in the cone are hurled <strong>30ft</strong> away; metal or stone items held by creatures are flung <strong>30ft</strong> unless the holder succeeds on a Strength check vs spell DC; creatures in heavy metal armour are pushed <strong>20ft</strong> and fall <strong>Prone</strong>. <strong>No save</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Druid, Sorcerer</p>",
   "source": {
    "book": "phb",
    "page": 0,
    "url": "https://arneyan-wiki.pages.dev/#/rules/spells/repel-metal-or-stone"
   },
   "level": 8,
-  "className": "Druid",
+  "className": "",
   "classes": [
-   "Druid"
+   "Druid",
+   "Sorcerer"
   ],
-  "school": "Nature",
+  "school": "Evocation",
   "castingTime": "1 action",
   "range": "Self",
   "duration": "",
@@ -44,7 +45,7 @@
  },
  "effects": [],
  "folder": "8Ed5D8Wy08SRs3fv",
- "sort": 403,
+ "sort": 405,
  "ownership": {
   "default": 0
  },

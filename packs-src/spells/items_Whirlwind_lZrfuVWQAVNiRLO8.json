@@ -3,20 +3,21 @@
  "_key": "!items!lZrfuVWQAVNiRLO8",
  "name": "Whirlwind",
  "type": "spell",
- "img": "systems/arneyan/assets/icons/spell-oak-leaf.svg",
+ "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
  "system": {
-  "description": "<p><strong>Range 120ft</strong>; <strong>10ft</strong>-radius, <strong>30ft</strong>-high whirlwind, <strong>1 round per level</strong> (concentration).</p><ul><li>You move it <strong>60ft</strong> each round.</li><li>Creatures it touches: <strong>Reflex negates</strong>, or take <strong>2d8</strong> bludgeoning damage and be swept up (<strong>Restrained</strong>, <strong>20ft</strong> off the ground).</li><li>Trapped creatures take <strong>2d8</strong> again at the start of each turn and may repeat the <strong>Reflex save</strong> to escape; flung to the ground when freed or at spell end.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Druid</p>",
+  "description": "<p><strong>Range 120ft</strong>; <strong>10ft</strong>-radius, <strong>30ft</strong>-high whirlwind, <strong>1 round per level</strong> (concentration).</p><ul><li>You move it <strong>60ft</strong> each round.</li><li>Creatures it touches: <strong>Reflex negates</strong>, or take <strong>2d8</strong> bludgeoning damage and be swept up (<strong>Restrained</strong>, <strong>20ft</strong> off the ground).</li><li>Trapped creatures take <strong>2d8</strong> again at the start of each turn and may repeat the <strong>Reflex save</strong> to escape; flung to the ground when freed or at spell end.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Druid, Sorcerer</p>",
   "source": {
    "book": "phb",
    "page": 0,
    "url": "https://arneyan-wiki.pages.dev/#/rules/spells/whirlwind"
   },
   "level": 8,
-  "className": "Druid",
+  "className": "",
   "classes": [
-   "Druid"
+   "Druid",
+   "Sorcerer"
   ],
-  "school": "Nature",
+  "school": "Evocation",
   "castingTime": "1 action",
   "range": "Range 120ft",
   "duration": "",
@@ -55,7 +56,7 @@
  },
  "effects": [],
  "folder": "8Ed5D8Wy08SRs3fv",
- "sort": 412,
+ "sort": 414,
  "ownership": {
   "default": 0
  },

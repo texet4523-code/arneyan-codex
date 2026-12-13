@@ -144,14 +144,16 @@ def build(icon):
     # compendium (Kieran, 6 Dec: it showed as a cantrip as well as the class's ability). The feature casts it.
     for name, lvl, text, path in warlock_path_spells():
         bare = re.sub(r"\s*\(.*?\)", "", name).strip()  # "Cause Fear (the reverse of Remove Fear)"
+        # A Path spell isn't on the Warlock Spell List (HB 0.10.173, R-S107): always known, never a choice, so the
+        # class list filter leaves it out. It still names the Warlock on its card ("shown").
         if bare in spells:
-            spells[bare]["classes"].append("Warlock")
+            spells[bare].setdefault("shown", list(spells[bare]["classes"])).append("Warlock")
             spells[bare]["notes"].append(f"Warlock {path} Path spell ({ordinal(lvl)}-level slot).")
             continue
         if bare.lower() in have:
             continue
         text = text[:1].upper() + text[1:]
-        spells[bare] = {"level": lvl, "text": text, "classes": ["Warlock"], "home": "Warlock",
+        spells[bare] = {"level": lvl, "text": text, "classes": [], "shown": ["Warlock"], "home": "Warlock",
                         "notes": [f"Warlock {path} Path spell ({ordinal(lvl)}-level slot)."]}
 
     folders = {}
@@ -169,9 +171,10 @@ def build(icon):
         save, eff = s.get("save") or save_of(text)
         eff = spell_saves.EFFECT.get(name, eff)
         classes = s["classes"]
+        shown = s.get("shown", classes)
         desc = f"<p>{esc(text)}</p>"
         desc += "".join(f'<p class="arn-note">{esc(n)}</p>' for n in s["notes"])
-        desc += f'<p class="arn-note"><strong>Classes:</strong> {esc(", ".join(classes))} (class-only spell, from the class entry)</p>'
+        desc += f'<p class="arn-note"><strong>Classes:</strong> {esc(", ".join(shown))} (class-only spell, from the class entry)</p>'
         material = re.search(r"\bMaterial:\s*([^.]+)", text)
         comps = s.get("components", "")
         # "V, S, M; Ritual" (the Wizard's rituals, HB 0.10.141): the tag is the spell's, not a component.
@@ -179,7 +182,7 @@ def build(icon):
         comps = re.sub(r";\s*Ritual\s*$", "", comps)
         data = {
             "description": desc, "source": {"book": "phb", "page": 0},
-            "level": s["level"], "className": classes[0] if len(classes) == 1 else "",
+            "level": s["level"], "className": shown[0] if len(shown) == 1 else "",
             "classes": classes, "school": s.get("school", ""),
             "castingTime": "1 action", "range": rng.group(1) if rng else "",
             "duration": "", "area": "", "components": re.sub(r"\s*\(.*\)\s*$", "", comps.replace("‡", "")).strip() if comps else ("M" if material else ""),

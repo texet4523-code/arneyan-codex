@@ -30,7 +30,9 @@ def _desc(d, old, new):
 
 
 # Warlock is on these Path spells (PHB v0.10.0, Book IV).
-WARLOCK_SPELLS = {"Burning Hands", "Scorching Ray", "Fireball", "Bind Elemental", "Darkness", "Faerie Fire", "Entangle", "Hypnotism"}
+# HB 0.10.173 (R-S107): the Warlock Spell List is the spell table's War tags, so nothing is added here any more
+# (Burning Hands, Scorching Ray and Fireball were added by this patch and aren't on the list).
+WARLOCK_SPELLS = set()
 # Mounts with Hit Dice (Catalogue and M&T v0.10.0): typical HP from the dice.
 MOUNTS = {"Warhorse, Light": ("2d10+4", 15), "Warpony": ("2d8+2", 11)}
 

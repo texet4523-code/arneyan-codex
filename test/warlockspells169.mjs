@@ -29,5 +29,5 @@ assert.deepEqual(P.warlockSpells(warlock, []).map(w => w.name), ["Find Familiar"
 for (const p of Object.values(D.PACT_DATA)) assert.equal(p.spells.length, 6, p.label);
 assert.deepEqual(Object.keys(D.PACT_SPELLS).sort(), ["blade", "chain", "sculptor"]);
 const M = await import("../arneyan/module/migrate.mjs");
-assert.equal(M.WARLOCK_SPELLS, "0.10.169");
+assert.equal(M.WARLOCK_SPELLS, "0.10.206");
 console.log("warlockspells169 ok");

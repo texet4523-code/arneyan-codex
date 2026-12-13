@@ -36,12 +36,14 @@ assert.ok(strip(one("class-features", "Combat Dominance").system.description).in
 const umb = one("kits", "Deity: Umberlee (Cleric)").system.features.find(f => /Granted Power/.test(f.name));
 assert.ok(strip(umb.description).includes("make a Fortitude save"));
 assert.ok(strip(one("spells", "Delay Poison").system.description).includes("Poison taken during the spell is held back too."));
-// Warlock on the eight Path spells.
-for (const n of ["Burning Hands", "Scorching Ray", "Fireball", "Bind Elemental", "Darkness", "Faerie Fire", "Entangle", "Hypnotism"]) {
+// The Warlock Spell List (HB 0.10.173, R-S107) is the table's War tags: Burning Hands, Scorching Ray and Fireball
+// aren't on it any more; the other five are.
+for (const n of ["Bind Elemental", "Darkness", "Faerie Fire", "Entangle", "Hypnotism"]) {
   const sp = one("spells", n);
   assert.ok(sp.system.classes.includes("Warlock"), n);
   assert.ok(strip(sp.system.description).includes("Warlock"), `${n}: classes line`);
 }
+for (const n of ["Burning Hands", "Scorching Ray", "Fireball"]) assert.ok(!one("spells", n).system.classes.includes("Warlock"), `${n}: not a Warlock spell`);
 // Mounts with Hit Dice; price ranges say "(by quality)"; Attacks of Opportunity.
 assert.equal(one("monsters", "Warpony").system.hd, "2d8+2");
 assert.ok(docs("equipment").filter(d => /\(by quality\)/.test(d.system.price ?? "")).length >= 10);

@@ -3,20 +3,21 @@
  "_key": "!items!yW4zxuI1yzy0v3jm",
  "name": "Creeping Doom",
  "type": "spell",
- "img": "systems/arneyan/assets/icons/spell-oak-leaf.svg",
+ "img": "systems/arneyan/assets/icons/spell-magic-portal.svg",
  "system": {
-  "description": "<p><strong>Range 60ft</strong>.</p><ul><li>A <strong>20ft</strong>-radius swarm of insects appears and moves <strong>30ft</strong> per round as you direct (no roll).</li><li>Creatures in its space at the start of each round take <strong>1d6 piercing damage</strong> per two levels (maximum <strong>9d6</strong>); <strong>Reflex halves</strong>.</li><li>Lasts <strong>1 round per level</strong> (maximum 10) (concentration).</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Druid</p>",
+  "description": "<p><strong>Range 60ft</strong>.</p><ul><li>A <strong>20ft</strong>-radius swarm of insects appears and moves <strong>30ft</strong> per round as you direct (no roll).</li><li>Creatures in its space at the start of each round take <strong>1d6 piercing damage</strong> per two levels (maximum <strong>9d6</strong>); <strong>Reflex halves</strong>.</li><li>Lasts <strong>1 round per level</strong> (maximum 10) (concentration).</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Druid, Witch</p>",
   "source": {
    "book": "phb",
    "page": 0,
    "url": "https://arneyan-wiki.pages.dev/#/rules/spells/creeping-doom"
   },
   "level": 7,
-  "className": "Druid",
+  "className": "",
   "classes": [
-   "Druid"
+   "Druid",
+   "Witch"
   ],
-  "school": "Nature",
+  "school": "Conjuration",
   "castingTime": "1 action",
   "range": "Range 60ft",
   "duration": "",

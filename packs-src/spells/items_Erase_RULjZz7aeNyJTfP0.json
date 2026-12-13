@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-transform.svg",
  "system": {
-  "description": "<p><strong>Range 30ft</strong>; one scroll or writing up to 2 pages. Mundane writing vanishes. Magical writing is erased only if your level equals or exceeds the writer's level. Does not affect a scroll's spell if it is read aloud later.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer, Illusionist</p>",
+  "description": "<p><strong>Range 30ft</strong>; one scroll or writing up to 2 pages. Mundane writing vanishes. Magical writing is erased only if your level equals or exceeds the writer's level. Does not affect a scroll's spell if it is read aloud later.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Illusionist</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -15,7 +15,6 @@
   "className": "",
   "classes": [
    "Wizard",
-   "Sorcerer",
    "Illusionist"
   ],
   "school": "Transmutation",

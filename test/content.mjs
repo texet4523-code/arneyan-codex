@@ -37,11 +37,16 @@ for (const n of ["Ill Omen", "Stumbling Curse", "Bind Wound", "Evil Eye", "Conta
 for (const n of ["Disrupt Undead", "Touch of Fatigue", "Cause Fear", "Cause Light Wounds", "Ghoul Touch", "Halt Undead", "Enervation", "Fear (Mass)", "Harm", "Horrid Wilting", "Vile Blight", "Create Greater Undead"]) {
   assert.ok(byName[n]?.system.classes.includes("Necromancer"), `Necromancer spell ${n} missing`);
 }
-for (const n of ["Enslave", "Slay Living"]) assert.ok(byName[n]?.system.classes.includes("Warlock"), `Warlock spell ${n} missing`);
+// Path spells, always known and not on the Warlock Spell List (HB 0.10.173): the Warlock's, but no list choice.
+for (const n of ["Enslave", "Slay Living"]) {
+  assert.equal(byName[n]?.system.className, "Warlock", `Warlock spell ${n} missing`);
+  assert.ok(!byName[n].system.classes.includes("Warlock"), `${n} isn't a Warlock list choice`);
+}
 // Eldritch Blast is a class feature, not a spell (HB v0.10.89; Kieran, 6 Dec: it showed as a cantrip too). 0.10.168.
 assert.ok(!byName["Eldritch Blast"], "no Eldritch Blast cantrip");
 assert.deepEqual(byName.Contagion.system.classes, ["Witch", "Necromancer"]);
-assert.ok(byName["Cause Fear"].system.classes.includes("Warlock"), "Cause Fear is the Abyssal Path's 1st-level spell too");
+// Cause Fear is the Abyssal Path's 1st-level spell too: its card says so, but it's no Warlock list choice (HB 0.10.173).
+assert.ok(/Necromancer, Warlock/.test(byName["Cause Fear"].system.description) && !byName["Cause Fear"].system.classes.includes("Warlock"), "Cause Fear: a Path spell, not on the list");
 const s = n => byName[n].system;
 assert.equal(s("Stumbling Curse").level, 1); assert.equal(s("Stumbling Curse").save, "ref"); assert.equal(s("Stumbling Curse").saveEffect, "Negates");
 assert.equal(s("Stumbling Curse").range, "Range 30ft");

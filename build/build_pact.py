@@ -101,6 +101,20 @@ def build():
     mons = monsters()
     missing = [s["creature"] for p in paths.values() for row in p["pool"] for s in row if s["creature"] not in mons]
     assert not missing, f"Shared Summons servants not in the Bestiary: {missing}"
+    # The book names a few by their short name (Wall of Force, Disintegrate) where the spell is Halvard's Wall of
+    # Force and Orrin's Disintegrate: the one spell ending "'s <name>" is that spell, so the Warlock is given it.
+    spells = {d["name"] for f in glob.glob(os.path.join(OUT, "spells", "*.json")) for d in [json.load(open(f))] if d.get("type") == "spell"}
+    def resolve(sp):
+        if sp["name"] not in spells:
+            hit = [n for n in spells if n.endswith("'s " + sp["name"])]
+            if len(hit) == 1:
+                sp["name"] = hit[0]
+    for p in paths.values():
+        for sp in p["spells"]:
+            resolve(sp)
+    for v in pact_spells.values():
+        for sp in v:
+            resolve(sp)
     with open(DEST, "w") as fh:
         fh.write("// Built by build/build_pact.py from the Warlock's Shared Summons tables (Book III). Don't edit by hand.\n")
         fh.write("export const PACT_DATA = ")
@@ -110,7 +124,6 @@ def build():
         fh.write("export const PACT_SPELLS = ")
         json.dump(pact_spells, fh, ensure_ascii=False, separators=(",", ":"))
         fh.write(";\n")
-    spells = {d["name"] for f in glob.glob(os.path.join(OUT, "spells", "*.json")) for d in [json.load(open(f))] if d.get("type") == "spell"}
     want = [s["name"] for p in paths.values() for s in p["spells"]] + [s["name"] for v in pact_spells.values() for s in v]
     lost = sorted({n for n in want if n not in spells})
     if lost:

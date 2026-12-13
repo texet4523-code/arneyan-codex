@@ -1,0 +1,51 @@
+{
+ "_id": "QB6zUInaJUKsKJUr",
+ "_key": "!items!QB6zUInaJUKsKJUr",
+ "name": "Soul Reaping",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
+ "system": {
+  "description": "<p>Range <strong>60ft</strong>; <strong>20ft radius</strong>.</p><ul><li>Each living creature you choose in the area takes <strong>1d6</strong> necrotic damage per level (maximum <strong>14d6</strong>); <strong>Fortitude halves</strong>.</li><li>You regain HP equal to the damage dealt to the one creature that took the most.</li><li>A creature it kills can't be raised from the dead for <strong>1 day</strong>.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Necromancer (class-only spell, from the class entry)</p>",
+  "source": {
+   "book": "phb",
+   "page": 0
+  },
+  "level": 7,
+  "className": "Necromancer",
+  "classes": [
+   "Necromancer"
+  ],
+  "school": "Necromancy",
+  "castingTime": "1 action",
+  "range": "Range 60ft",
+  "duration": "",
+  "area": "20ft radius",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "fort",
+  "saveEffect": "Half",
+  "damage": "(min(@cl, 14))d6",
+  "damageType": "necrotic",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "circle",
+   "size": 20,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  }
+ },
+ "effects": [],
+ "folder": "bOqH8dr0GIRGNGw4",
+ "sort": 48,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

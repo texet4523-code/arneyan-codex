@@ -1,0 +1,63 @@
+{
+ "_id": "5azkqplI9GOv5UhD",
+ "_key": "!items!5azkqplI9GOv5UhD",
+ "name": "Earth Maw",
+ "type": "spell",
+ "img": "systems/arneyan/assets/icons/spell-oak-leaf.svg",
+ "system": {
+  "description": "<p><strong>Range 120ft</strong>; <strong>20ft radius</strong>.</p><ul><li>The ground splits and snaps shut.</li><li>Each creature on the ground in the area takes <strong>10d8</strong> bludgeoning damage and is <strong>Restrained</strong>, buried to the waist; <strong>Reflex halves and avoids Restrained</strong>.</li><li>A <strong>Restrained</strong> creature escapes with a Strength check against your spell DC (1 action).</li><li>Structures in the area take double damage.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Druid</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/spells/earth-maw"
+  },
+  "level": 7,
+  "className": "Druid",
+  "classes": [
+   "Druid"
+  ],
+  "school": "Nature",
+  "castingTime": "1 action",
+  "range": "Range 120ft",
+  "duration": "",
+  "area": "20ft radius",
+  "components": "V, S",
+  "concentration": false,
+  "ritual": false,
+  "prepared": false,
+  "save": "ref",
+  "saveEffect": "Half",
+  "damage": "10d8",
+  "damageType": "bludgeoning",
+  "reversible": false,
+  "costly": false,
+  "template": {
+   "type": "circle",
+   "size": 20,
+   "width": 0,
+   "attached": false,
+   "fromSelf": false,
+   "lingering": false,
+   "rounds": "",
+   "sizeFormula": ""
+  },
+  "applies": [
+   {
+    "name": "Buried",
+    "target": "target",
+    "rounds": "0",
+    "statuses": [
+     "restrained"
+    ],
+    "rules": []
+   }
+  ]
+ },
+ "effects": [],
+ "folder": "Omw1ZY3EWjgKvwBc",
+ "sort": 351,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

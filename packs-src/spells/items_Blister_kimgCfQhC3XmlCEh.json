@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
  "system": {
-  "description": "<p><strong>Range 60ft</strong>; one creature; <strong>1 minute</strong>. Caustic blisters swell on it: one on a success, two on a failure, four on a natural 1. Each round you can pop one as part of your action: it and everyone in a <strong>15ft cone</strong> away from it take <strong>5d6</strong> acid damage (<strong>Fortitude halves</strong>).</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Druid, Warlock, Witch</p>",
+  "description": "<p><strong>Range 60ft</strong>; one creature; <strong>1 minute</strong>. Caustic blisters swell on it: one on a success, two on a failure, four on a natural 1. Each round you can pop one as part of your action: it and everyone in a <strong>15ft cone</strong> away from it take <strong>5d6</strong> acid damage (<strong>Fortitude halves</strong>).</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Druid, Warlock, Witch, Necromancer</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -17,7 +17,8 @@
    "Wizard",
    "Druid",
    "Warlock",
-   "Witch"
+   "Witch",
+   "Necromancer"
   ],
   "school": "Necromancy",
   "castingTime": "1 action",
