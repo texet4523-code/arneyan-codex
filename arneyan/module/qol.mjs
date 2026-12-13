@@ -235,7 +235,7 @@ export const TURN_START = [
 ];
 
 /** The conditions Body of Iron ends ("Stunned, Paralysed, Poisoned, Frightened, Charmed and the like"). */
-const BODY_OF_IRON = new Set(["stunned", "paralysed", "poisoned", "frightened", "terrified", "charmed", "dazed", "blinded", "deafened", "confused", "fascinated", "shaken", "weakened", "slowed", "addled", "dazzled", "sickened", "restrained", "incapacitated"]);
+const BODY_OF_IRON = new Set(["stunned", "paralysed", "poisoned", "frightened", "terrified", "charmed", "dazed", "blinded", "deafened", "confused", "fascinated", "shaken", "weakened", "slowed", "addled", "dazzled", "sickened", "restrained", "grappled", "incapacitated"]);
 
 /** The start-of-turn lines and buttons for a creature's own features: [{ text, button }]. */
 export function turnStartFeatures(actor) {

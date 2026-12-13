@@ -832,8 +832,8 @@ function contestCard(kind, attacker, target, att, def, won, attAb, defAb, { redo
 async function applyContestWin(kind, target, attacker, contest = {}) {
   const done = { effects: [], prone: false, dirty: "", removed: [] };
   if (kind === "grapple") {
-    const [e] = await target.createEmbeddedDocuments("ActiveEffect", [{ name: `Grappled by ${attacker.name}`, img: conditionImg("restrained"), statuses: ["restrained"],
-      description: "<p>Restrained by a grapple. Break free with a Strength or Dexterity check contested by the grappler's Strength, as an action.</p>",
+    const [e] = await target.createEmbeddedDocuments("ActiveEffect", [{ name: `Grappled by ${attacker.name}`, img: conditionImg("grappled"), statuses: ["grappled"],
+      description: "<p>Grappled (counts as Restrained, and no somatic components). Break free with a Strength or Dexterity check contested by the grappler's Strength, as an action.</p>",
       flags: { [SYS]: { grappledBy: attacker.uuid, sourceName: "Grapple" } } }]);
     if (e) done.effects.push(e.id);
   } else if (kind === "trip" || kind === "overbear") {
@@ -850,7 +850,7 @@ async function applyContestWin(kind, target, attacker, contest = {}) {
       await target.setFlag(SYS, "dirtyTricked", [...(target.flags?.[SYS]?.dirtyTricked ?? []), done.dirty].slice(-20));
     }
   } else if (kind === "escape") {
-    const gone = attacker.effects.filter(e => (e.statuses?.has?.("restrained") ?? false) && (e.flags?.[SYS]?.grappledBy === target.uuid || !e.flags?.[SYS]?.grappledBy));
+    const gone = attacker.effects.filter(e => ((e.statuses?.has?.("restrained") || e.statuses?.has?.("grappled")) ?? false) && (e.flags?.[SYS]?.grappledBy === target.uuid || !e.flags?.[SYS]?.grappledBy));
     if (gone.length && attacker.isOwner) {
       done.removed = gone.map(e => e.toObject());
       await attacker.deleteEmbeddedDocuments("ActiveEffect", gone.map(e => e.id));

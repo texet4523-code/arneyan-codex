@@ -1,6 +1,21 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.206 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.207 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.207
+
+Synced with the Player's Handbook 0.10.179 and 0.10.180, and Monsters & Treasure 0.10.111:
+- **Reversed spells fit the class:**
+  - a Bard or Paladin casting Cure Light or Cure Serious Wounds gets no "Cast reversed" button;
+  - a Paladin's Remove Curse and Restoration have no reversed touch attack, and Remove Curse doesn't offer its curses;
+  - the spell card says when a class can't cast a spell reversed (Bless Water for the Paladin, for instance).
+- **Spell damage:** Ice Storm (to 12d6), Shout (to 10d6), Blight (to 10d6) and Circle of Death's survivors (to 12d6) now roll 1d6 per level.
+- **New condition, Grappled:** it counts as Restrained, and the creature can't perform somatic components. A won grapple now puts Grappled on, and Grappled in a monster's text links to the condition.
+- **Grappled, more:** being immune to Restrained (Freedom of Movement) covers Grappled, the Ghost Dragons can't be Grappled, and a Grappled caster gets the "no somatic components" warning however the condition went on.
+- **Smaller changes:**
+  - the Pact of the Sculptor's spells are named in full (Halvard's Wall of Force, Orrin's Disintegrate), and the Paladin's theme line now rules out curses;
+  - Detect Alignment is a Divine spell;
+  - the Ssendam Slaad Lord's Mind Unmade leaves its target Addled.
 
 ## What's new in 0.10.206
 

@@ -109,12 +109,14 @@ export function appliedEffects(actor) {
   return [...(actor.effects ?? [])];
 }
 
-export function statusesOf(actor) {
+export function statusesOf(actor, { also = true } = {}) {
   const out = new Set();
   for (const e of appliedEffects(actor)) {
     if (e.disabled) continue;
     for (const s of e.statuses ?? []) out.add(s);
   }
+  // A condition that counts as another (Grappled counts as Restrained, HB 0.10.179).
+  if (also) for (const s of [...out]) for (const a of ARNEYAN.conditions?.[s]?.also ?? []) out.add(a);
   return out;
 }
 
@@ -457,7 +459,7 @@ export function collectRules(actor, baseData = {}) {
     if (e.disabled || e.isSuppressed) continue;
     const flags = e.flags?.[SYS] ?? {};
     push(flags.rules, e.name, { cl: flags.cl ?? baseData.level ?? 1 });
-    for (const id of e.statuses ?? []) {
+    for (const id of [...(e.statuses ?? [])].flatMap(id => [id, ...(ARNEYAN.conditions[id]?.also ?? [])])) {
       const c = ARNEYAN.conditions[id];
       if (!c || conditionsDone.has(id)) continue; // the same condition never stacks
       conditionsDone.add(id);
@@ -980,7 +982,8 @@ export function immuneTo(actor, id) {
   const immune = actor?.system?.mods?.traits?.immune?.map?.(t => t?.value ?? t) ?? [];
   const has = x => immune.includes(`condition:${x}`) || immune.includes(x);
   // Anything that ends, prevents or gives Advantage against Frightened covers Terrified too (HB v0.10.72).
-  return has(id) || (id === "terrified" && has("frightened"));
+  // Immune to Restrained covers Grappled, which counts as Restrained (HB 0.10.179): Freedom of Movement.
+  return has(id) || (id === "terrified" && has("frightened")) || (id === "grappled" && has("restrained"));
 }
 
 /** Toggle a condition on an actor (used by the sheet and chat buttons). */

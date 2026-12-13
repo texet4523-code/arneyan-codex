@@ -46,7 +46,7 @@ def parse(text):
 
     # "1d6 ... per (two) level(s) (minimum 4d6, maximum 10d6)" / "(max 10d6)"
     # (Glyph of Warding puts the type after it: "1d8 per two levels thunder damage (max 5d8)".)
-    m = re.search(r"\b1d(\d+)\s+(?:\w+\s+){0,3}?(?:damage\s+)?per (two |three |four )?levels?\s*(?:\w+ damage\s*)?\((?:minimum (\d+)d\d+,\s*)?max(?:imum)? (\d+)d\d+\)", t)
+    m = re.search(r"\b1d(\d+)\s+(?:\w+\s+){0,3}?(?:damage\s+)?per (two |three |four )?levels?\s*(?:\w+ damage\s*)?\((?:minimum (\d+)d\d+,\s*)?max(?:imum)? (\d+)d\d+[);]", t)   # "(max 12d6; half bludgeoning, half cold)": Ice Storm, HB 0.10.179
     if m:
         d, per, mn, mx = m.group(1), _per((m.group(2) or "").strip()), m.group(3), m.group(4)
         cnt = f"min({_lv(per)}, {mx})"
@@ -151,6 +151,7 @@ if __name__ == "__main__":
         "Deals 1d4 fire damage (+1 die at 5th, 11th and 17th level).": "(1 + floor((@cl + 1) / 6))d4",
         "Deals 1d3 fire damage plus 1 per level (max +10).": "1d3 + min(@cl, 10)",
         "1d6 fire damage per level (max 10d6); Reflex halves.": "(min(@cl, 10))d6",
+        "Hail deals 1d6 damage per level (maximum 12d6; half bludgeoning, half cold); Reflex halves.": "(min(@cl, 12))d6",
         "It takes 1d6 necrotic damage per two levels (minimum 4d6, maximum 10d6).": "(max(4, min(floor(@cl/2), 10)))d6",
         "Deals 1d8 radiant damage plus 1d8 per four levels (max 5d8).": "(min(1 + floor(@cl/4), 5))d8",
         "Heals 1d8 HP plus 1 per level (max +5), up to its maximum HP.": "1d8 + min(@cl, 5)",

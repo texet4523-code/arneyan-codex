@@ -113,7 +113,7 @@ assert.equal(D.lastChanceOk({ natural: 12, total: 12, autoFail: true }), false);
   am.flags.arneyan.total = 21;
   assert.equal(await C.redoContest(result), true);
   assert.equal(tgt.effects.length, 1, "the grapple goes on");
-  assert.ok(tgt.effects[0].statuses.has("restrained"));
+  assert.ok(tgt.effects[0].statuses.has("grappled"));   // HB 0.10.179: Grappled, which counts as Restrained
   assert.match(result.content, /Grapple: success/);
   assert.match(result.content, /worked out again/i);
   // Two at once (the player's button through the GM, the GM's own): one after the other, the win applied once.

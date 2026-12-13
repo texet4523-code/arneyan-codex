@@ -1,7 +1,7 @@
 import { endHiding, rollHide } from "./stealth.mjs";
 import { SPELL_ALIASES } from "./spell-aliases.mjs";
 import { areaButton } from "./areas.mjs";
-import { isTouchAttack, touchLabel, touchParts, touchApplies, CURES, REVERSED_ONLY, TOUCH_THEN_SAVE, RANGED_TOUCH, thenSaveName } from "./touch.mjs";
+import { isTouchAttack, touchLabel, touchParts, touchApplies, CURES, REVERSED_ONLY, TOUCH_THEN_SAVE, RANGED_TOUCH, thenSaveName, reverseBarred } from "./touch.mjs";
 import { ARNEYAN } from "./config.mjs";
 import { servantOf, godOf, lostToForsaken, strainedKey, highestSlotLevel, isTurnUndead, annotateAllegiance, itemNamesAlignment } from "./favour.mjs";
 import { d20Roll, luckCheck, damageRoll, modeFromEvent, resolveFormula, manualAdvantage } from "./rolls.mjs";
@@ -1056,7 +1056,7 @@ export class ArneyanActor extends Actor {
         }
         if (cure && sys.damage) {
           b.push(`<button type="button" class="arn-touch-damage" data-as="undead"><i class="fa-solid fa-sun"></i> Damage the undead: ${esc(item.damageFormulaLabel())} radiant</button>`);
-          b.push(`<button type="button" class="arn-touch-damage" data-as="reversed"><i class="fa-solid fa-skull"></i> Cast reversed: ${esc(item.damageFormulaLabel())} necrotic</button>`);
+          if (!reverseBarred(item)) b.push(`<button type="button" class="arn-touch-damage" data-as="reversed"><i class="fa-solid fa-skull"></i> Cast reversed: ${esc(item.damageFormulaLabel())} necrotic</button>`);
         } else if (sys.damage && sys.damageType !== "healing") {
           b.push(`<button type="button" class="arn-touch-damage"><i class="fa-solid fa-burst"></i> Roll damage: ${esc(item.damageFormulaLabel())}</button>`);
         }
@@ -1822,7 +1822,7 @@ export class ArneyanItem extends Item {
       case "skill": return actor?.rollSkill(this, event);
       case "spell": {
         // Books v0.10.49 (K56): a grappled caster can't perform somatic components (only spells with no S).
-        if (actor && hasSomatic(this.system.components) && actor.effects.some(e => !e.disabled && e.flags?.[SYS]?.grappledBy)) {
+        if (actor && hasSomatic(this.system.components) && (actor.effects.some(e => !e.disabled && e.flags?.[SYS]?.grappledBy) || statusesOf(actor, { also: false }).has("grappled"))) {
           ui.notifications.warn(`${actor.name} is grappled and can't perform somatic components: only spells with no S component.`);
           if (!game.user.isGM) return null;
         }
@@ -1881,11 +1881,16 @@ export class ArneyanItem extends Item {
       const heal = sys.damageType === "healing";
       out.push(`<button type="button" class="arn-item-damage" data-item-uuid="${this.uuid}"${disrupt ? ` data-disrupt="${esc(disruptName(disrupt))}"` : ""}><i class="fa-solid fa-${heal ? "heart" : "burst"}"></i> ${heal ? "Roll healing" : "Roll damage"}: ${esc(this.damageFormulaLabel())}${(() => { const p = WOUNDED_DICE[this.name] ?? this.flags?.arneyan?.woundedDice; return Array.isArray(p) && p[1] ? ` (${esc(p[1])}s against the hurt)` : ""; })()}</button>`);
       // Handbook v0.10.6: "a Cause Wounds spell heals an undead instead".
-      if (heal && CURES.has(this.name)) out.push(`<p class="arn-card-meta"><i class="fa-solid fa-skull"></i> Cast reversed on an undead, it heals: use Roll healing on it (no attack).</p>`);
+      if (heal && CURES.has(this.name) && !reverseBarred(this)) out.push(`<p class="arn-card-meta"><i class="fa-solid fa-skull"></i> Cast reversed on an undead, it heals: use Roll healing on it (no attack).</p>`);
     }
+    // HB 0.10.179: a reversed form must fit the class's theme line.
+    if (sys.reversible && reverseBarred(this)) out.push(`<p class="arn-card-meta"><i class="fa-solid fa-ban"></i> A ${esc(String(sys.className).replace(/\s*\(.*$/, ""))} can't cast it reversed.</p>`);
     if (sys.template?.type && this.actor) out.push(areaButton(this, { actor: this.actor, dc, cl, formula: sys.damage ? this.damageFormulaLabel() : "", itemUuid: this.uuid }));
+    const noRev = reverseBarred(this);
     (sys.applies ?? []).forEach((e, i) => {
       if (e.target === "self") return;
+      // The reversed form's effects (all of a reversed-only touch spell's: Remove Curse's curses), which this class can't cast.
+      if (noRev && (REVERSED_ONLY.has(this.name) || /reversed/i.test(e.name ?? ""))) return;
       out.push(`<button type="button" class="arn-apply-effect" data-item-uuid="${this.uuid}" data-index="${i}" data-cl="${cl}"><i class="fa-solid fa-wand-sparkles"></i> Apply ${esc(e.name || this.name)} to targets</button>`);
     });
     return out.join("");

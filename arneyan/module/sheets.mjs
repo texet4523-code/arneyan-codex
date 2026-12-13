@@ -485,7 +485,7 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
     }));
 
     // Conditions and effects.
-    const statuses = statusesOf(actor);
+    const statuses = statusesOf(actor, { also: false });   // Grappled shows as itself: Restrained isn't ticked by it
     const conditions = Object.entries(ARNEYAN.conditions).filter(([, c]) => !c.system).map(([id, c]) => ({
       id, name: c.name, text: c.text, img: conditionImg(id), active: statuses.has(id)
     }));
@@ -1128,7 +1128,7 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
   }
   static #toggleCondition(event, target) {
     const id = target.dataset.condition;
-    return toggleCondition(this.document, id, !statusesOf(this.document).has(id));
+    return toggleCondition(this.document, id, !statusesOf(this.document, { also: false }).has(id));
   }
   static #effectToggle(event, target) {
     const e = this.document.effects.get(target.closest("[data-effect-id]")?.dataset.effectId);

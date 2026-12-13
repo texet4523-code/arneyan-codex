@@ -48,7 +48,7 @@ assert.equal(D.hasSomatic("V, M (sulphur and salt)"), false);
 assert.equal(D.hasSomatic("S"), true);
 assert.equal(D.hasSomatic("V"), false);
 assert.equal(D.hasSomatic(""), false);
-assert.ok(/hasSomatic\(this\.system\.components\) && actor\.effects\.some\(e => !e\.disabled && e\.flags\?\.\[SYS\]\?\.grappledBy\)/.test(src("module/documents.mjs")));
+assert.ok(/hasSomatic\(this\.system\.components\) && \(actor\.effects\.some\(e => !e\.disabled && e\.flags\?\.\[SYS\]\?\.grappledBy\)/.test(src("module/documents.mjs")));
 /* Review fixes (4 Nov). */
 assert.ok(/syncThiefSkills\(actor\)\.catch[^\n]*\n  if \(stop === "close"\) return null;/.test(src("module/progression.mjs")), "a new 1st-level Rogue has them before picking skills");
 assert.ok(/i\.name === "Mountaineering"\)\.map\(i => \(\{ _id: i\.id, name: "Climb" \}\)\)/.test(src("module/migrate.mjs")), "the update renames Mountaineering itself");

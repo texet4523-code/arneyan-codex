@@ -35,7 +35,7 @@ const activeGM = () => {
 
 /** The conditions a solo shakes off (M&T v0.10.41): anything that stops it acting, attacking, moving or casting. */
 export const CONTROL = ["incapacitated", "paralysed", "stunned", "unconscious", "charmed", "dominated", "confused", "petrified",
-  "slowed", "restrained", "blinded", "frightened", "terrified", "dazed", "fascinated"];
+  "slowed", "restrained", "grappled", "blinded", "frightened", "terrified", "dazed", "fascinated"];
 /** Effects shaken off the same way, by name (they carry no condition of their own). */
 export const CONTROL_EFFECTS = { feeblemind: /^Feeblemind/i, polymorph: /^Polymorph/i };
 const KEYS = [...CONTROL, ...Object.keys(CONTROL_EFFECTS)];
@@ -85,7 +85,7 @@ export function controlOn(actor, { combat = null, form = false } = {}) {
     return !!(now && x && stampRunOut(combat, x));
   };
   const has = id => fx.some(e => (e.statuses?.has?.(id) || e.statuses?.includes?.(id)) && !ending(e));
-  const st = statusesOf(actor);
+  const st = statusesOf(actor, { also: false });   // Grappled is listed as itself, not as the Restrained it counts as
   return [...CONTROL.filter(id => st.has(id) && (has(id) || !fx.some(e => e.statuses?.has?.(id) || e.statuses?.includes?.(id)))),
     ...Object.entries(CONTROL_EFFECTS).filter(([, re]) => fx.some(e => re.test(e.name ?? "") && !ending(e))).map(([k]) => k),
     // Turned into another creature (Polymorph, Change Shape: transform.mjs): the form is a creature of its own.

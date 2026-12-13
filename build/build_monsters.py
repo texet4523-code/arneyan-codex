@@ -26,9 +26,12 @@ CONDITIONS = {"Blinded": "blinded", "Burning": "burning", "Charmed": "charmed", 
               "Petrified": "petrified", "Poisoned": "poisoned", "Prone": "prone", "Restrained": "restrained", "Stunned": "stunned",
               "Unconscious": "unconscious", "Sickened": "poisoned",
               # HB v0.10.103's new conditions.
-              "Unbalanced": "unbalanced", "Dazed": "dazed", "Dazzled": "dazzled", "Addled": "addled", "Fascinated": "fascinated", "Bleeding": "bleeding"}
+              "Unbalanced": "unbalanced", "Dazed": "dazed", "Dazzled": "dazzled", "Addled": "addled", "Fascinated": "fascinated", "Bleeding": "bleeding",
+              # HB 0.10.179: Grappled (counts as Restrained).
+              "Grappled": "grappled"}
 CONDITION_IMMUNE = {"charm": "charmed", "fear": "frightened", "frighten": "frightened", "unconscious": "unconscious", "paralyse": "paralysed", "paralysis": "paralysed", "poisoned": "poisoned",
-                    "petrif": "petrified", "stun": "stunned", "blind": "blinded", "deafen": "deafened", "prone": "prone"}
+                    "petrif": "petrified", "stun": "stunned", "blind": "blinded", "deafen": "deafened", "prone": "prone",
+                    "grappl": "grappled"}   # HB 0.10.179: the Ghost Dragons' "Cannot be Exhausted or Grappled"
 SAVE = {"fortitude": "fort", "reflex": "ref", "will": "will"}
 # Skills a stat block names that aren't Skills (NWP) in the Player's Handbook: named attribute checks.
 CHECK_SKILLS = {"Perception": "wis", "Stealth": "dex", "Deception": "cha", "Insight": "wis", "Intimidation": "cha",

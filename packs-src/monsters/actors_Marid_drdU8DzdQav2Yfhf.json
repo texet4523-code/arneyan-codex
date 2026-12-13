@@ -282,7 +282,7 @@
   {
    "name": "Detect Alignment (at will)",
    "type": "spell",
-   "img": "systems/arneyan/assets/icons/spell-magic-swirl.svg",
+   "img": "systems/arneyan/assets/icons/spell-holy-symbol.svg",
    "system": {
     "description": "<p><strong>Range 30ft</strong>; <strong>1 minute</strong>. One object or location you look at is revealed as radiating Good, Evil, Law or Chaos, or none of these. Does not work on creatures.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric</p>",
     "source": {
@@ -295,7 +295,7 @@
     "classes": [
      "Cleric"
     ],
-    "school": "Divine / Nature",
+    "school": "Divine",
     "castingTime": "1 action",
     "range": "Range 30ft",
     "duration": "",

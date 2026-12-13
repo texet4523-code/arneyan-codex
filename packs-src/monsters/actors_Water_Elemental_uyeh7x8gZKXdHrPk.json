@@ -113,7 +113,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-fire-silhouette.svg",
    "system": {
-    "description": "<p>Once per <strong>3 rounds</strong>, as its action, it engulfs a creature it hit with both slams. @Check[fort|dc:18]{Fortitude save DC 18} or <strong>Grappled</strong> and unable to breathe, taking <strong>2d8</strong> damage each round.</p>",
+    "description": "<p>Once per <strong>3 rounds</strong>, as its action, it engulfs a creature it hit with both slams. @Check[fort|dc:18]{Fortitude save DC 18} or @Condition[grappled]{Grappled} and unable to breathe, taking <strong>2d8</strong> damage each round.</p>",
     "source": {
      "book": "mt",
      "page": 0

@@ -57,7 +57,7 @@
    "xp": "",
    "numberAppearing": "1",
    "resistances": "",
-   "immunities": "cold, necrotic, poison, condition:charmed, condition:frightened",
+   "immunities": "cold, necrotic, poison, condition:charmed, condition:frightened, condition:grappled",
    "vulnerabilities": "",
    "senses": "Blindsight 30ft, Darkvision 120ft",
    "isSolo": false,
@@ -151,7 +151,7 @@
    "type": "ability",
    "img": "systems/arneyan/assets/icons/monster-dragon-head.svg",
    "system": {
-    "description": "<p>Immune to poison, sleep, charm and fear. Cannot be <strong>Exhausted</strong> or <strong>Grappled</strong>.</p>",
+    "description": "<p>Immune to poison, sleep, charm and fear. Cannot be <strong>Exhausted</strong> or @Condition[grappled]{Grappled}.</p>",
     "source": {
      "book": "mt",
      "page": 0

@@ -27,6 +27,21 @@ export const TOUCH_ATTACK = new Set([
 /** Spells whose touch heals an ally and harms (or, reversed, wounds) on a hit. */
 export const CURES = new Set(["Cure Light Wounds", "Cure Serious Wounds", "Cure Critical Wounds"]);
 
+/**
+ * Reversed forms a class can't cast (HB 0.10.179, K444): a reversed form must fit the class's theme line. The Bard
+ * and Paladin can't cast Cause Light or Cause Serious Wounds; the Paladin can't cast Curse Water (Bless Water's),
+ * Bestow Curse (Remove Curse's) or Withering Touch (Restoration's). By the spell's own name and its casting class.
+ */
+export const NO_REVERSE = {
+  Bard: new Set(["Cure Light Wounds", "Cure Serious Wounds"]),
+  Paladin: new Set(["Cure Light Wounds", "Cure Serious Wounds", "Bless Water", "Remove Curse", "Restoration"])
+};
+export function reverseBarred(item) {
+  const cls = String(item?.system?.className ?? "").replace(/\s*\(.*$/, "").trim().toLowerCase();
+  const key = Object.keys(NO_REVERSE).find(k => k.toLowerCase() === cls);
+  return !!(key && NO_REVERSE[key].has(String(item?.name ?? "").trim()));
+}
+
 /** Spells whose touch attack is only for the reversed form (an ally gets the spell as normal). */
 export const REVERSED_ONLY = new Set(["Heal", "Remove Curse", "Remove Disease", "Remove Blindness/Deafness", "Enhance Attribute", "Restoration"]);
 
@@ -48,13 +63,15 @@ export const TOUCH_OLD_NAMES = new Set(["Inflict Light Wounds", "Remove Blindnes
 
 export const isTouchAttack = item => {
   const n = String(item?.name ?? "").trim();
+  // A reversed-only touch attack the caster's class can't cast reversed: no attack, the spell as normal (HB 0.10.179).
+  if (REVERSED_ONLY.has(n) && reverseBarred(item)) return false;
   return item?.type === "spell" && (TOUCH_ATTACK.has(n) || TOUCH_OLD_NAMES.has(n));
 };
 
 /** What the touch attack button says. */
 export function touchLabel(item) {
   const n = String(item?.name ?? "").trim();
-  if (CURES.has(n)) return "Touch attack: an undead, or cast reversed";
+  if (CURES.has(n)) return reverseBarred(item) ? "Touch attack: an undead" : "Touch attack: an undead, or cast reversed";
   if (REVERSED_ONLY.has(n) || n === "Remove Blindness or Deafness") return "Touch attack (cast reversed)";   // an old copy kept under its name
   if (n === "Polymorph" || n === "Plane Shift") return "Touch attack (an unwilling creature)";
   if (RANGED_TOUCH.has(n)) return "Spell attack";   // HB v0.10.114 calls it a spell attack (a touch attack roll at range)

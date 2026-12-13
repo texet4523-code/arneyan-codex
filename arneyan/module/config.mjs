@@ -283,6 +283,10 @@ ARNEYAN.conditions = {
     text: "Melee attacks against it have Advantage; ranged attacks against it have Disadvantage. Standing up costs half its movement." },
   restrained: { name: "Restrained", icon: "manacles", rules: [R("speed.mult", 0), R("adv.attack", -1), R("adv.save.ref", -1), R("adv.against", 1)],
     text: "Speed 0. Disadvantage on its attacks and on Reflex saves; attacks against it have Advantage. Breaking free is a Strength or Dexterity check against the source's DC, as an action." },
+  // HB 0.10.179 (K444): held fast. Counts as Restrained, and no somatic components.
+  // `also`: the conditions it counts as (statusesOf adds them, and their rules apply once).
+  grappled: { name: "Grappled", icon: "grab", also: ["restrained"], rules: [R("note.spell", "Grappled: it can't perform somatic components, so only spells with no S component")],
+    text: "Held fast. Counts as Restrained (see Unarmed Combat & Grappling), and it can't perform somatic components. Until it breaks free." },
   stunned: { name: "Stunned", icon: "knockout", rules: [...HELPLESS],
     text: "Incapacitated, Speed 0 and able to speak only falteringly. Automatically fails Strength and Dexterity checks and Reflex saves. Attacks against it have Advantage." },
   unconscious: { name: "Unconscious", icon: "night-sleep", counter: "none", rules: [...HELPLESS, R("crit.against.close", 1)],

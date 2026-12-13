@@ -220,7 +220,7 @@ export class ArneyanPartySheet extends HandlebarsApplicationMixin(ActorSheetV2) 
     const members = partyMembers().map(m => {
       const s = m.system;
       const hp = s.attributes?.hp ?? { value: 0, max: 1 };
-      const st = statusesOf(m);
+      const st = statusesOf(m, { also: false });
       return {
         id: m.id, name: m.name, img: m.img, canOpen: m.testUserPermission(game.user, "OBSERVER"),
         classLabel: s.classLabel || "No class yet", level: s.level ?? 1,

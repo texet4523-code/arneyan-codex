@@ -9,7 +9,7 @@ const spells = Object.fromEntries(fs.readdirSync(dir).map(f => JSON.parse(fs.rea
   .filter(s => s.system).map(s => [s.name, s.system]));
 const want = {
   "Chill Touch": "1d8 + min(@cl, 6)",
-  "Circle of Death": "(max(1, min(floor(@cl/2), 8)))d6",
+  "Circle of Death": "(min(@cl, 12))d6",   // HB 0.10.179: 1d6 per level (max 12d6)
   "Cloudkill": "(max(1, min(floor(@cl/2), 7)))d6",
   "Insect Plague": "(max(1, min(floor(@cl/2), 6)))d6",
   "Creeping Doom": "(max(1, min(floor(@cl/2), 9)))d6",
