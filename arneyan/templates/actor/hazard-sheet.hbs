@@ -22,13 +22,13 @@
     <div class="arn-hz-grid">
       <section class="arn-hz-block">
         <div class="arn-section-head"><h3><i class="fa-solid fa-eye"></i> Spot it</h3>
-          {{#if isGM}}<a class="arn-btn small ghost" data-action="spot" data-tooltip="Ask the party for the check, on one card"><i class="fa-solid fa-users"></i> Ask the party</a>{{/if}}</div>
+          {{#if isGM}}<a class="arn-btn small ghost" data-action="spot" data-tooltip="A secret check for the character about to set it off without having looked (select their token first)"><i class="fa-solid fa-user-secret"></i> Last chance</a>{{/if}}</div>
         <div class="arn-fields two">
           <label>Check <select name="system.spot.ability">{{selectOptions abilities selected=source.spot.ability}}</select></label>
           <label>DC <input class="short" type="number" name="system.spot.dc" value="{{source.spot.dc}}" min="0" max="60"></label>
         </div>
-        <input type="text" name="system.spot.notes" value="{{source.spot.notes}}" placeholder="What gives it away (scratches on the floor, a draught)">
-        <p class="arn-help">Noticing and searching are Wisdom checks: the GM rolls them secretly for each character at Normal or Slow pace who could see it (none at Fast pace). Searching a 10ft square takes 1 minute and gives Advantage. A magical trap can't be spotted unless it can be seen; Detect Magic reveals it.</p>
+        <input type="text" name="system.spot.notes" value="{{source.spot.notes}}" placeholder="The clue you describe (scuffed flagstones, a draught, bones in the corridor)">
+        <p class="arn-help">Clues first, rolls last. Investigating the clue (poking it with a pole, checking the floor), or searching a 10ft square for 1 minute, finds the trap with no roll. Only when a character is about to set it off without having looked, roll the secret check for them (Last chance); at Fast pace no one spots anything. A magical trap can't be spotted by a Wisdom check unless it can be seen; Detect Magic reveals it.</p>
       </section>
 
       <section class="arn-hz-block">

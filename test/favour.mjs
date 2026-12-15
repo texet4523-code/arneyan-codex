@@ -141,10 +141,10 @@ assert.match(sheet, /acting on a tenet at real cost/);
 /* The kits: every god's alignment from the wiki, and its page (B-W1). */
 const kits = pack("kits").filter(k => k.system);
 const deity = kits.filter(k => /^deity:/i.test(k.name));
-assert.equal(deity.length, 88, "44 gods, Cleric and Paladin");
+assert.equal(deity.length, 104, "52 gods and Aspects, Cleric and Paladin (HB 0.10.182)");
 for (const k of deity) {
   assert.ok(F.ALIGNMENTS.includes(k.system.alignment), `${k.name}: ${k.system.alignment}`);
-  assert.match(k.flags?.arneyan?.wiki ?? "", /^https:\/\/app\.kanka\.io\/w\/198952\/entities\/\d+$/, k.name);
+  assert.match(k.flags?.arneyan?.wiki ?? "", /^https:\/\/(app\.kanka\.io\/w\/198952\/entities|arneyan-wiki\.pages\.dev\/#\/p)\/\d+$/, k.name);
   assert.match(k.system.description, /Tenets:<\/strong> on <a href=/, k.name);
 }
 const byName = n => kits.find(k => k.name === n);

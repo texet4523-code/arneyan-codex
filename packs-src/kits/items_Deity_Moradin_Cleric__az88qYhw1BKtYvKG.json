@@ -32,9 +32,9 @@
       "label": ""
      },
      {
-      "key": "ac",
-      "value": "1",
-      "when": "while standing on natural stone or underground",
+      "key": "note.save",
+      "value": "Moradin: while you stand on natural stone or earth, you can't be pushed or knocked Prone against your will.",
+      "when": "",
       "label": ""
      }
     ],
@@ -46,7 +46,7 @@
  },
  "effects": [],
  "folder": "BvV6hkqX5gKg1kym",
- "sort": 22,
+ "sort": 23,
  "ownership": {
   "default": 0
  },

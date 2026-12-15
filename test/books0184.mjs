@@ -110,7 +110,7 @@ console.log("OK retainers on the budget");
 const kdir = new URL("../packs-src/kits/", import.meta.url);
 const kits = fs.readdirSync(kdir).filter(f => f.startsWith("items_")).map(f => JSON.parse(fs.readFileSync(new URL(f, kdir), "utf8")));
 const pal = kits.filter(k => /^Deity: .*\(Paladin\)$/.test(k.name));
-assert.equal(pal.length, 44);
+assert.equal(pal.length, 52);   // HB 0.10.182: the Old Gods (3) and Aspects (7) in, Cyric out, Eilistraee an Aspect
 for (const k of pal) assert.equal((k.system.description.match(/<strong>Suggested vow:<\/strong>/g) ?? []).length, 1, k.name);
 assert.ok(!kits.filter(k => !/\(Paladin\)$/.test(k.name)).some(k => /Suggested vow/.test(k.system.description)), "Paladin kits only");
 const vow = n => (pal.find(k => k.name.startsWith(`Deity: ${n}`)).system.description.match(/Suggested vow:<\/strong> (.*?) \(your god's Paladin oath/) ?? [])[1];

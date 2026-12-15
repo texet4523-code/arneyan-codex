@@ -1,6 +1,19 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.207 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.208 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.208
+
+Synced with the Player's Handbook 0.10.181 and 0.10.182:
+- **The Old Gods of Veradyna:** Kord, Olidammara and Trithereon are new deity kits for the Cleric and Paladin, and Kord is a war god for the Battle Priest.
+- **Aspects:** seven lesser gods are now Aspects, each its own kit beside its head god:
+  - Yondalla (of Chauntea) and Freya (of Sune);
+  - Sehanine Moonbow, Rillifane Rallathil, Labelas Enoreth and Eilistraee (of Corellon);
+  - Laduguer (of Moradin).
+  - A Cleric's Aspect keeps the head god's favoured weapon and Advantage line, with the Aspect's own tenet and daily power; a Paladin's keeps the head god's weapon and other lines, with the Aspect's daily power. Eilistraee keeps her own weapon and passive; characters who already follow her keep their kit, renamed to match.
+- **Moradin's Cleric:** standing on natural stone or earth is now a reminder that you can't be pushed or knocked Prone, as the book says, not a +1 AC.
+- **Cyric is cut.** When the world updates, the GM is told which characters had his kit, so they can choose another god.
+- **Spotting traps:** clues first, rolls last. A hazard's spot button is now "Last chance": a secret Wisdom check for the character about to set the trap off (select their token first), never the whole party. Its help text gives the new rule.
 
 ## What's new in 0.10.207
 

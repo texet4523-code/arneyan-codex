@@ -1,0 +1,52 @@
+{
+ "_id": "CGqib1vyBreeQY3w",
+ "_key": "!items!CGqib1vyBreeQY3w",
+ "name": "Deity: Laduguer (Aspect of Moradin) (Cleric)",
+ "type": "kit",
+ "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
+ "system": {
+  "description": "<p><strong>Aspect of Moradin.</strong> Worshipped through its head god (Deities and Kits, Aspects).</p><p><strong>Favoured weapon:</strong> Hammer, War</p><p><strong>Granted power:</strong> Tenet: Endure, toil, and trust the clan alone. <strong>Advantage</strong> on Perception underground. Once per day: grow one size larger for <strong>1 minute</strong>: +<strong>1d4</strong> weapon damage and <strong>Advantage</strong> on Strength checks.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Evil, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10210005\">Laduguer</a> in the World of Arneyan wiki.</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/classes/cleric"
+  },
+  "className": "Cleric",
+  "features": [
+   {
+    "name": "Granted Power (Laduguer)",
+    "level": 1,
+    "description": "<p>Tenet: Endure, toil, and trust the clan alone. <strong>Advantage</strong> on Perception underground. Once per day: grow one size larger for <strong>1 minute</strong>: +<strong>1d4</strong> weapon damage and <strong>Advantage</strong> on Strength checks.</p><p><strong>Favoured weapon:</strong> Hammer, War</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": "",
+    "rules": [
+     {
+      "key": "adv.skill",
+      "value": "1",
+      "when": "Perception underground",
+      "label": ""
+     }
+    ],
+    "toggle": false,
+    "active": false
+   }
+  ],
+  "alignment": "Lawful Evil"
+ },
+ "effects": [],
+ "folder": "BvV6hkqX5gKg1kym",
+ "sort": 35,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "arneyan": {
+   "wiki": "https://app.kanka.io/w/198952/entities/10210005"
+  }
+ }
+}

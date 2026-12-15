@@ -3201,21 +3201,6 @@
   "manual": "Teleport.",
   "confidence": "high"
  },
- "kits/O8daK30vKLCtDu9F#0": {
-  "name": "Granted Power (Cyric)",
-  "from": "Deity: Cyric (Cleric)",
-  "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Deception"
-   }
-  ],
-  "summary": "Advantage on skill checks (Deception). Shown as reminders.",
-  "manual": "Lie; Feint as per the feat.",
-  "confidence": "high"
- },
  "kits/DuKSlAfl28Q9JeCZ#0": {
   "name": "Granted Power (Daeric Khyrmin)",
   "from": "Deity: Daeric Khyrmin (The Phoenix Prince) (Cleric)",
@@ -3248,16 +3233,17 @@
  },
  "kits/xfKMGfy3vnGPSI8R#0": {
   "name": "Granted Power (Eilistraee)",
-  "from": "Deity: Eilistraee (Cleric)",
+  "from": "Deity: Eilistraee (Aspect of Corellon) (Cleric)",
   "container": "passive",
   "rules": [
    {
-    "key": "adv.awareness",
-    "value": 1
+    "key": "adv.skill",
+    "value": 1,
+    "when": "Perception"
    }
   ],
-  "summary": "Advantage on noticing: +5 passive awareness, and Advantage on Search.",
-  "manual": "Once/day remove blindness or darkness.",
+  "summary": "HB 0.10.182: Advantage on Perception (an Aspect of Corellon who keeps her own passive). Shown as reminders.",
+  "manual": "Once/day end Blinded or magical darkness in a 30ft radius.",
   "confidence": "high"
  },
  "kits/WoO0lsOv9FGiDwm1#0": {
@@ -3464,12 +3450,11 @@
     "when": "Perception underground"
    },
    {
-    "key": "ac",
-    "value": 1,
-    "when": "while standing on natural stone or underground"
+    "key": "note.save",
+    "value": "Moradin: while you stand on natural stone or earth, you can't be pushed or knocked Prone against your will."
    }
   ],
-  "summary": "Advantage on skill checks (Perception underground); +1 AC (while standing on natural stone or underground). Shown as reminders.",
+  "summary": "Advantage on skill checks (Perception underground); can't be pushed or knocked Prone on natural stone or earth (a reminder; HB 0.10.182 review: no +1 AC in the book). Shown as reminders.",
   "manual": "Stone shaping.",
   "confidence": "high"
  },
@@ -4722,21 +4707,6 @@
   "manual": "Once a day, when your Smite hits, you (and your Divine Mount, if riding it) teleport up to 30ft to a space you can see.",
   "confidence": "high"
  },
- "kits/zCftzVqHZkGwzOQ1#0": {
-  "name": "Granted Power (Cyric)",
-  "from": "Deity: Cyric (Paladin)",
-  "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Deception"
-   }
-  ],
-  "summary": "Advantage on skill checks (Deception). Shown as reminders. Updated for books v0.10.58.",
-  "manual": "Feint as the Feint feat describes; your Smite against a creature you have Feinted this encounter deals +1d6 damage.",
-  "confidence": "high"
- },
  "kits/mrjvqfwajxtCIQF4#0": {
   "name": "Granted Power (Daeric Khyrmin)",
   "from": "Deity: Daeric Khyrmin (The Phoenix Prince) (Paladin)",
@@ -4769,7 +4739,7 @@
  },
  "kits/uR3ON2UXJRN5fIAv#0": {
   "name": "Granted Power (Eilistraee)",
-  "from": "Deity: Eilistraee (Paladin)",
+  "from": "Deity: Eilistraee (Aspect of Corellon) (Paladin)",
   "container": "passive",
   "rules": [
    {
@@ -4778,7 +4748,7 @@
     "when": "Perception"
    }
   ],
-  "summary": "Advantage on skill checks (Perception in low light). Shown as reminders. Updated for books v0.10.58.",
+  "summary": "HB 0.10.182: Advantage on Perception (Aspect of Corellon, her own passive). Shown as reminders.",
   "manual": "Your Aura of Courage sheds dim moonlight; once a day, end the blinded condition and magical darkness within it.",
   "confidence": "high"
  },
@@ -4963,7 +4933,7 @@
     "value": "Moradin: while you stand on natural stone or earth, you can't be pushed or knocked Prone against your will."
    }
   ],
-  "summary": "Advantage on skill checks (Perception underground or in stone structures); +1 AC (while standing on natural stone or underground). Shown as reminders. Updated for books v0.10.58.",
+  "summary": "Advantage on skill checks (Perception underground or in stone structures); can't be pushed or knocked Prone on natural stone or earth (a reminder). Shown as reminders.",
   "manual": "Once a day, when your Smite hits, the target makes a Fortitude save or is knocked Prone.",
   "confidence": "high"
  },
@@ -12819,6 +12789,280 @@
   ],
   "summary": "HB 0.10.178 (R-S112): Restrained, buried to the waist, on a failed Reflex save, until it escapes (Strength check against your spell DC, 1 action).",
   "manual": "Escape check; structures take double damage.",
+  "confidence": "high"
+ },
+ "kits/6gjJu1Rcgk4MhDpu#0": {
+  "name": "Granted Power (Kord)",
+  "from": "Deity: Kord (The Brawler) (Cleric)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.skill",
+    "value": 1,
+    "when": "Athletics"
+   }
+  ],
+  "summary": "HB 0.10.182 (R-S116): Advantage on Athletics. Shown as reminders.",
+  "manual": "Once/day power.",
+  "confidence": "high"
+ },
+ "kits/PRKFYuD2xeOjgqqL#0": {
+  "name": "Granted Power (Olidammara)",
+  "from": "Deity: Olidammara (The Laughing Rogue) (Cleric)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.skill",
+    "value": 1,
+    "when": "Performance and Disguise"
+   }
+  ],
+  "summary": "HB 0.10.182 (R-S116): Advantage on Performance and Disguise. Shown as reminders.",
+  "manual": "Once/day power.",
+  "confidence": "high"
+ },
+ "kits/7pypyuEjMIJ8uiHR#0": {
+  "name": "Granted Power (Trithereon)",
+  "from": "Deity: Trithereon (The Liberator) (Cleric)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.save",
+    "value": 1,
+    "when": "vs being Restrained, Grappled or Paralysed"
+   }
+  ],
+  "summary": "HB 0.10.182 (R-S116): Advantage on saves against being Restrained, Grappled or Paralysed. Shown as reminders.",
+  "manual": "Once/day power.",
+  "confidence": "high"
+ },
+ "kits/P57c91wfZjwiqr7d#0": {
+  "name": "Granted Power (Yondalla)",
+  "from": "Deity: Yondalla (Aspect of Chauntea) (Cleric)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.skill",
+    "value": 1,
+    "when": "Nature"
+   }
+  ],
+  "summary": "HB 0.10.182 (R-S116): Aspect of Chauntea: the head god's Advantage line. Shown as reminders.",
+  "manual": "The Aspect's own once/day power.",
+  "confidence": "high"
+ },
+ "kits/WYiKfaEc0Bl8AOkw#0": {
+  "name": "Granted Power (Freya)",
+  "from": "Deity: Freya (Aspect of Sune) (Cleric)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.skill",
+    "value": 1,
+    "when": "Persuasion and Performance"
+   }
+  ],
+  "summary": "HB 0.10.182 (R-S116): Aspect of Sune: the head god's Advantage line. Shown as reminders.",
+  "manual": "The Aspect's own once/day power.",
+  "confidence": "high"
+ },
+ "kits/xxkH8feqQ1cSBu1l#0": {
+  "name": "Granted Power (Sehanine Moonbow)",
+  "from": "Deity: Sehanine Moonbow (Aspect of Corellon) (Cleric)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.save",
+    "value": 1,
+    "when": "vs charm and sleep"
+   }
+  ],
+  "summary": "HB 0.10.182 (R-S116): Aspect of Corellon: the head god's Advantage line. Shown as reminders.",
+  "manual": "The Aspect's own once/day power.",
+  "confidence": "high"
+ },
+ "kits/7mnpqcYXC4JhCBLo#0": {
+  "name": "Granted Power (Rillifane Rallathil)",
+  "from": "Deity: Rillifane Rallathil (Aspect of Corellon) (Cleric)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.save",
+    "value": 1,
+    "when": "vs charm and sleep"
+   }
+  ],
+  "summary": "HB 0.10.182 (R-S116): Aspect of Corellon: the head god's Advantage line. Shown as reminders.",
+  "manual": "The Aspect's own once/day power.",
+  "confidence": "high"
+ },
+ "kits/lY4YJFY7oRMu0smd#0": {
+  "name": "Granted Power (Labelas Enoreth)",
+  "from": "Deity: Labelas Enoreth (Aspect of Corellon) (Cleric)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.save",
+    "value": 1,
+    "when": "vs charm and sleep"
+   }
+  ],
+  "summary": "HB 0.10.182 (R-S116): Aspect of Corellon: the head god's Advantage line. Shown as reminders.",
+  "manual": "The Aspect's own once/day power.",
+  "confidence": "high"
+ },
+ "kits/CGqib1vyBreeQY3w#0": {
+  "name": "Granted Power (Laduguer)",
+  "from": "Deity: Laduguer (Aspect of Moradin) (Cleric)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.skill",
+    "value": 1,
+    "when": "Perception underground"
+   }
+  ],
+  "summary": "HB 0.10.182 (R-S116): Aspect of Moradin: the head god's Advantage line. Shown as reminders.",
+  "manual": "The Aspect's own once/day power.",
+  "confidence": "high"
+ },
+ "kits/YOdLHA6zN2WqlC4H#0": {
+  "name": "Granted Power (Kord)",
+  "from": "Deity: Kord (The Brawler) (Paladin)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.skill",
+    "value": 1,
+    "when": "Athletics and grapple contests"
+   }
+  ],
+  "summary": "HB 0.10.182 (R-S116): Advantage on Athletics and grapple contests. Shown as reminders.",
+  "manual": "Once/day power.",
+  "confidence": "high"
+ },
+ "kits/lO78bkxziUCVkoVW#0": {
+  "name": "Granted Power (Olidammara)",
+  "from": "Deity: Olidammara (The Laughing Rogue) (Paladin)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.skill",
+    "value": 1,
+    "when": "Deception and Performance"
+   }
+  ],
+  "summary": "HB 0.10.182 (R-S116): Advantage on Deception and Performance. Shown as reminders.",
+  "manual": "Once/day power.",
+  "confidence": "high"
+ },
+ "kits/AG3njntoTwIKwDfM#0": {
+  "name": "Granted Power (Trithereon)",
+  "from": "Deity: Trithereon (The Liberator) (Paladin)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.save",
+    "value": 1,
+    "when": "vs being Restrained or Grappled"
+   }
+  ],
+  "summary": "HB 0.10.182 (R-S116): Advantage on saves against being Restrained or Grappled. Shown as reminders.",
+  "manual": "Once/day power.",
+  "confidence": "high"
+ },
+ "kits/nv8LjwyrjD5SbO12#0": {
+  "name": "Granted Power (Yondalla)",
+  "from": "Deity: Yondalla (Aspect of Chauntea) (Paladin)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.skill",
+    "value": 1,
+    "when": "Nature"
+   }
+  ],
+  "summary": "HB 0.10.182 (R-S116): Aspect of Chauntea: the head god's lines. Shown as reminders.",
+  "manual": "The Aspect's own once/day power.",
+  "confidence": "high"
+ },
+ "kits/qMapS8ZXfyRiK50Z#0": {
+  "name": "Granted Power (Freya)",
+  "from": "Deity: Freya (Aspect of Sune) (Paladin)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.skill",
+    "value": 1,
+    "when": "Persuasion and Performance"
+   }
+  ],
+  "summary": "HB 0.10.182 (R-S116): Aspect of Sune: the head god's lines. Shown as reminders.",
+  "manual": "Sune's Lay on Hands also ends Charmed; the Aspect's own once/day power.",
+  "confidence": "high"
+ },
+ "kits/evllks5tADV6Bc1a#0": {
+  "name": "Granted Power (Sehanine Moonbow)",
+  "from": "Deity: Sehanine Moonbow (Aspect of Corellon) (Paladin)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.save",
+    "value": 1,
+    "when": "vs charm and sleep"
+   }
+  ],
+  "summary": "HB 0.10.182 (R-S116): Aspect of Corellon: the head god's lines. Shown as reminders.",
+  "manual": "The Aspect's own once/day power.",
+  "confidence": "high"
+ },
+ "kits/eeyUdRwH6bXjhunZ#0": {
+  "name": "Granted Power (Rillifane Rallathil)",
+  "from": "Deity: Rillifane Rallathil (Aspect of Corellon) (Paladin)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.save",
+    "value": 1,
+    "when": "vs charm and sleep"
+   }
+  ],
+  "summary": "HB 0.10.182 (R-S116): Aspect of Corellon: the head god's lines. Shown as reminders.",
+  "manual": "The Aspect's own once/day power.",
+  "confidence": "high"
+ },
+ "kits/INSz4we6IGnmOM1p#0": {
+  "name": "Granted Power (Labelas Enoreth)",
+  "from": "Deity: Labelas Enoreth (Aspect of Corellon) (Paladin)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.save",
+    "value": 1,
+    "when": "vs charm and sleep"
+   }
+  ],
+  "summary": "HB 0.10.182 (R-S116): Aspect of Corellon: the head god's lines. Shown as reminders.",
+  "manual": "The Aspect's own once/day power.",
+  "confidence": "high"
+ },
+ "kits/9tP76uPUTS2uBtEB#0": {
+  "name": "Granted Power (Laduguer)",
+  "from": "Deity: Laduguer (Aspect of Moradin) (Paladin)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.skill",
+    "value": 1,
+    "when": "Perception underground or in stone structures"
+   },
+   {
+    "key": "note.save",
+    "value": "Moradin: while you stand on natural stone or earth, you can't be pushed or knocked Prone against your will."
+   }
+  ],
+  "summary": "HB 0.10.182 (R-S116): Aspect of Moradin: the head god's lines. Shown as reminders.",
+  "manual": "The Aspect's own once/day power.",
   "confidence": "high"
  }
 }

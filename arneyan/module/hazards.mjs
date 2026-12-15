@@ -141,9 +141,16 @@ export class ArneyanHazardSheet extends HandlebarsApplicationMixin(ActorSheetV2)
     return context;
   }
 
+  /**
+   * Spotting (HB 0.10.181, K445): clues first, rolls last. Investigating the clue or searching its 10ft square for
+   * 1 minute finds the trap with no roll; the GM's secret check is only the last chance for a character about to set
+   * it off without having looked: the selected token's character, or the one the GM ticks. Never the whole party.
+   */
   static #spot() {
     const s = this.document.system;
-    return game.arneyan.askRoll({ kind: "check", key: s.spot.ability, dc: s.spot.dc, label: `Spot it: ${this.document.name}` });
+    const about = (canvas?.tokens?.controlled ?? []).map(t => t.actor).filter(a => a && !["party", "storage", "hazard"].includes(a.type));
+    return game.arneyan.askRoll({ kind: "check", key: s.spot.ability, dc: s.spot.dc, secret: true, actors: about,
+      label: `Last chance to spot: ${this.document.name}` });
   }
   static #disarm() {
     const s = this.document.system;

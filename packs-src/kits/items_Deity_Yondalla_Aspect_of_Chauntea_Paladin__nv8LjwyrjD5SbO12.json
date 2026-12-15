@@ -1,0 +1,52 @@
+{
+ "_id": "nv8LjwyrjD5SbO12",
+ "_key": "!items!nv8LjwyrjD5SbO12",
+ "name": "Deity: Yondalla (Aspect of Chauntea) (Paladin)",
+ "type": "kit",
+ "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
+ "system": {
+  "description": "<p><strong>Aspect of Chauntea.</strong> Worshipped through its head god (Deities and Kits, Aspects).</p><p><strong>Favoured weapon:</strong> Sickle</p><p><strong>Granted power:</strong> <strong>Advantage</strong> on Nature checks. Once per day, when your Smite hits: each ally within your Aura of Courage gains <strong>temporary HP</strong> equal to your Paladin level.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10210004\">Yondalla</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> never let a halfling home burn while you can stand (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/classes/paladin"
+  },
+  "className": "Paladin",
+  "features": [
+   {
+    "name": "Granted Power (Yondalla)",
+    "level": 1,
+    "description": "<p><strong>Advantage</strong> on Nature checks. Once per day, when your Smite hits: each ally within your Aura of Courage gains <strong>temporary HP</strong> equal to your Paladin level.</p><p><strong>Favoured weapon:</strong> Sickle</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": "",
+    "rules": [
+     {
+      "key": "adv.skill",
+      "value": "1",
+      "when": "Nature",
+      "label": ""
+     }
+    ],
+    "toggle": false,
+    "active": false
+   }
+  ],
+  "alignment": "Lawful Good"
+ },
+ "effects": [],
+ "folder": "mIhASUBfo5Vwdimb",
+ "sort": 12,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "arneyan": {
+   "wiki": "https://app.kanka.io/w/198952/entities/10210004"
+  }
+ }
+}

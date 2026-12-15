@@ -1,0 +1,52 @@
+{
+ "_id": "qMapS8ZXfyRiK50Z",
+ "_key": "!items!qMapS8ZXfyRiK50Z",
+ "name": "Deity: Freya (Aspect of Sune) (Paladin)",
+ "type": "kit",
+ "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
+ "system": {
+  "description": "<p><strong>Aspect of Sune.</strong> Worshipped through its head god (Deities and Kits, Aspects).</p><p><strong>Favoured weapon:</strong> Whip</p><p><strong>Granted power:</strong> <strong>Advantage</strong> on Persuasion and Performance. Lay on Hands also ends the <strong>Charmed</strong> condition. Once per day, out of turn: when an ally within your Aura of Courage drops to <strong>0 HP</strong>, they drop to <strong>1 HP</strong> instead.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Neutral Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10210008\">Freya</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> honour one fallen warrior by name each year (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/classes/paladin"
+  },
+  "className": "Paladin",
+  "features": [
+   {
+    "name": "Granted Power (Freya)",
+    "level": 1,
+    "description": "<p><strong>Advantage</strong> on Persuasion and Performance. Lay on Hands also ends the <strong>Charmed</strong> condition. Once per day, out of turn: when an ally within your Aura of Courage drops to <strong>0 HP</strong>, they drop to <strong>1 HP</strong> instead.</p><p><strong>Favoured weapon:</strong> Whip</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": "",
+    "rules": [
+     {
+      "key": "adv.skill",
+      "value": "1",
+      "when": "Persuasion and Performance",
+      "label": ""
+     }
+    ],
+    "toggle": false,
+    "active": false
+   }
+  ],
+  "alignment": "Neutral Good"
+ },
+ "effects": [],
+ "folder": "mIhASUBfo5Vwdimb",
+ "sort": 13,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "arneyan": {
+   "wiki": "https://app.kanka.io/w/198952/entities/10210008"
+  }
+ }
+}

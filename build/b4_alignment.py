@@ -54,9 +54,15 @@ def apply(doc):
     found = [POWERS[k] for k in keys]
     als = {p["alignment"] for p in found if p["alignment"]}
     s["alignment"] = als.pop() if len(als) == 1 and all(p["alignment"] for p in found) else ""
-    doc.setdefault("flags", {}).setdefault("arneyan", {})["wiki"] = WIKI.format(found[0]["entity"])
-    links = " and ".join(f'<a href="{WIKI.format(p["entity"])}">{p["wiki"]}</a>' for p in found)
+    # A god made on the self-hosted wiki after Kanka (HB 0.10.182: Olidammara, Trithereon) carries its own page's url.
+    url = lambda p: p.get("url") or WIKI.format(p["entity"])
+    doc.setdefault("flags", {}).setdefault("arneyan", {})["wiki"] = url(found[0])
+    links = " and ".join(f'<a href="{url(p)}">{p["wiki"]}</a>' for p in found)
     oath = OATHS.get(keys[0]) if deity and "paladin" in str(s.get("className", "")).lower() and len(keys) == 1 else None
+    # An Aspect with no oath of its own suggests its head god's (HB 0.10.182: "Deity: Sehanine Moonbow (Aspect of Corellon)").
+    head = re.search(r"\(Aspect of ([^)]+)\)", name)
+    if not oath and deity and head and "paladin" in str(s.get("className", "")).lower():
+        oath = OATHS.get(head.group(1).strip())
     if deity:
         tail = (f"<strong>Allegiance:</strong> {s['alignment']}, the god's alignment, held while the god favours you. "
                 if s["alignment"] else "")

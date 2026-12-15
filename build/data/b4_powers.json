@@ -106,13 +106,6 @@
    "alignment": "Chaotic Good",
    "from": "wiki"
   },
-  "Cyric": {
-   "wiki": "Cyric",
-   "entity": 7527438,
-   "type": "Greater Deity",
-   "alignment": "Chaotic Evil",
-   "from": "wiki"
-  },
   "Daeric Khyrmin": {
    "wiki": "Daeric Khyrmin",
    "entity": 6213299,
@@ -434,10 +427,75 @@
    "type": "NPC",
    "alignment": "Lawful Good",
    "from": "wiki"
+  },
+  "Kord": {
+   "wiki": "Kord",
+   "entity": 10209997,
+   "type": "Deity",
+   "alignment": "Chaotic Good",
+   "from": "wiki"
+  },
+  "Olidammara": {
+   "wiki": "Olidammara",
+   "entity": 1795442038,
+   "type": "Deity",
+   "alignment": "Chaotic Neutral",
+   "from": "wiki",
+   "url": "https://arneyan-wiki.pages.dev/#/p/1795442038"
+  },
+  "Trithereon": {
+   "wiki": "Trithereon",
+   "entity": 1795442039,
+   "type": "Deity",
+   "alignment": "Chaotic Good",
+   "from": "wiki",
+   "url": "https://arneyan-wiki.pages.dev/#/p/1795442039"
+  },
+  "Sehanine Moonbow": {
+   "wiki": "Sehanine Moonbow",
+   "entity": 10174534,
+   "type": "Deity",
+   "alignment": "Chaotic Good",
+   "from": "wiki"
+  },
+  "Rillifane Rallathil": {
+   "wiki": "Rillifane Rallathil",
+   "entity": 10174535,
+   "type": "Deity",
+   "alignment": "Chaotic Good",
+   "from": "wiki"
+  },
+  "Labelas Enoreth": {
+   "wiki": "Labelas Enoreth",
+   "entity": 10174536,
+   "type": "Deity",
+   "alignment": "Chaotic Good",
+   "from": "wiki"
+  },
+  "Yondalla": {
+   "wiki": "Yondalla",
+   "entity": 10210004,
+   "type": "Deity",
+   "alignment": "Lawful Good",
+   "from": "wiki"
+  },
+  "Freya": {
+   "wiki": "Freya",
+   "entity": 10210008,
+   "type": "Deity",
+   "alignment": "Neutral Good",
+   "from": "wiki"
+  },
+  "Laduguer": {
+   "wiki": "Laduguer",
+   "entity": 10210005,
+   "type": "Deity",
+   "alignment": "Lawful Evil",
+   "from": "wiki"
   }
  },
  "paladinOaths": {
-  "_source": "Each god's public Tenets post on the World of Arneyan wiki, its \"Paladin oath\" line, read 17 Nov 2026 by the Foundry chat for R-F49 (Lore L106; list in claude/BW1_Alignment_Kanka_Draft.md, Part D, plus the 11 that were already there). Flavour only: the Handbook's Code of Conduct leaves the vow to the player.",
+  "_source": "Each god's public Tenets post on the World of Arneyan wiki, its \"Paladin oath\" line, read 17 Nov 2026 by the Foundry chat for R-F49 (Lore L106; list in claude/BW1_Alignment_Kanka_Draft.md, Part D, plus the 11 that were already there). Flavour only: the Handbook's Code of Conduct leaves the vow to the player. HB 0.10.182 (R-S116, 15 Dec): Kord, Olidammara, Trithereon, Yondalla, Freya and Laduguer from their wiki pages; an Aspect with no oath of its own (Sehanine Moonbow, Rillifane Rallathil, Labelas Enoreth) suggests its head god's.",
   "oaths": {
    "Abadar": "keep one sworn contract or charter until its term ends.",
    "Akadi": "keep one road or sky-route open to all.",
@@ -450,7 +508,6 @@
    "Brigh": "protect one inventor, workshop or idea from those who'd destroy it.",
    "Chauntea": "feed one community through its hardest season.",
    "Corellon": "recover one lost work of elven hands, or guard one elven land.",
-   "Cyric": "bring down one thing others believe in.",
    "Daeric Khyrmin": "perfect one form of the bladesong.",
    "Drake": "give your all for one cause you'd die for.",
    "Eilistraee": "lead one soul out of the dark.",
@@ -482,7 +539,13 @@
    "Tymora": "stake your life on one bold chance for another's sake.",
    "Tyr": "submit to judgement for your own crimes.",
    "Umberlee": "pay the sea a tithe from every prize you take.",
-   "Zindel": "guard one place or people of Mournas."
+   "Zindel": "guard one place or people of Mournas.",
+   "Kord": "never refuse an honest challenge.",
+   "Olidammara": "humble one proud person with a trick, never with cruelty.",
+   "Trithereon": "free one captive or bring one oppressor to account each season.",
+   "Yondalla": "never let a halfling home burn while you can stand.",
+   "Freya": "honour one fallen warrior by name each year.",
+   "Laduguer": "never let your clan's work be undone."
   }
  }
 }

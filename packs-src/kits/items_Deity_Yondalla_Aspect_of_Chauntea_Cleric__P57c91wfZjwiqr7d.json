@@ -1,0 +1,52 @@
+{
+ "_id": "P57c91wfZjwiqr7d",
+ "_key": "!items!P57c91wfZjwiqr7d",
+ "name": "Deity: Yondalla (Aspect of Chauntea) (Cleric)",
+ "type": "kit",
+ "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
+ "system": {
+  "description": "<p><strong>Aspect of Chauntea.</strong> Worshipped through its head god (Deities and Kits, Aspects).</p><p><strong>Favoured weapon:</strong> Sickle</p><p><strong>Granted power:</strong> Tenet: Keep the hearth safe and the larder full, and never run from a threat to your home. <strong>Advantage</strong> on Nature checks. Once per day: for <strong>1 minute</strong>, you and allies within <strong>30ft</strong> of you gain +2 AC while they stay within <strong>30ft</strong> of you.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10210004\">Yondalla</a> in the World of Arneyan wiki.</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/classes/cleric"
+  },
+  "className": "Cleric",
+  "features": [
+   {
+    "name": "Granted Power (Yondalla)",
+    "level": 1,
+    "description": "<p>Tenet: Keep the hearth safe and the larder full, and never run from a threat to your home. <strong>Advantage</strong> on Nature checks. Once per day: for <strong>1 minute</strong>, you and allies within <strong>30ft</strong> of you gain +2 AC while they stay within <strong>30ft</strong> of you.</p><p><strong>Favoured weapon:</strong> Sickle</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": "",
+    "rules": [
+     {
+      "key": "adv.skill",
+      "value": "1",
+      "when": "Nature",
+      "label": ""
+     }
+    ],
+    "toggle": false,
+    "active": false
+   }
+  ],
+  "alignment": "Lawful Good"
+ },
+ "effects": [],
+ "folder": "BvV6hkqX5gKg1kym",
+ "sort": 12,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "arneyan": {
+   "wiki": "https://app.kanka.io/w/198952/entities/10210004"
+  }
+ }
+}

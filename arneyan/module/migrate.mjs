@@ -1050,6 +1050,10 @@ export const GONE_0195 = new Map([["Compendium.arneyan.spells.Item.UtjRPPHpnuJ81
 /** HB 0.10.112 to 0.10.114 (R-S58, R-S59): spells folded into another (build/data/spell_renames.json "merged"). Their
  * world copies are named for the GM, not deleted; the old name still finds the spell they joined. */
 export const SPELLS_0214 = "0.10.149";
+/** HB 0.10.182 (K446): Cyric is cut from Arneyan. A character with his kit is named for the GM (choose another god). */
+export const DEITIES_0208 = "0.10.208";
+export const GONE_0208 = new Map([["Compendium.arneyan.kits.Item.O8daK30vKLCtDu9F", "Deity: Cyric (Cleric) is cut from the Handbook; choose another deity"],
+  ["Compendium.arneyan.kits.Item.zCftzVqHZkGwzOQ1", "Deity: Cyric (Paladin) is cut from the Handbook; choose another deity"]]);
 /**
  * Lines naming the world's copies of items the books dropped (pure, for tests): `gone` maps a compendium uuid to its line.
  * An unlinked token counts only the items of its own (its delta's), not those it inherits from its actor, which the
@@ -1326,7 +1330,10 @@ for (const [pack, id, from, to] of [
   ["class-features", "ILGtErOpERx5YO3t", ["Shadow Step"], "Killer's Step"],
   ["spells", "sh0dTaLqWSwdpbzT", ["Hex of Stumbling"], "Stumbling Curse"],
   // HB 0.10.140 (R-S79): the Wizard's Flexible Preparation is Open Slots.
-  ["class-features", "2mTkMP6h7bPlSVBh", ["Flexible Preparation"], "Open Slots"]
+  ["class-features", "2mTkMP6h7bPlSVBh", ["Flexible Preparation"], "Open Slots"],
+  // HB 0.10.182 (K446): Eilistraee is an Aspect of Corellon; renamed in place, same ids.
+  ["kits", "xfKMGfy3vnGPSI8R", ["Deity: Eilistraee (Cleric)"], "Deity: Eilistraee (Aspect of Corellon) (Cleric)"],
+  ["kits", "uR3ON2UXJRN5fIAv", ["Deity: Eilistraee (Paladin)"], "Deity: Eilistraee (Aspect of Corellon) (Paladin)"]
 
 ]) RENAMED_FEATURES[`Compendium.${SYS}.${pack}.Item.${id}`] = [from, to];
 // Books v0.10.49 (K57): the Mountaineering skill is Climb.
@@ -1950,6 +1957,15 @@ export async function runMigration({ force = false, legacy = null } = {}) {
       (notes.gone ??= []).push(...goneCopies(game.actors, tokens, game.items, GONE_0214));
     } catch (err) {
       console.warn("Arneyan | HB 0.10.114 step", err);
+    }
+  }
+  // HB 0.10.182: name the characters whose god was cut (Cyric).
+  if (due && newerThan(DEITIES_0208, from) && !newerThan(DEITIES_0208, version)) {
+    try {
+      const tokens = [...(game.scenes ?? [])].flatMap(s => [...(s.tokens ?? [])].filter(t => !t.actorLink));
+      (notes.gone ??= []).push(...goneCopies(game.actors, tokens, game.items, GONE_0208));
+    } catch (err) {
+      console.warn("Arneyan | HB 0.10.182 step", err);
     }
   }
   if (due) await game.settings.set(SYS, "migratedTo", version);

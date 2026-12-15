@@ -1,0 +1,52 @@
+{
+ "_id": "AG3njntoTwIKwDfM",
+ "_key": "!items!AG3njntoTwIKwDfM",
+ "name": "Deity: Trithereon (The Liberator) (Paladin)",
+ "type": "kit",
+ "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
+ "system": {
+  "description": "<p><strong>Favoured weapon:</strong> Spear</p><p><strong>Granted power:</strong> <strong>Advantage</strong> on saves against being <strong>Restrained</strong> or <strong>Grappled</strong>. Once per day, when a creature hits an ally within your Aura of Courage, your next Smite against it before the end of your next turn deals +<strong>2d6</strong> damage.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://arneyan-wiki.pages.dev/#/p/1795442039\">Trithereon</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> free one captive or bring one oppressor to account each season (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/classes/paladin"
+  },
+  "className": "Paladin",
+  "features": [
+   {
+    "name": "Granted Power (Trithereon)",
+    "level": 1,
+    "description": "<p><strong>Advantage</strong> on saves against being <strong>Restrained</strong> or <strong>Grappled</strong>. Once per day, when a creature hits an ally within your Aura of Courage, your next Smite against it before the end of your next turn deals +<strong>2d6</strong> damage.</p><p><strong>Favoured weapon:</strong> Spear</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": "",
+    "rules": [
+     {
+      "key": "adv.save",
+      "value": "1",
+      "when": "vs being Restrained or Grappled",
+      "label": ""
+     }
+    ],
+    "toggle": false,
+    "active": false
+   }
+  ],
+  "alignment": "Chaotic Good"
+ },
+ "effects": [],
+ "folder": "mIhASUBfo5Vwdimb",
+ "sort": 42,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "arneyan": {
+   "wiki": "https://arneyan-wiki.pages.dev/#/p/1795442039"
+  }
+ }
+}

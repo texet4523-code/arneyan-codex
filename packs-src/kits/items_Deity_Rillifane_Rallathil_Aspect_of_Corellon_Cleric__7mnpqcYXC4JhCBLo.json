@@ -1,0 +1,52 @@
+{
+ "_id": "7mnpqcYXC4JhCBLo",
+ "_key": "!items!7mnpqcYXC4JhCBLo",
+ "name": "Deity: Rillifane Rallathil (Aspect of Corellon) (Cleric)",
+ "type": "kit",
+ "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
+ "system": {
+  "description": "<p><strong>Aspect of Corellon.</strong> Worshipped through its head god (Deities and Kits, Aspects).</p><p><strong>Favoured weapon:</strong> Sword, Long</p><p><strong>Granted power:</strong> Tenet: Guard the old trees and the folk within them.</p><ul><li><strong>Advantage</strong> on saves vs charm and sleep.</li><li>Once per day: plants within <strong>30ft</strong> grasp; creatures you choose make a <strong>Reflex save</strong> or are <strong>Restrained</strong> for <strong>1 minute</strong>, repeating the save at the end of each of their turns.</li></ul><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10174535\">Rillifane Rallathil</a> in the World of Arneyan wiki.</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/classes/cleric"
+  },
+  "className": "Cleric",
+  "features": [
+   {
+    "name": "Granted Power (Rillifane Rallathil)",
+    "level": 1,
+    "description": "<p>Tenet: Guard the old trees and the folk within them. <strong>Advantage</strong> on saves vs charm and sleep. Once per day: plants within <strong>30ft</strong> grasp; creatures you choose make a <strong>Reflex save</strong> or are <strong>Restrained</strong> for <strong>1 minute</strong>, repeating the save at the end of each of their turns.</p><p><strong>Favoured weapon:</strong> Sword, Long</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": "ref",
+    "rules": [
+     {
+      "key": "adv.save",
+      "value": "1",
+      "when": "vs charm and sleep",
+      "label": ""
+     }
+    ],
+    "toggle": false,
+    "active": false
+   }
+  ],
+  "alignment": "Chaotic Good"
+ },
+ "effects": [],
+ "folder": "BvV6hkqX5gKg1kym",
+ "sort": 32,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "arneyan": {
+   "wiki": "https://app.kanka.io/w/198952/entities/10174535"
+  }
+ }
+}

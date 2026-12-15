@@ -1,0 +1,52 @@
+{
+ "_id": "PRKFYuD2xeOjgqqL",
+ "_key": "!items!PRKFYuD2xeOjgqqL",
+ "name": "Deity: Olidammara (The Laughing Rogue) (Cleric)",
+ "type": "kit",
+ "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
+ "system": {
+  "description": "<p><strong>Favoured weapon:</strong> Sword, Rapier</p><p><strong>Granted power:</strong> Tenet: Laugh at the mighty, and never let a feast go dull.</p><ul><li><strong>Advantage</strong> on Performance and Disguise.</li><li>Once per day: take the look and voice of a humanoid you have seen, for <strong>1 hour</strong>; a creature that studies you closely sees through it with a <strong>Will save</strong>.</li></ul><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://arneyan-wiki.pages.dev/#/p/1795442038\">Olidammara</a> in the World of Arneyan wiki.</p>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/classes/cleric"
+  },
+  "className": "Cleric",
+  "features": [
+   {
+    "name": "Granted Power (Olidammara)",
+    "level": 1,
+    "description": "<p>Tenet: Laugh at the mighty, and never let a feast go dull. <strong>Advantage</strong> on Performance and Disguise. Once per day: take the look and voice of a humanoid you have seen, for <strong>1 hour</strong>; a creature that studies you closely sees through it with a <strong>Will save</strong>.</p><p><strong>Favoured weapon:</strong> Sword, Rapier</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": "will",
+    "rules": [
+     {
+      "key": "adv.skill",
+      "value": "1",
+      "when": "Performance and Disguise",
+      "label": ""
+     }
+    ],
+    "toggle": false,
+    "active": false
+   }
+  ],
+  "alignment": "Chaotic Neutral"
+ },
+ "effects": [],
+ "folder": "BvV6hkqX5gKg1kym",
+ "sort": 41,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "arneyan": {
+   "wiki": "https://arneyan-wiki.pages.dev/#/p/1795442038"
+  }
+ }
+}
