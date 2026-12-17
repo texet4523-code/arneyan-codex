@@ -1,8 +1,8 @@
 /**
  * Ability scores for a new character (Kieran, 19 Oct 2026): the first thing a new PC asks for.
  *
- * Method V (Player's Handbook, Attributes and Method V): two sets (Alpha and Beta), each six pools rolled in order
- * (8d6, 5d6 and 4d6 keeping the highest 3, then three pools of 3d6 keeping all 3); keep one whole set (Rule A).
+ * Method II (Player's Handbook 0.10.185, Attributes and Method II; it replaced Method V): two sets (Alpha and Beta),
+ * each six scores of 3d6; keep one whole set (Rule A). The Quick Roll (4d6 drop the lowest) is gone (HB 0.10.186).
  * Rule C, the Gygaxian Threshold: the chosen set needs at least two scores of 14 or higher, before ancestry bonuses;
  * if neither set qualifies and no donated set is available, discard both and roll both again. A set donated by
  * another player (Rule B), or rolled at the table, can be typed in instead. Then assign the six numbers. Ancestry
@@ -15,12 +15,7 @@ import { unset } from "./compat.mjs";
 const { DialogV2 } = foundry.applications.api;
 const SYSFLAG = "arneyan";
 const KEYS = ["str", "dex", "con", "int", "wis", "cha"];
-export const POOLS = ["8d6kh3", "5d6kh3", "4d6kh3", "3d6", "3d6", "3d6"];
-/**
- * The other way to roll (Kieran, 21 Oct 2026; the Handbook's optional Quick Roll from v0.10.6): 4d6 six times, dropping
- * the lowest die each time. Rule C still applies (two scores of 14 or higher, or roll again), as does the cap of 18.
- */
-export const FOUR_D6 = Array(6).fill("4d6kh3");
+export const POOLS = Array(6).fill("3d6");
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
 
 /** Rule C, the Gygaxian Threshold: at least two scores of 14 or higher. */
@@ -34,14 +29,14 @@ async function rollSet(pools = POOLS) {
 }
 
 /* ---------------- Rule B: the table's donated sets ---------------- */
-// Player feedback (23 Oct 2026): a Method V set not kept goes into a shared list anyone making a character can take
+// Player feedback (23 Oct 2026): a Method II set not kept goes into a shared list anyone making a character can take
 // it from. Kieran (25 Oct 2026): the list lives in a journal, "Donated Ability Score Sets", which the GM can edit (add,
 // change or strike out sets by hand) but nobody can delete. Each set is one line (a list item) with its six scores;
 // "(from Name)" after them says who gave it. Players add and take sets through the active GM.
 const SOCKET = `system.${SYSFLAG}`;
 const JOURNAL_NAME = "Donated Ability Score Sets";
 const goodSet = set => Array.isArray(set) && set.length === 6 && set.every(n => Number.isInteger(n) && n >= 3 && n <= 18) && meetsThreshold(set);
-const INTRO = "<p>Method V sets nobody kept (Rule B). Anyone making a character can take one under <strong>Type in a set</strong> in the ability scores window; it comes off this list when they set their scores. One set per line: six scores, then who gave it. The GM can add, change or remove lines here by hand. This journal can't be deleted.</p>";
+const INTRO = "<p>Method II sets nobody kept (Rule B). Anyone making a character can take one under <strong>Type in a set</strong> in the ability scores window; it comes off this list when they set their scores. One set per line: six scores, then who gave it. The GM can add, change or remove lines here by hand. This journal can't be deleted.</p>";
 
 export function donatedJournal() { return game.journal?.find?.(j => j.getFlag?.(SYSFLAG, "donatedSets")) ?? null; }
 const donatedPage = (j = donatedJournal()) => j?.pages?.contents?.find(p => p.type === "text") ?? null;
@@ -226,21 +221,18 @@ export async function abilityScores(actor) {
 
 async function abilityScoresWindow(actor) {
   let sets = null;          // [[17, 15, ...], [...]] once rolled
-  let four = null;          // the 4d6 set, once rolled
   const donated = donatedSets();
   let using = null;         // the donated set filled in, if any
   const content = `<div class="arn-scores">
-    <p>Method V: roll six pools in order (8d6, 5d6 and 4d6 keeping the highest 3, then 3d6 three times keeping all 3) for Set Alpha, then again for Set Beta. Keep one whole set; you can't swap scores between them (Rule A). The set you keep needs at least two scores of 14 or higher (Rule C, the Gygaxian Threshold). The set you don't keep can be donated to the table (Rule B). Then put each score on an attribute. Your ancestry's changes come when you drop it on the sheet; no score starts above 18.</p>
+    <p>Method II: roll 3d6 six times for Set Alpha, then six more times for Set Beta. Keep one whole set; you can't swap scores between them (Rule A). The set you keep needs at least two scores of 14 or higher (Rule C, the Gygaxian Threshold). The set you don't keep can be donated to the table (Rule B). Then put each score on an attribute. Your ancestry's changes come when you drop it on the sheet; no score starts above 18.</p>
     <div class="arn-scores-mode">
-      <label><input type="radio" name="mode" value="roll" checked> Roll Method V</label>
-      <label><input type="radio" name="mode" value="four"> Roll 4d6, drop the lowest</label>
+      <label><input type="radio" name="mode" value="roll" checked> Roll Method II</label>
       <label><input type="radio" name="mode" value="own"> Type in a set (donated, or rolled at the table)${donated.length ? ` <span class="arn-chip gold">${donated.length} donated</span>` : ""}</label>
     </div>
     <div class="arn-scores-donated" hidden>${donated.length ? `<p class="hint">Sets other players didn't keep (Rule B), from the <a class="arn-scores-journal">${JOURNAL_NAME}</a> journal. Use one to fill in the scores; it leaves the list when you set your scores.</p>
       ${donated.map(d => `<div class="arn-scores-don"><button type="button" class="arn-btn small" data-donated="${esc(d.id)}"><i class="fa-solid fa-hand-holding-heart"></i> Use</button> <strong>${d.set.join(", ")}</strong>${d.from ? ` <span class="arn-muted">from ${esc(d.from)}</span>` : ""}${game.user.isGM ? ` <a class="arn-scores-don-remove" data-remove="${esc(d.id)}" data-tooltip="Take it off the list"><i class="fa-solid fa-xmark"></i></a>` : ""}</div>`).join("")}`
       : `<p class="hint">No donated sets right now. Type in a set rolled at the table.</p>`}</div>
     <div class="arn-scores-roll"><button type="button" class="arn-scores-rollbtn"><i class="fa-solid fa-dice"></i> Roll both sets</button><div class="arn-scores-sets"></div></div>
-    <div class="arn-scores-four" hidden><p class="hint">The Quick Roll: roll 4d6 six times, dropping the lowest die each time, then put each score on an attribute. Rule C still applies: without two scores of 14 or higher, roll again.</p><button type="button" class="arn-scores-fourbtn"><i class="fa-solid fa-dice"></i> Roll 4d6 six times</button><div class="arn-scores-fourset"></div></div>
     <div class="arn-scores-own" hidden>${KEYS.map((k, i) => `<input type="number" name="own${i}" min="3" max="18" value="${[15, 14, 13, 12, 10, 8][i]}">`).join("")}</div>
     <table class="arn-scores-assign"><tbody>${KEYS.map((k, i) => `<tr><th>${ARNEYAN.abilities[k]}</th><td><select name="as-${k}" data-i="${i}"></select></td><td class="arn-scores-mod" data-k="${k}"></td></tr>`).join("")}</tbody></table>
     <p class="hint arn-scores-msg"></p>
@@ -253,7 +245,6 @@ async function abilityScoresWindow(actor) {
       const msg = q(".arn-scores-msg");
       const mode = () => q("input[name=mode]:checked")?.value;
       const current = () => {
-        if (mode() === "four") return four;
         if (mode() === "own") return [...el.querySelectorAll(".arn-scores-own input")].map(i => Math.clamp(Number(i.value) || 3, 3, 18));
         const pick = q("input[name=set]:checked");
         return sets && pick ? sets[Number(pick.value)] : null;
@@ -279,15 +270,14 @@ async function abilityScoresWindow(actor) {
         const used = [...el.querySelectorAll(".arn-scores-assign select")].map(s => s.value);
         const own = mode() === "own";
         const dupes = set && new Set(used).size < used.length;
-        // Rule C, the Gygaxian Threshold, for every way of rolling (the Quick Roll too, Handbook v0.10.6).
+        // Rule C, the Gygaxian Threshold, for every way of getting a set.
         const low = set && !meetsThreshold(set);
         const bothLow = sets && !sets.some(meetsThreshold);
         if (dupes) msg.textContent = "Each score goes on one attribute only.";
-        else if (low && mode() === "four") msg.textContent = "This set doesn't have two scores of 14 or higher (Rule C): roll again.";
         else if (low && own) msg.textContent = "This set needs at least two scores of 14 or higher (Rule C, the Gygaxian Threshold).";
         else if (low && bothLow) msg.textContent = `Neither set has two scores of 14 or higher: discard both and roll again, or take a set another player donated (Type in a set${donated.length ? `: ${donated.length} waiting` : ""}).`;
         else if (low) msg.textContent = "This set doesn't have two scores of 14 or higher (Rule C): keep the other set.";
-        else if (!set) msg.textContent = own ? "" : mode() === "four" ? "Roll the 4d6 set first." : "Roll the two sets first.";
+        else if (!set) msg.textContent = own ? "" : "Roll the two sets first.";
         else msg.textContent = "";
         // Only a complete, legal assignment can be set (the rolled sets stay in this window, so nothing is rerolled).
         const ok = el.querySelector("button[data-action=ok]");
@@ -298,7 +288,6 @@ async function abilityScoresWindow(actor) {
         q(".arn-scores-own").hidden = m !== "own";
         q(".arn-scores-donated").hidden = m !== "own";
         q(".arn-scores-roll").hidden = m !== "roll";
-        q(".arn-scores-four").hidden = m !== "four";
         fill();
       }));
       el.querySelectorAll(".arn-scores-own input").forEach(i => i.addEventListener("change", fill));
@@ -333,16 +322,13 @@ async function abilityScoresWindow(actor) {
       q(".arn-scores-rollbtn").addEventListener("click", async ev => {
         const btn = ev.currentTarget;
         btn.disabled = true;
-        // One way of rolling per character: 4d6 is shut before the dice even land.
-        const f4 = q("input[name=mode][value=four]");
-        if (f4) f4.disabled = true;
         const a = await rollSet(), b = await rollSet();
         sets = [a.map(r => r.total), b.map(r => r.total)];
         const names = ["Alpha", "Beta"];
         const ok = sets.map(meetsThreshold);
         await ChatMessage.create({
           speaker: ChatMessage.getSpeaker({ actor }), rolls: [...a, ...b],
-          content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-dice"></i> <span>${esc(actor.name)}: Method V</span></header>
+          content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-dice"></i> <span>${esc(actor.name)}: Method II</span></header>
             ${sets.map((s, i) => `<p><strong>Set ${names[i]}:</strong> ${s.join(", ")}${ok[i] ? "" : ` <em>(${LOW})</em>`}</p>`).join("")}</div>`
         });
         q(".arn-scores-sets").innerHTML = sets.map((s, i) => `<label class="arn-scores-set ${ok[i] ? "" : "low"}"><input type="radio" name="set" value="${i}" ${i === (ok[0] || !ok[1] ? 0 : 1) ? "checked" : ""}> Set ${names[i]}: <strong>${s.join(", ")}</strong>${ok[i] ? "" : ` (${LOW})`}</label>`).join("");
@@ -353,23 +339,6 @@ async function abilityScoresWindow(actor) {
         }
         fill();
       });
-      q(".arn-scores-fourbtn").addEventListener("click", async ev => {
-        const btn = ev.currentTarget;
-        btn.disabled = true;
-        // One way of rolling per character: Method V is shut before the dice even land.
-        const mv = q("input[name=mode][value=roll]");
-        if (mv) mv.disabled = true;
-        const rolls = await rollSet(FOUR_D6);
-        four = rolls.map(r => r.total);
-        await ChatMessage.create({
-          speaker: ChatMessage.getSpeaker({ actor }), rolls,
-          content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-dice"></i> <span>${esc(actor.name)}: 4d6, drop the lowest</span></header><p><strong>${four.join(", ")}</strong>${meetsThreshold(four) ? "" : ` <em>(${LOW}: roll again)</em>`}</p></div>`
-        });
-        const good = meetsThreshold(four);
-        q(".arn-scores-fourset").innerHTML = `<p>Rolled: <strong>${four.join(", ")}</strong>${good ? "" : ` (${LOW})`}</p>`;
-        if (!good) { btn.disabled = false; btn.innerHTML = `<i class="fa-solid fa-dice"></i> Roll again`; }
-        fill();
-      });
       fill();
     },
     buttons: [
@@ -377,11 +346,6 @@ async function abilityScoresWindow(actor) {
         const f = btn.form;
         const m = f.querySelector("input[name=mode]:checked")?.value;
         const own = m === "own";
-        if (m === "four") {
-          const idx = KEYS.map(k => Number(f.elements[`as-${k}`].value));
-          if (!four || new Set(idx).size !== 6 || !meetsThreshold(four)) return null;
-          return { scores: Object.fromEntries(KEYS.map((k, i) => [k, four[idx[i]]])), spare: null };
-        }
         const kept = own ? null : Number(f.querySelector("input[name=set]:checked")?.value);
         const set = own ? [...f.querySelectorAll(".arn-scores-own input")].map(i => Math.clamp(Number(i.value) || 3, 3, 18)) : sets?.[kept];
         const idx = KEYS.map(k => Number(f.elements[`as-${k}`].value));

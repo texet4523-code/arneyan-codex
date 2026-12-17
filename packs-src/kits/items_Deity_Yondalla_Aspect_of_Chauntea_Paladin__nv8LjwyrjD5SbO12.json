@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Aspect of Chauntea.</strong> Worshipped through its head god (Deities and Kits, Aspects).</p><p><strong>Favoured weapon:</strong> Sickle</p><p><strong>Granted power:</strong> <strong>Advantage</strong> on Nature checks. Once per day, when your Smite hits: each ally within your Aura of Courage gains <strong>temporary HP</strong> equal to your Paladin level.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10210004\">Yondalla</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> never let a halfling home burn while you can stand (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Aspect of Chauntea.</strong> Worshipped through its head god (Deities and Kits, Aspects).</p><p><strong>Favoured weapon:</strong> Sword, Short</p><p><strong>Granted power:</strong> <strong>Advantage</strong> on Nature checks. Once per day, when your Smite hits: each ally within your Aura of Courage gains <strong>temporary HP</strong> equal to your Paladin level.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10210004\">Yondalla</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> never let a halfling home burn while you can stand (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,7 +16,7 @@
    {
     "name": "Granted Power (Yondalla)",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on Nature checks. Once per day, when your Smite hits: each ally within your Aura of Courage gains <strong>temporary HP</strong> equal to your Paladin level.</p><p><strong>Favoured weapon:</strong> Sickle</p>",
+    "description": "<p><strong>Advantage</strong> on Nature checks. Once per day, when your Smite hits: each ally within your Aura of Courage gains <strong>temporary HP</strong> equal to your Paladin level.</p><p><strong>Favoured weapon:</strong> Sword, Short</p>",
     "uses": {
      "value": 1,
      "max": 1,
@@ -40,7 +40,7 @@
  },
  "effects": [],
  "folder": "mIhASUBfo5Vwdimb",
- "sort": 12,
+ "sort": 2,
  "ownership": {
   "default": 0
  },

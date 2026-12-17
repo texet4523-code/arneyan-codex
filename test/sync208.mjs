@@ -12,13 +12,13 @@ const plain = h => String(h ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")
 for (const g of ["Kord (The Brawler)", "Olidammara (The Laughing Rogue)", "Trithereon (The Liberator)"]) for (const c of ["Cleric", "Paladin"]) assert.ok(kit(`Deity: ${g} (${c})`), `${g} ${c}`);
 assert.equal(kit("Deity: Olidammara (The Laughing Rogue) (Cleric)").system.alignment, "Chaotic Neutral");
 
-// Aspects: the head god's weapon and Advantage line (Cleric) or other lines (Paladin), the Aspect's own power.
+// Aspects: the head god's Advantage line (Cleric) or other lines (Paladin), the Aspect's own weapon (HB 0.10.184) and power.
 const seh = kit("Deity: Sehanine Moonbow (Aspect of Corellon) (Cleric)");
-assert.match(plain(seh.system.features[0].description), /Tenet: Guide the dying on.*Advantage on saves vs charm and sleep\..*Once per day: send a dream message.*Favoured weapon: Sword, Long/);
+assert.match(plain(seh.system.features[0].description), /Tenet: Guide the dying on.*Advantage on saves vs charm and sleep\..*Once per day: send a dream message.*Favoured weapon: Staff/);   // HB 0.10.184: the Aspects' own weapons
 const ladP = plain(kit("Deity: Laduguer (Aspect of Moradin) (Paladin)").system.features[0].description);
 assert.match(ladP, /can't be pushed or knocked Prone/); assert.match(ladP, /grow one size larger/); assert.ok(!/the stone heaves/.test(ladP), "the head's daily power gives way");
 const yon = plain(kit("Deity: Yondalla (Aspect of Chauntea) (Cleric)").system.features[0].description);
-assert.ok(/Advantage on Nature checks/.test(yon) && /Sickle/.test(yon) && !/entangle/.test(yon));
+assert.ok(/Advantage on Nature checks/.test(yon) && /Sword, Short/.test(yon) && !/entangle/.test(yon));
 // Eilistraee keeps her own weapon and passive, and her old kit's id (characters with her keep working).
 const eil = kit("Deity: Eilistraee (Aspect of Corellon) (Cleric)");
 assert.equal(eil._id, "xfKMGfy3vnGPSI8R"); assert.match(plain(eil.system.features[0].description), /Favoured weapon: Sword, Broad/);

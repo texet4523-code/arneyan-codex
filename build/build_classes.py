@@ -187,7 +187,6 @@ def build(icon_for_class):
         feats = []
         cur_feat = None
         cur_level = 1
-        gods = {}      # a deity row's short name -> (favoured weapon, granted power), for its Aspects (HB 0.10.182)
         for kind, obj, info in walk_book(d):
             if kind == "table":
                 rows = obj
@@ -205,10 +204,15 @@ def build(icon_for_class):
                 if rows[0][0] == "Deity":
                     for r in rows[1:]:
                         if len(r) >= 3 and r[0]:
-                            gods[r[0].split('(')[0].strip()] = (r[1], r[2])
+                            # HB 0.10.183 (R-S117): an Aspect is its own row, marked "↳ Name (Aspect of Head; ...)", with its
+                            # own weapon and full text. Its kit keeps the 0.10.208 name, "Deity: Name (Aspect of Head)".
+                            asp = re.match(r"^↳\s*(.+?) \(Aspect of ([^;)]+)[;)]", r[0])
+                            god = f"{asp.group(1).strip()} (Aspect of {asp.group(2).strip()})" if asp else r[0]
                             kb = HtmlBuf()
+                            if asp:
+                                kb.add(f"<p><strong>Aspect of {esc(asp.group(2).strip())}.</strong> Worshipped through its head god (Deities and Kits, Aspects).</p>")
                             kb.add(f"<p><strong>Favoured weapon:</strong> {esc(r[1])}</p><p><strong>Granted power:</strong> {esc(fix(r[2]))}</p>")
-                            kits.append((f"Deity: {r[0]}", kb, [{"name": f"Granted Power ({r[0].split('(')[0].strip()})", "level": 1,
+                            kits.append((f"Deity: {god}", kb, [{"name": f"Granted Power ({god.split('(')[0].strip()})", "level": 1,
                                                                    "description": f"<p>{esc(fix(r[2]))}</p><p><strong>Favoured weapon:</strong> {esc(r[1])}</p>"}]))
                 target = cur_kit[1] if cur_kit else desc
                 target.add(table_html(rows))
@@ -231,29 +235,6 @@ def build(icon_for_class):
                         feats.append(Feature("", cur_level))
                 (cur_kit[1] if cur_kit else desc).li(esc(text), lvl)
                 continue
-            # An Aspect (HB 0.10.182, K446): a lesser god worshipped through its head god, listed under a deity table as
-            # "Sehanine Moonbow (Aspect of Corellon; ...). Tenet: ... Once per day: ...". Its own kit, built from the head
-            # god's row: a Cleric keeps the head's favoured weapon and Advantage line and takes the Aspect's tenet and
-            # daily power; a Paladin keeps the head's weapon and other lines and takes the Aspect's daily power.
-            # An Aspect that names its own weapon (Eilistraee) keeps its own weapon and passive.
-            am = re.match(r"^(.+?) \(Aspect of ([^;)]+)(?:;[^)]*)?\)\.\s*(.+)$", t.strip()) if info["list"] else None
-            if am and am.group(2).strip() in gods:
-                god, head, rest = am.group(1).strip(), am.group(2).strip(), am.group(3).strip()
-                hweapon, hpower = gods[head]
-                own = re.match(r"^Favoured weapon ([^.]+)\.\s*(.*)$", rest)
-                weapon, power = (own.group(1).strip(), own.group(2).strip()) if own else (hweapon, rest)
-                if not own and name == "Paladin":
-                    cut = hpower.find("Once per day")
-                    power = (hpower[:cut].strip() + " " + rest).strip() if cut >= 0 else f"{hpower} {rest}"
-                elif not own:
-                    adv = re.search(r"Advantage on [^.]*\.", hpower)
-                    tm = re.match(r"^(Tenet: [^.]*\.)\s*(.*)$", rest)
-                    power = f"{tm.group(1)} {adv.group(0) + ' ' if adv else ''}{tm.group(2)}" if tm else f"{adv.group(0) + ' ' if adv else ''}{rest}"
-                kb = HtmlBuf()
-                kb.add(f"<p><strong>Aspect of {esc(head)}.</strong> Worshipped through its head god (Deities and Kits, Aspects).</p>"
-                       f"<p><strong>Favoured weapon:</strong> {esc(weapon)}</p><p><strong>Granted power:</strong> {esc(fix(power))}</p>")
-                kits.append((f"Deity: {god} (Aspect of {head})", kb, [{"name": f"Granted Power ({god})", "level": 1,
-                                                                      "description": f"<p>{esc(fix(power))}</p><p><strong>Favoured weapon:</strong> {esc(weapon)}</p>"}]))
             style = info["style"]
             if style.startswith("Heading"):
                 cur_kit = None

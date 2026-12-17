@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Aspect of Corellon.</strong> Worshipped through its head god (Deities and Kits, Aspects).</p><p><strong>Favoured weapon:</strong> Sword, Long</p><p><strong>Granted power:</strong> <strong>Advantage</strong> on saves vs charm and sleep. Once per day, when your Smite hits: you learn its weakest save and any Vulnerability, and the next ally to hit it before your next turn deals +<strong>1d6</strong> damage.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10174536\">Labelas Enoreth</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> recover one lost work of elven hands, or guard one elven land (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Aspect of Corellon.</strong> Worshipped through its head god (Deities and Kits, Aspects).</p><p><strong>Favoured weapon:</strong> Staff</p><p><strong>Granted power:</strong> <strong>Advantage</strong> on saves vs charm and sleep. Once per day, when your Smite hits: you learn its weakest save and any Vulnerability, and the next ally to hit it before your next turn deals +<strong>1d6</strong> damage.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10174536\">Labelas Enoreth</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> recover one lost work of elven hands, or guard one elven land (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,7 +16,7 @@
    {
     "name": "Granted Power (Labelas Enoreth)",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on saves vs charm and sleep. Once per day, when your Smite hits: you learn its weakest save and any Vulnerability, and the next ally to hit it before your next turn deals +<strong>1d6</strong> damage.</p><p><strong>Favoured weapon:</strong> Sword, Long</p>",
+    "description": "<p><strong>Advantage</strong> on saves vs charm and sleep. Once per day, when your Smite hits: you learn its weakest save and any Vulnerability, and the next ally to hit it before your next turn deals +<strong>1d6</strong> damage.</p><p><strong>Favoured weapon:</strong> Staff</p>",
     "uses": {
      "value": 1,
      "max": 1,
@@ -40,7 +40,7 @@
  },
  "effects": [],
  "folder": "mIhASUBfo5Vwdimb",
- "sort": 33,
+ "sort": 24,
  "ownership": {
   "default": 0
  },

@@ -1,6 +1,14 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.208 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.209 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.209
+
+Synced with the Player's Handbook 0.10.183 to 0.10.186:
+- **Method II:** the ability scores window rolls 3d6 six times for Set Alpha and six more for Set Beta; keep one whole set. It replaces Method V's pools. Rules A, B and C, the donated sets and the cap of 18 are unchanged.
+- **No Quick Roll:** the "4d6, drop the lowest" option is gone; Method II is the only roll (or type in a set).
+- **Aspects:** each Aspect now has its own favoured weapon (Staff for Sehanine Moonbow, Rillifane Rallathil and Labelas Enoreth; Hammer, Light for Laduguer; Sword, Short for Yondalla; Sword, Long for Freya; Sword, Broad for Eilistraee). The kits keep their names, so characters who have one carry on; a kit already on a sheet keeps its old weapon line in the description (the rules are unchanged), so delete the kit and drop it on again to see the new one.
+- **Book text:** the deity tables show each Aspect under its head god, "Other Deities" is now "Tarielian Minor Gods", and there's a new Choosing by Theme section.
 
 ## What's new in 0.10.208
 

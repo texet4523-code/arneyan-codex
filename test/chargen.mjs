@@ -1,4 +1,4 @@
-// 0.10.4 Method V and Starting Scores (Player's Handbook pp. 30-31): the pools, Rule C (two scores of 14 or higher),
+// 0.10.4 Method II and Starting Scores (Player's Handbook pp. 30-31): the pools, Rule C (two scores of 14 or higher),
 // and an ancestry bonus that would take a score past 18 at creation moving to another attribute the owner picks.
 // Runs on its own or from test/run.mjs.
 import assert from "node:assert/strict";
@@ -16,8 +16,8 @@ const saved = DialogV2.wait;
 const G = await import("../arneyan/module/chargen.mjs");
 const P = await import("../arneyan/module/progression.mjs");
 
-/* ---------------- 1. Rolling: Pool 1 8d6, Pool 2 5d6, Pool 3 4d6 keep 3; Pools 4-6 3d6 ---------------- */
-assert.deepEqual(G.POOLS, ["8d6kh3", "5d6kh3", "4d6kh3", "3d6", "3d6", "3d6"]);
+/* ---------------- 1. Rolling: Method II, 3d6 six times (HB 0.10.185 replaced Method V's pools) ---------------- */
+assert.deepEqual(G.POOLS, ["3d6", "3d6", "3d6", "3d6", "3d6", "3d6"]);
 
 /* ---------------- 2. Rule C, the Gygaxian Threshold: two scores of 14 or higher ---------------- */
 assert.equal(G.meetsThreshold([17, 15, 14, 12, 11, 9]), true, "Example 1, Alex's Set Alpha clears it");
@@ -33,21 +33,20 @@ assert.equal(G.meetsThreshold([18, 13, 13, 12, 10, 4]), false, "an 18 alone isn'
   DialogV2.wait = async o => { opts = o; return "skip"; };
   await G.abilityScores({ isOwner: true, type: "character", name: "Alex" });
   const text = opts.content;
-  for (const t of ["8d6, 5d6 and 4d6", "14 or higher", "Gygaxian Threshold", "Rule A", "Rule B", "above 18"]) assert.ok(text.includes(t), `window says ${t}`);
-  for (const t of ["6d6", "15 or more", "—", "–"]) assert.ok(!text.includes(t), `window no longer says ${t}`);
+  for (const t of ["Method II", "3d6 six times", "14 or higher", "Gygaxian Threshold", "Rule A", "Rule B", "above 18"]) assert.ok(text.includes(t), `window says ${t}`);
+  for (const t of ["6d6", "8d6", "Method V", "15 or more", "—", "–"]) assert.ok(!text.includes(t), `window no longer says ${t}`);
 }
-// 0.10.42: 4d6 six times, dropping the lowest, as a second way to roll.
-assert.deepEqual(G.FOUR_D6, ["4d6kh3", "4d6kh3", "4d6kh3", "4d6kh3", "4d6kh3", "4d6kh3"]);
+// HB 0.10.186: the Quick Roll (4d6 drop the lowest) is gone; Method II is the only roll.
+assert.equal(G.FOUR_D6, undefined);
 {
   let opts = null;
   DialogV2.wait = async o => { opts = o; return "skip"; };
   await G.abilityScores({ isOwner: true, type: "character", name: "Jack", id: "J4" });
-  for (const t of ['value="four"', "Roll 4d6, drop the lowest", "Roll 4d6 six times", "Rule C still applies"]) assert.ok(opts.content.includes(t), t);
+  for (const t of ['value="four"', "4d6", "Quick Roll"]) assert.ok(!opts.content.includes(t), t);
 }
-// Handbook v0.10.6: Rule C applies to the Quick Roll too.
 {
   const src = fs.readFileSync(new URL("../arneyan/module/chargen.mjs", import.meta.url), "utf8");
-  assert.ok(src.includes("const low = set && !meetsThreshold(set);") && src.includes("!meetsThreshold(four)"));
+  assert.ok(src.includes("const low = set && !meetsThreshold(set);") && !src.includes("FOUR_D6"));
 }
 
 /* ---------------- 4. Starting Scores: the cap and where the excess goes ---------------- */
