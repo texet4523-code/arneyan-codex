@@ -313,6 +313,16 @@ def build():
             res.append(T.text(n, n, cells[1].split(":")[0].strip(), html.escape(cells[1], quote=False)))
         assert len(res) == 12, (what, len(res))
         T.table(f"Unique Item {what}", "1d12", res, f_magic, img_magic, f"<p>Make a Unique quickly: one signature {what.lower()}.</p>", sort=500000 + i * 1000)
+    # M&T 0.10.112 (K453): armour and shields have their own power table (Uniques, a numbered list in M&T's Treasure).
+    blk = md.split("### Armour and Shield Power (d12)", 1)[1].split("###", 1)[0]
+    res = []
+    for m in re.finditer(r"^(\d+)\.\s+\*\*([^:*]+):\*\*\s*(.+)$", blk, re.M):
+        n = int(m.group(1))
+        res.append(T.text(n, n, m.group(2).strip(), html.escape(f"{m.group(2).strip()}: {m.group(3).strip()}", quote=False)))
+    assert len(res) == 12, ("Armour and Shield Power", len(res))
+    T.table("Unique Armour and Shield Power", "1d12", res, f_magic, img_magic,
+            "<p>Make a Unique armour or shield quickly: one signature power. Its quirk comes from Unique Item Quirk, rerolling "
+            "Bloodthirsty, Jealous, Thirsty and Choosy (they only make sense for a weapon).</p>", sort=502000)
 
     # -- Travel: the encounter check, and reaction checks.
     tr = _rules_page(rules, "Travelling Rules")

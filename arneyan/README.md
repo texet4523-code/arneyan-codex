@@ -1,6 +1,12 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.209 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.210 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.210
+
+Synced with Monsters & Treasure 0.10.112:
+- **Unique armour and shields:** a hoard's magic armour or shield is now made as a Unique, never a plain +N, like a magic weapon. Its line on the hoard card says so.
+- **New roll table, Unique Armour and Shield Power (d12):** Warding, Quenching, Lightfoot, Rousing, Silent, Feathered, Deflecting, Nightsight, Steadfast, Mending, Thorned and Tideworn. Its quirk comes from Unique Item Quirk, rerolling Bloodthirsty, Jealous, Thirsty and Choosy.
 
 ## What's new in 0.10.209
 

@@ -1,0 +1,198 @@
+{
+ "_id": "dLPXirRyo45UENoq",
+ "_key": "!tables!dLPXirRyo45UENoq",
+ "name": "Unique Armour and Shield Power",
+ "img": "systems/arneyan/assets/icons/treasure-magic-swirl.svg",
+ "description": "<p>Make a Unique armour or shield quickly: one signature power. Its quirk comes from Unique Item Quirk, rerolling Bloodthirsty, Jealous, Thirsty and Choosy (they only make sense for a weapon).</p>",
+ "results": [
+  {
+   "_id": "UBCZYP4iiQWrpJzZ",
+   "_key": "!tables.results!dLPXirRyo45UENoq.UBCZYP4iiQWrpJzZ",
+   "type": "text",
+   "name": "Warding",
+   "description": "Warding: Resistance 5 to one damage type (chosen when it is made).",
+   "img": "systems/arneyan/assets/icons/treasure-magic-swirl.svg",
+   "weight": 1,
+   "range": [
+    1,
+    1
+   ],
+   "drawn": false,
+   "flags": {}
+  },
+  {
+   "_id": "qk5qsihpUdaaKnCv",
+   "_key": "!tables.results!dLPXirRyo45UENoq.qk5qsihpUdaaKnCv",
+   "type": "text",
+   "name": "Quenching",
+   "description": "Quenching: Resistance 10 to fire.",
+   "img": "systems/arneyan/assets/icons/treasure-magic-swirl.svg",
+   "weight": 1,
+   "range": [
+    2,
+    2
+   ],
+   "drawn": false,
+   "flags": {}
+  },
+  {
+   "_id": "zkai5vhBVtwY8GWf",
+   "_key": "!tables.results!dLPXirRyo45UENoq.zkai5vhBVtwY8GWf",
+   "type": "text",
+   "name": "Lightfoot",
+   "description": "Lightfoot: you ignore difficult terrain and leave no tracks.",
+   "img": "systems/arneyan/assets/icons/treasure-magic-swirl.svg",
+   "weight": 1,
+   "range": [
+    3,
+    3
+   ],
+   "drawn": false,
+   "flags": {}
+  },
+  {
+   "_id": "rjDWivCThdmcmcbB",
+   "_key": "!tables.results!dLPXirRyo45UENoq.rjDWivCThdmcmcbB",
+   "type": "text",
+   "name": "Rousing",
+   "description": "Rousing: you cannot be surprised, and you wake the moment danger approaches.",
+   "img": "systems/arneyan/assets/icons/treasure-magic-swirl.svg",
+   "weight": 1,
+   "range": [
+    4,
+    4
+   ],
+   "drawn": false,
+   "flags": {}
+  },
+  {
+   "_id": "fT2fiMI8GBYLq3ki",
+   "_key": "!tables.results!dLPXirRyo45UENoq.fT2fiMI8GBYLq3ki",
+   "type": "text",
+   "name": "Silent",
+   "description": "Silent: it makes no sound, and it never gives you Disadvantage on Stealth.",
+   "img": "systems/arneyan/assets/icons/treasure-magic-swirl.svg",
+   "weight": 1,
+   "range": [
+    5,
+    5
+   ],
+   "drawn": false,
+   "flags": {}
+  },
+  {
+   "_id": "15WVoGKvvQWKvuFa",
+   "_key": "!tables.results!dLPXirRyo45UENoq.15WVoGKvvQWKvuFa",
+   "type": "text",
+   "name": "Feathered",
+   "description": "Feathered: a fall deals no damage to you.",
+   "img": "systems/arneyan/assets/icons/treasure-magic-swirl.svg",
+   "weight": 1,
+   "range": [
+    6,
+    6
+   ],
+   "drawn": false,
+   "flags": {}
+  },
+  {
+   "_id": "fXcth8zEOC4UILxW",
+   "_key": "!tables.results!dLPXirRyo45UENoq.fXcth8zEOC4UILxW",
+   "type": "text",
+   "name": "Deflecting",
+   "description": "Deflecting: once per round, out of turn, when a ranged attack hits you, reduce its damage by 1d6.",
+   "img": "systems/arneyan/assets/icons/treasure-magic-swirl.svg",
+   "weight": 1,
+   "range": [
+    7,
+    7
+   ],
+   "drawn": false,
+   "flags": {}
+  },
+  {
+   "_id": "LDXj8xlhQp7mLyNe",
+   "_key": "!tables.results!dLPXirRyo45UENoq.LDXj8xlhQp7mLyNe",
+   "type": "text",
+   "name": "Nightsight",
+   "description": "Nightsight: you have darkvision 60ft while you wear it.",
+   "img": "systems/arneyan/assets/icons/treasure-magic-swirl.svg",
+   "weight": 1,
+   "range": [
+    8,
+    8
+   ],
+   "drawn": false,
+   "flags": {}
+  },
+  {
+   "_id": "Z4EjSRjeUTkhOd37",
+   "_key": "!tables.results!dLPXirRyo45UENoq.Z4EjSRjeUTkhOd37",
+   "type": "text",
+   "name": "Steadfast",
+   "description": "Steadfast: you cannot be pushed or knocked Prone against your will.",
+   "img": "systems/arneyan/assets/icons/treasure-magic-swirl.svg",
+   "weight": 1,
+   "range": [
+    9,
+    9
+   ],
+   "drawn": false,
+   "flags": {}
+  },
+  {
+   "_id": "i1hGwhgS0o4I1udm",
+   "_key": "!tables.results!dLPXirRyo45UENoq.i1hGwhgS0o4I1udm",
+   "type": "text",
+   "name": "Mending",
+   "description": "Mending: once per day, when you drop below half your HP, you regain 2d6 HP.",
+   "img": "systems/arneyan/assets/icons/treasure-magic-swirl.svg",
+   "weight": 1,
+   "range": [
+    10,
+    10
+   ],
+   "drawn": false,
+   "flags": {}
+  },
+  {
+   "_id": "3dxOSjswINJhMUVS",
+   "_key": "!tables.results!dLPXirRyo45UENoq.3dxOSjswINJhMUVS",
+   "type": "text",
+   "name": "Thorned",
+   "description": "Thorned: a creature that hits you with a melee attack takes 1d4 piercing damage.",
+   "img": "systems/arneyan/assets/icons/treasure-magic-swirl.svg",
+   "weight": 1,
+   "range": [
+    11,
+    11
+   ],
+   "drawn": false,
+   "flags": {}
+  },
+  {
+   "_id": "BJSyBXuAGC5bXu7y",
+   "_key": "!tables.results!dLPXirRyo45UENoq.BJSyBXuAGC5bXu7y",
+   "type": "text",
+   "name": "Tideworn",
+   "description": "Tideworn: you swim at your full speed, and your armour never drags you under.",
+   "img": "systems/arneyan/assets/icons/treasure-magic-swirl.svg",
+   "weight": 1,
+   "range": [
+    12,
+    12
+   ],
+   "drawn": false,
+   "flags": {}
+  }
+ ],
+ "formula": "1d12",
+ "replacement": true,
+ "displayRoll": true,
+ "folder": "czgc81NnPVhoPFiz",
+ "sort": 502000,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

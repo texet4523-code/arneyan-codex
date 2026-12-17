@@ -234,6 +234,13 @@ const secretItem = () => ({ kind: "magic", name: "A Secret (GM's choice)", qty: 
 const UNIQUE_LEAD = "Roll its power and quirk and give it a name (Uniques, Monsters & Treasure), or use a Named Unique with that bonus: ";
 const uniqueWeapon = plus => ({ ...enchanted("weapon", plus), name: `Weapon +${plus}, made as a Unique`, pick: NAMED_UNIQUES[plus], lead: UNIQUE_LEAD,
   note: `${UNIQUE_LEAD}${NAMED_UNIQUES[plus].join(", ")}.` });
+/**
+ * A hoard's armour or shield +N (M&T 0.10.112, K453): made as a Unique too, never a plain +N. Its power comes from the
+ * Unique Armour and Shield Power table, its quirk from Unique Item Quirk (rerolling the weapon-only ones).
+ */
+export const ARMOUR_UNIQUE_NOTE = "Make it a Unique: roll its power on Unique Armour and Shield Power and its quirk on Unique Item Quirk (reroll Bloodthirsty, Jealous, Thirsty and Choosy), and name it.";
+const uniqueArmour = (what, plus, label) => ({ ...enchanted(what, plus), name: label ?? `${what === "armour" ? "Armour" : "A shield"} +${plus}, made as a Unique`,
+  note: `${label ? "The GM chooses armour or a shield. " : `Choose the ${what}; +${plus} to AC. `}${ARMOUR_UNIQUE_NOTE}` });
 const scroll = level => ({ kind: "magic", name: `Scroll, ${ORD[level]} level`, find: `Scroll, ${ORD[level]} level`, qty: 1, slots: 1, bundle: 5, note: "Choose the spell." });
 const named = (n, note = "") => ({ kind: "magic", name: n, find: n, qty: 1, slots: 1, bundle: 0, ...(note ? { note } : {}) });
 const gmChoice = (label, list) => ({ kind: "magic", name: `${label} (GM's choice)`, qty: 1, slots: 1, bundle: 0, placeholder: true, note: `Choose one: ${list.join(", ")}.` });
@@ -243,8 +250,8 @@ export async function magicItem(rarity, roll) {
   const d = await roll("1d10");
   if (rarity === "uncommon") {
     if (d <= 3) return [uniqueWeapon(1)];
-    if (d === 4) return [enchanted("armour", 1)];
-    if (d === 5) return [enchanted("shield", 1)];
+    if (d === 4) return [uniqueArmour("armour", 1)];
+    if (d === 5) return [uniqueArmour("shield", 1)];
     if (d === 6) return [named("Ring of Protection")];
     if (d === 7) return [named("Wand of Magic Missiles")];
     if (d === 8) return [named("Potion of Superior Healing", "Or swap it for a potion from the Catalogue's Uncommon tier.")];
@@ -258,7 +265,7 @@ export async function magicItem(rarity, roll) {
   }
   if (rarity === "rare") {
     if (d <= 2) return [uniqueWeapon(2)];
-    if (d === 3) return [{ ...enchanted("armour", 2), name: "Armour +2, or a shield +2", note: "The GM chooses: armour +2 or a shield +2." }];
+    if (d === 3) return [uniqueArmour("armour", 2, "Armour +2 or a shield +2, made as a Unique")];
     if (d === 4) {
       const n = await roll("1d2");
       const out = [];
@@ -270,7 +277,7 @@ export async function magicItem(rarity, roll) {
   }
   // Very rare.
   if (d <= 2) return [uniqueWeapon(3)];
-  if (d === 3) return [{ ...enchanted("armour", 3), name: "Armour +3, or a shield +3", note: "The GM chooses: armour +3 or a shield +3." }];
+  if (d === 3) return [uniqueArmour("armour", 3, "Armour +3 or a shield +3, made as a Unique")];
   if (d === 4) return [scroll(4 + await roll("1d2"))];
   const r = await roll("1d12");
   return [r === 12 ? named("Mace of Delving", "Or a Unique the GM makes (Uniques in the Catalogue).") : named(ICONIC_VERY_RARE[r - 1])];
