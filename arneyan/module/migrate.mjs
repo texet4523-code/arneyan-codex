@@ -1073,28 +1073,51 @@ export function oldDeityKits(actor) {
 }
 /** The GM's line for one actor's kit: what went and what came. */
 export function deityLine(actorName, kitName, gone, added) {
-  const god = String(kitName).replace(/^Deity:\s*/i, "").replace(/\s*\((Cleric|Paladin)\)\s*$/i, "");
-  return `${actorName} (${god}): ${gone.length ? `${nameList(gone)} replaced by ` : "now has "}${nameList(added)}`;
+  return `${actorName} (${godName(kitName)}): ${gone.length ? `${nameList(gone)} replaced by ` : "now has "}${nameList(added)}`;
+}
+/** "Deity: Ilmater (The Winter's Solace) (Cleric)" reads "Ilmater"; an Aspect "Sehanine Moonbow". */
+function godName(kitName) {
+  return String(kitName).replace(/^Deity:\s*/i, "").split(" (")[0].trim();
+}
+/** The compendium's features, words and badge for a deity kit, stamped as the compendium's so later updates reach it. */
+function deityKitData(src) {
+  return { "system.features": src.system.features, "system.description": src.system.description,
+    [`flags.${SYS}`]: { ...(src.flags?.[SYS] ?? {}), synced: stampOf("kit", src.system) } };
 }
 
 /**
- * The 0.10.211 step for these actors: each old deity kit takes its compendium entry's features, words and badge (stamped
- * as the compendium's), the items it granted go, and the kit's features are granted again. A line per kit in notes.deities.
+ * The 0.10.211 step (run before the main update pass, so the pass finds these kits already new): each old deity kit on
+ * these actors takes its compendium entry's features, words and badge, the items it granted go (any marked Keep my
+ * edits stay), and the kit's features are granted again. A kit marked Keep my edits, or not linked to the compendium,
+ * is left as it is. Items-directory copies take the kit's new data. A line per kit in notes.deities.
  */
-export async function deityKitUpdate(actors, fetch, syncKitFeatures, notes) {
+export async function deityKitUpdate(actors, fetch, syncKitFeatures, notes, worldItems = []) {
+  const line = t => (notes.deities ??= []).push(t);
   for (const actor of actors ?? []) {
     for (const { kit, granted } of oldDeityKits(actor)) {
+      const who = `${actor.name} (${godName(kit.name)})`;
+      if (kit.flags?.[SYS]?.keepCustom) { line(`${who}: kit marked Keep my edits, left as it was; drop the god's kit from the compendium on again to update it`); continue; }
+      const src = sourceOf(kit) ? (await fetch(sourceOf(kit)))?.toObject?.() : null;
+      if (!src?.system?.features?.length) { line(`${who}: kit not linked to the compendium, left as it was; drop the god's kit from the compendium on again to update it`); continue; }
       try {
-        const src = (await fetch(sourceOf(kit)))?.toObject?.();
-        if (!src?.system?.features?.length) continue;
-        await kit.update({ "system.features": src.system.features, "system.description": src.system.description,
-          [`flags.${SYS}`]: { ...(src.flags?.[SYS] ?? {}), synced: stampOf("kit", src.system) } }, { arneyanMigration: true });
-        const gone = granted.map(i => i.name);
-        if (granted.length) await actor.deleteEmbeddedDocuments("Item", granted.map(i => i.id), { arneyanGrant: true, arneyanMigration: true });
+        await kit.update(deityKitData(src), { arneyanMigration: true });
+        const kept = granted.filter(i => i.flags?.[SYS]?.keepCustom);
+        const drop = granted.filter(i => !i.flags?.[SYS]?.keepCustom);
+        if (drop.length) await actor.deleteEmbeddedDocuments("Item", drop.map(i => i.id), { arneyanGrant: true, arneyanMigration: true });
         const added = await syncKitFeatures(actor, actor.items.get(kit.id) ?? kit, { arneyanGrant: true, arneyanNoChoice: true, arneyanMigration: true });
-        (notes.deities ??= []).push(deityLine(actor.name, kit.name, gone, added ?? []));
-      } catch (err) { console.warn(`Arneyan | ${actor.name}: ${kit.name}`, err); }
+        line(deityLine(actor.name, kit.name, drop.map(i => i.name), added ?? []) + (kept.length ? ` (kept, as marked Keep my edits: ${nameList(kept.map(i => i.name))})` : ""));
+      } catch (err) {
+        console.warn(`Arneyan | ${actor.name}: ${kit.name}`, err);
+        line(`${who}: the update failed partway; delete the kit and drop the god's kit from the compendium on again`);
+      }
     }
+  }
+  for (const kit of worldItems ?? []) {
+    if (kit?.type !== "kit" || !/^Deity:/i.test(String(kit.name ?? "")) || kit.flags?.[SYS]?.keepCustom || !oldDeityKits({ items: [kit] }).length) continue;
+    const src = sourceOf(kit) ? (await fetch(sourceOf(kit)))?.toObject?.() : null;
+    if (!src?.system?.features?.length) continue;
+    try { await kit.update(deityKitData(src), { arneyanMigration: true }); line(`Items directory: ${kit.name} updated`); }
+    catch (err) { console.warn(`Arneyan | Items directory: ${kit.name}`, err); }
   }
 }
 
@@ -1659,6 +1682,15 @@ export async function runMigration({ force = false, legacy = null } = {}) {
   const rework = (due && !newerThan(CLASS_REWORK, version) && newerThan(CLASS_REWORK, from)) || (!due && !!retry?.classes);
   const kitBefore = rework ? kitLevelsOf(only ? game.actors.filter(a => only.actors.has(a.id)) : game.actors) : new Map();
   const kitNamesBefore = rework ? kitNamesOf(only ? game.actors.filter(a => only.actors.has(a.id)) : game.actors) : new Map();
+  // HB 0.10.189: each deity kit takes its Domain's or Holy Order's features; the old Granted Power goes. Before the main
+  // pass, so the pass finds these kits already new (and doesn't rename the old power into the new list first).
+  if (due && newerThan(DEITIES_0211, from) && !newerThan(DEITIES_0211, version)) {
+    try {
+      const P = await import("./progression.mjs");
+      await deityKitUpdate(game.actors.filter(a => a.type === "character" && (!only || only.actors.has(a.id))), fetch, P.syncKitFeatures, notes,
+        only ? [] : (game.items?.contents ?? []));
+    } catch (err) { console.warn("Arneyan | HB 0.10.189 step", err); }
+  }
   // First everything that's safe: unedited items, and older items already the same as the compendium.
   const res = await pass(fetch, { legacy: legacy ?? "skip", notes, actorIds, version, only });
   let legacyDone = 0;
@@ -2012,13 +2044,6 @@ export async function runMigration({ force = false, legacy = null } = {}) {
       console.warn("Arneyan | HB 0.10.182 step", err);
     }
   }
-  // HB 0.10.189: each deity kit takes its Domain's or Holy Order's features; the old Granted Power goes.
-  if (due && newerThan(DEITIES_0211, from) && !newerThan(DEITIES_0211, version)) {
-    try {
-      const P = await import("./progression.mjs");
-      await deityKitUpdate(game.actors.filter(a => a.type === "character" && (!only || only.actors.has(a.id))), fetch, P.syncKitFeatures, notes);
-    } catch (err) { console.warn("Arneyan | HB 0.10.189 step", err); }
-  }
   if (due) await game.settings.set(SYS, "migratedTo", version);
   // Tried again on the next loads, three times in all (then at the next version).
   const tries = due ? 1 : (Number(retry?.tries) || 1) + 1;
@@ -2059,7 +2084,7 @@ export async function runMigration({ force = false, legacy = null } = {}) {
       + (vision.length ? `<p><strong>Vision</strong> (Handbook v0.10.117: Drow, Duergar and Deep Gnomes have Deep darkvision; Bugbears, Half-Orcs, Hobgoblins and Orcs Low-Light Vision; Kobolds Darkvision 60ft; several peoples no special vision; Water Genasi Low-Light Vision; Tieflings see as their family does): ${esc(nameList(vision))}. Their ancestry, and their senses line where it still said the old vision, now match the book. Ancestry traits already on their sheets (the old sunlight lines) keep their old words: apply the ancestry again to refresh them.</p>` : "")
       + (ancestry.length ? `<p><strong>Ancestry traits</strong> (their once-a-day powers now have uses and buttons, with 1 Luck for another use where the book allows; Bite and Horns are weapons on the sheet): ${esc(nameList(ancestry))}. Uses already spent today count as full until the next rest.</p>` : "")
       + (sight.length ? `<p><strong>Low-Light Vision</strong> (Handbook v0.10.95: Aasimar, Automaton, Changeling, Dragonborn, Firbolg, Genasi, Gnome, Goliath, Lizardfolk, Mindryath and Minotaur no longer have darkvision): ${esc(nameList(sight))}. Their ancestry, and their senses line where it still said Darkvision 60ft, now give Low-Light Vision.</p>` : "")
-      + (deities.length ? `<p><strong>Gods' kits</strong> (Handbook v0.10.189: each god now gives its Domain's or Holy Order's power, twice a day from 9th, and standing, with its own perk; the god's own Granted Power is gone). Updated in place, uses full:</p><ul>${deities.slice(0, 40).map(g => `<li>${esc(g)}</li>`).join("")}${deities.length > 40 ? `<li>and ${deities.length - 40} more</li>` : ""}</ul>` : "")
+      + (deities.length ? `<p><strong>Gods' kits</strong> (Handbook v0.10.189: each god now gives its Domain's or Holy Order's power, twice a day from 9th, and standing, with its own perk; the god's own Granted Power is gone). Kits updated in place, new uses full:</p><ul>${deities.slice(0, 40).map(g => `<li>${esc(g)}</li>`).join("")}${deities.length > 40 ? `<li>and ${deities.length - 40} more</li>` : ""}</ul>` : "")
       + (gone.length ? `<p><strong>No longer in the books</strong> (cut, or folded into another, by a Handbook or Monsters &amp; Treasure update). Left where they are: delete them, or keep them as your own rules.</p><ul>${gone.slice(0, 40).map(g => `<li>${esc(g)}</li>`).join("")}${gone.length > 40 ? `<li>and ${gone.length - 40} more</li>` : ""}</ul>` : "")
       + (overCap.length ? `<p><strong>Above 20th level</strong> (the Handbook's cap since v0.10.86): ${esc(nameList(overCap))}. Their sheets are left as they are; level them down to 20th, or keep them as they are.</p>` : "")
       + (classGone.length ? `<p><strong>No longer in the books</strong> (cut, or folded into another feature, by a Handbook change since this world last updated its classes). Delete them, or they count twice:</p><ul>${classGone.slice(0, 40).map(([who, names]) => `<li><strong>${esc(who)}:</strong> ${esc(nameList([...new Set(names)]))}</li>`).join("")}</ul>` : "")

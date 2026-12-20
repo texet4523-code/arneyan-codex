@@ -78,6 +78,15 @@ export function replacedByKit(items) {
   return out;
 }
 
+/** The Change kit list: gods' kits (HB 0.10.189) under their Domain or Holy Order, with the pantheon; others A to Z. */
+function kitOptions(list, esc) {
+  const opt = e => `<option value="${esc(e._id)}">${esc(e.name)}${e.flags?.arneyan?.pantheon ? ` (${esc(e.flags.arneyan.pantheon)})` : ""}</option>`;
+  const groups = new Map();
+  for (const e of list) { const g = e.flags?.arneyan?.group ?? ""; (groups.get(g) ?? groups.set(g, []).get(g)).push(e); }
+  return [...groups.entries()].sort(([a], [b]) => a.localeCompare(b))
+    .map(([g, rows]) => (g ? `<optgroup label="${esc(g)}">${rows.map(opt).join("")}</optgroup>` : rows.map(opt).join(""))).join("");
+}
+
 export class ArneyanTextEditor extends HandlebarsApplicationMixin(ApplicationV2) {
   constructor(document, field, label, options = {}) {
     super({ id: `arneyan-editor-${document.uuid.replace(/\W/g, "-")}-${field.replace(/\W/g, "-")}`, ...options });
@@ -774,7 +783,7 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
     const old = actor.items.get(target.closest("[data-item-id]")?.dataset.itemId);
     if (!old || old.type !== "kit" || !actor.isOwner) return;
     const pack = game.packs.get("arneyan.kits");
-    const idx = pack ? await pack.getIndex({ fields: ["system.className"] }) : [];
+    const idx = pack ? await pack.getIndex({ fields: ["system.className", "flags.arneyan"] }) : [];
     const cls = String(old.system?.className ?? "");
     // A Warlock's Pact and patron are both kits of the class: a Pact changes for a Pact, a patron for a patron.
     const pact = n => /^Pact of the /i.test(String(n ?? ""));
@@ -782,7 +791,7 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
     if (!list.length) return ui.notifications.info(`No other ${cls || "matching"} kits in the Kits compendium.`);
     const esc = x => foundry.utils.escapeHTML(String(x ?? ""));
     const pick = await foundry.applications.api.DialogV2.wait({ window: { title: `${actor.name}: change kit`, icon: "fa-solid fa-shuffle" }, classes: ["arneyan"], position: { width: 420 },
-      content: `<p>Now: <strong>${esc(old.name)}</strong>. Its features go and the new kit's come, as for your level.</p><label class="arn-field">New kit <select name="kit">${list.map(e => `<option value="${esc(e._id)}">${esc(e.name)}</option>`).join("")}</select></label>`,
+      content: `<p>Now: <strong>${esc(old.name)}</strong>. Its features go and the new kit's come, as for your level.</p><label class="arn-field">New kit <select name="kit">${kitOptions(list, esc)}</select></label>`,
       buttons: [{ action: "ok", label: "Change kit", icon: "fa-solid fa-shuffle", default: true, callback: (ev, btn) => btn.form.elements.kit.value }, { action: "cancel", label: "Cancel" }],
       rejectClose: false }).catch(() => null);
     if (!pick || pick === "cancel" || pick === "ok") return;

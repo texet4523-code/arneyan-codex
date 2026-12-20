@@ -14,7 +14,7 @@ Synced with the Player's Handbook 0.10.188 and 0.10.189:
 - **Pantheon badges:** each god has a small badge for its people, shown in the character set-up list, the class's Kits tab and on the sheet. Hover over it for the pantheon's name.
 - **Set-up:** the Cleric's step is now "Domain" and the Paladin's "Holy Order". Gods are listed under theirs.
 - **Out of turn:** the Holy Order of the Shield's power is offered when an ally in your Aura of Courage is hit.
-- The Shopkeeper's Catalogue's armour table rules text is updated.
+- The Catalogue rules journal has the new Unique Armour and Shield Power table (from 0.10.210's roll table) and its reroll note.
 
 ## What's new in 0.10.210
 

@@ -87,6 +87,17 @@ const levelIn = (actor, cls) => Number([...(actor?.items ?? [])].find(i => i.typ
 
 /** The Paladin's aura: 10ft, 30ft from 15th, 50ft from 20th (Auras). */
 export const auraFeet = level => (level >= 20 ? 50 : level >= 15 ? 30 : 10);
+/**
+ * A Paladin's Aura of Courage as it reaches on this character (HB 0.10.189): none before 2nd level (the Auras feature);
+ * Torm's perk gives it from 1st at 30ft, and 20ft further than the table from 15th.
+ * Zindel of Mournas's reaches 10ft further.
+ */
+export function auraReach(actor, level = levelIn(actor, "Paladin")) {
+  const has = n => [...(actor?.items ?? [])].some(i => i?.name === n);
+  if (has("Perk (Torm)")) return level >= 15 ? auraFeet(level) + 20 : 30;
+  // Zindel of Mournas's perk: the aura reaches 10ft further.
+  return level >= 2 ? auraFeet(level) + (has("Perk (Zindel of Mournas)") ? 10 : 0) : 0;
+}
 
 /**
  * The options a creature has for one event. `ev`: { on, self (it's the one hit, hurt or moved past), feet (from it to
@@ -103,7 +114,7 @@ export function optionsFor(actor, ev, tests = {}) {
     if (p.melee && !ev.melee) continue;
     if (p.level && levelIn(actor, p.level[0]) < p.level[1]) continue;
     if (!ev.self && p.range !== undefined) {
-      const range = p.range === "reach" ? reachFeet(actor) : p.range === "aura" ? auraFeet(levelIn(actor, "Paladin")) : p.range;
+      const range = p.range === "reach" ? reachFeet(actor) : p.range === "aura" ? auraReach(actor) : p.range;
       if (!(ev.feet <= range)) continue;
     }
     const names = [p.item].flat();

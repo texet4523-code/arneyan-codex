@@ -3488,10 +3488,6 @@
     "key": "adv.check",
     "value": 1,
     "when": "concealing your true intent"
-   },
-   {
-    "key": "adv.init",
-    "value": 1
    }
   ],
   "summary": "HB 0.10.189 (R-S122): Shune the Vile's perk. Shown as reminders.",
@@ -4972,9 +4968,14 @@
   "name": "Perk (Torm)",
   "from": "Deity: Torm (The Enduring Duty) (Paladin)",
   "container": "passive",
-  "rules": [],
-  "summary": "HB 0.10.189 (R-S122): Torm's perk. Text only.",
-  "manual": "The perk is text only.",
+  "rules": [
+   {
+    "key": "immune",
+    "value": "condition:frightened"
+   }
+  ],
+  "summary": "HB 0.10.189: Torm's perk: Aura of Courage from 1st level (immune to Frightened from 1st).",
+  "manual": "The aura reaches 30ft from 1st level and 20ft further than the table from 15th (the Holy Order of the Shield's prompt and Mercy's Reach use it).",
   "confidence": "high"
  },
  "kits/yt7c9uA4taSn0Y6Z#0": {
@@ -12983,7 +12984,7 @@
   ],
   "rules": [],
   "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
-  "manual": "Range, saves and who it reaches are by the text.",
+  "manual": "Range, saves and who it reaches are by the text. The +1d4 grows by a die at the Cleric's 5th, 11th and 17th level: change the die on the effect to suit.",
   "confidence": "high"
  },
  "kits/7uQ8ltEtVMs0g4Ba#1": {
@@ -13412,7 +13413,7 @@
   ],
   "rules": [],
   "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
-  "manual": "Range, saves and who it reaches are by the text.",
+  "manual": "Range, saves and who it reaches are by the text. The +1d4 grows by a die at the Cleric's 5th, 11th and 17th level: change the die on the effect to suit.",
   "confidence": "high"
  },
  "kits/sZr1O3VfXyYV7UDI#1": {
@@ -13653,7 +13654,7 @@
   ],
   "rules": [],
   "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
-  "manual": "Range, saves and who it reaches are by the text.",
+  "manual": "Range, saves and who it reaches are by the text. The +1d4 grows by a die at the Cleric's 5th, 11th and 17th level: change the die on the effect to suit.",
   "confidence": "high"
  },
  "kits/r1BQaijAu1X5ZUcp#1": {
@@ -13822,7 +13823,7 @@
   ],
   "rules": [],
   "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
-  "manual": "Range, saves and who it reaches are by the text.",
+  "manual": "Range, saves and who it reaches are by the text. The +1d4 grows by a die at the Cleric's 5th, 11th and 17th level: change the die on the effect to suit.",
   "confidence": "high"
  },
  "kits/SIFJT8wqiMDoQv8K#1": {
@@ -14131,7 +14132,7 @@
   ],
   "rules": [],
   "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
-  "manual": "Range, saves and who it reaches are by the text.",
+  "manual": "Range, saves and who it reaches are by the text. The +1d4 grows by a die at the Cleric's 5th, 11th and 17th level: change the die on the effect to suit.",
   "confidence": "high"
  },
  "kits/JKG2nshPWc6ORonE#1": {

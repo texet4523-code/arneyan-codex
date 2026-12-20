@@ -58,7 +58,7 @@ const granted = ilm.system.features.map((f, n) => ({ id: `g${n}`, type: "ability
 assert.equal(M.oldDeityKits({ items: [newKit, ...granted] }).length, 0, "done once");
 assert.equal(M.oldDeityKits({ items: [newKit] }).length, 1, "a new kit whose features never came: granted again");
 assert.equal(M.deityLine("Brother Anselm", oldKit.name, ["Granted Power (Ilmater)"], ["Perk (Ilmater)", "Domain Power (The Dawn)", "Standing (The Dawn)"]),
-  "Brother Anselm (Ilmater (The Winter's Solace)): Granted Power (Ilmater) replaced by Perk (Ilmater), Domain Power (The Dawn) and Standing (The Dawn)");
+  "Brother Anselm (Ilmater): Granted Power (Ilmater) replaced by Perk (Ilmater), Domain Power (The Dawn) and Standing (The Dawn)");
 assert.equal(M.DEITIES_0211, "0.10.211");
 
 // The step itself on a mock character: an old Ilmater kit with its Granted Power becomes the new kit, in place.
@@ -83,11 +83,34 @@ assert.equal(M.DEITIES_0211, "0.10.211");
   assert.deepEqual(items.filter(i => i.flags?.arneyan?.grantedBy === "k1").map(i => i.name), ["Perk (Ilmater)", "Domain Power (The Dawn)", "Standing (The Dawn)"]);
   assert.ok(!items.includes(oldGp));
   assert.deepEqual(items.find(i => i.name === "Domain Power (The Dawn)").system.uses, { value: 1, max: 1, per: "day", formula: "1:1, 9:2" });
-  assert.equal(notes.deities.length, 1); assert.match(notes.deities[0], /^Brother Anselm \(Ilmater \(The Winter's Solace\)\): Granted Power \(Ilmater\) replaced by Perk/);
+  assert.equal(notes.deities.length, 1); assert.match(notes.deities[0], /^Brother Anselm \(Ilmater\): Granted Power \(Ilmater\) replaced by Perk/);
   // Run again: nothing to do.
   await M.deityKitUpdate([actor], async () => ({ toObject: () => JSON.parse(JSON.stringify(ilm)) }), syncKitFeatures, notes);
   assert.equal(notes.deities.length, 1, "once");
+  // A kit marked Keep my edits, or with no compendium link, is left with a line for the GM; an Items-directory copy updates.
+  const kept = { id: "k9", type: "kit", name: head.name, system: head.system, flags: { arneyan: { keepCustom: true } } };
+  const loose = { id: "k8", type: "kit", name: "Deity: Akadi (Cleric)", system: { features: [{ name: "Granted Power (Akadi)" }] }, flags: {} };
+  const n2 = {};
+  await M.deityKitUpdate([{ name: "Kept", items: Object.assign([kept, loose], { get: () => null }) }], async () => null, syncKitFeatures, n2);
+  assert.match(n2.deities[0], /^Kept \(Ilmater\): kit marked Keep my edits, left as it was/);
+  assert.match(n2.deities[1], /^Kept \(Akadi\): kit not linked to the compendium/);
+  const world = { id: "w1", type: "kit", name: head.name, system: head.system, flags: {}, _stats: { compendiumSource: `Compendium.arneyan.kits.Item.${ilm._id}` } };
+  world.update = async u => { for (const [k, v] of Object.entries(u)) foundry.utils.setProperty(world, k, v); };
+  const n3 = {};
+  await M.deityKitUpdate([], async () => ({ toObject: () => JSON.parse(JSON.stringify(ilm)) }), syncKitFeatures, n3, [world]);
+  assert.equal(world.system.features[1].name, "Domain Power (The Dawn)"); assert.deepEqual(n3.deities, [`Items directory: ${head.name} updated`]);
 }
+// The Shield's out-of-turn prompt: no aura before 2nd level, Torm's from 1st at 30ft, Zindel's 10ft further.
+{
+  const O = await import("../arneyan/module/outofturn.mjs");
+  const pal = (lvl, perk) => ({ items: [{ type: "class", name: "Paladin", system: { levels: lvl } }, ...(perk ? [{ name: perk }] : [])] });
+  assert.deepEqual([O.auraReach(pal(1)), O.auraReach(pal(2)), O.auraReach(pal(15)), O.auraReach(pal(20))], [0, 10, 30, 50]);
+  assert.deepEqual([O.auraReach(pal(1, "Perk (Torm)")), O.auraReach(pal(15, "Perk (Torm)")), O.auraReach(pal(20, "Perk (Torm)"))], [30, 50, 70]);
+  assert.deepEqual([O.auraReach(pal(1, "Perk (Zindel of Mournas)")), O.auraReach(pal(2, "Perk (Zindel of Mournas)"))], [0, 20]);
+}
+// Effects fixes from the review: Shune's Cleric perk has no initiative; Torm's Paladin perk is immune to Frightened from 1st.
+assert.ok(!kit("Deity: Shune the Vile (Cleric)").system.features[0].rules.some(r => r.key === "adv.init"));
+assert.ok(kit("Deity: Torm (The Enduring Duty) (Paladin)").system.features[0].rules.some(r => r.key === "immune" && r.value === "condition:frightened"));
 
 // The Holy Order of the Shield's power is offered out of turn when an ally in the aura is hit.
 const O = await import("../arneyan/module/outofturn.mjs");

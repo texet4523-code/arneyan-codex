@@ -23,7 +23,14 @@
      "per": ""
     },
     "save": "",
-    "rules": [],
+    "rules": [
+     {
+      "key": "immune",
+      "value": "condition:frightened",
+      "when": "",
+      "label": ""
+     }
+    ],
     "toggle": false,
     "active": false
    },

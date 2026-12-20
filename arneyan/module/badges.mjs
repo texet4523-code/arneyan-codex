@@ -16,5 +16,6 @@ export function badgeHtml(kit) {
   const b = badgeOf(kit);
   if (!b) return "";
   const t = esc(b.pantheon);
-  return `<span class="arn-badge" style="--arn-badge:url('systems/arneyan/assets/badges/${b.badge}.svg')" data-tooltip="${t}" title="${t}" role="img" aria-label="${t}"></span>`;
+  const route = globalThis.foundry?.utils?.getRoute?.(`systems/arneyan/assets/badges/${b.badge}.svg`) ?? `/systems/arneyan/assets/badges/${b.badge}.svg`;
+  return `<span class="arn-badge" style="--arn-badge:url('${route}')" data-tooltip="${t}" title="${t}" role="img" aria-label="${t}"></span>`;
 }
