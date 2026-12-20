@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Hammer, War</p><p><strong>Granted power:</strong> Tenet: Craft to last, and never cut corners. <strong>Advantage</strong> on Perception underground. Once per day: shape stone within <strong>10ft</strong> into any simple form. While you stand on natural stone or earth, you can't be pushed or knocked <strong>Prone</strong> against your will.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/6335362\">Moradin</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Domain:</strong> The Sword</p><p><strong>Favoured weapon:</strong> Hammer, War</p><p><strong>Tenet:</strong> Craft to last, and never cut corners.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Perception underground.</p><p><strong>Domain Power (once per day):</strong> For <strong>1 minute</strong>, you and allies within <strong>30ft</strong> deal +<strong>1d4</strong> damage with melee weapons and have <strong>Advantage</strong> on Strength checks.</p><p><strong>Standing:</strong> Hirelings and men-at-arms who heard your rite that morning don't flee while you stand.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/6335362\">Moradin</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,14 +14,13 @@
   "className": "Cleric",
   "features": [
    {
-    "name": "Granted Power (Moradin)",
+    "name": "Perk (Moradin)",
     "level": 1,
-    "description": "<p>Tenet: Craft to last, and never cut corners. <strong>Advantage</strong> on Perception underground. Once per day: shape stone within <strong>10ft</strong> into any simple form. While you stand on natural stone or earth, you can't be pushed or knocked <strong>Prone</strong> against your will.</p><p><strong>Favoured weapon:</strong> Hammer, War</p>",
+    "description": "<p><strong>Tenet:</strong> Craft to last, and never cut corners.</p><p><strong>Advantage</strong> on Perception underground.</p><p><strong>Favoured weapon:</strong> Hammer, War</p>",
     "uses": {
-     "value": 1,
-     "max": 1,
-     "per": "day",
-     "formula": "1:1, 9:2"
+     "value": 0,
+     "max": 0,
+     "per": ""
     },
     "save": "",
     "rules": [
@@ -30,28 +29,72 @@
       "value": "1",
       "when": "Perception underground",
       "label": ""
-     },
-     {
-      "key": "note.save",
-      "value": "Moradin: while you stand on natural stone or earth, you can't be pushed or knocked Prone against your will.",
-      "when": "",
-      "label": ""
      }
     ],
     "toggle": false,
     "active": false
+   },
+   {
+    "name": "Domain Power (The Sword)",
+    "level": 1,
+    "description": "<p>For <strong>1 minute</strong>, you and allies within <strong>30ft</strong> deal +<strong>1d4</strong> damage with melee weapons and have <strong>Advantage</strong> on Strength checks.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p><p>Its dice gain one more die at 5th, 11th and 17th level, as a cantrip's.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": "",
+    "applies": [
+     {
+      "name": "The Sword",
+      "target": "target",
+      "rounds": "10",
+      "statuses": [],
+      "rules": [
+       {
+        "key": "damage",
+        "value": "+1d4",
+        "when": "melee weapons (one more die at the Cleric's 5th, 11th and 17th level)",
+        "label": ""
+       },
+       {
+        "key": "adv.check",
+        "value": "1",
+        "when": "Strength",
+        "label": ""
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Standing (The Sword)",
+    "level": 1,
+    "description": "<p>Hirelings and men-at-arms who heard your rite that morning don't flee while you stand.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
    }
   ],
   "alignment": "Lawful Good"
  },
  "effects": [],
  "folder": "BvV6hkqX5gKg1kym",
- "sort": 27,
+ "sort": 14,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "anvil",
+   "pantheon": "Dwarven",
+   "group": "The Sword",
+   "groupKind": "Domain",
+   "god": "Moradin",
    "wiki": "https://app.kanka.io/w/198952/entities/6335362"
   }
  }

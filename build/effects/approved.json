@@ -3007,7 +3007,7 @@
   "confidence": "high"
  },
  "kits/5x3tWsbSELfsrgiq#0": {
-  "name": "Granted Power (Abadar)",
+  "name": "Perk (Abadar)",
   "from": "Deity: Abadar (Cleric)",
   "container": "passive",
   "rules": [
@@ -3017,26 +3017,27 @@
     "when": "to appraise, bargain or spot a forgery"
    }
   ],
-  "summary": "Advantage on checks (to appraise, bargain or spot a forgery). Shown as reminders.",
-  "manual": "Once/day contract compulsion.",
+  "summary": "HB 0.10.189 (R-S122): Abadar's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/93m4n8il677Nd6kq#0": {
-  "name": "Granted Power (Akadi)",
+  "name": "Perk (Akadi)",
   "from": "Deity: Akadi (Cleric)",
   "container": "passive",
   "rules": [
    {
-    "key": "note.attack",
-    "value": "Akadi: during a storm or rain, the first creature you hit each round (weapon or spell) is pushed 10ft and makes a Reflex save against your Class Save DC or falls Prone."
+    "key": "adv.save",
+    "value": 1,
+    "when": "vs weather and elemental effects"
    }
   ],
-  "summary": "Storm reminder on your attack cards (push 10ft, Reflex save or Prone).",
-  "manual": "Once/day lightning strike.",
+  "summary": "HB 0.10.189 (R-S122): Akadi's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/pucZIVm5uAVw5XpC#0": {
-  "name": "Granted Power (Annam)",
+  "name": "Perk (Annam)",
   "from": "Deity: Annam (Cleric)",
   "container": "passive",
   "rules": [
@@ -3044,18 +3045,14 @@
     "key": "adv.check",
     "value": 1,
     "when": "to recall or find historical information"
-   },
-   {
-    "key": "note.spell",
-    "value": "Annam: against a creature you fought in an earlier encounter, one spell of yours each round ignores its resistances."
    }
   ],
-  "summary": "Advantage on checks to recall or find historical information; a reminder that one spell each round ignores the resistances of a creature you fought before. Shown as reminders. Updated for books v0.10.58.",
-  "manual": "Perfect recall.",
+  "summary": "HB 0.10.189 (R-S122): Annam's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/TAikmbXVw83skTzs#0": {
-  "name": "Granted Power (Asmodeus)",
+  "name": "Perk (Asmodeus)",
   "from": "Deity: Asmodeus (Cleric)",
   "container": "passive",
   "rules": [
@@ -3065,12 +3062,12 @@
     "when": "Deception"
    }
   ],
-  "summary": "Advantage on skill checks (Deception). Shown as reminders.",
-  "manual": "Bargain compulsion (once a day, Will save negates); once per round, a creature that fails a save against your spell cannot attack you until your next turn.",
+  "summary": "HB 0.10.189 (R-S122): Asmodeus's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/QsmJDYZSuAF7dLWR#0": {
-  "name": "Granted Power (Auril)",
+  "name": "Perk (Auril)",
   "from": "Deity: Auril (Cleric)",
   "container": "passive",
   "rules": [
@@ -3079,27 +3076,21 @@
     "value": "cold 5"
    }
   ],
-  "summary": "Resistance 5 to cold.",
-  "manual": "Once/day +1d6 cold and speed halving.",
+  "summary": "HB 0.10.189 (R-S122): Auril's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/PuhAdmq1tOhcChGY#0": {
-  "name": "Granted Power (Bahamut)",
+  "name": "Perk (Bahamut)",
   "from": "Deity: Bahamut (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.save",
-    "value": 1,
-    "when": "vs fear"
-   }
-  ],
-  "summary": "Advantage on saves (vs fear). Shown as reminders.",
-  "manual": "Resistance 5 to the chosen type: add a resist rule in the \"fire 5\" form once chosen; breath weapon.",
-  "confidence": "medium"
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): Bahamut's perk. Text only.",
+  "manual": "The perk is text only.",
+  "confidence": "high"
  },
  "kits/Zn3JMbsGjeyTzWV8#0": {
-  "name": "Granted Power (Bane)",
+  "name": "Perk (Bane)",
   "from": "Deity: Bane (Cleric)",
   "container": "passive",
   "rules": [
@@ -3109,12 +3100,12 @@
     "when": "Intimidation"
    }
   ],
-  "summary": "Advantage on skill checks (Intimidation). Shown as reminders.",
-  "manual": "Once/day frighten.",
+  "summary": "HB 0.10.189 (R-S122): Bane's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/8SAt6NCDwpJxVi7O#0": {
-  "name": "Granted Power (Bhaal)",
+  "name": "Perk (Bhaal)",
   "from": "Deity: Bhaal (Cleric)",
   "container": "passive",
   "rules": [
@@ -3124,12 +3115,12 @@
     "when": "Perception vs wounded or fleeing creatures"
    }
   ],
-  "summary": "Advantage on skill checks (Perception vs wounded or fleeing creatures). Shown as reminders.",
-  "manual": "Once/day max damage.",
+  "summary": "HB 0.10.189 (R-S122): Bhaal's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/Nex4UELjP2glRKa4#0": {
-  "name": "Granted Power (Brigh)",
+  "name": "Perk (Brigh)",
   "from": "Deity: Brigh (Cleric)",
   "container": "passive",
   "rules": [
@@ -3139,40 +3130,12 @@
     "when": "Craft and Smith"
    }
   ],
-  "summary": "Advantage on Craft and Smith checks, as a reminder. Once per round, when you cast a spell, tempering puts Tempered Weapon (its next hit before your next turn deals +1d6 fire) or Tempered Armour (the next attack against it has Disadvantage) on an ally you touch. Updated for books v0.10.58.",
-  "manual": "Remove Tempered Weapon after the ally's next hit; the daily repair.",
-  "confidence": "medium",
-  "applies": [
-   {
-    "name": "Tempered Weapon",
-    "target": "target",
-    "rounds": 1,
-    "statuses": [],
-    "rules": [
-     {
-      "key": "damage",
-      "value": "+1d6",
-      "when": "next hit before the tempering priest's next turn (fire)"
-     }
-    ]
-   },
-   {
-    "name": "Tempered Armour",
-    "target": "target",
-    "rounds": 1,
-    "statuses": [],
-    "rules": [
-     {
-      "key": "adv.against.first",
-      "value": -1
-     }
-    ]
-   }
-  ],
-  "approved": "Books v0.10.38 (B-F25)"
+  "summary": "HB 0.10.189 (R-S122): Brigh's perk. Shown as reminders.",
+  "manual": "",
+  "confidence": "high"
  },
  "kits/thU8s3OOLqLzyreE#0": {
-  "name": "Granted Power (Chauntea)",
+  "name": "Perk (Chauntea)",
   "from": "Deity: Chauntea (The Earth's Bloom) (Cleric)",
   "container": "passive",
   "rules": [
@@ -3182,12 +3145,12 @@
     "when": "Nature"
    }
   ],
-  "summary": "Advantage on skill checks (Nature). Shown as reminders.",
-  "manual": "Once/day entangle (Restrained).",
+  "summary": "HB 0.10.189 (R-S122): Chauntea's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/ZV8gca3qW53LZpWa#0": {
-  "name": "Granted Power (Corellon)",
+  "name": "Perk (Corellon)",
   "from": "Deity: Corellon (Cleric)",
   "container": "passive",
   "rules": [
@@ -3197,12 +3160,12 @@
     "when": "vs charm and sleep"
    }
   ],
-  "summary": "Advantage on saves (vs charm and sleep). Shown as reminders.",
-  "manual": "Teleport.",
+  "summary": "HB 0.10.189 (R-S122): Corellon's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/DuKSlAfl28Q9JeCZ#0": {
-  "name": "Granted Power (Daeric Khyrmin)",
+  "name": "Perk (Daeric Khyrmin)",
   "from": "Deity: Daeric Khyrmin (The Phoenix Prince) (Cleric)",
   "container": "passive",
   "rules": [
@@ -3212,12 +3175,12 @@
     "when": "vs charm"
    }
   ],
-  "summary": "Advantage on saves (vs charm). Shown as reminders.",
-  "manual": "Once/day Wisdom-to-AC buff for the encounter.",
+  "summary": "HB 0.10.189 (R-S122): Daeric Khyrmin's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/gVctLUciS9lfb2E4#0": {
-  "name": "Granted Power (Drake)",
+  "name": "Perk (Drake)",
   "from": "Deity: Drake (Drakaenar) (Cleric)",
   "container": "passive",
   "rules": [
@@ -3227,12 +3190,12 @@
     "when": "vs instant-death effects"
    }
   ],
-  "summary": "Advantage on saves (vs death effects). Shown as reminders.",
-  "manual": "Once/day stay at 1 HP.",
+  "summary": "HB 0.10.189 (R-S122): Drake's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/xfKMGfy3vnGPSI8R#0": {
-  "name": "Granted Power (Eilistraee)",
+  "name": "Perk (Eilistraee)",
   "from": "Deity: Eilistraee (Aspect of Corellon) (Cleric)",
   "container": "passive",
   "rules": [
@@ -3242,12 +3205,12 @@
     "when": "Perception"
    }
   ],
-  "summary": "HB 0.10.182: Advantage on Perception (an Aspect of Corellon who keeps her own passive). Shown as reminders.",
-  "manual": "Once/day end Blinded or magical darkness in a 30ft radius.",
+  "summary": "HB 0.10.189 (R-S122): Eilistraee's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/WoO0lsOv9FGiDwm1#0": {
-  "name": "Granted Power (Eldath)",
+  "name": "Perk (Eldath)",
   "from": "Deity: Eldath (The Verdant Peace) (Cleric)",
   "container": "passive",
   "rules": [
@@ -3257,27 +3220,27 @@
     "when": "vs charm and enchantment"
    }
   ],
-  "summary": "Advantage on saves (vs charm and enchantment). Shown as reminders.",
-  "manual": "Once/day calm.",
+  "summary": "HB 0.10.189 (R-S122): Eldath's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/sZr1O3VfXyYV7UDI#0": {
-  "name": "Granted Power (Grumbar)",
+  "name": "Perk (Grumbar)",
   "from": "Deity: Grumbar (Cleric)",
   "container": "passive",
   "rules": [
    {
-    "key": "ac",
-    "value": 1,
-    "when": "while standing on natural stone or earth"
+    "key": "note.save",
+    "value": "Grumbar: while you stand on natural stone or earth, you can't be pushed or knocked Prone against your will.",
+    "when": ""
    }
   ],
-  "summary": "+1 AC (while standing on natural stone or earth). Shown as reminders.",
-  "manual": "When you cast a spell of 1st level or higher, the ground within 20ft of you becomes difficult terrain for your enemies until your next turn.",
+  "summary": "HB 0.10.189 (R-S122): Grumbar's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/uYb9pzVrQ2X1wJQs#0": {
-  "name": "Granted Power (Gruumsh)",
+  "name": "Perk (Gruumsh)",
   "from": "Deity: Gruumsh (Cleric)",
   "container": "passive",
   "rules": [
@@ -3287,12 +3250,12 @@
     "when": "Intimidation"
    }
   ],
-  "summary": "Advantage on skill checks (Intimidation). Shown as reminders.",
-  "manual": "Once/day +1d8 and Frightened.",
+  "summary": "HB 0.10.189 (R-S122): Gruumsh's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/mNoEXxIRTePrBDir#0": {
-  "name": "Granted Power (Helm)",
+  "name": "Perk (Helm)",
   "from": "Deity: Helm (The Vigilant End) (Cleric)",
   "container": "passive",
   "rules": [
@@ -3302,26 +3265,12 @@
     "when": "while using a shield"
    }
   ],
-  "summary": "+1 AC (while using a shield). Shown as reminders. Once a day, Helm's Guard on a touched creature: attacks against it have Disadvantage for the encounter.",
+  "summary": "HB 0.10.189 (R-S122): Helm's perk. Shown as reminders.",
   "manual": "",
-  "confidence": "high",
-  "applies": [
-   {
-    "name": "Helm's Guard",
-    "target": "target",
-    "rounds": "encounter",
-    "statuses": [],
-    "rules": [
-     {
-      "key": "adv.against",
-      "value": -1
-     }
-    ]
-   }
-  ]
+  "confidence": "high"
  },
  "kits/pxBMLAoiGMfgxUMg#0": {
-  "name": "Granted Power (Ilmater)",
+  "name": "Perk (Ilmater)",
   "from": "Deity: Ilmater (The Winter's Solace) (Cleric)",
   "container": "passive",
   "rules": [
@@ -3331,12 +3280,12 @@
     "when": "First Aid/Healing"
    }
   ],
-  "summary": "Advantage on skill checks (First Aid/Healing). Shown as reminders.",
-  "manual": "Once/day heal.",
+  "summary": "HB 0.10.189 (R-S122): Ilmater's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/rEJiKxPq4ux8NNQh#0": {
-  "name": "Granted Power (Istishia)",
+  "name": "Perk (Istishia)",
   "from": "Deity: Istishia (Cleric)",
   "container": "passive",
   "rules": [
@@ -3346,12 +3295,12 @@
     "when": "Swim"
    }
   ],
-  "summary": "Advantage on skill checks (Swim). Shown as reminders.",
-  "manual": "Breath holding; water surge.",
+  "summary": "HB 0.10.189 (R-S122): Istishia's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/rgQkLLOMz1dNbNl0#0": {
-  "name": "Granted Power (Kossuth)",
+  "name": "Perk (Kossuth)",
   "from": "Deity: Kossuth (Cleric)",
   "container": "passive",
   "rules": [
@@ -3361,26 +3310,27 @@
     "when": "vs cold"
    }
   ],
-  "summary": "Advantage on saves (vs cold). Shown as reminders.",
-  "manual": "Fire cone.",
+  "summary": "HB 0.10.189 (R-S122): Kossuth's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/cXzbNX5FUEEGT8W7#0": {
-  "name": "Granted Power (Lathander)",
+  "name": "Perk (Lathander)",
   "from": "Deity: Lathander (The Dawning Light) (Cleric)",
   "container": "passive",
   "rules": [
    {
-    "key": "note.damage",
-    "value": "Lathander: one hit of your choice each round on undead deals +1d6 radiant damage, and it can't regain HP until the end of its next turn."
+    "key": "adv.save",
+    "value": 1,
+    "when": "vs necromantic effects"
    }
   ],
-  "summary": "Lathander's reminder on your damage cards. Updated for books v0.10.58.",
-  "manual": "Dawn burst.",
+  "summary": "HB 0.10.189 (R-S122): Lathander's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/LWjcumm4xco272my#0": {
-  "name": "Granted Power (Lliira)",
+  "name": "Perk (Lliira)",
   "from": "Deity: Lliira (The Heart of Joy) (Cleric)",
   "container": "passive",
   "rules": [
@@ -3390,12 +3340,12 @@
     "when": "Performance"
    }
   ],
-  "summary": "Advantage on skill checks (Performance). Shown as reminders.",
-  "manual": "Once/day end Frightened and grant Advantage vs fear and charm.",
+  "summary": "HB 0.10.189 (R-S122): Lliira's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/LZe32GWDTz2YJcy5#0": {
-  "name": "Granted Power (Lolth)",
+  "name": "Perk (Lolth)",
   "from": "Deity: Lolth (Cleric)",
   "container": "passive",
   "rules": [
@@ -3405,12 +3355,12 @@
     "when": "Stealth underground"
    }
   ],
-  "summary": "Advantage on skill checks (Stealth underground). Shown as reminders.",
-  "manual": "Once/day webs (Restrained).",
+  "summary": "HB 0.10.189 (R-S122): Lolth's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/SIFJT8wqiMDoQv8K#0": {
-  "name": "Granted Power (Maglubiyet)",
+  "name": "Perk (Maglubiyet)",
   "from": "Deity: Maglubiyet (Cleric)",
   "container": "passive",
   "rules": [
@@ -3420,12 +3370,12 @@
     "when": "navigation and survival outdoors"
    }
   ],
-  "summary": "Advantage on checks (navigation and survival outdoors). Shown as reminders.",
-  "manual": "Free move for a creature.",
+  "summary": "HB 0.10.189 (R-S122): Maglubiyet's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/HWdfJ8UCcy4GVTnD#0": {
-  "name": "Granted Power (Mask)",
+  "name": "Perk (Mask)",
   "from": "Deity: Mask (Cleric)",
   "container": "passive",
   "rules": [
@@ -3435,12 +3385,12 @@
     "when": "Stealth and Sleight of Hand"
    }
   ],
-  "summary": "Advantage on skill checks (Stealth and Sleight of Hand). Shown as reminders.",
-  "manual": "Once/day invisibility in shadow.",
+  "summary": "HB 0.10.189 (R-S122): Mask's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/az88qYhw1BKtYvKG#0": {
-  "name": "Granted Power (Moradin)",
+  "name": "Perk (Moradin)",
   "from": "Deity: Moradin (Cleric)",
   "container": "passive",
   "rules": [
@@ -3448,18 +3398,14 @@
     "key": "adv.skill",
     "value": 1,
     "when": "Perception underground"
-   },
-   {
-    "key": "note.save",
-    "value": "Moradin: while you stand on natural stone or earth, you can't be pushed or knocked Prone against your will."
    }
   ],
-  "summary": "Advantage on skill checks (Perception underground); can't be pushed or knocked Prone on natural stone or earth (a reminder; HB 0.10.182 review: no +1 AC in the book). Shown as reminders.",
-  "manual": "Stone shaping.",
+  "summary": "HB 0.10.189 (R-S122): Moradin's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/NbV7xjt00OHbk2wn#0": {
-  "name": "Granted Power (Myrkul)",
+  "name": "Perk (Myrkul)",
   "from": "Deity: Myrkul (Cleric)",
   "container": "passive",
   "rules": [
@@ -3469,12 +3415,12 @@
     "when": "Intimidation using death threats"
    }
   ],
-  "summary": "Advantage on skill checks (Intimidation using death threats). Shown as reminders.",
-  "manual": "Speak with corpse; temp HP when creatures die nearby.",
+  "summary": "HB 0.10.189 (R-S122): Myrkul's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/eXnwrkDsTYNjO6WQ#0": {
-  "name": "Granted Power (Mystra)",
+  "name": "Perk (Mystra)",
   "from": "Deity: Mystra (The Woven Turn) (Cleric)",
   "container": "passive",
   "rules": [
@@ -3484,12 +3430,12 @@
     "when": "Knowledge and Lore checks"
    }
   ],
-  "summary": "Advantage on checks (Knowledge and Lore checks). Shown as reminders.",
-  "manual": "Yes/no question (once a day); on one hit of your choice each round against a creature, you learn one of its resistances, vulnerabilities or immunities.",
+  "summary": "HB 0.10.189 (R-S122): Mystra's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/d6AxCNxdHA37h0q2#0": {
-  "name": "Granted Power (Nocticula)",
+  "name": "Perk (Nocticula)",
   "from": "Deity: Nocticula (Cleric)",
   "container": "passive",
   "rules": [
@@ -3499,12 +3445,12 @@
     "when": "vs charm and fear"
    }
   ],
-  "summary": "Advantage on saves (vs charm and fear). Shown as reminders.",
-  "manual": "Damage-to-healing.",
+  "summary": "HB 0.10.189 (R-S122): Nocticula's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/kjEvwimGckgG8Ltx#0": {
-  "name": "Granted Power (Selûne)",
+  "name": "Perk (Selûne)",
   "from": "Deity: Selûne (The Moonlit Veils) (Cleric)",
   "container": "passive",
   "rules": [
@@ -3514,26 +3460,12 @@
     "when": "Insight"
    }
   ],
-  "summary": "Advantage on Insight checks, as a reminder. Moonlit Veil marks a creature that fails a save against your spell (once per round): it cannot act out of turn until the end of its next turn. Updated for books v0.10.58.",
-  "manual": "Dream walking (once a day); the engine does not stop the creature acting out of turn, the mark is a reminder.",
-  "confidence": "medium",
-  "applies": [
-   {
-    "name": "Moonlit Veil",
-    "target": "target",
-    "rounds": 1,
-    "statuses": [],
-    "rules": [
-     {
-      "key": "no.reactions",
-      "value": 1
-     }
-    ]
-   }
-  ]
+  "summary": "HB 0.10.189 (R-S122): Selûne's perk. Shown as reminders.",
+  "manual": "",
+  "confidence": "high"
  },
  "kits/Zi5kBGoBwuDPRGWq#0": {
-  "name": "Granted Power (Shar)",
+  "name": "Perk (Shar)",
   "from": "Deity: Shar (Cleric)",
   "container": "passive",
   "rules": [
@@ -3543,12 +3475,12 @@
     "when": "Stealth in darkness"
    }
   ],
-  "summary": "Advantage on skill checks (Stealth in darkness). Shown as reminders.",
-  "manual": "Snuff light.",
+  "summary": "HB 0.10.189 (R-S122): Shar's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/hsCXSaF0zswRaEBL#0": {
-  "name": "Granted Power (Shune the Vile)",
+  "name": "Perk (Shune the Vile)",
   "from": "Deity: Shune the Vile (Cleric)",
   "container": "passive",
   "rules": [
@@ -3562,12 +3494,12 @@
     "value": 1
    }
   ],
-  "summary": "Advantage on checks (concealing your true intent); Advantage on Initiative.",
-  "manual": "False memory.",
+  "summary": "HB 0.10.189 (R-S122): Shune the Vile's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/7uQ8ltEtVMs0g4Ba#0": {
-  "name": "Granted Power (Silvanus)",
+  "name": "Perk (Silvanus)",
   "from": "Deity: Silvanus (Cleric)",
   "container": "passive",
   "rules": [
@@ -3577,26 +3509,12 @@
     "when": "Tracking"
    }
   ],
-  "summary": "Advantage on Tracking checks, as a reminder. Slowed halves the speed of a creature that fails a save against your spell (once per round), until its next turn. Updated for books v0.10.58.",
-  "manual": "Speak with plants and animals (once a day).",
-  "confidence": "medium",
-  "applies": [
-   {
-    "name": "Silvanus: Slowed",
-    "target": "target",
-    "rounds": 1,
-    "statuses": [],
-    "rules": [
-     {
-      "key": "speed.mult",
-      "value": 0.5
-     }
-    ]
-   }
-  ]
+  "summary": "HB 0.10.189 (R-S122): Silvanus's perk. Shown as reminders.",
+  "manual": "",
+  "confidence": "high"
  },
  "kits/OJBrlsNlHVA2CrMl#0": {
-  "name": "Granted Power (Sune)",
+  "name": "Perk (Sune)",
   "from": "Deity: Sune (The Full Bloom) (Cleric)",
   "container": "passive",
   "rules": [
@@ -3606,12 +3524,12 @@
     "when": "Persuasion and Performance"
    }
   ],
-  "summary": "Advantage on skill checks (Persuasion and Performance). Shown as reminders.",
-  "manual": "Once/day Charm.",
+  "summary": "HB 0.10.189 (R-S122): Sune's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/JaksV12FoxGLfh2j#0": {
-  "name": "Granted Power (Tharizdun)",
+  "name": "Perk (Tharizdun)",
   "from": "Deity: Tharizdun (The Chained God) (Cleric)",
   "container": "passive",
   "rules": [
@@ -3621,12 +3539,12 @@
     "when": "Intimidation through an unsettling presence"
    }
   ],
-  "summary": "Advantage on skill checks (Intimidation through an unsettling presence). Shown as reminders.",
-  "manual": "Once/day stun.",
+  "summary": "HB 0.10.189 (R-S122): Tharizdun's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/SQZnMRbvTwl7X29m#0": {
-  "name": "Granted Power (The Raven Queen)",
+  "name": "Perk (The Raven Queen)",
   "from": "Deity: The Raven Queen (Cleric)",
   "container": "passive",
   "rules": [
@@ -3636,27 +3554,21 @@
     "when": "vs instant-death effects"
    }
   ],
-  "summary": "Advantage on saves (vs death). Shown as reminders.",
-  "manual": "Suspended animation; no bleeding for allies.",
+  "summary": "HB 0.10.189 (R-S122): The Raven Queen's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/XWcKND1aDxzVRH67#0": {
-  "name": "Granted Power (Tiamat)",
+  "name": "Perk (Tiamat)",
   "from": "Deity: Tiamat (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Intimidation"
-   }
-  ],
-  "summary": "Advantage on skill checks (Intimidation). Shown as reminders.",
-  "manual": "Resistance 5 to the chosen type: add a resist rule in the \"fire 5\" form once chosen; breath weapon.",
-  "confidence": "medium"
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): Tiamat's perk. Text only.",
+  "manual": "The perk is text only.",
+  "confidence": "high"
  },
  "kits/rEvQ0gjWuGoA1Wa8#0": {
-  "name": "Granted Power (Torm)",
+  "name": "Perk (Torm)",
   "from": "Deity: Torm (The Enduring Duty) (Cleric)",
   "container": "passive",
   "rules": [
@@ -3666,12 +3578,12 @@
     "when": "vs fear"
    }
   ],
-  "summary": "Advantage on saves (vs fear). Shown as reminders.",
-  "manual": "Once/day: all allies within 30ft can't be Frightened for the encounter and regain HP equal to your Wisdom modifier.",
+  "summary": "HB 0.10.189 (R-S122): Torm's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/ww473RWPcUdEG6ky#0": {
-  "name": "Granted Power (Tymora)",
+  "name": "Perk (Tymora)",
   "from": "Deity: Tymora (The Fortunate Harvest) (Cleric)",
   "container": "passive",
   "rules": [
@@ -3681,12 +3593,12 @@
     "when": "games of chance"
    }
   ],
-  "summary": "Advantage on checks (games of chance). Shown as reminders.",
-  "manual": "Reroll.",
+  "summary": "HB 0.10.189 (R-S122): Tymora's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/6B8L4DRLUlOOImkV#0": {
-  "name": "Granted Power (Tyr)",
+  "name": "Perk (Tyr)",
   "from": "Deity: Tyr (The Winter's Justice) (Cleric)",
   "container": "passive",
   "rules": [
@@ -3696,12 +3608,12 @@
     "when": "Persuasion when enforcing a contract or vow"
    }
   ],
-  "summary": "Advantage on skill checks (Persuasion when enforcing a contract or vow). Shown as reminders.",
-  "manual": "Oath compulsion; duel binding (target Disadvantage vs others).",
+  "summary": "HB 0.10.189 (R-S122): Tyr's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/33qryFoDY3USdiiY#0": {
-  "name": "Granted Power (Umberlee)",
+  "name": "Perk (Umberlee)",
   "from": "Deity: Umberlee (Cleric)",
   "container": "passive",
   "rules": [
@@ -3711,12 +3623,12 @@
     "when": "Swim and water-based checks"
    }
   ],
-  "summary": "Advantage on skill checks (Swim and water-based checks). Shown as reminders.",
-  "manual": "Wave.",
+  "summary": "HB 0.10.189 (R-S122): Umberlee's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/HwCyJrrbMRhMyWQL#0": {
-  "name": "Granted Power (Zindel of Mournas)",
+  "name": "Perk (Zindel of Mournas)",
   "from": "Deity: Zindel of Mournas (Son of the Watcher) (Cleric)",
   "container": "passive",
   "rules": [
@@ -3726,8 +3638,8 @@
     "when": "vs fear"
    }
   ],
-  "summary": "Advantage on saves (vs fear). Shown as reminders.",
-  "manual": "Damage swap.",
+  "summary": "HB 0.10.189 (R-S122): Zindel of Mournas's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/aLBNeiZAKzv8pGhC#1": {
@@ -4540,7 +4452,7 @@
   "confidence": "high"
  },
  "kits/v0oqDyruUCAoCI1c#0": {
-  "name": "Granted Power (Abadar)",
+  "name": "Perk (Abadar)",
   "from": "Deity: Abadar (Paladin)",
   "container": "passive",
   "rules": [
@@ -4555,12 +4467,12 @@
     "when": "vs charm"
    }
   ],
-  "summary": "Advantage on checks (to appraise, bargain or spot a forgery); Advantage on saves (vs charm). Shown as reminders. Updated for books v0.10.58.",
-  "manual": "Your Smite deals double its radiant damage to a creature that has broken its word to you or an ally.",
+  "summary": "HB 0.10.189 (R-S122): Abadar's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/vtaWURCwaAx7dhEJ#0": {
-  "name": "Granted Power (Akadi)",
+  "name": "Perk (Akadi)",
   "from": "Deity: Akadi (Paladin)",
   "container": "passive",
   "rules": [
@@ -4570,12 +4482,12 @@
     "when": "vs weather and elemental effects"
    }
   ],
-  "summary": "Advantage on saves (vs weather and elemental effects). Shown as reminders. Updated for books v0.10.58.",
-  "manual": "Once a day, when your Smite hits, lightning strikes the target for +3d6 lightning damage.",
+  "summary": "HB 0.10.189 (R-S122): Akadi's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/MkY6uetHMLYcHmVq#0": {
-  "name": "Granted Power (Annam)",
+  "name": "Perk (Annam)",
   "from": "Deity: Annam (Paladin)",
   "container": "passive",
   "rules": [
@@ -4583,37 +4495,29 @@
     "key": "adv.check",
     "value": 1,
     "when": "to research or recall historical information"
-   },
-   {
-    "key": "note.damage",
-    "value": "Annam: your Smite against a creature you fought in an earlier encounter ignores its resistances."
    }
   ],
-  "summary": "Advantage on research and recall checks; a reminder that your Smite ignores the resistances of a creature you fought before. Shown as reminders. Updated for books v0.10.58.",
-  "manual": "Perfect recall.",
+  "summary": "HB 0.10.189 (R-S122): Annam's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/Y4uP6E5Bds8E7H77#0": {
-  "name": "Granted Power (Auril)",
+  "name": "Perk (Auril)",
   "from": "Deity: Auril (Paladin)",
   "container": "passive",
   "rules": [
    {
     "key": "resist",
-    "value": "cold 5"
-   },
-   {
-    "key": "damage",
-    "value": "1:1d6, 9:2d6",
-    "when": "Smite (cold; also halves target speed for 1 round)"
+    "value": "cold 5",
+    "when": ""
    }
   ],
-  "summary": "Resistance 5 to cold; +1d6 cold Smite reminder.",
-  "manual": "Speed halving on the target.",
+  "summary": "HB 0.10.189 (R-S122): Auril's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/fsjbYfpXw285smCv#0": {
-  "name": "Granted Power (Bahamut)",
+  "name": "Perk (Bahamut)",
   "from": "Deity: Bahamut (Paladin)",
   "container": "passive",
   "rules": [
@@ -4621,18 +4525,14 @@
     "key": "adv.save",
     "value": 1,
     "when": "vs breath weapons"
-   },
-   {
-    "key": "note.damage",
-    "value": "Bahamut: your Smite deals +1d6 damage of your chosen type (+2d6 from 9th)."
    }
   ],
-  "summary": "Advantage on saves (vs fear); a reminder note on the matching card. Shown as reminders.",
-  "manual": "Resistance 5 and Smite damage type depend on the choice: add a resist rule in the \"fire 5\" form once chosen.",
-  "confidence": "medium"
+  "summary": "HB 0.10.189 (R-S122): Bahamut's perk. Shown as reminders.",
+  "manual": "",
+  "confidence": "high"
  },
  "kits/eQUqnY5qaqRJc3Qk#0": {
-  "name": "Granted Power (Bane)",
+  "name": "Perk (Bane)",
   "from": "Deity: Bane (Paladin)",
   "container": "passive",
   "rules": [
@@ -4642,12 +4542,12 @@
     "when": "Intimidation"
    }
   ],
-  "summary": "Advantage on skill checks (Intimidation). Shown as reminders. Updated for books v0.10.58.",
-  "manual": "Once a day, when your Smite hits, every enemy within 15ft makes a Will save or is Frightened for 1 minute.",
+  "summary": "HB 0.10.189 (R-S122): Bane's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/sYzLPMll25M005YK#0": {
-  "name": "Granted Power (Bhaal)",
+  "name": "Perk (Bhaal)",
   "from": "Deity: Bhaal (Paladin)",
   "container": "passive",
   "rules": [
@@ -4657,12 +4557,12 @@
     "when": "Perception vs wounded or fleeing creatures"
    }
   ],
-  "summary": "Advantage on skill checks (Perception vs wounded or fleeing creatures). Shown as reminders.",
-  "manual": "Once/day max Smite.",
+  "summary": "HB 0.10.189 (R-S122): Bhaal's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/MCKRbFLyMiZux0Ki#0": {
-  "name": "Granted Power (Brigh)",
+  "name": "Perk (Brigh)",
   "from": "Deity: Brigh (Paladin)",
   "container": "passive",
   "rules": [
@@ -4672,13 +4572,12 @@
     "when": "Craft and Smith"
    }
   ],
-  "summary": "Advantage on Craft and Smith checks, as a reminder. Updated for books v0.10.58.",
-  "manual": "Your Divine Mount's god-forged barding: +2 AC and +1d6 fire on its hits (add to the mount's sheet). The daily repair.",
-  "confidence": "medium",
-  "approved": "Books v0.10.38 (B-F25)"
+  "summary": "HB 0.10.189 (R-S122): Brigh's perk. Shown as reminders.",
+  "manual": "",
+  "confidence": "high"
  },
  "kits/r1BQaijAu1X5ZUcp#0": {
-  "name": "Granted Power (Chauntea)",
+  "name": "Perk (Chauntea)",
   "from": "Deity: Chauntea (The Earth's Bloom) (Paladin)",
   "container": "passive",
   "rules": [
@@ -4688,12 +4587,12 @@
     "when": "Nature"
    }
   ],
-  "summary": "Advantage on Wis checks (in natural environments). Shown as reminders. Updated for books v0.10.58.",
-  "manual": "Once a day, when your Smite hits, the target and each enemy within 10ft of it make a Fortitude save or are Restrained for 1 minute.",
+  "summary": "HB 0.10.189 (R-S122): Chauntea's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/5wKp37y0Z8PmUXKU#0": {
-  "name": "Granted Power (Corellon)",
+  "name": "Perk (Corellon)",
   "from": "Deity: Corellon (Paladin)",
   "container": "passive",
   "rules": [
@@ -4703,12 +4602,12 @@
     "when": "vs charm and sleep"
    }
   ],
-  "summary": "Advantage on saves (vs charm and sleep). Shown as reminders. Updated for books v0.10.58.",
-  "manual": "Once a day, when your Smite hits, you (and your Divine Mount, if riding it) teleport up to 30ft to a space you can see.",
+  "summary": "HB 0.10.189 (R-S122): Corellon's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/mrjvqfwajxtCIQF4#0": {
-  "name": "Granted Power (Daeric Khyrmin)",
+  "name": "Perk (Daeric Khyrmin)",
   "from": "Deity: Daeric Khyrmin (The Phoenix Prince) (Paladin)",
   "container": "passive",
   "rules": [
@@ -4718,12 +4617,12 @@
     "when": "Performance"
    }
   ],
-  "summary": "Advantage on skill checks (Performance). Shown as reminders.",
-  "manual": "Once a day, for the encounter, while you wield a one-handed blade: the first attack against you each round has Disadvantage.",
+  "summary": "HB 0.10.189 (R-S122): Daeric Khyrmin's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/nieNxcvLISjlQuhW#0": {
-  "name": "Granted Power (Drake)",
+  "name": "Perk (Drake)",
   "from": "Deity: Drake (Drakaenar) (Paladin)",
   "container": "passive",
   "rules": [
@@ -4733,12 +4632,12 @@
     "when": "vs instant-death effects"
    }
   ],
-  "summary": "Advantage on saves (vs death effects). Shown as reminders.",
-  "manual": "Final attack.",
+  "summary": "HB 0.10.189 (R-S122): Drake's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/uR3ON2UXJRN5fIAv#0": {
-  "name": "Granted Power (Eilistraee)",
+  "name": "Perk (Eilistraee)",
   "from": "Deity: Eilistraee (Aspect of Corellon) (Paladin)",
   "container": "passive",
   "rules": [
@@ -4748,12 +4647,12 @@
     "when": "Perception"
    }
   ],
-  "summary": "HB 0.10.182: Advantage on Perception (Aspect of Corellon, her own passive). Shown as reminders.",
-  "manual": "Your Aura of Courage sheds dim moonlight; once a day, end the blinded condition and magical darkness within it.",
+  "summary": "HB 0.10.189 (R-S122): Eilistraee's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/xmuwVzUDvMYXKTJU#0": {
-  "name": "Granted Power (Eldath)",
+  "name": "Perk (Eldath)",
   "from": "Deity: Eldath (The Verdant Peace) (Paladin)",
   "container": "passive",
   "rules": [
@@ -4763,12 +4662,12 @@
     "when": "vs charm and enchantment"
    }
   ],
-  "summary": "Advantage on saves (vs charm and enchantment). Shown as reminders. Updated for books v0.10.58.",
-  "manual": "Once a day, as an action, each hostile creature within your Aura of Courage makes a Will save or is calmed for 1 minute; harming it ends the calm.",
+  "summary": "HB 0.10.189 (R-S122): Eldath's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/JKG2nshPWc6ORonE#0": {
-  "name": "Granted Power (Grumbar)",
+  "name": "Perk (Grumbar)",
   "from": "Deity: Grumbar (Paladin)",
   "container": "passive",
   "rules": [
@@ -4777,12 +4676,12 @@
     "value": "Grumbar: while you stand on natural stone or earth, you can't be pushed or knocked Prone against your will."
    }
   ],
-  "summary": "A reminder: no pushing or knocking you Prone on stone or earth. HB v0.10.79/v0.10.80 (B-F73, B-F74).",
-  "manual": "When your Smite hits, the ground within 20ft of you becomes difficult terrain for your enemies until your next turn.",
+  "summary": "HB 0.10.189 (R-S122): Grumbar's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/j2vlIyX0RRyxW9Fs#0": {
-  "name": "Granted Power (Gruumsh)",
+  "name": "Perk (Gruumsh)",
   "from": "Deity: Gruumsh (Paladin)",
   "container": "passive",
   "rules": [
@@ -4792,12 +4691,12 @@
     "when": "Intimidation"
    }
   ],
-  "summary": "Advantage on skill checks (Intimidation). Shown as reminders.",
-  "manual": "Once/day Smite Frightened.",
+  "summary": "HB 0.10.189 (R-S122): Gruumsh's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/wUrWbAYaFKf4SPRZ#0": {
-  "name": "Granted Power (Helm)",
+  "name": "Perk (Helm)",
   "from": "Deity: Helm (The Vigilant End) (Paladin)",
   "container": "passive",
   "rules": [
@@ -4807,26 +4706,12 @@
     "when": "while using a shield"
    }
   ],
-  "summary": "+1 AC reminder with a shield. HB v0.10.79/v0.10.80 (B-F73, B-F74).",
+  "summary": "HB 0.10.189 (R-S122): Helm's perk. Shown as reminders.",
   "manual": "",
-  "confidence": "high",
-  "applies": [
-   {
-    "name": "Helm's Guard",
-    "target": "target",
-    "rounds": "encounter",
-    "statuses": [],
-    "rules": [
-     {
-      "key": "adv.against",
-      "value": -1
-     }
-    ]
-   }
-  ]
+  "confidence": "high"
  },
  "kits/rGkOgbMDAzkfSPiw#0": {
-  "name": "Granted Power (Istishia)",
+  "name": "Perk (Istishia)",
   "from": "Deity: Istishia (Paladin)",
   "container": "passive",
   "rules": [
@@ -4836,32 +4721,27 @@
     "when": "Swim"
    }
   ],
-  "summary": "Advantage on skill checks (Swim). Shown as reminders. Updated for books v0.10.58.",
-  "manual": "You and your Divine Mount hold your breath ten times as long; once a day, when your Smite hits, a surge pushes the target and each creature within 10ft of it 10ft away (Fortitude save negates).",
+  "summary": "HB 0.10.189 (R-S122): Istishia's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/yXlwof1VeX4jCRW9#0": {
-  "name": "Granted Power (Kossuth)",
+  "name": "Perk (Kossuth)",
   "from": "Deity: Kossuth (Paladin)",
   "container": "passive",
   "rules": [
-   {
-    "key": "damage",
-    "value": "+1d6",
-    "when": "Smite (fire)"
-   },
    {
     "key": "adv.save",
     "value": 1,
     "when": "vs cold"
    }
   ],
-  "summary": "+1d6 damage (Smite (fire)); Advantage on saves (vs cold). Shown as reminders.",
-  "manual": "Fire cone.",
+  "summary": "HB 0.10.189 (R-S122): Kossuth's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/ODKX4BEqNpeeMXnp#0": {
-  "name": "Granted Power (Lathander)",
+  "name": "Perk (Lathander)",
   "from": "Deity: Lathander (The Dawning Light) (Paladin)",
   "container": "passive",
   "rules": [
@@ -4871,21 +4751,27 @@
     "when": "vs necromantic effects"
    }
   ],
-  "summary": "Advantage on saves (vs necromantic effects). Shown as reminders.",
-  "manual": "Once/day, when your Smite hits an undead creature: its Will save or destroyed.",
+  "summary": "HB 0.10.189 (R-S122): Lathander's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/TFun1wpBtWHg7n2K#0": {
-  "name": "Granted Power (Lliira)",
+  "name": "Perk (Lliira)",
   "from": "Deity: Lliira (The Heart of Joy) (Paladin)",
   "container": "passive",
-  "rules": [],
-  "summary": "Aura of Devotion from 1st level (a reminder). HB v0.10.79/v0.10.80 (B-F73, B-F74).",
-  "manual": "Aura of Devotion from 1st: an ally in your aura who is Frightened or Charmed saves again at the start of each of its turns. Once a day, as an action: you and every ally within 30ft end Frightened and gain Advantage on saves against fear and charm for the encounter.",
-  "confidence": "medium"
+  "rules": [
+   {
+    "key": "adv.skill",
+    "value": 1,
+    "when": "Performance"
+   }
+  ],
+  "summary": "HB 0.10.189 (R-S122): Lliira's perk. Shown as reminders.",
+  "manual": "",
+  "confidence": "high"
  },
  "kits/YPVOgl3M1F2dlH7t#0": {
-  "name": "Granted Power (Lolth)",
+  "name": "Perk (Lolth)",
   "from": "Deity: Lolth (Paladin)",
   "container": "passive",
   "rules": [
@@ -4893,19 +4779,14 @@
     "key": "adv.skill",
     "value": 1,
     "when": "Stealth underground"
-   },
-   {
-    "key": "damage",
-    "value": "+1d6",
-    "when": "Smite vs a Restrained creature (poison)"
    }
   ],
-  "summary": "Advantage on skill checks (Stealth underground); +1d6 damage (Smite vs a Restrained creature (poison)). Shown as reminders.",
-  "manual": "Webs.",
+  "summary": "HB 0.10.189 (R-S122): Lolth's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/vpYnlGAK64h60WUJ#0": {
-  "name": "Granted Power (Maglubiyet)",
+  "name": "Perk (Maglubiyet)",
   "from": "Deity: Maglubiyet (Paladin)",
   "container": "passive",
   "rules": [
@@ -4914,12 +4795,12 @@
     "value": 1
    }
   ],
-  "summary": "Advantage on Initiative. Updated for books v0.10.58.",
-  "manual": "Once a day, as an action, you and every ally within your Aura of Courage move their full speed without triggering Attacks of Opportunity.",
+  "summary": "HB 0.10.189 (R-S122): Maglubiyet's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/qzrGc281RDjZkcCx#0": {
-  "name": "Granted Power (Moradin)",
+  "name": "Perk (Moradin)",
   "from": "Deity: Moradin (Paladin)",
   "container": "passive",
   "rules": [
@@ -4927,18 +4808,14 @@
     "key": "adv.skill",
     "value": 1,
     "when": "Perception underground or in stone structures"
-   },
-   {
-    "key": "note.save",
-    "value": "Moradin: while you stand on natural stone or earth, you can't be pushed or knocked Prone against your will."
    }
   ],
-  "summary": "Advantage on skill checks (Perception underground or in stone structures); can't be pushed or knocked Prone on natural stone or earth (a reminder). Shown as reminders.",
-  "manual": "Once a day, when your Smite hits, the target makes a Fortitude save or is knocked Prone.",
+  "summary": "HB 0.10.189 (R-S122): Moradin's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/NkWIjalCtasB26kT#0": {
-  "name": "Granted Power (Mystra)",
+  "name": "Perk (Mystra)",
   "from": "Deity: Mystra (The Woven Turn) (Paladin)",
   "container": "passive",
   "rules": [
@@ -4948,12 +4825,12 @@
     "when": "Knowledge and Lore checks"
    }
   ],
-  "summary": "Advantage on checks (Knowledge and Lore checks). Shown as reminders.",
-  "manual": "Once a day, reroll one of your own d20 rolls; from 6th this is Heaven's Answer's reroll at no cost.",
+  "summary": "HB 0.10.189 (R-S122): Mystra's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/dV9St4evB2XsHgoO#0": {
-  "name": "Granted Power (Nocticula)",
+  "name": "Perk (Nocticula)",
   "from": "Deity: Nocticula (Paladin)",
   "container": "passive",
   "rules": [
@@ -4963,12 +4840,12 @@
     "when": "vs charm and curses"
    }
   ],
-  "summary": "Advantage on saves (vs charm and fear). Shown as reminders. Updated for books v0.10.58.",
-  "manual": "Once a day, your Smite's healing goes to you instead, equal to half the damage the hit dealt.",
+  "summary": "HB 0.10.189 (R-S122): Nocticula's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/JiMBucFANHxAOVg1#0": {
-  "name": "Granted Power (Selûne)",
+  "name": "Perk (Selûne)",
   "from": "Deity: Selûne (The Moonlit Veils) (Paladin)",
   "container": "passive",
   "rules": [
@@ -4978,26 +4855,12 @@
     "when": "Insight"
    }
   ],
-  "summary": "Advantage on Insight checks, as a reminder. Moonlit Veil marks a creature your Smite hits that fails its Will save: it cannot act out of turn until the end of its next turn. Updated for books v0.10.58.",
-  "manual": "Dreams (once a day); the engine does not stop the creature acting out of turn, the mark is a reminder.",
-  "confidence": "medium",
-  "applies": [
-   {
-    "name": "Moonlit Veil",
-    "target": "target",
-    "rounds": 1,
-    "statuses": [],
-    "rules": [
-     {
-      "key": "no.reactions",
-      "value": 1
-     }
-    ]
-   }
-  ]
+  "summary": "HB 0.10.189 (R-S122): Selûne's perk. Shown as reminders.",
+  "manual": "",
+  "confidence": "high"
  },
  "kits/LOETtVhyOe8B9nJu#0": {
-  "name": "Granted Power (Shar)",
+  "name": "Perk (Shar)",
   "from": "Deity: Shar (Paladin)",
   "container": "passive",
   "rules": [
@@ -5007,12 +4870,12 @@
     "when": "Stealth in darkness"
    }
   ],
-  "summary": "Advantage on skill checks (Stealth in darkness). Shown as reminders. Updated for books v0.10.58.",
-  "manual": "Snuff nonmagical light within 30ft for 10 minutes once a day; your Smite against a creature in darkness deals +1d6 necrotic damage.",
+  "summary": "HB 0.10.189 (R-S122): Shar's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/A4pxUpX2mJVk0SAw#0": {
-  "name": "Granted Power (Shune the Vile)",
+  "name": "Perk (Shune the Vile)",
   "from": "Deity: Shune the Vile (Paladin)",
   "container": "passive",
   "rules": [
@@ -5026,12 +4889,12 @@
     "value": 1
    }
   ],
-  "summary": "Advantage on checks (to conceal true intent); Advantage on Initiative. Updated for books v0.10.58.",
-  "manual": "Once a day, when your Smite hits, plant a false memory in the target (Will save negates).",
+  "summary": "HB 0.10.189 (R-S122): Shune the Vile's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/6RThlHM9wmq61Q5z#0": {
-  "name": "Granted Power (Silvanus)",
+  "name": "Perk (Silvanus)",
   "from": "Deity: Silvanus (Paladin)",
   "container": "passive",
   "rules": [
@@ -5041,26 +4904,12 @@
     "when": "Tracking"
    }
   ],
-  "summary": "Advantage on Tracking checks, as a reminder. Slowed halves the speed of a creature your Smite hits that fails its Reflex save, until its next turn. Updated for books v0.10.58.",
-  "manual": "Speak with plants and animals (once a day).",
-  "confidence": "medium",
-  "applies": [
-   {
-    "name": "Silvanus: Slowed",
-    "target": "target",
-    "rounds": 1,
-    "statuses": [],
-    "rules": [
-     {
-      "key": "speed.mult",
-      "value": 0.5
-     }
-    ]
-   }
-  ]
+  "summary": "HB 0.10.189 (R-S122): Silvanus's perk. Shown as reminders.",
+  "manual": "",
+  "confidence": "high"
  },
  "kits/fiHWktsMEo1dzYY5#0": {
-  "name": "Granted Power (Sune)",
+  "name": "Perk (Sune)",
   "from": "Deity: Sune (The Full Bloom) (Paladin)",
   "container": "passive",
   "rules": [
@@ -5070,12 +4919,12 @@
     "when": "Persuasion and Performance"
    }
   ],
-  "summary": "Advantage on skill checks (Persuasion). Shown as reminders. Updated for books v0.10.58.",
-  "manual": "Lay on Hands also ends Charmed; once a day, your Smite's healing reaches every ally within 10ft instead of one.",
+  "summary": "HB 0.10.189 (R-S122): Sune's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/7Vd2CCkCQlBvpgY9#0": {
-  "name": "Granted Power (Tharizdun)",
+  "name": "Perk (Tharizdun)",
   "from": "Deity: Tharizdun (The Chained God) (Paladin)",
   "container": "passive",
   "rules": [
@@ -5085,12 +4934,12 @@
     "when": "Intimidation using an unsettling presence"
    }
   ],
-  "summary": "Advantage on skill checks (Intimidation using an unsettling presence). Shown as reminders. Updated for books v0.10.58.",
-  "manual": "Once a day, when your Smite hits, the target makes a Will save or is Stunned for 1 round.",
+  "summary": "HB 0.10.189 (R-S122): Tharizdun's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/fM70V2VFSPq4VMdR#0": {
-  "name": "Granted Power (The Raven Queen)",
+  "name": "Perk (The Raven Queen)",
   "from": "Deity: The Raven Queen (Paladin)",
   "container": "passive",
   "rules": [
@@ -5100,12 +4949,12 @@
     "when": "against instant-death effects"
    }
   ],
-  "summary": "Advantage reminder on saves against instant-death effects. HB v0.10.79/v0.10.80 (B-F73, B-F74).",
-  "manual": "Suspended animation.",
+  "summary": "HB 0.10.189 (R-S122): The Raven Queen's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/XUiByAKIE5aXn0aM#0": {
-  "name": "Granted Power (Tiamat)",
+  "name": "Perk (Tiamat)",
   "from": "Deity: Tiamat (Paladin)",
   "container": "passive",
   "rules": [
@@ -5113,32 +4962,23 @@
     "key": "adv.skill",
     "value": 1,
     "when": "Intimidation"
-   },
-   {
-    "key": "note.damage",
-    "value": "Tiamat: your Smite deals +1d6 damage of your chosen type (+2d6 from 9th)."
    }
   ],
-  "summary": "Advantage on skill checks (Intimidation); a reminder note on the matching card. Shown as reminders.",
-  "manual": "Resistance 5 to the chosen type: add a resist rule in the \"fire 5\" form once chosen.",
-  "confidence": "medium"
+  "summary": "HB 0.10.189 (R-S122): Tiamat's perk. Shown as reminders.",
+  "manual": "",
+  "confidence": "high"
  },
  "kits/gqQYABIeajOhiXSf#0": {
-  "name": "Granted Power (Torm)",
+  "name": "Perk (Torm)",
   "from": "Deity: Torm (The Enduring Duty) (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "immune",
-    "value": "condition:frightened"
-   }
-  ],
-  "summary": "Immune to Frightened from 1st level (early Aura of Courage).",
-  "manual": "Aura of Courage from 1st level, reaching 30ft, and 20ft further than the table from 15th; once a day all allies within 30ft can't be Frightened for the encounter and regain HP equal to your Charisma modifier.",
-  "confidence": "medium"
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): Torm's perk. Text only.",
+  "manual": "The perk is text only.",
+  "confidence": "high"
  },
  "kits/yt7c9uA4taSn0Y6Z#0": {
-  "name": "Granted Power (Tymora)",
+  "name": "Perk (Tymora)",
   "from": "Deity: Tymora (The Fortunate Harvest) (Paladin)",
   "container": "passive",
   "rules": [
@@ -5147,27 +4987,27 @@
     "value": 1
    }
   ],
-  "summary": "Advantage on Initiative. Updated for books v0.10.58.",
-  "manual": "Once a day, reroll an attack you missed; if it then hits, it Smites without spending a use.",
+  "summary": "HB 0.10.189 (R-S122): Tymora's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/CdHYrQi2rdYN85qI#0": {
-  "name": "Granted Power (Tyr)",
+  "name": "Perk (Tyr)",
   "from": "Deity: Tyr (The Winter's Justice) (Paladin)",
   "container": "passive",
   "rules": [
    {
     "key": "adv.skill",
     "value": 1,
-    "when": "Persuasion to enforce contracts"
+    "when": "Persuasion when enforcing a contract or vow"
    }
   ],
-  "summary": "Advantage on skill checks (Persuasion to enforce contracts). Shown as reminders.",
-  "manual": "Oath binding; Smite duel binding (target Disadvantage vs others).",
+  "summary": "HB 0.10.189 (R-S122): Tyr's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/pvdOxrDJsS7nQD0G#0": {
-  "name": "Granted Power (Umberlee)",
+  "name": "Perk (Umberlee)",
   "from": "Deity: Umberlee (Paladin)",
   "container": "passive",
   "rules": [
@@ -5177,8 +5017,8 @@
     "when": "Swim and water-based checks"
    }
   ],
-  "summary": "Advantage on checks (involving water or storms). Shown as reminders. Updated for books v0.10.58.",
-  "manual": "Once a day, when your Smite hits, a wave breaks over the target and a 15ft line behind it: each creature there makes a Fortitude save or is pushed 15ft and knocked Prone.",
+  "summary": "HB 0.10.189 (R-S122): Umberlee's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/oKaT9HHk4VgtMJQJ#2": {
@@ -9875,7 +9715,7 @@
   "confidence": "medium"
  },
  "kits/AUrBO8Zubm2Sk41v#0": {
-  "name": "Granted Power (Ilmater)",
+  "name": "Perk (Ilmater)",
   "from": "Deity: Ilmater (The Winter's Solace) (Paladin)",
   "container": "passive",
   "rules": [
@@ -9884,8 +9724,8 @@
     "value": "2*@cl"
    }
   ],
-  "summary": "Your Lay on Hands pool is 4 HP per Paladin level instead of 2 (books v0.10.28, K20).",
-  "manual": "Once a day: Lay on Hands also ends Poisoned at no cost; from 8th, Heaven's Answer's third option at no cost.",
+  "summary": "HB 0.10.189 (R-S122): Ilmater's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "class-features/Ja7qAxQyHV2Ut5db": {
@@ -10808,7 +10648,7 @@
   "approved": "HB v0.10.80 (B-F74, K199)"
  },
  "kits/Q7gNxy1ywBCdxtgL#0": {
-  "name": "Granted Power (Mask)",
+  "name": "Perk (Mask)",
   "from": "Deity: Mask (Paladin)",
   "container": "passive",
   "rules": [
@@ -10818,10 +10658,9 @@
     "when": "Stealth and Sleight of Hand"
    }
   ],
-  "summary": "Advantage on Stealth and Sleight of Hand (reminders).",
-  "manual": "Once a day, in shadow: Invisible until the end of your next turn. A Smite you make while Hidden doesn't reveal you.",
-  "confidence": "high",
-  "approved": "HB v0.10.80 (B-F74)"
+  "summary": "HB 0.10.189 (R-S122): Mask's perk. Shown as reminders.",
+  "manual": "",
+  "confidence": "high"
  },
  "class-features/nOp0AU9bIH8n7Zb8": {
   "name": "Evasion",
@@ -12792,7 +12631,7 @@
   "confidence": "high"
  },
  "kits/6gjJu1Rcgk4MhDpu#0": {
-  "name": "Granted Power (Kord)",
+  "name": "Perk (Kord)",
   "from": "Deity: Kord (The Brawler) (Cleric)",
   "container": "passive",
   "rules": [
@@ -12802,12 +12641,12 @@
     "when": "Athletics"
    }
   ],
-  "summary": "HB 0.10.182 (R-S116): Advantage on Athletics. Shown as reminders.",
-  "manual": "Once/day power.",
+  "summary": "HB 0.10.189 (R-S122): Kord's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/PRKFYuD2xeOjgqqL#0": {
-  "name": "Granted Power (Olidammara)",
+  "name": "Perk (Olidammara)",
   "from": "Deity: Olidammara (The Laughing Rogue) (Cleric)",
   "container": "passive",
   "rules": [
@@ -12817,12 +12656,12 @@
     "when": "Performance and Disguise"
    }
   ],
-  "summary": "HB 0.10.182 (R-S116): Advantage on Performance and Disguise. Shown as reminders.",
-  "manual": "Once/day power.",
+  "summary": "HB 0.10.189 (R-S122): Olidammara's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/7pypyuEjMIJ8uiHR#0": {
-  "name": "Granted Power (Trithereon)",
+  "name": "Perk (Trithereon)",
   "from": "Deity: Trithereon (The Liberator) (Cleric)",
   "container": "passive",
   "rules": [
@@ -12832,12 +12671,12 @@
     "when": "vs being Restrained, Grappled or Paralysed"
    }
   ],
-  "summary": "HB 0.10.182 (R-S116): Advantage on saves against being Restrained, Grappled or Paralysed. Shown as reminders.",
-  "manual": "Once/day power.",
+  "summary": "HB 0.10.189 (R-S122): Trithereon's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/P57c91wfZjwiqr7d#0": {
-  "name": "Granted Power (Yondalla)",
+  "name": "Perk (Yondalla)",
   "from": "Deity: Yondalla (Aspect of Chauntea) (Cleric)",
   "container": "passive",
   "rules": [
@@ -12847,12 +12686,12 @@
     "when": "Nature"
    }
   ],
-  "summary": "HB 0.10.182 (R-S116): Aspect of Chauntea: the head god's Advantage line. Shown as reminders.",
-  "manual": "The Aspect's own once/day power.",
+  "summary": "HB 0.10.189 (R-S122): Yondalla's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/WYiKfaEc0Bl8AOkw#0": {
-  "name": "Granted Power (Freya)",
+  "name": "Perk (Freya)",
   "from": "Deity: Freya (Aspect of Sune) (Cleric)",
   "container": "passive",
   "rules": [
@@ -12862,12 +12701,12 @@
     "when": "Persuasion and Performance"
    }
   ],
-  "summary": "HB 0.10.182 (R-S116): Aspect of Sune: the head god's Advantage line. Shown as reminders.",
-  "manual": "The Aspect's own once/day power.",
+  "summary": "HB 0.10.189 (R-S122): Freya's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/xxkH8feqQ1cSBu1l#0": {
-  "name": "Granted Power (Sehanine Moonbow)",
+  "name": "Perk (Sehanine Moonbow)",
   "from": "Deity: Sehanine Moonbow (Aspect of Corellon) (Cleric)",
   "container": "passive",
   "rules": [
@@ -12877,12 +12716,12 @@
     "when": "vs charm and sleep"
    }
   ],
-  "summary": "HB 0.10.182 (R-S116): Aspect of Corellon: the head god's Advantage line. Shown as reminders.",
-  "manual": "The Aspect's own once/day power.",
+  "summary": "HB 0.10.189 (R-S122): Sehanine Moonbow's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/7mnpqcYXC4JhCBLo#0": {
-  "name": "Granted Power (Rillifane Rallathil)",
+  "name": "Perk (Rillifane Rallathil)",
   "from": "Deity: Rillifane Rallathil (Aspect of Corellon) (Cleric)",
   "container": "passive",
   "rules": [
@@ -12892,12 +12731,12 @@
     "when": "vs charm and sleep"
    }
   ],
-  "summary": "HB 0.10.182 (R-S116): Aspect of Corellon: the head god's Advantage line. Shown as reminders.",
-  "manual": "The Aspect's own once/day power.",
+  "summary": "HB 0.10.189 (R-S122): Rillifane Rallathil's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/lY4YJFY7oRMu0smd#0": {
-  "name": "Granted Power (Labelas Enoreth)",
+  "name": "Perk (Labelas Enoreth)",
   "from": "Deity: Labelas Enoreth (Aspect of Corellon) (Cleric)",
   "container": "passive",
   "rules": [
@@ -12907,12 +12746,12 @@
     "when": "vs charm and sleep"
    }
   ],
-  "summary": "HB 0.10.182 (R-S116): Aspect of Corellon: the head god's Advantage line. Shown as reminders.",
-  "manual": "The Aspect's own once/day power.",
+  "summary": "HB 0.10.189 (R-S122): Labelas Enoreth's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/CGqib1vyBreeQY3w#0": {
-  "name": "Granted Power (Laduguer)",
+  "name": "Perk (Laduguer)",
   "from": "Deity: Laduguer (Aspect of Moradin) (Cleric)",
   "container": "passive",
   "rules": [
@@ -12922,12 +12761,12 @@
     "when": "Perception underground"
    }
   ],
-  "summary": "HB 0.10.182 (R-S116): Aspect of Moradin: the head god's Advantage line. Shown as reminders.",
-  "manual": "The Aspect's own once/day power.",
+  "summary": "HB 0.10.189 (R-S122): Laduguer's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/YOdLHA6zN2WqlC4H#0": {
-  "name": "Granted Power (Kord)",
+  "name": "Perk (Kord)",
   "from": "Deity: Kord (The Brawler) (Paladin)",
   "container": "passive",
   "rules": [
@@ -12937,12 +12776,12 @@
     "when": "Athletics and grapple contests"
    }
   ],
-  "summary": "HB 0.10.182 (R-S116): Advantage on Athletics and grapple contests. Shown as reminders.",
-  "manual": "Once/day power.",
+  "summary": "HB 0.10.189 (R-S122): Kord's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/lO78bkxziUCVkoVW#0": {
-  "name": "Granted Power (Olidammara)",
+  "name": "Perk (Olidammara)",
   "from": "Deity: Olidammara (The Laughing Rogue) (Paladin)",
   "container": "passive",
   "rules": [
@@ -12952,12 +12791,12 @@
     "when": "Deception and Performance"
    }
   ],
-  "summary": "HB 0.10.182 (R-S116): Advantage on Deception and Performance. Shown as reminders.",
-  "manual": "Once/day power.",
+  "summary": "HB 0.10.189 (R-S122): Olidammara's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/AG3njntoTwIKwDfM#0": {
-  "name": "Granted Power (Trithereon)",
+  "name": "Perk (Trithereon)",
   "from": "Deity: Trithereon (The Liberator) (Paladin)",
   "container": "passive",
   "rules": [
@@ -12967,12 +12806,12 @@
     "when": "vs being Restrained or Grappled"
    }
   ],
-  "summary": "HB 0.10.182 (R-S116): Advantage on saves against being Restrained or Grappled. Shown as reminders.",
-  "manual": "Once/day power.",
+  "summary": "HB 0.10.189 (R-S122): Trithereon's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/nv8LjwyrjD5SbO12#0": {
-  "name": "Granted Power (Yondalla)",
+  "name": "Perk (Yondalla)",
   "from": "Deity: Yondalla (Aspect of Chauntea) (Paladin)",
   "container": "passive",
   "rules": [
@@ -12982,12 +12821,12 @@
     "when": "Nature"
    }
   ],
-  "summary": "HB 0.10.182 (R-S116): Aspect of Chauntea: the head god's lines. Shown as reminders.",
-  "manual": "The Aspect's own once/day power.",
+  "summary": "HB 0.10.189 (R-S122): Yondalla's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/qMapS8ZXfyRiK50Z#0": {
-  "name": "Granted Power (Freya)",
+  "name": "Perk (Freya)",
   "from": "Deity: Freya (Aspect of Sune) (Paladin)",
   "container": "passive",
   "rules": [
@@ -12997,12 +12836,12 @@
     "when": "Persuasion and Performance"
    }
   ],
-  "summary": "HB 0.10.182 (R-S116): Aspect of Sune: the head god's lines. Shown as reminders.",
-  "manual": "Sune's Lay on Hands also ends Charmed; the Aspect's own once/day power.",
+  "summary": "HB 0.10.189 (R-S122): Freya's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/evllks5tADV6Bc1a#0": {
-  "name": "Granted Power (Sehanine Moonbow)",
+  "name": "Perk (Sehanine Moonbow)",
   "from": "Deity: Sehanine Moonbow (Aspect of Corellon) (Paladin)",
   "container": "passive",
   "rules": [
@@ -13012,12 +12851,12 @@
     "when": "vs charm and sleep"
    }
   ],
-  "summary": "HB 0.10.182 (R-S116): Aspect of Corellon: the head god's lines. Shown as reminders.",
-  "manual": "The Aspect's own once/day power.",
+  "summary": "HB 0.10.189 (R-S122): Sehanine Moonbow's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/eeyUdRwH6bXjhunZ#0": {
-  "name": "Granted Power (Rillifane Rallathil)",
+  "name": "Perk (Rillifane Rallathil)",
   "from": "Deity: Rillifane Rallathil (Aspect of Corellon) (Paladin)",
   "container": "passive",
   "rules": [
@@ -13027,12 +12866,12 @@
     "when": "vs charm and sleep"
    }
   ],
-  "summary": "HB 0.10.182 (R-S116): Aspect of Corellon: the head god's lines. Shown as reminders.",
-  "manual": "The Aspect's own once/day power.",
+  "summary": "HB 0.10.189 (R-S122): Rillifane Rallathil's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/INSz4we6IGnmOM1p#0": {
-  "name": "Granted Power (Labelas Enoreth)",
+  "name": "Perk (Labelas Enoreth)",
   "from": "Deity: Labelas Enoreth (Aspect of Corellon) (Paladin)",
   "container": "passive",
   "rules": [
@@ -13042,12 +12881,12 @@
     "when": "vs charm and sleep"
    }
   ],
-  "summary": "HB 0.10.182 (R-S116): Aspect of Corellon: the head god's lines. Shown as reminders.",
-  "manual": "The Aspect's own once/day power.",
+  "summary": "HB 0.10.189 (R-S122): Labelas Enoreth's perk. Shown as reminders.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/9tP76uPUTS2uBtEB#0": {
-  "name": "Granted Power (Laduguer)",
+  "name": "Perk (Laduguer)",
   "from": "Deity: Laduguer (Aspect of Moradin) (Paladin)",
   "container": "passive",
   "rules": [
@@ -13055,14 +12894,1308 @@
     "key": "adv.skill",
     "value": 1,
     "when": "Perception underground or in stone structures"
-   },
-   {
-    "key": "note.save",
-    "value": "Moradin: while you stand on natural stone or earth, you can't be pushed or knocked Prone against your will."
    }
   ],
-  "summary": "HB 0.10.182 (R-S116): Aspect of Moradin: the head god's lines. Shown as reminders.",
-  "manual": "The Aspect's own once/day power.",
+  "summary": "HB 0.10.189 (R-S122): Laduguer's perk. Shown as reminders.",
+  "manual": "",
+  "confidence": "high"
+ },
+ "kits/YwqZpisebKJNJlbN#0": {
+  "name": "Perk (Zindel of Mournas)",
+  "from": "Deity: Zindel of Mournas (Son of the Watcher) (Paladin)",
+  "container": "passive",
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): Zindel of Mournas's perk. Text only.",
+  "manual": "The perk is text only.",
+  "confidence": "high"
+ },
+ "kits/PSg76pEWrqDAraMH#0": {
+  "name": "Perk (Myrkul)",
+  "from": "Deity: Myrkul (Paladin)",
+  "container": "passive",
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): Myrkul's perk. Text only.",
+  "manual": "The perk is text only.",
+  "confidence": "high"
+ },
+ "kits/Ju7JIx0MgXMnapCU#0": {
+  "name": "Perk (Asmodeus)",
+  "from": "Deity: Asmodeus (Paladin)",
+  "container": "passive",
+  "rules": [
+   {
+    "key": "adv.skill",
+    "value": 1,
+    "when": "Insight to spot a loophole or a lie in any bargain"
+   }
+  ],
+  "summary": "HB 0.10.189 (R-S122): Asmodeus's perk. Shown as reminders.",
+  "manual": "",
+  "confidence": "high"
+ },
+ "kits/rgQkLLOMz1dNbNl0#1": {
+  "name": "Domain Power (The Green)",
+  "from": "Deity: Kossuth (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Calmed",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "note.attack",
+      "value": "Calmed: it takes no hostile action; harming it or its allies ends the calm.",
+      "when": ""
+     }
+    ]
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/DuKSlAfl28Q9JeCZ#1": {
+  "name": "Domain Power (The Sword)",
+  "from": "Deity: Daeric Khyrmin (The Phoenix Prince) (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "The Sword",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "damage",
+      "value": "+1d4",
+      "when": "melee weapons (one more die at the Cleric's 5th, 11th and 17th level)"
+     },
+     {
+      "key": "adv.check",
+      "value": 1,
+      "when": "Strength"
+     }
+    ]
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/7uQ8ltEtVMs0g4Ba#1": {
+  "name": "Domain Power (The Green)",
+  "from": "Deity: Silvanus (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Calmed",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "note.attack",
+      "value": "Calmed: it takes no hostile action; harming it or its allies ends the calm.",
+      "when": ""
+     }
+    ]
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/Zn3JMbsGjeyTzWV8#1": {
+  "name": "Domain Power (The Black Domain)",
+  "from": "Deity: Bane (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Stunned",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [
+     "stunned"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/7Vd2CCkCQlBvpgY9#1": {
+  "name": "Order Power (The Black Order)",
+  "from": "Deity: Tharizdun (The Chained God) (Paladin)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Frightened",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [
+     "frightened"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/j2vlIyX0RRyxW9Fs#1": {
+  "name": "Order Power (The Black Order)",
+  "from": "Deity: Gruumsh (Paladin)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Frightened",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [
+     "frightened"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/PSg76pEWrqDAraMH#1": {
+  "name": "Order Power (The Black Order)",
+  "from": "Deity: Myrkul (Paladin)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Frightened",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [
+     "frightened"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/qMapS8ZXfyRiK50Z#1": {
+  "name": "Order Power (The Holy Order of the Sword)",
+  "from": "Deity: Freya (Aspect of Sune) (Paladin)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Knocked Prone",
+    "target": "target",
+    "rounds": 0,
+    "statuses": [
+     "prone"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/thU8s3OOLqLzyreE#1": {
+  "name": "Domain Power (The Green)",
+  "from": "Deity: Chauntea (The Earth's Bloom) (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Calmed",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "note.attack",
+      "value": "Calmed: it takes no hostile action; harming it or its allies ends the calm.",
+      "when": ""
+     }
+    ]
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/gVctLUciS9lfb2E4#1": {
+  "name": "Domain Power (The Shield)",
+  "from": "Deity: Drake (Drakaenar) (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "The Shield",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "ac",
+      "value": 2,
+      "when": "while within 30ft of the Cleric"
+     }
+    ]
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/33qryFoDY3USdiiY#1": {
+  "name": "Domain Power (The Black Domain)",
+  "from": "Deity: Umberlee (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Stunned",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [
+     "stunned"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/rEJiKxPq4ux8NNQh#1": {
+  "name": "Domain Power (The Green)",
+  "from": "Deity: Istishia (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Calmed",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "note.attack",
+      "value": "Calmed: it takes no hostile action; harming it or its allies ends the calm.",
+      "when": ""
+     }
+    ]
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/Y4uP6E5Bds8E7H77#1": {
+  "name": "Order Power (The Black Order)",
+  "from": "Deity: Auril (Paladin)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Frightened",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [
+     "frightened"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/PuhAdmq1tOhcChGY#1": {
+  "name": "Domain Power (The Shield)",
+  "from": "Deity: Bahamut (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "The Shield",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "ac",
+      "value": 2,
+      "when": "while within 30ft of the Cleric"
+     }
+    ]
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/LZe32GWDTz2YJcy5#1": {
+  "name": "Domain Power (The Black Domain)",
+  "from": "Deity: Lolth (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Stunned",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [
+     "stunned"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/xmuwVzUDvMYXKTJU#1": {
+  "name": "Order Power (The Holy Order of the Green)",
+  "from": "Deity: Eldath (The Verdant Peace) (Paladin)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Restrained by roots",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [
+     "restrained"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/rGkOgbMDAzkfSPiw#1": {
+  "name": "Order Power (The Holy Order of the Green)",
+  "from": "Deity: Istishia (Paladin)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Restrained by roots",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [
+     "restrained"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/eQUqnY5qaqRJc3Qk#1": {
+  "name": "Order Power (The Black Order)",
+  "from": "Deity: Bane (Paladin)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Frightened",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [
+     "frightened"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/uYb9pzVrQ2X1wJQs#1": {
+  "name": "Domain Power (The Black Domain)",
+  "from": "Deity: Gruumsh (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Stunned",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [
+     "stunned"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/XWcKND1aDxzVRH67#1": {
+  "name": "Domain Power (The Black Domain)",
+  "from": "Deity: Tiamat (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Stunned",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [
+     "stunned"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/NbV7xjt00OHbk2wn#1": {
+  "name": "Domain Power (The Black Domain)",
+  "from": "Deity: Myrkul (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Stunned",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [
+     "stunned"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/WYiKfaEc0Bl8AOkw#1": {
+  "name": "Domain Power (The Sword)",
+  "from": "Deity: Freya (Aspect of Sune) (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "The Sword",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "damage",
+      "value": "+1d4",
+      "when": "melee weapons (one more die at the Cleric's 5th, 11th and 17th level)"
+     },
+     {
+      "key": "adv.check",
+      "value": 1,
+      "when": "Strength"
+     }
+    ]
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/sZr1O3VfXyYV7UDI#1": {
+  "name": "Domain Power (The Green)",
+  "from": "Deity: Grumbar (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Calmed",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "note.attack",
+      "value": "Calmed: it takes no hostile action; harming it or its allies ends the calm.",
+      "when": ""
+     }
+    ]
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/7mnpqcYXC4JhCBLo#1": {
+  "name": "Domain Power (The Green)",
+  "from": "Deity: Rillifane Rallathil (Aspect of Corellon) (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Calmed",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "note.attack",
+      "value": "Calmed: it takes no hostile action; harming it or its allies ends the calm.",
+      "when": ""
+     }
+    ]
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/pvdOxrDJsS7nQD0G#1": {
+  "name": "Order Power (The Black Order)",
+  "from": "Deity: Umberlee (Paladin)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Frightened",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [
+     "frightened"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/8SAt6NCDwpJxVi7O#1": {
+  "name": "Domain Power (The Black Domain)",
+  "from": "Deity: Bhaal (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Stunned",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [
+     "stunned"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/6B8L4DRLUlOOImkV#1": {
+  "name": "Domain Power (The Shield)",
+  "from": "Deity: Tyr (The Winter's Justice) (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "The Shield",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "ac",
+      "value": 2,
+      "when": "while within 30ft of the Cleric"
+     }
+    ]
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/mrjvqfwajxtCIQF4#1": {
+  "name": "Order Power (The Holy Order of the Sword)",
+  "from": "Deity: Daeric Khyrmin (The Phoenix Prince) (Paladin)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Knocked Prone",
+    "target": "target",
+    "rounds": 0,
+    "statuses": [
+     "prone"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/JaksV12FoxGLfh2j#1": {
+  "name": "Domain Power (The Black Domain)",
+  "from": "Deity: Tharizdun (The Chained God) (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Stunned",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [
+     "stunned"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/6RThlHM9wmq61Q5z#1": {
+  "name": "Order Power (The Holy Order of the Green)",
+  "from": "Deity: Silvanus (Paladin)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Restrained by roots",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [
+     "restrained"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/eeyUdRwH6bXjhunZ#1": {
+  "name": "Order Power (The Holy Order of the Green)",
+  "from": "Deity: Rillifane Rallathil (Aspect of Corellon) (Paladin)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Restrained by roots",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [
+     "restrained"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/sYzLPMll25M005YK#1": {
+  "name": "Order Power (The Black Order)",
+  "from": "Deity: Bhaal (Paladin)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Frightened",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [
+     "frightened"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/az88qYhw1BKtYvKG#1": {
+  "name": "Domain Power (The Sword)",
+  "from": "Deity: Moradin (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "The Sword",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "damage",
+      "value": "+1d4",
+      "when": "melee weapons (one more die at the Cleric's 5th, 11th and 17th level)"
+     },
+     {
+      "key": "adv.check",
+      "value": 1,
+      "when": "Strength"
+     }
+    ]
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/r1BQaijAu1X5ZUcp#1": {
+  "name": "Order Power (The Holy Order of the Green)",
+  "from": "Deity: Chauntea (The Earth's Bloom) (Paladin)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Restrained by roots",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [
+     "restrained"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/yXlwof1VeX4jCRW9#1": {
+  "name": "Order Power (The Holy Order of the Green)",
+  "from": "Deity: Kossuth (Paladin)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Restrained by roots",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [
+     "restrained"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/YPVOgl3M1F2dlH7t#1": {
+  "name": "Order Power (The Black Order)",
+  "from": "Deity: Lolth (Paladin)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Frightened",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [
+     "frightened"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/YOdLHA6zN2WqlC4H#1": {
+  "name": "Order Power (The Holy Order of the Sword)",
+  "from": "Deity: Kord (The Brawler) (Paladin)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Knocked Prone",
+    "target": "target",
+    "rounds": 0,
+    "statuses": [
+     "prone"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/Ju7JIx0MgXMnapCU#1": {
+  "name": "Order Power (The Black Order)",
+  "from": "Deity: Asmodeus (Paladin)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Frightened",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [
+     "frightened"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/9tP76uPUTS2uBtEB#1": {
+  "name": "Order Power (The Holy Order of the Sword)",
+  "from": "Deity: Laduguer (Aspect of Moradin) (Paladin)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Knocked Prone",
+    "target": "target",
+    "rounds": 0,
+    "statuses": [
+     "prone"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/hsCXSaF0zswRaEBL#1": {
+  "name": "Domain Power (The Black Domain)",
+  "from": "Deity: Shune the Vile (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Stunned",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [
+     "stunned"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/6gjJu1Rcgk4MhDpu#1": {
+  "name": "Domain Power (The Sword)",
+  "from": "Deity: Kord (The Brawler) (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "The Sword",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "damage",
+      "value": "+1d4",
+      "when": "melee weapons (one more die at the Cleric's 5th, 11th and 17th level)"
+     },
+     {
+      "key": "adv.check",
+      "value": 1,
+      "when": "Strength"
+     }
+    ]
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/SIFJT8wqiMDoQv8K#1": {
+  "name": "Domain Power (The Black Domain)",
+  "from": "Deity: Maglubiyet (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Stunned",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [
+     "stunned"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/TAikmbXVw83skTzs#1": {
+  "name": "Domain Power (The Black Domain)",
+  "from": "Deity: Asmodeus (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Stunned",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [
+     "stunned"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/mNoEXxIRTePrBDir#1": {
+  "name": "Domain Power (The Shield)",
+  "from": "Deity: Helm (The Vigilant End) (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "The Shield",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "ac",
+      "value": 2,
+      "when": "while within 30ft of the Cleric"
+     }
+    ]
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/WoO0lsOv9FGiDwm1#1": {
+  "name": "Domain Power (The Green)",
+  "from": "Deity: Eldath (The Verdant Peace) (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Calmed",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "note.attack",
+      "value": "Calmed: it takes no hostile action; harming it or its allies ends the calm.",
+      "when": ""
+     }
+    ]
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/qzrGc281RDjZkcCx#1": {
+  "name": "Order Power (The Holy Order of the Sword)",
+  "from": "Deity: Moradin (Paladin)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Knocked Prone",
+    "target": "target",
+    "rounds": 0,
+    "statuses": [
+     "prone"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/A4pxUpX2mJVk0SAw#1": {
+  "name": "Order Power (The Black Order)",
+  "from": "Deity: Shune the Vile (Paladin)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Frightened",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [
+     "frightened"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/rEvQ0gjWuGoA1Wa8#1": {
+  "name": "Domain Power (The Shield)",
+  "from": "Deity: Torm (The Enduring Duty) (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "The Shield",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "ac",
+      "value": 2,
+      "when": "while within 30ft of the Cleric"
+     }
+    ]
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/Zi5kBGoBwuDPRGWq#1": {
+  "name": "Domain Power (The Black Domain)",
+  "from": "Deity: Shar (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Stunned",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [
+     "stunned"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/XUiByAKIE5aXn0aM#1": {
+  "name": "Order Power (The Black Order)",
+  "from": "Deity: Tiamat (Paladin)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Frightened",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [
+     "frightened"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/QsmJDYZSuAF7dLWR#1": {
+  "name": "Domain Power (The Black Domain)",
+  "from": "Deity: Auril (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Stunned",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [
+     "stunned"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/P57c91wfZjwiqr7d#1": {
+  "name": "Domain Power (The Shield)",
+  "from": "Deity: Yondalla (Aspect of Chauntea) (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "The Shield",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "ac",
+      "value": 2,
+      "when": "while within 30ft of the Cleric"
+     }
+    ]
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/vpYnlGAK64h60WUJ#1": {
+  "name": "Order Power (The Black Order)",
+  "from": "Deity: Maglubiyet (Paladin)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Frightened",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [
+     "frightened"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/5x3tWsbSELfsrgiq#1": {
+  "name": "Domain Power (The Shield)",
+  "from": "Deity: Abadar (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "The Shield",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "ac",
+      "value": 2,
+      "when": "while within 30ft of the Cleric"
+     }
+    ]
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/CGqib1vyBreeQY3w#1": {
+  "name": "Domain Power (The Sword)",
+  "from": "Deity: Laduguer (Aspect of Moradin) (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "The Sword",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "damage",
+      "value": "+1d4",
+      "when": "melee weapons (one more die at the Cleric's 5th, 11th and 17th level)"
+     },
+     {
+      "key": "adv.check",
+      "value": 1,
+      "when": "Strength"
+     }
+    ]
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/JKG2nshPWc6ORonE#1": {
+  "name": "Order Power (The Holy Order of the Green)",
+  "from": "Deity: Grumbar (Paladin)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Restrained by roots",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [
+     "restrained"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/LOETtVhyOe8B9nJu#1": {
+  "name": "Order Power (The Black Order)",
+  "from": "Deity: Shar (Paladin)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Frightened",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [
+     "frightened"
+    ],
+    "rules": []
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/ZV8gca3qW53LZpWa#1": {
+  "name": "Domain Power (The Shield)",
+  "from": "Deity: Corellon (Cleric)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "The Shield",
+    "target": "target",
+    "rounds": 10,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "ac",
+      "value": 2,
+      "when": "while within 30ft of the Cleric"
+     }
+    ]
+   }
+  ],
+  "rules": [],
+  "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
+  "manual": "Range, saves and who it reaches are by the text.",
   "confidence": "high"
  }
 }

@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Cestus</p><p><strong>Granted power:</strong> Tenet: Ease the suffering of others, even at cost to yourself. <strong>Advantage</strong> on First Aid/Healing checks. Once per day: heal a creature for <strong>2d8</strong> + Wisdom modifier HP.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7453614\">Ilmater</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Domain:</strong> The Dawn</p><p><strong>Favoured weapon:</strong> Cestus</p><p><strong>Tenet:</strong> Ease the suffering of others, even at cost to yourself.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on First Aid/Healing checks.</p><p><strong>Domain Power (once per day):</strong> Heal a creature for <strong>2d8</strong> + your Wisdom modifier HP.</p><p><strong>Standing:</strong> A night spent at a shrine of the Domain's gods heals you and your companions as a full day's rest.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7453614\">Ilmater</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,9 +14,30 @@
   "className": "Cleric",
   "features": [
    {
-    "name": "Granted Power (Ilmater)",
+    "name": "Perk (Ilmater)",
     "level": 1,
-    "description": "<p>Tenet: Ease the suffering of others, even at cost to yourself. <strong>Advantage</strong> on First Aid/Healing checks. Once per day: heal a creature for <strong>2d8</strong> + Wisdom modifier HP.</p><p><strong>Favoured weapon:</strong> Cestus</p>",
+    "description": "<p><strong>Tenet:</strong> Ease the suffering of others, even at cost to yourself.</p><p><strong>Advantage</strong> on First Aid/Healing checks.</p><p><strong>Favoured weapon:</strong> Cestus</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": "",
+    "rules": [
+     {
+      "key": "adv.skill",
+      "value": "1",
+      "when": "First Aid/Healing",
+      "label": ""
+     }
+    ],
+    "toggle": false,
+    "active": false
+   },
+   {
+    "name": "Domain Power (The Dawn)",
+    "level": 1,
+    "description": "<p>Heal a creature for <strong>2d8</strong> + your Wisdom modifier HP.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p><p>Its dice gain one more die at 5th, 11th and 17th level, as a cantrip's.</p>",
     "uses": {
      "value": 1,
      "max": 1,
@@ -26,18 +47,18 @@
     "save": "",
     "activities": [
      {
-      "name": "Healing",
+      "name": "Heal",
       "kind": "heal",
-      "formula": "{1:2, 5:3, 11:4, 17:5}d8 + @wis.mod",
+      "formula": "(2 + min(3, floor((@cl + 1) / 6)))d8 + @wis.mod",
       "damageType": "",
       "ability": "",
       "save": "",
-      "text": "Heal a creature for 2d8 + your Wisdom modifier (one more die at 5th, 11th and 17th level).",
+      "text": "Heal a creature for 2d8 + your Wisdom modifier HP (one more d8 at 5th, 11th and 17th level).",
       "minLevel": 0,
       "maxLevel": 0,
       "cost": 1,
       "per": "",
-      "target": "",
+      "target": "one",
       "removeConditions": false,
       "bonus": "",
       "count": "",
@@ -52,29 +73,35 @@
       "effect": "",
       "spendAny": false
      }
-    ],
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "First Aid/Healing",
-      "label": ""
-     }
-    ],
-    "toggle": false,
-    "active": false
+    ]
+   },
+   {
+    "name": "Standing (The Dawn)",
+    "level": 1,
+    "description": "<p>A night spent at a shrine of the Domain's gods heals you and your companions as a full day's rest.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
    }
   ],
   "alignment": "Lawful Good"
  },
  "effects": [],
  "folder": "BvV6hkqX5gKg1kym",
- "sort": 13,
+ "sort": 9,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "sun",
+   "pantheon": "Tarielian",
+   "group": "The Dawn",
+   "groupKind": "Domain",
+   "god": "Ilmater",
    "wiki": "https://app.kanka.io/w/198952/entities/7453614"
   }
  }

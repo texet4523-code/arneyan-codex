@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Pick, Heavy</p><p><strong>Granted power:</strong> Tenet: Take what you can hold, and hoard what you take. <strong>Advantage</strong> on Intimidation. Choose acid, cold, fire, lightning or poison at 1st level: you have Resistance 5 to it. Once per day: exhale a <strong>15ft cone</strong> of that type (<strong>2d6</strong>, <strong>Reflex save</strong> for half).</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Evil, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/6459539\">Tiamat</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Domain:</strong> The Black Domain</p><p><strong>Favoured weapon:</strong> Pick, Heavy</p><p><strong>Tenet:</strong> Take what you can hold, and hoard what you take.</p><p><strong>Perk:</strong> Choose acid, cold, fire, lightning or poison at 1st level: you have Resistance 5 to it.</p><p><strong>Domain Power (once per day):</strong> One creature within <strong>30ft</strong> makes a <strong>Will save</strong> or is <strong>Stunned</strong> for <strong>1 round</strong>.</p><p><strong>Standing:</strong> Your god's cult carries a message or a small bribe for you anywhere in a city.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Evil, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/6459539\">Tiamat</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,39 +14,135 @@
   "className": "Cleric",
   "features": [
    {
-    "name": "Granted Power (Tiamat)",
+    "name": "Perk (Tiamat)",
     "level": 1,
-    "description": "<p>Tenet: Take what you can hold, and hoard what you take. <strong>Advantage</strong> on Intimidation. Choose acid, cold, fire, lightning or poison at 1st level: you have Resistance 5 to it. Once per day: exhale a <strong>15ft cone</strong> of that type (<strong>2d6</strong>, <strong>Reflex save</strong> for half).</p><p><strong>Favoured weapon:</strong> Pick, Heavy</p>",
+    "optionChoice": {
+     "label": "Resistance",
+     "max": "1",
+     "options": [
+      {
+       "name": "Acid",
+       "text": "Resistance 5 to acid.",
+       "rules": [
+        {
+         "key": "resist",
+         "value": "acid 5",
+         "when": "",
+         "label": "Perk (Tiamat)"
+        }
+       ]
+      },
+      {
+       "name": "Cold",
+       "text": "Resistance 5 to cold.",
+       "rules": [
+        {
+         "key": "resist",
+         "value": "cold 5",
+         "when": "",
+         "label": "Perk (Tiamat)"
+        }
+       ]
+      },
+      {
+       "name": "Fire",
+       "text": "Resistance 5 to fire.",
+       "rules": [
+        {
+         "key": "resist",
+         "value": "fire 5",
+         "when": "",
+         "label": "Perk (Tiamat)"
+        }
+       ]
+      },
+      {
+       "name": "Lightning",
+       "text": "Resistance 5 to lightning.",
+       "rules": [
+        {
+         "key": "resist",
+         "value": "lightning 5",
+         "when": "",
+         "label": "Perk (Tiamat)"
+        }
+       ]
+      },
+      {
+       "name": "Poison",
+       "text": "Resistance 5 to poison.",
+       "rules": [
+        {
+         "key": "resist",
+         "value": "poison 5",
+         "when": "",
+         "label": "Perk (Tiamat)"
+        }
+       ]
+      }
+     ]
+    },
+    "description": "<p><strong>Tenet:</strong> Take what you can hold, and hoard what you take.</p><p>Choose acid, cold, fire, lightning or poison at 1st level: you have Resistance 5 to it.</p><p><strong>Favoured weapon:</strong> Pick, Heavy</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": "",
+    "rules": [],
+    "toggle": false,
+    "active": false
+   },
+   {
+    "name": "Domain Power (The Black Domain)",
+    "level": 1,
+    "description": "<p>One creature within <strong>30ft</strong> makes a <strong>Will save</strong> or is <strong>Stunned</strong> for <strong>1 round</strong>.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
     "uses": {
      "value": 1,
      "max": 1,
      "per": "day",
      "formula": "1:1, 9:2"
     },
-    "save": "ref",
-    "damage": "(2+min(3, floor((@cl+1)/6)))d6",
-    "rules": [
+    "save": "will",
+    "applies": [
      {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Intimidation",
-      "label": ""
+      "name": "Stunned",
+      "target": "target",
+      "rounds": "1",
+      "statuses": [
+       "stunned"
+      ],
+      "rules": []
      }
-    ],
-    "toggle": false,
-    "active": false
+    ]
+   },
+   {
+    "name": "Standing (The Black Domain)",
+    "level": 1,
+    "description": "<p>Your god's cult carries a message or a small bribe for you anywhere in a city.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
    }
   ],
   "alignment": "Lawful Evil"
  },
  "effects": [],
  "folder": "BvV6hkqX5gKg1kym",
- "sort": 33,
+ "sort": 51,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "dragon",
+   "pantheon": "Dragon",
+   "group": "The Black Domain",
+   "groupKind": "Domain",
+   "god": "Tiamat",
    "wiki": "https://app.kanka.io/w/198952/entities/6459539"
   }
  }

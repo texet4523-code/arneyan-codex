@@ -64,7 +64,7 @@ export async function pickFromList(opts = {}) {
   const pic = e => e.img || img;
   // Every row the same picture (the ancestries share one icon): it says nothing, so the rows leave it out.
   const rowPics = new Set(entries.map(pic)).size > 1;
-  const text = e => `<span class="arn-pick-text"><span class="arn-pick-name">${esc(e.name)}</span>${e.meta ? `<span class="arn-pick-sub" title="${esc(e.meta)}">${esc(e.meta)}</span>` : ""}</span>`;
+  const text = e => `<span class="arn-pick-text"><span class="arn-pick-name">${e.badge ?? ""}${esc(e.name)}</span>${e.meta ? `<span class="arn-pick-sub" title="${esc(e.meta)}">${esc(e.meta)}</span>` : ""}</span>`;
   const picture = e => (rowPics && pic(e) ? `<img class="arn-pick-img" src="${esc(pic(e))}" alt="">` : "");
   const row = e => {
     const v = String(e.value);

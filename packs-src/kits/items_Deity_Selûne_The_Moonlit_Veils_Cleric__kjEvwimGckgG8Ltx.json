@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Morningstar</p><p><strong>Granted power:</strong> Tenet: Guide and shelter those lost in darkness.</p><ul><li><strong>Advantage</strong> on Insight checks.</li><li>Once per day: enter a willing creature's dream during a long rest and communicate freely within it.</li><li>Once per round, a creature that fails a save against your spell also cannot act out of turn until the end of its next turn. 9th level: in place of a second use, the dream reaches two willing creatures at once, wherever they sleep on this plane.</li></ul><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7453619\">Selûne</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Domain:</strong> The Dawn</p><p><strong>Favoured weapon:</strong> Morningstar</p><p><strong>Tenet:</strong> Guide and shelter those lost in darkness.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Insight checks.</p><p><strong>Domain Power (once per day):</strong> Heal a creature for <strong>2d8</strong> + your Wisdom modifier HP.</p><p><strong>Standing:</strong> A night spent at a shrine of the Domain's gods heals you and your companions as a full day's rest.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7453619\">Selûne</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,29 +14,51 @@
   "className": "Cleric",
   "features": [
    {
-    "name": "Granted Power (Selûne)",
+    "name": "Perk (Selûne)",
     "level": 1,
-    "description": "<p>Tenet: Guide and shelter those lost in darkness.</p><ul><li><strong>Advantage</strong> on Insight checks.</li><li>Once per day: enter a willing creature's dream during a long rest and communicate freely within it.</li><li>Once per round, a creature that fails a save against your spell also cannot act out of turn until the end of its next turn. 9th level: in place of a second use, the dream reaches two willing creatures at once, wherever they sleep on this plane.</li></ul><p><strong>Favoured weapon:</strong> Morningstar</p>",
+    "description": "<p><strong>Tenet:</strong> Guide and shelter those lost in darkness.</p><p><strong>Advantage</strong> on Insight checks.</p><p><strong>Favoured weapon:</strong> Morningstar</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": "",
+    "rules": [
+     {
+      "key": "adv.skill",
+      "value": "1",
+      "when": "Insight",
+      "label": ""
+     }
+    ],
+    "toggle": false,
+    "active": false
+   },
+   {
+    "name": "Domain Power (The Dawn)",
+    "level": 1,
+    "description": "<p>Heal a creature for <strong>2d8</strong> + your Wisdom modifier HP.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p><p>Its dice gain one more die at 5th, 11th and 17th level, as a cantrip's.</p>",
     "uses": {
      "value": 1,
      "max": 1,
-     "per": "day"
+     "per": "day",
+     "formula": "1:1, 9:2"
     },
     "save": "",
     "activities": [
      {
-      "name": "Dream walk",
-      "kind": "note",
-      "formula": "",
+      "name": "Heal",
+      "kind": "heal",
+      "formula": "(2 + min(3, floor((@cl + 1) / 6)))d8 + @wis.mod",
       "damageType": "",
       "ability": "",
       "save": "",
-      "text": "Once per day: enter a willing creature's dream during a long rest and communicate freely within it.",
+      "text": "Heal a creature for 2d8 + your Wisdom modifier HP (one more d8 at 5th, 11th and 17th level).",
       "minLevel": 0,
       "maxLevel": 0,
       "cost": 1,
       "per": "",
-      "target": "",
+      "target": "one",
       "removeConditions": false,
       "bonus": "",
       "count": "",
@@ -50,73 +72,36 @@
       "noDamage": false,
       "effect": "",
       "spendAny": false
-     },
-     {
-      "name": "Moonlit veil",
-      "kind": "note",
-      "formula": "",
-      "damageType": "",
-      "ability": "",
-      "save": "",
-      "text": "Once per round, a creature that fails a save against your spell also cannot act out of turn until the end of its next turn.",
-      "minLevel": 0,
-      "maxLevel": 0,
-      "cost": 0,
-      "per": "round",
-      "target": "",
-      "removeConditions": false,
-      "bonus": "",
-      "count": "",
-      "weapons": "",
-      "disadvantage": "",
-      "disUntil": 0,
-      "damageBonus": "",
-      "noStack": "",
-      "targetLevel": "",
-      "reaction": false,
-      "noDamage": false,
-      "effect": "Moonlit Veil",
-      "spendAny": false
-     }
-    ],
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Insight",
-      "label": ""
-     }
-    ],
-    "toggle": false,
-    "active": false,
-    "applies": [
-     {
-      "name": "Moonlit Veil",
-      "target": "target",
-      "rounds": "1",
-      "statuses": [],
-      "rules": [
-       {
-        "key": "no.reactions",
-        "value": "1",
-        "when": "",
-        "label": ""
-       }
-      ]
      }
     ]
+   },
+   {
+    "name": "Standing (The Dawn)",
+    "level": 1,
+    "description": "<p>A night spent at a shrine of the Domain's gods heals you and your companions as a full day's rest.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
    }
   ],
   "alignment": "Chaotic Good"
  },
  "effects": [],
  "folder": "BvV6hkqX5gKg1kym",
- "sort": 7,
+ "sort": 10,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "sun",
+   "pantheon": "Tarielian",
+   "group": "The Dawn",
+   "groupKind": "Domain",
+   "god": "Selûne",
    "wiki": "https://app.kanka.io/w/198952/entities/7453619"
   }
  }

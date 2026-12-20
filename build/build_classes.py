@@ -172,6 +172,65 @@ def granted_spells(text, level):
     return {"grantSpells": out} if out else {}
 
 
+GOD_META = {}  # a deity kit's pantheon badge and group (flags.arneyan), by kit name
+# The pantheon badges (K455): the books' rules_src/badges drawings, copied to arneyan/assets/badges; names as the books' tooltips.
+PANTHEONS = {'sun': 'Tarielian', 'leaf': 'Elven', 'spider': 'Drow', 'anvil': 'Dwarven', 'hearth': 'Halfling', 'tusk': 'Orc',
+             'fang': 'Goblin', 'mountain': 'Giant', 'dragon': 'Dragon', 'flame': 'Elemental Lords', 'oak': 'Old Gods of Veradyna',
+             'horns': 'Dark powers'}
+TENETS = {}   # a god's tenet, from the Cleric's Domains (the Paladin's Holy Orders give the perk only: "each god's tenet is in the Cleric's Domains")
+
+
+def god_kit(cls, r, group):
+    """A deity kit (HB 0.10.189, K452; Kieran 20 Dec: one kit per god): the god's favoured weapon, tenet and perk, and its
+    Domain's or Holy Order's power (once a day, twice from 9th, once an encounter), 9th-level step and standing line.
+    The kit keeps its old name ("Deity: Torm (The Enduring Duty) (Cleric)", "Deity: Yondalla (Aspect of Chauntea)"),
+    so characters keep their kit. The pantheon badge ({{badge:sun}}) goes in its flags."""
+    assert group and group["power"] and group["standing"], f"{cls}: a deity row outside a group ({r[0]})"
+    cell = r[0].strip()
+    bm = re.match(r"^\{\{badge:(\w+)\}\}\s*", cell)
+    badge = bm.group(1) if bm else ""
+    assert not badge or (badge in PANTHEONS and os.path.exists(os.path.join(os.path.dirname(__file__), "..", "arneyan", "assets", "badges", badge + ".svg"))), f"unknown badge: {badge}"
+    cell = cell[bm.end():] if bm else cell
+    asp = re.match(r"^(.+?) \(Aspect of ([^;)]+)[;)]", cell)
+    god = f"{asp.group(1).strip()} (Aspect of {asp.group(2).strip()})" if asp else cell
+    short = god.split("(")[0].strip()
+    weapon = r[1].strip()
+    text = fix(r[2]).strip()
+    tm = re.match(r"^Tenet:\s*(.+?\.)\s*(.*)$", text)
+    tenet, perk = (tm.group(1), tm.group(2)) if tm else (TENETS.get(short, ""), text)
+    if cls == "Cleric" and tenet:
+        TENETS[short] = tenet
+    gname = group["name"]
+    power = group["power"]
+    dice = bool(re.search(r"\d+d\d+", power))
+    pdesc = (f"<p>{esc(power)}</p><p><strong>9th level:</strong> twice per day, but only once per encounter.</p>"
+             + (f"<p>Its dice gain one more die at 5th, 11th and 17th level, as a cantrip's.</p>" if dice else ""))
+    kb = HtmlBuf()
+    if asp:
+        kb.add(f"<p><strong>Aspect of {esc(asp.group(2).strip())}.</strong></p>")
+    kb.add(f"<p><strong>{'Holy Order' if cls == 'Paladin' else 'Domain'}:</strong> {esc(gname)}</p>"
+           f"<p><strong>Favoured weapon:</strong> {esc(weapon)}</p>"
+           + (f"<p><strong>Tenet:</strong> {esc(tenet)}</p>" if tenet else "")
+           + f"<p><strong>Perk:</strong> {esc(perk)}</p>"
+           f"<p><strong>{group['kind']} (once per day):</strong> {esc(power)}</p>"
+           f"<p><strong>Standing:</strong> {esc(group['standing'])}</p>")
+    # "Choose acid, cold, fire or lightning at 1st level: you have Resistance 5 to it" (Bahamut, Tiamat): a pick on the perk.
+    pick = {}
+    cm = re.search(r"Choose ([a-z, ]+?) at 1st level: you have Resistance (\d+) to it", perk)
+    if cm:
+        types = [x.strip() for x in re.split(r",| or ", cm.group(1)) if x.strip()]
+        pick = {"optionChoice": {"label": "Resistance", "max": "1", "options": [
+            {"name": t.capitalize(), "text": f"Resistance {cm.group(2)} to {t}.", "rules": [{"key": "resist", "value": f"{t} {cm.group(2)}", "when": "", "label": f"Perk ({short})"}]} for t in types]}}
+    feats = [
+        {"name": f"Perk ({short})", "level": 1, **pick,
+         "description": (f"<p><strong>Tenet:</strong> {esc(tenet)}</p>" if tenet else "") + f"<p>{esc(perk)}</p><p><strong>Favoured weapon:</strong> {esc(weapon)}</p>"},
+        {"name": f"{group['kind']} ({gname})", "level": 1, "description": pdesc},
+        {"name": f"Standing ({gname})", "level": 1, "description": f"<p>{esc(group['standing'])}</p>"},
+    ]
+    GOD_META[f"Deity: {god} ({cls})"] = {"badge": badge, "pantheon": PANTHEONS.get(badge, ""), "group": gname, "groupKind": "Holy Order" if cls == "Paladin" else "Domain", "god": short}
+    return (f"Deity: {god}", kb, feats)
+
+
 def build(icon_for_class):
     for path in sorted(glob.glob(os.path.join(SRC, "*.json"))):
         name = os.path.splitext(os.path.basename(path))[0]
@@ -187,6 +246,7 @@ def build(icon_for_class):
         feats = []
         cur_feat = None
         cur_level = 1
+        in_groups, group = False, None
         for kind, obj, info in walk_book(d):
             if kind == "table":
                 rows = obj
@@ -204,16 +264,7 @@ def build(icon_for_class):
                 if rows[0][0] == "Deity":
                     for r in rows[1:]:
                         if len(r) >= 3 and r[0]:
-                            # HB 0.10.183 (R-S117): an Aspect is its own row, marked "↳ Name (Aspect of Head; ...)", with its
-                            # own weapon and full text. Its kit keeps the 0.10.208 name, "Deity: Name (Aspect of Head)".
-                            asp = re.match(r"^↳\s*(.+?) \(Aspect of ([^;)]+)[;)]", r[0])
-                            god = f"{asp.group(1).strip()} (Aspect of {asp.group(2).strip()})" if asp else r[0]
-                            kb = HtmlBuf()
-                            if asp:
-                                kb.add(f"<p><strong>Aspect of {esc(asp.group(2).strip())}.</strong> Worshipped through its head god (Deities and Kits, Aspects).</p>")
-                            kb.add(f"<p><strong>Favoured weapon:</strong> {esc(r[1])}</p><p><strong>Granted power:</strong> {esc(fix(r[2]))}</p>")
-                            kits.append((f"Deity: {god}", kb, [{"name": f"Granted Power ({god.split('(')[0].strip()})", "level": 1,
-                                                                   "description": f"<p>{esc(fix(r[2]))}</p><p><strong>Favoured weapon:</strong> {esc(r[1])}</p>"}]))
+                            kits.append(god_kit(name, r, group))
                 target = cur_kit[1] if cur_kit else desc
                 target.add(table_html(rows))
                 continue
@@ -236,6 +287,20 @@ def build(icon_for_class):
                 (cur_kit[1] if cur_kit else desc).li(esc(text), lvl)
                 continue
             style = info["style"]
+            # HB 0.10.189 (K452): the Cleric's Domains and the Paladin's Holy Orders. A Heading 2 under "Kits: Domains" or
+            # "Kits: Holy Orders" starts a group; its "Domain Power" or "Order Power" and "Standing" lines go with every
+            # god in the table that follows (god_kit).
+            if style == "Heading 1":
+                in_groups = t.strip() in ("Kits: Domains", "Kits: Holy Orders")
+                group = None
+            elif style == "Heading 2" and in_groups:
+                group = {"name": t.strip(), "power": "", "standing": "", "kind": "Order Power" if name == "Paladin" else "Domain Power"}
+            elif group is not None and info["list"]:
+                gm = re.match(r"^(Domain Power|Order Power) \(once per day\):\s*(.+)$", t.strip())
+                if gm:
+                    group["power"] = gm.group(2).strip()
+                elif t.strip().startswith("Standing:"):
+                    group["standing"] = t.strip()[len("Standing:"):].strip()
             if style.startswith("Heading"):
                 cur_kit = None
                 if style == "Heading 1":
@@ -454,7 +519,11 @@ def build(icon_for_class):
                 cm = re.search(r"You use (\w+) in place of (\w+) for everything", re.sub(r"<[^>]+>", "", kf.get("description", "")))
                 if cm:
                     cast = {"Strength": "str", "Dexterity": "dex", "Constitution": "con", "Intelligence": "int", "Wisdom": "wis", "Charisma": "cha"}.get(cm.group(1), "")
-            item("kits", f"{kname} ({name})", "kit",
+            doc = item("kits", f"{kname} ({name})", "kit",
                  {"description": kb.html(), "source": {"book": "phb", "page": 0, "url": booksite.url("class", name)}, "className": name, "features": kfeats,
                   **({"castingAbility": cast} if cast else {})},
                  icon_for_class(name, kname), folder=fol, sort=i)
+            meta = GOD_META.get(f"{kname} ({name})")
+            if meta:
+                doc["flags"].setdefault("arneyan", {}).update(meta)
+                write("kits", doc)

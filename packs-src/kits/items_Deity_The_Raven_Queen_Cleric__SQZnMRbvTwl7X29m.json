@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Scythe</p><p><strong>Granted power:</strong> Tenet: Accept death when it comes, your own included.</p><ul><li><strong>Advantage</strong> on saves against instant-death effects.</li><li>Once per day: touch a willing creature and place it in suspended animation for up to <strong>1 hour</strong>: it does not bleed, age, or suffer poison or disease until it ends.</li><li>Allies within <strong>30ft</strong> who fall below <strong>0 HP</strong> do not bleed while you are conscious. 9th level: the suspended animation lasts up to a day.</li></ul><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7508945\">The Raven Queen</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Domain:</strong> The Last Rite</p><p><strong>Favoured weapon:</strong> Scythe</p><p><strong>Tenet:</strong> Accept death when it comes, your own included.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on saves against instant-death effects.</p><p><strong>Domain Power (once per day):</strong> Touch a willing creature and place it in suspended animation for up to <strong>1 hour</strong>: it does not bleed, age, or suffer poison or disease until it ends.</p><p><strong>Standing:</strong> A corpse you give last rites to can never rise as undead.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7508945\">The Raven Queen</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,14 +14,13 @@
   "className": "Cleric",
   "features": [
    {
-    "name": "Granted Power (The Raven Queen)",
+    "name": "Perk (The Raven Queen)",
     "level": 1,
-    "description": "<p>Tenet: Accept death when it comes, your own included.</p><ul><li><strong>Advantage</strong> on saves against instant-death effects.</li><li>Once per day: touch a willing creature and place it in suspended animation for up to <strong>1 hour</strong>: it does not bleed, age, or suffer poison or disease until it ends.</li><li>Allies within <strong>30ft</strong> who fall below <strong>0 HP</strong> do not bleed while you are conscious. 9th level: the suspended animation lasts up to a day.</li></ul><p><strong>Favoured weapon:</strong> Scythe</p>",
+    "description": "<p><strong>Tenet:</strong> Accept death when it comes, your own included.</p><p><strong>Advantage</strong> on saves against instant-death effects.</p><p><strong>Favoured weapon:</strong> Scythe</p>",
     "uses": {
-     "value": 1,
-     "max": 1,
-     "per": "day",
-     "formula": "1:1, 9:2"
+     "value": 0,
+     "max": 0,
+     "per": ""
     },
     "save": "",
     "rules": [
@@ -34,18 +33,46 @@
     ],
     "toggle": false,
     "active": false
+   },
+   {
+    "name": "Domain Power (The Last Rite)",
+    "level": 1,
+    "description": "<p>Touch a willing creature and place it in suspended animation for up to <strong>1 hour</strong>: it does not bleed, age, or suffer poison or disease until it ends.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": ""
+   },
+   {
+    "name": "Standing (The Last Rite)",
+    "level": 1,
+    "description": "<p>A corpse you give last rites to can never rise as undead.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
    }
   ],
   "alignment": "Lawful Neutral"
  },
  "effects": [],
  "folder": "BvV6hkqX5gKg1kym",
- "sort": 17,
+ "sort": 37,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "sun",
+   "pantheon": "Tarielian",
+   "group": "The Last Rite",
+   "groupKind": "Domain",
+   "god": "The Raven Queen",
    "wiki": "https://app.kanka.io/w/198952/entities/7508945"
   }
  }

@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Hammer, Light</p><p><strong>Granted power:</strong> <strong>Advantage</strong> on Craft and Smith checks. Once per day: repair a broken weapon or armour to full functionality instantly. Your Divine Mount wears god-forged barding: +2 AC, and its hits deal +<strong>1d6</strong> fire damage.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> True Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7508957\">Brigh</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> protect one inventor, workshop or idea from those who'd destroy it (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Holy Order:</strong> The Holy Order of the Lantern</p><p><strong>Favoured weapon:</strong> Hammer, Light</p><p><strong>Tenet:</strong> Make something new, and share what you learn.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Craft and Smith checks.</p><p><strong>Order Power (once per day):</strong> Reroll one of your own <strong>d20</strong> rolls.</p><p><strong>Standing:</strong> Once per day, repair a broken weapon or suit of armour to full use.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> True Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7508957\">Brigh</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> protect one inventor, workshop or idea from those who'd destroy it (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,45 +14,15 @@
   "className": "Paladin",
   "features": [
    {
-    "name": "Granted Power (Brigh)",
+    "name": "Perk (Brigh)",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on Craft and Smith checks. Once per day: repair a broken weapon or armour to full functionality instantly. Your Divine Mount wears god-forged barding: +2 AC, and its hits deal +<strong>1d6</strong> fire damage.</p><p><strong>Favoured weapon:</strong> Hammer, Light</p>",
+    "description": "<p><strong>Tenet:</strong> Make something new, and share what you learn.</p><p><strong>Advantage</strong> on Craft and Smith checks.</p><p><strong>Favoured weapon:</strong> Hammer, Light</p>",
     "uses": {
-     "value": 1,
-     "max": 1,
-     "per": "day",
-     "formula": "1:1, 9:2"
+     "value": 0,
+     "max": 0,
+     "per": ""
     },
     "save": "",
-    "activities": [
-     {
-      "name": "Repair",
-      "kind": "note",
-      "formula": "",
-      "damageType": "",
-      "ability": "",
-      "save": "",
-      "text": "Once per day: repair a broken weapon or armour to full functionality instantly.",
-      "minLevel": 0,
-      "maxLevel": 0,
-      "cost": 1,
-      "per": "",
-      "target": "",
-      "removeConditions": false,
-      "bonus": "",
-      "count": "",
-      "weapons": "",
-      "disadvantage": "",
-      "disUntil": 0,
-      "damageBonus": "",
-      "noStack": "",
-      "targetLevel": "",
-      "reaction": false,
-      "noDamage": false,
-      "effect": "",
-      "spendAny": false
-     }
-    ],
     "rules": [
      {
       "key": "adv.skill",
@@ -63,18 +33,46 @@
     ],
     "toggle": false,
     "active": false
+   },
+   {
+    "name": "Order Power (The Holy Order of the Lantern)",
+    "level": 1,
+    "description": "<p>Reroll one of your own <strong>d20</strong> rolls.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": ""
+   },
+   {
+    "name": "Standing (The Holy Order of the Lantern)",
+    "level": 1,
+    "description": "<p>Once per day, repair a broken weapon or suit of armour to full use.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day"
+    },
+    "save": ""
    }
   ],
   "alignment": "True Neutral"
  },
  "effects": [],
  "folder": "mIhASUBfo5Vwdimb",
- "sort": 14,
+ "sort": 34,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "sun",
+   "pantheon": "Tarielian",
+   "group": "The Holy Order of the Lantern",
+   "groupKind": "Holy Order",
+   "god": "Brigh",
    "wiki": "https://app.kanka.io/w/198952/entities/7508957"
   }
  }

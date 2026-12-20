@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Improvised weapon</p><p><strong>Granted power:</strong> <strong>Advantage</strong> on unsettling-presence Intimidation. Once per day, when your Smite hits, the target makes a <strong>Will save</strong> or is <strong>Stunned</strong> for <strong>1 round</strong>.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Evil, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7527378\">Tharizdun</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> unmake one thing the gods made (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Holy Order:</strong> The Black Order</p><p><strong>Favoured weapon:</strong> Improvised weapon</p><p><strong>Tenet:</strong> Serve the old and patient thing.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on unsettling-presence Intimidation.</p><p><strong>Order Power (once per day):</strong> When your Smite hits, every enemy within <strong>15ft</strong> of you makes a <strong>Will save</strong> or is <strong>Frightened</strong> for <strong>1 minute</strong>, repeating the save at the end of each of its turns.</p><p><strong>Standing:</strong> In any town where your god's cult works, it hides you and your companions for a night.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Evil, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7527378\">Tharizdun</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> unmake one thing the gods made (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,16 +14,15 @@
   "className": "Paladin",
   "features": [
    {
-    "name": "Granted Power (Tharizdun)",
+    "name": "Perk (Tharizdun)",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on unsettling-presence Intimidation. Once per day, when your Smite hits, the target makes a <strong>Will save</strong> or is <strong>Stunned</strong> for <strong>1 round</strong>.</p><p><strong>Favoured weapon:</strong> Improvised weapon</p>",
+    "description": "<p><strong>Tenet:</strong> Serve the old and patient thing.</p><p><strong>Advantage</strong> on unsettling-presence Intimidation.</p><p><strong>Favoured weapon:</strong> Improvised weapon</p>",
     "uses": {
-     "value": 1,
-     "max": 1,
-     "per": "day",
-     "formula": "1:1, 9:2"
+     "value": 0,
+     "max": 0,
+     "per": ""
     },
-    "save": "will",
+    "save": "",
     "rules": [
      {
       "key": "adv.skill",
@@ -34,18 +33,57 @@
     ],
     "toggle": false,
     "active": false
+   },
+   {
+    "name": "Order Power (The Black Order)",
+    "level": 1,
+    "description": "<p>When your Smite hits, every enemy within <strong>15ft</strong> of you makes a <strong>Will save</strong> or is <strong>Frightened</strong> for <strong>1 minute</strong>, repeating the save at the end of each of its turns.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": "will",
+    "applies": [
+     {
+      "name": "Frightened",
+      "target": "target",
+      "rounds": "10",
+      "statuses": [
+       "frightened"
+      ],
+      "rules": []
+     }
+    ]
+   },
+   {
+    "name": "Standing (The Black Order)",
+    "level": 1,
+    "description": "<p>In any town where your god's cult works, it hides you and your companions for a night.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
    }
   ],
   "alignment": "Chaotic Evil"
  },
  "effects": [],
  "folder": "mIhASUBfo5Vwdimb",
- "sort": 50,
+ "sort": 46,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "horns",
+   "pantheon": "Dark powers",
+   "group": "The Black Order",
+   "groupKind": "Holy Order",
+   "god": "Tharizdun",
    "wiki": "https://app.kanka.io/w/198952/entities/7527378"
   }
  }

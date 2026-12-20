@@ -8,6 +8,7 @@
  * Opened from a character's sheet or the Browser adding to one, it has "Add to <name>" too.
  */
 import { ARNEYAN } from "./config.mjs";
+import { badgeOf, badgeHtml } from "./badges.mjs";
 
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
 const SYS = "arneyan";
@@ -148,14 +149,16 @@ export class ArneyanClassInfo extends HandlebarsApplicationMixin(ApplicationV2) 
     const kits = [];
     const pack = game.packs.get(`${SYS}.kits`);
     if (pack) {
-      const index = await pack.getIndex({ fields: ["system.className"] });
+      const index = await pack.getIndex({ fields: ["system.className", "flags.arneyan"] });
       const mine = [...index].filter(e => (e.system?.className ?? "") === base);
       const loaded = await Promise.all(mine.map(e => pack.getDocument(e._id).catch(() => null)));
       for (const k of loaded) {
         if (!k) continue;
         const m = k.name.match(/^([^:()]+):\s*(.+)$/);
+        // A god's kit (HB 0.10.189): under its Domain or Holy Order, with its pantheon badge.
+        const b = badgeOf(k);
         kits.push({ uuid: k.uuid, name: (m ? m[2] : k.name).replace(new RegExp(`\\s*\\(${base.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\)$`), ""),
-          group: m ? m[1] : "", text: await enrich(k.system.description),
+          group: b?.group || (m ? m[1] : ""), badge: badgeHtml(k), pantheon: b?.pantheon ?? "", text: await enrich(k.system.description),
           features: (k.system.features ?? []).map(f => ({ name: f.name, level: f.level ? ordinal(f.level) : "" })) });
       }
       kits.sort((a, b) => a.group.localeCompare(b.group) || a.name.localeCompare(b.name));

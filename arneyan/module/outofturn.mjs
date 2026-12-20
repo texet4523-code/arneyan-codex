@@ -37,8 +37,8 @@ export const PROMPTS = [
   // Swashbuckler: Perfect Parry (15th) and The Last Word (20th, once per encounter).
   { item: "Perfect Parry", label: "Perfect Parry", card: true, on: "hit", who: "self", melee: true, text: "Perfect Parry: if your Parry roll is a natural 16 or higher, it succeeds whatever the attack roll was, and you also Riposte, at no cost." },
   { item: "The Last Word", on: "hit", who: "self", text: "The Last Word (once per encounter): this hit misses instead, no roll and no Flourish Manoeuvre. A melee attack: Riposte it if you have a Flourish Manoeuvre left this round (a critical hit if it hits)." },
-  // Zindel of Mournas's Granted Power (once per day): take an ally's hit (a Paladin's reduced by its Charisma modifier).
-  { item: "Granted Power (Zindel of Mournas)", on: "hit", who: "ally", range: 30, text: "Once per day: you take this hit's damage instead (a Paladin takes it reduced by its Charisma modifier)." },
+  // The Holy Order of the Shield's Order Power (HB 0.10.189; once per day, twice from 9th): take an ally's hit in your Aura of Courage.
+  { item: "Order Power (The Holy Order of the Shield)", on: "hit", who: "ally", range: "aura", text: "Order Power (once per day, twice from 9th but once per encounter): you take this hit's damage instead, reduced by your Charisma modifier." },
   { item: "Glamour", act: "Misdirect", on: "hit", who: "self", need: "glamour", text: "Misdirect: spend 1 Glamour ({left} left). The attacker makes a Will save, DC {dc}; on a failure the hit lands on an illusory double and misses. Click, then the attacker rolls the save from the card." },
   { item: "Glamour", act: "Misdirect", on: "hit", who: "ally", range: 30, level: ["Illusionist", 5], need: "glamour", text: "Misdirect for an ally within 30ft: spend 1 Glamour ({left} left). The attacker makes a Will save, DC {dc}; on a failure the hit lands on an illusory double and misses. Click, then the attacker rolls the save from the card." },
   { item: "Deflect (Dexterity)", act: "Deflect", on: "hit", who: "self", need: "deflect", text: "Deflect: a Dexterity check against the attack roll; on a success it does no damage." },

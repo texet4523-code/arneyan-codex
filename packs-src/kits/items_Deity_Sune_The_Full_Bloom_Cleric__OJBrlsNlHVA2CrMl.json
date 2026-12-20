@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Whip</p><p><strong>Granted power:</strong> Tenet: Seek out beauty and create it, and turn ugliness into something fair.</p><ul><li><strong>Advantage</strong> on Persuasion and Performance.</li><li>Once per day: one creature within <strong>30ft</strong> that can see you is <strong>Charmed</strong> by you for <strong>1 minute</strong> (<strong>Will save</strong> negates; it saves again whenever you or your allies harm it).</li></ul><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7453611\">Sune</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Domain:</strong> The Open Road</p><p><strong>Favoured weapon:</strong> Whip</p><p><strong>Tenet:</strong> Seek out beauty and create it, and turn ugliness into something fair.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Persuasion and Performance.</p><p><strong>Domain Power (once per day):</strong> End the <strong>Restrained</strong>, <strong>Grappled</strong> or <strong>Paralysed</strong> condition on yourself or an ally within <strong>30ft</strong>; that creature can then move <strong>15ft</strong> without provoking Attacks of Opportunity.</p><p><strong>Standing:</strong> Wayside shrines and wayhouses of the Domain's gods give you and your companions a free night and news of the road.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7453611\">Sune</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,16 +14,15 @@
   "className": "Cleric",
   "features": [
    {
-    "name": "Granted Power (Sune)",
+    "name": "Perk (Sune)",
     "level": 1,
-    "description": "<p>Tenet: Seek out beauty and create it, and turn ugliness into something fair.</p><ul><li><strong>Advantage</strong> on Persuasion and Performance.</li><li>Once per day: one creature within <strong>30ft</strong> that can see you is <strong>Charmed</strong> by you for <strong>1 minute</strong> (<strong>Will save</strong> negates; it saves again whenever you or your allies harm it).</li></ul><p><strong>Favoured weapon:</strong> Whip</p>",
+    "description": "<p><strong>Tenet:</strong> Seek out beauty and create it, and turn ugliness into something fair.</p><p><strong>Advantage</strong> on Persuasion and Performance.</p><p><strong>Favoured weapon:</strong> Whip</p>",
     "uses": {
-     "value": 1,
-     "max": 1,
-     "per": "day",
-     "formula": "1:1, 9:2"
+     "value": 0,
+     "max": 0,
+     "per": ""
     },
-    "save": "will",
+    "save": "",
     "rules": [
      {
       "key": "adv.skill",
@@ -34,18 +33,46 @@
     ],
     "toggle": false,
     "active": false
+   },
+   {
+    "name": "Domain Power (The Open Road)",
+    "level": 1,
+    "description": "<p>End the <strong>Restrained</strong>, <strong>Grappled</strong> or <strong>Paralysed</strong> condition on yourself or an ally within <strong>30ft</strong>; that creature can then move <strong>15ft</strong> without provoking Attacks of Opportunity.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": ""
+   },
+   {
+    "name": "Standing (The Open Road)",
+    "level": 1,
+    "description": "<p>Wayside shrines and wayhouses of the Domain's gods give you and your companions a free night and news of the road.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
    }
   ],
   "alignment": "Chaotic Good"
  },
  "effects": [],
  "folder": "BvV6hkqX5gKg1kym",
- "sort": 4,
+ "sort": 26,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "sun",
+   "pantheon": "Tarielian",
+   "group": "The Open Road",
+   "groupKind": "Domain",
+   "god": "Sune",
    "wiki": "https://app.kanka.io/w/198952/entities/7453611"
   }
  }

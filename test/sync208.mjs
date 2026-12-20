@@ -14,9 +14,9 @@ assert.equal(kit("Deity: Olidammara (The Laughing Rogue) (Cleric)").system.align
 
 // Aspects: the head god's Advantage line (Cleric) or other lines (Paladin), the Aspect's own weapon (HB 0.10.184) and power.
 const seh = kit("Deity: Sehanine Moonbow (Aspect of Corellon) (Cleric)");
-assert.match(plain(seh.system.features[0].description), /Tenet: Guide the dying on.*Advantage on saves vs charm and sleep\..*Once per day: send a dream message.*Favoured weapon: Staff/);   // HB 0.10.184: the Aspects' own weapons
+assert.match(plain(seh.system.features[0].description), /Tenet: Guide the dying on.*Advantage on saves vs charm and sleep\..*Favoured weapon: Staff/);   // HB 0.10.189: the daily power is the Domain's   // HB 0.10.184: the Aspects' own weapons
 const ladP = plain(kit("Deity: Laduguer (Aspect of Moradin) (Paladin)").system.features[0].description);
-assert.match(ladP, /can't be pushed or knocked Prone/); assert.match(ladP, /grow one size larger/); assert.ok(!/the stone heaves/.test(ladP), "the head's daily power gives way");
+assert.match(ladP, /Advantage on Perception checks underground/); assert.ok(!/the stone heaves/.test(ladP), "HB 0.10.189: no per-god daily power");
 const yon = plain(kit("Deity: Yondalla (Aspect of Chauntea) (Cleric)").system.features[0].description);
 assert.ok(/Advantage on Nature checks/.test(yon) && /Sword, Short/.test(yon) && !/entangle/.test(yon));
 // Eilistraee keeps her own weapon and passive, and her old kit's id (characters with her keep working).
@@ -26,7 +26,7 @@ assert.equal(kit("Deity: Eilistraee (Aspect of Corellon) (Paladin)")._id, "uR3ON
 for (const c of ["Cleric", "Paladin"]) for (const g of ["Yondalla", "Freya", "Sehanine Moonbow", "Rillifane Rallathil", "Labelas Enoreth", "Laduguer"]) {
   const k = kits.find(x => x.name.startsWith(`Deity: ${g} (Aspect of `) && x.name.endsWith(`(${c})`));
   assert.ok(k, `${g} ${c}`);
-  assert.equal(k.system.features[0].uses.formula, "1:1, 9:2", "twice a day from 9th, as every god's");
+  assert.equal(k.system.features[1].uses.formula, "1:1, 9:2", "the Domain's or Order's power: twice a day from 9th");
 }
 // Cyric is cut, and named for the GM on update; the seven cut gods appear nowhere.
 assert.ok(!kits.some(k => /Cyric/.test(k.name)));

@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Spear</p><p><strong>Granted power:</strong> Tenet: Conquer, and take what is yours. <strong>Advantage</strong> on Intimidation. Once per day: when you hit, deal +<strong>1d8</strong> damage and the target makes a <strong>Will save</strong> or is <strong>Frightened</strong> of you until the end of its next turn.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Evil, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7453620\">Gruumsh</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Domain:</strong> The Black Domain</p><p><strong>Favoured weapon:</strong> Spear</p><p><strong>Tenet:</strong> Conquer, and take what is yours.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Intimidation.</p><p><strong>Domain Power (once per day):</strong> One creature within <strong>30ft</strong> makes a <strong>Will save</strong> or is <strong>Stunned</strong> for <strong>1 round</strong>.</p><p><strong>Standing:</strong> Your god's cult carries a message or a small bribe for you anywhere in a city.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Evil, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7453620\">Gruumsh</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,72 +14,15 @@
   "className": "Cleric",
   "features": [
    {
-    "name": "Granted Power (Gruumsh)",
+    "name": "Perk (Gruumsh)",
     "level": 1,
-    "description": "<p>Tenet: Conquer, and take what is yours. <strong>Advantage</strong> on Intimidation. Once per day: when you hit, deal +<strong>1d8</strong> damage and the target makes a <strong>Will save</strong> or is <strong>Frightened</strong> of you until the end of its next turn.</p><p><strong>Favoured weapon:</strong> Spear</p>",
+    "description": "<p><strong>Tenet:</strong> Conquer, and take what is yours.</p><p><strong>Advantage</strong> on Intimidation.</p><p><strong>Favoured weapon:</strong> Spear</p>",
     "uses": {
-     "value": 1,
-     "max": 1,
-     "per": "day",
-     "formula": "1:1, 9:2"
+     "value": 0,
+     "max": 0,
+     "per": ""
     },
-    "save": "will",
-    "activities": [
-     {
-      "name": "Extra damage",
-      "kind": "damage",
-      "formula": "{1:1, 5:2, 11:3, 17:4}d8",
-      "damageType": "",
-      "ability": "",
-      "save": "",
-      "text": "When you hit: +1d8 damage (one more die at 5th, 11th and 17th level), and the target saves (below).",
-      "minLevel": 0,
-      "maxLevel": 0,
-      "cost": 1,
-      "per": "",
-      "target": "",
-      "removeConditions": false,
-      "bonus": "",
-      "count": "",
-      "weapons": "",
-      "disadvantage": "",
-      "disUntil": 0,
-      "damageBonus": "",
-      "noStack": "",
-      "targetLevel": "",
-      "reaction": false,
-      "noDamage": false,
-      "effect": "",
-      "spendAny": false
-     },
-     {
-      "name": "Frighten",
-      "kind": "save",
-      "formula": "",
-      "damageType": "",
-      "ability": "",
-      "save": "will",
-      "text": "After that hit: Will save or Frightened of you until the end of its next turn.",
-      "minLevel": 0,
-      "maxLevel": 0,
-      "cost": 0,
-      "per": "",
-      "target": "",
-      "removeConditions": false,
-      "bonus": "",
-      "count": "",
-      "weapons": "",
-      "disadvantage": "",
-      "disUntil": 0,
-      "damageBonus": "",
-      "noStack": "",
-      "targetLevel": "",
-      "reaction": false,
-      "noDamage": false,
-      "effect": "",
-      "spendAny": false
-     }
-    ],
+    "save": "",
     "rules": [
      {
       "key": "adv.skill",
@@ -90,18 +33,57 @@
     ],
     "toggle": false,
     "active": false
+   },
+   {
+    "name": "Domain Power (The Black Domain)",
+    "level": 1,
+    "description": "<p>One creature within <strong>30ft</strong> makes a <strong>Will save</strong> or is <strong>Stunned</strong> for <strong>1 round</strong>.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": "will",
+    "applies": [
+     {
+      "name": "Stunned",
+      "target": "target",
+      "rounds": "1",
+      "statuses": [
+       "stunned"
+      ],
+      "rules": []
+     }
+    ]
+   },
+   {
+    "name": "Standing (The Black Domain)",
+    "level": 1,
+    "description": "<p>Your god's cult carries a message or a small bribe for you anywhere in a city.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
    }
   ],
   "alignment": "Chaotic Evil"
  },
  "effects": [],
  "folder": "BvV6hkqX5gKg1kym",
- "sort": 29,
+ "sort": 49,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "tusk",
+   "pantheon": "Orc",
+   "group": "The Black Domain",
+   "groupKind": "Domain",
+   "god": "Gruumsh",
    "wiki": "https://app.kanka.io/w/198952/entities/7453620"
   }
  }

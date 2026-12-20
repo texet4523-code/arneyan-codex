@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Spear</p><p><strong>Granted power:</strong> Tenet: Defend your own, break every chain, and let no wrong go unanswered.</p><ul><li><strong>Advantage</strong> on saves against being <strong>Restrained</strong>, <strong>Grappled</strong> or <strong>Paralysed</strong>.</li><li>Once per day: end the <strong>Restrained</strong>, <strong>Grappled</strong> or <strong>Paralysed</strong> condition on yourself or an ally within <strong>30ft</strong>; that creature can then move <strong>15ft</strong> without provoking Attacks of Opportunity.</li></ul><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://arneyan-wiki.pages.dev/#/p/1795442039\">Trithereon</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Domain:</strong> The Open Road</p><p><strong>Favoured weapon:</strong> Spear</p><p><strong>Tenet:</strong> Defend your own, break every chain, and let no wrong go unanswered.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on saves against being <strong>Restrained</strong>, <strong>Grappled</strong> or <strong>Paralysed</strong>.</p><p><strong>Domain Power (once per day):</strong> End the <strong>Restrained</strong>, <strong>Grappled</strong> or <strong>Paralysed</strong> condition on yourself or an ally within <strong>30ft</strong>; that creature can then move <strong>15ft</strong> without provoking Attacks of Opportunity.</p><p><strong>Standing:</strong> Wayside shrines and wayhouses of the Domain's gods give you and your companions a free night and news of the road.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://arneyan-wiki.pages.dev/#/p/1795442039\">Trithereon</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,14 +14,13 @@
   "className": "Cleric",
   "features": [
    {
-    "name": "Granted Power (Trithereon)",
+    "name": "Perk (Trithereon)",
     "level": 1,
-    "description": "<p>Tenet: Defend your own, break every chain, and let no wrong go unanswered.</p><ul><li><strong>Advantage</strong> on saves against being <strong>Restrained</strong>, <strong>Grappled</strong> or <strong>Paralysed</strong>.</li><li>Once per day: end the <strong>Restrained</strong>, <strong>Grappled</strong> or <strong>Paralysed</strong> condition on yourself or an ally within <strong>30ft</strong>; that creature can then move <strong>15ft</strong> without provoking Attacks of Opportunity.</li></ul><p><strong>Favoured weapon:</strong> Spear</p>",
+    "description": "<p><strong>Tenet:</strong> Defend your own, break every chain, and let no wrong go unanswered.</p><p><strong>Advantage</strong> on saves against being <strong>Restrained</strong>, <strong>Grappled</strong> or <strong>Paralysed</strong>.</p><p><strong>Favoured weapon:</strong> Spear</p>",
     "uses": {
-     "value": 1,
-     "max": 1,
-     "per": "day",
-     "formula": "1:1, 9:2"
+     "value": 0,
+     "max": 0,
+     "per": ""
     },
     "save": "",
     "rules": [
@@ -34,18 +33,46 @@
     ],
     "toggle": false,
     "active": false
+   },
+   {
+    "name": "Domain Power (The Open Road)",
+    "level": 1,
+    "description": "<p>End the <strong>Restrained</strong>, <strong>Grappled</strong> or <strong>Paralysed</strong> condition on yourself or an ally within <strong>30ft</strong>; that creature can then move <strong>15ft</strong> without provoking Attacks of Opportunity.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": ""
+   },
+   {
+    "name": "Standing (The Open Road)",
+    "level": 1,
+    "description": "<p>Wayside shrines and wayhouses of the Domain's gods give you and your companions a free night and news of the road.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
    }
   ],
   "alignment": "Chaotic Good"
  },
  "effects": [],
  "folder": "BvV6hkqX5gKg1kym",
- "sort": 42,
+ "sort": 32,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "oak",
+   "pantheon": "Old Gods of Veradyna",
+   "group": "The Open Road",
+   "groupKind": "Domain",
+   "god": "Trithereon",
    "wiki": "https://arneyan-wiki.pages.dev/#/p/1795442039"
   }
  }

@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Sword, Bastard</p><p><strong>Granted power:</strong> Tenet: Never abandon a post or a charge you've accepted. +1 AC while using a shield. Once per day: for the encounter, attacks against a touched creature have <strong>Disadvantage</strong>.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/6278904\">Helm</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Domain:</strong> The Shield</p><p><strong>Favoured weapon:</strong> Sword, Bastard</p><p><strong>Tenet:</strong> Never abandon a post or a charge you've accepted.</p><p><strong>Perk:</strong> +1 AC while using a shield.</p><p><strong>Domain Power (once per day):</strong> For <strong>1 minute</strong>, you and allies within <strong>30ft</strong> of you gain +2 AC while they stay within <strong>30ft</strong> of you.</p><p><strong>Standing:</strong> Courts and magistrates of the Domain's faiths accept your word as sworn testimony.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/6278904\">Helm</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,14 +14,13 @@
   "className": "Cleric",
   "features": [
    {
-    "name": "Granted Power (Helm)",
+    "name": "Perk (Helm)",
     "level": 1,
-    "description": "<p>Tenet: Never abandon a post or a charge you've accepted. +1 AC while using a shield. Once per day: for the encounter, attacks against a touched creature have <strong>Disadvantage</strong>.</p><p><strong>Favoured weapon:</strong> Sword, Bastard</p>",
+    "description": "<p><strong>Tenet:</strong> Never abandon a post or a charge you've accepted.</p><p>+1 AC while using a shield.</p><p><strong>Favoured weapon:</strong> Sword, Bastard</p>",
     "uses": {
-     "value": 1,
-     "max": 1,
-     "per": "day",
-     "formula": "1:1, 9:2"
+     "value": 0,
+     "max": 0,
+     "per": ""
     },
     "save": "",
     "rules": [
@@ -33,35 +32,63 @@
      }
     ],
     "toggle": false,
-    "active": false,
+    "active": false
+   },
+   {
+    "name": "Domain Power (The Shield)",
+    "level": 1,
+    "description": "<p>For <strong>1 minute</strong>, you and allies within <strong>30ft</strong> of you gain +2 AC while they stay within <strong>30ft</strong> of you.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": "",
     "applies": [
      {
-      "name": "Helm's Guard",
+      "name": "The Shield",
       "target": "target",
-      "rounds": "encounter",
+      "rounds": "10",
       "statuses": [],
       "rules": [
        {
-        "key": "adv.against",
-        "value": "-1",
-        "when": "",
+        "key": "ac",
+        "value": "2",
+        "when": "while within 30ft of the Cleric",
         "label": ""
        }
       ]
      }
     ]
+   },
+   {
+    "name": "Standing (The Shield)",
+    "level": 1,
+    "description": "<p>Courts and magistrates of the Domain's faiths accept your word as sworn testimony.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
    }
   ],
   "alignment": "Lawful Neutral"
  },
  "effects": [],
  "folder": "BvV6hkqX5gKg1kym",
- "sort": 11,
+ "sort": 1,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "sun",
+   "pantheon": "Tarielian",
+   "group": "The Shield",
+   "groupKind": "Domain",
+   "god": "Helm",
    "wiki": "https://app.kanka.io/w/198952/entities/6278904"
   }
  }

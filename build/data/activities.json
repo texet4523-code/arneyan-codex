@@ -1965,137 +1965,6 @@
    "max": 0
   }
  },
- "Granted Power (Ilmater)|Deity: Ilmater (The Winter's Solace) (Cleric)": {
-  "activities": [
-   {
-    "name": "Healing",
-    "kind": "heal",
-    "formula": "{1:2, 5:3, 11:4, 17:5}d8 + @wis.mod",
-    "text": "Heal a creature for 2d8 + your Wisdom modifier (one more die at 5th, 11th and 17th level)."
-   }
-  ],
-  "confidence": "high",
-  "why": "Once/day: 2d8 + Wisdom modifier HP."
- },
- "Granted Power (Auril)|Deity: Auril (Cleric)": {
-  "activities": [
-   {
-    "name": "Cold strike",
-    "kind": "damage",
-    "formula": "{1:1, 5:2, 11:3, 17:4}d6",
-    "damageType": "cold",
-    "text": "On a weapon attack: +1d6 cold (one more die at 5th, 11th and 17th level), and the target's speed is halved for 1 round."
-   }
-  ],
-  "confidence": "high",
-  "why": "Once/day: +1d6 cold on a weapon attack."
- },
- "Granted Power (Auril)|Deity: Auril (Paladin)": {
-  "activities": [
-   {
-    "name": "Smite: cold",
-    "kind": "damage",
-    "formula": "{1:1, 9:2}d6",
-    "damageType": "cold",
-    "cost": 0,
-    "text": "With your Smite: +1d6 cold (+2d6 from 9th level), and the target's movement speed is halved for 1 round."
-   }
-  ],
-  "confidence": "high",
-  "why": "Smite rider, every Smite."
- },
- "Granted Power (Kossuth)|Deity: Kossuth (Paladin)": {
-  "activities": [
-   {
-    "name": "Smite: fire (1d6)",
-    "kind": "damage",
-    "formula": "1d6",
-    "damageType": "fire",
-    "cost": 0,
-    "text": "With your Smite: +1d6 fire."
-   },
-   {
-    "name": "Cone of fire",
-    "kind": "damage",
-    "formula": "{1:2, 5:3, 11:4, 17:5}d6",
-    "damageType": "fire",
-    "text": "Once per day: a 15ft cone of fire, Reflex save for half (one more die at 5th, 11th and 17th level)."
-   }
-  ],
-  "confidence": "high",
-  "why": "Smite +1d6 fire every Smite; once/day 2d6 fire cone, Reflex half."
- },
- "Granted Power (Bahamut)|Deity: Bahamut (Paladin)": {
-  "activities": [
-   {
-    "name": "Smite: your type",
-    "kind": "damage",
-    "formula": "{1:1, 9:2}d6",
-    "cost": 0,
-    "text": "With your Smite: +1d6 of the type you chose at 1st level (acid, cold, fire or lightning); +2d6 from 9th level."
-   }
-  ],
-  "confidence": "high",
-  "why": "Smite rider of the chosen type."
- },
- "Granted Power (Tiamat)|Deity: Tiamat (Paladin)": {
-  "activities": [
-   {
-    "name": "Smite: your type",
-    "kind": "damage",
-    "formula": "{1:1, 9:2}d6",
-    "cost": 0,
-    "text": "With your Smite: +1d6 of the type you chose at 1st level (acid, cold, fire, lightning or poison); +2d6 from 9th level."
-   }
-  ],
-  "confidence": "high",
-  "why": "Smite rider of the chosen type."
- },
- "Granted Power (Lolth)|Deity: Lolth (Paladin)": {
-  "activities": [
-   {
-    "name": "Smite on the Restrained (1d6)",
-    "kind": "damage",
-    "formula": "1d6",
-    "damageType": "poison",
-    "cost": 0,
-    "text": "Your Smite against a Restrained creature: +1d6 poison."
-   }
-  ],
-  "confidence": "high",
-  "why": "Smite rider against Restrained creatures; the webs keep the Reflex save."
- },
- "Granted Power (Drake)|Deity: Drake (Drakaenar) (Paladin)": {
-  "activities": [
-   {
-    "name": "Final attack",
-    "kind": "attacks",
-    "count": "1",
-    "text": "When reduced to 0 HP or below: one final attack before falling."
-   }
-  ],
-  "confidence": "high",
-  "why": "Once/day: one attack."
- },
- "Granted Power (Gruumsh)|Deity: Gruumsh (Cleric)": {
-  "activities": [
-   {
-    "name": "Extra damage",
-    "kind": "damage",
-    "formula": "{1:1, 5:2, 11:3, 17:4}d8",
-    "text": "When you hit: +1d8 damage (one more die at 5th, 11th and 17th level), and the target saves (below)."
-   },
-   {
-    "name": "Frighten",
-    "kind": "save",
-    "save": "will",
-    "cost": 0,
-    "text": "After that hit: Will save or Frightened of you until the end of its next turn."
-   }
-  ],
-  "confidence": "high",
-  "why": "Once/day: +1d8 on a hit and a Will save or Frightened."
- },
  "Necrotic Touch|Pale Master (Necromancer)": {
   "activities": [
    {
@@ -2300,49 +2169,6 @@
   ],
   "confidence": "high",
   "why": "Claw 1d6 at will; once/day Will save."
- },
- "Granted Power (Akadi)|Deity: Akadi (Cleric)": {
-  "activities": [],
-  "confidence": "high",
-  "why": "Once/day lightning strike: 3d6, Reflex save for half. HB 0.10.127: the count tracks the once-per-day lightning strike (twice from 9th); the once-per-encounter push is by hand. Daily dice gain one at 5th, 11th and 17th.",
-  "damage": "(3+min(3, floor((@cl+1)/6)))d6",
-  "damageType": "lightning",
-  "save": "ref",
-  "uses": {
-   "max": 1,
-   "per": "day",
-   "formula": "1:1, 9:2"
-  }
- },
- "Granted Power (Akadi)|Deity: Akadi (Paladin)": {
-  "activities": [],
-  "confidence": "high",
-  "why": "HB 0.10.127: once per day, when your Smite hits, lightning strikes the target for +3d6 lightning damage (no save); one more die at 5th, 11th and 17th, twice a day from 9th.",
-  "damage": "(3+min(3, floor((@cl+1)/6)))d6",
-  "damageType": "lightning",
-  "save": ""
- },
- "Granted Power (Bahamut)|Deity: Bahamut (Cleric)": {
-  "activities": [],
-  "confidence": "high",
-  "why": "Once/day 15ft cone of the chosen type: 2d6, Reflex half (type left to the player).",
-  "damage": "(2+min(3, floor((@cl+1)/6)))d6",
-  "save": "ref"
- },
- "Granted Power (Kossuth)|Deity: Kossuth (Cleric)": {
-  "activities": [],
-  "confidence": "high",
-  "why": "Once/day 15ft cone of fire: 2d6, Reflex half.",
-  "damage": "(2+min(3, floor((@cl+1)/6)))d6",
-  "damageType": "fire",
-  "save": "ref"
- },
- "Granted Power (Tiamat)|Deity: Tiamat (Cleric)": {
-  "activities": [],
-  "confidence": "high",
-  "why": "Once/day 15ft cone of the chosen type: 2d6, Reflex half (type left to the player).",
-  "damage": "(2+min(3, floor((@cl+1)/6)))d6",
-  "save": "ref"
  },
  "Bloodline Awakening|Void-blooded (Sorcerer)": {
   "activities": [],
@@ -2760,166 +2586,6 @@
   },
   "confidence": "high",
   "why": "Books v0.10.25 (R-B7): one Channel pool, Charisma modifier + 2 a day (minimum 3), +1 at 5th and 15th. Smite (1 use) from 1st, Turn Undead (1) 3rd, Heaven's Answer (2 uses) from 6th, its third option from 8th. HB v0.10.79/v0.10.80 (B-F73, B-F74). HB v0.10.86 (class rebuild, level cap 20): steps moved."
- },
- "Granted Power (Asmodeus)|Deity: Asmodeus (Cleric)": {
-  "activities": [
-   {
-    "name": "Bargain",
-    "kind": "save",
-    "save": "will",
-    "cost": 1,
-    "text": "Once per day: force a bargain to be honoured. A Will save negates."
-   },
-   {
-    "name": "Bound by your terms",
-    "kind": "note",
-    "cost": 0,
-    "per": "round",
-    "text": "Once per round, a creature that fails a save against your spell is bound by your terms: it cannot attack you until your next turn."
-   }
-  ],
-  "confidence": "high",
-  "why": "Once a day bargain (Will negates); on the first hit each round, Will save or it cannot attack you."
- },
- "Granted Power (Asmodeus)|Deity: Asmodeus (Paladin)": {
-  "activities": [
-   {
-    "name": "Bargain",
-    "kind": "save",
-    "save": "will",
-    "cost": 1,
-    "text": "Once per day: force a bargain to be honoured. A Will save negates."
-   },
-   {
-    "name": "Smite rider",
-    "kind": "save",
-    "save": "will",
-    "cost": 0,
-    "text": "When your Smite hits, offer terms: the creature makes a Will save or cannot attack you until your next turn."
-   }
-  ],
-  "confidence": "high",
-  "why": "Once-a-day power, and a rider when your Smite hits (HB v0.10.80)."
- },
- "Granted Power (Brigh)|Deity: Brigh (Cleric)": {
-  "activities": [
-   {
-    "name": "Repair",
-    "kind": "note",
-    "cost": 1,
-    "text": "Once per day: repair a broken weapon or armour to full functionality instantly."
-   },
-   {
-    "name": "Temper weapon",
-    "kind": "note",
-    "cost": 0,
-    "per": "round",
-    "effect": "Tempered Weapon",
-    "text": "Once per round, when you cast a spell, you can also temper an ally's weapon by touch: its next hit before your next turn deals +1d6 fire damage."
-   },
-   {
-    "name": "Temper armour",
-    "kind": "note",
-    "cost": 0,
-    "per": "round",
-    "effect": "Tempered Armour",
-    "text": "Once per round, when you cast a spell, you can also temper an ally's armour by touch: the next attack against it before your next turn has Disadvantage."
-   }
-  ],
-  "confidence": "high",
-  "why": "Once a day repair; tempering once per round (+1d6 fire on the ally's next hit, books v0.10.38 M2, or Disadvantage on the next attack against it)."
- },
- "Granted Power (Brigh)|Deity: Brigh (Paladin)": {
-  "activities": [
-   {
-    "name": "Repair",
-    "kind": "note",
-    "cost": 1,
-    "text": "Once per day: repair a broken weapon or armour to full functionality instantly."
-   }
-  ],
-  "confidence": "high",
-  "why": "Once a day: repair. The Divine Mount's barding (+2 AC, +1d6 fire on its hits) is the mount's (HB v0.10.80)."
- },
- "Granted Power (Selûne)|Deity: Selûne (The Moonlit Veils) (Cleric)": {
-  "activities": [
-   {
-    "name": "Dream walk",
-    "kind": "note",
-    "cost": 1,
-    "text": "Once per day: enter a willing creature's dream during a long rest and communicate freely within it."
-   },
-   {
-    "name": "Moonlit veil",
-    "kind": "note",
-    "cost": 0,
-    "per": "round",
-    "effect": "Moonlit Veil",
-    "text": "Once per round, a creature that fails a save against your spell also cannot act out of turn until the end of its next turn."
-   }
-  ],
-  "confidence": "high",
-  "why": "Once a day dream walk; on the first morningstar hit each round, Will save or no acting out of turn."
- },
- "Granted Power (Selûne)|Deity: Selûne (The Moonlit Veils) (Paladin)": {
-  "activities": [
-   {
-    "name": "Dream walk",
-    "kind": "note",
-    "cost": 1,
-    "text": "Once per day: enter a willing creature's dream during a long rest and communicate freely within it."
-   },
-   {
-    "name": "Smite rider",
-    "kind": "save",
-    "save": "will",
-    "cost": 0,
-    "effect": "Moonlit Veil",
-    "text": "A creature your Smite hits makes a Will save or cannot act out of turn until the end of its next turn."
-   }
-  ],
-  "confidence": "high",
-  "why": "Once-a-day power, and a rider when your Smite hits (HB v0.10.80)."
- },
- "Granted Power (Silvanus)|Deity: Silvanus (Cleric)": {
-  "activities": [
-   {
-    "name": "Speak with plants and animals",
-    "kind": "note",
-    "cost": 1,
-    "text": "Once per day: speak with plants and animals for 10 minutes."
-   },
-   {
-    "name": "Wild balance",
-    "kind": "note",
-    "cost": 0,
-    "per": "round",
-    "effect": "Silvanus: Slowed",
-    "text": "Once per round, a creature that fails a save against your spell also has its speed halved until its next turn."
-   }
-  ],
-  "confidence": "high",
-  "why": "Once a day speech with plants and animals; on the first maul hit each round, Reflex save or speed halved."
- },
- "Granted Power (Silvanus)|Deity: Silvanus (Paladin)": {
-  "activities": [
-   {
-    "name": "Speak with plants and animals",
-    "kind": "note",
-    "cost": 1,
-    "text": "Once per day: speak with plants and animals for 10 minutes."
-   },
-   {
-    "name": "Smite rider",
-    "kind": "save",
-    "save": "ref",
-    "cost": 0,
-    "effect": "Silvanus: Slowed",
-    "text": "A creature your Smite hits makes a Reflex save or its speed is halved until its next turn."
-   }
-  ],
-  "confidence": "high",
-  "why": "Once-a-day power, and a rider when your Smite hits (HB v0.10.80)."
  },
  "Patron Favour|Warlock": {
   "activities": [],
@@ -5012,5 +4678,90 @@
     "text": "At the start of your turn, an ally within 30ft that hasn't moved since the start of its last turn gains temporary HP equal to your Knight level until the start of your next turn (target it, then Temp HP)."
    }
   ]
+ },
+ "Domain Power (The Dawn)|Deity: Ilmater (The Winter's Solace) (Cleric)": {
+  "activities": [
+   {
+    "name": "Heal",
+    "kind": "heal",
+    "formula": "(2 + min(3, floor((@cl + 1) / 6)))d8 + @wis.mod",
+    "cost": 1,
+    "per": "",
+    "target": "one",
+    "text": "Heal a creature for 2d8 + your Wisdom modifier HP (one more d8 at 5th, 11th and 17th level).",
+    "minLevel": 0,
+    "removeConditions": false
+   }
+  ],
+  "confidence": "high",
+  "why": "HB 0.10.189 (R-S122): the Dawn's Domain Power, scaling as a cantrip."
+ },
+ "Domain Power (The Dawn)|Deity: Nocticula (Cleric)": {
+  "activities": [
+   {
+    "name": "Heal",
+    "kind": "heal",
+    "formula": "(2 + min(3, floor((@cl + 1) / 6)))d8 + @wis.mod",
+    "cost": 1,
+    "per": "",
+    "target": "one",
+    "text": "Heal a creature for 2d8 + your Wisdom modifier HP (one more d8 at 5th, 11th and 17th level).",
+    "minLevel": 0,
+    "removeConditions": false
+   }
+  ],
+  "confidence": "high",
+  "why": "HB 0.10.189 (R-S122): the Dawn's Domain Power, scaling as a cantrip."
+ },
+ "Domain Power (The Dawn)|Deity: Selûne (The Moonlit Veils) (Cleric)": {
+  "activities": [
+   {
+    "name": "Heal",
+    "kind": "heal",
+    "formula": "(2 + min(3, floor((@cl + 1) / 6)))d8 + @wis.mod",
+    "cost": 1,
+    "per": "",
+    "target": "one",
+    "text": "Heal a creature for 2d8 + your Wisdom modifier HP (one more d8 at 5th, 11th and 17th level).",
+    "minLevel": 0,
+    "removeConditions": false
+   }
+  ],
+  "confidence": "high",
+  "why": "HB 0.10.189 (R-S122): the Dawn's Domain Power, scaling as a cantrip."
+ },
+ "Domain Power (The Dawn)|Deity: Eilistraee (Aspect of Corellon) (Cleric)": {
+  "activities": [
+   {
+    "name": "Heal",
+    "kind": "heal",
+    "formula": "(2 + min(3, floor((@cl + 1) / 6)))d8 + @wis.mod",
+    "cost": 1,
+    "per": "",
+    "target": "one",
+    "text": "Heal a creature for 2d8 + your Wisdom modifier HP (one more d8 at 5th, 11th and 17th level).",
+    "minLevel": 0,
+    "removeConditions": false
+   }
+  ],
+  "confidence": "high",
+  "why": "HB 0.10.189 (R-S122): the Dawn's Domain Power, scaling as a cantrip."
+ },
+ "Domain Power (The Dawn)|Deity: Lathander (The Dawning Light) (Cleric)": {
+  "activities": [
+   {
+    "name": "Heal",
+    "kind": "heal",
+    "formula": "(2 + min(3, floor((@cl + 1) / 6)))d8 + @wis.mod",
+    "cost": 1,
+    "per": "",
+    "target": "one",
+    "text": "Heal a creature for 2d8 + your Wisdom modifier HP (one more d8 at 5th, 11th and 17th level).",
+    "minLevel": 0,
+    "removeConditions": false
+   }
+  ],
+  "confidence": "high",
+  "why": "HB 0.10.189 (R-S122): the Dawn's Domain Power, scaling as a cantrip."
  }
 }

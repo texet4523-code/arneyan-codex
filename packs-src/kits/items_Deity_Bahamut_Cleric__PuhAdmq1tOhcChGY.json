@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Glaive</p><p><strong>Granted power:</strong> Tenet: Defend the innocent, and vanquish evil where you find it.</p><ul><li>Choose acid, cold, fire or lightning at 1st level: you have Resistance 5 to it.</li><li>Once per day: exhale a <strong>15ft cone</strong> of that type (<strong>2d6</strong>, <strong>Reflex save</strong> for half).</li><li><strong>Advantage</strong> on saves against fear.</li></ul><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/6459549\">Bahamut</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Domain:</strong> The Shield</p><p><strong>Favoured weapon:</strong> Glaive</p><p><strong>Tenet:</strong> Defend the innocent, and vanquish evil where you find it.</p><p><strong>Perk:</strong> Choose acid, cold, fire or lightning at 1st level: you have Resistance 5 to it.</p><p><strong>Domain Power (once per day):</strong> For <strong>1 minute</strong>, you and allies within <strong>30ft</strong> of you gain +2 AC while they stay within <strong>30ft</strong> of you.</p><p><strong>Standing:</strong> Courts and magistrates of the Domain's faiths accept your word as sworn testimony.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/6459549\">Bahamut</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,39 +14,128 @@
   "className": "Cleric",
   "features": [
    {
-    "name": "Granted Power (Bahamut)",
+    "name": "Perk (Bahamut)",
     "level": 1,
-    "description": "<p>Tenet: Defend the innocent, and vanquish evil where you find it. Choose acid, cold, fire or lightning at 1st level: you have Resistance 5 to it. Once per day: exhale a <strong>15ft cone</strong> of that type (<strong>2d6</strong>, <strong>Reflex save</strong> for half). <strong>Advantage</strong> on saves against fear.</p><p><strong>Favoured weapon:</strong> Glaive</p>",
+    "optionChoice": {
+     "label": "Resistance",
+     "max": "1",
+     "options": [
+      {
+       "name": "Acid",
+       "text": "Resistance 5 to acid.",
+       "rules": [
+        {
+         "key": "resist",
+         "value": "acid 5",
+         "when": "",
+         "label": "Perk (Bahamut)"
+        }
+       ]
+      },
+      {
+       "name": "Cold",
+       "text": "Resistance 5 to cold.",
+       "rules": [
+        {
+         "key": "resist",
+         "value": "cold 5",
+         "when": "",
+         "label": "Perk (Bahamut)"
+        }
+       ]
+      },
+      {
+       "name": "Fire",
+       "text": "Resistance 5 to fire.",
+       "rules": [
+        {
+         "key": "resist",
+         "value": "fire 5",
+         "when": "",
+         "label": "Perk (Bahamut)"
+        }
+       ]
+      },
+      {
+       "name": "Lightning",
+       "text": "Resistance 5 to lightning.",
+       "rules": [
+        {
+         "key": "resist",
+         "value": "lightning 5",
+         "when": "",
+         "label": "Perk (Bahamut)"
+        }
+       ]
+      }
+     ]
+    },
+    "description": "<p><strong>Tenet:</strong> Defend the innocent, and vanquish evil where you find it.</p><p>Choose acid, cold, fire or lightning at 1st level: you have Resistance 5 to it.</p><p><strong>Favoured weapon:</strong> Glaive</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": "",
+    "rules": [],
+    "toggle": false,
+    "active": false
+   },
+   {
+    "name": "Domain Power (The Shield)",
+    "level": 1,
+    "description": "<p>For <strong>1 minute</strong>, you and allies within <strong>30ft</strong> of you gain +2 AC while they stay within <strong>30ft</strong> of you.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
     "uses": {
      "value": 1,
      "max": 1,
      "per": "day",
      "formula": "1:1, 9:2"
     },
-    "save": "ref",
-    "damage": "(2+min(3, floor((@cl+1)/6)))d6",
-    "rules": [
+    "save": "",
+    "applies": [
      {
-      "key": "adv.save",
-      "value": "1",
-      "when": "vs fear",
-      "label": ""
+      "name": "The Shield",
+      "target": "target",
+      "rounds": "10",
+      "statuses": [],
+      "rules": [
+       {
+        "key": "ac",
+        "value": "2",
+        "when": "while within 30ft of the Cleric",
+        "label": ""
+       }
+      ]
      }
-    ],
-    "toggle": false,
-    "active": false
+    ]
+   },
+   {
+    "name": "Standing (The Shield)",
+    "level": 1,
+    "description": "<p>Courts and magistrates of the Domain's faiths accept your word as sworn testimony.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
    }
   ],
   "alignment": "Lawful Good"
  },
  "effects": [],
  "folder": "BvV6hkqX5gKg1kym",
- "sort": 32,
+ "sort": 4,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "dragon",
+   "pantheon": "Dragon",
+   "group": "The Shield",
+   "groupKind": "Domain",
+   "god": "Bahamut",
    "wiki": "https://app.kanka.io/w/198952/entities/6459549"
   }
  }

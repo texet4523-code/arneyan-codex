@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Dart</p><p><strong>Granted power:</strong> You have Aura of Devotion from 1st level (<strong>10ft</strong> before 2nd level); from 9th level, allies make its new save with <strong>Advantage</strong>. Once per day, as your action: you and every ally within <strong>30ft</strong> end the <strong>Frightened</strong> condition and gain <strong>Advantage</strong> on saves against fear and charm for the encounter.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7760618\">Lliira</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> free one person from what stifles their joy (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Holy Order:</strong> The Holy Order of the Open Road</p><p><strong>Favoured weapon:</strong> Dart</p><p><strong>Tenet:</strong> Find joy and share it, and let no one stifle another's freedom.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Performance.</p><p><strong>Order Power (once per day):</strong> Reroll an attack you missed; if it then hits, it Smites without spending a use.</p><p><strong>Standing:</strong> <strong>Advantage</strong> on checks to talk your way past a gate, a toll or a border watch.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7760618\">Lliira</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> free one person from what stifles their joy (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,31 +14,65 @@
   "className": "Paladin",
   "features": [
    {
-    "name": "Granted Power (Lliira)",
+    "name": "Perk (Lliira)",
     "level": 1,
-    "description": "<p>You have Aura of Devotion from 1st level (<strong>10ft</strong> before 2nd level); from 9th level, allies make its new save with <strong>Advantage</strong>. Once per day, as your action: you and every ally within <strong>30ft</strong> end the <strong>Frightened</strong> condition and gain <strong>Advantage</strong> on saves against fear and charm for the encounter.</p><p><strong>Favoured weapon:</strong> Dart</p>",
+    "description": "<p><strong>Tenet:</strong> Find joy and share it, and let no one stifle another's freedom.</p><p><strong>Advantage</strong> on Performance.</p><p><strong>Favoured weapon:</strong> Dart</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": "",
+    "rules": [
+     {
+      "key": "adv.skill",
+      "value": "1",
+      "when": "Performance",
+      "label": ""
+     }
+    ],
+    "toggle": false,
+    "active": false
+   },
+   {
+    "name": "Order Power (The Holy Order of the Open Road)",
+    "level": 1,
+    "description": "<p>Reroll an attack you missed; if it then hits, it Smites without spending a use.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
     "uses": {
      "value": 1,
      "max": 1,
      "per": "day",
      "formula": "1:1, 9:2"
     },
-    "save": "",
-    "rules": [],
-    "toggle": false,
-    "active": false
+    "save": ""
+   },
+   {
+    "name": "Standing (The Holy Order of the Open Road)",
+    "level": 1,
+    "description": "<p><strong>Advantage</strong> on checks to talk your way past a gate, a toll or a border watch.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
    }
   ],
   "alignment": "Chaotic Good"
  },
  "effects": [],
  "folder": "mIhASUBfo5Vwdimb",
- "sort": 6,
+ "sort": 27,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "sun",
+   "pantheon": "Tarielian",
+   "group": "The Holy Order of the Open Road",
+   "groupKind": "Holy Order",
+   "god": "Lliira",
    "wiki": "https://app.kanka.io/w/198952/entities/7760618"
   }
  }

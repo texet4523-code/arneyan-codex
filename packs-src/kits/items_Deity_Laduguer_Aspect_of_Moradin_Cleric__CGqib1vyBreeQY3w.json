@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Aspect of Moradin.</strong> Worshipped through its head god (Deities and Kits, Aspects).</p><p><strong>Favoured weapon:</strong> Hammer, Light</p><p><strong>Granted power:</strong> Tenet: Endure, toil, and trust the clan alone. <strong>Advantage</strong> on Perception underground. Once per day: grow one size larger for <strong>1 minute</strong>: +<strong>1d4</strong> weapon damage and <strong>Advantage</strong> on Strength checks.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Evil, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10210005\">Laduguer</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Aspect of Moradin.</strong></p><p><strong>Domain:</strong> The Sword</p><p><strong>Favoured weapon:</strong> Hammer, Light</p><p><strong>Tenet:</strong> Endure, toil, and trust the clan alone.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Perception underground.</p><p><strong>Domain Power (once per day):</strong> For <strong>1 minute</strong>, you and allies within <strong>30ft</strong> deal +<strong>1d4</strong> damage with melee weapons and have <strong>Advantage</strong> on Strength checks.</p><p><strong>Standing:</strong> Hirelings and men-at-arms who heard your rite that morning don't flee while you stand.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Evil, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10210005\">Laduguer</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,14 +14,13 @@
   "className": "Cleric",
   "features": [
    {
-    "name": "Granted Power (Laduguer)",
+    "name": "Perk (Laduguer)",
     "level": 1,
-    "description": "<p>Tenet: Endure, toil, and trust the clan alone. <strong>Advantage</strong> on Perception underground. Once per day: grow one size larger for <strong>1 minute</strong>: +<strong>1d4</strong> weapon damage and <strong>Advantage</strong> on Strength checks.</p><p><strong>Favoured weapon:</strong> Hammer, Light</p>",
+    "description": "<p><strong>Tenet:</strong> Endure, toil, and trust the clan alone.</p><p><strong>Advantage</strong> on Perception underground.</p><p><strong>Favoured weapon:</strong> Hammer, Light</p>",
     "uses": {
-     "value": 1,
-     "max": 1,
-     "per": "day",
-     "formula": "1:1, 9:2"
+     "value": 0,
+     "max": 0,
+     "per": ""
     },
     "save": "",
     "rules": [
@@ -34,18 +33,68 @@
     ],
     "toggle": false,
     "active": false
+   },
+   {
+    "name": "Domain Power (The Sword)",
+    "level": 1,
+    "description": "<p>For <strong>1 minute</strong>, you and allies within <strong>30ft</strong> deal +<strong>1d4</strong> damage with melee weapons and have <strong>Advantage</strong> on Strength checks.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p><p>Its dice gain one more die at 5th, 11th and 17th level, as a cantrip's.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": "",
+    "applies": [
+     {
+      "name": "The Sword",
+      "target": "target",
+      "rounds": "10",
+      "statuses": [],
+      "rules": [
+       {
+        "key": "damage",
+        "value": "+1d4",
+        "when": "melee weapons (one more die at the Cleric's 5th, 11th and 17th level)",
+        "label": ""
+       },
+       {
+        "key": "adv.check",
+        "value": "1",
+        "when": "Strength",
+        "label": ""
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Standing (The Sword)",
+    "level": 1,
+    "description": "<p>Hirelings and men-at-arms who heard your rite that morning don't flee while you stand.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
    }
   ],
   "alignment": "Lawful Evil"
  },
  "effects": [],
  "folder": "BvV6hkqX5gKg1kym",
- "sort": 28,
+ "sort": 15,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "anvil",
+   "pantheon": "Dwarven",
+   "group": "The Sword",
+   "groupKind": "Domain",
+   "god": "Laduguer",
    "wiki": "https://app.kanka.io/w/198952/entities/10210005"
   }
  }

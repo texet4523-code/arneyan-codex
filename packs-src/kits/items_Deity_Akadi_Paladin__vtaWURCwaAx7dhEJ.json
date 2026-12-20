@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Flail, Heavy</p><p><strong>Granted power:</strong> <strong>Advantage</strong> on saves vs weather and elemental effects. Once per day, when your Smite hits, lightning strikes the target for +<strong>3d6</strong> lightning damage. No more than once on one Smite.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> True Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7455718\">Akadi</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> keep one road or sky-route open to all (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Holy Order:</strong> The Holy Order of the Open Road</p><p><strong>Favoured weapon:</strong> Flail, Heavy</p><p><strong>Tenet:</strong> Travel freely, and never cage what should fly.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on saves vs weather and elemental effects.</p><p><strong>Order Power (once per day):</strong> Reroll an attack you missed; if it then hits, it Smites without spending a use.</p><p><strong>Standing:</strong> <strong>Advantage</strong> on checks to talk your way past a gate, a toll or a border watch.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> True Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7455718\">Akadi</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> keep one road or sky-route open to all (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,18 +14,15 @@
   "className": "Paladin",
   "features": [
    {
-    "name": "Granted Power (Akadi)",
+    "name": "Perk (Akadi)",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on saves vs weather and elemental effects. Once per day, when your Smite hits, lightning strikes the target for +<strong>3d6</strong> lightning damage. No more than once on one Smite.</p><p><strong>Favoured weapon:</strong> Flail, Heavy</p>",
+    "description": "<p><strong>Tenet:</strong> Travel freely, and never cage what should fly.</p><p><strong>Advantage</strong> on saves vs weather and elemental effects.</p><p><strong>Favoured weapon:</strong> Flail, Heavy</p>",
     "uses": {
-     "value": 1,
-     "max": 1,
-     "per": "day",
-     "formula": "1:1, 9:2"
+     "value": 0,
+     "max": 0,
+     "per": ""
     },
     "save": "",
-    "damage": "(3+min(3, floor((@cl+1)/6)))d6",
-    "damageType": "lightning",
     "rules": [
      {
       "key": "adv.save",
@@ -36,18 +33,46 @@
     ],
     "toggle": false,
     "active": false
+   },
+   {
+    "name": "Order Power (The Holy Order of the Open Road)",
+    "level": 1,
+    "description": "<p>Reroll an attack you missed; if it then hits, it Smites without spending a use.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": ""
+   },
+   {
+    "name": "Standing (The Holy Order of the Open Road)",
+    "level": 1,
+    "description": "<p><strong>Advantage</strong> on checks to talk your way past a gate, a toll or a border watch.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
    }
   ],
   "alignment": "True Neutral"
  },
  "effects": [],
  "folder": "mIhASUBfo5Vwdimb",
- "sort": 36,
+ "sort": 30,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "flame",
+   "pantheon": "Elemental Lords",
+   "group": "The Holy Order of the Open Road",
+   "groupKind": "Holy Order",
+   "god": "Akadi",
    "wiki": "https://app.kanka.io/w/198952/entities/7455718"
   }
  }

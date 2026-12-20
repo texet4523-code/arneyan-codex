@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Aspect of Corellon.</strong> Worshipped through its head god (Deities and Kits, Aspects).</p><p><strong>Favoured weapon:</strong> Staff</p><p><strong>Granted power:</strong> <strong>Advantage</strong> on saves vs charm and sleep. Once per day, when your Smite hits: you learn its weakest save and any Vulnerability, and the next ally to hit it before your next turn deals +<strong>1d6</strong> damage.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10174536\">Labelas Enoreth</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> recover one lost work of elven hands, or guard one elven land (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Aspect of Corellon.</strong></p><p><strong>Holy Order:</strong> The Holy Order of the Lantern</p><p><strong>Favoured weapon:</strong> Staff</p><p><strong>Tenet:</strong> Take the long view, and remember what others forget.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on saves vs charm and sleep.</p><p><strong>Order Power (once per day):</strong> Reroll one of your own <strong>d20</strong> rolls.</p><p><strong>Standing:</strong> Once per day, repair a broken weapon or suit of armour to full use.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10174536\">Labelas Enoreth</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> recover one lost work of elven hands, or guard one elven land (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,14 +14,13 @@
   "className": "Paladin",
   "features": [
    {
-    "name": "Granted Power (Labelas Enoreth)",
+    "name": "Perk (Labelas Enoreth)",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on saves vs charm and sleep. Once per day, when your Smite hits: you learn its weakest save and any Vulnerability, and the next ally to hit it before your next turn deals +<strong>1d6</strong> damage.</p><p><strong>Favoured weapon:</strong> Staff</p>",
+    "description": "<p><strong>Tenet:</strong> Take the long view, and remember what others forget.</p><p><strong>Advantage</strong> on saves vs charm and sleep.</p><p><strong>Favoured weapon:</strong> Staff</p>",
     "uses": {
-     "value": 1,
-     "max": 1,
-     "per": "day",
-     "formula": "1:1, 9:2"
+     "value": 0,
+     "max": 0,
+     "per": ""
     },
     "save": "",
     "rules": [
@@ -34,18 +33,46 @@
     ],
     "toggle": false,
     "active": false
+   },
+   {
+    "name": "Order Power (The Holy Order of the Lantern)",
+    "level": 1,
+    "description": "<p>Reroll one of your own <strong>d20</strong> rolls.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": ""
+   },
+   {
+    "name": "Standing (The Holy Order of the Lantern)",
+    "level": 1,
+    "description": "<p>Once per day, repair a broken weapon or suit of armour to full use.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day"
+    },
+    "save": ""
    }
   ],
   "alignment": "Chaotic Good"
  },
  "effects": [],
  "folder": "mIhASUBfo5Vwdimb",
- "sort": 24,
+ "sort": 35,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "leaf",
+   "pantheon": "Elven",
+   "group": "The Holy Order of the Lantern",
+   "groupKind": "Holy Order",
+   "god": "Labelas Enoreth",
    "wiki": "https://app.kanka.io/w/198952/entities/10174536"
   }
  }

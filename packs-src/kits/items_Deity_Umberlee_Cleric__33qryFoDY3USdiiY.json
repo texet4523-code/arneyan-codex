@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Trident</p><p><strong>Granted power:</strong> Tenet: Pay the sea its tithe before every voyage. <strong>Advantage</strong> on Swim and water-based checks. Once per day: create a wave in a <strong>30ft line</strong>, <strong>5ft</strong> wide: creatures in it make a <strong>Fortitude save</strong> or are pushed <strong>15ft</strong> and knocked <strong>Prone</strong>.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Evil, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7453615\">Umberlee</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Domain:</strong> The Black Domain</p><p><strong>Favoured weapon:</strong> Trident</p><p><strong>Tenet:</strong> Pay the sea its tithe before every voyage.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Swim and water-based checks.</p><p><strong>Domain Power (once per day):</strong> One creature within <strong>30ft</strong> makes a <strong>Will save</strong> or is <strong>Stunned</strong> for <strong>1 round</strong>.</p><p><strong>Standing:</strong> Your god's cult carries a message or a small bribe for you anywhere in a city.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Evil, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7453615\">Umberlee</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,16 +14,15 @@
   "className": "Cleric",
   "features": [
    {
-    "name": "Granted Power (Umberlee)",
+    "name": "Perk (Umberlee)",
     "level": 1,
-    "description": "<p>Tenet: Pay the sea its tithe before every voyage. <strong>Advantage</strong> on Swim and water-based checks. Once per day: create a wave in a <strong>30ft line</strong>, <strong>5ft</strong> wide: creatures in it make a <strong>Fortitude save</strong> or are pushed <strong>15ft</strong> and knocked <strong>Prone</strong>.</p><p><strong>Favoured weapon:</strong> Trident</p>",
+    "description": "<p><strong>Tenet:</strong> Pay the sea its tithe before every voyage.</p><p><strong>Advantage</strong> on Swim and water-based checks.</p><p><strong>Favoured weapon:</strong> Trident</p>",
     "uses": {
-     "value": 1,
-     "max": 1,
-     "per": "day",
-     "formula": "1:1, 9:2"
+     "value": 0,
+     "max": 0,
+     "per": ""
     },
-    "save": "fort",
+    "save": "",
     "rules": [
      {
       "key": "adv.skill",
@@ -34,18 +33,57 @@
     ],
     "toggle": false,
     "active": false
+   },
+   {
+    "name": "Domain Power (The Black Domain)",
+    "level": 1,
+    "description": "<p>One creature within <strong>30ft</strong> makes a <strong>Will save</strong> or is <strong>Stunned</strong> for <strong>1 round</strong>.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": "will",
+    "applies": [
+     {
+      "name": "Stunned",
+      "target": "target",
+      "rounds": "1",
+      "statuses": [
+       "stunned"
+      ],
+      "rules": []
+     }
+    ]
+   },
+   {
+    "name": "Standing (The Black Domain)",
+    "level": 1,
+    "description": "<p>Your god's cult carries a message or a small bribe for you anywhere in a city.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
    }
   ],
   "alignment": "Chaotic Evil"
  },
  "effects": [],
  "folder": "BvV6hkqX5gKg1kym",
- "sort": 51,
+ "sort": 47,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "horns",
+   "pantheon": "Dark powers",
+   "group": "The Black Domain",
+   "groupKind": "Domain",
+   "god": "Umberlee",
    "wiki": "https://app.kanka.io/w/198952/entities/7453615"
   }
  }

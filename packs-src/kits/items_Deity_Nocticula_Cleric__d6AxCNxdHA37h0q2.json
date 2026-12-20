@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Whip</p><p><strong>Granted power:</strong> Tenet: Offer a second chance to anyone who truly seeks one. <strong>Advantage</strong> on saves vs charm and fear. Once per day, when a spell or weapon attack of yours damages one creature, you regain HP equal to half the damage dealt.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/9231262\">Nocticula</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Domain:</strong> The Dawn</p><p><strong>Favoured weapon:</strong> Whip</p><p><strong>Tenet:</strong> Offer a second chance to anyone who truly seeks one.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on saves vs charm and fear.</p><p><strong>Domain Power (once per day):</strong> Heal a creature for <strong>2d8</strong> + your Wisdom modifier HP.</p><p><strong>Standing:</strong> A night spent at a shrine of the Domain's gods heals you and your companions as a full day's rest.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/9231262\">Nocticula</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,14 +14,13 @@
   "className": "Cleric",
   "features": [
    {
-    "name": "Granted Power (Nocticula)",
+    "name": "Perk (Nocticula)",
     "level": 1,
-    "description": "<p>Tenet: Offer a second chance to anyone who truly seeks one. <strong>Advantage</strong> on saves vs charm and fear. Once per day, when a spell or weapon attack of yours damages one creature, you regain HP equal to half the damage dealt.</p><p><strong>Favoured weapon:</strong> Whip</p>",
+    "description": "<p><strong>Tenet:</strong> Offer a second chance to anyone who truly seeks one.</p><p><strong>Advantage</strong> on saves vs charm and fear.</p><p><strong>Favoured weapon:</strong> Whip</p>",
     "uses": {
-     "value": 1,
-     "max": 1,
-     "per": "day",
-     "formula": "1:1, 9:2"
+     "value": 0,
+     "max": 0,
+     "per": ""
     },
     "save": "",
     "rules": [
@@ -34,18 +33,75 @@
     ],
     "toggle": false,
     "active": false
+   },
+   {
+    "name": "Domain Power (The Dawn)",
+    "level": 1,
+    "description": "<p>Heal a creature for <strong>2d8</strong> + your Wisdom modifier HP.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p><p>Its dice gain one more die at 5th, 11th and 17th level, as a cantrip's.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": "",
+    "activities": [
+     {
+      "name": "Heal",
+      "kind": "heal",
+      "formula": "(2 + min(3, floor((@cl + 1) / 6)))d8 + @wis.mod",
+      "damageType": "",
+      "ability": "",
+      "save": "",
+      "text": "Heal a creature for 2d8 + your Wisdom modifier HP (one more d8 at 5th, 11th and 17th level).",
+      "minLevel": 0,
+      "maxLevel": 0,
+      "cost": 1,
+      "per": "",
+      "target": "one",
+      "removeConditions": false,
+      "bonus": "",
+      "count": "",
+      "weapons": "",
+      "disadvantage": "",
+      "disUntil": 0,
+      "damageBonus": "",
+      "noStack": "",
+      "targetLevel": "",
+      "reaction": false,
+      "noDamage": false,
+      "effect": "",
+      "spendAny": false
+     }
+    ]
+   },
+   {
+    "name": "Standing (The Dawn)",
+    "level": 1,
+    "description": "<p>A night spent at a shrine of the Domain's gods heals you and your companions as a full day's rest.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
    }
   ],
   "alignment": "Chaotic Neutral"
  },
  "effects": [],
  "folder": "BvV6hkqX5gKg1kym",
- "sort": 19,
+ "sort": 11,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "sun",
+   "pantheon": "Tarielian",
+   "group": "The Dawn",
+   "groupKind": "Domain",
+   "god": "Nocticula",
    "wiki": "https://app.kanka.io/w/198952/entities/9231262"
   }
  }

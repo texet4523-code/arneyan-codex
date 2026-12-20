@@ -149,7 +149,7 @@
         <span class="arn-hint">{{#if editable}}<a class="arn-btn small" data-action="setUpCharacter" data-tooltip="Make this character step by step: ability scores (if not done), class, ancestry, Kit, Feats, skills, Starting Luck and gold"><i class="fa-solid fa-wand-magic-sparkles"></i> Set up</a> or drag a class onto the sheet <a data-action="browse" data-pack="classes"><i class="fa-solid fa-book-atlas"></i> Classes</a>{{else}}No class yet{{/if}}</span>
         {{/each}}
         {{#each ancestry}}<span class="arn-chip" data-item-id="{{id}}"><a data-action="itemEdit">{{name}}</a></span>{{/each}}
-        {{#each kits}}<span class="arn-chip" data-item-id="{{id}}"><a data-action="itemEdit">{{name}}</a></span>{{/each}}
+        {{#each kits}}<span class="arn-chip" data-item-id="{{id}}">{{{badge}}}<a data-action="itemEdit">{{name}}</a></span>{{/each}}
       </div>
       <div class="arn-xp">
         <span>XP</span>
@@ -384,7 +384,7 @@
           <li data-item-id="{{id}}" draggable="true"><img src="{{img}}" alt=""><a class="arn-item-name" data-action="itemExpand" data-tooltip="Show details">{{name}}</a><span class="arn-muted arn-meta">Ancestry</span>{{> "systems/arneyan/templates/actor/item-controls.hbs" system=item.system}}{{#if expanded}}{{> "systems/arneyan/templates/actor/item-expand.hbs"}}{{/if}}</li>
           {{/each}}
           {{#each kits}}
-          <li data-item-id="{{id}}" draggable="true"><img src="{{img}}" alt=""><a class="arn-item-name" data-action="itemExpand" data-tooltip="Show details">{{name}}</a><span class="arn-muted arn-meta">Kit</span>{{#if @root.editable}}<a class="arn-ctl" data-action="changeKit" data-tooltip="Change kit: pick another kit of this class"><i class="fa-solid fa-shuffle"></i></a>{{/if}}{{> "systems/arneyan/templates/actor/item-controls.hbs" system=item.system}}{{#if expanded}}{{> "systems/arneyan/templates/actor/item-expand.hbs"}}{{/if}}</li>
+          <li data-item-id="{{id}}" draggable="true"><img src="{{img}}" alt="">{{{badge}}}<a class="arn-item-name" data-action="itemExpand" data-tooltip="Show details">{{name}}</a><span class="arn-muted arn-meta">Kit</span>{{#if @root.editable}}<a class="arn-ctl" data-action="changeKit" data-tooltip="Change kit: pick another kit of this class"><i class="fa-solid fa-shuffle"></i></a>{{/if}}{{> "systems/arneyan/templates/actor/item-controls.hbs" system=item.system}}{{#if expanded}}{{> "systems/arneyan/templates/actor/item-expand.hbs"}}{{/if}}</li>
           {{/each}}
         </ul>
 

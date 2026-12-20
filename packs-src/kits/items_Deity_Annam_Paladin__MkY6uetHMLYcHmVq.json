@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Mace, Large</p><p><strong>Granted power:</strong> Once per day: perfectly recall any event witnessed, including specific words spoken. <strong>Advantage</strong> on checks to research or recall historical information. Your Smite against a creature you fought in an earlier encounter ignores its resistances.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> True Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/6459527\">Annam</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> restore one lost piece of the giants' order (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Holy Order:</strong> The Holy Order of the Lantern</p><p><strong>Favoured weapon:</strong> Mace, Large</p><p><strong>Tenet:</strong> Honour the giants' order of standing.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on checks to research or recall historical information.</p><p><strong>Order Power (once per day):</strong> Reroll one of your own <strong>d20</strong> rolls.</p><p><strong>Standing:</strong> Once per day, repair a broken weapon or suit of armour to full use.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> True Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/6459527\">Annam</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> restore one lost piece of the giants' order (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,14 +14,13 @@
   "className": "Paladin",
   "features": [
    {
-    "name": "Granted Power (Annam)",
+    "name": "Perk (Annam)",
     "level": 1,
-    "description": "<p>Once per day: perfectly recall any event witnessed, including specific words spoken. <strong>Advantage</strong> on checks to research or recall historical information. Your Smite against a creature you fought in an earlier encounter ignores its resistances.</p><p><strong>Favoured weapon:</strong> Mace, Large</p>",
+    "description": "<p><strong>Tenet:</strong> Honour the giants' order of standing.</p><p><strong>Advantage</strong> on checks to research or recall historical information.</p><p><strong>Favoured weapon:</strong> Mace, Large</p>",
     "uses": {
-     "value": 1,
-     "max": 1,
-     "per": "day",
-     "formula": "1:1, 9:2"
+     "value": 0,
+     "max": 0,
+     "per": ""
     },
     "save": "",
     "rules": [
@@ -30,28 +29,50 @@
       "value": "1",
       "when": "to research or recall historical information",
       "label": ""
-     },
-     {
-      "key": "note.damage",
-      "value": "Annam: your Smite against a creature you fought in an earlier encounter ignores its resistances.",
-      "when": "",
-      "label": ""
      }
     ],
     "toggle": false,
     "active": false
+   },
+   {
+    "name": "Order Power (The Holy Order of the Lantern)",
+    "level": 1,
+    "description": "<p>Reroll one of your own <strong>d20</strong> rolls.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": ""
+   },
+   {
+    "name": "Standing (The Holy Order of the Lantern)",
+    "level": 1,
+    "description": "<p>Once per day, repair a broken weapon or suit of armour to full use.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day"
+    },
+    "save": ""
    }
   ],
   "alignment": "True Neutral"
  },
  "effects": [],
  "folder": "mIhASUBfo5Vwdimb",
- "sort": 31,
+ "sort": 36,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "mountain",
+   "pantheon": "Giant",
+   "group": "The Holy Order of the Lantern",
+   "groupKind": "Holy Order",
+   "god": "Annam",
    "wiki": "https://app.kanka.io/w/198952/entities/6459527"
   }
  }

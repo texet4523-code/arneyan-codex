@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Sword, Rapier</p><p><strong>Granted power:</strong> <strong>Advantage</strong> on Deception and Performance. Once per day, when your Smite hits, a cutting jest goes with it: the target makes a <strong>Will save</strong> or is <strong>Addled</strong> until the end of its next turn.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://arneyan-wiki.pages.dev/#/p/1795442038\">Olidammara</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> humble one proud person with a trick, never with cruelty (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Holy Order:</strong> The Holy Order of the Open Road</p><p><strong>Favoured weapon:</strong> Sword, Rapier</p><p><strong>Tenet:</strong> Laugh at the mighty, and never let a feast go dull.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Deception and Performance.</p><p><strong>Order Power (once per day):</strong> Reroll an attack you missed; if it then hits, it Smites without spending a use.</p><p><strong>Standing:</strong> <strong>Advantage</strong> on checks to talk your way past a gate, a toll or a border watch.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://arneyan-wiki.pages.dev/#/p/1795442038\">Olidammara</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> humble one proud person with a trick, never with cruelty (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,16 +14,15 @@
   "className": "Paladin",
   "features": [
    {
-    "name": "Granted Power (Olidammara)",
+    "name": "Perk (Olidammara)",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on Deception and Performance. Once per day, when your Smite hits, a cutting jest goes with it: the target makes a <strong>Will save</strong> or is <strong>Addled</strong> until the end of its next turn.</p><p><strong>Favoured weapon:</strong> Sword, Rapier</p>",
+    "description": "<p><strong>Tenet:</strong> Laugh at the mighty, and never let a feast go dull.</p><p><strong>Advantage</strong> on Deception and Performance.</p><p><strong>Favoured weapon:</strong> Sword, Rapier</p>",
     "uses": {
-     "value": 1,
-     "max": 1,
-     "per": "day",
-     "formula": "1:1, 9:2"
+     "value": 0,
+     "max": 0,
+     "per": ""
     },
-    "save": "will",
+    "save": "",
     "rules": [
      {
       "key": "adv.skill",
@@ -34,18 +33,46 @@
     ],
     "toggle": false,
     "active": false
+   },
+   {
+    "name": "Order Power (The Holy Order of the Open Road)",
+    "level": 1,
+    "description": "<p>Reroll an attack you missed; if it then hits, it Smites without spending a use.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": ""
+   },
+   {
+    "name": "Standing (The Holy Order of the Open Road)",
+    "level": 1,
+    "description": "<p><strong>Advantage</strong> on checks to talk your way past a gate, a toll or a border watch.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
    }
   ],
   "alignment": "Chaotic Neutral"
  },
  "effects": [],
  "folder": "mIhASUBfo5Vwdimb",
- "sort": 41,
+ "sort": 28,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "oak",
+   "pantheon": "Old Gods of Veradyna",
+   "group": "The Holy Order of the Open Road",
+   "groupKind": "Holy Order",
+   "god": "Olidammara",
    "wiki": "https://arneyan-wiki.pages.dev/#/p/1795442038"
   }
  }

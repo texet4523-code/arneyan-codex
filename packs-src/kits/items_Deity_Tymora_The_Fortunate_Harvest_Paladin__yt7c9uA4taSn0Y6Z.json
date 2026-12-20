@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Sword, Short</p><p><strong>Granted power:</strong> <strong>Advantage</strong> on initiative. Once per day, reroll an attack you missed; if it then hits, it Smites without spending a use.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7760619\">Tymora</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> stake your life on one bold chance for another's sake (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Holy Order:</strong> The Holy Order of the Open Road</p><p><strong>Favoured weapon:</strong> Sword, Short</p><p><strong>Tenet:</strong> Take the bold chance, but go in prepared.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on initiative.</p><p><strong>Order Power (once per day):</strong> Reroll an attack you missed; if it then hits, it Smites without spending a use.</p><p><strong>Standing:</strong> <strong>Advantage</strong> on checks to talk your way past a gate, a toll or a border watch.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7760619\">Tymora</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> stake your life on one bold chance for another's sake (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,14 +14,13 @@
   "className": "Paladin",
   "features": [
    {
-    "name": "Granted Power (Tymora)",
+    "name": "Perk (Tymora)",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on initiative. Once per day, reroll an attack you missed; if it then hits, it Smites without spending a use.</p><p><strong>Favoured weapon:</strong> Sword, Short</p>",
+    "description": "<p><strong>Tenet:</strong> Take the bold chance, but go in prepared.</p><p><strong>Advantage</strong> on initiative.</p><p><strong>Favoured weapon:</strong> Sword, Short</p>",
     "uses": {
-     "value": 1,
-     "max": 1,
-     "per": "day",
-     "formula": "1:1, 9:2"
+     "value": 0,
+     "max": 0,
+     "per": ""
     },
     "save": "",
     "rules": [
@@ -34,18 +33,46 @@
     ],
     "toggle": false,
     "active": false
+   },
+   {
+    "name": "Order Power (The Holy Order of the Open Road)",
+    "level": 1,
+    "description": "<p>Reroll an attack you missed; if it then hits, it Smites without spending a use.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": ""
+   },
+   {
+    "name": "Standing (The Holy Order of the Open Road)",
+    "level": 1,
+    "description": "<p><strong>Advantage</strong> on checks to talk your way past a gate, a toll or a border watch.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
    }
   ],
   "alignment": "Chaotic Good"
  },
  "effects": [],
  "folder": "mIhASUBfo5Vwdimb",
- "sort": 8,
+ "sort": 25,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "sun",
+   "pantheon": "Tarielian",
+   "group": "The Holy Order of the Open Road",
+   "groupKind": "Holy Order",
+   "god": "Tymora",
    "wiki": "https://app.kanka.io/w/198952/entities/7760619"
   }
  }

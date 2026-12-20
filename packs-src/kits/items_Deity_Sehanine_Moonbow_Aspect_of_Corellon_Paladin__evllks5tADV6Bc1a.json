@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Aspect of Corellon.</strong> Worshipped through its head god (Deities and Kits, Aspects).</p><p><strong>Favoured weapon:</strong> Staff</p><p><strong>Granted power:</strong> <strong>Advantage</strong> on saves vs charm and sleep. Once per day, when your Smite hits: the target makes a <strong>Will save</strong> or is <strong>Dazed</strong> until the end of its next turn.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10174534\">Sehanine Moonbow</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> recover one lost work of elven hands, or guard one elven land (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Aspect of Corellon.</strong></p><p><strong>Holy Order:</strong> The Holy Order of the Last Rite</p><p><strong>Favoured weapon:</strong> Staff</p><p><strong>Tenet:</strong> Guide the dying on, and keep the people's dreams.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on saves vs charm and sleep.</p><p><strong>Order Power (once per day):</strong> When your Smite hits an undead creature whose Level is no higher than your Paladin level, it makes a <strong>Will save</strong> against your Class Save DC or is destroyed outright.</p><p><strong>Standing:</strong> Once per day, ask one question of a corpse dead no more than a day.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10174534\">Sehanine Moonbow</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> recover one lost work of elven hands, or guard one elven land (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,16 +14,15 @@
   "className": "Paladin",
   "features": [
    {
-    "name": "Granted Power (Sehanine Moonbow)",
+    "name": "Perk (Sehanine Moonbow)",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on saves vs charm and sleep. Once per day, when your Smite hits: the target makes a <strong>Will save</strong> or is <strong>Dazed</strong> until the end of its next turn.</p><p><strong>Favoured weapon:</strong> Staff</p>",
+    "description": "<p><strong>Tenet:</strong> Guide the dying on, and keep the people's dreams.</p><p><strong>Advantage</strong> on saves vs charm and sleep.</p><p><strong>Favoured weapon:</strong> Staff</p>",
     "uses": {
-     "value": 1,
-     "max": 1,
-     "per": "day",
-     "formula": "1:1, 9:2"
+     "value": 0,
+     "max": 0,
+     "per": ""
     },
-    "save": "will",
+    "save": "",
     "rules": [
      {
       "key": "adv.save",
@@ -34,18 +33,46 @@
     ],
     "toggle": false,
     "active": false
+   },
+   {
+    "name": "Order Power (The Holy Order of the Last Rite)",
+    "level": 1,
+    "description": "<p>When your Smite hits an undead creature whose Level is no higher than your Paladin level, it makes a <strong>Will save</strong> against your Class Save DC or is destroyed outright.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": "will"
+   },
+   {
+    "name": "Standing (The Holy Order of the Last Rite)",
+    "level": 1,
+    "description": "<p>Once per day, ask one question of a corpse dead no more than a day.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day"
+    },
+    "save": ""
    }
   ],
   "alignment": "Chaotic Good"
  },
  "effects": [],
  "folder": "mIhASUBfo5Vwdimb",
- "sort": 22,
+ "sort": 38,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "leaf",
+   "pantheon": "Elven",
+   "group": "The Holy Order of the Last Rite",
+   "groupKind": "Holy Order",
+   "god": "Sehanine Moonbow",
    "wiki": "https://app.kanka.io/w/198952/entities/10174534"
   }
  }

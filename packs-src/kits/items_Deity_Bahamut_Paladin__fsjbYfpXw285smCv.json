@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Glaive</p><p><strong>Granted power:</strong> Choose acid, cold, fire or lightning at 1st level: you have Resistance 5 to it, and your Smite deals +<strong>1d6</strong> damage of that type. <strong>Advantage</strong> on saves against breath weapons. 9th level: your Smite die becomes +<strong>2d6</strong>.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/6459549\">Bahamut</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> hunt one named evil until it is ended or redeemed (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Holy Order:</strong> The Holy Order of the Shield</p><p><strong>Favoured weapon:</strong> Glaive</p><p><strong>Tenet:</strong> Defend the innocent, and vanquish evil where you find it.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on saves against breath weapons.</p><p><strong>Order Power (once per day):</strong> Out of turn: when an ally within your Aura of Courage is hit, you take the damage instead, reduced by your Charisma modifier.</p><p><strong>Standing:</strong> Any temple or court of the Holy Order's gods gives you and your companions shelter and a fair hearing.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/6459549\">Bahamut</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> hunt one named evil until it is ended or redeemed (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,72 +14,65 @@
   "className": "Paladin",
   "features": [
    {
-    "name": "Granted Power (Bahamut)",
+    "name": "Perk (Bahamut)",
     "level": 1,
-    "description": "<p>Choose acid, cold, fire or lightning at 1st level: you have Resistance 5 to it, and your Smite deals +<strong>1d6</strong> damage of that type. <strong>Advantage</strong> on saves against breath weapons. 9th level: your Smite die becomes +<strong>2d6</strong>.</p><p><strong>Favoured weapon:</strong> Glaive</p>",
+    "description": "<p><strong>Tenet:</strong> Defend the innocent, and vanquish evil where you find it.</p><p><strong>Advantage</strong> on saves against breath weapons.</p><p><strong>Favoured weapon:</strong> Glaive</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "activities": [
-     {
-      "name": "Smite: your type",
-      "kind": "damage",
-      "formula": "{1:1, 9:2}d6",
-      "damageType": "",
-      "ability": "",
-      "save": "",
-      "text": "With your Smite: +1d6 of the type you chose at 1st level (acid, cold, fire or lightning); +2d6 from 9th level.",
-      "minLevel": 0,
-      "maxLevel": 0,
-      "cost": 0,
-      "per": "",
-      "target": "",
-      "removeConditions": false,
-      "bonus": "",
-      "count": "",
-      "weapons": "",
-      "disadvantage": "",
-      "disUntil": 0,
-      "damageBonus": "",
-      "noStack": "",
-      "targetLevel": "",
-      "reaction": false,
-      "noDamage": false,
-      "effect": "",
-      "spendAny": false
-     }
-    ],
     "rules": [
      {
       "key": "adv.save",
       "value": "1",
       "when": "vs breath weapons",
       "label": ""
-     },
-     {
-      "key": "note.damage",
-      "value": "Bahamut: your Smite deals +1d6 damage of your chosen type (+2d6 from 9th).",
-      "when": "",
-      "label": ""
      }
     ],
     "toggle": false,
     "active": false
+   },
+   {
+    "name": "Order Power (The Holy Order of the Shield)",
+    "level": 1,
+    "description": "<p>Out of turn: when an ally within your Aura of Courage is hit, you take the damage instead, reduced by your Charisma modifier.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": ""
+   },
+   {
+    "name": "Standing (The Holy Order of the Shield)",
+    "level": 1,
+    "description": "<p>Any temple or court of the Holy Order's gods gives you and your companions shelter and a fair hearing.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
    }
   ],
   "alignment": "Lawful Good"
  },
  "effects": [],
  "folder": "mIhASUBfo5Vwdimb",
- "sort": 32,
+ "sort": 4,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "dragon",
+   "pantheon": "Dragon",
+   "group": "The Holy Order of the Shield",
+   "groupKind": "Holy Order",
+   "god": "Bahamut",
    "wiki": "https://app.kanka.io/w/198952/entities/6459549"
   }
  }

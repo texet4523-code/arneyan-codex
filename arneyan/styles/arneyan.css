@@ -1002,3 +1002,7 @@ a.arn-inline { background: color-mix(in srgb, #2d5a27 10%, transparent); border-
 /* R-F80 second batch: the GM's odds under a card or a save button. */
 .chat-message .arn-odds { margin: 3px 0 0; padding: 2px 6px; font-size: 11px; color: #5b4a1e; background: #f6efd8; border: 1px dashed #c9b37a; border-radius: 3px; }
 .chat-message .arn-odds i { margin-right: 3px; opacity: .7; }
+
+/* Pantheon badges (0.10.211, HB 0.10.189): the drawing as a mask over the text colour. */
+.arneyan .arn-badge { display: inline-block; width: 1.05em; height: 1.05em; margin-right: 0.3em; vertical-align: -0.15em; flex: none;
+  background-color: currentColor; -webkit-mask: var(--arn-badge) center / contain no-repeat; mask: var(--arn-badge) center / contain no-repeat; }

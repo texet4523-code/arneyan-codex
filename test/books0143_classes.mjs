@@ -89,8 +89,9 @@ for (const [n, c, words] of [["Bladebound", "Spellblade", "bladesingers of Aldor
   ["Drake's Followers", "Barbarian", "Treaty Hold"]])
   assert.ok(kit(n, c).includes(words), `${n}: ${words}`);
 const cls = n => classes.find(x => x.name === n).system.description;
-assert.match(cls("Paladin"), /have cults and Warlocks but no Paladin orders, unless the GM decides a cult has grown strong enough/);
-assert.match(cls("Cleric"), /only those in these tables keep Cleric orders/);
+// HB 0.10.189 (K452): the Black Order and the Black Domain.
+assert.match(cls("Paladin"), /Paladins of a god of the Black Order/);
+assert.match(cls("Cleric"), /only the gods of the Black Domain keep Cleric orders/);
 assert.doesNotMatch(cls("Cleric") + cls("Paladin"), /serve only as Warlock patrons|are Warlock patrons, not Paladin gods/);
 const codex = fs.readFileSync(new URL(`../packs-src/rules/${fs.readdirSync(new URL("../packs-src/rules/", import.meta.url)).find(f => f.startsWith("journal_Book_I_"))}`, import.meta.url), "utf8");
 assert.ok(codex.includes("Knight's Favour, in Keeps &amp; Kingdoms") || codex.includes("Knight's Favour, in Keeps & Kingdoms"), "HB v0.10.86: Battle Lord is the Knight's Favour");

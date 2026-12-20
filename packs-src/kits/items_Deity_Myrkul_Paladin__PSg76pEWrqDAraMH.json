@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Scythe</p><p><strong>Granted power:</strong> You control undead as an Evil Cleric of your full Paladin level. Once per day: cast Speak with Dead without a slot.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Neutral Evil, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7527385\">Myrkul</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> gather one great soul for the Lord of Bones (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Holy Order:</strong> The Black Order</p><p><strong>Favoured weapon:</strong> Scythe</p><p><strong>Tenet:</strong> All things end, so hasten their ending.</p><p><strong>Perk:</strong> You control undead as an Evil Cleric of your full Paladin level.</p><p><strong>Order Power (once per day):</strong> When your Smite hits, every enemy within <strong>15ft</strong> of you makes a <strong>Will save</strong> or is <strong>Frightened</strong> for <strong>1 minute</strong>, repeating the save at the end of each of its turns.</p><p><strong>Standing:</strong> In any town where your god's cult works, it hides you and your companions for a night.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Neutral Evil, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7527385\">Myrkul</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> gather one great soul for the Lord of Bones (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,14 +14,50 @@
   "className": "Paladin",
   "features": [
    {
-    "name": "Granted Power (Myrkul)",
+    "name": "Perk (Myrkul)",
     "level": 1,
-    "description": "<p>You control undead as an Evil Cleric of your full Paladin level. Once per day: cast Speak with Dead without a slot.</p><p><strong>Favoured weapon:</strong> Scythe</p>",
+    "description": "<p><strong>Tenet:</strong> All things end, so hasten their ending.</p><p>You control undead as an Evil Cleric of your full Paladin level.</p><p><strong>Favoured weapon:</strong> Scythe</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": "",
+    "rules": [],
+    "toggle": false,
+    "active": false
+   },
+   {
+    "name": "Order Power (The Black Order)",
+    "level": 1,
+    "description": "<p>When your Smite hits, every enemy within <strong>15ft</strong> of you makes a <strong>Will save</strong> or is <strong>Frightened</strong> for <strong>1 minute</strong>, repeating the save at the end of each of its turns.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
     "uses": {
      "value": 1,
      "max": 1,
      "per": "day",
      "formula": "1:1, 9:2"
+    },
+    "save": "will",
+    "applies": [
+     {
+      "name": "Frightened",
+      "target": "target",
+      "rounds": "10",
+      "statuses": [
+       "frightened"
+      ],
+      "rules": []
+     }
+    ]
+   },
+   {
+    "name": "Standing (The Black Order)",
+    "level": 1,
+    "description": "<p>In any town where your god's cult works, it hides you and your companions for a night.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
     },
     "save": ""
    }
@@ -30,12 +66,17 @@
  },
  "effects": [],
  "folder": "mIhASUBfo5Vwdimb",
- "sort": 46,
+ "sort": 42,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "horns",
+   "pantheon": "Dark powers",
+   "group": "The Black Order",
+   "groupKind": "Holy Order",
+   "god": "Myrkul",
    "wiki": "https://app.kanka.io/w/198952/entities/7527385"
   }
  }

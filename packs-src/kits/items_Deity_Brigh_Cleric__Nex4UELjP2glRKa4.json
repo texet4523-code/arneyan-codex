@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Hammer, Light</p><p><strong>Granted power:</strong> Tenet: Make something new, and share what you learn.</p><ul><li><strong>Advantage</strong> on Craft and Smith checks.</li><li>Once per day: repair a broken weapon or armour to full functionality instantly.</li><li>Once per round, when you cast a spell, you can also temper an ally's weapon or armour by touch: its next hit before your next turn deals +<strong>1d6</strong> fire damage, or the next attack against it has <strong>Disadvantage</strong>.</li></ul><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> True Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7508957\">Brigh</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Domain:</strong> The Lantern</p><p><strong>Favoured weapon:</strong> Hammer, Light</p><p><strong>Tenet:</strong> Make something new, and share what you learn.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Craft and Smith checks.</p><p><strong>Domain Power (once per day):</strong> Ask the GM one yes/no question about the current situation and receive a truthful answer (no more than once about the same matter in a day).</p><p><strong>Standing:</strong> Libraries and colleges of the Domain's faiths open their stacks to you.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> True Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7508957\">Brigh</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,99 +14,15 @@
   "className": "Cleric",
   "features": [
    {
-    "name": "Granted Power (Brigh)",
+    "name": "Perk (Brigh)",
     "level": 1,
-    "description": "<p>Tenet: Make something new, and share what you learn.</p><ul><li><strong>Advantage</strong> on Craft and Smith checks.</li><li>Once per day: repair a broken weapon or armour to full functionality instantly.</li><li>Once per round, when you cast a spell, you can also temper an ally's weapon or armour by touch: its next hit before your next turn deals +<strong>1d6</strong> fire damage, or the next attack against it has <strong>Disadvantage</strong>.</li></ul><p><strong>Favoured weapon:</strong> Hammer, Light</p>",
+    "description": "<p><strong>Tenet:</strong> Make something new, and share what you learn.</p><p><strong>Advantage</strong> on Craft and Smith checks.</p><p><strong>Favoured weapon:</strong> Hammer, Light</p>",
     "uses": {
-     "value": 1,
-     "max": 1,
-     "per": "day",
-     "formula": "1:1, 9:2"
+     "value": 0,
+     "max": 0,
+     "per": ""
     },
     "save": "",
-    "activities": [
-     {
-      "name": "Repair",
-      "kind": "note",
-      "formula": "",
-      "damageType": "",
-      "ability": "",
-      "save": "",
-      "text": "Once per day: repair a broken weapon or armour to full functionality instantly.",
-      "minLevel": 0,
-      "maxLevel": 0,
-      "cost": 1,
-      "per": "",
-      "target": "",
-      "removeConditions": false,
-      "bonus": "",
-      "count": "",
-      "weapons": "",
-      "disadvantage": "",
-      "disUntil": 0,
-      "damageBonus": "",
-      "noStack": "",
-      "targetLevel": "",
-      "reaction": false,
-      "noDamage": false,
-      "effect": "",
-      "spendAny": false
-     },
-     {
-      "name": "Temper weapon",
-      "kind": "note",
-      "formula": "",
-      "damageType": "",
-      "ability": "",
-      "save": "",
-      "text": "Once per round, when you cast a spell, you can also temper an ally's weapon by touch: its next hit before your next turn deals +1d6 fire damage.",
-      "minLevel": 0,
-      "maxLevel": 0,
-      "cost": 0,
-      "per": "round",
-      "target": "",
-      "removeConditions": false,
-      "bonus": "",
-      "count": "",
-      "weapons": "",
-      "disadvantage": "",
-      "disUntil": 0,
-      "damageBonus": "",
-      "noStack": "",
-      "targetLevel": "",
-      "reaction": false,
-      "noDamage": false,
-      "effect": "Tempered Weapon",
-      "spendAny": false
-     },
-     {
-      "name": "Temper armour",
-      "kind": "note",
-      "formula": "",
-      "damageType": "",
-      "ability": "",
-      "save": "",
-      "text": "Once per round, when you cast a spell, you can also temper an ally's armour by touch: the next attack against it before your next turn has Disadvantage.",
-      "minLevel": 0,
-      "maxLevel": 0,
-      "cost": 0,
-      "per": "round",
-      "target": "",
-      "removeConditions": false,
-      "bonus": "",
-      "count": "",
-      "weapons": "",
-      "disadvantage": "",
-      "disUntil": 0,
-      "damageBonus": "",
-      "noStack": "",
-      "targetLevel": "",
-      "reaction": false,
-      "noDamage": false,
-      "effect": "Tempered Armour",
-      "spendAny": false
-     }
-    ],
     "rules": [
      {
       "key": "adv.skill",
@@ -116,49 +32,47 @@
      }
     ],
     "toggle": false,
-    "active": false,
-    "applies": [
-     {
-      "name": "Tempered Weapon",
-      "target": "target",
-      "rounds": "1",
-      "statuses": [],
-      "rules": [
-       {
-        "key": "damage",
-        "value": "+1d6",
-        "when": "next hit before the tempering priest's next turn (fire)",
-        "label": ""
-       }
-      ]
-     },
-     {
-      "name": "Tempered Armour",
-      "target": "target",
-      "rounds": "1",
-      "statuses": [],
-      "rules": [
-       {
-        "key": "adv.against.first",
-        "value": "-1",
-        "when": "",
-        "label": ""
-       }
-      ]
-     }
-    ]
+    "active": false
+   },
+   {
+    "name": "Domain Power (The Lantern)",
+    "level": 1,
+    "description": "<p>Ask the GM one yes/no question about the current situation and receive a truthful answer (no more than once about the same matter in a day).</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": ""
+   },
+   {
+    "name": "Standing (The Lantern)",
+    "level": 1,
+    "description": "<p>Libraries and colleges of the Domain's faiths open their stacks to you.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
    }
   ],
   "alignment": "True Neutral"
  },
  "effects": [],
  "folder": "BvV6hkqX5gKg1kym",
- "sort": 14,
+ "sort": 34,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "sun",
+   "pantheon": "Tarielian",
+   "group": "The Lantern",
+   "groupKind": "Domain",
+   "god": "Brigh",
    "wiki": "https://app.kanka.io/w/198952/entities/7508957"
   }
  }

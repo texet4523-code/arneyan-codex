@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Aspect of Corellon.</strong> Worshipped through its head god (Deities and Kits, Aspects).</p><p><strong>Favoured weapon:</strong> Staff</p><p><strong>Granted power:</strong> <strong>Advantage</strong> on saves vs charm and sleep. Once per day, when your Smite hits: roots grasp it; it makes a <strong>Reflex save</strong> or is <strong>Restrained</strong> for <strong>1 minute</strong>, repeating the save at the end of each of its turns.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10174535\">Rillifane Rallathil</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> recover one lost work of elven hands, or guard one elven land (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Aspect of Corellon.</strong></p><p><strong>Holy Order:</strong> The Holy Order of the Green</p><p><strong>Favoured weapon:</strong> Staff</p><p><strong>Tenet:</strong> Guard the old trees and the folk within them.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on saves vs charm and sleep.</p><p><strong>Order Power (once per day):</strong> When your Smite hits, roots burst up: the target and each enemy within <strong>10ft</strong> of it make a <strong>Fortitude save</strong> or are <strong>Restrained</strong> for <strong>1 minute</strong>, repeating the save at the end of each of their turns.</p><p><strong>Standing:</strong> Once per day, speak with plants and animals for <strong>10 minutes</strong>.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10174535\">Rillifane Rallathil</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> recover one lost work of elven hands, or guard one elven land (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,16 +14,15 @@
   "className": "Paladin",
   "features": [
    {
-    "name": "Granted Power (Rillifane Rallathil)",
+    "name": "Perk (Rillifane Rallathil)",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on saves vs charm and sleep. Once per day, when your Smite hits: roots grasp it; it makes a <strong>Reflex save</strong> or is <strong>Restrained</strong> for <strong>1 minute</strong>, repeating the save at the end of each of its turns.</p><p><strong>Favoured weapon:</strong> Staff</p>",
+    "description": "<p><strong>Tenet:</strong> Guard the old trees and the folk within them.</p><p><strong>Advantage</strong> on saves vs charm and sleep.</p><p><strong>Favoured weapon:</strong> Staff</p>",
     "uses": {
-     "value": 1,
-     "max": 1,
-     "per": "day",
-     "formula": "1:1, 9:2"
+     "value": 0,
+     "max": 0,
+     "per": ""
     },
-    "save": "ref",
+    "save": "",
     "rules": [
      {
       "key": "adv.save",
@@ -34,18 +33,57 @@
     ],
     "toggle": false,
     "active": false
+   },
+   {
+    "name": "Order Power (The Holy Order of the Green)",
+    "level": 1,
+    "description": "<p>When your Smite hits, roots burst up: the target and each enemy within <strong>10ft</strong> of it make a <strong>Fortitude save</strong> or are <strong>Restrained</strong> for <strong>1 minute</strong>, repeating the save at the end of each of their turns.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": "fort",
+    "applies": [
+     {
+      "name": "Restrained by roots",
+      "target": "target",
+      "rounds": "10",
+      "statuses": [
+       "restrained"
+      ],
+      "rules": []
+     }
+    ]
+   },
+   {
+    "name": "Standing (The Holy Order of the Green)",
+    "level": 1,
+    "description": "<p>Once per day, speak with plants and animals for <strong>10 minutes</strong>.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day"
+    },
+    "save": ""
    }
   ],
   "alignment": "Chaotic Good"
  },
  "effects": [],
  "folder": "mIhASUBfo5Vwdimb",
- "sort": 23,
+ "sort": 21,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "leaf",
+   "pantheon": "Elven",
+   "group": "The Holy Order of the Green",
+   "groupKind": "Holy Order",
+   "god": "Rillifane Rallathil",
    "wiki": "https://app.kanka.io/w/198952/entities/10174535"
   }
  }

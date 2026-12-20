@@ -41,7 +41,7 @@
       <p class="arn-muted">At character creation you choose one Kit: your tradition and where you learned it.</p>
       {{#each kits}}
         <details class="arn-ci-ability">
-          <summary><strong>{{name}}</strong>{{#if group}} <span class="arn-muted">· {{group}}</span>{{/if}}</summary>
+          <summary>{{{badge}}}<strong>{{name}}</strong>{{#if pantheon}} <span class="arn-muted">({{pantheon}})</span>{{/if}}{{#if group}} <span class="arn-muted">· {{group}}</span>{{/if}}</summary>
           <div class="arn-ci-text">{{{text}}}
             {{#if features.length}}<p class="arn-muted">Features: {{#each features}}{{#if @index}}, {{/if}}{{name}}{{#if level}} ({{level}}){{/if}}{{/each}}</p>{{/if}}
             <a class="arn-btn ghost small" data-action="openKit" data-uuid="{{uuid}}"><i class="fa-solid fa-flag"></i> Open the Kit</a>

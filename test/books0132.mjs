@@ -69,7 +69,8 @@ const approved = JSON.parse(fs.readFileSync(new URL("../build/effects/approved.j
   // Books v0.10.38: Sorcerer's Spark is gone (Wild Surge improves); Marked Prey still lasts the encounter.
   assert.ok(!features.some(f => f.name === "Sorcerer's Spark"));
   assert.ok(feat("Marked Prey", "Ranger").system.activities[0].text.includes("for the encounter"));
-  for (const k of ["Deity: Helm (The Vigilant End) (Cleric)", "Deity: Helm (The Vigilant End) (Paladin)"]) assert.equal(kit(k).system.features[0].applies[0].rounds, "encounter");
+  // HB 0.10.189: Helm's old power (an encounter-long ward) went with the per-god powers; his perk is +1 AC with a shield.
+  for (const k of ["Deity: Helm (The Vigilant End) (Cleric)", "Deity: Helm (The Vigilant End) (Paladin)"]) assert.equal(kit(k).system.features[0].rules[0].key, "ac");
 }
 
 /* The four Fighter kit benefits (K28). */

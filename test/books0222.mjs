@@ -29,7 +29,7 @@ assert.deepEqual(feat("Dirty Fighting").system.rules.filter(r => r.key.startsWit
 
 /* Out of turn and turn cards */
 const O = await import("../arneyan/module/outofturn.mjs");
-for (const n of ["Perfect Parry", "The Last Word", "Granted Power (Zindel of Mournas)"]) assert.ok(O.PROMPTS.some(p => [p.item].flat().includes(n)), n);
+for (const n of ["Perfect Parry", "The Last Word", "Order Power (The Holy Order of the Shield)"]) assert.ok(O.PROMPTS.some(p => [p.item].flat().includes(n)), n);
 const Q = await import("../arneyan/module/qol.mjs");
 assert.ok(Q.TURN_START.some(t => t.item === "Cunning Step") && Q.TURN_START.some(t => t.item === "Fleet Shadow"));
 assert.equal(Q.patronClaws({ items: [] }), null);

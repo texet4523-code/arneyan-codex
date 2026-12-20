@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Hammer, War</p><p><strong>Granted power:</strong> Once per day: bind a target to a sworn oath (<strong>Will negates</strong>).</p><ul><li>A creature that knowingly breaks it has <strong>Disadvantage</strong> on all rolls for <strong>24 hours</strong>.</li><li><strong>Advantage</strong> on Persuasion when enforcing a contract or vow.</li><li>Your Smite binds the target to the duel unless it succeeds on a <strong>Will save</strong> against your Class Save DC: it has <strong>Disadvantage</strong> on attacks against anyone but you until your next turn.</li></ul><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7453613\">Tyr</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> submit to judgement for your own crimes (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Holy Order:</strong> The Holy Order of the Shield</p><p><strong>Favoured weapon:</strong> Hammer, War</p><p><strong>Tenet:</strong> See justice done, fairly and without favour.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Persuasion when enforcing a contract or vow.</p><p><strong>Order Power (once per day):</strong> Out of turn: when an ally within your Aura of Courage is hit, you take the damage instead, reduced by your Charisma modifier.</p><p><strong>Standing:</strong> Any temple or court of the Holy Order's gods gives you and your companions shelter and a fair hearing.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7453613\">Tyr</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> submit to judgement for your own crimes (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,38 +14,65 @@
   "className": "Paladin",
   "features": [
    {
-    "name": "Granted Power (Tyr)",
+    "name": "Perk (Tyr)",
     "level": 1,
-    "description": "<p>Once per day: bind a target to a sworn oath (<strong>Will negates</strong>).</p><ul><li>A creature that knowingly breaks it has <strong>Disadvantage</strong> on all rolls for <strong>24 hours</strong>.</li><li><strong>Advantage</strong> on Persuasion when enforcing a contract or vow.</li><li>Your Smite binds the target to the duel unless it succeeds on a <strong>Will save</strong> against your Class Save DC: it has <strong>Disadvantage</strong> on attacks against anyone but you until your next turn.</li></ul><p><strong>Favoured weapon:</strong> Hammer, War</p>",
+    "description": "<p><strong>Tenet:</strong> See justice done, fairly and without favour.</p><p><strong>Advantage</strong> on Persuasion when enforcing a contract or vow.</p><p><strong>Favoured weapon:</strong> Hammer, War</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": "",
+    "rules": [
+     {
+      "key": "adv.skill",
+      "value": "1",
+      "when": "Persuasion when enforcing a contract or vow",
+      "label": ""
+     }
+    ],
+    "toggle": false,
+    "active": false
+   },
+   {
+    "name": "Order Power (The Holy Order of the Shield)",
+    "level": 1,
+    "description": "<p>Out of turn: when an ally within your Aura of Courage is hit, you take the damage instead, reduced by your Charisma modifier.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
     "uses": {
      "value": 1,
      "max": 1,
      "per": "day",
      "formula": "1:1, 9:2"
     },
-    "save": "will",
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Persuasion to enforce contracts",
-      "label": ""
-     }
-    ],
-    "toggle": false,
-    "active": false
+    "save": ""
+   },
+   {
+    "name": "Standing (The Holy Order of the Shield)",
+    "level": 1,
+    "description": "<p>Any temple or court of the Holy Order's gods gives you and your companions shelter and a fair hearing.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
    }
   ],
   "alignment": "Lawful Good"
  },
  "effects": [],
  "folder": "mIhASUBfo5Vwdimb",
- "sort": 12,
+ "sort": 2,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "sun",
+   "pantheon": "Tarielian",
+   "group": "The Holy Order of the Shield",
+   "groupKind": "Holy Order",
+   "god": "Tyr",
    "wiki": "https://app.kanka.io/w/198952/entities/7453613"
   }
  }

@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Hammer, War</p><p><strong>Granted power:</strong> Tenet: Adapt as water does, and never be still for long.</p><ul><li><strong>Advantage</strong> on Swim checks, and you can hold your breath ten times as long.</li><li>Once per day: a <strong>15ft</strong>-radius surge of water within <strong>60ft</strong> puts out non-magical fire and pushes each creature in it <strong>10ft</strong> away (<strong>Fortitude save</strong> negates the push).</li></ul><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> True Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7455720\">Istishia</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Domain:</strong> The Green</p><p><strong>Favoured weapon:</strong> Hammer, War</p><p><strong>Tenet:</strong> Adapt as water does, and never be still for long.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Swim checks, and you can hold your breath ten times as long.</p><p><strong>Domain Power (once per day):</strong> Each hostile creature within <strong>30ft</strong> makes a <strong>Will save</strong> or is calmed for <strong>1 minute</strong>: it takes no hostile action; harming it or its allies ends the calm.</p><p><strong>Standing:</strong> You always know the next day's weather, and you find food and water for the party in any wilds.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> True Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7455720\">Istishia</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,16 +14,15 @@
   "className": "Cleric",
   "features": [
    {
-    "name": "Granted Power (Istishia)",
+    "name": "Perk (Istishia)",
     "level": 1,
-    "description": "<p>Tenet: Adapt as water does, and never be still for long.</p><ul><li><strong>Advantage</strong> on Swim checks, and you can hold your breath ten times as long.</li><li>Once per day: a <strong>15ft</strong>-radius surge of water within <strong>60ft</strong> puts out non-magical fire and pushes each creature in it <strong>10ft</strong> away (<strong>Fortitude save</strong> negates the push).</li></ul><p><strong>Favoured weapon:</strong> Hammer, War</p>",
+    "description": "<p><strong>Tenet:</strong> Adapt as water does, and never be still for long.</p><p><strong>Advantage</strong> on Swim checks, and you can hold your breath ten times as long.</p><p><strong>Favoured weapon:</strong> Hammer, War</p>",
     "uses": {
-     "value": 1,
-     "max": 1,
-     "per": "day",
-     "formula": "1:1, 9:2"
+     "value": 0,
+     "max": 0,
+     "per": ""
     },
-    "save": "fort",
+    "save": "",
     "rules": [
      {
       "key": "adv.skill",
@@ -34,18 +33,62 @@
     ],
     "toggle": false,
     "active": false
+   },
+   {
+    "name": "Domain Power (The Green)",
+    "level": 1,
+    "description": "<p>Each hostile creature within <strong>30ft</strong> makes a <strong>Will save</strong> or is calmed for <strong>1 minute</strong>: it takes no hostile action; harming it or its allies ends the calm.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": "will",
+    "applies": [
+     {
+      "name": "Calmed",
+      "target": "target",
+      "rounds": "10",
+      "statuses": [],
+      "rules": [
+       {
+        "key": "note.attack",
+        "value": "Calmed: it takes no hostile action; harming it or its allies ends the calm.",
+        "when": "",
+        "label": ""
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Standing (The Green)",
+    "level": 1,
+    "description": "<p>You always know the next day's weather, and you find food and water for the party in any wilds.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
    }
   ],
   "alignment": "True Neutral"
  },
  "effects": [],
  "folder": "BvV6hkqX5gKg1kym",
- "sort": 38,
+ "sort": 23,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "flame",
+   "pantheon": "Elemental Lords",
+   "group": "The Green",
+   "groupKind": "Domain",
+   "god": "Istishia",
    "wiki": "https://app.kanka.io/w/198952/entities/7455720"
   }
  }

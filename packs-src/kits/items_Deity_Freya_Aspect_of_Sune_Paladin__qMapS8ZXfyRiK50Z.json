@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Aspect of Sune.</strong> Worshipped through its head god (Deities and Kits, Aspects).</p><p><strong>Favoured weapon:</strong> Sword, Long</p><p><strong>Granted power:</strong> <strong>Advantage</strong> on Persuasion and Performance. Lay on Hands also ends the <strong>Charmed</strong> condition. Once per day, out of turn: when an ally within your Aura of Courage drops to <strong>0 HP</strong>, they drop to <strong>1 HP</strong> instead.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Neutral Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10210008\">Freya</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> honour one fallen warrior by name each year (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Aspect of Sune.</strong></p><p><strong>Holy Order:</strong> The Holy Order of the Sword</p><p><strong>Favoured weapon:</strong> Sword, Long</p><p><strong>Tenet:</strong> Love fiercely, and claim your share of every battle's glory.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Persuasion and Performance.</p><p><strong>Order Power (once per day):</strong> When your Smite hits, the target makes a <strong>Fortitude save</strong> or is pushed <strong>15ft</strong> and knocked <strong>Prone</strong>.</p><p><strong>Standing:</strong> Any garrison or war camp friendly to the Holy Order's gods feeds, quarters and re-arms you at cost.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Neutral Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10210008\">Freya</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> honour one fallen warrior by name each year (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,14 +14,13 @@
   "className": "Paladin",
   "features": [
    {
-    "name": "Granted Power (Freya)",
+    "name": "Perk (Freya)",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on Persuasion and Performance. Lay on Hands also ends the <strong>Charmed</strong> condition. Once per day, out of turn: when an ally within your Aura of Courage drops to <strong>0 HP</strong>, they drop to <strong>1 HP</strong> instead.</p><p><strong>Favoured weapon:</strong> Sword, Long</p>",
+    "description": "<p><strong>Tenet:</strong> Love fiercely, and claim your share of every battle's glory.</p><p><strong>Advantage</strong> on Persuasion and Performance.</p><p><strong>Favoured weapon:</strong> Sword, Long</p>",
     "uses": {
-     "value": 1,
-     "max": 1,
-     "per": "day",
-     "formula": "1:1, 9:2"
+     "value": 0,
+     "max": 0,
+     "per": ""
     },
     "save": "",
     "rules": [
@@ -34,18 +33,57 @@
     ],
     "toggle": false,
     "active": false
+   },
+   {
+    "name": "Order Power (The Holy Order of the Sword)",
+    "level": 1,
+    "description": "<p>When your Smite hits, the target makes a <strong>Fortitude save</strong> or is pushed <strong>15ft</strong> and knocked <strong>Prone</strong>.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": "fort",
+    "applies": [
+     {
+      "name": "Knocked Prone",
+      "target": "target",
+      "rounds": "0",
+      "statuses": [
+       "prone"
+      ],
+      "rules": []
+     }
+    ]
+   },
+   {
+    "name": "Standing (The Holy Order of the Sword)",
+    "level": 1,
+    "description": "<p>Any garrison or war camp friendly to the Holy Order's gods feeds, quarters and re-arms you at cost.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
    }
   ],
   "alignment": "Neutral Good"
  },
  "effects": [],
  "folder": "mIhASUBfo5Vwdimb",
- "sort": 5,
+ "sort": 17,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "sun",
+   "pantheon": "Tarielian",
+   "group": "The Holy Order of the Sword",
+   "groupKind": "Holy Order",
+   "god": "Freya",
    "wiki": "https://app.kanka.io/w/198952/entities/10210008"
   }
  }

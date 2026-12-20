@@ -117,10 +117,9 @@ def build():
             # on the Warlock's Patron Favour feature (1, 2 and 3 a day at 1st, 4th and 8th) instead of a use of their own.
             if re.search(r"\bFor 1 Patron Favour\b", text):
                 ft["uses"] = {"value": 0, "max": 0, "per": "", "formula": "", "pool": "Patron Favour"}
-            # A deity's once-a-day Granted Power works twice a day from 9th, once an encounter (HB, Cleric and Paladin
-            # deity kits). Selûne's 9th level widens the dream in place of a second use.
-            if d["name"].startswith("Deity: ") and not d["name"].startswith("Deity: Selûne") and ft["name"].startswith("Granted Power") and ft["uses"].get("per") == "day" and ft["uses"].get("max") == 1:
-                ft["uses"]["formula"] = "1:1, 9:2"
+            # A Domain Power or Order Power (HB 0.10.189, K452) works once a day, twice from 9th but only once an encounter.
+            if d["name"].startswith("Deity: ") and re.match(r"^(Domain|Order) Power \(", ft["name"]):
+                ft["uses"] = {"value": 1, "max": 1, "per": "day", "formula": "1:1, 9:2"}
             ft["save"] = save_of(text)
             key = f"{ft['name']}|{d['name']}"
             entry = data.get(key)

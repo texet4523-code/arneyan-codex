@@ -2,6 +2,7 @@ import { isReloadable, ammoOf, reloadRounds, startReload } from "./reload.mjs";
 import { isSolo as runsAsSolo, phaseOf } from "./solo.mjs";
 import { hideState, rollHide, rollSearch } from "./stealth.mjs";
 import { ARNEYAN } from "./config.mjs";
+import { badgeHtml } from "./badges.mjs";
 import { openPdf } from "./rolls.mjs";
 import { breakdown, toggleCondition, statusesOf, endConcentration, scopeText, weaponPickMax, featureLevel, weaponGroup } from "./effects.mjs";
 import { ArneyanBrowser } from "./browser.mjs";
@@ -560,7 +561,7 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
       })),
       classes: byType("class"),
       ancestry: await Promise.all(byType("ancestry").map(async i => ({ ...(await row(i)), name: i.name, img: i.img }))),
-      kits: await Promise.all(byType("kit").map(async i => ({ ...(await row(i)), name: i.name, img: i.img }))),
+      kits: await Promise.all(byType("kit").map(async i => ({ ...(await row(i)), name: i.name, img: i.img, badge: badgeHtml(i) }))),
       feats: await rows(byType("feat")),
       skills: await Promise.all(byType("skill").map(async s => {
         const ab = s.system.ability;

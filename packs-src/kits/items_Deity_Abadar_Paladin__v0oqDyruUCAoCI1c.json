@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Crossbow, Light</p><p><strong>Granted power:</strong> <strong>Advantage</strong> on checks to appraise, bargain or spot a forgery, and on saves against charm.</p><ul><li>Your Smite deals double its radiant damage to a creature that has broken its word to you or an ally, or that attacked you or an ally under a truce or parley. 9th level: when you look at a creature, you know if it has broken a sworn oath or a contract in the last <strong>30 days</strong>, though not which.</li><li>Magic that hides thoughts or alignment hides this too.</li><li>This sense does not trigger your Smite's double damage.</li></ul><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7508951\">Abadar</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> keep one sworn contract or charter until its term ends (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Holy Order:</strong> The Holy Order of the Shield</p><p><strong>Favoured weapon:</strong> Crossbow, Light</p><p><strong>Tenet:</strong> Honour every contract you make.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on checks to appraise, bargain or spot a forgery, and on saves against charm.</p><p><strong>Order Power (once per day):</strong> Out of turn: when an ally within your Aura of Courage is hit, you take the damage instead, reduced by your Charisma modifier.</p><p><strong>Standing:</strong> Any temple or court of the Holy Order's gods gives you and your companions shelter and a fair hearing.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7508951\">Abadar</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> keep one sworn contract or charter until its term ends (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,9 +14,9 @@
   "className": "Paladin",
   "features": [
    {
-    "name": "Granted Power (Abadar)",
+    "name": "Perk (Abadar)",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on checks to appraise, bargain or spot a forgery, and on saves against charm.</p><ul><li>Your Smite deals double its radiant damage to a creature that has broken its word to you or an ally, or that attacked you or an ally under a truce or parley. 9th level: when you look at a creature, you know if it has broken a sworn oath or a contract in the last <strong>30 days</strong>, though not which.</li><li>Magic that hides thoughts or alignment hides this too.</li><li>This sense does not trigger your Smite's double damage.</li></ul><p><strong>Favoured weapon:</strong> Crossbow, Light</p>",
+    "description": "<p><strong>Tenet:</strong> Honour every contract you make.</p><p><strong>Advantage</strong> on checks to appraise, bargain or spot a forgery, and on saves against charm.</p><p><strong>Favoured weapon:</strong> Crossbow, Light</p>",
     "uses": {
      "value": 0,
      "max": 0,
@@ -39,18 +39,46 @@
     ],
     "toggle": false,
     "active": false
+   },
+   {
+    "name": "Order Power (The Holy Order of the Shield)",
+    "level": 1,
+    "description": "<p>Out of turn: when an ally within your Aura of Courage is hit, you take the damage instead, reduced by your Charisma modifier.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": ""
+   },
+   {
+    "name": "Standing (The Holy Order of the Shield)",
+    "level": 1,
+    "description": "<p>Any temple or court of the Holy Order's gods gives you and your companions shelter and a fair hearing.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
    }
   ],
   "alignment": "Lawful Neutral"
  },
  "effects": [],
  "folder": "mIhASUBfo5Vwdimb",
- "sort": 16,
+ "sort": 5,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "sun",
+   "pantheon": "Tarielian",
+   "group": "The Holy Order of the Shield",
+   "groupKind": "Holy Order",
+   "god": "Abadar",
    "wiki": "https://app.kanka.io/w/198952/entities/7508951"
   }
  }

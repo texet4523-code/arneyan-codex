@@ -235,12 +235,12 @@ assert.equal(byName(actions, "Hide").system.activities[0].ability, "dex");
 /* Kit features: uses from "Once/day", their own damage, and activities; copied on grant. */
 const kits = packItems("kits");
 const kitFeat = (kit, name) => { const k = kits.find(x => x.name === kit); assert.ok(k, kit); return k.system.features.find(f => f.name === name); };
-const ilmater = kitFeat("Deity: Ilmater (The Winter's Solace) (Cleric)", "Granted Power (Ilmater)");
+// HB 0.10.189 (K452): the Domain's power, once a day and twice from 9th; the Dawn's heal gains a die at 5th, 11th, 17th.
+const ilmater = kitFeat("Deity: Ilmater (The Winter's Solace) (Cleric)", "Domain Power (The Dawn)");
 assert.deepEqual(ilmater.uses, { value: 1, max: 1, per: "day", formula: "1:1, 9:2" }, "twice a day from 9th");
-assert.equal(ilmater.activities[0].formula, "{1:2, 5:3, 11:4, 17:5}d8 + @wis.mod", "one more die at 5th, 11th and 17th");
-assert.equal(kitFeat("Deity: Selûne (The Moonlit Veils) (Cleric)", "Granted Power (Selûne)").uses.formula, undefined, "Selûne: the dream widens instead");
-const akadi = kitFeat("Deity: Akadi (Cleric)", "Granted Power (Akadi)");
-assert.deepEqual([akadi.damage, akadi.damageType, akadi.save, akadi.uses.max], ["(3+min(3, floor((@cl+1)/6)))d6", "lightning", "ref", 1]);
+assert.match(ilmater.activities[0].formula, /^\(2 \+ min\(3, floor\(\(@cl \+ 1\) \/ 6\)\)\)d8 \+ @wis\.mod$/, "one more die at 5th, 11th and 17th");
+assert.equal(kitFeat("Deity: Selûne (The Moonlit Veils) (Cleric)", "Domain Power (The Dawn)").uses.formula, "1:1, 9:2", "Selûne serves the Dawn like the rest");
+assert.equal(kitFeat("Deity: Akadi (Cleric)", "Perk (Akadi)").uses.max, 0, "a perk is passive");
 // Books v0.10.26 (K15): Drake's Fury is Advantage on physical checks in natural wilderness, not +6 check buttons.
 assert.ok(!(kitFeat("Drake's Followers (Barbarian)", "Drake's Fury").activities ?? []).length, "Drake's Fury: no +6 check buttons");
 {
@@ -250,9 +250,11 @@ assert.ok(!(kitFeat("Drake's Followers (Barbarian)", "Drake's Fury").activities 
   const actor = { items: [{ type: "class", name: "Cleric", system: { levels: 3 }, getFlag: () => null }], createEmbeddedDocuments: async (t, list) => created.push(...list), deleteEmbeddedDocuments: async () => {} };
   actor.items.filter = Array.prototype.filter.bind(actor.items);
   await syncKitFeatures(actor, { ...kit, system: { ...kit.system, className: "Cleric" } });
-  const got = created.find(c => c.name === "Granted Power (Akadi)");
+  // HB 0.10.189: the kit grants the perk, the Domain's power (with its daily use) and the Standing.
+  const got = created.find(c => /^Domain Power \(/.test(c.name));
   assert.ok(got, "granted");
-  assert.deepEqual([got.system.damage, got.system.damageType, got.system.save, got.system.uses.max], ["(3+min(3, floor((@cl+1)/6)))d6", "lightning", "ref", 1]);
+  assert.deepEqual([got.system.uses.max, got.system.uses.per, got.system.uses.formula], [1, "day", "1:1, 9:2"]);
+  assert.deepEqual(created.map(c => c.name.split(" (")[0]), ["Perk", "Domain Power", "Standing"]);
 }
 
 /* The sheet shows Use for a feature that only has activities. */

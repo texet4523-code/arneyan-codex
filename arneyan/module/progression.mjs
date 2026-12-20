@@ -6,6 +6,7 @@ import { ARNEYAN } from "./config.mjs";
 import { startingWealth } from "./starting.mjs";
 import { scoresWindowFor, abilityScores } from "./chargen.mjs";
 import { pickFromList, stepTitle } from "./picker.mjs";
+import { badgeOf, badgeHtml } from "./badges.mjs";
 import { PACT_DATA, PACT_SPELLS } from "./pact-data.mjs";
 
 const { DialogV2 } = foundry.applications.api;
@@ -852,11 +853,14 @@ export function warlockKits(base, className, kits = []) {
 /** The lists for the 1st-level steps, as picker entries. */
 async function firstLevelLists(actor, cls) {
   const base = cls.name.replace(/\s*\(.*\)$/, "");
-  // Kits: "Deity: Bane (Cleric)" goes under Deity as "Bane"; the class name in brackets is dropped.
+  // Kits: "Deity: Bane (Cleric)" goes under Deity as "Bane"; the class name in brackets is dropped. A god's kit
+  // (HB 0.10.189) goes under its Domain or Holy Order, with its pantheon badge and the pantheon's name beneath.
   const tail = new RegExp(`\\s*\\(${reEsc(base)}\\)$`);
-  const kits = (await packOptions("kits", e => (e.system?.className ?? "") === base)).map(e => {
+  const kits = (await packOptions("kits", e => (e.system?.className ?? "") === base, ["flags.arneyan"])).map(e => {
     const m = e.name.match(/^([^:()]+):\s*(.+)$/);
-    return { value: e.uuid, uuid: e.uuid, img: e.img, name: (m ? m[2] : e.name).replace(tail, ""), group: m ? m[1] : `${base} Kits` };
+    const b = badgeOf(e);
+    return { value: e.uuid, uuid: e.uuid, img: e.img, name: (m ? m[2] : e.name).replace(tail, ""), group: b?.group || (m ? m[1] : `${base} Kits`),
+      ...(b ? { badge: badgeHtml(e), meta: b.pantheon } : {}) };
   }).sort((x, y) => x.group.localeCompare(y.group) || x.name.localeCompare(y.name));
   const paths = featPaths(actor);
   const ownedFeats = new Set(actor.items.filter(i => i.type === "feat").map(i => i.name));
@@ -918,7 +922,7 @@ async function setUpFirstLevel(actor, cls) {
   const split = warlockKits(base, cls.name, kits);
   kits = split.patrons ?? kits;
   const pacts = split.pacts ?? [];
-  const kitWord = split.patrons ? "Patron" : kits.length && kits.every(e => e.group === "Path") ? "Path" : kits.some(e => e.group === "Path") ? "Kit or Path" : "Kit";
+  const kitWord = split.patrons ? "Patron" : base === "Cleric" ? "Domain" : base === "Paladin" ? "Holy Order" : kits.length && kits.every(e => e.group === "Path") ? "Path" : kits.some(e => e.group === "Path") ? "Kit or Path" : "Kit";
   // The ancestry's extra Feat and Knack are steps too; known once the ancestry is (step 1, or already on the sheet).
   let extras = ancestryExtras(actor);
   const stepList = () => [ancestries.length && "ancestry", paths.length && "path", kits.length && "kit", pacts.length && "pact", feats.length && "feat", extras.bonusFeat && feats.length && "bonusFeat",
@@ -998,8 +1002,10 @@ async function setUpFirstLevel(actor, cls) {
       intro: intro(`<p>Choose your Path: its 1st-level features go on the sheet, and it grows at 5th and 10th. Your Kit comes next. Click one to read it.</p>`)
     }), set: v => { chosen.path = v; } },
     kits.length && { key: "kit", ask: () => pickFromList({
-      title: `${actor.name}: ${base} ${kitWord}`, step: stepOf("kit"), entries: kits, takeLabel: `Take ${kitWord === "Path" ? "Path" : kitWord === "Patron" ? "Patron" : "Kit"}`, skipLabel: "Skip",
-      intro: intro(kitWord === "Patron"
+      title: `${actor.name}: ${base} ${kitWord}`, step: stepOf("kit"), entries: kits, takeLabel: `Take ${kitWord === "Path" ? "Path" : kitWord === "Patron" ? "Patron" : kitWord === "Domain" || kitWord === "Holy Order" ? "God" : "Kit"}`, skipLabel: "Skip",
+      intro: intro(kitWord === "Domain" || kitWord === "Holy Order"
+        ? `<p>Choose your god, listed under its ${kitWord}: your kit is the god's favoured weapon, tenet and perk, and the ${kitWord}'s power and standing. The badge is the god's pantheon. Click one to read it.</p>`
+        : kitWord === "Patron"
         ? `<p>Choose your patron (your kit), listed under its Path: the Path gives your passive, spells, servants and gifts, the patron an out-of-combat boon. Your Pact comes next. Click one to read it.</p>`
         : `<p>Choose your ${kitWord}: its 1st-level features go on the sheet. Click one to read it.</p>`)
     }), set: v => { chosen.kit = v; } },
@@ -1040,7 +1046,7 @@ async function setUpFirstLevel(actor, cls) {
 
   // Last step: what was chosen, and the Starting Luck roll.
   const lines = [chosen.path && `<li><strong>Path:</strong> ${esc(nameOf.get(chosen.path) ?? "")}</li>`,
-    chosen.kit && `<li><strong>${kitWord === "Path" ? "Path" : kitWord === "Patron" ? "Patron" : "Kit"}:</strong> ${esc(nameOf.get(chosen.kit) ?? "")}</li>`,
+    chosen.kit && `<li><strong>${kitWord === "Path" ? "Path" : kitWord === "Patron" ? "Patron" : kitWord === "Domain" || kitWord === "Holy Order" ? "God" : "Kit"}:</strong> ${esc(nameOf.get(chosen.kit) ?? "")}</li>`,
     chosen.pact && `<li><strong>Pact:</strong> ${esc(nameOf.get(chosen.pact) ?? "")}</li>`,
     chosen.feat && `<li><strong>Feat:</strong> ${esc(nameOf.get(chosen.feat) ?? "")}</li>`,
     chosen.bonusFeat && `<li><strong>Ancestry Feat:</strong> ${esc(nameOf.get(chosen.bonusFeat) ?? "")}</li>`,

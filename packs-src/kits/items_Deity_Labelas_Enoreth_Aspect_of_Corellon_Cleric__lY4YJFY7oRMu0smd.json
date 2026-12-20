@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Aspect of Corellon.</strong> Worshipped through its head god (Deities and Kits, Aspects).</p><p><strong>Favoured weapon:</strong> Staff</p><p><strong>Granted power:</strong> Tenet: Take the long view, and remember what others forget. <strong>Advantage</strong> on saves vs charm and sleep. Once per day: learn one true fact about the history of a place or object you touch.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10174536\">Labelas Enoreth</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Aspect of Corellon.</strong></p><p><strong>Domain:</strong> The Lantern</p><p><strong>Favoured weapon:</strong> Staff</p><p><strong>Tenet:</strong> Take the long view, and remember what others forget.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on saves vs charm and sleep.</p><p><strong>Domain Power (once per day):</strong> Ask the GM one yes/no question about the current situation and receive a truthful answer (no more than once about the same matter in a day).</p><p><strong>Standing:</strong> Libraries and colleges of the Domain's faiths open their stacks to you.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10174536\">Labelas Enoreth</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,14 +14,13 @@
   "className": "Cleric",
   "features": [
    {
-    "name": "Granted Power (Labelas Enoreth)",
+    "name": "Perk (Labelas Enoreth)",
     "level": 1,
-    "description": "<p>Tenet: Take the long view, and remember what others forget. <strong>Advantage</strong> on saves vs charm and sleep. Once per day: learn one true fact about the history of a place or object you touch.</p><p><strong>Favoured weapon:</strong> Staff</p>",
+    "description": "<p><strong>Tenet:</strong> Take the long view, and remember what others forget.</p><p><strong>Advantage</strong> on saves vs charm and sleep.</p><p><strong>Favoured weapon:</strong> Staff</p>",
     "uses": {
-     "value": 1,
-     "max": 1,
-     "per": "day",
-     "formula": "1:1, 9:2"
+     "value": 0,
+     "max": 0,
+     "per": ""
     },
     "save": "",
     "rules": [
@@ -34,18 +33,46 @@
     ],
     "toggle": false,
     "active": false
+   },
+   {
+    "name": "Domain Power (The Lantern)",
+    "level": 1,
+    "description": "<p>Ask the GM one yes/no question about the current situation and receive a truthful answer (no more than once about the same matter in a day).</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": ""
+   },
+   {
+    "name": "Standing (The Lantern)",
+    "level": 1,
+    "description": "<p>Libraries and colleges of the Domain's faiths open their stacks to you.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
    }
   ],
   "alignment": "Chaotic Good"
  },
  "effects": [],
  "folder": "BvV6hkqX5gKg1kym",
- "sort": 24,
+ "sort": 35,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "leaf",
+   "pantheon": "Elven",
+   "group": "The Lantern",
+   "groupKind": "Domain",
+   "god": "Labelas Enoreth",
    "wiki": "https://app.kanka.io/w/198952/entities/10174536"
   }
  }

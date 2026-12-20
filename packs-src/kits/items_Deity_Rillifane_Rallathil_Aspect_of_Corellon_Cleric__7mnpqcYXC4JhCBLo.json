@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Aspect of Corellon.</strong> Worshipped through its head god (Deities and Kits, Aspects).</p><p><strong>Favoured weapon:</strong> Staff</p><p><strong>Granted power:</strong> Tenet: Guard the old trees and the folk within them.</p><ul><li><strong>Advantage</strong> on saves vs charm and sleep.</li><li>Once per day: plants within <strong>30ft</strong> grasp; creatures you choose make a <strong>Reflex save</strong> or are <strong>Restrained</strong> for <strong>1 minute</strong>, repeating the save at the end of each of their turns.</li></ul><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10174535\">Rillifane Rallathil</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Aspect of Corellon.</strong></p><p><strong>Domain:</strong> The Green</p><p><strong>Favoured weapon:</strong> Staff</p><p><strong>Tenet:</strong> Guard the old trees and the folk within them.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on saves vs charm and sleep.</p><p><strong>Domain Power (once per day):</strong> Each hostile creature within <strong>30ft</strong> makes a <strong>Will save</strong> or is calmed for <strong>1 minute</strong>: it takes no hostile action; harming it or its allies ends the calm.</p><p><strong>Standing:</strong> You always know the next day's weather, and you find food and water for the party in any wilds.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10174535\">Rillifane Rallathil</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,16 +14,15 @@
   "className": "Cleric",
   "features": [
    {
-    "name": "Granted Power (Rillifane Rallathil)",
+    "name": "Perk (Rillifane Rallathil)",
     "level": 1,
-    "description": "<p>Tenet: Guard the old trees and the folk within them. <strong>Advantage</strong> on saves vs charm and sleep. Once per day: plants within <strong>30ft</strong> grasp; creatures you choose make a <strong>Reflex save</strong> or are <strong>Restrained</strong> for <strong>1 minute</strong>, repeating the save at the end of each of their turns.</p><p><strong>Favoured weapon:</strong> Staff</p>",
+    "description": "<p><strong>Tenet:</strong> Guard the old trees and the folk within them.</p><p><strong>Advantage</strong> on saves vs charm and sleep.</p><p><strong>Favoured weapon:</strong> Staff</p>",
     "uses": {
-     "value": 1,
-     "max": 1,
-     "per": "day",
-     "formula": "1:1, 9:2"
+     "value": 0,
+     "max": 0,
+     "per": ""
     },
-    "save": "ref",
+    "save": "",
     "rules": [
      {
       "key": "adv.save",
@@ -34,18 +33,62 @@
     ],
     "toggle": false,
     "active": false
+   },
+   {
+    "name": "Domain Power (The Green)",
+    "level": 1,
+    "description": "<p>Each hostile creature within <strong>30ft</strong> makes a <strong>Will save</strong> or is calmed for <strong>1 minute</strong>: it takes no hostile action; harming it or its allies ends the calm.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": "will",
+    "applies": [
+     {
+      "name": "Calmed",
+      "target": "target",
+      "rounds": "10",
+      "statuses": [],
+      "rules": [
+       {
+        "key": "note.attack",
+        "value": "Calmed: it takes no hostile action; harming it or its allies ends the calm.",
+        "when": "",
+        "label": ""
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Standing (The Green)",
+    "level": 1,
+    "description": "<p>You always know the next day's weather, and you find food and water for the party in any wilds.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
    }
   ],
   "alignment": "Chaotic Good"
  },
  "effects": [],
  "folder": "BvV6hkqX5gKg1kym",
- "sort": 23,
+ "sort": 21,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "leaf",
+   "pantheon": "Elven",
+   "group": "The Green",
+   "groupKind": "Domain",
+   "god": "Rillifane Rallathil",
    "wiki": "https://app.kanka.io/w/198952/entities/10174535"
   }
  }

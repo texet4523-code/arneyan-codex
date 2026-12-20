@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Aspect of Corellon.</strong> Worshipped through its head god (Deities and Kits, Aspects).</p><p><strong>Favoured weapon:</strong> Sword, Broad</p><p><strong>Granted power:</strong> <strong>Advantage</strong> on Perception. Your Aura of Courage (<strong>10ft</strong> before 2nd level) sheds dim moonlight, and <strong>once per day</strong> you can end the <strong>Blinded</strong> condition and magical darkness within it.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/6492631\">Eilistraee</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> lead one soul out of the dark (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Aspect of Corellon.</strong></p><p><strong>Holy Order:</strong> The Holy Order of the Dawn</p><p><strong>Favoured weapon:</strong> Sword, Broad</p><p><strong>Tenet:</strong> Help any drow who seeks a way out of the dark.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Perception.</p><p><strong>Order Power (once per day):</strong> Your Smite's healing reaches every ally within your Aura of Courage instead of one.</p><p><strong>Standing:</strong> Once per day, your Lay on Hands also ends a disease or a poison at no cost.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/6492631\">Eilistraee</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> lead one soul out of the dark (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,14 +14,13 @@
   "className": "Paladin",
   "features": [
    {
-    "name": "Granted Power (Eilistraee)",
+    "name": "Perk (Eilistraee)",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on Perception. Your Aura of Courage (<strong>10ft</strong> before 2nd level) sheds dim moonlight, and <strong>once per day</strong> you can end the <strong>Blinded</strong> condition and magical darkness within it.</p><p><strong>Favoured weapon:</strong> Sword, Broad</p>",
+    "description": "<p><strong>Tenet:</strong> Help any drow who seeks a way out of the dark.</p><p><strong>Advantage</strong> on Perception.</p><p><strong>Favoured weapon:</strong> Sword, Broad</p>",
     "uses": {
-     "value": 1,
-     "max": 1,
-     "per": "day",
-     "formula": "1:1, 9:2"
+     "value": 0,
+     "max": 0,
+     "per": ""
     },
     "save": "",
     "rules": [
@@ -34,18 +33,46 @@
     ],
     "toggle": false,
     "active": false
+   },
+   {
+    "name": "Order Power (The Holy Order of the Dawn)",
+    "level": 1,
+    "description": "<p>Your Smite's healing reaches every ally within your Aura of Courage instead of one.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": ""
+   },
+   {
+    "name": "Standing (The Holy Order of the Dawn)",
+    "level": 1,
+    "description": "<p>Once per day, your Lay on Hands also ends a disease or a poison at no cost.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day"
+    },
+    "save": ""
    }
   ],
   "alignment": "Chaotic Good"
  },
  "effects": [],
  "folder": "mIhASUBfo5Vwdimb",
- "sort": 25,
+ "sort": 12,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "spider",
+   "pantheon": "Drow",
+   "group": "The Holy Order of the Dawn",
+   "groupKind": "Holy Order",
+   "god": "Eilistraee",
    "wiki": "https://app.kanka.io/w/198952/entities/6492631"
   }
  }

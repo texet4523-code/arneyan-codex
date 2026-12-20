@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Aspect of Corellon.</strong> Worshipped through its head god (Deities and Kits, Aspects).</p><p><strong>Favoured weapon:</strong> Staff</p><p><strong>Granted power:</strong> Tenet: Guide the dying on, and keep the people's dreams. <strong>Advantage</strong> on saves vs charm and sleep. Once per day: send a dream message to a creature you know, or ask one question of a corpse dead no more than a day.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10174534\">Sehanine Moonbow</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Aspect of Corellon.</strong></p><p><strong>Domain:</strong> The Last Rite</p><p><strong>Favoured weapon:</strong> Staff</p><p><strong>Tenet:</strong> Guide the dying on, and keep the people's dreams.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on saves vs charm and sleep.</p><p><strong>Domain Power (once per day):</strong> Touch a willing creature and place it in suspended animation for up to <strong>1 hour</strong>: it does not bleed, age, or suffer poison or disease until it ends.</p><p><strong>Standing:</strong> A corpse you give last rites to can never rise as undead.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10174534\">Sehanine Moonbow</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,14 +14,13 @@
   "className": "Cleric",
   "features": [
    {
-    "name": "Granted Power (Sehanine Moonbow)",
+    "name": "Perk (Sehanine Moonbow)",
     "level": 1,
-    "description": "<p>Tenet: Guide the dying on, and keep the people's dreams. <strong>Advantage</strong> on saves vs charm and sleep. Once per day: send a dream message to a creature you know, or ask one question of a corpse dead no more than a day.</p><p><strong>Favoured weapon:</strong> Staff</p>",
+    "description": "<p><strong>Tenet:</strong> Guide the dying on, and keep the people's dreams.</p><p><strong>Advantage</strong> on saves vs charm and sleep.</p><p><strong>Favoured weapon:</strong> Staff</p>",
     "uses": {
-     "value": 1,
-     "max": 1,
-     "per": "day",
-     "formula": "1:1, 9:2"
+     "value": 0,
+     "max": 0,
+     "per": ""
     },
     "save": "",
     "rules": [
@@ -34,18 +33,46 @@
     ],
     "toggle": false,
     "active": false
+   },
+   {
+    "name": "Domain Power (The Last Rite)",
+    "level": 1,
+    "description": "<p>Touch a willing creature and place it in suspended animation for up to <strong>1 hour</strong>: it does not bleed, age, or suffer poison or disease until it ends.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": ""
+   },
+   {
+    "name": "Standing (The Last Rite)",
+    "level": 1,
+    "description": "<p>A corpse you give last rites to can never rise as undead.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
    }
   ],
   "alignment": "Chaotic Good"
  },
  "effects": [],
  "folder": "BvV6hkqX5gKg1kym",
- "sort": 22,
+ "sort": 38,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "leaf",
+   "pantheon": "Elven",
+   "group": "The Last Rite",
+   "groupKind": "Domain",
+   "god": "Sehanine Moonbow",
    "wiki": "https://app.kanka.io/w/198952/entities/10174534"
   }
  }

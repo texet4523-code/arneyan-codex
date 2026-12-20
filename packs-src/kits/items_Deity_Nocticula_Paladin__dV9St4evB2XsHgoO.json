@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Whip</p><p><strong>Granted power:</strong> <strong>Advantage</strong> on saves vs charm and curses. Once per day, your Smite's healing goes to you instead, equal to half the damage the hit dealt.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/9231262\">Nocticula</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> give one outcast the second chance the world denied them (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Holy Order:</strong> The Holy Order of the Dawn</p><p><strong>Favoured weapon:</strong> Whip</p><p><strong>Tenet:</strong> Offer a second chance to anyone who truly seeks one.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on saves vs charm and curses.</p><p><strong>Order Power (once per day):</strong> Your Smite's healing reaches every ally within your Aura of Courage instead of one.</p><p><strong>Standing:</strong> Once per day, your Lay on Hands also ends a disease or a poison at no cost.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/9231262\">Nocticula</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> give one outcast the second chance the world denied them (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,14 +14,13 @@
   "className": "Paladin",
   "features": [
    {
-    "name": "Granted Power (Nocticula)",
+    "name": "Perk (Nocticula)",
     "level": 1,
-    "description": "<p><strong>Advantage</strong> on saves vs charm and curses. Once per day, your Smite's healing goes to you instead, equal to half the damage the hit dealt.</p><p><strong>Favoured weapon:</strong> Whip</p>",
+    "description": "<p><strong>Tenet:</strong> Offer a second chance to anyone who truly seeks one.</p><p><strong>Advantage</strong> on saves vs charm and curses.</p><p><strong>Favoured weapon:</strong> Whip</p>",
     "uses": {
-     "value": 1,
-     "max": 1,
-     "per": "day",
-     "formula": "1:1, 9:2"
+     "value": 0,
+     "max": 0,
+     "per": ""
     },
     "save": "",
     "rules": [
@@ -34,18 +33,46 @@
     ],
     "toggle": false,
     "active": false
+   },
+   {
+    "name": "Order Power (The Holy Order of the Dawn)",
+    "level": 1,
+    "description": "<p>Your Smite's healing reaches every ally within your Aura of Courage instead of one.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day",
+     "formula": "1:1, 9:2"
+    },
+    "save": ""
+   },
+   {
+    "name": "Standing (The Holy Order of the Dawn)",
+    "level": 1,
+    "description": "<p>Once per day, your Lay on Hands also ends a disease or a poison at no cost.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "day"
+    },
+    "save": ""
    }
   ],
   "alignment": "Chaotic Neutral"
  },
  "effects": [],
  "folder": "mIhASUBfo5Vwdimb",
- "sort": 19,
+ "sort": 11,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "sun",
+   "pantheon": "Tarielian",
+   "group": "The Holy Order of the Dawn",
+   "groupKind": "Holy Order",
+   "god": "Nocticula",
    "wiki": "https://app.kanka.io/w/198952/entities/9231262"
   }
  }

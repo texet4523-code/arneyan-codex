@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Favoured weapon:</strong> Greatsword</p><p><strong>Granted power:</strong> Aura of Courage reaches <strong>30ft</strong> from 1st level, and <strong>20ft</strong> further than the table from 15th. Once per day: all allies within <strong>30ft</strong> can't be <strong>Frightened</strong> for the encounter and regain HP equal to your Charisma modifier.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7395635\">Torm</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> one sworn duty, kept until death or release (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Holy Order:</strong> The Holy Order of the Shield</p><p><strong>Favoured weapon:</strong> Greatsword</p><p><strong>Tenet:</strong> Keep your oaths and your loyalty, whatever they cost.</p><p><strong>Perk:</strong> Aura of Courage reaches <strong>30ft</strong> from 1st level, and <strong>20ft</strong> further than the table from 15th.</p><p><strong>Order Power (once per day):</strong> Out of turn: when an ally within your Aura of Courage is hit, you take the damage instead, reduced by your Charisma modifier.</p><p><strong>Standing:</strong> Any temple or court of the Holy Order's gods gives you and your companions shelter and a fair hearing.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7395635\">Torm</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> one sworn duty, kept until death or release (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -14,38 +14,58 @@
   "className": "Paladin",
   "features": [
    {
-    "name": "Granted Power (Torm)",
+    "name": "Perk (Torm)",
     "level": 1,
-    "description": "<p>Aura of Courage reaches <strong>30ft</strong> from 1st level, and <strong>20ft</strong> further than the table from 15th. Once per day: all allies within <strong>30ft</strong> can't be <strong>Frightened</strong> for the encounter and regain HP equal to your Charisma modifier.</p><p><strong>Favoured weapon:</strong> Greatsword</p>",
+    "description": "<p><strong>Tenet:</strong> Keep your oaths and your loyalty, whatever they cost.</p><p>Aura of Courage reaches <strong>30ft</strong> from 1st level, and <strong>20ft</strong> further than the table from 15th.</p><p><strong>Favoured weapon:</strong> Greatsword</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": "",
+    "rules": [],
+    "toggle": false,
+    "active": false
+   },
+   {
+    "name": "Order Power (The Holy Order of the Shield)",
+    "level": 1,
+    "description": "<p>Out of turn: when an ally within your Aura of Courage is hit, you take the damage instead, reduced by your Charisma modifier.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
     "uses": {
      "value": 1,
      "max": 1,
      "per": "day",
      "formula": "1:1, 9:2"
     },
-    "save": "",
-    "rules": [
-     {
-      "key": "immune",
-      "value": "condition:frightened",
-      "when": "",
-      "label": ""
-     }
-    ],
-    "toggle": false,
-    "active": false
+    "save": ""
+   },
+   {
+    "name": "Standing (The Holy Order of the Shield)",
+    "level": 1,
+    "description": "<p>Any temple or court of the Holy Order's gods gives you and your companions shelter and a fair hearing.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": ""
    }
   ],
   "alignment": "Lawful Good"
  },
  "effects": [],
  "folder": "mIhASUBfo5Vwdimb",
- "sort": 10,
+ "sort": 0,
  "ownership": {
   "default": 0
  },
  "flags": {
   "arneyan": {
+   "badge": "sun",
+   "pantheon": "Tarielian",
+   "group": "The Holy Order of the Shield",
+   "groupKind": "Holy Order",
+   "god": "Torm",
    "wiki": "https://app.kanka.io/w/198952/entities/7395635"
   }
  }

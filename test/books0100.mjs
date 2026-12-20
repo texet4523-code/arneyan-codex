@@ -33,8 +33,8 @@ for (const d of docs("class-features").filter(d => d.name === "Turn Undead")) as
 // Holy Campaign folded into Renown: Temple (books v0.10.57).
 assert.ok(strip(one("class-features", "Renown: Temple").system.description).includes("once per year you can muster the Sworn Crusaders"), "HB v0.10.77: the Holy Campaign is the Sworn Crusaders");
 assert.ok(strip(one("class-features", "Combat Dominance").system.description).includes("whose Level is no more than half yours"));
-const umb = one("kits", "Deity: Umberlee (Cleric)").system.features.find(f => /Granted Power/.test(f.name));
-assert.ok(strip(umb.description).includes("make a Fortitude save"));
+// HB 0.10.189: Umberlee's own power is gone; her kit has her perk and her Domain's power.
+assert.ok(one("kits", "Deity: Umberlee (Cleric)").system.features.some(f => /^Perk \(Umberlee\)$/.test(f.name)));
 assert.ok(strip(one("spells", "Delay Poison").system.description).includes("Poison taken during the spell is held back too."));
 // The Warlock Spell List (HB 0.10.173, R-S107) is the table's War tags: Burning Hands, Scorching Ray and Fireball
 // aren't on it any more; the other five are.
