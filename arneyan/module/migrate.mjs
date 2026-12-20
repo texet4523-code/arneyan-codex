@@ -1104,7 +1104,10 @@ export async function deityKitUpdate(actors, fetch, syncKitFeatures, notes, worl
         const kept = granted.filter(i => i.flags?.[SYS]?.keepCustom);
         const drop = granted.filter(i => !i.flags?.[SYS]?.keepCustom);
         if (drop.length) await actor.deleteEmbeddedDocuments("Item", drop.map(i => i.id), { arneyanGrant: true, arneyanMigration: true });
-        const added = await syncKitFeatures(actor, actor.items.get(kit.id) ?? kit, { arneyanGrant: true, arneyanNoChoice: true, arneyanMigration: true });
+        // A kept one stays as the GM's own ability, off the kit's slots, so the new features are all granted.
+        if (kept.length) await actor.updateEmbeddedDocuments("Item", kept.map(i => ({ _id: i.id, ...unset(`flags.${SYS}.source`), ...unset(`flags.${SYS}.grantedBy`) })), { arneyanMigration: true });
+        // Granted as the class update grants (quiet, no choices asked), so they're stamped as the compendium's.
+        const added = await syncKitFeatures(actor, actor.items.get(kit.id) ?? kit, { arneyanGrant: true, arneyanNoChoice: true, arneyanQuiet: true });
         line(deityLine(actor.name, kit.name, drop.map(i => i.name), added ?? []) + (kept.length ? ` (kept, as marked Keep my edits: ${nameList(kept.map(i => i.name))})` : ""));
       } catch (err) {
         console.warn(`Arneyan | ${actor.name}: ${kit.name}`, err);

@@ -87,6 +87,23 @@ assert.equal(M.DEITIES_0211, "0.10.211");
   // Run again: nothing to do.
   await M.deityKitUpdate([actor], async () => ({ toObject: () => JSON.parse(JSON.stringify(ilm)) }), syncKitFeatures, notes);
   assert.equal(notes.deities.length, 1, "once");
+  // A Granted Power marked Keep my edits stays, off the kit's slots, and the Perk still comes.
+  {
+    const its = []; its.get = id => its.find(i => i.id === id);
+    const a2 = { name: "Sister Ione", type: "character", items: its };
+    const k = mk({ id: "k3", type: "kit", name: head.name, img: "k.svg", system: { ...head.system, className: "Cleric" }, flags: {}, _stats: { compendiumSource: `Compendium.arneyan.kits.Item.${ilm._id}` } });
+    k.update = async u => { for (const [key, v] of Object.entries(u)) foundry.utils.setProperty(k, key, v); };
+    const keptGp = mk({ id: "a3", type: "ability", name: "Granted Power (Ilmater)", system: { level: 1 }, flags: { arneyan: { grantedBy: "k3", source: "k3.0", keepCustom: true } } });
+    its.push(mk({ id: "c3", type: "class", name: "Cleric", system: { levels: 3 }, flags: {} }), k, keptGp);
+    a2.deleteEmbeddedDocuments = async (t, ids) => { for (const id of ids) its.splice(its.findIndex(i => i.id === id), 1); };
+    a2.createEmbeddedDocuments = async (t, list) => { for (const d of list) its.push(mk({ ...d, id: `m${its.length}` })); };
+    a2.updateEmbeddedDocuments = async (t, ups) => { for (const u of ups) { const i = its.get(u._id); for (const key of Object.keys(u)) { const m = key.match(/^flags\.arneyan\.-=(\w+)$/); if (m) delete i.flags.arneyan[m[1]]; } } };
+    const n4 = {};
+    await M.deityKitUpdate([a2], async () => ({ toObject: () => JSON.parse(JSON.stringify(ilm)) }), syncKitFeatures, n4);
+    assert.ok(its.includes(keptGp) && !keptGp.flags.arneyan.grantedBy && !keptGp.flags.arneyan.source, "kept, off the kit");
+    assert.deepEqual(its.filter(i => i.flags?.arneyan?.grantedBy === "k3").map(i => i.name), ["Perk (Ilmater)", "Domain Power (The Dawn)", "Standing (The Dawn)"]);
+    assert.match(n4.deities[0], /now has Perk \(Ilmater\), Domain Power \(The Dawn\) and Standing \(The Dawn\) \(kept, as marked Keep my edits: Granted Power \(Ilmater\)\)/);
+  }
   // A kit marked Keep my edits, or with no compendium link, is left with a line for the GM; an Items-directory copy updates.
   const kept = { id: "k9", type: "kit", name: head.name, system: head.system, flags: { arneyan: { keepCustom: true } } };
   const loose = { id: "k8", type: "kit", name: "Deity: Akadi (Cleric)", system: { features: [{ name: "Granted Power (Akadi)" }] }, flags: {} };
