@@ -74,10 +74,10 @@ assert.equal(W.cantripSwaps({ "cantrip-a": "u1", "cantrip-b": "u1" }, own), null
 
 // The update's words: an untouched copy takes the new ones, a reworded or kept one stays, and it runs once.
 const M = await import("../arneyan/module/migrate.mjs");
-const { OLD_WORDS_0212, OLD_SLOTS_0212 } = await import("../arneyan/module/words-0212.mjs");
-const all = { spells, kits, classes, "class-features": pack("class-features") };
+const { OLD_WORDS, OLD_SLOTS } = await import("../arneyan/module/old-words.mjs");
+const all = { spells, kits, classes, "class-features": pack("class-features"), equipment: pack("equipment") };
 const fetch = async u => { const [, , p, , id] = String(u).split("."); return clone(all[p]?.find(d => d._id === id) ?? null); };
-for (const k of Object.keys(OLD_WORDS_0212)) assert.ok(await fetch(k.split("#")[0]), k);
+for (const k of Object.keys(OLD_WORDS)) assert.ok(await fetch(k.split("#")[0]), k);
 const uuid = (p, d) => `Compendium.arneyan.${p}.Item.${d._id}`;
 const bolt = spells.find(s => s.name === "Fire Bolt"), boltU = uuid("spells", bolt);
 const oldText = "<p>Old words of the book.</p>";
@@ -85,7 +85,7 @@ const does = o => ({ save: o.save, saveEffect: o.saveEffect, damage: o.damage, d
 const boltDoes = does(bolt.system), burstDoes = does(burst);
 const marks = { [boltU]: M.textMark(oldText), [`${uuid("kits", wild)}#1`]: M.textMark(oldText) };
 const oldTable = clone(sorc.system.slotTable); oldTable[14][7] = 1;
-assert.equal(M.hash(oldTable), OLD_SLOTS_0212[uuid("classes", sorc)], "the mark is the old book's table");
+assert.equal(M.hash(oldTable), OLD_SLOTS[uuid("classes", sorc)], "the mark is the old book's table");
 const mk = (id, type, name, src, system, flags = {}) => ({ id, type, name, system, flags, _stats: src ? { compendiumSource: src } : {} });
 const items = [mk("1", "spell", "Fire Bolt", boltU, { ...boltDoes, description: "<p><strong>Old words</strong> of the book.</p>" }),
   mk("2", "spell", "Fire Bolt", boltU, { ...boltDoes, description: "<p>My own words.</p>" }),
@@ -105,13 +105,13 @@ assert.equal((await M.bookWords(items, fetch, marks)).updates.length, 0, "once")
 assert.equal(items.at(-1).system.description, oldText, "still negates (the GM left it): it keeps the words that say so");
 assert.ok(M.doesAsBook({ rules: [{ key: "ac", value: "1", when: "", label: "" }] }, { rules: [{ key: "ac", value: "1" }] }), "blank defaults are no difference");
 assert.ok(!M.doesAsBook({ rules: [{ key: "ac", value: "2" }] }, { rules: [{ key: "ac", value: "1" }] }), "an edited rule is");
-assert.ok(OLD_WORDS_0212[boltU].length > 1, "the book's earlier texts count too");
-assert.equal(M.WORDS_0213, "0.10.213");
+assert.ok(OLD_WORDS[boltU].length > 1, "the book's earlier texts count too");
+
 // HB 0.10.192: Cloudkill and Wall of Ice halve; an untouched old copy is known by its words.
 const { saveMultiplier } = await import("../arneyan/module/chat.mjs");
 for (const [n, line] of [["Cloudkill", "Half damage, and it does not die"], ["Wall of Ice", "Half damage and no push"]]) {
   const sp = spells.find(s => s.name === n);
   assert.equal(sp.system.saveEffect, line); assert.equal(saveMultiplier(line), 0.5); assert.match(sp.system.description, /halves/);
-  assert.ok(OLD_WORDS_0212[uuid("spells", sp)]?.length, n);
+  assert.ok(OLD_WORDS[uuid("spells", sp)]?.length, n);
 }
 console.log("sync212 ok");

@@ -215,7 +215,9 @@ def prepare():
     # on a line of their own in the journal they would show as text.
     cc = open(src("II_Character_Creation"), encoding="utf-8").read()
     open(CC, "w", encoding="utf-8").write(re.sub(r"(?m)^[ \t]*<!--\s*(?:NARROW|WIDE|PAGEBREAK)\s*-->[ \t]*\n", "", cc))
-    shutil.copyfile(src("V_Catalogue"), SHOP)
+    # Its notes to the editors ("<!-- Magic item rows sold here are copied from ... -->") aren't for readers either.
+    cat = open(src("V_Catalogue"), encoding="utf-8").read()
+    open(SHOP, "w", encoding="utf-8").write(re.sub(r"(?m)^[ \t]*<!--(?:(?!-->)[\s\S])*-->[ \t]*\n", "", cat))
     print("Iconic items added from M&T:", add_iconic(SHOP))
     for f in glob.glob(os.path.join(CLASSES, "*")):
         os.remove(f)

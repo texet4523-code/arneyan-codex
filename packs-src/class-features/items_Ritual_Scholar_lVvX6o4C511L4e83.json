@@ -5,7 +5,7 @@
  "type": "ability",
  "img": "systems/arneyan/assets/icons/kit-wizard-face.svg",
  "system": {
-  "description": "<ul><li><strong>Effect:</strong> You can cast any Ritual spell in your spellbook as a ritual without writing it into a slot. It still takes the extra <strong>10 minutes</strong>.</li><li><strong>Ritual Study:</strong> when you write your slots, choose one Ritual spell in your spellbook. Until you next write them, you can cast it as a ritual in <strong>1 minute</strong> instead of 10.</li><li>13th level: two such rituals.</li></ul>",
+  "description": "<ul><li><strong>Effect:</strong> You can cast any Ritual spell in your spellbook of a level you can cast as a ritual, without writing it into a slot. It still takes the extra <strong>10 minutes</strong>.</li><li><strong>Ritual Study:</strong> when you write your slots, choose one such Ritual spell. Until you next write them, you can cast it as a ritual in <strong>1 minute</strong> instead of 10.</li><li>13th level: two such rituals.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,

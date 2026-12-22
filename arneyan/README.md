@@ -1,6 +1,14 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.213 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.214 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.214
+
+Synced with the Player's Handbook 0.10.193:
+- **Ritual Scholar:** it covers the Ritual spells in the spellbook of a level the Wizard can cast. A higher one copied in, such as Wish, waits until then. Ritual Study picks from the same spells.
+- **Blank spellbook:** it holds every spell you copy into it, with no page count.
+- Copies on characters take the new wording when the world updates.
+- **Fixed:** the Catalogue's rules journal showed a note meant for the book's editors.
 
 ## What's new in 0.10.213
 
