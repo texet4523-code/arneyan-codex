@@ -5,7 +5,7 @@
  * - Open Slots: one slot left empty (two from 10th) is filled with any book spell of its level or lower as it is cast.
  * - School Focus: one extra slot (a second from 10th, Second School) of any level, holding a spell of that school.
  * - Arcane Recovery brings slots back holding their spells (the slot pips: restoring one frees its last-used slot).
- * - A Ritual spell written in a slot (or any Ritual in the book, Ritual Scholar from 6th) casts as a ritual without
+ * - A Ritual spell written in a slot (or, with Ritual Scholar from 6th, any in the book of a level it can cast) casts as a ritual without
  *   spending a slot.
  * - Rote Learning (Apprentice kit): its 1st-level spell casts from any slot of 1st level or higher.
  * - Spell Mastery (20th): its spell needs no slot.
@@ -71,6 +71,8 @@ export function slotCounts(caster) {
 
 /** Is this spell of a level the caster can cast (a slot of its level or higher, spent or not)? `counts` from slotCounts. Pure. */
 export const castable = (counts, level) => Object.keys(counts ?? {}).some(l => Number(l) >= (Number(level) || 0));
+/** Ritual Scholar is the Wizard's: it doesn't reach a second class's spellbook (Spellblade, Necromancer). */
+const isScholar = (actor, cls) => /^wizard\b/i.test(cls?.name ?? "") && !!feature(actor, "Ritual Scholar");
 /**
  * The Ritual spells Ritual Scholar covers (HB 0.10.193, K463): in the spellbook, of a level the Wizard can cast. A higher
  * one copied in waits. A cantrip needs no slot, so it isn't one. Pure.
@@ -228,7 +230,7 @@ export async function writeSlots(actor, cls, draft = null) {
     rote ? pickRow("rote", "Rote Learning (a 1st-level spell, cast from any slot of 1st or higher)", book.filter(s => s.system.level === 1), before?.rote ?? "") : "",
     mastery ? pickRow("mastery", "Spell Mastery (3rd level or lower, no slot)", book.filter(s => s.system.level >= 1 && s.system.level <= 3), before?.mastery ?? "") : "",
     // Ritual Scholar's Ritual Study: one Ritual (two from 13th) cast as a ritual in 1 minute until you next write.
-    ...(feature(actor, "Ritual Scholar") ? Array.from({ length: levelOf(cls) >= 13 ? 2 : 1 }, (_, k) => pickRow(`quick-${k}`, "Ritual Study (cast as a ritual in 1 minute)", scholarRituals(book, counts), (before?.ritualQuick ?? [])[k] ?? "")) : [])
+    ...(isScholar(actor, cls) ? Array.from({ length: levelOf(cls) >= 13 ? 2 : 1 }, (_, k) => pickRow(`quick-${k}`, "Ritual Study (cast as a ritual in 1 minute)", scholarRituals(book, counts), (before?.ritualQuick ?? [])[k] ?? "")) : [])
   ].join("");
   // After a long rest (or the first time), a Wizard can swap cantrips too (HB 0.10.191).
   const swaps = /^wizard\b/i.test(cls.name) && (!before || before.due) ? swappableCantrips(book) : [];
@@ -303,7 +305,7 @@ export async function castWritten(actor, cls, spell) {
   // ritual without the slot.
   const writtenAnywhere = Object.values(written.levels).some(list => list.some(e => e.spell === spell.id)) || (written.school ?? []).some(e => e.spell === spell.id);
   // Never in combat (HB, Spellcasting VII); Wish and the like by their own Ritual text (ritual.mjs).
-  if (spell.system?.ritual && !fighting(actor) && (writtenAnywhere || (feature(actor, "Ritual Scholar") && castable(counts, lvl)))) {
+  if (spell.system?.ritual && !fighting(actor) && (writtenAnywhere || (isScholar(actor, cls) && castable(counts, lvl)))) {
     const asRitual = await askRitual(spell, { time: (written.ritualQuick ?? []).includes(spell.id) ? "1 more minute (Ritual Study)" : "10 more minutes", slot: "its slot" });
     if (asRitual === null) return { ok: false };
     if (asRitual) return { ok: true, noSlot: true, note: ritualNote(spell) };

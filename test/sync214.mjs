@@ -42,6 +42,17 @@ const rs = pack("class-features").find(f => f.name === "Ritual Scholar"), blank 
 assert.match(rs.system.description, /of a level you can cast as a ritual/);
 assert.match(blank.system.description, /Holds every spell you copy into it/);
 for (const u of [`Compendium.arneyan.class-features.Item.${rs._id}`, `Compendium.arneyan.equipment.Item.${blank._id}`]) assert.ok(OLD_WORDS[u]?.length, u);
+// Untouched copies take the new words: Ritual Scholar, the blank spellbook, and the Vacuous Grimoire that passes for one.
+{
+  const grim = pack("equipment").find(e => e.name === "Vacuous Grimoire"), pages = "<p>100 pages. A spell takes pages equal to its level, and a cantrip takes 1.</p>";
+  const all = { [`Compendium.arneyan.equipment.Item.${blank._id}`]: blank, [`Compendium.arneyan.equipment.Item.${grim._id}`]: grim };
+  const copy = (d, more) => ({ id: d._id, type: d.type, name: d.name, flags: {}, system: { ...JSON.parse(JSON.stringify(d.system)), ...more }, _stats: { compendiumSource: `Compendium.arneyan.equipment.Item.${d._id}` } });
+  const bag = [copy(blank, { description: pages }), copy(grim, { unidentifiedDescription: pages })];
+  const { updates } = await M.bookWords(bag, async u => all[u] ?? null);
+  assert.deepEqual(updates.map(u => u._id), [blank._id, grim._id]);
+  assert.equal(updates[0]["system.description"], updates[1]["system.unidentifiedDescription"], "the fake still reads as the real one");
+  assert.ok(!("system.description" in updates[1]), "its true text is unchanged");
+}
 assert.equal(M.BOOK_WORDS, "0.10.214");
 // No editor's note shows in a journal.
 for (const j of fs.readdirSync(path.join(root, "packs-src", "rules"))) assert.ok(!fs.readFileSync(path.join(root, "packs-src", "rules", j), "utf8").includes("&lt;!--"), j);

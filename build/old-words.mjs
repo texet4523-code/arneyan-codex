@@ -22,6 +22,8 @@ for (const f of git("diff", "--name-only", base, "--", ...PACKS.map(p => `packs-
   if (!now.system || !old.system) continue;
   const differ = (a, b) => typeof a === "string" && a && M.wordsOf(a) !== M.wordsOf(b);
   if (differ(old.system.description, now.system.description)) { cur[u] = now; label[u] = now.name; marks[u] = new Set(OLD_WORDS[u] ?? []); }
+  // What it passes for while unidentified, where that isn't just its own description's fallback.
+  if (differ(old.system.unidentifiedDescription, now.system.unidentifiedDescription)) { const k = `${u}#unidentified`; cur[u] = now; label[k] = `${now.name} (unidentified)`; marks[k] = new Set(OLD_WORDS[k] ?? []); }
   (now.system.features ?? []).forEach((g, i) => { const o = old.system.features?.find(x => x.name === g.name);
     if (o && differ(o.description, g.description)) { cur[u] = now; label[`${u}#${i}`] = `${now.name}: ${g.name}`; marks[`${u}#${i}`] = new Set(OLD_WORDS[`${u}#${i}`] ?? []); } });
 }
@@ -36,12 +38,16 @@ for (const r of revs) {
     const d = JSON.parse(git("cat-file", "blob", m[1])), now = cur[u];
     const add = (k, a, b) => { if (marks[k] && typeof a === "string" && a && M.wordsOf(a) !== M.wordsOf(b)) marks[k].add(M.textMark(a)); };
     add(u, d.system?.description, now.system.description);
+    add(`${u}#unidentified`, d.system?.unidentifiedDescription, now.system.unidentifiedDescription);
     (now.system.features ?? []).forEach((g, i) => add(`${u}#${i}`, d.system?.features?.find(x => x.name === g.name)?.description, g.description));
   }
 }
 const file = `${R}arneyan/module/old-words.mjs`;
 let s = fs.readFileSync(file, "utf8");
 for (const [k, set] of Object.entries(marks)) {
+  // Never the text it has now (a book can go back to older words).
+  const [u, part] = k.split("#"), sys = cur[u].system;
+  set.delete(M.textMark(part === undefined ? sys.description : part === "unidentified" ? sys.unidentifiedDescription : sys.features[part].description));
   const line = `  ${JSON.stringify(k)}: ${JSON.stringify([...set])},   // ${label[k]}`;
   const at = s.split("\n").findIndex(l => l.startsWith(`  ${JSON.stringify(k)}:`));
   if (at >= 0) { const L = s.split("\n"); L[at] = line; s = L.join("\n"); }

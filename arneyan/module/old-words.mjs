@@ -29,6 +29,7 @@ export const OLD_WORDS = {
   "Compendium.arneyan.spells.Item.xNEuYxVK1VbJlLbV": ["7kbk3c","57i9dr","b17zok"],   // Wall of Ice (HB 0.10.192)
   "Compendium.arneyan.class-features.Item.lVvX6o4C511L4e83": ["18ijdaa"],   // Ritual Scholar
   "Compendium.arneyan.equipment.Item.sciP7H4fUgxcCiR9": ["183zstc"],   // Spellbook, blank
+  "Compendium.arneyan.equipment.Item.byXIDHswP3XWbkq6#unidentified": ["183zstc","132aoci"],   // Vacuous Grimoire (unidentified)
 };
 export const OLD_SLOTS = {
   "Compendium.arneyan.classes.Item.8Le8ihRVsACE6YpP": "bqrw39"

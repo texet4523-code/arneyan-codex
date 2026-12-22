@@ -1090,7 +1090,9 @@ export async function bookWords(items, fetch, marks = OLD_WORDS, slots = OLD_SLO
       at = Number(String(i.flags[SYS].source ?? "").split(".").pop());
       key = from && Number.isInteger(at) ? `${from}#${at}` : null;
     }
-    if (!key || !(key in marks || key in slots)) continue;
+    // What an unidentified item passes for (a Vacuous Grimoire reads as a blank spellbook) changes with it.
+    const guise = `${key}#unidentified`;
+    if (!key || !(key in marks || key in slots || guise in marks)) continue;
     const upd = {};
     const src = plain(await fetch(from));
     const book = at >= 0 ? src?.system?.features?.[at] : src?.system;
@@ -1099,6 +1101,8 @@ export async function bookWords(items, fetch, marks = OLD_WORDS, slots = OLD_SLO
     // words that go with it.
     const now = i.type === "class" || (i.type === "kit" ? (book?.features ?? []).every((f, n) => doesAsBook(s.features?.[n], f)) : doesAsBook(s, book));
     if (typeof text === "string" && now && [marks[key] ?? []].flat().includes(textMark(s.description)) && s.description !== text) upd["system.description"] = text;
+    const looks = book?.unidentifiedDescription;
+    if (typeof looks === "string" && now && [marks[guise] ?? []].flat().includes(textMark(s.unidentifiedDescription)) && s.unidentifiedDescription !== looks) upd["system.unidentifiedDescription"] = looks;
     if (slots[key] && hash(s.slotTable) === slots[key] && Array.isArray(src?.system?.slotTable)) upd["system.slotTable"] = clone(src.system.slotTable);
     if (!Object.keys(upd).length) continue;
     updates.push({ _id: i.id ?? i._id, ...upd });
