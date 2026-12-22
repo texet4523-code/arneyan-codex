@@ -103,6 +103,8 @@ assert.deepEqual(updates[2]["system.slotTable"], sorc.system.slotTable);
 for (const u of updates) { const i = items.find(x => x.id === u._id); for (const [k, v] of Object.entries(u)) if (k.startsWith("system.")) i.system[k.slice(7)] = v; }
 assert.equal((await M.bookWords(items, fetch, marks)).updates.length, 0, "once");
 assert.equal(items.at(-1).system.description, oldText, "still negates (the GM left it): it keeps the words that say so");
+assert.ok(M.doesAsBook({ rules: [{ key: "ac", value: "1", when: "", label: "" }] }, { rules: [{ key: "ac", value: "1" }] }), "blank defaults are no difference");
+assert.ok(!M.doesAsBook({ rules: [{ key: "ac", value: "2" }] }, { rules: [{ key: "ac", value: "1" }] }), "an edited rule is");
 assert.ok(OLD_WORDS_0212[boltU].length > 1, "the book's earlier texts count too");
 assert.equal(M.WORDS_0212, "0.10.212");
 console.log("sync212 ok");

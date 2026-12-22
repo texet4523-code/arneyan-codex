@@ -291,7 +291,7 @@ export function refreshFrom(item, src, { maxNow = null, legacy = "update", force
   // A blank weapon scope on one side only is no difference (stored rules have it, an older entry may not).
   // A blank uses pool (0.10.75) is no difference either: the schema fills it in on every stored item.
   const plainIf = (k, v) => (k === "features" ? mechView("features", v) : ["rules", "applies", "auras"].includes(k) ? plainRules(v)
-    : k === "uses" && v && typeof v === "object" && !v.pool ? (({ pool, ...rest }) => rest)(v) : v);
+    : k === "uses" && v && typeof v === "object" ? (({ pool, luck, ...rest }) => ({ ...rest, ...(pool ? { pool } : {}), ...(luck ? { luck } : {}) }))(v) : v);
   const set = (k, v) => {
     if (same(plainIf(k, s[k]), plainIf(k, v))) { next[k] = fingerprint(k, v); return; }
     // Changed by hand since it arrived (or since the last update): keep it, and its old fingerprint.
@@ -1065,12 +1065,14 @@ export const GONE_0208 = new Map([["Compendium.arneyan.kits.Item.O8daK30vKLCtDu9
  * that is still the old book's takes the new one (two 7th-level slots at 15th).
  */
 export const WORDS_0212 = "0.10.212";
-/** Does this copy do what the book's entry does now (its save, damage, uses and number of rules)? Then its words can say so. */
+// A list with its blank fields dropped: the schema fills them in on a stored copy, an entry may not have them.
+const asList = v => (v ?? []).map(x => Object.fromEntries(Object.entries(x ?? {}).filter(([, y]) => y !== "" && y !== null && y !== undefined && y !== false && y !== 0)));
+/** Does this copy do what the book's entry does now (its save, damage, uses, rules and options)? Then its words can say so. */
 export function doesAsBook(s = {}, o = {}) {
   const v = x => String(x ?? "");
   return ["save", "saveEffect", "damage", "damageType"].every(k => v(s[k]) === v(o[k]))
     && (Number(s.uses?.max) || 0) === (Number(o.uses?.max) || 0) && v(s.uses?.per) === v(o.uses?.per)
-    && (s.rules?.length ?? 0) === (o.rules?.length ?? 0);
+    && ["rules", "activities"].every(k => fingerprint(k, asList(s[k])) === fingerprint(k, asList(o[k])));
 }
 /** The updates for one set of items (an actor's or the Items directory's), as [{ _id, ... }] with `names`. */
 export async function bookWords(items, fetch, marks = OLD_WORDS_0212, slots = OLD_SLOTS_0212) {
