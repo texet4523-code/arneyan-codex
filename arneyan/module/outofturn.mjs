@@ -120,7 +120,9 @@ export function optionsFor(actor, ev, tests = {}) {
       if (!(ev.feet <= range)) continue;
     }
     const names = [p.item].flat();
-    const item = features(actor).find(i => names.includes(i.name));
+    // Two of a name (a class's placeholder beside its kit's Bloodline Ability): the one the test takes.
+    const same = features(actor).filter(i => names.includes(i.name));
+    const item = (same.length > 1 && p.need && tests[p.need] ? same.find(i => tests[p.need](actor, ev, i)) : null) ?? same[0];
     if (!item) continue;
     let act = null;
     if (p.act) {
@@ -227,7 +229,7 @@ export const TESTS = {
   },
   // The Wild-born bloodline (each bloodline's ability has the same name), hurt to half its Max HP or below.
   wildBorn: (actor, ev, item) => {
-    if (!ev.atHalf) return false;
+    if (!ev.atHalf || !item?.system?.damage) return false;
     const by = item?.flags?.[SYS]?.grantedBy;
     return [...(actor?.items ?? [])].some(i => i.type === "kit" && /^Wild-born\b/i.test(i.name ?? "") && (!by || by === i.id));
   },

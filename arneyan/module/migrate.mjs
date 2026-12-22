@@ -1065,6 +1065,13 @@ export const GONE_0208 = new Map([["Compendium.arneyan.kits.Item.O8daK30vKLCtDu9
  * that is still the old book's takes the new one (two 7th-level slots at 15th).
  */
 export const WORDS_0212 = "0.10.212";
+/** Does this copy do what the book's entry does now (its save, damage, uses and number of rules)? Then its words can say so. */
+export function doesAsBook(s = {}, o = {}) {
+  const v = x => String(x ?? "");
+  return ["save", "saveEffect", "damage", "damageType"].every(k => v(s[k]) === v(o[k]))
+    && (Number(s.uses?.max) || 0) === (Number(o.uses?.max) || 0) && v(s.uses?.per) === v(o.uses?.per)
+    && (s.rules?.length ?? 0) === (o.rules?.length ?? 0);
+}
 /** The updates for one set of items (an actor's or the Items directory's), as [{ _id, ... }] with `names`. */
 export async function bookWords(items, fetch, marks = OLD_WORDS_0212, slots = OLD_SLOTS_0212) {
   const updates = [], names = [];
@@ -1084,8 +1091,12 @@ export async function bookWords(items, fetch, marks = OLD_WORDS_0212, slots = OL
     if (!key || !(key in marks || key in slots)) continue;
     const upd = {};
     const src = plain(await fetch(from));
-    const text = at >= 0 ? src?.system?.features?.[at]?.description : src?.system?.description;
-    if (typeof text === "string" && marks[key] && textMark(s.description) === marks[key]) upd["system.description"] = text;
+    const book = at >= 0 ? src?.system?.features?.[at] : src?.system;
+    const text = book?.description;
+    // Only where the main pass gave it the new rules too: an older item the GM left, or a rule he edited, keeps the
+    // words that go with it.
+    const now = i.type === "class" || (i.type === "kit" ? (book?.features ?? []).every((f, n) => doesAsBook(s.features?.[n], f)) : doesAsBook(s, book));
+    if (typeof text === "string" && now && [marks[key] ?? []].flat().includes(textMark(s.description)) && s.description !== text) upd["system.description"] = text;
     if (slots[key] && hash(s.slotTable) === slots[key] && Array.isArray(src?.system?.slotTable)) upd["system.slotTable"] = clone(src.system.slotTable);
     if (!Object.keys(upd).length) continue;
     updates.push({ _id: i.id ?? i._id, ...upd });
@@ -2087,27 +2098,35 @@ export async function runMigration({ force = false, legacy = null } = {}) {
       console.warn("Arneyan | HB 0.10.182 step", err);
     }
   }
-  // HB 0.10.190 and 0.10.191: the new words for what changed, where a copy still has the old book's.
-  if (due && newerThan(WORDS_0212, from) && !newerThan(WORDS_0212, version)) {
+  // HB 0.10.190 and 0.10.191: the new words for what changed, where a copy still has an older book's.
+  const wording = (due && newerThan(WORDS_0212, from) && !newerThan(WORDS_0212, version)) || (!due && !!retry?.words);
+  if (wording) {
     for (const actor of game.actors) {
+      if (only && !only.actors.has(actor.id)) continue;
       try {
         const { updates, names } = await bookWords(actor.items.contents ?? actor.items, fetch);
         if (!updates.length) continue;
         await actor.updateEmbeddedDocuments("Item", updates, { arneyanMigration: true });
         (notes.words ??= []).push(`${actor.name}: ${nameList([...new Set(names)])}`);
-      } catch (err) { console.warn(`Arneyan | ${actor.name}: HB 0.10.191 words`, err); }
+      } catch (err) {
+        console.warn(`Arneyan | ${actor.name}: HB 0.10.191 words`, err);
+        if (!notes.failed.some(f => f.id === actor.id)) notes.failed.push({ id: actor.id, name: actor.name });
+      }
     }
     try {
-      const world = game.items?.contents ?? [];
+      const world = only && !only.items ? [] : (game.items?.contents ?? []);
       const { updates, names } = await bookWords(world, fetch);
       if (updates.length) { await Item.updateDocuments(updates, { arneyanMigration: true }); (notes.words ??= []).push(`Items directory: ${nameList([...new Set(names)])}`); }
-    } catch (err) { console.warn("Arneyan | Items directory: HB 0.10.191 words", err); }
+    } catch (err) {
+      console.warn("Arneyan | Items directory: HB 0.10.191 words", err);
+      if (!notes.failed.some(f => f.id === "items")) notes.failed.push({ id: "items", name: "the Items directory" });
+    }
   }
   if (due) await game.settings.set(SYS, "migratedTo", version);
   // Tried again on the next loads, three times in all (then at the next version).
   const tries = due ? 1 : (Number(retry?.tries) || 1) + 1;
   const giveUp = notes.failed.length > 0 && tries >= 3;
-  await writeRetry(notes.failed.length && !giveUp ? { version, actors: notes.failed.filter(f => f.id !== "items").map(f => f.id), items: notes.failed.some(f => f.id === "items"), tries, ...(rework ? { classes: true } : {}) } : null);
+  await writeRetry(notes.failed.length && !giveUp ? { version, actors: notes.failed.filter(f => f.id !== "items").map(f => f.id), items: notes.failed.some(f => f.id === "items"), tries, ...(rework ? { classes: true } : {}), ...(wording ? { words: true } : {}) } : null);
   const left = legacyDone ? 0 : (legacy === "update" ? 0 : notes.unstamped);
   const auto = Object.entries(notes.automatic);
   const scored = [...new Map(notes.scored.map(x => [x.id, x.name])).values()];
@@ -2143,7 +2162,7 @@ export async function runMigration({ force = false, legacy = null } = {}) {
       + (vision.length ? `<p><strong>Vision</strong> (Handbook v0.10.117: Drow, Duergar and Deep Gnomes have Deep darkvision; Bugbears, Half-Orcs, Hobgoblins and Orcs Low-Light Vision; Kobolds Darkvision 60ft; several peoples no special vision; Water Genasi Low-Light Vision; Tieflings see as their family does): ${esc(nameList(vision))}. Their ancestry, and their senses line where it still said the old vision, now match the book. Ancestry traits already on their sheets (the old sunlight lines) keep their old words: apply the ancestry again to refresh them.</p>` : "")
       + (ancestry.length ? `<p><strong>Ancestry traits</strong> (their once-a-day powers now have uses and buttons, with 1 Luck for another use where the book allows; Bite and Horns are weapons on the sheet): ${esc(nameList(ancestry))}. Uses already spent today count as full until the next rest.</p>` : "")
       + (sight.length ? `<p><strong>Low-Light Vision</strong> (Handbook v0.10.95: Aasimar, Automaton, Changeling, Dragonborn, Firbolg, Genasi, Gnome, Goliath, Lizardfolk, Mindryath and Minotaur no longer have darkvision): ${esc(nameList(sight))}. Their ancestry, and their senses line where it still said Darkvision 60ft, now give Low-Light Vision.</p>` : "")
-      + (words.length ? `<p><strong>New book wording</strong> (Handbook v0.10.190 and v0.10.191: a save against a damaging cantrip halves its damage; the Sorcerer's touch-ups). These now read as the book does; any you'd reworded were left:</p><ul>${words.slice(0, 40).map(g => `<li>${esc(g)}</li>`).join("")}${words.length > 40 ? `<li>and ${words.length - 40} more</li>` : ""}</ul>` : "")
+      + (words.length ? `<p><strong>New book wording</strong> (Handbook v0.10.190 and v0.10.191: a save against a damaging cantrip halves its damage; the Sorcerer's touch-ups). These now read as the book does; any you'd reworded, or that still carry a rule of yours, were left:</p><ul>${words.slice(0, 40).map(g => `<li>${esc(g)}</li>`).join("")}${words.length > 40 ? `<li>and ${words.length - 40} more</li>` : ""}</ul>` : "")
       + (deities.length ? `<p><strong>Gods' kits</strong> (Handbook v0.10.189: each god now gives its Domain's or Holy Order's power, twice a day from 9th, and standing, with its own perk; the god's own Granted Power is gone). Kits updated in place, new uses full:</p><ul>${deities.slice(0, 40).map(g => `<li>${esc(g)}</li>`).join("")}${deities.length > 40 ? `<li>and ${deities.length - 40} more</li>` : ""}</ul>` : "")
       + (gone.length ? `<p><strong>No longer in the books</strong> (cut, or folded into another, by a Handbook or Monsters &amp; Treasure update). Left where they are: delete them, or keep them as your own rules.</p><ul>${gone.slice(0, 40).map(g => `<li>${esc(g)}</li>`).join("")}${gone.length > 40 ? `<li>and ${gone.length - 40} more</li>` : ""}</ul>` : "")
       + (overCap.length ? `<p><strong>Above 20th level</strong> (the Handbook's cap since v0.10.86): ${esc(nameList(overCap))}. Their sheets are left as they are; level them down to 20th, or keep them as they are.</p>` : "")

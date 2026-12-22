@@ -1930,6 +1930,7 @@ export class ArneyanItem extends Item {
     let dc = null;
     let caster = null;
     let wizardNote = "";
+    let noSlot = false;   // cast as a ritual, or by Spell Mastery
     if (actor?.system.noCast) return ui.notifications.warn(`${actor.name} cannot cast spells right now (${actor.mods.sources("no.cast").join(", ")}).`);
     if (this._forsakenBlocked()) return null;
     if (actor && canvas?.scene) (await import("./qol.mjs")).warnSpellRange(actor, this);
@@ -1940,7 +1941,7 @@ export class ArneyanItem extends Item {
       const W = wizCls && /^(wizard|spellblade|necromancer)\b/i.test(wizCls.name) ? await import("./wizard.mjs") : null;
       const wrote = W ? await W.castWritten(actor, wizCls, this) : null;
       if (wrote && !wrote.ok) return null;
-      if (wrote) wizardNote = wrote.note;
+      if (wrote) { wizardNote = wrote.note; noSlot = !!wrote.noSlot; }
       else if (W) wizardNote = "Write your slots after a long rest (the Spells tab): until then any slot of the level is spent.";
 
       // A Ritual spell, prepared or known: without its slot, if the player wants (ritual.mjs, HB 0.10.190).
@@ -1948,10 +1949,11 @@ export class ArneyanItem extends Item {
       if (caster && sys.ritual && !W) {
         const R = await import("./ritual.mjs");
         if (R.canRitual(this, caster, { fighting: R.fighting(actor) })) {
-          const ans = await R.askRitual(this, { slot: `a ${ARNEYAN.spellLevels[sys.level]}-level slot` });
+          const hasSlot = (caster.slots?.[sys.level]?.total ?? 0) > 0;
+          const ans = await R.askRitual(this, { slot: hasSlot ? `a ${ARNEYAN.spellLevels[sys.level]}-level slot` : "" });
           if (ans === null) return null;
           ritual = ans;
-          if (ritual) wizardNote = R.ritualNote(this);
+          if (ritual) { wizardNote = R.ritualNote(this); noSlot = true; }
         }
       }
       if (caster && sys.level > 0 && !wrote && !ritual) {
@@ -2002,7 +2004,8 @@ export class ArneyanItem extends Item {
     if (caster) lines.push(`<p class="arn-card-meta">Cast as ${esc(caster.name)} ${caster.classLevel}${sys.level > 0 && !wizardNote ? ` · ${ARNEYAN.spellLevels[sys.level]}-level slot spent` : ""}${wizardNote ? ` · ${esc(wizardNote)}` : ""}${wardNote ? ` · ${esc(wardNote)}` : ""}</p>`);
     // Arcane Ward (Wizard 5th, books v0.10.25): a levelled spell gives temporary HP of (rule "cast.temp") x its level,
     // keeping the higher amount (it doesn't stack). It lasts until the encounter ends: the card says so.
-    const ward = actor?.type === "character" && sys.level > 0 ? Math.floor(Number(actor.system.mods?.sum?.("cast.temp")) || 0) * sys.level : 0;
+    // Only when a slot is spent: not on a ritual or Spell Mastery.
+    const ward = actor?.type === "character" && sys.level > 0 && !noSlot ? Math.floor(Number(actor.system.mods?.sum?.("cast.temp")) || 0) * sys.level : 0;
     if (ward > 0) {
       const now = Number(actor.system.attributes?.hp?.temp) || 0;
       // The amount is kept on the creature so the end of the encounter takes it away (effects.mjs endEncounterEffects).
@@ -2355,7 +2358,7 @@ export class ArneyanItem extends Item {
     if (!this.actor || !isReactionFeature(this, act)) return;
     const what = act?.name && act.name !== this.name ? `${this.name}: ${act.name}` : this.name;
     await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-      content: `<div class="arn-card arn-report arn-reaction-note"><p><i class="fa-solid fa-bolt"></i> <strong>${esc(what)}</strong> is used out of turn: once per round, regained at the start of your turn.</p></div>` }).catch(() => null);
+      content: `<div class="arn-card arn-report arn-reaction-note"><p><i class="fa-solid fa-bolt"></i> <strong>${esc(what)}</strong> is used out of turn: ${this.system.uses?.per === "encounter" && Number(act?.cost ?? 1) > 0 ? "once per encounter" : "once per round, regained at the start of your turn"}.</p></div>` }).catch(() => null);
   }
 
   /** The item's own effects on its user, once per use of an activity (Storm Form, Undying Reputation's Advantage). */

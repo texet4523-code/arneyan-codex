@@ -953,7 +953,7 @@ export function isReactionItem(item, act = null) {
   if (acts.length && acts.every(a => a.reaction)) return true;
   if (/^(opportunity attack|attack of opportunity|parry)$/i.test(item.name)) return true;
   const text = String(item.system?.description ?? "");
-  return /^\s*(<p>)?\s*reaction\b/i.test(text) || /^\s*(<p>)?\s*(<strong>\s*Effect:\s*<\/strong>\s*)?once per round,\s*out of turn\b/i.test(text);
+  return /^\s*(<p>)?\s*reaction\b/i.test(text) || /^\s*(<p>)?\s*(<strong>\s*Effect:\s*<\/strong>\s*)?once per (?:round|encounter),\s*out of turn\b/i.test(text);
 }
 
 /**

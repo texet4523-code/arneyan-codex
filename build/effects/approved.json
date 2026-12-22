@@ -787,7 +787,7 @@
   "rules": [
    {
     "key": "note.damage",
-    "value": "Cantrip Mastery: once per round add your casting-stat modifier (min +1) to a cantrip's damage or healing; not with Agonising Blast."
+    "value": "Cantrip Mastery: once per round add your casting-stat modifier (min +1) to a cantrip's damage or healing, when it hits or the target fails its save; not with Agonising Blast."
    }
   ],
   "summary": "Reminder on damage cards to add casting modifier to one cantrip per round.",

@@ -7,13 +7,14 @@ Version 0.10.212 · Foundry v13 and v14 · **Playtest release**
 Synced with the Player's Handbook 0.10.190 and 0.10.191, and Monsters & Treasure 0.10.113:
 - **Damaging cantrips:** a creature that saves takes half damage and none of the cantrip's other effects, for every caster. Apply by saves on the damage card halves it for you.
 - **Wizard:** when you write your slots after a long rest, you can also swap cantrips for others on the Wizard list, in the same window.
-- **Rituals:** casting a Ritual spell outside combat asks whether to cast it as a ritual, without its slot. It works for spells you have prepared and, for a Sorcerer, Bard or Warlock, any you know. Wish, Miracle, Nature's Bidding and Alter Reality follow their own Ritual text.
+- **Rituals:** casting a Ritual spell outside combat asks whether to cast it as a ritual, without its slot. It works for spells you have prepared and, for a Sorcerer, Bard or Warlock, any you know. A Wizard, Spellblade or Necromancer is asked once their slots are written. Wish, Miracle, Nature's Bidding and Alter Reality follow their own Ritual text.
 - **Sorcerer:**
   - Two 7th-level slots at 15th level.
   - The Wild-born's Bloodline Ability is new: a burst of force once per encounter, offered out of turn when damage leaves you at half your Max HP or below. Push the creatures that fail by hand.
   - The Wild-born's Awakening stuns for 1 round, and creatures Frightened by the Draconic aura save again at the end of each of their turns.
   - Overchannel says that its points count as burned with Spellburn.
-- **Existing characters:** when the world updates, their copies take the new rules and wording, and a Sorcerer the new slots. Anything you'd reworded or marked Keep my edits stays, and the GM gets a list in chat.
+- **Arcane Ward** gives its temporary HP only when a slot is spent, so not on a ritual or a Spell Mastery cast.
+- **Existing characters:** when the world updates, their copies take the new rules and wording, and a Sorcerer the new slots. Anything you'd reworded, edited or marked Keep my edits stays as it is, and so may a copy with very old book text. The GM gets a list in chat of what changed; for the rest, drag the entry from the compendium again.
 
 ## What's new in 0.10.211
 

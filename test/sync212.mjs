@@ -26,13 +26,22 @@ assert.deepEqual([1, 4, 7, 8, 20].map(dice), [1, 1, 1, 2, 5]);
 
 // Offered out of turn at half Max HP or below, crossing it or already there, and only to the Wild-born.
 const O = await import("../arneyan/module/outofturn.mjs");
-const sheet = (kitName, value = 1) => { const it = { id: "b", type: "ability", name: "Bloodline Ability", usesCount: { value, max: 1 }, system: { uses: { max: 1 } }, flags: { arneyan: { grantedBy: "k" } } };
+const sheet = (kitName, value = 1) => { const it = { id: "b", type: "ability", name: "Bloodline Ability", usesCount: { value, max: 1 }, system: { uses: { max: 1 }, damage: "1d6" }, flags: { arneyan: { grantedBy: "k" } } };
   return { items: [{ id: "k", type: "kit", name: kitName }, it] }; };
 const got = (a, atHalf) => O.optionsFor(a, { on: "hurt", self: true, atHalf }, O.TESTS).map(o => o.item.name);
 assert.deepEqual(got(sheet("Wild-born (Sorcerer)"), true), ["Bloodline Ability"]);
 assert.deepEqual(got(sheet("Wild-born (Sorcerer)"), false), []);
 assert.deepEqual(got(sheet("Wild-born (Sorcerer)", 0), true), [], "once per encounter");
 assert.deepEqual(got(sheet("Draconic (Sorcerer)"), true), []);
+// The class's own placeholder of the same name, still on an older sheet, doesn't hide the kit's.
+const two = sheet("Wild-born (Sorcerer)");
+two.items.unshift({ id: "p", type: "ability", name: "Bloodline Ability", system: { uses: { max: 0 } }, flags: { arneyan: { grantedBy: "cls" } } });
+assert.deepEqual(O.optionsFor(two, { on: "hurt", self: true, atHalf: true }, O.TESTS).map(o => o.item.id), ["b"]);
+// An older copy the GM left as it was has no damage on its card: not offered.
+const plainOld = sheet("Wild-born (Sorcerer)"); delete plainOld.items[1].system.damage;
+assert.deepEqual(got(plainOld, true), []);
+const C = await import("../arneyan/module/combat.mjs");
+assert.ok(C.isReactionItem({ type: "ability", name: "Bloodline Ability", system: { description: burst.description } }), "listed under Out of turn");
 
 // Rituals: known casters always, the rest when prepared; never in combat, never above what they can cast.
 const R = await import("../arneyan/module/ritual.mjs");
@@ -48,6 +57,9 @@ assert.ok(!R.canRitual(rit(3), { name: "Bard", classLevel: 1, slots: slots(1) })
 assert.ok(!R.canRitual({ name: "Fireball", system: { level: 3 } }, { name: "Sorcerer", classLevel: 9, slots: slots(5) }));
 assert.ok(R.canRitual({ name: "Alter Reality", system: { level: 9, ritual: true } }, { name: "Bard", classLevel: 17, slots: slots(8) }), "17th level: as a Ritual, though not cast as a spell");
 assert.ok(!R.canRitual({ name: "Alter Reality", system: { level: 9, ritual: true } }, { name: "Bard", classLevel: 16, slots: slots(8) }));
+const miracle = { name: "Miracle", system: { level: 9, ritual: true, prepared: true } };
+assert.ok(!R.canRitual(miracle, { name: "Battle Priest", classLevel: 17, slots: slots(5) }), "no 9th-level slot");
+assert.ok(R.canRitual(miracle, { name: "Cleric", classLevel: 17, slots: slots(9) }));
 // The four with their own Ritual text are Ritual spells in the compendium.
 for (const n of R.OWN_RITUAL) assert.ok(spells.find(s => s.name === n)?.system.ritual, n);
 
@@ -69,17 +81,20 @@ for (const k of Object.keys(OLD_WORDS_0212)) assert.ok(await fetch(k.split("#")[
 const uuid = (p, d) => `Compendium.arneyan.${p}.Item.${d._id}`;
 const bolt = spells.find(s => s.name === "Fire Bolt"), boltU = uuid("spells", bolt);
 const oldText = "<p>Old words of the book.</p>";
+const does = o => ({ save: o.save, saveEffect: o.saveEffect, damage: o.damage, damageType: o.damageType, uses: clone(o.uses ?? {}), rules: clone(o.rules ?? []) });
+const boltDoes = does(bolt.system), burstDoes = does(burst);
 const marks = { [boltU]: M.textMark(oldText), [`${uuid("kits", wild)}#1`]: M.textMark(oldText) };
 const oldTable = clone(sorc.system.slotTable); oldTable[14][7] = 1;
 assert.equal(M.hash(oldTable), OLD_SLOTS_0212[uuid("classes", sorc)], "the mark is the old book's table");
 const mk = (id, type, name, src, system, flags = {}) => ({ id, type, name, system, flags, _stats: src ? { compendiumSource: src } : {} });
-const items = [mk("1", "spell", "Fire Bolt", boltU, { description: "<p><strong>Old words</strong> of the book.</p>" }),
-  mk("2", "spell", "Fire Bolt", boltU, { description: "<p>My own words.</p>" }),
-  mk("3", "spell", "Fire Bolt", boltU, { description: oldText }, { arneyan: { keepCustom: true } }),
+const items = [mk("1", "spell", "Fire Bolt", boltU, { ...boltDoes, description: "<p><strong>Old words</strong> of the book.</p>" }),
+  mk("2", "spell", "Fire Bolt", boltU, { ...boltDoes, description: "<p>My own words.</p>" }),
+  mk("3", "spell", "Fire Bolt", boltU, { ...boltDoes, description: oldText }, { arneyan: { keepCustom: true } }),
   mk("4", "kit", wild.name, uuid("kits", wild), { description: "x", features: [] }),
-  mk("5", "ability", "Bloodline Ability", null, { description: oldText }, { arneyan: { grantedBy: "4", source: "4.1" } }),
+  mk("5", "ability", "Bloodline Ability", null, { ...burstDoes, description: oldText }, { arneyan: { grantedBy: "4", source: "4.1" } }),
   mk("6", "class", "Sorcerer", uuid("classes", sorc), { description: "mine", slotTable: oldTable }),
-  mk("7", "class", "Sorcerer", uuid("classes", sorc), { description: "mine", slotTable: [[1]] })];
+  mk("7", "class", "Sorcerer", uuid("classes", sorc), { description: "mine", slotTable: [[1]] }),
+  mk("8", "spell", "Fire Bolt", boltU, { ...boltDoes, saveEffect: "Negates", description: oldText })];
 const { updates } = await M.bookWords(items, fetch, marks);
 assert.deepEqual(updates.map(u => u._id), ["1", "5", "6"]);
 assert.equal(updates[0]["system.description"], bolt.system.description);
@@ -87,5 +102,7 @@ assert.equal(updates[1]["system.description"], burst.description);
 assert.deepEqual(updates[2]["system.slotTable"], sorc.system.slotTable);
 for (const u of updates) { const i = items.find(x => x.id === u._id); for (const [k, v] of Object.entries(u)) if (k.startsWith("system.")) i.system[k.slice(7)] = v; }
 assert.equal((await M.bookWords(items, fetch, marks)).updates.length, 0, "once");
+assert.equal(items.at(-1).system.description, oldText, "still negates (the GM left it): it keeps the words that say so");
+assert.ok(OLD_WORDS_0212[boltU].length > 1, "the book's earlier texts count too");
 assert.equal(M.WORDS_0212, "0.10.212");
 console.log("sync212 ok");

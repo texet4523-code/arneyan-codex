@@ -19,7 +19,8 @@
  * at dawn before writing: a slot already spent when the slots are written holds nothing that day.
  *
  * HB 0.10.191 (K461): after a long rest the Wizard can also swap any of its cantrips for others on the Wizard list, in
- * the same window (not the Spellblade or the Necromancer, and not a cantrip an ancestry, a kit or a feature gave).
+ * the same window (not the Spellblade or the Necromancer, and not one a kit or a feature put on the sheet; an ancestry's extra
+ * cantrip is added by hand, so it can't be told apart and is offered too).
  *
  * Kept on the Wizard class item: flags.arneyan.written = { levels: { "1": [{ spell, used, open, at }] }, school: [{
  * level, spell, used, school }], rote, mastery }. A Wizard with nothing written casts as before (with a reminder), so
@@ -281,7 +282,7 @@ export async function castWritten(actor, cls, spell) {
   const stored = writtenOf(cls);
   const lvl = Number(spell.system?.level) || 0;
   // Spell Mastery: no slot.
-  if (stored?.mastery && stored.mastery === spell.id && levelOf(cls) >= 20) return { ok: true, note: "Spell Mastery: no slot spent." };
+  if (stored?.mastery && stored.mastery === spell.id && levelOf(cls) >= 20) return { ok: true, noSlot: true, note: "Spell Mastery: no slot spent." };
   if (!stored?.levels) return null;
   // Slots gained since writing (a new level, more Intelligence) are open until the next long rest.
   const written = foundry.utils.deepClone(stored);
@@ -296,7 +297,7 @@ export async function castWritten(actor, cls, spell) {
   if (spell.system?.ritual && !fighting(actor) && (writtenAnywhere || feature(actor, "Ritual Scholar"))) {
     const asRitual = await askRitual(spell, { time: (written.ritualQuick ?? []).includes(spell.id) ? "1 more minute (Ritual Study)" : "10 more minutes", slot: "its slot" });
     if (asRitual === null) return { ok: false };
-    if (asRitual) return { ok: true, note: ritualNote(spell) };
+    if (asRitual) return { ok: true, noSlot: true, note: ritualNote(spell) };
   }
   const p = pickSlot(written, spell.id, lvl, { rote: written.rote });
   if (!p) {
