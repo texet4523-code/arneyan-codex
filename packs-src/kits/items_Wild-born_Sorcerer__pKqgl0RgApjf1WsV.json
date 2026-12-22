@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-fire-spell-cast.svg",
  "system": {
-  "description": "<p>Your magic didn't come from a bloodline: it tore through you in a moment of extremity. You survived. The magic stayed. It is most common in the Sundered Reach and the land around the Maw, where the Shattering tore the Weave.</p><ul><li><strong>Bloodline Cantrips:</strong> Thorn Whip and Mage Hand.</li><li><strong>Bloodline Ability (1st):</strong> Once per day, when the GM rolls for your Corruption, the GM rolls the <strong>d20</strong> twice and takes the higher. You have <strong>Advantage</strong> on saves against mind-affecting effects: the trauma made you resilient in ways others are not.</li><li><strong>Bloodline Awakening (10th):</strong> Once per day, the force of your awakening erupts outward in a <strong>30ft radius</strong>.</li><li>Each other creature within <strong>30ft</strong> makes a <strong>Will save</strong> or is <strong>Stunned</strong> until the end of your next turn and takes <strong>5d8</strong> psychic damage (half on a success).</li><li>A creature that fails by 5 or more attacks its nearest ally for <strong>1 round</strong> after the Stun ends.</li><li>You also have <strong>Advantage</strong> on saves against being <strong>Stunned</strong> or <strong>Paralysed</strong>.</li></ul>",
+  "description": "<p>Your magic didn't come from a bloodline: it tore through you in a moment of extremity. You survived. The magic stayed. It is most common in the Sundered Reach and the land around the Maw, where the Shattering tore the Weave.</p><ul><li><strong>Bloodline Cantrips:</strong> Thorn Whip and Mage Hand.</li><li><strong>Bloodline Ability (1st):</strong> Once per encounter, out of turn, when damage leaves you at half your Max HP or below, raw magic bursts from you.</li><li>Each other creature within <strong>10ft</strong> makes a <strong>Reflex save</strong> or takes <strong>1d6</strong> force damage for every four Sorcerer levels (minimum <strong>1d6</strong>) and is pushed <strong>10ft</strong> away from you.</li><li>On a success it takes half damage and isn't pushed.</li><li>You have <strong>Advantage</strong> on saves against mind-affecting effects.</li><li>You can feel any place within <strong>1 mile</strong> where the Weave is torn, and which way it lies.</li><li><strong>Bloodline Awakening (10th):</strong> Once per day, the force of your awakening erupts outward in a <strong>30ft radius</strong>.</li><li>Each other creature within <strong>30ft</strong> makes a <strong>Will save</strong> or is <strong>Stunned</strong> for <strong>1 round</strong> and takes <strong>5d8</strong> psychic damage (half on a success).</li><li>A creature that fails by 5 or more attacks its nearest ally for <strong>1 round</strong> after the Stun ends.</li><li>You also have <strong>Advantage</strong> on saves against being <strong>Stunned</strong> or <strong>Paralysed</strong>.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -27,14 +27,16 @@
    {
     "name": "Bloodline Ability",
     "level": 1,
-    "description": "<p>Once per day, when the GM rolls for your Corruption, the GM rolls the <strong>d20</strong> twice and takes the higher. You have <strong>Advantage</strong> on saves against mind-affecting effects: the trauma made you resilient in ways others are not.</p>",
+    "description": "<p>Once per encounter, out of turn, when damage leaves you at half your Max HP or below, raw magic bursts from you.</p><ul><li>Each other creature within <strong>10ft</strong> makes a <strong>Reflex save</strong> or takes <strong>1d6</strong> force damage for every four Sorcerer levels (minimum <strong>1d6</strong>) and is pushed <strong>10ft</strong> away from you.</li><li>On a success it takes half damage and isn't pushed.</li><li>You have <strong>Advantage</strong> on saves against mind-affecting effects.</li><li>You can feel any place within <strong>1 mile</strong> where the Weave is torn, and which way it lies.</li></ul>",
     "replaces": "Bloodline Ability",
     "uses": {
      "value": 1,
      "max": 1,
-     "per": "day"
+     "per": "encounter"
     },
-    "save": "",
+    "save": "ref",
+    "damage": "(max(1, floor(@cl / 4)))d6",
+    "damageType": "force",
     "rules": [
      {
       "key": "adv.save",
@@ -49,7 +51,7 @@
    {
     "name": "Bloodline Awakening",
     "level": 10,
-    "description": "<p>Once per day, the force of your awakening erupts outward in a <strong>30ft radius</strong>.</p><ul><li>Each other creature within <strong>30ft</strong> makes a <strong>Will save</strong> or is <strong>Stunned</strong> until the end of your next turn and takes <strong>5d8</strong> psychic damage (half on a success).</li><li>A creature that fails by 5 or more attacks its nearest ally for <strong>1 round</strong> after the Stun ends.</li><li>You also have <strong>Advantage</strong> on saves against being <strong>Stunned</strong> or <strong>Paralysed</strong>.</li></ul>",
+    "description": "<p>Once per day, the force of your awakening erupts outward in a <strong>30ft radius</strong>.</p><ul><li>Each other creature within <strong>30ft</strong> makes a <strong>Will save</strong> or is <strong>Stunned</strong> for <strong>1 round</strong> and takes <strong>5d8</strong> psychic damage (half on a success).</li><li>A creature that fails by 5 or more attacks its nearest ally for <strong>1 round</strong> after the Stun ends.</li><li>You also have <strong>Advantage</strong> on saves against being <strong>Stunned</strong> or <strong>Paralysed</strong>.</li></ul>",
     "replaces": "Bloodline Awakening",
     "uses": {
      "value": 1,

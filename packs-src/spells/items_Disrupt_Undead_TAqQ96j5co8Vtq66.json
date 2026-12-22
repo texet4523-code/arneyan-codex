@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
  "system": {
-  "description": "<p>Range <strong>30ft</strong>; one undead takes <strong>1d6</strong> force damage as you unravel the magic holding it together (+1 die at 5th, 11th and 17th level); <strong>Will negates</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Necromancer (class-only spell, from the class entry)</p>",
+  "description": "<p>Range <strong>30ft</strong>; one undead takes <strong>1d6</strong> force damage as you unravel the magic holding it together (+1 die at 5th, 11th and 17th level); <strong>Will halves</strong>.</p><p class=\"arn-note\"><strong>Classes:</strong> Necromancer (class-only spell, from the class entry)</p>",
   "source": {
    "book": "phb",
    "page": 0
@@ -25,7 +25,7 @@
   "ritual": false,
   "prepared": false,
   "save": "will",
-  "saveEffect": "Negates",
+  "saveEffect": "Half",
   "damage": "(1 + min(3, floor((@cl + 1) / 6)))d6",
   "damageType": "force",
   "reversible": false,

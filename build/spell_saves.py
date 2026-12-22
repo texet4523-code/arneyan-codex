@@ -34,6 +34,10 @@ EFFECT = {
     "Shadow Magic": "Sees through it and is unaffected",
     "Greater Shadow Magic": "Sees through it and is unaffected",
     # The save covers part of the spell only.
+    # HB 0.10.191 (K461): a save against a damaging cantrip halves the damage and stops its other effects.
+    "Ray of Frost": "Half damage and not slowed",
+    "Thorn Whip": "Half damage and not pulled",
+    "Vicious Mockery": "Half damage and not Shaken",
     "Compelled Duel": "Keeps moving (it saves each time it tries to move more than 30ft from you)",
     "Invisibility to Undead": "Negates (undead of Intelligence 3 or more only)",
     "Warp Wood": "A held wooden weapon or shield still works",

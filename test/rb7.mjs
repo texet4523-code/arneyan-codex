@@ -217,8 +217,8 @@ assert.equal(E.levelText("Go. {1:, 4:Also rally.}", 4), "Go. Also rally.");
   const wizard = packItems("classes").find(c => c.name === "Wizard");
   assert.deepEqual(wizard.system.slotTable[2].slice(0, 3), [4, 4, 2], "3rd-level Wizard: HB 0.10.140 (one more slot of every level)");
   assert.deepEqual(feat("Arcane Resilience", "Wizard").system.rules.map(r => r.key), ["adv.save"]);
-  // HB 0.10.140 (R-S79): Potent Cantrips is gone; the half-damage reminder is on the Wizard's Spell Use.
-  assert.ok(feat("Spell Use", "Wizard").system.rules[0].value.includes("half damage"));
+  // HB 0.10.191 (R-S123): every damaging cantrip halves on a save, so the Wizard's Spell Use carries no reminder.
+  assert.equal(feat("Spell Use", "Wizard").system.rules?.length ?? 0, 0);
   assert.ok(feat("Convincing Illusions", "Illusionist").system.rules[0].value.includes("Disadvantage"));
   for (const id of ["OeBvaMJNJnuII8ki", "EYjMeqRHAqP2eDk9"]) assert.ok(M.DROPPED_FEATURES.has(`Compendium.arneyan.class-features.Item.${id}`));
   const monsters = fs.readdirSync(new URL("../packs-src/monsters/", import.meta.url)).filter(f => f.startsWith("actors_")).map(f => JSON.parse(fs.readFileSync(new URL(`../packs-src/monsters/${f}`, import.meta.url), "utf8")));

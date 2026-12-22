@@ -18,11 +18,15 @@
  * of any level it can cast that holds a Necromancy spell (kept as a School Focus slot of Necromancy). Soul Tax is paid
  * at dawn before writing: a slot already spent when the slots are written holds nothing that day.
  *
+ * HB 0.10.191 (K461): after a long rest the Wizard can also swap any of its cantrips for others on the Wizard list, in
+ * the same window (not the Spellblade or the Necromancer, and not a cantrip an ancestry, a kit or a feature gave).
+ *
  * Kept on the Wizard class item: flags.arneyan.written = { levels: { "1": [{ spell, used, open, at }] }, school: [{
  * level, spell, used, school }], rote, mastery }. A Wizard with nothing written casts as before (with a reminder), so
  * an older character keeps working until its player writes.
  */
 import { unset } from "./compat.mjs";
+import { askRitual, fighting, ritualNote } from "./ritual.mjs";
 
 const SYS = "arneyan";
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
@@ -127,6 +131,46 @@ export function matchUsed(written, level, usedCount) {
   return { ...written, levels: { ...written.levels, [level]: list } };
 }
 
+/** The cantrips a Wizard may swap as it writes its slots after a long rest: its own, not granted ones. Pure. */
+export function swappableCantrips(book) {
+  return (book ?? []).filter(s => (Number(s.system?.level) || 0) === 0 && !s.flags?.[SYS]?.grantedBy && !s.flags?.[SYS]?.grantedSpell)
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+/** The swaps picked ({ "cantrip-<id>": uuid }) as [{ id, uuid }], or null when one new cantrip was picked twice. Pure. */
+export function cantripSwaps(res, own) {
+  const out = own.map(s => ({ id: s.id, uuid: res?.[`cantrip-${s.id}`] || "" })).filter(x => x.uuid);
+  return new Set(out.map(x => x.uuid)).size === out.length ? out : null;
+}
+/** The Wizard list's cantrips this character doesn't have yet: [{ uuid, name }]. */
+async function wizardCantrips(actor) {
+  const pack = game.packs?.get?.(`${SYS}.spells`);
+  if (!pack) return [];
+  const have = new Set(actor.items.filter(i => i.type === "spell").map(i => i.name));
+  return [...await pack.getIndex({ fields: ["system.level", "system.classes"] })]
+    .filter(e => e.type === "spell" && Number(e.system?.level) === 0 && (e.system?.classes ?? []).includes("Wizard") && !have.has(e.name))
+    .map(e => ({ uuid: e.uuid, name: e.name })).sort((a, b) => a.name.localeCompare(b.name));
+}
+/** Swap them: the new one arrives first, then the old one goes. Returns ["Light for Ray of Frost"]. */
+async function swapCantrips(actor, swaps) {
+  const lines = [];
+  for (const { id, uuid } of swaps) {
+    const old = actor.items.get(id), doc = await fromUuid(uuid).catch(() => null);
+    if (!old || !doc) continue;
+    const data = doc.toObject();
+    delete data._id;
+    data.folder = null;
+    foundry.utils.setProperty(data, "system.className", old.system.className ?? "");
+    foundry.utils.setProperty(data, "system.prepared", !!old.system.prepared);
+    foundry.utils.setProperty(data, "_stats.compendiumSource", doc.uuid);
+    const made = await actor.createEmbeddedDocuments("Item", [data], { arneyanGrant: true });
+    if (!made?.length) continue;
+    const name = old.name;
+    await actor.deleteEmbeddedDocuments("Item", [id]);
+    lines.push(`${doc.name} for ${name}`);
+  }
+  return lines;
+}
+
 /** Store the written record whole (a level no longer there doesn't linger in the flag). */
 async function saveWritten(cls, written, extra = {}, { whole = false } = {}) {
   if (whole) await cls.update({ ...unset(`flags.${SYS}.written`) });
@@ -177,10 +221,14 @@ export async function writeSlots(actor, cls, draft = null) {
     // Ritual Scholar's Ritual Study: one Ritual (two from 13th) cast as a ritual in 1 minute until you next write.
     ...(feature(actor, "Ritual Scholar") ? Array.from({ length: levelOf(cls) >= 13 ? 2 : 1 }, (_, k) => pickRow(`quick-${k}`, "Ritual Study (cast as a ritual in 1 minute)", book.filter(s => s.system.ritual), (before?.ritualQuick ?? [])[k] ?? "")) : [])
   ].join("");
+  // After a long rest (or the first time), a Wizard can swap cantrips too (HB 0.10.191).
+  const swaps = /^wizard\b/i.test(cls.name) && (!before || before.due) ? swappableCantrips(book) : [];
+  const others = swaps.length ? await wizardCantrips(actor) : [];
+  const cantripRows = others.length ? `<details class="arn-write-cantrips"${swaps.some(s => draft?.[`cantrip-${s.id}`]) ? " open" : ""}><summary>Swap cantrips (any of yours, for others on the Wizard list)</summary>${swaps.map(s => `<div class="arn-write-row"><strong>${esc(s.name)}</strong> <select name="cantrip-${s.id}"><option value="">Keep it</option>${others.map(o => `<option value="${esc(o.uuid)}"${draft?.[`cantrip-${s.id}`] === o.uuid ? " selected" : ""}>${esc(o.name)}</option>`).join("")}</select></div>`).join("")}</details>` : "";
   const content = `<div class="arn-write">
     <p>After a long rest, with your spellbook in hand, write one spell into each slot. A slot casts only its spell; the same spell can fill several slots, and a lower-level spell can sit in a higher slot.${open ? ` Leave ${open === 1 ? "one slot" : "up to two slots"} open (${necro ? "Open Slot" : "Open Slots"}) to fill as you cast.` : ""}</p>
     ${necro ? `<p class="arn-muted">Soul Tax comes first: tick the slots you spend on it on the Spells tab before you write (or choose Soul Tax for a Grave Slot). A slot spent on it holds nothing today.</p>` : ""}
-    ${rows}${schoolRows ? `<p class="arn-muted">${necro ? "Grave Slot: an extra slot of any level you can cast, holding a Necromancy spell (with none of that level in your book, one of the nearest level below)." : "School Focus: an extra slot of any level you can cast, holding a spell of your school."}</p>${schoolRows}` : ""}${extras}</div>`;
+    ${rows}${schoolRows ? `<p class="arn-muted">${necro ? "Grave Slot: an extra slot of any level you can cast, holding a Necromancy spell (with none of that level in your book, one of the nearest level below)." : "School Focus: an extra slot of any level you can cast, holding a spell of your school."}</p>${schoolRows}` : ""}${extras}${cantripRows}</div>`;
   const res = await foundry.applications.api.DialogV2.wait({
     window: { title: `${actor.name}: write your slots`, icon: "fa-solid fa-book-open" }, classes: ["arneyan", "arn-write-app"], position: { width: 560 }, content,
     buttons: [{ action: "ok", label: "Write", icon: "fa-solid fa-feather", default: true, callback: (ev, btn) => Object.fromEntries([...btn.form.elements].filter(e => e.name).map(e => [e.name, e.value])) },
@@ -212,13 +260,16 @@ export async function writeSlots(actor, cls, draft = null) {
     const sp = actor.items.get(s.spell);
     if (sp && sp.system.level > s.level) { ui.notifications.warn(`${sp.name} is ${ORD[sp.system.level]} level: it can't sit in a ${ORD[s.level]}-level slot.`); return writeSlots(actor, cls, res); }
   }
+  const swapping = others.length ? cantripSwaps(res, swaps) : [];
+  if (!swapping) { ui.notifications.warn("Two of your cantrips can't both become the same one."); return writeSlots(actor, cls, res); }
   const ritualQuick = [res["quick-0"], res["quick-1"]].filter(Boolean);
   if (!dawn) for (const [l, list] of Object.entries(levels)) list.forEach((e, i) => { if (i < (spent[l] ?? 0)) Object.assign(e, { used: true, at: 1 }); });
   const written = { levels, school, rote: res.rote ?? before?.rote ?? "", mastery: res.mastery ?? before?.mastery ?? "", ritualQuick, due: false };
   await saveWritten(cls, written, {}, { whole: true });
+  const swapped = swapping.length ? await swapCantrips(actor, swapping) : [];
   const names = id => actor.items.get(id)?.name ?? "open";
   ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-book-open"></i> <span>${esc(actor.name)} writes the day's spells</span></header>
-    <ul>${Object.entries(levels).map(([l, list]) => `<li><strong>${ORD[l]}:</strong> ${list.map(e => e.tax ? "Soul Tax" : esc(names(e.spell))).join(", ")}</li>`).join("")}${school.filter(s => s.spell || s.tax).map(s => `<li><strong>${necro ? "Grave Slot" : esc(s.school)} (${ORD[s.level]}):</strong> ${s.tax ? "Soul Tax" : esc(names(s.spell))}</li>`).join("")}</ul></div>` });
+    <ul>${Object.entries(levels).map(([l, list]) => `<li><strong>${ORD[l]}:</strong> ${list.map(e => e.tax ? "Soul Tax" : esc(names(e.spell))).join(", ")}</li>`).join("")}${school.filter(s => s.spell || s.tax).map(s => `<li><strong>${necro ? "Grave Slot" : esc(s.school)} (${ORD[s.level]}):</strong> ${s.tax ? "Soul Tax" : esc(names(s.spell))}</li>`).join("")}${swapped.length ? `<li><strong>Cantrips swapped:</strong> ${swapped.map(esc).join(", ")}</li>` : ""}</ul></div>` });
   return written;
 }
 
@@ -241,10 +292,11 @@ export async function castWritten(actor, cls, spell) {
   }
   // A Ritual: written in a slot, or any Ritual in the book with Ritual Scholar, casts as a ritual without the slot.
   const writtenAnywhere = Object.values(written.levels).some(list => list.some(e => e.spell === spell.id)) || (written.school ?? []).some(e => e.spell === spell.id);
-  if (spell.system?.ritual && (writtenAnywhere || feature(actor, "Ritual Scholar"))) {
-    const asRitual = await foundry.applications.api.DialogV2.confirm({ window: { title: `${spell.name}: as a ritual?` }, classes: ["arneyan"],
-      content: `<p>Cast ${esc(spell.name)} as a ritual: it takes ${(written.ritualQuick ?? []).includes(spell.id) ? "1 more minute (Ritual Study)" : "10 more minutes"} and spends no slot. No: cast it from its slot now.</p>`, rejectClose: false }).catch(() => false);
-    if (asRitual) return { ok: true, note: "Cast as a ritual: no slot spent." };
+  // Never in combat (HB, Spellcasting VII); Wish and the like by their own Ritual text (ritual.mjs).
+  if (spell.system?.ritual && !fighting(actor) && (writtenAnywhere || feature(actor, "Ritual Scholar"))) {
+    const asRitual = await askRitual(spell, { time: (written.ritualQuick ?? []).includes(spell.id) ? "1 more minute (Ritual Study)" : "10 more minutes", slot: "its slot" });
+    if (asRitual === null) return { ok: false };
+    if (asRitual) return { ok: true, note: ritualNote(spell) };
   }
   const p = pickSlot(written, spell.id, lvl, { rote: written.rote });
   if (!p) {

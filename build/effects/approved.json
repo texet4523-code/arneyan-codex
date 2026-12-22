@@ -5207,7 +5207,7 @@
  },
  "kits/pKqgl0RgApjf1WsV#1": {
   "name": "Bloodline Ability",
-  "from": "Awakened (Sorcerer)",
+  "from": "Wild-born (Sorcerer)",
   "container": "passive",
   "rules": [
    {
@@ -5216,8 +5216,8 @@
     "when": "vs mind-altering effects"
    }
   ],
-  "summary": "Advantage on saves (vs mind-altering effects). Shown as reminders.",
-  "manual": "Corruption reroll.",
+  "summary": "Advantage on saves (vs mind-altering effects). Shown as reminders. HB 0.10.190: the burst's save and force damage are on the card, offered out of turn at half Max HP or below.",
+  "manual": "The 10ft push on a failed save; feeling torn places in the Weave within 1 mile.",
   "confidence": "high"
  },
  "kits/RlxVN6xdQPQi4YRT#1": {
@@ -5442,7 +5442,7 @@
    }
   ],
   "summary": "Creatures within 30ft failing a Will save are Frightened (1 minute aura).",
-  "manual": "Duration of the fear is not stated beyond the 1-minute aura; resistance bypass.",
+  "manual": "A Frightened creature saves again at the end of each of its turns (take the condition off on a success), and one that saves is immune until the aura ends; resistance bypass.",
   "confidence": "medium"
  },
  "kits/B99NPKhtWz5QenfQ#2": {
@@ -12537,14 +12537,9 @@
   "name": "Spell Use",
   "from": "Wizard",
   "container": "passive",
-  "rules": [
-   {
-    "key": "note.spell",
-    "value": "Wizard cantrips: a creature that saves against your damaging cantrip still takes half damage."
-   }
-  ],
-  "summary": "HB 0.10.140 (R-S79): the cantrip half-damage reminder moved here from Potent Cantrips.",
-  "manual": "Apply half the damage on a save.",
+  "rules": [],
+  "summary": "HB 0.10.191 (R-S123): the half-damage reminder is gone (every damaging cantrip halves on a save now, on the spell itself).",
+  "manual": "Swapping cantrips is offered when you write your slots after a long rest.",
   "confidence": "high"
  },
  "kits/iFgtDPihXQ8YCTAV#2": {

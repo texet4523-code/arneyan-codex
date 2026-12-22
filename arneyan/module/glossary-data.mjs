@@ -371,7 +371,7 @@ export const GLOSSARY = {
   "url": "https://arneyan-wiki.pages.dev/#/rules/book/HB/the-core-rules/advantage-disadvantage"
  },
  "Ritual": {
-  "d": "Ritual: you can cast a spell tagged Ritual from your prepared list without spending a slot by taking an extra 10 minutes. Not in combat. A Wizard casts rituals from its slots or, from 6th level, straight from its spellbook (see Ritual Scholar in Classes). A spell with its own Ritual text (Wish, Miracle, Nature's Bidding, Alter Reality) follows that text instead.",
+  "d": "Ritual: you can cast a spell tagged Ritual from your prepared list, or from your Spells Known if you don't prepare spells, without spending a slot by taking an extra 10 minutes. Not in combat. A Wizard casts rituals from its slots or, from 6th level, straight from its spellbook (see Ritual Scholar in Classes). A spell with its own Ritual text (Wish, Miracle, Nature's Bidding, Alter Reality) follows that text instead.",
   "s": "Rules term",
   "url": "https://arneyan-wiki.pages.dev/#/rules/book/HB/spellcasting/vii-components-saves-rituals"
  },

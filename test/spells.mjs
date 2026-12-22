@@ -28,7 +28,7 @@ const chatSrc = fs.readFileSync(path.join(root, "arneyan/module/chat.mjs"), "utf
 assert.match(chatSrc, /export function saveMultiplier/);
 const mult = t => (/\bfull damage\b/i.test(t) ? 1 : /negat/i.test(t) ? 0 : 0.5);
 assert.equal(mult(s("Fireball").saveEffect), 0.5, "Fireball: Reflex halves");
-assert.equal(mult(s("Acid Splash").saveEffect), 0, "Acid Splash: Reflex negates");
+assert.equal(mult(s("Acid Splash").saveEffect), 0.5, "Acid Splash: Reflex halves (HB 0.10.191)");
 assert.equal(mult(s("Sound Burst").saveEffect), 1, "Sound Burst: the damage is not saved against");
 assert.equal(mult(s("Evard's Black Tentacles").saveEffect), 1, "Evard's: the save negates Restrained, the damage still applies");
 assert.equal(mult(s("Finger of Death").saveEffect), 1, "Finger of Death: a save takes the damage instead of dying");

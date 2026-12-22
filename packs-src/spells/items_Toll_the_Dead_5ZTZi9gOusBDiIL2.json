@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-death-skull.svg",
  "system": {
-  "description": "<p><strong>Range 60ft</strong>; one creature. Deals <strong>1d4 necrotic damage</strong>, or <strong>1d6</strong> if it is below its maximum HP (+1 die at 5th, 11th and 17th level); <strong>Will negates</strong>.</p><p class=\"arn-note\">The damage button rolls d4s, or d6s when the creature you target is below its maximum HP.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Warlock, Wizard, Witch, Necromancer</p>",
+  "description": "<p><strong>Range 60ft</strong>; one creature. Deals <strong>1d4 necrotic damage</strong>, or <strong>1d6</strong> if it is below its maximum HP (+1 die at 5th, 11th and 17th level); <strong>Will halves</strong>.</p><p class=\"arn-note\">The damage button rolls d4s, or d6s when the creature you target is below its maximum HP.</p><p class=\"arn-note\"><strong>Classes:</strong> Cleric, Warlock, Wizard, Witch, Necromancer</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -30,7 +30,7 @@
   "ritual": false,
   "prepared": false,
   "save": "will",
-  "saveEffect": "Negates",
+  "saveEffect": "Half",
   "damage": "(1 + min(3, floor((@cl + 1) / 6)))d4",
   "damageType": "necrotic",
   "reversible": false,

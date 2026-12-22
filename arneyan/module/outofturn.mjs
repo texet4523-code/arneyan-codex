@@ -57,6 +57,8 @@ export const PROMPTS = [
   { item: "Channel Divinity (Charisma)", act: "Heaven's Answer: halve damage", on: "hurt", who: "self", text: "Heaven's Answer (2 uses): halve this damage, and all you take until the start of your next turn." },
   { item: "Path, Patron and Pact", act: "Hellfire Rebuke", on: "hurt", who: "self", text: "Hellfire Rebuke: if a creature damaged you, it takes fire damage, no save." },
   { item: "Primeval Will", act: "Primeval Will", on: "half", who: "self", text: "Temporary HP equal to twice your Barbarian level (three times with Dragon-kin Resilience) until the encounter ends." },
+  // Wild-born Sorcerer's Bloodline Ability (HB 0.10.190): any damage that leaves it at half its Max HP or below.
+  { item: "Bloodline Ability", label: "Bloodline Ability (raw magic)", on: "hurt", who: "self", need: "wildBorn", text: "Raw magic bursts from you (once per encounter): each other creature within 10ft makes a Reflex save or takes the force damage on the card and is pushed 10ft away from you; half damage and no push on a success." },
   { item: "Lay on Hands", act: "Mercy's Reach", on: "down", who: "ally", range: "aura", text: "Mercy's Reach: spend Lay on Hands points on it at once, with no touch, and end one condition on it." },
   // Liberator (HB v0.10.165): an ally within 30ft; ending beside it, the next attack against it is made against you.
   { item: "Guardian's Reach", on: "belowHalf", who: "ally", range: 30, text: "Move up to half your speed towards it (your full speed from 9th), without provoking. If you end next to it, the next attack against it before the start of your next turn is made against you instead, against your AC." },
@@ -223,6 +225,12 @@ export const TESTS = {
     if (!me || scene?.id !== rec.sceneId) return !!me ? false : true;
     return rec.tokenIds.some(id => { const t = scene.tokens.get(id); return t && feetBetween(me, t) <= 5; });
   },
+  // The Wild-born bloodline (each bloodline's ability has the same name), hurt to half its Max HP or below.
+  wildBorn: (actor, ev, item) => {
+    if (!ev.atHalf) return false;
+    const by = item?.flags?.[SYS]?.grantedBy;
+    return [...(actor?.items ?? [])].some(i => i.type === "kit" && /^Wild-born\b/i.test(i.name ?? "") && (!by || by === i.id));
+  },
   // The hit was a critical (Stonebraced).
   crit: (actor, ev) => !!ev.crit
 };
@@ -308,7 +316,7 @@ export async function onHurt(actor, { before, after, max }) {
   const ons = (self) => [self ? "hurt" : "allyHurt", self && before > half && after <= half ? "half" : null, !self && before >= half && after < half ? "belowHalf" : null, !self && before > 0 && after <= 0 ? "down" : null].filter(Boolean);
   if (actor.type === "character") {
     // A reduction (Mountain Endurance) is never more than this hit took.
-    const options = ons(true).flatMap(on => optionsFor(actor, { on, self: true }, TESTS)).map(o => (o.reduce ? { ...o, cap: before - after, after } : o));
+    const options = ons(true).flatMap(on => optionsFor(actor, { on, self: true, atHalf: after <= half }, TESTS)).map(o => (o.reduce ? { ...o, cap: before - after, after } : o));
     if (options.length) { await post(actor, `You took ${before - after} damage (${after} HP left).`, options); posted++; }
   }
   if (!me) return posted;

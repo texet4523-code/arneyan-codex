@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-fire-ray.svg",
  "system": {
-  "description": "<p><strong>Range 60ft</strong>; one creature. Deals <strong>1d4 cold damage</strong> (+1 die at 5th, 11th and 17th level) and reduces its speed by <strong>10ft</strong> until the start of your next turn; <strong>Reflex negates</strong> both.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer, Spellblade</p>",
+  "description": "<p><strong>Range 60ft</strong>; one creature. Deals <strong>1d4 cold damage</strong> (+1 die at 5th, 11th and 17th level) and reduces its speed by <strong>10ft</strong> until the start of your next turn; <strong>Reflex halves</strong> the damage and negates the slow.</p><p class=\"arn-note\"><strong>Classes:</strong> Wizard, Sorcerer, Spellblade</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -28,7 +28,7 @@
   "ritual": false,
   "prepared": false,
   "save": "ref",
-  "saveEffect": "Negates",
+  "saveEffect": "Half damage and not slowed",
   "damage": "(1 + min(3, floor((@cl + 1) / 6)))d4",
   "damageType": "cold",
   "reversible": false,

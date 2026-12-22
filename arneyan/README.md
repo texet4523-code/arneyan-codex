@@ -1,6 +1,19 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.211 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.212 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.212
+
+Synced with the Player's Handbook 0.10.190 and 0.10.191, and Monsters & Treasure 0.10.113:
+- **Damaging cantrips:** a creature that saves takes half damage and none of the cantrip's other effects, for every caster. Apply by saves on the damage card halves it for you.
+- **Wizard:** when you write your slots after a long rest, you can also swap cantrips for others on the Wizard list, in the same window.
+- **Rituals:** casting a Ritual spell outside combat asks whether to cast it as a ritual, without its slot. It works for spells you have prepared and, for a Sorcerer, Bard or Warlock, any you know. Wish, Miracle, Nature's Bidding and Alter Reality follow their own Ritual text.
+- **Sorcerer:**
+  - Two 7th-level slots at 15th level.
+  - The Wild-born's Bloodline Ability is new: a burst of force once per encounter, offered out of turn when damage leaves you at half your Max HP or below. Push the creatures that fail by hand.
+  - The Wild-born's Awakening stuns for 1 round, and creatures Frightened by the Draconic aura save again at the end of each of their turns.
+  - Overchannel says that its points count as burned with Spellburn.
+- **Existing characters:** when the world updates, their copies take the new rules and wording, and a Sorcerer the new slots. Anything you'd reworded or marked Keep my edits stays, and the GM gets a list in chat.
 
 ## What's new in 0.10.211
 

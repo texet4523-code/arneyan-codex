@@ -1943,7 +1943,18 @@ export class ArneyanItem extends Item {
       if (wrote) wizardNote = wrote.note;
       else if (W) wizardNote = "Write your slots after a long rest (the Spells tab): until then any slot of the level is spent.";
 
-      if (caster && sys.level > 0 && !wrote) {
+      // A Ritual spell, prepared or known: without its slot, if the player wants (ritual.mjs, HB 0.10.190).
+      let ritual = false;
+      if (caster && sys.ritual && !W) {
+        const R = await import("./ritual.mjs");
+        if (R.canRitual(this, caster, { fighting: R.fighting(actor) })) {
+          const ans = await R.askRitual(this, { slot: `a ${ARNEYAN.spellLevels[sys.level]}-level slot` });
+          if (ans === null) return null;
+          ritual = ans;
+          if (ritual) wizardNote = R.ritualNote(this);
+        }
+      }
+      if (caster && sys.level > 0 && !wrote && !ritual) {
         const slot = caster.slots[sys.level];
         if (slot.total <= 0) return ui.notifications.warn(`${caster.name} has no ${ARNEYAN.spellLevels[sys.level]}-level spell slots.`);
         if (slot.left <= 0) return ui.notifications.warn(`${caster.name}: no ${ARNEYAN.spellLevels[sys.level]}-level slots left.`);

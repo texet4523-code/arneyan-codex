@@ -23,6 +23,7 @@
 import { formulaUsesFor } from "./data/actor-models.mjs";
 import { unset } from "./compat.mjs";
 import { groupsOfWeapons } from "./effects.mjs";
+import { OLD_WORDS_0212, OLD_SLOTS_0212 } from "./words-0212.mjs";
 
 export { groupsOfWeapons };
 const SYS = "arneyan";
@@ -96,7 +97,7 @@ function mechView(field, v, legacy = false, raw = false) {
   });
   return v;
 }
-function hash(view) {
+export function hash(view) {
   const str = JSON.stringify(stable(view));
   let h = 0x811c9dc5;
   for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
@@ -172,6 +173,9 @@ export function layoutFrom(desc, srcDesc) {
   if (typeof desc !== "string" || typeof srcDesc !== "string" || desc === srcDesc) return null;
   return wordsOf(desc) === wordsOf(srcDesc) ? srcDesc : null;
 }
+
+/** A short mark of a description's words (hash of wordsOf), to know an old book text without keeping it. */
+export const textMark = desc => hash(wordsOf(desc));
 
 /** What to fill in on one item from its compendium entry (nothing if it's already set). */
 export function fillFrom(item, src) {
@@ -1054,6 +1058,42 @@ export const SPELLS_0214 = "0.10.149";
 export const DEITIES_0208 = "0.10.208";
 export const GONE_0208 = new Map([["Compendium.arneyan.kits.Item.O8daK30vKLCtDu9F", "Deity: Cyric (Cleric) is cut from the Handbook; choose another deity"],
   ["Compendium.arneyan.kits.Item.zCftzVqHZkGwzOQ1", "Deity: Cyric (Paladin) is cut from the Handbook; choose another deity"]]);
+/**
+ * HB 0.10.190 and 0.10.191 (K459, K461, R-S123): what these items do changed with their words (a damaging cantrip halves
+ * on a save, the Wild-born's burst), and the main pass changes only what they do. So a copy that still has the last
+ * book's words exactly takes the new ones; one anyone reworded, or marked Keep my edits, stays. A Sorcerer's slot table
+ * that is still the old book's takes the new one (two 7th-level slots at 15th).
+ */
+export const WORDS_0212 = "0.10.212";
+/** The updates for one set of items (an actor's or the Items directory's), as [{ _id, ... }] with `names`. */
+export async function bookWords(items, fetch, marks = OLD_WORDS_0212, slots = OLD_SLOTS_0212) {
+  const updates = [], names = [];
+  const list = [...(items ?? [])];
+  for (const i of list) {
+    if (i.flags?.[SYS]?.keepCustom) continue;
+    const s = i._source?.system ?? i.system ?? {};
+    const uuid = i.type === "class" ? classSource(i) : compendiumSourceOf(i);
+    let key = uuid, at = -1, from = uuid;
+    // A feature a kit gave: the kit's entry, and its place in the kit's list.
+    if (!uuid && i.type === "ability" && i.flags?.[SYS]?.grantedBy) {
+      const kit = list.find(k => k.type === "kit" && (k.id ?? k._id) === i.flags[SYS].grantedBy);
+      from = kit ? compendiumSourceOf(kit) : null;
+      at = Number(String(i.flags[SYS].source ?? "").split(".").pop());
+      key = from && Number.isInteger(at) ? `${from}#${at}` : null;
+    }
+    if (!key || !(key in marks || key in slots)) continue;
+    const upd = {};
+    const src = plain(await fetch(from));
+    const text = at >= 0 ? src?.system?.features?.[at]?.description : src?.system?.description;
+    if (typeof text === "string" && marks[key] && textMark(s.description) === marks[key]) upd["system.description"] = text;
+    if (slots[key] && hash(s.slotTable) === slots[key] && Array.isArray(src?.system?.slotTable)) upd["system.slotTable"] = clone(src.system.slotTable);
+    if (!Object.keys(upd).length) continue;
+    updates.push({ _id: i.id ?? i._id, ...upd });
+    names.push(i.name);
+  }
+  return { updates, names };
+}
+
 /**
  * HB 0.10.189 (K452, R-S122): a god's kit is its favoured weapon, tenet and perk, and its Domain's or Holy Order's power
  * and standing; the god's own Granted Power is gone. A character's deity kit takes the compendium's features in place
@@ -2047,6 +2087,22 @@ export async function runMigration({ force = false, legacy = null } = {}) {
       console.warn("Arneyan | HB 0.10.182 step", err);
     }
   }
+  // HB 0.10.190 and 0.10.191: the new words for what changed, where a copy still has the old book's.
+  if (due && newerThan(WORDS_0212, from) && !newerThan(WORDS_0212, version)) {
+    for (const actor of game.actors) {
+      try {
+        const { updates, names } = await bookWords(actor.items.contents ?? actor.items, fetch);
+        if (!updates.length) continue;
+        await actor.updateEmbeddedDocuments("Item", updates, { arneyanMigration: true });
+        (notes.words ??= []).push(`${actor.name}: ${nameList([...new Set(names)])}`);
+      } catch (err) { console.warn(`Arneyan | ${actor.name}: HB 0.10.191 words`, err); }
+    }
+    try {
+      const world = game.items?.contents ?? [];
+      const { updates, names } = await bookWords(world, fetch);
+      if (updates.length) { await Item.updateDocuments(updates, { arneyanMigration: true }); (notes.words ??= []).push(`Items directory: ${nameList([...new Set(names)])}`); }
+    } catch (err) { console.warn("Arneyan | Items directory: HB 0.10.191 words", err); }
+  }
   if (due) await game.settings.set(SYS, "migratedTo", version);
   // Tried again on the next loads, three times in all (then at the next version).
   const tries = due ? 1 : (Number(retry?.tries) || 1) + 1;
@@ -2063,9 +2119,9 @@ export async function runMigration({ force = false, legacy = null } = {}) {
   const overCap = [...new Set(notes.overCap ?? [])];
   const vision = [...new Set(notes.vision ?? [])];
   const ancestry = [...new Set(notes.ancestry ?? [])];
-  const deities = [...new Set(notes.deities ?? [])];
+  const deities = [...new Set(notes.deities ?? [])], words = [...new Set(notes.words ?? [])];
   const sight = [...new Set(notes.sight ?? [])], gone = [...new Set(notes.gone ?? [])], levels = [...new Set(notes.levels ?? [])], hitHarder = [...new Set(notes.damage ?? [])];
-  if (deities.length || ancestry.length || vision.length || levels.length || hitHarder.length || sight.length || gone.length || overCap.length || res.items || res.world || notes.kept.length || left || notes.failed.length || scored.length || classAdded.length || classGone.length || classLater.length || kitReplaced.length || thief.length || phased.length || kkSolo.length) {
+  if (words.length || deities.length || ancestry.length || vision.length || levels.length || hitHarder.length || sight.length || gone.length || overCap.length || res.items || res.world || notes.kept.length || left || notes.failed.length || scored.length || classAdded.length || classGone.length || classLater.length || kitReplaced.length || thief.length || phased.length || kkSolo.length) {
     const gms = game.users.filter(u => u.isGM).map(u => u.id);
     const extra = res.world ? ` and ${res.world} in the Items directory` : "";
     const keptList = notes.kept.slice(0, 40).map(k => `<li>${esc(k.label)} (${esc(k.fields.join(", "))})</li>`).join("") + (notes.kept.length > 40 ? `<li>and ${notes.kept.length - 40} more</li>` : "");
@@ -2087,6 +2143,7 @@ export async function runMigration({ force = false, legacy = null } = {}) {
       + (vision.length ? `<p><strong>Vision</strong> (Handbook v0.10.117: Drow, Duergar and Deep Gnomes have Deep darkvision; Bugbears, Half-Orcs, Hobgoblins and Orcs Low-Light Vision; Kobolds Darkvision 60ft; several peoples no special vision; Water Genasi Low-Light Vision; Tieflings see as their family does): ${esc(nameList(vision))}. Their ancestry, and their senses line where it still said the old vision, now match the book. Ancestry traits already on their sheets (the old sunlight lines) keep their old words: apply the ancestry again to refresh them.</p>` : "")
       + (ancestry.length ? `<p><strong>Ancestry traits</strong> (their once-a-day powers now have uses and buttons, with 1 Luck for another use where the book allows; Bite and Horns are weapons on the sheet): ${esc(nameList(ancestry))}. Uses already spent today count as full until the next rest.</p>` : "")
       + (sight.length ? `<p><strong>Low-Light Vision</strong> (Handbook v0.10.95: Aasimar, Automaton, Changeling, Dragonborn, Firbolg, Genasi, Gnome, Goliath, Lizardfolk, Mindryath and Minotaur no longer have darkvision): ${esc(nameList(sight))}. Their ancestry, and their senses line where it still said Darkvision 60ft, now give Low-Light Vision.</p>` : "")
+      + (words.length ? `<p><strong>New book wording</strong> (Handbook v0.10.190 and v0.10.191: a save against a damaging cantrip halves its damage; the Sorcerer's touch-ups). These now read as the book does; any you'd reworded were left:</p><ul>${words.slice(0, 40).map(g => `<li>${esc(g)}</li>`).join("")}${words.length > 40 ? `<li>and ${words.length - 40} more</li>` : ""}</ul>` : "")
       + (deities.length ? `<p><strong>Gods' kits</strong> (Handbook v0.10.189: each god now gives its Domain's or Holy Order's power, twice a day from 9th, and standing, with its own perk; the god's own Granted Power is gone). Kits updated in place, new uses full:</p><ul>${deities.slice(0, 40).map(g => `<li>${esc(g)}</li>`).join("")}${deities.length > 40 ? `<li>and ${deities.length - 40} more</li>` : ""}</ul>` : "")
       + (gone.length ? `<p><strong>No longer in the books</strong> (cut, or folded into another, by a Handbook or Monsters &amp; Treasure update). Left where they are: delete them, or keep them as your own rules.</p><ul>${gone.slice(0, 40).map(g => `<li>${esc(g)}</li>`).join("")}${gone.length > 40 ? `<li>and ${gone.length - 40} more</li>` : ""}</ul>` : "")
       + (overCap.length ? `<p><strong>Above 20th level</strong> (the Handbook's cap since v0.10.86): ${esc(nameList(overCap))}. Their sheets are left as they are; level them down to 20th, or keep them as they are.</p>` : "")
