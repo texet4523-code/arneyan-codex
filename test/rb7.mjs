@@ -174,7 +174,7 @@ assert.equal(E.levelText("Go. {1:, 4:Also rally.}", 4), "Go. Also rally.");
   assert.ok(C.isReactionItem({ type: "ability", name: "Riposte", system: { description: "<p><strong>Effect:</strong> Once per round, out of turn, strike back.</p>", activities: [] }, flags: {} }));
   assert.ok(!C.isReactionItem({ type: "ability", name: "Smite", system: { description: "<p>Spend a use as you attack.</p>", activities: [] }, flags: {} }));
   const docs = fs.readFileSync(new URL("../arneyan/module/documents.mjs", import.meta.url), "utf8");
-  assert.ok(docs.includes("is used out of turn: once per round") && !docs.includes("</strong> is a reaction."));
+  assert.ok(/is used out of turn: \$\{[^}]*"once per encounter" : "once per round, regained at the start of your turn"\}/.test(docs) && !docs.includes("</strong> is a reaction."));
 }
 
 /* Auras: Aura of Courage and Steady Voice give Advantage; Divine Monolith Advantage on Will saves (all saves and checks
