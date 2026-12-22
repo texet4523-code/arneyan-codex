@@ -1059,12 +1059,12 @@ export const DEITIES_0208 = "0.10.208";
 export const GONE_0208 = new Map([["Compendium.arneyan.kits.Item.O8daK30vKLCtDu9F", "Deity: Cyric (Cleric) is cut from the Handbook; choose another deity"],
   ["Compendium.arneyan.kits.Item.zCftzVqHZkGwzOQ1", "Deity: Cyric (Paladin) is cut from the Handbook; choose another deity"]]);
 /**
- * HB 0.10.190 and 0.10.191 (K459, K461, R-S123): what these items do changed with their words (a damaging cantrip halves
+ * HB 0.10.190 to 0.10.192 (K459, K461, K462, R-S123): what these items do changed with their words (a damaging cantrip halves
  * on a save, the Wild-born's burst), and the main pass changes only what they do. So a copy that still has the last
  * book's words exactly takes the new ones; one anyone reworded, or marked Keep my edits, stays. A Sorcerer's slot table
  * that is still the old book's takes the new one (two 7th-level slots at 15th).
  */
-export const WORDS_0212 = "0.10.212";
+export const WORDS_0213 = "0.10.213";
 // A list with its blank fields dropped: the schema fills them in on a stored copy, an entry may not have them.
 const asList = v => (v ?? []).map(x => Object.fromEntries(Object.entries(x ?? {}).filter(([, y]) => y !== "" && y !== null && y !== undefined && y !== false && y !== 0)));
 /** Does this copy do what the book's entry does now (its save, damage, uses, rules and options)? Then its words can say so. */
@@ -2100,8 +2100,8 @@ export async function runMigration({ force = false, legacy = null } = {}) {
       console.warn("Arneyan | HB 0.10.182 step", err);
     }
   }
-  // HB 0.10.190 and 0.10.191: the new words for what changed, where a copy still has an older book's.
-  const wording = (due && newerThan(WORDS_0212, from) && !newerThan(WORDS_0212, version)) || (!due && !!retry?.words);
+  // HB 0.10.190 to 0.10.192: the new words for what changed, where a copy still has an older book's.
+  const wording = (due && newerThan(WORDS_0213, from) && !newerThan(WORDS_0213, version)) || (!due && !!retry?.words);
   if (wording) {
     for (const actor of game.actors) {
       if (only && !only.actors.has(actor.id)) continue;
@@ -2164,7 +2164,7 @@ export async function runMigration({ force = false, legacy = null } = {}) {
       + (vision.length ? `<p><strong>Vision</strong> (Handbook v0.10.117: Drow, Duergar and Deep Gnomes have Deep darkvision; Bugbears, Half-Orcs, Hobgoblins and Orcs Low-Light Vision; Kobolds Darkvision 60ft; several peoples no special vision; Water Genasi Low-Light Vision; Tieflings see as their family does): ${esc(nameList(vision))}. Their ancestry, and their senses line where it still said the old vision, now match the book. Ancestry traits already on their sheets (the old sunlight lines) keep their old words: apply the ancestry again to refresh them.</p>` : "")
       + (ancestry.length ? `<p><strong>Ancestry traits</strong> (their once-a-day powers now have uses and buttons, with 1 Luck for another use where the book allows; Bite and Horns are weapons on the sheet): ${esc(nameList(ancestry))}. Uses already spent today count as full until the next rest.</p>` : "")
       + (sight.length ? `<p><strong>Low-Light Vision</strong> (Handbook v0.10.95: Aasimar, Automaton, Changeling, Dragonborn, Firbolg, Genasi, Gnome, Goliath, Lizardfolk, Mindryath and Minotaur no longer have darkvision): ${esc(nameList(sight))}. Their ancestry, and their senses line where it still said Darkvision 60ft, now give Low-Light Vision.</p>` : "")
-      + (words.length ? `<p><strong>New book wording</strong> (Handbook v0.10.190 and v0.10.191: a save against a damaging cantrip halves its damage; the Sorcerer's touch-ups). These now read as the book does; any you'd reworded, or that still carry a rule of yours, were left:</p><ul>${words.slice(0, 40).map(g => `<li>${esc(g)}</li>`).join("")}${words.length > 40 ? `<li>and ${words.length - 40} more</li>` : ""}</ul>` : "")
+      + (words.length ? `<p><strong>New book wording</strong> (Handbook v0.10.190 to v0.10.192: a save against a damaging cantrip, Cloudkill or Wall of Ice halves its damage; the Sorcerer's touch-ups). These now read as the book does; any you'd reworded, or that still carry a rule of yours, were left:</p><ul>${words.slice(0, 40).map(g => `<li>${esc(g)}</li>`).join("")}${words.length > 40 ? `<li>and ${words.length - 40} more</li>` : ""}</ul>` : "")
       + (deities.length ? `<p><strong>Gods' kits</strong> (Handbook v0.10.189: each god now gives its Domain's or Holy Order's power, twice a day from 9th, and standing, with its own perk; the god's own Granted Power is gone). Kits updated in place, new uses full:</p><ul>${deities.slice(0, 40).map(g => `<li>${esc(g)}</li>`).join("")}${deities.length > 40 ? `<li>and ${deities.length - 40} more</li>` : ""}</ul>` : "")
       + (gone.length ? `<p><strong>No longer in the books</strong> (cut, or folded into another, by a Handbook or Monsters &amp; Treasure update). Left where they are: delete them, or keep them as your own rules.</p><ul>${gone.slice(0, 40).map(g => `<li>${esc(g)}</li>`).join("")}${gone.length > 40 ? `<li>and ${gone.length - 40} more</li>` : ""}</ul>` : "")
       + (overCap.length ? `<p><strong>Above 20th level</strong> (the Handbook's cap since v0.10.86): ${esc(nameList(overCap))}. Their sheets are left as they are; level them down to 20th, or keep them as they are.</p>` : "")

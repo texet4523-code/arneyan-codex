@@ -25,6 +25,8 @@ export const OLD_WORDS_0212 = {
   "Compendium.arneyan.kits.Item.pKqgl0RgApjf1WsV#2": ["sk86fr"],   // Wild-born (Sorcerer): Bloodline Awakening
   "Compendium.arneyan.class-features.Item.BnpCGU9KMetxKMDo": ["uenf3t"],   // Overchannel
   "Compendium.arneyan.class-features.Item.gvKd75HauIn6SJPW": ["shrqh3"],   // Spell Use
+  "Compendium.arneyan.spells.Item.n8TMmevXLiQJvt74": ["180ohu9","1mjpyrs"],   // Cloudkill (HB 0.10.192)
+  "Compendium.arneyan.spells.Item.xNEuYxVK1VbJlLbV": ["7kbk3c"],   // Wall of Ice (HB 0.10.192)
 };
 export const OLD_SLOTS_0212 = {
   "Compendium.arneyan.classes.Item.8Le8ihRVsACE6YpP": "bqrw39"

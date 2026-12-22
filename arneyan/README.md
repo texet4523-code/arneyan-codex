@@ -1,6 +1,13 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.212 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.213 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.213
+
+Synced with the Player's Handbook 0.10.192:
+- **Cloudkill:** a Fortitude save halves the damage. A creature of Level 4 or lower that fails dies instead.
+- **Wall of Ice:** a Reflex save halves the damage and stops the push.
+- Copies on characters take the new rules and wording when the world updates, as in 0.10.212.
 
 ## What's new in 0.10.212
 

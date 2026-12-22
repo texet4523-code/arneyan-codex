@@ -106,5 +106,12 @@ assert.equal(items.at(-1).system.description, oldText, "still negates (the GM le
 assert.ok(M.doesAsBook({ rules: [{ key: "ac", value: "1", when: "", label: "" }] }, { rules: [{ key: "ac", value: "1" }] }), "blank defaults are no difference");
 assert.ok(!M.doesAsBook({ rules: [{ key: "ac", value: "2" }] }, { rules: [{ key: "ac", value: "1" }] }), "an edited rule is");
 assert.ok(OLD_WORDS_0212[boltU].length > 1, "the book's earlier texts count too");
-assert.equal(M.WORDS_0212, "0.10.212");
+assert.equal(M.WORDS_0213, "0.10.213");
+// HB 0.10.192: Cloudkill and Wall of Ice halve; an untouched old copy is known by its words.
+const { saveMultiplier } = await import("../arneyan/module/chat.mjs");
+for (const [n, line] of [["Cloudkill", "Half damage, and it does not die"], ["Wall of Ice", "Half damage and no push"]]) {
+  const sp = spells.find(s => s.name === n);
+  assert.equal(sp.system.saveEffect, line); assert.equal(saveMultiplier(line), 0.5); assert.match(sp.system.description, /halves/);
+  assert.ok(OLD_WORDS_0212[uuid("spells", sp)]?.length, n);
+}
 console.log("sync212 ok");

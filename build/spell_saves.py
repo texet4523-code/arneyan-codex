@@ -38,6 +38,9 @@ EFFECT = {
     "Ray of Frost": "Half damage and not slowed",
     "Thorn Whip": "Half damage and not pulled",
     "Vicious Mockery": "Half damage and not Shaken",
+    # HB 0.10.192 (K462).
+    "Cloudkill": "Half damage, and it does not die",
+    "Wall of Ice": "Half damage and no push",
     "Compelled Duel": "Keeps moving (it saves each time it tries to move more than 30ft from you)",
     "Invisibility to Undead": "Negates (undead of Intelligence 3 or more only)",
     "Warp Wood": "A held wooden weapon or shield still works",
