@@ -2111,7 +2111,7 @@ export async function runMigration({ force = false, legacy = null } = {}) {
         await actor.updateEmbeddedDocuments("Item", updates, { arneyanMigration: true });
         (notes.words ??= []).push(`${actor.name}: ${nameList([...new Set(names)])}`);
       } catch (err) {
-        console.warn(`Arneyan | ${actor.name}: HB 0.10.191 words`, err);
+        console.warn(`Arneyan | ${actor.name}: HB 0.10.192 words`, err);
         if (!notes.failed.some(f => f.id === actor.id)) notes.failed.push({ id: actor.id, name: actor.name });
       }
     }
@@ -2120,7 +2120,7 @@ export async function runMigration({ force = false, legacy = null } = {}) {
       const { updates, names } = await bookWords(world, fetch);
       if (updates.length) { await Item.updateDocuments(updates, { arneyanMigration: true }); (notes.words ??= []).push(`Items directory: ${nameList([...new Set(names)])}`); }
     } catch (err) {
-      console.warn("Arneyan | Items directory: HB 0.10.191 words", err);
+      console.warn("Arneyan | Items directory: HB 0.10.192 words", err);
       if (!notes.failed.some(f => f.id === "items")) notes.failed.push({ id: "items", name: "the Items directory" });
     }
   }
