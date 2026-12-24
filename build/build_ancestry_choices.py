@@ -20,7 +20,7 @@ ABBR = {"str": "str", "dex": "dex", "con": "con", "int": "int", "wis": "wis", "c
 # Each Shifter lineage while shifted (only what its text gives as a number counts on its own; the rest are reminders).
 SHIFTED = {
     "Longtooth": [{"key": "note.attack", "value": "Longtooth: once per round, when you hit a creature an ally also threatens, it falls Prone if it is no larger than you (Fortitude save, Ancestry Save DC, Strength, negates).", "when": "", "label": ""}],
-    # HB v0.10.172: a scent trail up to a day old, with no check. HB 0.10.196: shifted or not; shifted, nothing within 30ft can hide.
+    # HB v0.10.172: a scent trail up to a day old, with no check. HB 0.10.197: shifted or not; shifted, nothing within 30ft can hide.
     "Wildhunt": [{"key": "note.check", "value": "Wildhunt (shifted): you follow a scent trail up to a day old with no check (shifted or not), and no creature within 30ft can hide from you.", "when": "", "label": ""}],
     "Swiftstride": [{"key": "speed", "value": "15", "when": "", "label": ""}],
     # Books v0.10.38 (K45): Resistance 5 to one nonmagical weapon type, chosen when the lineage is taken (BEASTHIDE).
@@ -34,7 +34,7 @@ SHIFTED = {
 BEASTHIDE = {"label": "Resistance", "max": "", "value": [], "options": [
     {"name": t.capitalize(), "text": f"Resistance 5 to nonmagical {t} while shifted.", "rules": [{"key": "resist", "value": f"non-magical-{t} 5", "when": "", "label": ""}]}
     for t in ("bludgeoning", "piercing", "slashing")]}
-# A Half-Elf's Choose Your Blood (HB 0.10.196): Elven, one Wizard cantrip; Human, one more skill at Trained.
+# A Half-Elf's Choose Your Blood (HB 0.10.197): Elven, one Wizard cantrip; Human, one more skill at Trained.
 BLOOD = {"label": "Choose Your Blood", "max": "", "value": [], "options": [
     {"name": "Elven", "text": "You know one Wizard cantrip.", "rules": [{"key": "cantrips.extra", "value": "1", "when": "", "label": ""}]},
     {"name": "Human", "text": "You have one more skill at Trained, in addition to your 3 starting skills: add it from the Skills compendium.", "rules": []}]}
@@ -108,7 +108,7 @@ POWERS = {
             "text": "When hit: reduce the damage by 1d12 + your Constitution modifier (apply it as healing, no more than the hit took; the private card when you're hurt does this for you)."}]},
     },
     "Half-Elf": {r"^Dual Heritage": {"uses": DAY(1)},
-        # HB 0.10.196 (R-S125): one or the other, asked when the trait arrives.
+        # HB 0.10.197 (R-S125): one or the other, asked when the trait arrives.
         r"^Choose Your Blood": {"optionChoice": BLOOD}},
     "Half-Orc": {
         r"^Relentless Endurance": {"uses": DAY()},
@@ -144,7 +144,7 @@ CHOICE_POWERS = {
     "Automaton": {r"^2nd Generation": {"uses": DAY(1), "activities": [{"name": "Modular Repair", "kind": "heal", "formula": "1d8 + @con.mod", "target": "self", "cost": 1,
         "text": "Field maintenance: restore 1d8 + your Constitution modifier HP."}]},
         r"^1st Generation": {"rules": [{"key": "adv.save", "value": "1", "when": "vs being Charmed or controlled", "label": "1st Generation"}]}},
-    # HB v0.10.172 (R-S106): a Strongroar Goliath's Boast (once a session from HB 0.10.196) and an Abyssal Tiefling's Shifting Face (once a day).
+    # HB v0.10.172 (R-S106): a Strongroar Goliath's Boast (once a session from HB 0.10.197) and an Abyssal Tiefling's Shifting Face (once a day).
     "Goliath": {r"^Tribe Greater Goliath": {"uses": {**DAY(), "per": "session"}, "activities": [{"name": "Boast", "kind": "note", "cost": 1,
         "text": "Before a fight or a feat, boast aloud what you will do; the GM decides whether it is hard enough. If you do it, every ally who saw it regains 1 Luck. If you fail, you lose 1 Luck."}]}},
     "Tiefling": {r"^Abyssal": {"uses": DAY(), "activities": [{"name": "Shifting Face", "kind": "note", "cost": 1,

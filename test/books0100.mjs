@@ -25,7 +25,7 @@ assert.ok(strip(twin.system.description).includes("Each arrow gets your Bow Mast
 assert.deepEqual([twin.system.activities[0].damageBonus, twin.system.activities[0].noStack], ["2:1, 6:2, 15:3", "Bow Mastery"], "HB v0.10.86: Bow Mastery's steps");
 // HB v0.10.80: Aura of Devotion and Aura of Resolve are auras on the Paladin's Auras feature.
 const dev = one("class-features", "Auras");
-assert.deepEqual(dev.system.auras.map(a => [a.name, a.minLevel]), [["Aura of Devotion", 9], ["Aura of Resolve", 17]]);
+assert.deepEqual(dev.system.auras.map(a => [a.name, a.minLevel]), [["Aura of Devotion", 9], ["Aura of Resolve", 15]]);
 // Turn Undead: the Turned condition.
 assert.ok(ARNEYAN.conditions.turned && ARNEYAN.conditions.turned.text.includes("moving away"));
 for (const d of docs("class-features").filter(d => d.name === "Turn Undead")) assert.deepEqual(d.system.applies[0].statuses, ["turned"], d.system.className);

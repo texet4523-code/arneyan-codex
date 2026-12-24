@@ -587,8 +587,8 @@ function onRender(message, html) {
     if (!actor.isOwner) return ui.notifications.warn(`Only ${actor.name}'s owner can roll its damage.`);
     return actor.rollDamage(item, opts);
   };
-  on(".arn-recrit", () => reroll({ crit: true, include: flags.include ?? [], ammo: flags.ammo ?? "", hits: flags.hits ?? null, misses: flags.misses ?? [], offhand: !!flags.offhand, bonus: flags.featureBonus ?? null, dice: flags.weaponDice ?? "" }));
-  on(".arn-reroll-with", (ev, btn) => reroll({ crit: !!flags.crit, include: [...(flags.include ?? []), btn.dataset.key], ammo: flags.ammo ?? "", hits: flags.hits ?? null, misses: flags.misses ?? [], offhand: !!flags.offhand, bonus: flags.featureBonus ?? null, dice: flags.weaponDice ?? "" }));
+  on(".arn-recrit", () => reroll({ crit: true, include: flags.include ?? [], ammo: flags.ammo ?? "", hits: flags.hits ?? null, misses: flags.misses ?? [], offhand: !!flags.offhand, bonus: flags.featureBonus ?? null, dice: flags.weaponDice ?? "", noPowerAttack: !!flags.noPowerAttack }));
+  on(".arn-reroll-with", (ev, btn) => reroll({ crit: !!flags.crit, include: [...(flags.include ?? []), btn.dataset.key], ammo: flags.ammo ?? "", hits: flags.hits ?? null, misses: flags.misses ?? [], offhand: !!flags.offhand, bonus: flags.featureBonus ?? null, dice: flags.weaponDice ?? "", noPowerAttack: !!flags.noPowerAttack }));
 
   // Touch spells (touch.mjs): the attack, then its damage or effects on the ones it hit.
   on(".arn-touch-attack", async (ev, btn) => {

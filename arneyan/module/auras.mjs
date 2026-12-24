@@ -14,6 +14,7 @@
 import { ARNEYAN } from "./config.mjs";
 import { toggleCondition } from "./effects.mjs";
 import { tagDamage } from "./dsn.mjs";
+import { auraReach } from "./outofturn.mjs";
 
 const SYS = "arneyan";
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
@@ -66,7 +67,9 @@ export function aurasOf(actor) {
     const lvl = levelFor(actor, item);
     defs.forEach((def, i) => {
       if (def.minLevel && lvl < def.minLevel) return;
-      out.push({ def, radius: evalRadius(def.radius, lvl), source: item.name, key: `${item.id}:${def.key ?? i}`, cl: lvl });
+      // A Paladin's auras reach further with Torm's or Zindel's perk.
+      const reach = ["courage", "devotion", "resolve"].includes(def.key) ? Math.max(evalRadius(def.radius, lvl), auraReach(actor, lvl)) : evalRadius(def.radius, lvl);
+      out.push({ def, radius: reach, source: item.name, key: `${item.id}:${def.key ?? i}`, cl: lvl });
     });
   }
   for (const e of actor.effects ?? []) {

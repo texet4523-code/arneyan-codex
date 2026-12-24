@@ -11,7 +11,7 @@ const R = new URL("..", import.meta.url).pathname, base = process.argv[2] ?? "ma
 await import(`${R}test/harness.mjs`);
 const M = await import(`${R}arneyan/module/migrate.mjs`);
 const { OLD_WORDS, OLD_SLOTS } = await import(`${R}arneyan/module/old-words.mjs`);
-const git = (...a) => execFileSync("git", a, { cwd: R, maxBuffer: 1e9 }).toString();
+const git = (...a) => execFileSync("git", ["-c", "core.quotepath=off", ...a], { cwd: R, maxBuffer: 1e9 }).toString();
 const PACKS = ["spells", "classes", "kits", "class-features", "feats", "equipment", "actions", "ancestries"].filter(p => fs.existsSync(`${R}packs-src/${p}`));
 const fileRe = /^packs-src\/([^/]+)\/.*_([A-Za-z0-9]{16})\.json$/;
 const cur = {}, label = {}, marks = {}, slots = {};

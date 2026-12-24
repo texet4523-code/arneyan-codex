@@ -148,7 +148,7 @@ export function hardToKillChange(actor, changed) {
   if (!(max > 0) || !(was >= max / 2) || !(Number(hp) < max / 2)) return null;
   const fight = combatFor(actor)?.started ? combatFor(actor).id : "none";
   if (actor.getFlag?.(SYS, "hardToKill")?.fight === fight) return null;
-  return { fight, ready: true };
+  return { fight, ready: true, hp: Number(hp) };
 }
 
 /** A Hermit (9th) who ends its turn where it started: the first attack against it before its next turn has Disadvantage. */

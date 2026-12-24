@@ -1120,7 +1120,7 @@ export class ArneyanActor extends Actor {
         extras.push({ formula: f, type: ty || sys.damageType, label: `${f} ${ty || ""} (${r.label})`.replace(/\s+\(/, " ("), ...(all || include.includes(key) ? {} : { when: `against ${who} (${r.label})`, key }) });
       }
     }
-    return damageRoll({ ammo, offhand, subdual: isSubdualWeapon(item), featureBonus: bonus, weaponDice: dice || "",
+    return damageRoll({ ammo, offhand, subdual: isSubdualWeapon(item), featureBonus: bonus, weaponDice: dice || "", noPowerAttack,
       actor: this, item, title: `${item.name}: ${offhand ? "Off-hand " : ""}${crit ? "Critical Damage" : "Damage"}`, formula: own.formula, mod, crit, damageType: sys.damageType,
       terms, notes, extras, include, hits, misses
     });

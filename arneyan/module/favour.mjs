@@ -180,14 +180,14 @@ export function itemNamesAlignment(item) {
 const classOfItem = item => String(item?.system?.className ?? "").toLowerCase();
 
 /**
- * What a Forsaken Cleric or Paladin keeps (HB 0.10.194): HP, Base to Hit, weapon and armour training, attribute bonus,
+ * What a Forsaken Cleric or Paladin keeps (HB 0.10.195): HP, Base to Hit, weapon and armour training, attribute bonus,
  * stronghold and Extra Attack (Divine Blow is the Battle Priest's alone, Righteous Blow the Paladin's).
  */
 const KEEPS = /^(extra attack|divine blow|righteous blow|wisdom bonus|charisma bonus|weapon selection|battle priest|renown: (holding|temple|holy order))\b/i;
 
 /**
  * Is this item one of the god-granted abilities a Forsaken servant loses? The servant classes' spells and divine
- * features, the deity kit, and the kit's features. Both classes keep only what KEEPS lists (HB 0.10.194).
+ * features, the deity kit, and the kit's features. Both classes keep only what KEEPS lists (HB 0.10.195).
  * Other classes (a Fighter's features on a multiclass Cleric) stay. `className`: a spell's class when the spell has
  * none of its own (its caster's).
  */

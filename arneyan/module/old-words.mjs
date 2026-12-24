@@ -297,6 +297,11 @@ export const OLD_WORDS = {
   "Compendium.arneyan.spells.Item.IrBMMfzHlA7kNQuC": ["1xpmv6j"],   // Siege Sigil
   "Compendium.arneyan.spells.Item.BZQJ5JsRnxpP3mcd": ["dqpg8p","1bkkkzw"],   // Vile Blight
   "Compendium.arneyan.spells.Item.w3uca966NBRK4xJ9": ["1vxpj1q"],   // Ward of the Last Word
+  "Compendium.arneyan.kits.Item.kjEvwimGckgG8Ltx": ["1jl28cp","1czjsmh","1qry84i","1j31glb","atjkph","n43kfd","1fvnns5","6dsty7"],   // Deity: Selûne (The Moonlit Veils) (Cleric)
+  "Compendium.arneyan.kits.Item.kjEvwimGckgG8Ltx#0": ["uia7p9","o321fp","lmsr6e","itlvfn","a8ysch","asrve1","11kr7dj"],   // Deity: Selûne (The Moonlit Veils) (Cleric): Perk (Selûne)
+  "Compendium.arneyan.kits.Item.JiMBucFANHxAOVg1": ["q9k3z4","1gainjd","iv2ehi","ojdv0j","15c94et","1ogdhjf","zw4ykz","m9ly9l"],   // Deity: Selûne (The Moonlit Veils) (Paladin)
+  "Compendium.arneyan.kits.Item.JiMBucFANHxAOVg1#0": ["uia7p9","1t6i765","1sf6fte","13j6684","1bnu0t3","nx900h"],   // Deity: Selûne (The Moonlit Veils) (Paladin): Perk (Selûne)
+  "Compendium.arneyan.kits.Item.JiMBucFANHxAOVg1#1": ["wbsxdv"],   // Deity: Selûne (The Moonlit Veils) (Paladin): Order Power (The Holy Order of the Dawn)
 };
 export const OLD_SLOTS = {
   "Compendium.arneyan.classes.Item.8Le8ihRVsACE6YpP": ["bqrw39"],   // Sorcerer

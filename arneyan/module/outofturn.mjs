@@ -71,7 +71,7 @@ export const PROMPTS = [
   // Ancestry traits (Character Creation).
   { item: "Stonebraced", on: "hit", who: "self", need: "crit", text: "Stonebraced (once per day): treat this critical hit as a normal hit." },
   { item: "Mountain Endurance", on: "hurt", who: "self", reduce: "1d12 + @con.mod", text: "Mountain Endurance (once per day, when hit): reduce the damage by 1d12 + your Constitution modifier (never more than the hit did)." },
-  // Survivor, Hard to Kill (HB 0.10.195): once a round, a hit reduced by 1d6 (2d6 from 9th) + Wisdom modifier.
+  // Survivor, Hard to Kill (HB 0.10.196): once a round, a hit reduced by 1d6 (2d6 from 9th) + Wisdom modifier.
   { item: "Hard to Kill", on: "hurt", who: "self", once: "hardToKillCut", reduce: actor => `${levelIn(actor, "Monk") >= 9 ? 2 : 1}d6 + @wis.mod`,
     text: "Hard to Kill (once per round; an attack's hit only, not other damage): reduce this hit's damage by 1d6 + your Wisdom modifier, 2d6 from 9th level (never more than the hit did)." },
   // Shield-Wall, Brace (HB v0.10.164): 1 Brace point, a hit on you or an ally beside you reduced by 1d6 + half your
@@ -83,6 +83,7 @@ export const PROMPTS = [
 
 /** Has a once-a-round prompt (`once`: its key) been used this round? Outside a fight nothing is counted. Pure. */
 export const onceStamp = combat => (combat?.started ? `${combat.id}.${combat.round}` : null);
+const onceBusy = new Set();
 const usedOnce = (actor, key) => { const now = onceStamp(combatFor(actor)); return !!now && actor?.flags?.[SYS]?.ootOnce?.[key] === now; };
 
 /** Brace's reduction: 1d6 + half the Fighter level (round down). */
@@ -100,7 +101,7 @@ export const auraFeet = level => (level >= 20 ? 50 : level >= 15 ? 30 : 10);
 /**
  * A Paladin's Aura of Courage as it reaches on this character (HB 0.10.189): none before 2nd level (the Auras feature);
  * Torm's perk makes it 30ft from 2nd, and 20ft further than the table from 15th. Zindel of Mournas's reaches 10ft
- * further. At 1st level there is no aura yet, but an Order Power that reaches it works within 10ft (HB 0.10.194).
+ * further. At 1st level there is no aura yet, but an Order Power that reaches it works within 10ft (HB 0.10.195).
  */
 export function auraReach(actor, level = levelIn(actor, "Paladin")) {
   const has = n => [...(actor?.items ?? [])].some(i => i?.name === n);
@@ -151,7 +152,7 @@ export function optionsFor(actor, ev, tests = {}) {
     // "{dc}": the creature's Class Save DC as a number; "{left}": the pool's points left (Misdirect, C42).
     const dcNow = Number(actor.system?.classDC) || 0;
     const text = String(p.text).replace(", DC {dc}", dcNow ? `, DC ${dcNow}` : " against your Class Save DC").replace("{left}", String(count?.value ?? "?"));
-    out.push({ item, act, text, key: `${[p.item].flat().join("/")}|${p.act ?? p.label ?? ""}`, ...(p.reduce ? { reduce: typeof p.reduce === "function" ? p.reduce(actor) : p.reduce } : {}), ...(p.once ? { once: p.once } : {}), ...(p.label ? { label: p.label } : {}), ...(p.card ? { card: true } : {}) });
+    out.push({ item, act, text, key: `${[p.item].flat().join("/")}|${p.act ?? p.label ?? ""}`, ...(p.reduce ? { reduce: typeof p.reduce === "function" ? p.reduce(actor) : p.reduce } : {}), ...(p.once ? { once: p.once, stamp: onceStamp(combatFor(actor)) ?? "" } : {}), ...(p.label ? { label: p.label } : {}), ...(p.card ? { card: true } : {}) });
   }
   // One button per option (Misdirect for yourself and for an ally is one option).
   return out.filter((o, i) => out.findIndex(x => x.key === o.key) === i);
@@ -168,7 +169,7 @@ function readers(actor) {
 }
 
 export function promptHtml(actor, what, options) {
-  const rows = options.map(o => `<div class="arn-oot-row"><button type="button" class="arn-oot-use" data-actor-uuid="${esc(actor.uuid)}" data-item-id="${esc(o.item.id)}" data-act="${esc(o.act?.name ?? "")}"${o.card ? ` data-card="${esc(o.label ?? "")}" data-text="${esc(o.text)}"` : ""}${o.reduce ? ` data-reduce="${esc(o.reduce)}" data-cap="${Number(o.cap) || 0}" data-after="${Number(o.after) || 0}"${o.once ? ` data-once="${esc(o.once)}"` : ""}${o.target ? ` data-target-uuid="${esc(o.target)}"` : ""}` : ""}>`
+  const rows = options.map(o => `<div class="arn-oot-row"><button type="button" class="arn-oot-use" data-actor-uuid="${esc(actor.uuid)}" data-item-id="${esc(o.item.id)}" data-act="${esc(o.act?.name ?? "")}"${o.card ? ` data-card="${esc(o.label ?? "")}" data-text="${esc(o.text)}"` : ""}${o.reduce ? ` data-reduce="${esc(o.reduce)}" data-cap="${Number(o.cap) || 0}" data-after="${Number(o.after) || 0}"${o.once ? ` data-once="${esc(o.once)}" data-stamp="${esc(o.stamp ?? "")}"` : ""}${o.target ? ` data-target-uuid="${esc(o.target)}"` : ""}` : ""}>`
     + `<i class="fa-solid fa-bolt"></i> ${esc(o.act?.name ?? o.label ?? o.item.name)}</button> <span class="arn-tiny">${esc(o.text)}</span></div>`).join("");
   return `<div class="arn-card arn-oot"><header class="arn-card-title"><i class="fa-solid fa-hand"></i> <span>${esc(actor.name)}: out of turn?</span></header>
     <p>${esc(what)}</p>${rows}<p class="arn-card-meta">Only if you want it, and only one out-of-turn use a round unless a feature says otherwise.</p></div>`;
@@ -418,11 +419,16 @@ export function registerOutOfTurn() {
       // Damage taken back (Mountain Endurance): its use spent, then its roll, healed up to what the hit took.
       if (btn.dataset.reduce) {
         btn.disabled = true;
+        // Once a round (Hard to Kill): this card's round only, once; outside a fight, once a card. Marked before the roll.
         const once = btn.dataset.once;
-        if (once && usedOnce(actor, once)) return ui.notifications.warn(`${item.name}: used this round already.`);
+        if (once) {
+          const stamp = btn.dataset.stamp || `card.${message.id}`, busy = `${actor.uuid}|${once}|${stamp}`;
+          if (actor.flags?.[SYS]?.ootOnce?.[once] === stamp || onceBusy.has(busy)) return ui.notifications.warn(`${item.name}: ${btn.dataset.stamp ? "used this round already" : "used on this hit already"}.`);
+          if (btn.dataset.stamp && onceStamp(combatFor(actor)) !== btn.dataset.stamp) return ui.notifications.warn(`${item.name}: that hit was in an earlier round.`);
+          onceBusy.add(busy);
+          try { await actor.setFlag(SYS, `ootOnce.${once}`, stamp); } catch { /* the use still counts here */ }
+        }
         if (!(await item._spendUses(1))) { btn.disabled = false; return; }
-        const now = once ? onceStamp(combatFor(actor)) : null;
-        if (now) await actor.setFlag(SYS, `ootOnce.${once}`, now).catch(() => null);
         const { resolveFormula } = await import("./rolls.mjs");
         const roll = await new Roll(resolveFormula(btn.dataset.reduce, actor.getRollData?.() ?? {})).evaluate();
         const back = Math.max(0, Math.min(roll.total, Number(btn.dataset.cap) || 0));
@@ -443,6 +449,9 @@ export function registerOutOfTurn() {
         const after = Number(btn.dataset.after) || 0;
         if (after < 0 && after + back <= 0) await actor.update({ "system.attributes.hp.value": after + back });
         else await actor.applyDamage(after < 0 ? after + back : back, { mult: -1 });
+        // The reduced hit never took it below half HP: the Survivor's extra die it readied isn't due yet.
+        const h = actor.getFlag?.(SYS, "hardToKill");
+        if (h?.ready && h.hp === after && after + back >= (Number(actor.system?.attributes?.hp?.max) || 0) / 2) await actor.unsetFlag(SYS, "hardToKill").catch(() => null);
         return roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(item.img)}" alt=""> <span>${esc(item.name)}</span></header><p>The hit is reduced by ${roll.total}: ${esc(actor.name)} gets ${back} HP back${back < roll.total ? ` (all the hit took)` : ""}.</p></div>` });
       }
       // An option that is part of a bigger feature (Living Shield, one of the Eldritch Invocations): a card saying it's used.

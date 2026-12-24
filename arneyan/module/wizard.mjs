@@ -11,7 +11,7 @@
  * - Spell Mastery (20th): its spell needs no slot.
  *
  * The Spellblade writes its slots the same way (HB 0.10.145, K400), with one Open Slot (two from 10th, HB 0.10.159) and none of the Wizard's School
- * Focus, Rote Learning or Spell Mastery; a Ritual written in a slot casts as a ritual without the slot (HB 0.10.195), as
+ * Focus, Rote Learning or Spell Mastery; a Ritual written in a slot casts as a ritual without the slot (HB 0.10.194), as
  * the Wizard's does; Warded Self (a spell that targets only you lasts twice as
  * long) is a note on the cast.
  *
@@ -23,7 +23,7 @@
  * the same window (not the Spellblade or the Necromancer, and not one a kit or a feature put on the sheet; an ancestry's extra
  * cantrip is added by hand, so it can't be told apart and is offered too).
  *
- * Hedge Wizard, Home-Made Spell (HB 0.10.195): one spell written in the slots and one change (two from 9th), chosen in
+ * Hedge Wizard, Home-Made Spell (HB 0.10.194): one spell written in the slots and one change (two from 9th), chosen in
  * the same window and kept until the next writing; the spell's prepared data reads as changed (applyHomeMade).
  *
  * Kept on the Wizard class item: flags.arneyan.written = { levels: { "1": [{ spell, used, open, at }] }, school: [{
@@ -96,7 +96,7 @@ function bookOf(actor, cls) {
 }
 
 /* -------------------------------------------- */
-/*  Home-Made Spell (Hedge Wizard, HB 0.10.195) */
+/*  Home-Made Spell (Hedge Wizard, HB 0.10.194) */
 /* -------------------------------------------- */
 
 /** The damage types a home-made spell can deal instead of its own. */
@@ -110,9 +110,11 @@ export const homeMadeCount = (actor, cls) => (/^wizard\b/i.test(cls?.name ?? "")
 const hasV = c => /(^|[\s,])V(?=\s*(,|\(|$))/.test(String(c ?? "").replace(/\([^)]*\)/g, ""));
 const hasS = c => /(^|[\s,])S(?=\s*(,|\(|$))/.test(String(c ?? "").replace(/\([^)]*\)/g, ""));
 const without = (c, letter) => String(c ?? "").replace(new RegExp(`(^|,\\s*)${letter}(?=\\s*(,|\\(|$))`), "").replace(/^\s*,\s*/, "").trim();
+const INWORDS = /\d+d\d+[^.;]{0,40}\b(damage|acid|cold|fire|force|lightning|necrotic|poison|psychic|radiant|thunder)\b/i;
 /** Why a spell (its own data) can't take a change, or "" when it can. Pure. */
 export function homeMadeNo(sys, change) {
-  if (HOMEMADE_TYPES.includes(change)) return sys?.damage && sys.damageType !== "healing" ? "" : "it deals no damage";
+  // Some deal theirs in their words only (Prismatic Wall): the change is the note on the card.
+  if (HOMEMADE_TYPES.includes(change)) return sys?.damage ? (sys.damageType !== "healing" ? "" : "it deals no damage") : INWORDS.test(String(sys?.description ?? "").replace(/<[^>]+>/g, "")) ? "" : "it deals no damage";
   if (change === "range") return /\d+\s*(ft|mile)/i.test(String(sys?.range ?? "")) && !/\btouch\b|^\s*self\b/i.test(String(sys.range)) && !sys?.template?.fromSelf ? "" : "it has no range to double (Self, Touch or an area from you)";
   if (change === "quiet") return hasV(sys?.components) ? "" : "it has no verbal components";
   if (change === "still") return hasS(sys?.components) ? "" : "it has no somatic components";
@@ -123,8 +125,8 @@ export function homeMadeSystem(sys, changes) {
   const out = {};
   for (const c of changes ?? []) {
     if (homeMadeNo({ ...sys, ...out }, c)) continue;
-    if (HOMEMADE_TYPES.includes(c)) out.damageType = c;
-    else if (c === "range") out.range = String(sys.range).replace(/(\d+)(?=\s*(?:ft|mile))/gi, n => String(Number(n) * 2));
+    if (HOMEMADE_TYPES.includes(c)) { if (sys.damage) out.damageType = c; }
+    else if (c === "range") out.range = String(sys.range).replace(/(\d+)(?=\s*(?:ft|mile))/gi, n => String(Number(n) * 2)).replace(/\bmile\b/, "miles");
     else out.components = without(out.components ?? sys.components, c === "quiet" ? "V" : "S");
   }
   return out;
@@ -293,7 +295,8 @@ export async function writeSlots(actor, cls, draft = null) {
   }).join("");
   const maxLevel = Math.max(...Object.keys(counts).map(Number));
   const schoolRows = schools.map((sc, k) => {
-    const p = before?.school?.[k];
+    const tried = draft ? draft[`school-spell-${k}`] ?? "" : null;
+    const p = draft ? { level: Number(draft[`school-level-${k}`]) || 1, spell: tried === "__tax" ? "" : tried, tax: tried === "__tax" } : before?.school?.[k];
     const lvls = Object.keys(counts).map(l => `<option value="${l}"${Number(p?.level) === Number(l) ? " selected" : ""}>${ORD[l]}</option>`).join("");
     const list = bookFor(book, maxLevel, sc);
     return `<div class="arn-write-row"><strong>${necro ? "Grave Slot" : `${esc(sc)} slot`}</strong> <select name="school-level-${k}">${lvls}</select>
@@ -303,10 +306,10 @@ export async function writeSlots(actor, cls, draft = null) {
   const rote = feature(actor, "Rote Learning"), mastery = levelOf(cls) >= 20 ? feature(actor, "Spell Mastery") : null;
   const pickRow = (name, label, list, sel) => `<div class="arn-write-row"><strong>${esc(label)}</strong> <select name="${name}"><option value="">(choose)</option>${list.map(s => `<option value="${s.id}"${s.id === sel ? " selected" : ""}>${esc(s.name)}</option>`).join("")}</select></div>`;
   const extras = [
-    rote ? pickRow("rote", "Rote Learning (a 1st-level spell, cast from any slot of 1st or higher)", book.filter(s => s.system.level === 1), before?.rote ?? "") : "",
-    mastery ? pickRow("mastery", "Spell Mastery (3rd level or lower, no slot)", book.filter(s => s.system.level >= 1 && s.system.level <= 3), before?.mastery ?? "") : "",
+    rote ? pickRow("rote", "Rote Learning (a 1st-level spell, cast from any slot of 1st or higher)", book.filter(s => s.system.level === 1), (draft ?? before)?.rote ?? "") : "",
+    mastery ? pickRow("mastery", "Spell Mastery (3rd level or lower, no slot)", book.filter(s => s.system.level >= 1 && s.system.level <= 3), (draft ?? before)?.mastery ?? "") : "",
     // Ritual Scholar's Ritual Study: one Ritual (two from 13th) cast as a ritual in 1 minute until you next write.
-    ...(isScholar(actor, cls) ? Array.from({ length: levelOf(cls) >= 13 ? 2 : 1 }, (_, k) => pickRow(`quick-${k}`, "Ritual Study (cast as a ritual in 1 minute)", scholarRituals(book, counts), (before?.ritualQuick ?? [])[k] ?? "")) : []),
+    ...(isScholar(actor, cls) ? Array.from({ length: levelOf(cls) >= 13 ? 2 : 1 }, (_, k) => pickRow(`quick-${k}`, "Ritual Study (cast as a ritual in 1 minute)", scholarRituals(book, counts), (draft ? draft[`quick-${k}`] : (before?.ritualQuick ?? [])[k]) ?? "")) : []),
     // Hedge Wizard's Home-Made Spell: a spell written in the slots and its change (two from 9th), until you next write.
     ...Array.from({ length: homes }, (_, k) => {
       const was = draft ? { spell: draft[`home-${k}`], change: draft[`homeChange-${k}`] } : before?.homeMade?.[k];

@@ -1115,7 +1115,7 @@ export async function bookWords(items, fetch, marks = OLD_WORDS, slots = OLD_SLO
   return { updates, names };
 }
 
-/** HB 0.10.196 (K468, R-S125): the ancestry traits on characters' sheets take the book's new words and rules. */
+/** HB 0.10.197 (K469, R-S125): the ancestry traits on characters' sheets take the book's new words and rules. */
 export const ANCESTRY_0215 = "0.10.215";
 /** A trait's text as marked: an apostrophe or & stored as an entity reads the same. */
 export const traitMark = desc => textMark(String(desc ?? "").replace(/&#0?39;|&#x27;|&apos;/gi, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&"));
@@ -1123,8 +1123,9 @@ export const traitMark = desc => textMark(String(desc ?? "").replace(/&#0?39;|&#
 const TRAIT_RENAMES = { "Half-Elf": { "Advantage on social checks with both humans…": "Choose Your Blood" } };
 /** Traits the book added, given to characters who have the ancestry already. */
 const TRAIT_NEW = { "Half-Elf": ["Choose Your Blood"], Shifter: ["Beast Kin"] };
-/** What an untouched trait's rules said before: [key, the old `when` or value]. The new one with that key replaces it. */
-const TRAIT_OLD_RULES = [["adv.save", "vs forced shutdown, disable or override"], ["note.check", "Wildhunt (shifted): you follow a scent trail up to a day old with no check."]];
+/** What an untouched trait's rules said before: [key, the old `when` or value, the new key if another]. The new rule replaces it. */
+const TRAIT_OLD_RULES = [["adv.save", "vs forced shutdown, disable or override"], ["note.check", "Wildhunt (shifted): you follow a scent trail up to a day old with no check."],
+  ["adv.skill", "Perception or Survival involving scent or tracking", "note.check"]];
 /**
  * What a character's ancestry traits need so they read and work as the book does now. A trait anyone reworded, or marked
  * Keep my edits, stays as it is. `packAnc` is the compendium ancestry, `extras` progression.mjs traitExtras, `marks` the
@@ -1165,10 +1166,19 @@ export function ancestryTraitFixes(actor, packAnc, extras, marks = OLD_WORDS) {
     const rules = sys.rules ?? [];
     const swapped = rules.map(r => {
       const old = TRAIT_OLD_RULES.find(([k, was]) => k === r.key && (r.when === was || String(r.value) === was));
-      const now = old ? (t.rules ?? []).find(n => n.key === r.key) : null;
-      return now ? { ...r, value: now.value, when: now.when ?? "" } : r;
+      const now = old ? (t.rules ?? []).find(n => n.key === (old[2] ?? r.key)) : null;
+      return now ? { ...r, key: now.key, value: now.value, when: now.when ?? "" } : r;
     });
-    if (!same(rules, swapped)) u["system.rules"] = swapped;
+    // A copy from before the trait had its rules, uses or buttons gets them with the words that name them.
+    if (!rules.length && t.rules?.length) u["system.rules"] = clone(t.rules).map(r => (opt ? { ...r, label: r.label || String(opt.name).replace(/\s*\(.*\)$/, "") } : r));
+    else {
+      // (A Water Genasi had its sight but not yet its Resistance.)
+      const all = [...swapped, ...(t.rules ?? []).filter(r => r.key === "resist" && !swapped.some(x => x.key === "resist"))];
+      if (!same(rules, all)) u["system.rules"] = all;
+    }
+    if (x.uses && !(Number(sys.uses?.max) > 0) && !sys.uses?.formula) u["system.uses"] = clone(x.uses);
+    for (const k of ["activities", "applies"]) if (x[k]?.length && !(sys[k] ?? []).length) u[`system.${k}`] = clone(x[k]);
+    for (const k of ["save", "damage", "damageType"]) if (x[k] && !sys[k]) u[`system.${k}`] = x[k];
     items.push({ _id: item.id ?? item._id, ...u });
     names.push(to ?? item.name);
   }
@@ -1183,7 +1193,7 @@ export function ancestryTraitFixes(actor, packAnc, extras, marks = OLD_WORDS) {
   return items.length || create.length ? { items, create, names } : null;
 }
 
-/** HB 0.10.195 (R-S125): features the book added to a kit, given to characters who have the kit already. */
+/** HB 0.10.196 (R-S125): features the book added to a kit, given to characters who have the kit already. */
 export const KIT_NEW_0215 = "0.10.215";
 const KIT_NEW = { "Compendium.arneyan.kits.Item.GARmKRgAYwPXPANC": ["Heave Together"] };
 /** The places ("<kit id>.<index>") of a kit's new features this character lacks. Pure. */
@@ -2187,28 +2197,35 @@ export async function runMigration({ force = false, legacy = null } = {}) {
       console.warn("Arneyan | HB 0.10.182 step", err);
     }
   }
-  // HB 0.10.195: a kit's new features (Heave Together), once the main pass has given the kit its new list.
-  if (due && newerThan(KIT_NEW_0215, from) && !newerThan(KIT_NEW_0215, version)) {
+  // HB 0.10.196: a kit's new features (Heave Together), once the main pass has given the kit its new list.
+  // (With the two steps after it: again for a character whose update failed, as the words are.)
+  const wording = (due && newerThan(BOOK_WORDS, from) && !newerThan(BOOK_WORDS, version)) || (!due && !!retry?.words);
+  const missed = actor => { if (!actor.isToken && !notes.failed.some(f => f.id === actor.id)) notes.failed.push({ id: actor.id, name: actor.name }); };
+  if ((due && newerThan(KIT_NEW_0215, from) && !newerThan(KIT_NEW_0215, version)) || (!due && wording)) {
     const P = await import("./progression.mjs");
     for (const actor of game.actors.filter(a => a.type === "character" && (!only || only.actors.has(a.id)))) {
       for (const kit of actor.items.filter(i => i.type === "kit")) {
         try {
           const places = newKitFeatures(actor, kit);
+          // A feature marked Keep my edits kept its old place in the kit's list, which the new one now has.
+          const feats = kit.system?.features ?? [];
+          const stale = places.size ? actor.items.filter(i => i.flags?.[SYS]?.grantedBy === kit.id && places.has(i.flags[SYS].source)).map(i => ({ _id: i.id, n: feats.findIndex(f => f.name === i.name) })).filter(x => x.n >= 0) : [];
+          if (stale.length) await actor.updateEmbeddedDocuments("Item", stale.map(({ _id, n }) => ({ _id, [`flags.${SYS}.source`]: `${kit.id}.${n}` })), { arneyanMigration: true });
           const added = places.size ? await P.syncKitFeatures(actor, kit, { arneyanGrant: true, arneyanNoChoice: true, arneyanQuiet: true }, { only: places }) : [];
           if (added?.length) (notes.classAdded[actor.name] ??= []).push(...added);
-        } catch (err) { console.warn(`Arneyan | ${actor.name}: ${kit.name}`, err); }
+        } catch (err) { console.warn(`Arneyan | ${actor.name}: ${kit.name}`, err); missed(actor); }
       }
     }
   }
-  // HB 0.10.196: ancestry traits.
-  if (due && newerThan(ANCESTRY_0215, from) && !newerThan(ANCESTRY_0215, version)) {
+  // HB 0.10.197: ancestry traits.
+  if ((due && newerThan(ANCESTRY_0215, from) && !newerThan(ANCESTRY_0215, version)) || (!due && wording)) {
     try {
       const { traitExtras } = await import("./progression.mjs");
       const pack = await game.packs.get(`${SYS}.ancestries`)?.getDocuments() ?? [];
       const bare = n => String(n ?? "").replace(/\s*\(.*\)$/, "").trim();
       const holders = [...game.actors, ...[...(game.scenes ?? [])].flatMap(s => [...(s.tokens ?? [])].filter(t => !t.actorLink && t.actor).map(t => t.actor))];
       for (const actor of holders) {
-        if (actor.type !== "character") continue;
+        if (actor.type !== "character" || (only && !only.actors.has(actor.id))) continue;
         try {
           const anc = actor.items.find(i => i.type === "ancestry");
           const packAnc = anc ? pack.find(d => d.uuid === sourceOf(anc)) ?? pack.find(d => d.name === anc.name || bare(d.name) === bare(anc.name)) : null;
@@ -2219,14 +2236,14 @@ export async function runMigration({ force = false, legacy = null } = {}) {
           if (!actor.isToken) (notes.words ??= []).push(`${actor.name}: ${nameList(r.names)} (ancestry)`);
         } catch (err) {
           console.warn(`Arneyan | ancestry traits: ${actor.name}`, err);
+          missed(actor);
         }
       }
     } catch (err) {
-      console.warn("Arneyan | HB 0.10.196 step", err);
+      console.warn("Arneyan | HB 0.10.197 step", err);
     }
   }
   // HB 0.10.190 to 0.10.197: the new words for what changed, where a copy still has an older book's.
-  const wording = (due && newerThan(BOOK_WORDS, from) && !newerThan(BOOK_WORDS, version)) || (!due && !!retry?.words);
   if (wording) {
     for (const actor of game.actors) {
       if (only && !only.actors.has(actor.id)) continue;

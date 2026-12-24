@@ -32,7 +32,7 @@ DRAGONBORN_OLD = [
     ("<li><strong>Resistance 5 to a chosen damage type</strong>.</li>", "<li><strong>Resistance 5</strong> to your draconic type.</li>"),
 ]
 DRAGONBORN_TRAITS = [
-    # HB 0.10.196: a 15ft cone or a 30ft line, 1d6 + character level (the book's own wording).
+    # HB 0.10.197: a 15ft cone or a 30ft line, 1d6 + character level (the book's own wording).
     {"name": "Draconic type", "text": "Choose fire, cold, lightning, poison or acid at creation. Once per day breath weapon of that type: a 15ft cone or a 30ft line, "
      "damage 1d6 + your character level, Reflex save for half (Ancestry Save DC, Constitution; 1 Luck for an extra use)."},
     {"name": "Resistance 5", "text": "Resistance 5 to your draconic type."},
@@ -119,7 +119,7 @@ KITS = {
         "uses": {"value": 0, "max": 0, "per": ""}, "save": "",
         # Inspire's own effect and more ("your Inspire also gives..."): applied in place of the Command's "Inspired".
         "applies": [{"name": "Inspired (Steadfast Courage)", "target": "target", "rounds": "encounter", "statuses": [],
-                     "rules": [{"key": "adv.save.will", "value": "1", "when": "", "label": ""},
+                     "rules": [{"key": "adv.save.will", "value": "1", "when": "other than against fear (from the Knight's 9th level, fear too)", "label": ""},
                                {"key": "adv.save.fort", "value": "1", "when": "", "label": ""},
                                {"key": "note.damage", "value": "Inspired: one hit of your choice each round on the Knight's Challenged foe deals an extra weapon damage die.", "when": "", "label": ""}]}],
         "kit_text": None,

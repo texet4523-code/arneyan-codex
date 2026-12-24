@@ -36,7 +36,7 @@ LEVEL_RE = re.compile(r"^(\d+)(?:st|nd|rd|th) Level(?:\s*[—-]\s*(.+))?$|^Level
 
 def uses_of(text):
     t = text.lower()
-    for pat, per in ((r"once per encounter|1/encounter|once an encounter", "encounter"), (r"once per day|once a day|1/day|once/day", "day"),
+    for pat, per in ((r"once per encounter|1/encounter|once an encounter", "encounter"), (r"once per day|once per night|once a day|1/day|once/day", "day"),
                      (r"once per long rest|1/long rest", "rest"), (r"once per week|once a week", "week"),
                      (r"once per session|once a session", "session"), (r"once per month|once a month", "month")):
         if re.search(pat, t):
@@ -202,7 +202,7 @@ def god_kit(cls, r, group):
         TENETS[short] = tenet
     gname = group["name"]
     power = group["power"]
-    # HB 0.10.194: only a Domain Power's dice scale; an Order Power has none.
+    # HB 0.10.195: only a Domain Power's dice scale; an Order Power has none.
     dice = cls == "Cleric" and bool(re.search(r"\d+d\d+", power))
     pdesc = (f"<p>{esc(power)}</p><p><strong>9th level:</strong> twice per day, but only once per encounter.</p>"
              + (f"<p>Its dice gain one more die at 5th, 11th and 17th level, as a cantrip's.</p>" if dice else ""))

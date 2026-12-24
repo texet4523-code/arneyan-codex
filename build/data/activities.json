@@ -2228,7 +2228,7 @@
    }
   ],
   "confidence": "high",
-  "why": "HB 0.10.195 (R-S125): each time that Hex harms the creature, until it ends; 4d6 from 13th."
+  "why": "HB 0.10.196 (R-S125): each time that Hex harms the creature, until it ends; 4d6 from 13th."
  },
  "Patron Curse|Patron: Frostmother Ysolde (Bheur Hag) (Witch)": {
   "activities": [
@@ -4784,7 +4784,7 @@
    }
   ],
   "confidence": "high",
-  "why": "HB 0.10.194 (R-S125): each ally in the aura regains Paladin level + Charisma modifier."
+  "why": "HB 0.10.195 (R-S125): each ally in the aura regains Paladin level + Charisma modifier."
  },
  "Order Power (The Holy Order of the Dawn)|Deity: Eilistraee (Aspect of Corellon) (Paladin)": {
   "activities": [
@@ -4801,7 +4801,7 @@
    }
   ],
   "confidence": "high",
-  "why": "HB 0.10.194 (R-S125): each ally in the aura regains Paladin level + Charisma modifier."
+  "why": "HB 0.10.195 (R-S125): each ally in the aura regains Paladin level + Charisma modifier."
  },
  "Order Power (The Holy Order of the Dawn)|Deity: Selûne (The Moonlit Veils) (Paladin)": {
   "activities": [
@@ -4818,7 +4818,7 @@
    }
   ],
   "confidence": "high",
-  "why": "HB 0.10.194 (R-S125): each ally in the aura regains Paladin level + Charisma modifier."
+  "why": "HB 0.10.195 (R-S125): each ally in the aura regains Paladin level + Charisma modifier."
  },
  "Order Power (The Holy Order of the Dawn)|Deity: Lathander (The Dawning Light) (Paladin)": {
   "activities": [
@@ -4835,7 +4835,7 @@
    }
   ],
   "confidence": "high",
-  "why": "HB 0.10.194 (R-S125): each ally in the aura regains Paladin level + Charisma modifier."
+  "why": "HB 0.10.195 (R-S125): each ally in the aura regains Paladin level + Charisma modifier."
  },
  "Order Power (The Holy Order of the Dawn)|Deity: Ilmater (The Winter's Solace) (Paladin)": {
   "activities": [
@@ -4852,7 +4852,7 @@
    }
   ],
   "confidence": "high",
-  "why": "HB 0.10.194 (R-S125): each ally in the aura regains Paladin level + Charisma modifier."
+  "why": "HB 0.10.195 (R-S125): each ally in the aura regains Paladin level + Charisma modifier."
  },
  "Truthsense|Paladin": {
   "activities": [
@@ -4865,7 +4865,7 @@
    }
   ],
   "confidence": "high",
-  "why": "HB 0.10.194 (R-S125): always on, plus one question a day."
+  "why": "HB 0.10.195 (R-S125): always on, plus one question a day."
  },
  "Voice of the Grove|Tree-Speaker (Druid)": {
   "activities": [
@@ -4878,7 +4878,7 @@
    }
   ],
   "confidence": "high",
-  "why": "HB 0.10.195 (R-S125): the free casting, and the 9th-level second creature (replaces the free Entangle)."
+  "why": "HB 0.10.196 (R-S125): the free casting, and the 9th-level second creature (replaces the free Entangle)."
  },
  "Undying Constitution|Pale Master (Necromancer)": {
   "activities": [
@@ -4899,7 +4899,7 @@
    }
   ],
   "confidence": "high",
-  "why": "HB 0.10.195 (R-S125): Detect Undead at will; Speak with Dead once a day from 3rd."
+  "why": "HB 0.10.196 (R-S125): Detect Undead at will; Speak with Dead once a day from 3rd."
  },
  "Passing Strike|Wandering Blade (Assassin)": {
   "activities": [],
@@ -4909,7 +4909,7 @@
    "formula": "1:1, 9:2"
   },
   "confidence": "high",
-  "why": "HB 0.10.195 (R-S125): on foot, once per encounter, twice from 9th. Mounted it has no limit."
+  "why": "HB 0.10.196 (R-S125): on foot, once per encounter, twice from 9th. Mounted it has no limit."
  },
  "Tower Theory|Tower Scholar (Wizard)": {
   "activities": [
@@ -4922,6 +4922,6 @@
    }
   ],
   "confidence": "high",
-  "why": "HB 0.10.195 (R-S125): from 4th, Arcane Analysis takes 1 round and needs no check."
+  "why": "HB 0.10.194 (R-S125): from 4th, Arcane Analysis takes 1 round and needs no check."
  }
 }

@@ -35,6 +35,12 @@ Synced with the Player's Handbook 0.10.197: the class, ancestry and feat checks,
 - **Fated Survivor:** once a session, burning your last Luck leaves you at 1.
 - **Iron Constitution** gives its Resistance 5 to poison.
 
+**Fixed on the way**
+- **Aura of Resolve** reaches allies from 15th level, as the book says (it waited until 17th).
+- **Torm and Zindel of Mournas:** the longer aura shows on the map, not only in the out-of-turn cards.
+- **Inspire:** its Advantage on Will saves is now marked as not against fear.
+- **Writing your slots:** the window keeps your School, Rote Learning, Spell Mastery and Ritual Study picks when it asks you to fix something.
+
 Characters take all this when the world updates. Anything you'd reworded or marked Keep my edits stays as it is.
 
 ## What's new in 0.10.214

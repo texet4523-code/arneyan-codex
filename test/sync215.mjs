@@ -125,6 +125,32 @@ if (oldAnc("Half-Elf")) {
   assert.ok(!M.ancestryTraitFixes(own, anc("Dwarf"), P.traitExtras).names.includes("The Clan Weapon"), "reworded: stays");
 }
 
+/* Characters from much older releases get the rules, uses and buttons their new words name. */
+{
+  const at = (n, choice, tag) => {
+    const file = fs.readdirSync(path.join(root, "packs-src/ancestries")).find(x => x.endsWith(`_${anc(n)._id}.json`));
+    let o; try { o = JSON.parse(execFileSync("git", ["show", `${tag}:packs-src/ancestries/${file}`], { cwd: root, maxBuffer: 1e8 })); } catch { return null; }
+    const c = o.system.choice.options.find(x => x.name === choice), name = `${o.system.choice.label}: ${c.name}`;
+    const a = { items: [{ id: "anc", type: "ancestry", name: n, img: "x", flags: { arneyan: { ancestry: { choice } } }, system: {} },
+      { id: "c", type: "ability", name, system: { description: `<p>${c.text}</p>`, kind: "ancestry", rules: clone(c.rules ?? []), activities: clone(c.activities ?? []), uses: clone(c.uses ?? {}) }, flags: { arneyan: { grantedBy: "anc", source: `anc.${name}` } } }] };
+    const r = M.ancestryTraitFixes(a, anc(n), P.traitExtras); applyTo(a, r); return a.items[1].system;
+  };
+  for (const [c, k] of [["Earth", "poison 5"], ["Water", "cold 5"], ["Air", "lightning 5"]]) { const s = at("Genasi", c, "v0.10.195"); if (s) assert.ok(s.rules.some(r => r.key === "resist" && r.value === k), c); }
+  const g = at("Goliath", "Tribe Greater Goliath (Strongroar Lands)", "v0.10.195"); if (g) assert.ok(g.uses.per === "session" && g.uses.max === 1 && g.activities[0].name === "Boast");
+  const w = at("Shifter", "Canidae-Wildhunt", "v0.10.195"); if (w) { assert.ok(!w.rules.some(r => r.key === "adv.skill")); assert.match(w.rules.find(r => r.key === "note.check").value, /can hide from you/); }
+}
+/* Every description this build changed since 0.10.214 is known by its older words. */
+try {
+  const git = (...a) => execFileSync("git", ["-c", "core.quotepath=off", ...a], { cwd: root, maxBuffer: 1e9 }).toString();
+  for (const file of git("diff", "--name-only", "v0.10.214", "--", "packs-src/kits", "packs-src/feats", "packs-src/class-features", "packs-src/spells").trim().split("\n").filter(Boolean)) {
+    let o; try { o = JSON.parse(git("show", `v0.10.214:${file}`)); } catch { continue; }
+    const n = JSON.parse(fs.readFileSync(path.join(root, file))), u = `Compendium.arneyan.${file.split("/")[1]}.Item.${n._id}`;
+    if (!n.system) continue;
+    if (M.wordsOf(o.system.description) !== M.wordsOf(n.system.description)) assert.ok(OLD_WORDS[u]?.includes(M.textMark(o.system.description)), n.name);
+    (n.system.features ?? []).forEach((x, i) => { const w = o.system.features?.find(y => y.name === x.name); if (w && M.wordsOf(w.description) !== M.wordsOf(x.description)) assert.ok(OLD_WORDS[`${u}#${i}`]?.includes(M.textMark(w.description)), `${n.name}: ${x.name}`); });
+  }
+} catch (err) { if (err.code === "ERR_ASSERTION") throw err; }
+
 /* A kit's renamed, moved and new features on a character who has the kit. */
 {
   const fetch = async u => { const [, , p, , id] = String(u).split("."); return clone({ kits, "class-features": cf, classes: pack("classes") }[p]?.find(d => d._id === id) ?? null); };
