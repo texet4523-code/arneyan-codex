@@ -12,6 +12,7 @@ import { statusesOf } from "./effects.mjs";
 import { outcomeFor } from "./rolls.mjs";
 import { reachFeet, markedBy, movementFeet } from "./turns.mjs";
 import { shieldData } from "./data/actor-models.mjs";
+import { combatFor } from "./fight.mjs";
 
 const SYS = "arneyan";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -70,12 +71,19 @@ export const PROMPTS = [
   // Ancestry traits (Character Creation).
   { item: "Stonebraced", on: "hit", who: "self", need: "crit", text: "Stonebraced (once per day): treat this critical hit as a normal hit." },
   { item: "Mountain Endurance", on: "hurt", who: "self", reduce: "1d12 + @con.mod", text: "Mountain Endurance (once per day, when hit): reduce the damage by 1d12 + your Constitution modifier (never more than the hit did)." },
+  // Survivor, Hard to Kill (HB 0.10.195): once a round, a hit reduced by 1d6 (2d6 from 9th) + Wisdom modifier.
+  { item: "Hard to Kill", on: "hurt", who: "self", once: "hardToKillCut", reduce: actor => `${levelIn(actor, "Monk") >= 9 ? 2 : 1}d6 + @wis.mod`,
+    text: "Hard to Kill (once per round; an attack's hit only, not other damage): reduce this hit's damage by 1d6 + your Wisdom modifier, 2d6 from 9th level (never more than the hit did)." },
   // Shield-Wall, Brace (HB v0.10.164): 1 Brace point, a hit on you or an ally beside you reduced by 1d6 + half your
   // Fighter level (once per round, twice from 9th). The points: shield's AC bonus + 1, back when an encounter begins.
   // Not counted for you: once a round (twice from 9th), and only for a hit (the card comes for any damage).
   { item: "Brace", on: "hurt", who: "self", need: "brace", reduce: actor => braceDice(actor), text: "Brace (1 Brace point; once per round, twice from 9th; a hit only, not other damage): reduce this hit's damage by 1d6 + half your Fighter level (never more than the hit did)." },
   { item: "Brace", on: "allyHurt", who: "ally", range: 5, need: "brace", reduce: actor => braceDice(actor), text: "Brace (1 Brace point; once per round, twice from 9th; a hit only, not other damage): reduce the hit on your ally beside you by 1d6 + half your Fighter level (never more than the hit did)." }
 ];
+
+/** Has a once-a-round prompt (`once`: its key) been used this round? Outside a fight nothing is counted. Pure. */
+export const onceStamp = combat => (combat?.started ? `${combat.id}.${combat.round}` : null);
+const usedOnce = (actor, key) => { const now = onceStamp(combatFor(actor)); return !!now && actor?.flags?.[SYS]?.ootOnce?.[key] === now; };
 
 /** Brace's reduction: 1d6 + half the Fighter level (round down). */
 export const braceDice = actor => { const h = Math.floor(levelIn(actor, "Fighter") / 2); return h > 0 ? `1d6 + ${h}` : "1d6"; };
@@ -91,14 +99,16 @@ const levelIn = (actor, cls) => Number([...(actor?.items ?? [])].find(i => i.typ
 export const auraFeet = level => (level >= 20 ? 50 : level >= 15 ? 30 : 10);
 /**
  * A Paladin's Aura of Courage as it reaches on this character (HB 0.10.189): none before 2nd level (the Auras feature);
- * Torm's perk gives it from 1st at 30ft, and 20ft further than the table from 15th.
- * Zindel of Mournas's reaches 10ft further.
+ * Torm's perk makes it 30ft from 2nd, and 20ft further than the table from 15th. Zindel of Mournas's reaches 10ft
+ * further. At 1st level there is no aura yet, but an Order Power that reaches it works within 10ft (HB 0.10.194).
  */
 export function auraReach(actor, level = levelIn(actor, "Paladin")) {
   const has = n => [...(actor?.items ?? [])].some(i => i?.name === n);
+  if (level < 1) return 0;
+  if (level < 2) return 10;
   if (has("Perk (Torm)")) return level >= 15 ? auraFeet(level) + 20 : 30;
   // Zindel of Mournas's perk: the aura reaches 10ft further.
-  return level >= 2 ? auraFeet(level) + (has("Perk (Zindel of Mournas)") ? 10 : 0) : 0;
+  return auraFeet(level) + (has("Perk (Zindel of Mournas)") ? 10 : 0);
 }
 
 /**
@@ -123,7 +133,7 @@ export function optionsFor(actor, ev, tests = {}) {
     // Two of a name (a class's placeholder beside its kit's Bloodline Ability): the one the test takes.
     const same = features(actor).filter(i => names.includes(i.name));
     const item = (same.length > 1 && p.need && tests[p.need] ? same.find(i => tests[p.need](actor, ev, i)) : null) ?? same[0];
-    if (!item) continue;
+    if (!item || (p.once && usedOnce(actor, p.once))) continue;
     let act = null;
     if (p.act) {
       act = (item.availableActivities ?? item.system?.activities ?? []).find(a => a.name === p.act) ?? null;
@@ -141,7 +151,7 @@ export function optionsFor(actor, ev, tests = {}) {
     // "{dc}": the creature's Class Save DC as a number; "{left}": the pool's points left (Misdirect, C42).
     const dcNow = Number(actor.system?.classDC) || 0;
     const text = String(p.text).replace(", DC {dc}", dcNow ? `, DC ${dcNow}` : " against your Class Save DC").replace("{left}", String(count?.value ?? "?"));
-    out.push({ item, act, text, key: `${[p.item].flat().join("/")}|${p.act ?? p.label ?? ""}`, ...(p.reduce ? { reduce: typeof p.reduce === "function" ? p.reduce(actor) : p.reduce } : {}), ...(p.label ? { label: p.label } : {}), ...(p.card ? { card: true } : {}) });
+    out.push({ item, act, text, key: `${[p.item].flat().join("/")}|${p.act ?? p.label ?? ""}`, ...(p.reduce ? { reduce: typeof p.reduce === "function" ? p.reduce(actor) : p.reduce } : {}), ...(p.once ? { once: p.once } : {}), ...(p.label ? { label: p.label } : {}), ...(p.card ? { card: true } : {}) });
   }
   // One button per option (Misdirect for yourself and for an ally is one option).
   return out.filter((o, i) => out.findIndex(x => x.key === o.key) === i);
@@ -158,7 +168,7 @@ function readers(actor) {
 }
 
 export function promptHtml(actor, what, options) {
-  const rows = options.map(o => `<div class="arn-oot-row"><button type="button" class="arn-oot-use" data-actor-uuid="${esc(actor.uuid)}" data-item-id="${esc(o.item.id)}" data-act="${esc(o.act?.name ?? "")}"${o.card ? ` data-card="${esc(o.label ?? "")}" data-text="${esc(o.text)}"` : ""}${o.reduce ? ` data-reduce="${esc(o.reduce)}" data-cap="${Number(o.cap) || 0}" data-after="${Number(o.after) || 0}"${o.target ? ` data-target-uuid="${esc(o.target)}"` : ""}` : ""}>`
+  const rows = options.map(o => `<div class="arn-oot-row"><button type="button" class="arn-oot-use" data-actor-uuid="${esc(actor.uuid)}" data-item-id="${esc(o.item.id)}" data-act="${esc(o.act?.name ?? "")}"${o.card ? ` data-card="${esc(o.label ?? "")}" data-text="${esc(o.text)}"` : ""}${o.reduce ? ` data-reduce="${esc(o.reduce)}" data-cap="${Number(o.cap) || 0}" data-after="${Number(o.after) || 0}"${o.once ? ` data-once="${esc(o.once)}"` : ""}${o.target ? ` data-target-uuid="${esc(o.target)}"` : ""}` : ""}>`
     + `<i class="fa-solid fa-bolt"></i> ${esc(o.act?.name ?? o.label ?? o.item.name)}</button> <span class="arn-tiny">${esc(o.text)}</span></div>`).join("");
   return `<div class="arn-card arn-oot"><header class="arn-card-title"><i class="fa-solid fa-hand"></i> <span>${esc(actor.name)}: out of turn?</span></header>
     <p>${esc(what)}</p>${rows}<p class="arn-card-meta">Only if you want it, and only one out-of-turn use a round unless a feature says otherwise.</p></div>`;
@@ -408,10 +418,14 @@ export function registerOutOfTurn() {
       // Damage taken back (Mountain Endurance): its use spent, then its roll, healed up to what the hit took.
       if (btn.dataset.reduce) {
         btn.disabled = true;
+        const once = btn.dataset.once;
+        if (once && usedOnce(actor, once)) return ui.notifications.warn(`${item.name}: used this round already.`);
         if (!(await item._spendUses(1))) { btn.disabled = false; return; }
+        const now = once ? onceStamp(combatFor(actor)) : null;
+        if (now) await actor.setFlag(SYS, `ootOnce.${once}`, now).catch(() => null);
         const { resolveFormula } = await import("./rolls.mjs");
         const roll = await new Roll(resolveFormula(btn.dataset.reduce, actor.getRollData?.() ?? {})).evaluate();
-        const back = Math.min(roll.total, Number(btn.dataset.cap) || 0);
+        const back = Math.max(0, Math.min(roll.total, Number(btn.dataset.cap) || 0));
         // An ally's hit (Brace): healed back on the ally, through the GM where the player doesn't own it.
         const other = btn.dataset.targetUuid && btn.dataset.targetUuid !== actor.uuid ? await fromUuid(btn.dataset.targetUuid).catch(() => null) : null;
         if (other) {

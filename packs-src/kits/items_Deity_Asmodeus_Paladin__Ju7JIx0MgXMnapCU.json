@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Holy Order:</strong> The Black Order</p><p><strong>Favoured weapon:</strong> Sword, Rapier</p><p><strong>Tenet:</strong> Honour the letter of every contract, and twist its spirit to your gain.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Insight to spot a loophole or a lie in any bargain.</p><p><strong>Order Power (once per day):</strong> When your Smite hits, every enemy within <strong>15ft</strong> of you makes a <strong>Will save</strong> or is <strong>Frightened</strong> for <strong>1 minute</strong>, repeating the save at the end of each of its turns.</p><p><strong>Standing:</strong> In any town where your god's cult works, it hides you and your companions for a night.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Evil, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7241541\">Asmodeus</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> bind one soul to your service by contract (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Holy Order:</strong> The Black Order</p><p><strong>Favoured weapon:</strong> Sword, Rapier</p><p><strong>Tenet:</strong> Honour the letter of every contract, and twist its spirit to your gain.</p><p><strong>Perk:</strong> You can hide one clause in a contract you write. No one notices it without magic or a Hard Intelligence check.</p><p><strong>Order Power (once per day):</strong> When your Smite hits, every enemy within <strong>15ft</strong> of you makes a <strong>Will save</strong> or is <strong>Frightened</strong> for <strong>1 minute</strong>, repeating the save at the end of each of its turns.</p><p><strong>Standing:</strong> In any town where your god's cult works, it hides you and your companions for a night.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Evil, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7241541\">Asmodeus</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> bind one soul to your service by contract (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,21 +16,14 @@
    {
     "name": "Perk (Asmodeus)",
     "level": 1,
-    "description": "<p><strong>Tenet:</strong> Honour the letter of every contract, and twist its spirit to your gain.</p><p><strong>Advantage</strong> on Insight to spot a loophole or a lie in any bargain.</p><p><strong>Favoured weapon:</strong> Sword, Rapier</p>",
+    "description": "<p><strong>Tenet:</strong> Honour the letter of every contract, and twist its spirit to your gain.</p><p>You can hide one clause in a contract you write. No one notices it without magic or a Hard Intelligence check.</p><p><strong>Favoured weapon:</strong> Sword, Rapier</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Insight to spot a loophole or a lie in any bargain",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    },

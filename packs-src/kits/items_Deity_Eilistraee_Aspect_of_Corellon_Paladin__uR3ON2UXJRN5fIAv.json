@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Aspect of Corellon.</strong></p><p><strong>Holy Order:</strong> The Holy Order of the Dawn</p><p><strong>Favoured weapon:</strong> Sword, Broad</p><p><strong>Tenet:</strong> Help any drow who seeks a way out of the dark.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Perception.</p><p><strong>Order Power (once per day):</strong> Your Smite's healing reaches every ally within your Aura of Courage instead of one.</p><p><strong>Standing:</strong> Once per day, your Lay on Hands also ends a disease or a poison at no cost.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/6492631\">Eilistraee</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> lead one soul out of the dark (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Aspect of Corellon.</strong></p><p><strong>Holy Order:</strong> The Holy Order of the Dawn</p><p><strong>Favoured weapon:</strong> Sword, Broad</p><p><strong>Tenet:</strong> Help any drow who seeks a way out of the dark.</p><p><strong>Perk:</strong> When you sing or dance for an hour at night, anyone within a mile who longs to leave a cruel life hears it, and knows the way to you.</p><p><strong>Order Power (once per day):</strong> When your Smite hits, its healing reaches every ally within your Aura of Courage (within <strong>10ft</strong> of you at 1st level) instead of one, and each regains HP equal to your Paladin level + your Charisma modifier.</p><p><strong>Standing:</strong> Once per day, your Lay on Hands also ends a disease or a poison at no cost.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/6492631\">Eilistraee</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> lead one soul out of the dark (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,35 +16,57 @@
    {
     "name": "Perk (Eilistraee)",
     "level": 1,
-    "description": "<p><strong>Tenet:</strong> Help any drow who seeks a way out of the dark.</p><p><strong>Advantage</strong> on Perception.</p><p><strong>Favoured weapon:</strong> Sword, Broad</p>",
+    "description": "<p><strong>Tenet:</strong> Help any drow who seeks a way out of the dark.</p><p>When you sing or dance for an hour at night, anyone within a mile who longs to leave a cruel life hears it, and knows the way to you.</p><p><strong>Favoured weapon:</strong> Sword, Broad</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Perception",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    },
    {
     "name": "Order Power (The Holy Order of the Dawn)",
     "level": 1,
-    "description": "<p>Your Smite's healing reaches every ally within your Aura of Courage instead of one.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "description": "<p>When your Smite hits, its healing reaches every ally within your Aura of Courage (within <strong>10ft</strong> of you at 1st level) instead of one, and each regains HP equal to your Paladin level + your Charisma modifier.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
     "uses": {
      "value": 1,
      "max": 1,
      "per": "day",
      "formula": "1:1, 9:2"
     },
-    "save": ""
+    "save": "",
+    "activities": [
+     {
+      "name": "Smite's healing",
+      "kind": "heal",
+      "formula": "@cl + @cha.mod",
+      "damageType": "",
+      "ability": "",
+      "save": "",
+      "text": "When your Smite hits, its healing reaches every ally within your Aura of Courage (within 10ft of you at 1st level) instead of one: each regains your Paladin level + your Charisma modifier. Target them all, then roll. It replaces the Smite's own healing.",
+      "minLevel": 0,
+      "maxLevel": 0,
+      "cost": 1,
+      "per": "",
+      "target": "many",
+      "removeConditions": false,
+      "bonus": "",
+      "count": "",
+      "weapons": "",
+      "disadvantage": "",
+      "disUntil": 0,
+      "damageBonus": "",
+      "noStack": "",
+      "targetLevel": "",
+      "reaction": false,
+      "noDamage": false,
+      "effect": "",
+      "spendAny": false
+     }
+    ]
    },
    {
     "name": "Standing (The Holy Order of the Dawn)",

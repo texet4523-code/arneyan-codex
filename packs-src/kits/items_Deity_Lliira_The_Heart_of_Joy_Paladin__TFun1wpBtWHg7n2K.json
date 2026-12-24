@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Holy Order:</strong> The Holy Order of the Open Road</p><p><strong>Favoured weapon:</strong> Dart</p><p><strong>Tenet:</strong> Find joy and share it, and let no one stifle another's freedom.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Performance.</p><p><strong>Order Power (once per day):</strong> Reroll an attack you missed; if it then hits, it Smites without spending a use.</p><p><strong>Standing:</strong> <strong>Advantage</strong> on checks to talk your way past a gate, a toll or a border watch.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7760618\">Lliira</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> free one person from what stifles their joy (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Holy Order:</strong> The Holy Order of the Open Road</p><p><strong>Favoured weapon:</strong> Dart</p><p><strong>Tenet:</strong> Find joy and share it, and let no one stifle another's freedom.</p><p><strong>Perk:</strong> With an hour and a few coins, you can start a celebration in any peaceful settlement. Everyone is welcome, and old grudges wait until morning.</p><p><strong>Order Power (once per day):</strong> Reroll an attack you missed; if it then hits, it Smites without spending a use.</p><p><strong>Standing:</strong> <strong>Advantage</strong> on checks to talk your way past a gate, a toll or a border watch.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7760618\">Lliira</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> free one person from what stifles their joy (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,21 +16,14 @@
    {
     "name": "Perk (Lliira)",
     "level": 1,
-    "description": "<p><strong>Tenet:</strong> Find joy and share it, and let no one stifle another's freedom.</p><p><strong>Advantage</strong> on Performance.</p><p><strong>Favoured weapon:</strong> Dart</p>",
+    "description": "<p><strong>Tenet:</strong> Find joy and share it, and let no one stifle another's freedom.</p><p>With an hour and a few coins, you can start a celebration in any peaceful settlement. Everyone is welcome, and old grudges wait until morning.</p><p><strong>Favoured weapon:</strong> Dart</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Performance",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    },

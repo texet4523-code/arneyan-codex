@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-magic-swirl.svg",
  "system": {
-  "description": "<p>Touch; you or one willing creature, for <strong>1 hour</strong>.</p><ul><li>The first spell of 5th level or lower that targets the creature, or catches it in an area, fails against it; the spell still affects anyone else. The ward then ends.</li><li>A spell from a creature it can't see still counts.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard (class-only spell, from the class entry)</p>",
+  "description": "<p>Touch; you or one willing creature, for <strong>1 hour</strong>.</p><ul><li>The first spell of 5th level or lower that targets the creature, or catches it in an area, fails against it; the spell still affects anyone else. The ward then ends.</li><li>A spell from a creature it can't see still counts.</li><li>You can have only one Ward of the Last Word active at a time; casting it again ends the first.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard (class-only spell, from the class entry)</p>",
   "source": {
    "book": "phb",
    "page": 0

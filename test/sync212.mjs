@@ -75,7 +75,7 @@ assert.equal(W.cantripSwaps({ "cantrip-a": "u1", "cantrip-b": "u1" }, own), null
 // The update's words: an untouched copy takes the new ones, a reworded or kept one stays, and it runs once.
 const M = await import("../arneyan/module/migrate.mjs");
 const { OLD_WORDS, OLD_SLOTS } = await import("../arneyan/module/old-words.mjs");
-const all = { spells, kits, classes, "class-features": pack("class-features"), equipment: pack("equipment") };
+const all = { spells, kits, classes, "class-features": pack("class-features"), equipment: pack("equipment"), ancestries: pack("ancestries"), feats: pack("feats") };
 const fetch = async u => { const [, , p, , id] = String(u).split("."); return clone(all[p]?.find(d => d._id === id) ?? null); };
 for (const k of Object.keys(OLD_WORDS)) assert.ok(await fetch(k.split("#")[0]), k);
 const uuid = (p, d) => `Compendium.arneyan.${p}.Item.${d._id}`;
@@ -85,7 +85,7 @@ const does = o => ({ save: o.save, saveEffect: o.saveEffect, damage: o.damage, d
 const boltDoes = does(bolt.system), burstDoes = does(burst);
 const marks = { [boltU]: M.textMark(oldText), [`${uuid("kits", wild)}#1`]: M.textMark(oldText) };
 const oldTable = clone(sorc.system.slotTable); oldTable[14][7] = 1;
-assert.equal(M.hash(oldTable), OLD_SLOTS[uuid("classes", sorc)], "the mark is the old book's table");
+assert.ok(OLD_SLOTS[uuid("classes", sorc)].includes(M.hash(oldTable)), "the mark is the old book's table");
 const mk = (id, type, name, src, system, flags = {}) => ({ id, type, name, system, flags, _stats: src ? { compendiumSource: src } : {} });
 const items = [mk("1", "spell", "Fire Bolt", boltU, { ...boltDoes, description: "<p><strong>Old words</strong> of the book.</p>" }),
   mk("2", "spell", "Fire Bolt", boltU, { ...boltDoes, description: "<p>My own words.</p>" }),

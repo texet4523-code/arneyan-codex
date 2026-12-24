@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-wizard-face.svg",
  "system": {
-  "description": "<p>Trained in the Aldorethi tradition of the Silver Tower, or in the schools of Myllnoris and Eccria.</p><ul><li><strong>Reshapes:</strong> your spells' damage dice.</li><li><strong>Elemental Precision:</strong> reroll 1s on the damage dice of your spells that deal fire, cold, lightning or acid damage (once per die).<ul><li>9th level: reroll 1s and 2s.</li></ul></li><li><strong>Tower Theory:</strong> <strong>ten minutes</strong> studying a spell's effect or a magic item tells you its school, its level and the tradition that made it.</li></ul>",
+  "description": "<p>Trained in the Aldorethi tradition of the Silver Tower, or in the schools of Myllnoris and Eccria.</p><ul><li><strong>Reshapes:</strong> your spells' damage dice.</li><li><strong>Elemental Precision:</strong> reroll 1s on the damage dice of your spells that deal fire, cold, lightning or acid damage (once per die).<ul><li>9th level: reroll 1s and 2s.</li></ul></li><li><strong>Tower Theory:</strong> <strong>ten minutes</strong> studying a spell's effect or a magic item tells you its school, its level and the tradition that made it. From 4th level, your Arcane Analysis takes <strong>1 round</strong> and needs no check.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -48,13 +48,42 @@
    {
     "name": "Tower Theory",
     "level": 1,
-    "description": "<p>Ten minutes studying a spell's effect or a magic item tells you its school, its level and the tradition that made it.</p>",
+    "description": "<p>Ten minutes studying a spell's effect or a magic item tells you its school, its level and the tradition that made it. From 4th level, your Arcane Analysis takes <strong>1 round</strong> and needs no check.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
+    "activities": [
+     {
+      "name": "Arcane Analysis (no check)",
+      "kind": "note",
+      "formula": "",
+      "damageType": "",
+      "ability": "",
+      "save": "",
+      "text": "After 1 round of study, with no check: whether an item is magical, the school of its magic and its origin{1:., 9:, and one of its properties, as the Identify spell.}",
+      "minLevel": 4,
+      "maxLevel": 0,
+      "cost": 0,
+      "per": "",
+      "target": "",
+      "removeConditions": false,
+      "bonus": "",
+      "count": "",
+      "weapons": "",
+      "disadvantage": "",
+      "disUntil": 0,
+      "damageBonus": "",
+      "noStack": "",
+      "targetLevel": "",
+      "reaction": false,
+      "noDamage": false,
+      "effect": "",
+      "spendAny": false
+     }
+    ],
     "rules": [],
     "toggle": false,
     "active": false

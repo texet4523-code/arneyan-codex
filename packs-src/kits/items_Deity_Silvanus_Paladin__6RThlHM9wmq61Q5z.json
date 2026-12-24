@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Holy Order:</strong> The Holy Order of the Green</p><p><strong>Favoured weapon:</strong> Maul</p><p><strong>Tenet:</strong> Keep the balance of the wild: predator and prey, growth and decay.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on all Tracking checks.</p><p><strong>Order Power (once per day):</strong> When your Smite hits, roots burst up: the target and each enemy within <strong>10ft</strong> of it make a <strong>Fortitude save</strong> or are <strong>Restrained</strong> for <strong>1 minute</strong>, repeating the save at the end of each of their turns.</p><p><strong>Standing:</strong> Once per day, speak with plants and animals for <strong>10 minutes</strong>.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Neutral Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7508925\">Silvanus</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> defend one wild place from those who'd tame it (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Holy Order:</strong> The Holy Order of the Green</p><p><strong>Favoured weapon:</strong> Maul</p><p><strong>Tenet:</strong> Keep the balance of the wild: predator and prey, growth and decay.</p><p><strong>Perk:</strong> Natural beasts don't attack you unless you threaten them, they're starving, or something commands them.</p><p><strong>Order Power (once per day):</strong> When your Smite hits, roots burst up: the target and each enemy within <strong>10ft</strong> of it make a <strong>Fortitude save</strong> or are <strong>Restrained</strong> for <strong>1 minute</strong>, repeating the save at the end of each of their turns.</p><p><strong>Standing:</strong> Once per day, speak with plants and animals for <strong>10 minutes</strong>.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Neutral Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7508925\">Silvanus</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> defend one wild place from those who'd tame it (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,21 +16,14 @@
    {
     "name": "Perk (Silvanus)",
     "level": 1,
-    "description": "<p><strong>Tenet:</strong> Keep the balance of the wild: predator and prey, growth and decay.</p><p><strong>Advantage</strong> on all Tracking checks.</p><p><strong>Favoured weapon:</strong> Maul</p>",
+    "description": "<p><strong>Tenet:</strong> Keep the balance of the wild: predator and prey, growth and decay.</p><p>Natural beasts don't attack you unless you threaten them, they're starving, or something commands them.</p><p><strong>Favoured weapon:</strong> Maul</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Tracking",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    },

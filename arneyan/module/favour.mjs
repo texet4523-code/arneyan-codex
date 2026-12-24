@@ -179,13 +179,15 @@ export function itemNamesAlignment(item) {
 /** The class a feature, kit or spell belongs to, as the item records it ("" when none). */
 const classOfItem = item => String(item?.system?.className ?? "").toLowerCase();
 
-/** Cleric and Battle Priest features the god doesn't grant (Kieran, 27 Oct): kept when Forsaken. */
-const CLERIC_KEEPS = /^(extra attack|wisdom bonus|weapon selection|battle priest)\b/i;
+/**
+ * What a Forsaken Cleric or Paladin keeps (HB 0.10.194): HP, Base to Hit, weapon and armour training, attribute bonus,
+ * stronghold and Extra Attack (Divine Blow is the Battle Priest's alone, Righteous Blow the Paladin's).
+ */
+const KEEPS = /^(extra attack|divine blow|righteous blow|wisdom bonus|charisma bonus|weapon selection|battle priest|renown: (holding|temple|holy order))\b/i;
 
 /**
  * Is this item one of the god-granted abilities a Forsaken servant loses? The servant classes' spells and divine
- * features, the deity kit, and the kit's features. A Paladin loses every class ability (Divine Mount included, Book
- * III); a Cleric or Battle Priest keeps the ones the god doesn't grant (Extra Attack, Wisdom Bonus, Weapon Selection).
+ * features, the deity kit, and the kit's features. Both classes keep only what KEEPS lists (HB 0.10.194).
  * Other classes (a Fighter's features on a multiclass Cleric) stay. `className`: a spell's class when the spell has
  * none of its own (its caster's).
  */
@@ -201,7 +203,7 @@ export function lostToForsaken(item, servant, className = null) {
   const names = servant.classNames ?? [String(servant.className ?? "").toLowerCase()];
   const base = bases.find(b => cn === b || cn.startsWith(`${b} `)) ?? (names.includes(cn) ? (cn.startsWith("paladin") ? "paladin" : "cleric") : null);
   if (!base) return false;
-  if (base === "cleric" && item.type !== "spell" && CLERIC_KEEPS.test(String(item.name ?? ""))) return false;
+  if (item.type !== "spell" && KEEPS.test(String(item.name ?? ""))) return false;
   return true;
 }
 

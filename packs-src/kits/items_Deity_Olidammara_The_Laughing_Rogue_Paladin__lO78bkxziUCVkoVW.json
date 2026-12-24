@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Holy Order:</strong> The Holy Order of the Open Road</p><p><strong>Favoured weapon:</strong> Sword, Rapier</p><p><strong>Tenet:</strong> Laugh at the mighty, and never let a feast go dull.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Deception and Performance.</p><p><strong>Order Power (once per day):</strong> Reroll an attack you missed; if it then hits, it Smites without spending a use.</p><p><strong>Standing:</strong> <strong>Advantage</strong> on checks to talk your way past a gate, a toll or a border watch.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://arneyan-wiki.pages.dev/#/p/1795442038\">Olidammara</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> humble one proud person with a trick, never with cruelty (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Holy Order:</strong> The Holy Order of the Open Road</p><p><strong>Favoured weapon:</strong> Sword, Rapier</p><p><strong>Tenet:</strong> Laugh at the mighty, and never let a feast go dull.</p><p><strong>Perk:</strong> People you've fooled are amused rather than angry when they find out, unless it cost them dearly.</p><p><strong>Order Power (once per day):</strong> Reroll an attack you missed; if it then hits, it Smites without spending a use.</p><p><strong>Standing:</strong> <strong>Advantage</strong> on checks to talk your way past a gate, a toll or a border watch.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://arneyan-wiki.pages.dev/#/p/1795442038\">Olidammara</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> humble one proud person with a trick, never with cruelty (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,21 +16,14 @@
    {
     "name": "Perk (Olidammara)",
     "level": 1,
-    "description": "<p><strong>Tenet:</strong> Laugh at the mighty, and never let a feast go dull.</p><p><strong>Advantage</strong> on Deception and Performance.</p><p><strong>Favoured weapon:</strong> Sword, Rapier</p>",
+    "description": "<p><strong>Tenet:</strong> Laugh at the mighty, and never let a feast go dull.</p><p>People you've fooled are amused rather than angry when they find out, unless it cost them dearly.</p><p><strong>Favoured weapon:</strong> Sword, Rapier</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Deception and Performance",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    },

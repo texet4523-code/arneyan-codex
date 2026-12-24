@@ -11,7 +11,8 @@
  * - Spell Mastery (20th): its spell needs no slot.
  *
  * The Spellblade writes its slots the same way (HB 0.10.145, K400), with one Open Slot (two from 10th, HB 0.10.159) and none of the Wizard's School
- * Focus, Rote Learning, Spell Mastery or ritual features; Warded Self (a spell that targets only you lasts twice as
+ * Focus, Rote Learning or Spell Mastery; a Ritual written in a slot casts as a ritual without the slot (HB 0.10.195), as
+ * the Wizard's does; Warded Self (a spell that targets only you lasts twice as
  * long) is a note on the cast.
  *
  * The Necromancer too (HB 0.10.156): one Open Slot (two from 10th), and a Grave Slot (a second from 10th), an extra slot
@@ -22,8 +23,11 @@
  * the same window (not the Spellblade or the Necromancer, and not one a kit or a feature put on the sheet; an ancestry's extra
  * cantrip is added by hand, so it can't be told apart and is offered too).
  *
+ * Hedge Wizard, Home-Made Spell (HB 0.10.195): one spell written in the slots and one change (two from 9th), chosen in
+ * the same window and kept until the next writing; the spell's prepared data reads as changed (applyHomeMade).
+ *
  * Kept on the Wizard class item: flags.arneyan.written = { levels: { "1": [{ spell, used, open, at }] }, school: [{
- * level, spell, used, school }], rote, mastery }. A Wizard with nothing written casts as before (with a reminder), so
+ * level, spell, used, school }], rote, mastery, homeMade: [{ spell, change }] }. A Wizard with nothing written casts as before (with a reminder), so
  * an older character keeps working until its player writes.
  */
 import { unset } from "./compat.mjs";
@@ -89,6 +93,77 @@ export function bookFor(spells, level, school = "") {
 function bookOf(actor, cls) {
   const own = String(cls?.name ?? "Wizard").split(/\s*\(/)[0].toLowerCase();
   return [...actor.items].filter(i => i.type === "spell" && (!i.system?.className || String(i.system.className).toLowerCase() === own));
+}
+
+/* -------------------------------------------- */
+/*  Home-Made Spell (Hedge Wizard, HB 0.10.195) */
+/* -------------------------------------------- */
+
+/** The damage types a home-made spell can deal instead of its own. */
+export const HOMEMADE_TYPES = ["acid", "cold", "fire", "lightning", "thunder"];
+const HOMEMADE = { range: "its range doubles", quiet: "it needs no verbal components", still: "it needs no somatic components" };
+/** A change in words: "all its damage is cold", "its range doubles". */
+export const homeMadeText = change => HOMEMADE[change] ?? `all its damage is ${change}`;
+/** How many changes this Wizard makes as it writes its slots: 1, 2 from 9th; 0 without the feature. Pure. */
+export const homeMadeCount = (actor, cls) => (/^wizard\b/i.test(cls?.name ?? "") && feature(actor, "Home-Made Spell") ? (levelOf(cls) >= 9 ? 2 : 1) : 0);
+
+const hasV = c => /(^|[\s,])V(?=\s*(,|\(|$))/.test(String(c ?? "").replace(/\([^)]*\)/g, ""));
+const hasS = c => /(^|[\s,])S(?=\s*(,|\(|$))/.test(String(c ?? "").replace(/\([^)]*\)/g, ""));
+const without = (c, letter) => String(c ?? "").replace(new RegExp(`(^|,\\s*)${letter}(?=\\s*(,|\\(|$))`), "").replace(/^\s*,\s*/, "").trim();
+/** Why a spell (its own data) can't take a change, or "" when it can. Pure. */
+export function homeMadeNo(sys, change) {
+  if (HOMEMADE_TYPES.includes(change)) return sys?.damage && sys.damageType !== "healing" ? "" : "it deals no damage";
+  if (change === "range") return /\d+\s*(ft|mile)/i.test(String(sys?.range ?? "")) && !/\btouch\b|^\s*self\b/i.test(String(sys.range)) && !sys?.template?.fromSelf ? "" : "it has no range to double (Self, Touch or an area from you)";
+  if (change === "quiet") return hasV(sys?.components) ? "" : "it has no verbal components";
+  if (change === "still") return hasS(sys?.components) ? "" : "it has no somatic components";
+  return "that isn't one of the changes";
+}
+/** What the changes make of a spell's own data: { damageType, range, components }, only what differs. Pure. */
+export function homeMadeSystem(sys, changes) {
+  const out = {};
+  for (const c of changes ?? []) {
+    if (homeMadeNo({ ...sys, ...out }, c)) continue;
+    if (HOMEMADE_TYPES.includes(c)) out.damageType = c;
+    else if (c === "range") out.range = String(sys.range).replace(/(\d+)(?=\s*(?:ft|mile))/gi, n => String(Number(n) * 2));
+    else out.components = without(out.components ?? sys.components, c === "quiet" ? "V" : "S");
+  }
+  return out;
+}
+/** The changes on this spell until its Wizard next writes slots: ["cold"], or []. */
+export function homeMadeOf(actor, spellId) {
+  if (actor?.type !== "character") return [];
+  for (const cls of actor.items ?? []) {
+    const list = cls.type === "class" ? cls.flags?.[SYS]?.written?.homeMade : null;
+    if (list?.length && homeMadeCount(actor, cls)) { const mine = list.filter(x => x.spell === spellId).map(x => x.change); if (mine.length) return mine; }
+  }
+  return [];
+}
+/** Prepared data only (never saved): the spell reads as changed wherever it is used, and as itself again after. */
+export function applyHomeMade(item) {
+  const changes = homeMadeOf(item.actor, item.id);
+  if (!changes.length && !item._homeMade) return;
+  const own = item._source?.system ?? {};
+  Object.assign(item.system, { damageType: own.damageType ?? "", range: own.range ?? "", components: own.components ?? "" }, homeMadeSystem(own, changes));
+  item._homeMade = changes.length > 0;
+}
+/**
+ * The picks in the write-slots window ("home-0", "homeChange-0"...) as [{ spell, change }], or { error }. `inSlots`: the
+ * ids written into slots; `get` looks a spell up. Pure.
+ */
+export function homeMadePicks(res, count, inSlots, get) {
+  const out = [];
+  for (let k = 0; k < count; k++) {
+    const spell = res?.[`home-${k}`] || "", change = res?.[`homeChange-${k}`] || "";
+    if (!spell && !change) continue;
+    if (!spell || !change) return { error: "Home-Made Spell: choose both the spell and its change." };
+    const s = get(spell), name = s?.name ?? "That spell";
+    if (!inSlots.has(spell)) return { error: `Home-Made Spell: ${name} isn't written in one of your slots.` };
+    const no = homeMadeNo(s?._source?.system ?? s?.system, change);
+    if (no) return { error: `Home-Made Spell: ${name} can't take that change (${no}).` };
+    if (out.some(x => x.spell === spell && (x.change === change || (HOMEMADE_TYPES.includes(change) && HOMEMADE_TYPES.includes(x.change))))) return { error: `Home-Made Spell: ${name} already has that change; pick another.` };
+    out.push({ spell, change });
+  }
+  return out;
 }
 
 /**
@@ -224,13 +299,22 @@ export async function writeSlots(actor, cls, draft = null) {
     return `<div class="arn-write-row"><strong>${necro ? "Grave Slot" : `${esc(sc)} slot`}</strong> <select name="school-level-${k}">${lvls}</select>
       <select name="school-spell-${k}"><option value="">(nothing)</option>${necro ? `<option value="__tax"${p?.tax ? " selected" : ""}>Soul Tax (spent today)</option>` : ""}${list.map(s => `<option value="${s.id}"${s.id === p?.spell ? " selected" : ""}>${esc(s.name)} (${ORD[s.system.level]})</option>`).join("")}</select></div>`;
   }).join("");
+  const homes = homeMadeCount(actor, cls);
   const rote = feature(actor, "Rote Learning"), mastery = levelOf(cls) >= 20 ? feature(actor, "Spell Mastery") : null;
   const pickRow = (name, label, list, sel) => `<div class="arn-write-row"><strong>${esc(label)}</strong> <select name="${name}"><option value="">(choose)</option>${list.map(s => `<option value="${s.id}"${s.id === sel ? " selected" : ""}>${esc(s.name)}</option>`).join("")}</select></div>`;
   const extras = [
     rote ? pickRow("rote", "Rote Learning (a 1st-level spell, cast from any slot of 1st or higher)", book.filter(s => s.system.level === 1), before?.rote ?? "") : "",
     mastery ? pickRow("mastery", "Spell Mastery (3rd level or lower, no slot)", book.filter(s => s.system.level >= 1 && s.system.level <= 3), before?.mastery ?? "") : "",
     // Ritual Scholar's Ritual Study: one Ritual (two from 13th) cast as a ritual in 1 minute until you next write.
-    ...(isScholar(actor, cls) ? Array.from({ length: levelOf(cls) >= 13 ? 2 : 1 }, (_, k) => pickRow(`quick-${k}`, "Ritual Study (cast as a ritual in 1 minute)", scholarRituals(book, counts), (before?.ritualQuick ?? [])[k] ?? "")) : [])
+    ...(isScholar(actor, cls) ? Array.from({ length: levelOf(cls) >= 13 ? 2 : 1 }, (_, k) => pickRow(`quick-${k}`, "Ritual Study (cast as a ritual in 1 minute)", scholarRituals(book, counts), (before?.ritualQuick ?? [])[k] ?? "")) : []),
+    // Hedge Wizard's Home-Made Spell: a spell written in the slots and its change (two from 9th), until you next write.
+    ...Array.from({ length: homes }, (_, k) => {
+      const was = draft ? { spell: draft[`home-${k}`], change: draft[`homeChange-${k}`] } : before?.homeMade?.[k];
+      const optn = (v, t) => `<option value="${v}"${v === was?.change ? " selected" : ""}>${t}</option>`;
+      const list = book.filter(s => Number(s.system.level) > 0 && Number(s.system.level) <= maxLevel).sort((a, b) => a.name.localeCompare(b.name));
+      return `<div class="arn-write-row"><strong>Home-Made Spell${homes > 1 ? ` ${k + 1}` : ""}</strong> <select name="home-${k}"><option value="">(a spell in your slots)</option>${list.map(s => `<option value="${s.id}"${s.id === was?.spell ? " selected" : ""}>${esc(s.name)}</option>`).join("")}</select>
+        <select name="homeChange-${k}"><option value="">(its change)</option>${HOMEMADE_TYPES.map(t => optn(t, `Damage: ${t}`)).join("")}${optn("range", "Range doubled")}${optn("quiet", "Quiet (no verbal)")}${optn("still", "Still (no somatic)")}</select></div>`;
+    })
   ].join("");
   // After a long rest (or the first time), a Wizard can swap cantrips too (HB 0.10.191).
   const swaps = /^wizard\b/i.test(cls.name) && (!before || before.due) ? swappableCantrips(book) : [];
@@ -273,14 +357,17 @@ export async function writeSlots(actor, cls, draft = null) {
   }
   const swapping = others.length ? cantripSwaps(res, swaps) : [];
   if (!swapping) { ui.notifications.warn("Two of your cantrips can't both become the same one."); return writeSlots(actor, cls, res); }
+  const inSlots = new Set([...Object.values(levels).flat(), ...school].map(e => e.spell).filter(Boolean));
+  const homeMade = homeMadePicks(res, homes, inSlots, id => actor.items.get(id));
+  if (homeMade.error) { ui.notifications.warn(homeMade.error); return writeSlots(actor, cls, res); }
   const ritualQuick = [res["quick-0"], res["quick-1"]].filter(Boolean);
   if (!dawn) for (const [l, list] of Object.entries(levels)) list.forEach((e, i) => { if (i < (spent[l] ?? 0)) Object.assign(e, { used: true, at: 1 }); });
-  const written = { levels, school, rote: res.rote ?? before?.rote ?? "", mastery: res.mastery ?? before?.mastery ?? "", ritualQuick, due: false };
+  const written = { levels, school, rote: res.rote ?? before?.rote ?? "", mastery: res.mastery ?? before?.mastery ?? "", ritualQuick, ...(homeMade.length ? { homeMade } : {}), due: false };
   await saveWritten(cls, written, {}, { whole: true });
   const swapped = swapping.length ? await swapCantrips(actor, swapping) : [];
   const names = id => actor.items.get(id)?.name ?? "open";
   ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-book-open"></i> <span>${esc(actor.name)} writes the day's spells</span></header>
-    <ul>${Object.entries(levels).map(([l, list]) => `<li><strong>${ORD[l]}:</strong> ${list.map(e => e.tax ? "Soul Tax" : esc(names(e.spell))).join(", ")}</li>`).join("")}${school.filter(s => s.spell || s.tax).map(s => `<li><strong>${necro ? "Grave Slot" : esc(s.school)} (${ORD[s.level]}):</strong> ${s.tax ? "Soul Tax" : esc(names(s.spell))}</li>`).join("")}${swapped.length ? `<li><strong>Cantrips swapped:</strong> ${swapped.map(esc).join(", ")}</li>` : ""}</ul></div>` });
+    <ul>${Object.entries(levels).map(([l, list]) => `<li><strong>${ORD[l]}:</strong> ${list.map(e => e.tax ? "Soul Tax" : esc(names(e.spell))).join(", ")}</li>`).join("")}${school.filter(s => s.spell || s.tax).map(s => `<li><strong>${necro ? "Grave Slot" : esc(s.school)} (${ORD[s.level]}):</strong> ${s.tax ? "Soul Tax" : esc(names(s.spell))}</li>`).join("")}${homeMade.map(h => `<li><strong>Home-Made Spell:</strong> ${esc(names(h.spell))} (${esc(homeMadeText(h.change))})</li>`).join("")}${swapped.length ? `<li><strong>Cantrips swapped:</strong> ${swapped.map(esc).join(", ")}</li>` : ""}</ul></div>` });
   return written;
 }
 

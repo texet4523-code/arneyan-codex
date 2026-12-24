@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-oak-leaf.svg",
  "system": {
-  "description": "<p>Druids trained in the Tanatharen Woods by Sihnora, the sentient tree who guards them; outsiders can speak with him only through a druid of this circle.</p><ul><li><strong>Reshapes:</strong> Spell Use (Barkskin).</li><li><strong>Voice of the Grove:</strong> Barkskin is always prepared for you, and <strong>once per day</strong> you cast it without a slot; you can cast it this way from 1st level, before you have 2nd-level slots. <strong>Advantage</strong> on checks to speak with, calm or bargain with trees and plants.<ul><li>9th level: <strong>once per day</strong>, cast Entangle without expending a slot.</li></ul></li><li><strong>Ancient Communion:</strong> you can speak with ancient or sentient plants as if you shared a language.</li></ul>",
+  "description": "<p>Druids trained in the Tanatharen Woods by Sihnora, the sentient tree who guards them; outsiders can speak with him only through a druid of this circle.</p><ul><li><strong>Reshapes:</strong> Spell Use (Barkskin).</li><li><strong>Voice of the Grove:</strong> Barkskin is always prepared for you, and <strong>once per day</strong> you cast it without a slot; you can cast it this way from 1st level, before you have 2nd-level slots. <strong>Advantage</strong> on checks to speak with, calm or bargain with trees and plants.<ul><li>9th level: when you cast Barkskin, it also covers a second creature within <strong>30ft</strong>. While it lasts, plants and roots can't slow or hold either of you, your own Entangle included.</li></ul></li><li><strong>Ancient Communion:</strong> you can speak with ancient or sentient plants as if you shared a language.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -27,7 +27,7 @@
    {
     "name": "Voice of the Grove",
     "level": 1,
-    "description": "<p>Barkskin is always prepared for you, and <strong>once per day</strong> you cast it without a slot; you can cast it this way from 1st level, before you have 2nd-level slots. <strong>Advantage</strong> on checks to speak with, calm or bargain with trees and plants.</p><p>9th level: <strong>once per day</strong>, cast Entangle without expending a slot.</p>",
+    "description": "<p>Barkskin is always prepared for you, and <strong>once per day</strong> you cast it without a slot; you can cast it this way from 1st level, before you have 2nd-level slots. <strong>Advantage</strong> on checks to speak with, calm or bargain with trees and plants.</p><p>9th level: when you cast Barkskin, it also covers a second creature within <strong>30ft</strong>. While it lasts, plants and roots can't slow or hold either of you, your own Entangle included.</p>",
     "uses": {
      "value": 1,
      "max": 1,
@@ -36,14 +36,14 @@
     "save": "",
     "activities": [
      {
-      "name": "Entangle (no slot)",
-      "kind": "note",
-      "formula": "",
+      "name": "Barkskin (no slot)",
+      "kind": "spell",
+      "formula": "Barkskin",
       "damageType": "",
       "ability": "",
       "save": "",
-      "text": "Once per day, cast Entangle without expending a slot: cast it from your Spells tab and don't mark the slot.",
-      "minLevel": 9,
+      "text": "Once per day, cast Barkskin without a slot (from 1st level){1:., 9:. It also covers a second creature within 30ft, and while it lasts plants and roots can't slow or hold either of you, your own Entangle included.}",
+      "minLevel": 0,
       "maxLevel": 0,
       "cost": 1,
       "per": "",
@@ -68,12 +68,6 @@
       "key": "adv.check",
       "value": "1",
       "when": "to speak with, calm or bargain with trees and plants",
-      "label": ""
-     },
-     {
-      "key": "uses.extra.wild-shape",
-      "value": "1",
-      "when": "",
       "label": ""
      }
     ],

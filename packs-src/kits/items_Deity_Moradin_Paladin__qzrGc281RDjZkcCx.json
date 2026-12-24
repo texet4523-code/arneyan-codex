@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Holy Order:</strong> The Holy Order of the Sword</p><p><strong>Favoured weapon:</strong> Hammer, War</p><p><strong>Tenet:</strong> Craft to last, and never cut corners.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Perception checks underground or in stone structures.</p><p><strong>Order Power (once per day):</strong> When your Smite hits, the target makes a <strong>Fortitude save</strong> or is pushed <strong>15ft</strong> and knocked <strong>Prone</strong>.</p><p><strong>Standing:</strong> Any garrison or war camp friendly to the Holy Order's gods feeds, quarters and re-arms you at cost.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/6335362\">Moradin</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> defend one hold or clan as your own (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Holy Order:</strong> The Holy Order of the Sword</p><p><strong>Favoured weapon:</strong> Hammer, War</p><p><strong>Tenet:</strong> Craft to last, and never cut corners.</p><p><strong>Perk:</strong> By touch, you know who made a piece of worked metal or stone, roughly when, and any flaw in it.</p><p><strong>Order Power (once per day):</strong> When your Smite hits, the target makes a <strong>Fortitude save</strong> or is pushed <strong>15ft</strong> and knocked <strong>Prone</strong>.</p><p><strong>Standing:</strong> Any garrison or war camp friendly to the Holy Order's gods feeds, quarters and re-arms you at cost.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/6335362\">Moradin</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> defend one hold or clan as your own (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,21 +16,14 @@
    {
     "name": "Perk (Moradin)",
     "level": 1,
-    "description": "<p><strong>Tenet:</strong> Craft to last, and never cut corners.</p><p><strong>Advantage</strong> on Perception checks underground or in stone structures.</p><p><strong>Favoured weapon:</strong> Hammer, War</p>",
+    "description": "<p><strong>Tenet:</strong> Craft to last, and never cut corners.</p><p>By touch, you know who made a piece of worked metal or stone, roughly when, and any flaw in it.</p><p><strong>Favoured weapon:</strong> Hammer, War</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Perception underground or in stone structures",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    },

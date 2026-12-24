@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Aspect of Moradin.</strong></p><p><strong>Holy Order:</strong> The Holy Order of the Sword</p><p><strong>Favoured weapon:</strong> Hammer, Light</p><p><strong>Tenet:</strong> Endure, toil, and trust the clan alone.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Perception checks underground or in stone structures.</p><p><strong>Order Power (once per day):</strong> When your Smite hits, the target makes a <strong>Fortitude save</strong> or is pushed <strong>15ft</strong> and knocked <strong>Prone</strong>.</p><p><strong>Standing:</strong> Any garrison or war camp friendly to the Holy Order's gods feeds, quarters and re-arms you at cost.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Evil, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10210005\">Laduguer</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> never let your clan's work be undone (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Aspect of Moradin.</strong></p><p><strong>Holy Order:</strong> The Holy Order of the Sword</p><p><strong>Favoured weapon:</strong> Hammer, Light</p><p><strong>Tenet:</strong> Endure, toil, and trust the clan alone.</p><p><strong>Perk:</strong> You can work, march or keep watch for a full day and night without sleep, and gain no Exhaustion for it.</p><p><strong>Order Power (once per day):</strong> When your Smite hits, the target makes a <strong>Fortitude save</strong> or is pushed <strong>15ft</strong> and knocked <strong>Prone</strong>.</p><p><strong>Standing:</strong> Any garrison or war camp friendly to the Holy Order's gods feeds, quarters and re-arms you at cost.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Evil, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10210005\">Laduguer</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> never let your clan's work be undone (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,21 +16,14 @@
    {
     "name": "Perk (Laduguer)",
     "level": 1,
-    "description": "<p><strong>Tenet:</strong> Endure, toil, and trust the clan alone.</p><p><strong>Advantage</strong> on Perception checks underground or in stone structures.</p><p><strong>Favoured weapon:</strong> Hammer, Light</p>",
+    "description": "<p><strong>Tenet:</strong> Endure, toil, and trust the clan alone.</p><p>You can work, march or keep watch for a full day and night without sleep, and gain no Exhaustion for it.</p><p><strong>Favoured weapon:</strong> Hammer, Light</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Perception underground or in stone structures",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    },

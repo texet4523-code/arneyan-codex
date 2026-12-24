@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Holy Order:</strong> The Holy Order of the Green</p><p><strong>Favoured weapon:</strong> Hammer, War</p><p><strong>Tenet:</strong> Adapt as water does, and never be still for long.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Swim checks, and you and your Divine Mount can hold your breath ten times as long.</p><p><strong>Order Power (once per day):</strong> When your Smite hits, roots burst up: the target and each enemy within <strong>10ft</strong> of it make a <strong>Fortitude save</strong> or are <strong>Restrained</strong> for <strong>1 minute</strong>, repeating the save at the end of each of their turns.</p><p><strong>Standing:</strong> Once per day, speak with plants and animals for <strong>10 minutes</strong>.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> True Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7455720\">Istishia</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> keep one water or harbour clean and its people safe (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Holy Order:</strong> The Holy Order of the Green</p><p><strong>Favoured weapon:</strong> Hammer, War</p><p><strong>Tenet:</strong> Adapt as water does, and never be still for long.</p><p><strong>Perk:</strong> You and your Divine Mount can hold your breath ten times as long, and by touch you know whether water is safe and where it flows from.</p><p><strong>Order Power (once per day):</strong> When your Smite hits, roots burst up: the target and each enemy within <strong>10ft</strong> of it make a <strong>Fortitude save</strong> or are <strong>Restrained</strong> for <strong>1 minute</strong>, repeating the save at the end of each of their turns.</p><p><strong>Standing:</strong> Once per day, speak with plants and animals for <strong>10 minutes</strong>.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> True Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7455720\">Istishia</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> keep one water or harbour clean and its people safe (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,21 +16,14 @@
    {
     "name": "Perk (Istishia)",
     "level": 1,
-    "description": "<p><strong>Tenet:</strong> Adapt as water does, and never be still for long.</p><p><strong>Advantage</strong> on Swim checks, and you and your Divine Mount can hold your breath ten times as long.</p><p><strong>Favoured weapon:</strong> Hammer, War</p>",
+    "description": "<p><strong>Tenet:</strong> Adapt as water does, and never be still for long.</p><p>You and your Divine Mount can hold your breath ten times as long, and by touch you know whether water is safe and where it flows from.</p><p><strong>Favoured weapon:</strong> Hammer, War</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Swim",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    },

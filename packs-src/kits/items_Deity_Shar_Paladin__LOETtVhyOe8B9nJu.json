@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Holy Order:</strong> The Black Order</p><p><strong>Favoured weapon:</strong> Dagger</p><p><strong>Tenet:</strong> Keep your secrets, and steal others'.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Stealth in darkness.</p><p><strong>Order Power (once per day):</strong> When your Smite hits, every enemy within <strong>15ft</strong> of you makes a <strong>Will save</strong> or is <strong>Frightened</strong> for <strong>1 minute</strong>, repeating the save at the end of each of its turns.</p><p><strong>Standing:</strong> In any town where your god's cult works, it hides you and your companions for a night.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Evil, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7508904\">Shar</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> erase one memory, name or place from the world (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Holy Order:</strong> The Black Order</p><p><strong>Favoured weapon:</strong> Dagger</p><p><strong>Tenet:</strong> Keep your secrets, and steal others'.</p><p><strong>Perk:</strong> Once per day, a willing creature can give you a painful memory: it forgets, and you remember.</p><p><strong>Order Power (once per day):</strong> When your Smite hits, every enemy within <strong>15ft</strong> of you makes a <strong>Will save</strong> or is <strong>Frightened</strong> for <strong>1 minute</strong>, repeating the save at the end of each of its turns.</p><p><strong>Standing:</strong> In any town where your god's cult works, it hides you and your companions for a night.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Evil, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7508904\">Shar</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> erase one memory, name or place from the world (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,21 +16,14 @@
    {
     "name": "Perk (Shar)",
     "level": 1,
-    "description": "<p><strong>Tenet:</strong> Keep your secrets, and steal others'.</p><p><strong>Advantage</strong> on Stealth in darkness.</p><p><strong>Favoured weapon:</strong> Dagger</p>",
+    "description": "<p><strong>Tenet:</strong> Keep your secrets, and steal others'.</p><p>Once per day, a willing creature can give you a painful memory: it forgets, and you remember.</p><p><strong>Favoured weapon:</strong> Dagger</p>",
     "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
+     "value": 1,
+     "max": 1,
+     "per": "day"
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Stealth in darkness",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    },

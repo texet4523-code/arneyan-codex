@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Holy Order:</strong> The Holy Order of the Lantern</p><p><strong>Favoured weapon:</strong> Mace, Large</p><p><strong>Tenet:</strong> Honour the giants' order of standing.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on checks to research or recall historical information.</p><p><strong>Order Power (once per day):</strong> Reroll one of your own <strong>d20</strong> rolls.</p><p><strong>Standing:</strong> Once per day, repair a broken weapon or suit of armour to full use.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> True Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/6459527\">Annam</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> restore one lost piece of the giants' order (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Holy Order:</strong> The Holy Order of the Lantern</p><p><strong>Favoured weapon:</strong> Mace, Large</p><p><strong>Tenet:</strong> Honour the giants' order of standing.</p><p><strong>Perk:</strong> After an hour alone in an old place, you learn one true thing that happened there.</p><p><strong>Order Power (once per day):</strong> When your Smite hits, one spell on the target ends (your choice, of a level no more than half your Paladin level, minimum 1st), and the target makes a <strong>Will save</strong> against your Class Save DC or can't cast spells until the end of its next turn.</p><p><strong>Standing:</strong> Once per day, repair a broken weapon or suit of armour to full use.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> True Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/6459527\">Annam</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> restore one lost piece of the giants' order (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,35 +16,44 @@
    {
     "name": "Perk (Annam)",
     "level": 1,
-    "description": "<p><strong>Tenet:</strong> Honour the giants' order of standing.</p><p><strong>Advantage</strong> on checks to research or recall historical information.</p><p><strong>Favoured weapon:</strong> Mace, Large</p>",
+    "description": "<p><strong>Tenet:</strong> Honour the giants' order of standing.</p><p>After an hour alone in an old place, you learn one true thing that happened there.</p><p><strong>Favoured weapon:</strong> Mace, Large</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.check",
-      "value": "1",
-      "when": "to research or recall historical information",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    },
    {
     "name": "Order Power (The Holy Order of the Lantern)",
     "level": 1,
-    "description": "<p>Reroll one of your own <strong>d20</strong> rolls.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "description": "<p>When your Smite hits, one spell on the target ends (your choice, of a level no more than half your Paladin level, minimum 1st), and the target makes a <strong>Will save</strong> against your Class Save DC or can't cast spells until the end of its next turn.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
     "uses": {
      "value": 1,
      "max": 1,
      "per": "day",
      "formula": "1:1, 9:2"
     },
-    "save": ""
+    "save": "will",
+    "applies": [
+     {
+      "name": "Can't cast (the Lantern)",
+      "target": "target",
+      "rounds": "1",
+      "statuses": [],
+      "rules": [
+       {
+        "key": "no.cast",
+        "value": "1",
+        "when": "",
+        "label": ""
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Standing (The Holy Order of the Lantern)",

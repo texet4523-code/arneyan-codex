@@ -883,9 +883,13 @@
     "key": "adv.save",
     "value": 1,
     "when": "vs poison and disease"
+   },
+   {
+    "key": "resist",
+    "value": "poison 5"
    }
   ],
-  "summary": "+1 Con; Advantage reminder on saves vs poison and disease.",
+  "summary": "+1 Con; Resistance 5 to poison; Advantage reminder on saves vs poison and disease.",
   "manual": "",
   "confidence": "high"
  },
@@ -1003,7 +1007,7 @@
    }
   ],
   "summary": "Toggle: Disadvantage on melee attacks and a damage reminder.",
-  "manual": "Extra weapon dice (die size varies); Heavy two-handed weapon only. Its Disadvantage is never offset by Advantage (books v0.10.56, K89).",
+  "manual": "Extra weapon dice (die size varies); Heavy two-handed weapon only. Its Disadvantage is never offset by Advantage (K89), and it can't be used on an attack that already has Disadvantage (HB 0.10.197: documents.mjs powerAttackFor).",
   "confidence": "medium"
  },
  "feats/m3WsthD1o620CKXN": {
@@ -3010,14 +3014,8 @@
   "name": "Perk (Abadar)",
   "from": "Deity: Abadar (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "to appraise, bargain or spot a forgery"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Abadar's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -3040,14 +3038,8 @@
   "name": "Perk (Annam)",
   "from": "Deity: Annam (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "to recall or find historical information"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Annam's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -3055,14 +3047,8 @@
   "name": "Perk (Asmodeus)",
   "from": "Deity: Asmodeus (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Deception"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Asmodeus's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -3093,14 +3079,8 @@
   "name": "Perk (Bane)",
   "from": "Deity: Bane (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Intimidation"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Bane's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -3108,14 +3088,8 @@
   "name": "Perk (Bhaal)",
   "from": "Deity: Bhaal (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Perception vs wounded or fleeing creatures"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Bhaal's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -3123,14 +3097,8 @@
   "name": "Perk (Brigh)",
   "from": "Deity: Brigh (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Craft and Smith"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Brigh's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -3138,14 +3106,8 @@
   "name": "Perk (Chauntea)",
   "from": "Deity: Chauntea (The Earth's Bloom) (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Nature"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Chauntea's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -3198,14 +3160,8 @@
   "name": "Perk (Eilistraee)",
   "from": "Deity: Eilistraee (Aspect of Corellon) (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Perception"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Eilistraee's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -3243,14 +3199,8 @@
   "name": "Perk (Gruumsh)",
   "from": "Deity: Gruumsh (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Intimidation"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Gruumsh's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -3273,14 +3223,8 @@
   "name": "Perk (Ilmater)",
   "from": "Deity: Ilmater (The Winter's Solace) (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "First Aid/Healing"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Ilmater's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -3288,14 +3232,8 @@
   "name": "Perk (Istishia)",
   "from": "Deity: Istishia (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Swim"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Istishia's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -3333,14 +3271,8 @@
   "name": "Perk (Lliira)",
   "from": "Deity: Lliira (The Heart of Joy) (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Performance"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Lliira's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -3348,14 +3280,8 @@
   "name": "Perk (Lolth)",
   "from": "Deity: Lolth (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Stealth underground"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Lolth's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -3363,14 +3289,8 @@
   "name": "Perk (Maglubiyet)",
   "from": "Deity: Maglubiyet (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "navigation and survival outdoors"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Maglubiyet's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -3378,14 +3298,8 @@
   "name": "Perk (Mask)",
   "from": "Deity: Mask (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Stealth and Sleight of Hand"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Mask's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -3393,14 +3307,8 @@
   "name": "Perk (Moradin)",
   "from": "Deity: Moradin (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Perception underground"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Moradin's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -3408,14 +3316,8 @@
   "name": "Perk (Myrkul)",
   "from": "Deity: Myrkul (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Intimidation using death threats"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Myrkul's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -3423,14 +3325,8 @@
   "name": "Perk (Mystra)",
   "from": "Deity: Mystra (The Woven Turn) (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "Knowledge and Lore checks"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Mystra's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -3453,14 +3349,8 @@
   "name": "Perk (Selûne)",
   "from": "Deity: Selûne (The Moonlit Veils) (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Insight"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Selûne's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -3468,14 +3358,8 @@
   "name": "Perk (Shar)",
   "from": "Deity: Shar (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Stealth in darkness"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Shar's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -3483,14 +3367,8 @@
   "name": "Perk (Shune the Vile)",
   "from": "Deity: Shune the Vile (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "concealing your true intent"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Shune the Vile's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -3498,14 +3376,8 @@
   "name": "Perk (Silvanus)",
   "from": "Deity: Silvanus (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Tracking"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Silvanus's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -3513,14 +3385,8 @@
   "name": "Perk (Sune)",
   "from": "Deity: Sune (The Full Bloom) (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Persuasion and Performance"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Sune's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -3528,14 +3394,8 @@
   "name": "Perk (Tharizdun)",
   "from": "Deity: Tharizdun (The Chained God) (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Intimidation through an unsettling presence"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Tharizdun's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -3582,14 +3442,8 @@
   "name": "Perk (Tymora)",
   "from": "Deity: Tymora (The Fortunate Harvest) (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "games of chance"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Tymora's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -3597,14 +3451,8 @@
   "name": "Perk (Tyr)",
   "from": "Deity: Tyr (The Winter's Justice) (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Persuasion when enforcing a contract or vow"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Tyr's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -3612,14 +3460,8 @@
   "name": "Perk (Umberlee)",
   "from": "Deity: Umberlee (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Swim and water-based checks"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Umberlee's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -3772,13 +3614,9 @@
     "key": "adv.check",
     "value": 1,
     "when": "to speak with, calm or bargain with trees and plants"
-   },
-   {
-    "key": "uses.extra.wild-shape",
-    "value": 1
    }
   ],
-  "summary": "One extra Wild Shape a day; Advantage on checks with trees and plants (a reminder).",
+  "summary": "Advantage on checks with trees and plants (a reminder).",
   "manual": "",
   "confidence": "high"
  },
@@ -4451,19 +4289,8 @@
   "name": "Perk (Abadar)",
   "from": "Deity: Abadar (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "to appraise, bargain or spot a forgery"
-   },
-   {
-    "key": "adv.save",
-    "value": 1,
-    "when": "vs charm"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Abadar's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -4486,14 +4313,8 @@
   "name": "Perk (Annam)",
   "from": "Deity: Annam (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "to research or recall historical information"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Annam's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -4531,14 +4352,8 @@
   "name": "Perk (Bane)",
   "from": "Deity: Bane (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Intimidation"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Bane's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -4546,14 +4361,8 @@
   "name": "Perk (Bhaal)",
   "from": "Deity: Bhaal (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Perception vs wounded or fleeing creatures"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Bhaal's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -4561,14 +4370,8 @@
   "name": "Perk (Brigh)",
   "from": "Deity: Brigh (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Craft and Smith"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Brigh's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -4576,14 +4379,8 @@
   "name": "Perk (Chauntea)",
   "from": "Deity: Chauntea (The Earth's Bloom) (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Nature"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Chauntea's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -4608,12 +4405,12 @@
   "container": "passive",
   "rules": [
    {
-    "key": "adv.skill",
+    "key": "adv.save",
     "value": 1,
-    "when": "Performance"
+    "when": "vs charm"
    }
   ],
-  "summary": "HB 0.10.189 (R-S122): Daeric Khyrmin's perk. Shown as reminders.",
+  "summary": "Advantage on saves (vs charm). Shown as reminders.",
   "manual": "",
   "confidence": "high"
  },
@@ -4636,14 +4433,8 @@
   "name": "Perk (Eilistraee)",
   "from": "Deity: Eilistraee (Aspect of Corellon) (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Perception"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Eilistraee's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -4680,14 +4471,8 @@
   "name": "Perk (Gruumsh)",
   "from": "Deity: Gruumsh (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Intimidation"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Gruumsh's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -4710,14 +4495,8 @@
   "name": "Perk (Istishia)",
   "from": "Deity: Istishia (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Swim"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Istishia's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -4755,14 +4534,8 @@
   "name": "Perk (Lliira)",
   "from": "Deity: Lliira (The Heart of Joy) (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Performance"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Lliira's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -4770,14 +4543,8 @@
   "name": "Perk (Lolth)",
   "from": "Deity: Lolth (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Stealth underground"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Lolth's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -4785,13 +4552,8 @@
   "name": "Perk (Maglubiyet)",
   "from": "Deity: Maglubiyet (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.init",
-    "value": 1
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Maglubiyet's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -4799,14 +4561,8 @@
   "name": "Perk (Moradin)",
   "from": "Deity: Moradin (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Perception underground or in stone structures"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Moradin's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -4814,14 +4570,8 @@
   "name": "Perk (Mystra)",
   "from": "Deity: Mystra (The Woven Turn) (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "Knowledge and Lore checks"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Mystra's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -4844,14 +4594,8 @@
   "name": "Perk (Selûne)",
   "from": "Deity: Selûne (The Moonlit Veils) (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Insight"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Selûne's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -4859,14 +4603,8 @@
   "name": "Perk (Shar)",
   "from": "Deity: Shar (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Stealth in darkness"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Shar's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -4874,18 +4612,8 @@
   "name": "Perk (Shune the Vile)",
   "from": "Deity: Shune the Vile (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "to conceal true intent"
-   },
-   {
-    "key": "adv.init",
-    "value": 1
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Shune the Vile's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -4893,14 +4621,8 @@
   "name": "Perk (Silvanus)",
   "from": "Deity: Silvanus (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Tracking"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Silvanus's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -4908,14 +4630,8 @@
   "name": "Perk (Sune)",
   "from": "Deity: Sune (The Full Bloom) (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Persuasion and Performance"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Sune's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -4923,14 +4639,8 @@
   "name": "Perk (Tharizdun)",
   "from": "Deity: Tharizdun (The Chained God) (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Intimidation using an unsettling presence"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Tharizdun's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -4953,14 +4663,8 @@
   "name": "Perk (Tiamat)",
   "from": "Deity: Tiamat (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Intimidation"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Tiamat's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "Resistance 5 to the type chosen on the perk (its own choice).",
   "manual": "",
   "confidence": "high"
  },
@@ -4968,27 +4672,17 @@
   "name": "Perk (Torm)",
   "from": "Deity: Torm (The Enduring Duty) (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "immune",
-    "value": "condition:frightened"
-   }
-  ],
-  "summary": "HB 0.10.189: Torm's perk: Aura of Courage from 1st level (immune to Frightened from 1st).",
-  "manual": "The aura reaches 30ft from 1st level and 20ft further than the table from 15th (the Holy Order of the Shield's prompt and Mercy's Reach use it).",
+  "rules": [],
+  "summary": "The aura's reach (outofturn.mjs auraReach): 30ft from 2nd level. The Auras feature gives the immunity to fear.",
+  "manual": "",
   "confidence": "high"
  },
  "kits/yt7c9uA4taSn0Y6Z#0": {
   "name": "Perk (Tymora)",
   "from": "Deity: Tymora (The Fortunate Harvest) (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.init",
-    "value": 1
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Tymora's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -4996,14 +4690,8 @@
   "name": "Perk (Tyr)",
   "from": "Deity: Tyr (The Winter's Justice) (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Persuasion when enforcing a contract or vow"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Tyr's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -5011,14 +4699,8 @@
   "name": "Perk (Umberlee)",
   "from": "Deity: Umberlee (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.check",
-    "value": 1,
-    "when": "Swim and water-based checks"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Umberlee's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -10652,14 +10334,8 @@
   "name": "Perk (Mask)",
   "from": "Deity: Mask (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Stealth and Sleight of Hand"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Mask's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -12353,11 +12029,11 @@
   "manual": ""
  },
  "kits/6I1hdJYStjf9OLbD#0": {
-  "name": "Watchful",
+  "name": "Reshapes",
   "from": "Court Mage (Wizard)",
   "container": "passive",
   "rules": [],
-  "summary": "An aura: allies within 10ft have Advantage on checks to avoid surprise. QoL Batch E.",
+  "summary": "The kit's Subtle Reshaping line; nothing to apply.",
   "confidence": "high",
   "manual": ""
  },
@@ -12575,17 +12251,12 @@
   "confidence": "high"
  },
  "kits/iFgtDPihXQ8YCTAV#1": {
-  "name": "Hidden Talent",
+  "name": "Home-Made Spell",
   "from": "Hedge Wizard (Wizard)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "note.spell",
-    "value": "Hidden Talent: once per encounter, if no enemy has seen you cast a spell this encounter, your first harmful spell of the fight is cast as if from a slot {1:one level, 9:two levels} higher."
-   }
-  ],
-  "summary": "A reminder on spell cards (HB 0.10.165, R-S99).",
-  "manual": "Casting it higher.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): chosen when slots are written; see wizard.mjs.",
+  "manual": "",
   "confidence": "high"
  },
  "spells/Ugwqu9tBVpyR55uV": {
@@ -12630,14 +12301,8 @@
   "name": "Perk (Kord)",
   "from": "Deity: Kord (The Brawler) (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Athletics"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Kord's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -12645,14 +12310,8 @@
   "name": "Perk (Olidammara)",
   "from": "Deity: Olidammara (The Laughing Rogue) (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Performance and Disguise"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Olidammara's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -12675,14 +12334,8 @@
   "name": "Perk (Yondalla)",
   "from": "Deity: Yondalla (Aspect of Chauntea) (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Nature"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Yondalla's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -12690,14 +12343,8 @@
   "name": "Perk (Freya)",
   "from": "Deity: Freya (Aspect of Sune) (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Persuasion and Performance"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Freya's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -12750,14 +12397,8 @@
   "name": "Perk (Laduguer)",
   "from": "Deity: Laduguer (Aspect of Moradin) (Cleric)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Perception underground"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Laduguer's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -12765,14 +12406,8 @@
   "name": "Perk (Kord)",
   "from": "Deity: Kord (The Brawler) (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Athletics and grapple contests"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Kord's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -12780,14 +12415,8 @@
   "name": "Perk (Olidammara)",
   "from": "Deity: Olidammara (The Laughing Rogue) (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Deception and Performance"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Olidammara's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -12810,14 +12439,8 @@
   "name": "Perk (Yondalla)",
   "from": "Deity: Yondalla (Aspect of Chauntea) (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Nature"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Yondalla's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -12825,14 +12448,8 @@
   "name": "Perk (Freya)",
   "from": "Deity: Freya (Aspect of Sune) (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Persuasion and Performance"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Freya's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -12885,14 +12502,8 @@
   "name": "Perk (Laduguer)",
   "from": "Deity: Laduguer (Aspect of Moradin) (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Perception underground or in stone structures"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Laduguer's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -12918,14 +12529,8 @@
   "name": "Perk (Asmodeus)",
   "from": "Deity: Asmodeus (Paladin)",
   "container": "passive",
-  "rules": [
-   {
-    "key": "adv.skill",
-    "value": 1,
-    "when": "Insight to spot a loophole or a lie in any bargain"
-   }
-  ],
-  "summary": "HB 0.10.189 (R-S122): Asmodeus's perk. Shown as reminders.",
+  "rules": [],
+  "summary": "HB 0.10.194 (R-S125): the perk is now a benefit at the table, with nothing to add up.",
   "manual": "",
   "confidence": "high"
  },
@@ -12967,7 +12572,7 @@
      {
       "key": "damage",
       "value": "+1d4",
-      "when": "melee weapons (one more die at the Cleric's 5th, 11th and 17th level)"
+      "when": "the first melee hit you land each round (one more die at the Cleric's 5th, 11th and 17th level)"
      },
      {
       "key": "adv.check",
@@ -13396,7 +13001,7 @@
      {
       "key": "damage",
       "value": "+1d4",
-      "when": "melee weapons (one more die at the Cleric's 5th, 11th and 17th level)"
+      "when": "the first melee hit you land each round (one more die at the Cleric's 5th, 11th and 17th level)"
      },
      {
       "key": "adv.check",
@@ -13637,7 +13242,7 @@
      {
       "key": "damage",
       "value": "+1d4",
-      "when": "melee weapons (one more die at the Cleric's 5th, 11th and 17th level)"
+      "when": "the first melee hit you land each round (one more die at the Cleric's 5th, 11th and 17th level)"
      },
      {
       "key": "adv.check",
@@ -13806,7 +13411,7 @@
      {
       "key": "damage",
       "value": "+1d4",
-      "when": "melee weapons (one more die at the Cleric's 5th, 11th and 17th level)"
+      "when": "the first melee hit you land each round (one more die at the Cleric's 5th, 11th and 17th level)"
      },
      {
       "key": "adv.check",
@@ -14115,7 +13720,7 @@
      {
       "key": "damage",
       "value": "+1d4",
-      "when": "melee weapons (one more die at the Cleric's 5th, 11th and 17th level)"
+      "when": "the first melee hit you land each round (one more die at the Cleric's 5th, 11th and 17th level)"
      },
      {
       "key": "adv.check",
@@ -14192,6 +13797,173 @@
   "rules": [],
   "summary": "HB 0.10.189 (R-S122): the group's power, applied to its targets.",
   "manual": "Range, saves and who it reaches are by the text.",
+  "confidence": "high"
+ },
+ "kits/INSz4we6IGnmOM1p#1": {
+  "name": "Order Power (The Holy Order of the Lantern)",
+  "from": "Deity: Labelas Enoreth (Aspect of Corellon) (Paladin)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Can't cast (the Lantern)",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "no.cast",
+      "value": 1
+     }
+    ]
+   }
+  ],
+  "summary": "HB 0.10.194 (R-S125): a failed Will save stops the target casting until the end of its next turn.",
+  "manual": "One spell on the target ends (your choice): remove it by hand.",
+  "confidence": "high"
+ },
+ "kits/MCKRbFLyMiZux0Ki#1": {
+  "name": "Order Power (The Holy Order of the Lantern)",
+  "from": "Deity: Brigh (Paladin)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Can't cast (the Lantern)",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "no.cast",
+      "value": 1
+     }
+    ]
+   }
+  ],
+  "summary": "HB 0.10.194 (R-S125): a failed Will save stops the target casting until the end of its next turn.",
+  "manual": "One spell on the target ends (your choice): remove it by hand.",
+  "confidence": "high"
+ },
+ "kits/MkY6uetHMLYcHmVq#1": {
+  "name": "Order Power (The Holy Order of the Lantern)",
+  "from": "Deity: Annam (Paladin)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Can't cast (the Lantern)",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "no.cast",
+      "value": 1
+     }
+    ]
+   }
+  ],
+  "summary": "HB 0.10.194 (R-S125): a failed Will save stops the target casting until the end of its next turn.",
+  "manual": "One spell on the target ends (your choice): remove it by hand.",
+  "confidence": "high"
+ },
+ "kits/NkWIjalCtasB26kT#1": {
+  "name": "Order Power (The Holy Order of the Lantern)",
+  "from": "Deity: Mystra (The Woven Turn) (Paladin)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Can't cast (the Lantern)",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "no.cast",
+      "value": 1
+     }
+    ]
+   }
+  ],
+  "summary": "HB 0.10.194 (R-S125): a failed Will save stops the target casting until the end of its next turn.",
+  "manual": "One spell on the target ends (your choice): remove it by hand.",
+  "confidence": "high"
+ },
+ "kits/boXz0WtQyAGOxLff#1": {
+  "name": "Patron Curse",
+  "from": "Patron: Baba Yaga (Witch)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Slowed (Baba Yaga's curse)",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [
+     "slowed"
+    ],
+    "rules": []
+   }
+  ],
+  "summary": "HB 0.10.195 (R-S125): on a failed save, until the end of its next turn.",
+  "manual": "The curse itself is roleplayed from its text.",
+  "confidence": "high"
+ },
+ "kits/jhmVqBNE1mKpVm71#1": {
+  "name": "Patron Curse",
+  "from": "Patron: Old Mossmaw of the Nalwood Deep (Green Hag) (Witch)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Addled (Mossmaw's curse)",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [
+     "addled"
+    ],
+    "rules": []
+   }
+  ],
+  "summary": "HB 0.10.195 (R-S125): on a failed save, until the end of its next turn.",
+  "manual": "The curse itself is roleplayed from its text.",
+  "confidence": "high"
+ },
+ "kits/gFHKnC3QeC92YvN8#1": {
+  "name": "Patron Curse",
+  "from": "Patron: The Hollow Bride (Witch)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Bound to the Bride",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [],
+    "rules": [
+     {
+      "key": "note.attack",
+      "value": "Bound to the Bride: it can't willingly move further away from the Witch until the end of its next turn."
+     }
+    ]
+   }
+  ],
+  "summary": "HB 0.10.195 (R-S125): on a failed save, until the end of its next turn.",
+  "manual": "The curse itself is roleplayed from its text.",
+  "confidence": "high"
+ },
+ "kits/DSErQfoxmUaX3TLC#1": {
+  "name": "Patron Curse",
+  "from": "Patron: Vashtira, the Widow of Dreams (Night Hag) (Witch)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Dazed (Vashtira's Weight)",
+    "target": "target",
+    "rounds": 1,
+    "statuses": [
+     "dazed"
+    ],
+    "rules": []
+   }
+  ],
+  "summary": "HB 0.10.195 (R-S125): on a failed save, until the end of its next turn.",
+  "manual": "The curse itself is roleplayed from its text.",
   "confidence": "high"
  }
 }

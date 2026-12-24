@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Holy Order:</strong> The Black Order</p><p><strong>Favoured weapon:</strong> Pick, Heavy</p><p><strong>Tenet:</strong> Take what you can hold, and hoard what you take.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Intimidation.</p><p><strong>Order Power (once per day):</strong> When your Smite hits, every enemy within <strong>15ft</strong> of you makes a <strong>Will save</strong> or is <strong>Frightened</strong> for <strong>1 minute</strong>, repeating the save at the end of each of its turns.</p><p><strong>Standing:</strong> In any town where your god's cult works, it hides you and your companions for a night.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Evil, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/6459539\">Tiamat</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> win one hoard and lay it at the Queen's feet (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Holy Order:</strong> The Black Order</p><p><strong>Favoured weapon:</strong> Pick, Heavy</p><p><strong>Tenet:</strong> Take what you can hold, and hoard what you take.</p><p><strong>Perk:</strong> Choose acid, cold, fire, lightning or poison at 1st level: you have Resistance 5 to it.</p><p><strong>Order Power (once per day):</strong> When your Smite hits, every enemy within <strong>15ft</strong> of you makes a <strong>Will save</strong> or is <strong>Frightened</strong> for <strong>1 minute</strong>, repeating the save at the end of each of its turns.</p><p><strong>Standing:</strong> In any town where your god's cult works, it hides you and your companions for a night.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Evil, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/6459539\">Tiamat</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> win one hoard and lay it at the Queen's feet (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,21 +16,80 @@
    {
     "name": "Perk (Tiamat)",
     "level": 1,
-    "description": "<p><strong>Tenet:</strong> Take what you can hold, and hoard what you take.</p><p><strong>Advantage</strong> on Intimidation.</p><p><strong>Favoured weapon:</strong> Pick, Heavy</p>",
+    "optionChoice": {
+     "label": "Resistance",
+     "max": "1",
+     "options": [
+      {
+       "name": "Acid",
+       "text": "Resistance 5 to acid.",
+       "rules": [
+        {
+         "key": "resist",
+         "value": "acid 5",
+         "when": "",
+         "label": "Perk (Tiamat)"
+        }
+       ]
+      },
+      {
+       "name": "Cold",
+       "text": "Resistance 5 to cold.",
+       "rules": [
+        {
+         "key": "resist",
+         "value": "cold 5",
+         "when": "",
+         "label": "Perk (Tiamat)"
+        }
+       ]
+      },
+      {
+       "name": "Fire",
+       "text": "Resistance 5 to fire.",
+       "rules": [
+        {
+         "key": "resist",
+         "value": "fire 5",
+         "when": "",
+         "label": "Perk (Tiamat)"
+        }
+       ]
+      },
+      {
+       "name": "Lightning",
+       "text": "Resistance 5 to lightning.",
+       "rules": [
+        {
+         "key": "resist",
+         "value": "lightning 5",
+         "when": "",
+         "label": "Perk (Tiamat)"
+        }
+       ]
+      },
+      {
+       "name": "Poison",
+       "text": "Resistance 5 to poison.",
+       "rules": [
+        {
+         "key": "resist",
+         "value": "poison 5",
+         "when": "",
+         "label": "Perk (Tiamat)"
+        }
+       ]
+      }
+     ]
+    },
+    "description": "<p><strong>Tenet:</strong> Take what you can hold, and hoard what you take.</p><p>Choose acid, cold, fire, lightning or poison at 1st level: you have Resistance 5 to it.</p><p><strong>Favoured weapon:</strong> Pick, Heavy</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Intimidation",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    },

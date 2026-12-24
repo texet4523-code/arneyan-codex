@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-magic-swirl.svg",
  "system": {
-  "description": "<p>Range <strong>60ft</strong>; a <strong>30ft</strong>-radius area for <strong>1 hour</strong>.</p><ul><li>Name any creatures you like as you cast.</li><li>The first time in a round that a creature you didn't name enters the area or starts its turn there, it takes <strong>2d6</strong> force damage and is <strong>Unbalanced</strong> until the end of its next turn; <strong>Reflex halves</strong> and avoids <strong>Unbalanced</strong>. <strong>3d6</strong> from 9th level, <strong>4d6</strong> from 15th.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard (class-only spell, from the class entry)</p>",
+  "description": "<p>Range <strong>60ft</strong>; a <strong>30ft</strong>-radius area for <strong>1 hour</strong>.</p><ul><li>Name any creatures you like as you cast.</li><li>The first time in a round that a creature you didn't name enters the area or starts its turn there, it takes <strong>2d6</strong> force damage and is <strong>Unbalanced</strong> until the end of its next turn; <strong>Reflex halves</strong> and avoids <strong>Unbalanced</strong>. <strong>3d6</strong> from 9th level, <strong>4d6</strong> from 15th.</li><li>You can have only one Prepared Ground active at a time; casting it again ends the first.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard (class-only spell, from the class entry)</p>",
   "source": {
    "book": "phb",
    "page": 0

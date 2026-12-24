@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-wizard-face.svg",
  "system": {
-  "description": "<p>Trained to serve a noble house, an embassy or a merchant prince, and as useful in a council chamber as in a crisis.</p><ul><li><strong>Reshapes:</strong> your rituals (a ward of your own).</li><li><strong>Warded Table:</strong> as a 1-minute ritual, ward a meal, a drink or a small area for <strong>8 hours</strong>. Anyone partaking or inside knows at once if it is poisoned or scried on; the ward stops neither.<ul><li>9th level: the ward can cover a whole room, and you learn who tried to break it.</li></ul></li><li><strong>Watchful:</strong> allies within <strong>10ft</strong> of you have <strong>Advantage</strong> on checks to avoid surprise.</li><li><strong>Practised at Court:</strong> a few minutes in a room tells you who is allied with whom, and who is angry.</li></ul>",
+  "description": "<p>Trained to serve a noble house, an embassy or a merchant prince, and as useful in a council chamber as in a crisis.</p><ul><li><strong>Reshapes:</strong> your rituals (a ward of your own).</li><li><strong>Warded Table:</strong> as a 1-minute ritual, ward a meal, a drink or a small area for <strong>8 hours</strong>. Anyone partaking or inside knows at once if it is poisoned or scried on; the ward stops neither.<ul><li>9th level: the ward can cover a whole room, and you learn who tried to break it.</li></ul></li><li><strong>Guest-Right:</strong> when you ward a meal with Warded Table, up to your Intelligence modifier + 1 allies who share it (minimum 1) are your guests until their next long rest. You and your guests can whisper to each other from up to <strong>60ft</strong> away, and no one else hears. Warding another meal ends this for the last one's guests.<ul><li>9th level: from up to <strong>1 mile</strong> away.</li></ul></li><li><strong>Practised at Court:</strong> a few minutes in a room tells you who is allied with whom, and who is angry.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -22,7 +22,10 @@
      "max": 0,
      "per": ""
     },
-    "save": ""
+    "save": "",
+    "rules": [],
+    "toggle": false,
+    "active": false
    },
    {
     "name": "Warded Table",
@@ -36,34 +39,15 @@
     "save": ""
    },
    {
-    "name": "Watchful",
+    "name": "Guest-Right",
     "level": 1,
-    "description": "<p>Allies within <strong>10ft</strong> of you have <strong>Advantage</strong> on checks to avoid surprise.</p>",
+    "description": "<p>When you ward a meal with Warded Table, up to your Intelligence modifier + 1 allies who share it (minimum 1) are your guests until their next long rest.</p><ul><li>You and your guests can whisper to each other from up to <strong>60ft</strong> away, and no one else hears.</li><li>Warding another meal ends this for the last one's guests.</li></ul><p>9th level: from up to <strong>1 mile</strong> away.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
-    "save": "",
-    "rules": [],
-    "toggle": false,
-    "active": false,
-    "auras": [
-     {
-      "key": "watchful",
-      "name": "Watchful",
-      "radius": 10,
-      "who": "allies",
-      "includeSelf": false,
-      "rules": [
-       {
-        "key": "adv.surprise",
-        "value": "1",
-        "label": "Watchful"
-       }
-      ]
-     }
-    ]
+    "save": ""
    },
    {
     "name": "Practised at Court",

@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Holy Order:</strong> The Holy Order of the Lantern</p><p><strong>Favoured weapon:</strong> Hammer, Light</p><p><strong>Tenet:</strong> Make something new, and share what you learn.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Craft and Smith checks.</p><p><strong>Order Power (once per day):</strong> Reroll one of your own <strong>d20</strong> rolls.</p><p><strong>Standing:</strong> Once per day, repair a broken weapon or suit of armour to full use.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> True Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7508957\">Brigh</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> protect one inventor, workshop or idea from those who'd destroy it (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Holy Order:</strong> The Holy Order of the Lantern</p><p><strong>Favoured weapon:</strong> Hammer, Light</p><p><strong>Tenet:</strong> Make something new, and share what you learn.</p><p><strong>Perk:</strong> In an hour you can build a small clockwork from scraps that does one simple task (rings a bell, carries a note, opens a latch). It runs for a day, and you can have one at a time.</p><p><strong>Order Power (once per day):</strong> When your Smite hits, one spell on the target ends (your choice, of a level no more than half your Paladin level, minimum 1st), and the target makes a <strong>Will save</strong> against your Class Save DC or can't cast spells until the end of its next turn.</p><p><strong>Standing:</strong> Once per day, repair a broken weapon or suit of armour to full use.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> True Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7508957\">Brigh</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> protect one inventor, workshop or idea from those who'd destroy it (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,35 +16,44 @@
    {
     "name": "Perk (Brigh)",
     "level": 1,
-    "description": "<p><strong>Tenet:</strong> Make something new, and share what you learn.</p><p><strong>Advantage</strong> on Craft and Smith checks.</p><p><strong>Favoured weapon:</strong> Hammer, Light</p>",
+    "description": "<p><strong>Tenet:</strong> Make something new, and share what you learn.</p><p>In an hour you can build a small clockwork from scraps that does one simple task (rings a bell, carries a note, opens a latch). It runs for a day, and you can have one at a time.</p><p><strong>Favoured weapon:</strong> Hammer, Light</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Craft and Smith",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    },
    {
     "name": "Order Power (The Holy Order of the Lantern)",
     "level": 1,
-    "description": "<p>Reroll one of your own <strong>d20</strong> rolls.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "description": "<p>When your Smite hits, one spell on the target ends (your choice, of a level no more than half your Paladin level, minimum 1st), and the target makes a <strong>Will save</strong> against your Class Save DC or can't cast spells until the end of its next turn.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
     "uses": {
      "value": 1,
      "max": 1,
      "per": "day",
      "formula": "1:1, 9:2"
     },
-    "save": ""
+    "save": "will",
+    "applies": [
+     {
+      "name": "Can't cast (the Lantern)",
+      "target": "target",
+      "rounds": "1",
+      "statuses": [],
+      "rules": [
+       {
+        "key": "no.cast",
+        "value": "1",
+        "when": "",
+        "label": ""
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Standing (The Holy Order of the Lantern)",

@@ -2214,12 +2214,21 @@
     "kind": "damage",
     "formula": "1:2d6, 13:4d6",
     "damageType": "necrotic",
-    "per": "day",
-    "text": "Once per day, when a creature fails its save against your Hex: the Hex deals this extra the first time it harms that creature. No action."
+    "per": "",
+    "text": "When a creature fails its save against your Hex (once per day, no action, out of turn too): mark that Hex. This use spends it; then roll the extra each time the Hex harms the creature, until the Hex on it ends.",
+    "cost": 1
+   },
+   {
+    "name": "Marked Hex, again",
+    "kind": "damage",
+    "formula": "1:2d6, 13:4d6",
+    "damageType": "necrotic",
+    "cost": 0,
+    "text": "Each later time the marked Hex harms the creature, until the Hex on it ends. No use spent."
    }
   ],
   "confidence": "high",
-  "why": "HB v0.10.81 audit (0.10.114): on a failed Hex save, 4d6 from 13th, no save."
+  "why": "HB 0.10.195 (R-S125): each time that Hex harms the creature, until it ends; 4d6 from 13th."
  },
  "Patron Curse|Patron: Frostmother Ysolde (Bheur Hag) (Witch)": {
   "activities": [
@@ -3639,18 +3648,6 @@
   "confidence": "high",
   "why": "HB v0.10.81 audit (0.10.114): once a round, no save; replaces the old Dismiss Woodland Creatures reminder."
  },
- "Voice of the Grove|Tree-Speaker (Druid)": {
-  "activities": [
-   {
-    "name": "Entangle (no slot)",
-    "kind": "note",
-    "minLevel": 9,
-    "text": "Once per day, cast Entangle without expending a slot: cast it from your Spells tab and don't mark the slot."
-   }
-  ],
-  "confidence": "high",
-  "why": "HB v0.10.81 audit (0.10.114): the 9th-level free casting."
- },
  "Scapegoat|Witch": {
   "activities": [
    {
@@ -4771,5 +4768,160 @@
   ],
   "confidence": "high",
   "why": "HB 0.10.189 (R-S122): the Dawn's Domain Power, scaling as a cantrip."
+ },
+ "Order Power (The Holy Order of the Dawn)|Deity: Nocticula (Paladin)": {
+  "activities": [
+   {
+    "name": "Smite's healing",
+    "kind": "heal",
+    "formula": "@cl + @cha.mod",
+    "cost": 1,
+    "per": "",
+    "target": "many",
+    "text": "When your Smite hits, its healing reaches every ally within your Aura of Courage (within 10ft of you at 1st level) instead of one: each regains your Paladin level + your Charisma modifier. Target them all, then roll. It replaces the Smite's own healing.",
+    "minLevel": 0,
+    "removeConditions": false
+   }
+  ],
+  "confidence": "high",
+  "why": "HB 0.10.194 (R-S125): each ally in the aura regains Paladin level + Charisma modifier."
+ },
+ "Order Power (The Holy Order of the Dawn)|Deity: Eilistraee (Aspect of Corellon) (Paladin)": {
+  "activities": [
+   {
+    "name": "Smite's healing",
+    "kind": "heal",
+    "formula": "@cl + @cha.mod",
+    "cost": 1,
+    "per": "",
+    "target": "many",
+    "text": "When your Smite hits, its healing reaches every ally within your Aura of Courage (within 10ft of you at 1st level) instead of one: each regains your Paladin level + your Charisma modifier. Target them all, then roll. It replaces the Smite's own healing.",
+    "minLevel": 0,
+    "removeConditions": false
+   }
+  ],
+  "confidence": "high",
+  "why": "HB 0.10.194 (R-S125): each ally in the aura regains Paladin level + Charisma modifier."
+ },
+ "Order Power (The Holy Order of the Dawn)|Deity: Selûne (The Moonlit Veils) (Paladin)": {
+  "activities": [
+   {
+    "name": "Smite's healing",
+    "kind": "heal",
+    "formula": "@cl + @cha.mod",
+    "cost": 1,
+    "per": "",
+    "target": "many",
+    "text": "When your Smite hits, its healing reaches every ally within your Aura of Courage (within 10ft of you at 1st level) instead of one: each regains your Paladin level + your Charisma modifier. Target them all, then roll. It replaces the Smite's own healing.",
+    "minLevel": 0,
+    "removeConditions": false
+   }
+  ],
+  "confidence": "high",
+  "why": "HB 0.10.194 (R-S125): each ally in the aura regains Paladin level + Charisma modifier."
+ },
+ "Order Power (The Holy Order of the Dawn)|Deity: Lathander (The Dawning Light) (Paladin)": {
+  "activities": [
+   {
+    "name": "Smite's healing",
+    "kind": "heal",
+    "formula": "@cl + @cha.mod",
+    "cost": 1,
+    "per": "",
+    "target": "many",
+    "text": "When your Smite hits, its healing reaches every ally within your Aura of Courage (within 10ft of you at 1st level) instead of one: each regains your Paladin level + your Charisma modifier. Target them all, then roll. It replaces the Smite's own healing.",
+    "minLevel": 0,
+    "removeConditions": false
+   }
+  ],
+  "confidence": "high",
+  "why": "HB 0.10.194 (R-S125): each ally in the aura regains Paladin level + Charisma modifier."
+ },
+ "Order Power (The Holy Order of the Dawn)|Deity: Ilmater (The Winter's Solace) (Paladin)": {
+  "activities": [
+   {
+    "name": "Smite's healing",
+    "kind": "heal",
+    "formula": "@cl + @cha.mod",
+    "cost": 1,
+    "per": "",
+    "target": "many",
+    "text": "When your Smite hits, its healing reaches every ally within your Aura of Courage (within 10ft of you at 1st level) instead of one: each regains your Paladin level + your Charisma modifier. Target them all, then roll. It replaces the Smite's own healing.",
+    "minLevel": 0,
+    "removeConditions": false
+   }
+  ],
+  "confidence": "high",
+  "why": "HB 0.10.194 (R-S125): each ally in the aura regains Paladin level + Charisma modifier."
+ },
+ "Truthsense|Paladin": {
+  "activities": [
+   {
+    "name": "Ask one question",
+    "kind": "save",
+    "save": "will",
+    "cost": 1,
+    "text": "Once per day, ask a creature that understands you one question: Will save against your Class Save DC, or it must answer truthfully or say nothing. (You always know when a creature speaking to you tells a deliberate lie: no use, no roll.)"
+   }
+  ],
+  "confidence": "high",
+  "why": "HB 0.10.194 (R-S125): always on, plus one question a day."
+ },
+ "Voice of the Grove|Tree-Speaker (Druid)": {
+  "activities": [
+   {
+    "name": "Barkskin (no slot)",
+    "kind": "spell",
+    "formula": "Barkskin",
+    "cost": 1,
+    "text": "Once per day, cast Barkskin without a slot (from 1st level){1:., 9:. It also covers a second creature within 30ft, and while it lasts plants and roots can't slow or hold either of you, your own Entangle included.}"
+   }
+  ],
+  "confidence": "high",
+  "why": "HB 0.10.195 (R-S125): the free casting, and the 9th-level second creature (replaces the free Entangle)."
+ },
+ "Undying Constitution|Pale Master (Necromancer)": {
+  "activities": [
+   {
+    "name": "Detect Undead (at will)",
+    "kind": "spell",
+    "formula": "Detect Undead",
+    "cost": 0,
+    "text": "At will, without a slot."
+   },
+   {
+    "name": "Speak with Dead (no slot)",
+    "kind": "spell",
+    "formula": "Speak with Dead",
+    "cost": 1,
+    "minLevel": 3,
+    "text": "Once per day, without a slot (from 3rd level)."
+   }
+  ],
+  "confidence": "high",
+  "why": "HB 0.10.195 (R-S125): Detect Undead at will; Speak with Dead once a day from 3rd."
+ },
+ "Passing Strike|Wandering Blade (Assassin)": {
+  "activities": [],
+  "uses": {
+   "max": 1,
+   "per": "encounter",
+   "formula": "1:1, 9:2"
+  },
+  "confidence": "high",
+  "why": "HB 0.10.195 (R-S125): on foot, once per encounter, twice from 9th. Mounted it has no limit."
+ },
+ "Tower Theory|Tower Scholar (Wizard)": {
+  "activities": [
+   {
+    "name": "Arcane Analysis (no check)",
+    "kind": "note",
+    "cost": 0,
+    "minLevel": 4,
+    "text": "After 1 round of study, with no check: whether an item is magical, the school of its magic and its origin{1:., 9:, and one of its properties, as the Identify spell.}"
+   }
+  ],
+  "confidence": "high",
+  "why": "HB 0.10.195 (R-S125): from 4th, Arcane Analysis takes 1 round and needs no check."
  }
 }

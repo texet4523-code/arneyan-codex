@@ -53,7 +53,7 @@ assert.equal(Math.floor(E.evalNumber("2*@target.level", { cl: 5, level: 5, targe
 assert.ok(kf("Skald (Bard)", "War Poem").applies.some(a => a.name === "Exalted (War Poem)" && a.rules.some(r => r.key === "damage.reroll" && r.value === "9:1")));
 
 /* Kit auras */
-assert.equal(kf("Court Mage (Wizard)", "Watchful").auras[0].rules[0].key, "adv.surprise");
+assert.ok(!kf("Court Mage (Wizard)", "Guest-Right").auras?.length, "Watchful is gone (HB 0.10.195)");
 assert.equal(kf("Fey Warden (Druid)", "Fey Warding").auras[0].minLevel, 9);
 assert.match(src("progression.mjs"), /\.\.\.\(f\.auras\?\.length \? \{ auras: foundry\.utils\.deepClone\(f\.auras\) \} : \{\}\)/);
 

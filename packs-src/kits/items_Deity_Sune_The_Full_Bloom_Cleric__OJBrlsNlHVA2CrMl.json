@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Domain:</strong> The Open Road</p><p><strong>Favoured weapon:</strong> Whip</p><p><strong>Tenet:</strong> Seek out beauty and create it, and turn ugliness into something fair.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Persuasion and Performance.</p><p><strong>Domain Power (once per day):</strong> End the <strong>Restrained</strong>, <strong>Grappled</strong> or <strong>Paralysed</strong> condition on yourself or an ally within <strong>30ft</strong>; that creature can then move <strong>15ft</strong> without provoking Attacks of Opportunity.</p><p><strong>Standing:</strong> Wayside shrines and wayhouses of the Domain's gods give you and your companions a free night and news of the road.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7453611\">Sune</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Domain:</strong> The Open Road</p><p><strong>Favoured weapon:</strong> Whip</p><p><strong>Tenet:</strong> Seek out beauty and create it, and turn ugliness into something fair.</p><p><strong>Perk:</strong> With an hour's care, you make a person, a room or a gift look its finest for a day; whoever it's meant for starts one step friendlier.</p><p><strong>Domain Power (once per day):</strong> End the <strong>Restrained</strong>, <strong>Grappled</strong> or <strong>Paralysed</strong> condition on yourself or an ally within <strong>30ft</strong>; that creature can then move <strong>15ft</strong> without provoking Attacks of Opportunity. You can use it on yourself even while you're <strong>Paralysed</strong>.</p><p><strong>Standing:</strong> Wayside shrines and wayhouses of the Domain's gods give you and your companions a free night and news of the road.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7453611\">Sune</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,28 +16,21 @@
    {
     "name": "Perk (Sune)",
     "level": 1,
-    "description": "<p><strong>Tenet:</strong> Seek out beauty and create it, and turn ugliness into something fair.</p><p><strong>Advantage</strong> on Persuasion and Performance.</p><p><strong>Favoured weapon:</strong> Whip</p>",
+    "description": "<p><strong>Tenet:</strong> Seek out beauty and create it, and turn ugliness into something fair.</p><p>With an hour's care, you make a person, a room or a gift look its finest for a day; whoever it's meant for starts one step friendlier.</p><p><strong>Favoured weapon:</strong> Whip</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Persuasion and Performance",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    },
    {
     "name": "Domain Power (The Open Road)",
     "level": 1,
-    "description": "<p>End the <strong>Restrained</strong>, <strong>Grappled</strong> or <strong>Paralysed</strong> condition on yourself or an ally within <strong>30ft</strong>; that creature can then move <strong>15ft</strong> without provoking Attacks of Opportunity.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "description": "<p>End the <strong>Restrained</strong>, <strong>Grappled</strong> or <strong>Paralysed</strong> condition on yourself or an ally within <strong>30ft</strong>; that creature can then move <strong>15ft</strong> without provoking Attacks of Opportunity. You can use it on yourself even while you're <strong>Paralysed</strong>.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
     "uses": {
      "value": 1,
      "max": 1,

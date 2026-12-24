@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-wizard-face.svg",
  "system": {
-  "description": "<p>Self-taught, with no institution behind you: closer kin to the hedge-mages of the back roads and the slums than to any tower.</p><ul><li><strong>Reshapes:</strong> your first spell of the fight.</li><li><strong>Hidden Talent:</strong> once per encounter, if no enemy has seen you cast a spell this encounter, your first harmful spell of the fight is cast as if from a slot one level higher.<ul><li>9th level: two levels higher.</li></ul></li><li><strong>Make It Work:</strong> you need no spellcasting focus for common components. Once per day, with <strong>10 minutes</strong>' work, you can stand in for a costed component worth 10 gp or less; the GM says what will do.</li></ul>",
+  "description": "<p>Self-taught, with no institution behind you: closer kin to the hedge-mages of the back roads and the slums than to any tower.</p><ul><li><strong>Reshapes:</strong> one spell in your slots.</li><li><strong>Home-Made Spell:</strong> nobody taught you the proper way, so your version comes out different. When you write your slots, choose one spell you write into them and one change. Until you next write your slots, that spell has the change each time you cast it.<ul><li><strong>Damage:</strong> all the damage it deals becomes acid, cold, fire, lightning or thunder, whichever you chose.</li><li><strong>Range:</strong> its range doubles (not a range of Self or Touch).</li><li><strong>Quiet or still:</strong> it needs no verbal components, or no somatic components.</li><li>9th level: change two spells, or make two changes to one.</li></ul></li><li><strong>Make It Work:</strong> you need no spellcasting focus for common components. Once per day, with <strong>10 minutes</strong>' work, you can stand in for a costed component worth 10 gp or less; the GM says what will do.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,7 +16,7 @@
    {
     "name": "Reshapes",
     "level": 1,
-    "description": "<p>Your first spell of the fight.</p>",
+    "description": "<p>One spell in your slots.</p>",
     "uses": {
      "value": 0,
      "max": 0,
@@ -25,23 +25,16 @@
     "save": ""
    },
    {
-    "name": "Hidden Talent",
+    "name": "Home-Made Spell",
     "level": 1,
-    "description": "<p>Once per encounter, if no enemy has seen you cast a spell this encounter, your first harmful spell of the fight is cast as if from a slot one level higher.</p><p>9th level: two levels higher.</p>",
+    "description": "<p>Nobody taught you the proper way, so your version comes out different. When you write your slots, choose one spell you write into them and one change. Until you next write your slots, that spell has the change each time you cast it.</p><p><strong>Damage:</strong> all the damage it deals becomes acid, cold, fire, lightning or thunder, whichever you chose.</p><p><strong>Range:</strong> its range doubles (not a range of Self or Touch).</p><p><strong>Quiet or still:</strong> it needs no verbal components, or no somatic components.</p><p>9th level: change two spells, or make two changes to one.</p>",
     "uses": {
-     "value": 1,
-     "max": 1,
-     "per": "encounter"
+     "value": 0,
+     "max": 0,
+     "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "note.spell",
-      "value": "Hidden Talent: once per encounter, if no enemy has seen you cast a spell this encounter, your first harmful spell of the fight is cast as if from a slot {1:one level, 9:two levels} higher.",
-      "when": "",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    },

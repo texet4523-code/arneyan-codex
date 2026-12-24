@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Domain:</strong> The Green</p><p><strong>Favoured weapon:</strong> Maul</p><p><strong>Tenet:</strong> Keep the balance of the wild: predator and prey, growth and decay.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Tracking checks.</p><p><strong>Domain Power (once per day):</strong> Each hostile creature within <strong>30ft</strong> makes a <strong>Will save</strong> or is calmed for <strong>1 minute</strong>: it takes no hostile action; harming it or its allies ends the calm.</p><p><strong>Standing:</strong> You always know the next day's weather, and you find food and water for the party in any wilds.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Neutral Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7508925\">Silvanus</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Domain:</strong> The Green</p><p><strong>Favoured weapon:</strong> Maul</p><p><strong>Tenet:</strong> Keep the balance of the wild: predator and prey, growth and decay.</p><p><strong>Perk:</strong> Natural beasts don't attack you unless you threaten them, they're starving, or something commands them.</p><p><strong>Domain Power (once per day):</strong> Each hostile creature within <strong>30ft</strong> makes a <strong>Will save</strong> or is calmed for <strong>1 minute</strong>: it takes no hostile action; harming it or its allies ends the calm.</p><p><strong>Standing:</strong> You always know the next day's weather, and you find food and water for the party in any wilds.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Neutral Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7508925\">Silvanus</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,21 +16,14 @@
    {
     "name": "Perk (Silvanus)",
     "level": 1,
-    "description": "<p><strong>Tenet:</strong> Keep the balance of the wild: predator and prey, growth and decay.</p><p><strong>Advantage</strong> on Tracking checks.</p><p><strong>Favoured weapon:</strong> Maul</p>",
+    "description": "<p><strong>Tenet:</strong> Keep the balance of the wild: predator and prey, growth and decay.</p><p>Natural beasts don't attack you unless you threaten them, they're starving, or something commands them.</p><p><strong>Favoured weapon:</strong> Maul</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Tracking",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    },

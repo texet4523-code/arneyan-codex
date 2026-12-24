@@ -1,6 +1,41 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.214 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.215 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.215
+
+Synced with the Player's Handbook 0.10.197: the class, ancestry and feat checks, all in one.
+
+**Clerics and Paladins**
+- **Perks:** 32 gods give a new benefit at the table in place of Advantage on a skill, the same for both classes.
+- **Domain of the Sword:** the extra damage goes on the first melee hit each creature lands each round.
+- **Holy Order of the Lantern:** the Smite's Will save has its button, and an effect that stops the target casting for a round.
+- **Holy Order of the Dawn:** a button heals everyone in the aura for your Paladin level + Charisma modifier.
+- **Order Powers at 1st level** work within 10ft, before the aura arrives at 2nd.
+- **Truthsense** is always on, with a button for its one question a day.
+- **Forsaken:** a Paladin now keeps the same things a Cleric does: attribute bonus, stronghold and Extra Attack.
+- **Spell slots:** Clerics and Druids no longer lose slots from 15th level.
+
+**Wizards and Spellblades**
+- **Home-Made Spell** (Hedge Wizard): pick the spell and its change in the window where you write your slots (two changes from 9th). The spell then deals its new damage type, reaches twice as far or drops a component until you next write.
+- **Guest-Right** (Court Mage) replaces Watchful.
+- **Tower Scholar:** from 4th, a no-check Arcane Analysis button.
+
+**Other classes**
+- **Survivor:** Hard to Kill is offered when you're hurt, once a round, and takes its roll off the hit.
+- **Witch curses:** Baba Yaga, Old Mossmaw, Vashtira and the Hollow Bride have an effect to apply for the first round. Grigsdotter's marked Hex deals its extra each time it harms the creature.
+- **Shanty-Master** gains Heave Together. **Wandering Blade** has Passing Strike in place of Mounted Strike.
+- **Tree-Speaker** casts its free Barkskin from the feature. **Fixed:** it no longer gives an extra Wild Shape a day, which the book doesn't.
+- **Pale Master** casts Detect Undead at will, and Speak with Dead once a day, from the feature.
+
+**Ancestries and feats**
+- **Half-Elf:** Choose Your Blood asks for Elven (one Wizard cantrip) or Human (one more skill at Trained).
+- **Dragonborn:** the breath weapon deals 1d6 + character level. **Goliath:** Boast is once a session. **Shifter:** Beast Kin, and Wildhunt's new line.
+- **Power Attack** can't be used on an attack that already has Disadvantage. If one of the card's suggested Disadvantages applies, its button takes the extra die off.
+- **Fated Survivor:** once a session, burning your last Luck leaves you at 1.
+- **Iron Constitution** gives its Resistance 5 to poison.
+
+Characters take all this when the world updates. Anything you'd reworded or marked Keep my edits stays as it is.
 
 ## What's new in 0.10.214
 

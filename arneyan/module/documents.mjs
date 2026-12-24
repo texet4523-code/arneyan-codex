@@ -4,7 +4,8 @@ import { areaButton } from "./areas.mjs";
 import { isTouchAttack, touchLabel, touchParts, touchApplies, CURES, REVERSED_ONLY, TOUCH_THEN_SAVE, RANGED_TOUCH, thenSaveName, reverseBarred } from "./touch.mjs";
 import { ARNEYAN } from "./config.mjs";
 import { servantOf, godOf, lostToForsaken, strainedKey, highestSlotLevel, isTurnUndead, annotateAllegiance, itemNamesAlignment } from "./favour.mjs";
-import { d20Roll, luckCheck, damageRoll, modeFromEvent, resolveFormula, manualAdvantage } from "./rolls.mjs";
+import { d20Roll, luckCheck, damageRoll, modeFromEvent, resolveFormula, manualAdvantage, payBurnedLuck } from "./rolls.mjs";
+import { applyHomeMade, homeMadeOf, homeMadeText } from "./wizard.mjs";
 import { setClassLevel, syncKitFeatures, removeGrants, firstLevelSetup, firstLevelSetupRunning, promptSkill, ancestrySetup, LUCK_FEATS, syncLuckFeats, removeLuckFeat, newLuckRecord, levelChangeRunning } from "./progression.mjs";
 import { stampOnCreate, stampOf, tracked } from "./migrate.mjs";
 import { usesMax, effectDataFor, applyEffectTo, startConcentration, endConcentration, statusesOf, toggleCondition, immuneTo, fearEitherOr, weaponKey, weaponPickMax, featureLevel, rerollDice, rerollNote, chosenRules, levelText, optionPickMax, optionPicks, doublingUpParts, firearmForGunslinger, endOnAction } from "./effects.mjs";
@@ -127,13 +128,21 @@ export function hasSomatic(components) {
 }
 
 /**
- * Power Attack. Books v0.10.44 (K53) limited it to your first attack each round and never one that already had
- * Disadvantage; HB v0.10.87 (S-F1, "Power Attack without its restrictions") drops both: with a Heavy melee weapon in
- * two hands, any attack may take its Disadvantage for the extra die. Kept so callers need not change: `own` comes back
- * as it went in, and `off` is always "".
+ * Power Attack. HB 0.10.197: "You can't use it on an attack that already has Disadvantage" (no limit to one a round since
+ * HB v0.10.87). `own` is the attacker's own Advantage sources (Power Attack's Disadvantage among them, labelled with its
+ * name); `others` every other source of this attack. Returns { own, off }: `own` without Power Attack and the reason when
+ * it doesn't count (off: "" when it does, or when it isn't on). Pure.
  */
-export function powerAttackFor(own, _others, _opts = {}) {
-  return { own, off: "" };
+export function powerAttackFor(own, others = [], { label = "Power Attack", byHand = false } = {}) {
+  const i = (own?.dis ?? []).indexOf(label);
+  if (i < 0) return { own, off: "" };
+  const values = [...own.values];
+  const at = values.indexOf(-1);
+  if (at >= 0) values.splice(at, 1);
+  const without = { values, adv: [...own.adv], dis: own.dis.filter((_, k) => k !== i) };
+  // By hand, the attacker's own suggested Disadvantage (Prone, Poisoned) only might apply: just what is fixed counts.
+  const hasDis = [byHand ? { values: without.values.filter(v => v <= -2) } : without, ...others].some(x => (x?.values ?? []).some(v => v < 0));
+  return hasDis ? { own: without, off: "it already has Disadvantage" } : { own, off: "" };
 }
 
 /** Spells whose dice grow against a creature below its maximum HP: the name, the die it rolls, the die it becomes. */
@@ -953,7 +962,8 @@ export class ArneyanActor extends Actor {
     }
     if (/armou?r piercing/i.test(traits)) notes.push("Armour Piercing: ignores 2 points of the target's AC from armour (not Dexterity or feats).");
     if (/\bbrace\b/i.test(traits)) notes.push("Brace: Advantage against a charging enemy.");
-    // Power Attack (HB v0.10.87, S-F1): no limits any more; it counts on any attack, whatever other Disadvantage applies.
+    // Power Attack never goes on an attack that already has Disadvantage (HB 0.10.197). By hand: only what the roll really
+    // has turns it off (a Ctrl-click, or the attack's own Disadvantage); what might apply goes through the card's button.
     const byHand = manualAdvantage();
     // (Plus what applies by hand anyway: a Disadvantage nothing cancels, the off-hand attack's.)
     const fixedOnly = s => ({ values: (s?.values ?? []).filter(v => v <= -2) });
@@ -966,11 +976,11 @@ export class ArneyanActor extends Actor {
     const paKeep = paOn ? { values: [-2], adv: [], dis: ["Power Attack"], keep: true } : NONE;
     const advKeep = adv ? { ...adv, keep: true } : NONE;
     const { mode, why } = advFrom(event, pa.own, paKeep, against, first, firstWith, heavy, advKeep, ...sit.adv);
-    // Power Attack under a Disadvantage that might apply: the roll already has Disadvantage from Power Attack, so the
-    // card's "Disadvantage applies" button rolls nothing more, and the extra die stays (HB v0.10.87: no limits).
+    // Power Attack under a Disadvantage that might apply: the card's "Disadvantage applies" button takes the extra die off
+    // instead of rolling again (the roll already has Disadvantage from Power Attack).
     const otherDis = (why.dis ?? []).some(d => d !== "Power Attack" && !/^Ctrl-click$/.test(d));
     const paHint = paOn && (sitDisHint || sit.disHint || (byHand && otherDis));
-    if (paHint) notes.push(`Power Attack: the roll already has Disadvantage, so another Disadvantage changes nothing; the extra damage die still counts.`);
+    if (paHint) notes.push(`Power Attack: if that Disadvantage applies, Power Attack can't be used on this attack (no extra damage die). The card's button says so.`);
     notes.push(...sit.notes);
     // Smite (books v0.10.38, K44 S4; HB v0.10.98): the Paladin's first hit each encounter Smites and spends a use, unless they choose not to.
     const smite = this.firstSmite();
@@ -1372,7 +1382,7 @@ export class ArneyanActor extends Actor {
     try { await this._lastChanceRoll(event); } finally { this._lastChanceBusy = false; }
   }
   async _lastChanceRoll(event) {
-    await this.update({ "system.luck.value": this.system.luck.value - 1, [`flags.${SYS}.lastChance`]: true });
+    await payBurnedLuck(this, 1, { [`flags.${SYS}.lastChance`]: true });
     const msg = await this.rollSave("fort", event, { dc: 10, source: "Last Chance (1 Luck burned)" });
     const f = msg?.flags?.[SYS] ?? {};
     const ok = lastChanceOk(f);
@@ -1594,6 +1604,8 @@ export class ArneyanItem extends Item {
       const pact = pactOf(this.actor);
       s.optionChoice.extra = pact === "Sculptor" || pact === "Blade" ? 1 : 0;
     }
+    // Hedge Wizard's Home-Made Spell: the change chosen as the slots were written (wizard.mjs).
+    if (this.type === "spell" && this.actor?.type === "character") applyHomeMade(this);
     if (s?.identified === false && game.user && !game.user.isGM) {
       this.name = s.unidentifiedName || `Unidentified ${{ weapon: "weapon", armour: "armour", equipment: "item" }[this.type] ?? "item"}`;
       s.description = s.unidentifiedDescription || "<p>You haven't worked out what this is yet. Identify reveals one property per casting.</p>";
@@ -2013,6 +2025,8 @@ export class ArneyanItem extends Item {
       const label = (actor.system.mods?.numbers?.get?.("cast.temp") ?? [])[0]?.label || "Arcane Ward";
       lines.push(`<p class="arn-card-meta"><i class="fa-solid fa-shield-heart"></i> ${esc(label)}: ${ward > now ? `${ward} temporary HP` : `${now} temporary HP kept (it doesn't stack)`} until the encounter ends.</p>`);
     }
+    const home = homeMadeOf(actor, this.id);
+    if (home.length) lines.push(`<p class="arn-card-meta"><i class="fa-solid fa-flask"></i> Home-Made Spell: ${esc(home.map(homeMadeText).join("; "))}.</p>`);
     const strained = this._strainedLine();
     if (strained) lines.push(strained);
     const sides = allegianceLine(this);
@@ -2569,7 +2583,8 @@ export class ArneyanItem extends Item {
     const { spellByName, castSpellCard } = await import("./gear.mjs");
     const sp = await spellByName(act.formula);
     if (!sp) return null;
-    const level = Number(actor.system?.level) || 1;
+    // A class or kit feature's (Voice of the Grove's Barkskin) is cast at that class's level, not the character's.
+    const level = (this.type === "ability" && this.system.kind === "class" ? Number(this.featureLevel) : 0) || Number(actor.system?.level) || 1;
     const dc = actor.getRollData?.()?.ancDC?.[act.ability] ?? 10 + ARNEYAN.halfLevel(level);
     return castSpellCard(actor, sp.toObject(), { cl: level, dc, from: `${this.name}${left ? `, ${left}` : ""}` });
   }

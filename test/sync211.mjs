@@ -117,17 +117,17 @@ assert.equal(M.DEITIES_0211, "0.10.211");
   await M.deityKitUpdate([], async () => ({ toObject: () => JSON.parse(JSON.stringify(ilm)) }), syncKitFeatures, n3, [world]);
   assert.equal(world.system.features[1].name, "Domain Power (The Dawn)"); assert.deepEqual(n3.deities, [`Items directory: ${head.name} updated`]);
 }
-// The Shield's out-of-turn prompt: no aura before 2nd level, Torm's from 1st at 30ft, Zindel's 10ft further.
+// The Shield's out-of-turn prompt: 10ft at 1st level (HB 0.10.194), then the aura; Torm's 30ft from 2nd, Zindel's 10ft further.
 {
   const O = await import("../arneyan/module/outofturn.mjs");
   const pal = (lvl, perk) => ({ items: [{ type: "class", name: "Paladin", system: { levels: lvl } }, ...(perk ? [{ name: perk }] : [])] });
-  assert.deepEqual([O.auraReach(pal(1)), O.auraReach(pal(2)), O.auraReach(pal(15)), O.auraReach(pal(20))], [0, 10, 30, 50]);
-  assert.deepEqual([O.auraReach(pal(1, "Perk (Torm)")), O.auraReach(pal(15, "Perk (Torm)")), O.auraReach(pal(20, "Perk (Torm)"))], [30, 50, 70]);
-  assert.deepEqual([O.auraReach(pal(1, "Perk (Zindel of Mournas)")), O.auraReach(pal(2, "Perk (Zindel of Mournas)"))], [0, 20]);
+  assert.deepEqual([O.auraReach(pal(1)), O.auraReach(pal(2)), O.auraReach(pal(15)), O.auraReach(pal(20))], [10, 10, 30, 50]);
+  assert.deepEqual([O.auraReach(pal(1, "Perk (Torm)")), O.auraReach(pal(2, "Perk (Torm)")), O.auraReach(pal(15, "Perk (Torm)")), O.auraReach(pal(20, "Perk (Torm)"))], [10, 30, 50, 70]);
+  assert.deepEqual([O.auraReach(pal(1, "Perk (Zindel of Mournas)")), O.auraReach(pal(2, "Perk (Zindel of Mournas)"))], [10, 20]);
 }
-// Effects fixes from the review: Shune's Cleric perk has no initiative; Torm's Paladin perk is immune to Frightened from 1st.
+// Effects fixes from the review: Shune's Cleric perk has no initiative; Torm's Paladin perk leaves the immunity to the Auras feature, from 2nd (HB 0.10.194).
 assert.ok(!kit("Deity: Shune the Vile (Cleric)").system.features[0].rules.some(r => r.key === "adv.init"));
-assert.ok(kit("Deity: Torm (The Enduring Duty) (Paladin)").system.features[0].rules.some(r => r.key === "immune" && r.value === "condition:frightened"));
+assert.ok(!kit("Deity: Torm (The Enduring Duty) (Paladin)").system.features[0].rules?.length);
 
 // The Holy Order of the Shield's power is offered out of turn when an ally in the aura is hit.
 const O = await import("../arneyan/module/outofturn.mjs");

@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Holy Order:</strong> The Holy Order of the Dawn</p><p><strong>Favoured weapon:</strong> Cestus</p><p><strong>Tenet:</strong> Ease the suffering of others, even at cost to yourself.</p><p><strong>Perk:</strong> Your Lay on Hands pool is <strong>4 HP</strong> per Paladin level instead of 2.</p><p><strong>Order Power (once per day):</strong> Your Smite's healing reaches every ally within your Aura of Courage instead of one.</p><p><strong>Standing:</strong> Once per day, your Lay on Hands also ends a disease or a poison at no cost.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7453614\">Ilmater</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> take on one other's suffering as your own (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Holy Order:</strong> The Holy Order of the Dawn</p><p><strong>Favoured weapon:</strong> Cestus</p><p><strong>Tenet:</strong> Ease the suffering of others, even at cost to yourself.</p><p><strong>Perk:</strong> Your Lay on Hands pool is <strong>4 HP</strong> per Paladin level instead of 2.</p><p><strong>Order Power (once per day):</strong> When your Smite hits, its healing reaches every ally within your Aura of Courage (within <strong>10ft</strong> of you at 1st level) instead of one, and each regains HP equal to your Paladin level + your Charisma modifier.</p><p><strong>Standing:</strong> Once per day, your Lay on Hands also ends a disease or a poison at no cost.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7453614\">Ilmater</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> take on one other's suffering as your own (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -37,14 +37,43 @@
    {
     "name": "Order Power (The Holy Order of the Dawn)",
     "level": 1,
-    "description": "<p>Your Smite's healing reaches every ally within your Aura of Courage instead of one.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "description": "<p>When your Smite hits, its healing reaches every ally within your Aura of Courage (within <strong>10ft</strong> of you at 1st level) instead of one, and each regains HP equal to your Paladin level + your Charisma modifier.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
     "uses": {
      "value": 1,
      "max": 1,
      "per": "day",
      "formula": "1:1, 9:2"
     },
-    "save": ""
+    "save": "",
+    "activities": [
+     {
+      "name": "Smite's healing",
+      "kind": "heal",
+      "formula": "@cl + @cha.mod",
+      "damageType": "",
+      "ability": "",
+      "save": "",
+      "text": "When your Smite hits, its healing reaches every ally within your Aura of Courage (within 10ft of you at 1st level) instead of one: each regains your Paladin level + your Charisma modifier. Target them all, then roll. It replaces the Smite's own healing.",
+      "minLevel": 0,
+      "maxLevel": 0,
+      "cost": 1,
+      "per": "",
+      "target": "many",
+      "removeConditions": false,
+      "bonus": "",
+      "count": "",
+      "weapons": "",
+      "disadvantage": "",
+      "disUntil": 0,
+      "damageBonus": "",
+      "noStack": "",
+      "targetLevel": "",
+      "reaction": false,
+      "noDamage": false,
+      "effect": "",
+      "spendAny": false
+     }
+    ]
    },
    {
     "name": "Standing (The Holy Order of the Dawn)",

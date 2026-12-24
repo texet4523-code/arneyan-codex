@@ -5,7 +5,7 @@
  "type": "spell",
  "img": "systems/arneyan/assets/icons/spell-magic-swirl.svg",
  "system": {
-  "description": "<p>Touch; a sigil on a wall, gate or floor, drawn in ink worth 50 gp, lasts <strong>8 hours</strong> or until it bursts.</p><ul><li>Name a creature, a kind of creature, or \"anyone but those I name\".</li><li>The first time such a creature comes within <strong>10ft</strong> of the sigil, it bursts in a <strong>20ft radius</strong> for <strong>1d8</strong> force damage per level (maximum <strong>12d8</strong>); <strong>Reflex halves</strong>.</li><li>Walls, gates and objects in the area take double.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard (class-only spell, from the class entry)</p>",
+  "description": "<p>Touch; a sigil on a wall, gate or floor, drawn in ink worth 50 gp, lasts <strong>8 hours</strong> or until it bursts.</p><ul><li>Name a creature, a kind of creature, or \"anyone but those I name\".</li><li>The first time such a creature comes within <strong>10ft</strong> of the sigil, it bursts in a <strong>20ft radius</strong> for <strong>1d8</strong> force damage per level (maximum <strong>12d8</strong>); <strong>Reflex halves</strong>.</li><li>Walls, gates and objects in the area take double.</li><li>A creature can take damage from only one of your sigils each round.</li></ul><p class=\"arn-note\"><strong>Classes:</strong> Wizard (class-only spell, from the class entry)</p>",
   "source": {
    "book": "phb",
    "page": 0

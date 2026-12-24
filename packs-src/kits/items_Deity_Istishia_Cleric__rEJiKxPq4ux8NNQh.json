@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Domain:</strong> The Green</p><p><strong>Favoured weapon:</strong> Hammer, War</p><p><strong>Tenet:</strong> Adapt as water does, and never be still for long.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Swim checks, and you can hold your breath ten times as long.</p><p><strong>Domain Power (once per day):</strong> Each hostile creature within <strong>30ft</strong> makes a <strong>Will save</strong> or is calmed for <strong>1 minute</strong>: it takes no hostile action; harming it or its allies ends the calm.</p><p><strong>Standing:</strong> You always know the next day's weather, and you find food and water for the party in any wilds.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> True Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7455720\">Istishia</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Domain:</strong> The Green</p><p><strong>Favoured weapon:</strong> Hammer, War</p><p><strong>Tenet:</strong> Adapt as water does, and never be still for long.</p><p><strong>Perk:</strong> You can hold your breath ten times as long, and by touch you know whether water is safe and where it flows from.</p><p><strong>Domain Power (once per day):</strong> Each hostile creature within <strong>30ft</strong> makes a <strong>Will save</strong> or is calmed for <strong>1 minute</strong>: it takes no hostile action; harming it or its allies ends the calm.</p><p><strong>Standing:</strong> You always know the next day's weather, and you find food and water for the party in any wilds.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> True Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7455720\">Istishia</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,21 +16,14 @@
    {
     "name": "Perk (Istishia)",
     "level": 1,
-    "description": "<p><strong>Tenet:</strong> Adapt as water does, and never be still for long.</p><p><strong>Advantage</strong> on Swim checks, and you can hold your breath ten times as long.</p><p><strong>Favoured weapon:</strong> Hammer, War</p>",
+    "description": "<p><strong>Tenet:</strong> Adapt as water does, and never be still for long.</p><p>You can hold your breath ten times as long, and by touch you know whether water is safe and where it flows from.</p><p><strong>Favoured weapon:</strong> Hammer, War</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Swim",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    },

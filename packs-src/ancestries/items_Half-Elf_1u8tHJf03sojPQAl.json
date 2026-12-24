@@ -5,7 +5,7 @@
  "type": "ancestry",
  "img": "systems/arneyan/assets/icons/ancestry-person.svg",
  "system": {
-  "description": "<p>Size Medium • Speed <strong>30ft</strong> • Low-Light Vision (not true darkvision) • +2 Cha / +1 Dex, no penalty</p><p><strong><em>Traits</em></strong></p><ul><li><strong>Immune</strong> to magical sleep.</li><li><strong>Advantage</strong> on saves vs charm.</li><li><strong>Flexible Rest:</strong> fully rested from either a 4hr trance or 8hr sleep.</li><li>Choose one additional skill at creation; you have <strong>Advantage</strong> on checks with it. This is not a Proficiency tier and is not one of your 3 starting skills.</li><li><strong>Advantage</strong> on social checks with both humans and elves.</li><li><strong>Dual Heritage:</strong> Once per day, reroll any one failed save or check (1 Luck for a second use).</li><li><strong>Weapon training:</strong> Sword, Long; Sword, Short; Bow, Long; plus one martial weapon of choice.</li><li><strong>Armour training:</strong> light.</li></ul>",
+  "description": "<p>Size Medium • Speed <strong>30ft</strong> • Low-Light Vision (not true darkvision) • +2 Cha / +1 Dex, no penalty</p><p><strong><em>Traits</em></strong></p><ul><li><strong>Immune</strong> to magical sleep.</li><li><strong>Advantage</strong> on saves vs charm.</li><li><strong>Flexible Rest:</strong> you get a long rest's benefits from either <strong>4 hours</strong> of trance or <strong>8 hours</strong> of sleep.</li><li>Choose one additional skill at creation; you have <strong>Advantage</strong> on checks with it. This is not a Proficiency tier and is not one of your 3 starting skills.</li><li><strong>Choose Your Blood:</strong> choose one at creation. <strong>Elven:</strong> you know one Wizard cantrip. <strong>Human:</strong> you have one more skill at Trained, in addition to your 3 starting skills.</li><li><strong>Dual Heritage:</strong> Once per day, reroll any one failed save or check (1 Luck for a second use).</li><li><strong>Weapon training:</strong> Sword, Long; Sword, Short; Bow, Long; plus one martial weapon of choice.</li><li><strong>Armour training:</strong> light.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -32,15 +32,39 @@
    },
    {
     "name": "Flexible Rest",
-    "text": "fully rested from either a 4hr trance or 8hr sleep."
+    "text": "you get a long rest's benefits from either 4 hours of trance or 8 hours of sleep."
    },
    {
     "name": "Choose one additional skill at creation",
     "text": "Choose one additional skill at creation; you have Advantage on checks with it. This is not a Proficiency tier and is not one of your 3 starting skills."
    },
    {
-    "name": "Advantage on social checks with both humans…",
-    "text": "Advantage on social checks with both humans and elves."
+    "name": "Choose Your Blood",
+    "text": "choose one at creation. Elven: you know one Wizard cantrip. Human: you have one more skill at Trained, in addition to your 3 starting skills.",
+    "optionChoice": {
+     "label": "Choose Your Blood",
+     "max": "",
+     "value": [],
+     "options": [
+      {
+       "name": "Elven",
+       "text": "You know one Wizard cantrip.",
+       "rules": [
+        {
+         "key": "cantrips.extra",
+         "value": "1",
+         "when": "",
+         "label": ""
+        }
+       ]
+      },
+      {
+       "name": "Human",
+       "text": "You have one more skill at Trained, in addition to your 3 starting skills: add it from the Skills compendium.",
+       "rules": []
+      }
+     ]
+    }
    },
    {
     "name": "Dual Heritage",

@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Domain:</strong> The Green</p><p><strong>Favoured weapon:</strong> Sickle</p><p><strong>Tenet:</strong> Tend the land, and take no more than it can give back.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Nature checks.</p><p><strong>Domain Power (once per day):</strong> Each hostile creature within <strong>30ft</strong> makes a <strong>Will save</strong> or is calmed for <strong>1 minute</strong>: it takes no hostile action; harming it or its allies ends the calm.</p><p><strong>Standing:</strong> You always know the next day's weather, and you find food and water for the party in any wilds.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Neutral Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7760617\">Chauntea</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Domain:</strong> The Green</p><p><strong>Favoured weapon:</strong> Sickle</p><p><strong>Tenet:</strong> Tend the land, and take no more than it can give back.</p><p><strong>Perk:</strong> A field or garden you bless yields double that season, and farming folk feed and lodge you and your companions.</p><p><strong>Domain Power (once per day):</strong> Each hostile creature within <strong>30ft</strong> makes a <strong>Will save</strong> or is calmed for <strong>1 minute</strong>: it takes no hostile action; harming it or its allies ends the calm.</p><p><strong>Standing:</strong> You always know the next day's weather, and you find food and water for the party in any wilds.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Neutral Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7760617\">Chauntea</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,21 +16,14 @@
    {
     "name": "Perk (Chauntea)",
     "level": 1,
-    "description": "<p><strong>Tenet:</strong> Tend the land, and take no more than it can give back.</p><p><strong>Advantage</strong> on Nature checks.</p><p><strong>Favoured weapon:</strong> Sickle</p>",
+    "description": "<p><strong>Tenet:</strong> Tend the land, and take no more than it can give back.</p><p>A field or garden you bless yields double that season, and farming folk feed and lodge you and your companions.</p><p><strong>Favoured weapon:</strong> Sickle</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Nature",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    },

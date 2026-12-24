@@ -42,10 +42,6 @@ BY_NAME = {
                   {"key": "adv.resist.grapple", "value": "1", "label": "Expert in Arms"},
                   {"key": "adv.resist.trip", "value": "1", "label": "Expert in Arms"},
                   {"key": "adv.resist.disarm", "value": "1", "label": "Expert in Arms"}]}],
-    # Court Mage, Watchful (QoL Batch E): allies within 10ft have Advantage on checks to avoid surprise.
-    ("kit-features", "Watchful"): [{
-        "key": "watchful", "name": "Watchful", "radius": 10, "who": "allies", "includeSelf": False,
-        "rules": [{"key": "adv.surprise", "value": "1", "label": "Watchful"}]}],
     # Fey Warden, Fey Warding (9th): allies within 10ft share its Advantage on saves against charm and fey magic.
     ("kit-features", "Fey Warding"): [{
         "key": "fey-warding", "name": "Fey Warding", "minLevel": 9, "radius": 10, "who": "allies", "includeSelf": False,
@@ -82,7 +78,7 @@ def put(pack, fn):
 
 
 def put_kit_features():
-    """A kit's feature with an aura (QoL Batch E: Watchful, Fey Warding): on the feature, granted with it."""
+    """A kit's feature with an aura (QoL Batch E: Fey Warding): on the feature, granted with it."""
     n = 0
     for f in glob.glob(os.path.join(OUT, "kits", "*.json")):
         d = json.load(open(f))

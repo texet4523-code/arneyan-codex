@@ -36,7 +36,7 @@ assert.ok(O.PROMPTS.some(p => p.item === "Evasive Manoeuvre" && p.on === "miss")
 assert.ok(!feat("Evasive Manoeuvre", "Rogue").system.toggle);
 assert.ok(!kf("Mountebank (Illusionist)", "Showmanship").rules.some(r => r.key.startsWith("adv.against")));
 assert.ok(kf("War Barbarian (Barbarian)", "Armoured Fury").rules.every(r => r.key === "note.attack" && r.during === "Rage"));
-assert.ok(kf("Hedge Wizard (Wizard)", "Hidden Talent").rules[0].value.startsWith("Hidden Talent"));
+assert.ok(kf("Hedge Wizard (Wizard)", "Home-Made Spell"), "Hidden Talent is Home-Made Spell (HB 0.10.195)");
 assert.ok(kf("Veilweaver (Illusionist)", "Interrogator's Edge").rules[0].key === "note.spell" && !kf("Veilweaver (Illusionist)", "Perfect Impersonation").applies?.length, "no Veilweaver's Mark");
 assert.ok(!kf("Path: Castellan (Knight)", "Shield of the Wall").applies?.length, "the Ward is temporary HP now");
 assert.match(kf("Guild Mage (Wizard)", "Coordinated Casting").rules[0].value, /weapon attack against it at once/);
@@ -69,7 +69,7 @@ const gen = ancestry("Genasi").choice.options;
 assert.deepEqual(gen.map(o => o.rules.find(r => r.key === "resist")?.value), ["fire 5", "poison 5", "cold 5", "lightning 5"], "every caste's resistance (not only Fire's)");
 assert.match(gen[2].text, /swim at your walking speed/);
 const gol = ancestry("Goliath").choice.options.find(o => /Strongroar/.test(o.name));
-assert.ok(gol.uses.per === "day" && gol.activities[0].name === "Boast");
+assert.ok(gol.uses.per === "session" && gol.activities[0].name === "Boast");
 const tief = ancestry("Tiefling").choice.options.find(o => /^Abyssal/.test(o.name));
 assert.ok(tief.uses.per === "day" && tief.activities[0].name === "Shifting Face");
 const wild = ancestry("Shifter").choice.options.find(o => /Wildhunt/.test(o.name));

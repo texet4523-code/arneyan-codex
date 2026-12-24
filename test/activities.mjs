@@ -264,7 +264,7 @@ assert.ok(tpl.includes("{{else if usable}}"), "Use shows only while an option is
 assert.match(fs.readFileSync(new URL("../arneyan/module/sheets.mjs", import.meta.url), "utf8"), /const actionable = i => [^\n]*acts\(i\)/);
 
 /* Every activity is a known kind; attacks have a count. */
-const KINDS = new Set(["heal", "temp", "damage", "check", "save", "note", "roll", "attacks", "burn"]);
+const KINDS = new Set(["heal", "temp", "damage", "check", "save", "note", "roll", "attacks", "burn", "spell"]);
 const all = [...built, ...feats, ...actions].flatMap(i => i.system.activities ?? []).concat(kits.flatMap(k => k.system.features.flatMap(f => f.activities ?? [])));
 assert.ok(all.length > 250, `${all.length} activities`);
 for (const a of all) {

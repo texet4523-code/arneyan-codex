@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-witch-flight.svg",
  "system": {
-  "description": "<p>She walks the space between sleep and waking, riding the dreams of the exhausted and collecting what they'd rather forget. Her Witches wake tired for reasons they can't explain, carrying a little less of themselves than they went to bed with.</p><ul><li><strong>Recipe</strong> (1st): Witch Bottle.</li><li><strong>Patron Curse</strong> (3rd): Once per day, afflict a creature within <strong>30ft</strong> with Vashtira's Weight (<strong>Will save</strong> against your Class Save DC): while cursed, the target's dreams are haunted and it gains no benefit from rest until Remove Curse ends it or a week passes.</li><li><strong>Physical Change</strong> (7th): Your eyes lose their whites: solid black, cold to look into.</li><li>You gain darkvision and <strong>Advantage</strong> on saves against being magically put to sleep.</li><li>Once per day, without spending your action, lock your gaze on a creature within <strong>30ft</strong>: <strong>Will save</strong> or <strong>Frightened</strong> of you until the end of its next turn.</li></ul>",
+  "description": "<p>She walks the space between sleep and waking, riding the dreams of the exhausted and collecting what they'd rather forget. Her Witches wake tired for reasons they can't explain, carrying a little less of themselves than they went to bed with.</p><ul><li><strong>Recipe</strong> (1st): Witch Bottle.</li><li><strong>Patron Curse</strong> (3rd): Once per day, afflict a creature within <strong>30ft</strong> with Vashtira's Weight (<strong>Will save</strong> against your Class Save DC): while cursed, the target's dreams are haunted and it gains no benefit from rest until Remove Curse ends it or a week passes.</li><li>It is also <strong>Dazed</strong> until the end of its next turn.</li><li>Remove Curse ends it or a week passes.</li><li><strong>Physical Change</strong> (7th): Your eyes lose their whites: solid black, cold to look into.</li><li>You gain darkvision and <strong>Advantage</strong> on saves against being magically put to sleep.</li><li>Once per day, without spending your action, lock your gaze on a creature within <strong>30ft</strong>: <strong>Will save</strong> or <strong>Frightened</strong> of you until the end of its next turn.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0
@@ -26,13 +26,24 @@
    {
     "name": "Patron Curse",
     "level": 3,
-    "description": "<p>Once per day, afflict a creature within <strong>30ft</strong> with Vashtira's Weight (<strong>Will save</strong> against your Class Save DC): while cursed, the target's dreams are haunted and it gains no benefit from rest until Remove Curse ends it or a week passes.</p>",
+    "description": "<p>Once per day, afflict a creature within <strong>30ft</strong> with Vashtira's Weight (<strong>Will save</strong> against your Class Save DC): while cursed, the target's dreams are haunted and it gains no benefit from rest until Remove Curse ends it or a week passes.</p><ul><li>It is also <strong>Dazed</strong> until the end of its next turn.</li><li>Remove Curse ends it or a week passes.</li></ul>",
     "uses": {
      "value": 1,
      "max": 1,
      "per": "day"
     },
-    "save": "will"
+    "save": "will",
+    "applies": [
+     {
+      "name": "Dazed (Vashtira's Weight)",
+      "target": "target",
+      "rounds": "1",
+      "statuses": [
+       "dazed"
+      ],
+      "rules": []
+     }
+    ]
    },
    {
     "name": "Physical Change",

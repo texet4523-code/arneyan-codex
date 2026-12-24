@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Domain:</strong> The Sword</p><p><strong>Favoured weapon:</strong> Greatsword</p><p><strong>Tenet:</strong> Meet every challenge head on, and never refuse a fair contest.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Athletics.</p><p><strong>Domain Power (once per day):</strong> For <strong>1 minute</strong>, you and allies within <strong>30ft</strong> deal +<strong>1d4</strong> damage with melee weapons and have <strong>Advantage</strong> on Strength checks.</p><p><strong>Standing:</strong> Hirelings and men-at-arms who heard your rite that morning don't flee while you stand.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10209997\">Kord</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Domain:</strong> The Sword</p><p><strong>Favoured weapon:</strong> Greatsword</p><p><strong>Tenet:</strong> Meet every challenge head on, and never refuse a fair contest.</p><p><strong>Perk:</strong> When someone accepts your challenge to settle a quarrel with a fair, unarmed bout, both sides hold a truce until it's over.</p><p><strong>Domain Power (once per day):</strong> For <strong>1 minute</strong>, you and allies within <strong>30ft</strong> have <strong>Advantage</strong> on Strength checks, and the first melee hit each of you lands each round deals +<strong>1d4</strong> damage.</p><p><strong>Standing:</strong> Hirelings and men-at-arms who heard your rite that morning don't flee while you stand.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10209997\">Kord</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,28 +16,21 @@
    {
     "name": "Perk (Kord)",
     "level": 1,
-    "description": "<p><strong>Tenet:</strong> Meet every challenge head on, and never refuse a fair contest.</p><p><strong>Advantage</strong> on Athletics.</p><p><strong>Favoured weapon:</strong> Greatsword</p>",
+    "description": "<p><strong>Tenet:</strong> Meet every challenge head on, and never refuse a fair contest.</p><p>When someone accepts your challenge to settle a quarrel with a fair, unarmed bout, both sides hold a truce until it's over.</p><p><strong>Favoured weapon:</strong> Greatsword</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Athletics",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    },
    {
     "name": "Domain Power (The Sword)",
     "level": 1,
-    "description": "<p>For <strong>1 minute</strong>, you and allies within <strong>30ft</strong> deal +<strong>1d4</strong> damage with melee weapons and have <strong>Advantage</strong> on Strength checks.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p><p>Its dice gain one more die at 5th, 11th and 17th level, as a cantrip's.</p>",
+    "description": "<p>For <strong>1 minute</strong>, you and allies within <strong>30ft</strong> have <strong>Advantage</strong> on Strength checks, and the first melee hit each of you lands each round deals +<strong>1d4</strong> damage.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p><p>Its dice gain one more die at 5th, 11th and 17th level, as a cantrip's.</p>",
     "uses": {
      "value": 1,
      "max": 1,
@@ -55,7 +48,7 @@
        {
         "key": "damage",
         "value": "+1d4",
-        "when": "melee weapons (one more die at the Cleric's 5th, 11th and 17th level)",
+        "when": "the first melee hit you land each round (one more die at the Cleric's 5th, 11th and 17th level)",
         "label": ""
        },
        {

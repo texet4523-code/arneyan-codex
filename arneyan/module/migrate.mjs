@@ -1063,8 +1063,10 @@ export const GONE_0208 = new Map([["Compendium.arneyan.kits.Item.O8daK30vKLCtDu9
  * on a save, the Wild-born's burst), and the main pass changes only what they do. So a copy that still has the last
  * book's words exactly takes the new ones; one anyone reworded, or marked Keep my edits, stays. A Sorcerer's slot table
  * that is still the old book's takes the new one (two 7th-level slots at 15th).
+ * HB 0.10.194 to 0.10.197 (K466 to K469, R-S125): the class, ancestry and feat checks the same way: Clerics' and Druids'
+ * slot tables, the gods' perks, kits, class features and feats; an ancestry also takes its new traits and choices.
  */
-export const BOOK_WORDS = "0.10.214";
+export const BOOK_WORDS = "0.10.215";
 // A list with its blank fields dropped: the schema fills them in on a stored copy, an entry may not have them.
 const asList = v => (v ?? []).map(x => Object.fromEntries(Object.entries(x ?? {}).filter(([, y]) => y !== "" && y !== null && y !== undefined && y !== false && y !== 0)));
 /** Does this copy do what the book's entry does now (its save, damage, uses, rules and options)? Then its words can say so. */
@@ -1103,12 +1105,93 @@ export async function bookWords(items, fetch, marks = OLD_WORDS, slots = OLD_SLO
     if (typeof text === "string" && now && [marks[key] ?? []].flat().includes(textMark(s.description)) && s.description !== text) upd["system.description"] = text;
     const looks = book?.unidentifiedDescription;
     if (typeof looks === "string" && now && [marks[guise] ?? []].flat().includes(textMark(s.unidentifiedDescription)) && s.unidentifiedDescription !== looks) upd["system.unidentifiedDescription"] = looks;
-    if (slots[key] && hash(s.slotTable) === slots[key] && Array.isArray(src?.system?.slotTable)) upd["system.slotTable"] = clone(src.system.slotTable);
+    // An ancestry whose words are the book's also takes its new traits and choices (what applying it again gives).
+    if (i.type === "ancestry" && upd["system.description"]) for (const k of ["traitList", "choice"]) if (src?.system?.[k] !== undefined) upd[`system.${k}`] = clone(src.system[k]);
+    if (slots[key] && s.slotTable && [slots[key]].flat().includes(hash(s.slotTable)) && Array.isArray(src?.system?.slotTable)) upd["system.slotTable"] = clone(src.system.slotTable);
     if (!Object.keys(upd).length) continue;
     updates.push({ _id: i.id ?? i._id, ...upd });
     names.push(i.name);
   }
   return { updates, names };
+}
+
+/** HB 0.10.196 (K468, R-S125): the ancestry traits on characters' sheets take the book's new words and rules. */
+export const ANCESTRY_0215 = "0.10.215";
+/** A trait's text as marked: an apostrophe or & stored as an entity reads the same. */
+export const traitMark = desc => textMark(String(desc ?? "").replace(/&#0?39;|&#x27;|&apos;/gi, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&"));
+/** A trait whose place another takes (its name now), by the ancestry. */
+const TRAIT_RENAMES = { "Half-Elf": { "Advantage on social checks with both humans…": "Choose Your Blood" } };
+/** Traits the book added, given to characters who have the ancestry already. */
+const TRAIT_NEW = { "Half-Elf": ["Choose Your Blood"], Shifter: ["Beast Kin"] };
+/** What an untouched trait's rules said before: [key, the old `when` or value]. The new one with that key replaces it. */
+const TRAIT_OLD_RULES = [["adv.save", "vs forced shutdown, disable or override"], ["note.check", "Wildhunt (shifted): you follow a scent trail up to a day old with no check."]];
+/**
+ * What a character's ancestry traits need so they read and work as the book does now. A trait anyone reworded, or marked
+ * Keep my edits, stays as it is. `packAnc` is the compendium ancestry, `extras` progression.mjs traitExtras, `marks` the
+ * older texts by "<ancestry uuid>#<trait>". Returns { items, create, names } or null. Pure.
+ */
+export function ancestryTraitFixes(actor, packAnc, extras, marks = OLD_WORDS) {
+  const anc = [...(actor?.items ?? [])].find(i => i.type === "ancestry");
+  const s = packAnc?.system;
+  if (!anc || !s) return null;
+  const uuid = packAnc.uuid ?? `Compendium.${SYS}.ancestries.Item.${packAnc._id ?? packAnc.id}`;
+  const html = t => `<p>${esc(t)}</p>`;
+  const opts = s.choice?.options ?? [];
+  const chosen = opts.find(x => x.name === anc.flags?.[SYS]?.ancestry?.choice) ?? null;
+  const renames = TRAIT_RENAMES[packAnc.name] ?? {};
+  const mine = [...actor.items].filter(i => i.type === "ability" && i.system?.kind === "ancestry" && i.flags?.[SYS]?.grantedBy === anc.id);
+  const items = [], create = [], names = [], have = new Set(mine.map(i => i.name));
+  const srcFlag = name => ({ [`flags.${SYS}.source`]: `${anc.id}.${name}` });
+  for (const item of mine) {
+    if (item.flags?.[SYS]?.keepCustom) continue;
+    const sys = item._source?.system ?? item.system ?? {};
+    if (!(marks[`${uuid}#${item.name}`] ?? []).includes(traitMark(sys.description))) continue;
+    const to = renames[item.name];
+    if (to && have.has(to)) continue;
+    const opt = opts.find(x => `${s.choice.label}: ${x.name}` === item.name);
+    const t = opt ?? (s.traitList ?? []).find(x => x.name === (to ?? item.name));
+    if (!t) continue;
+    const x = extras(t, opt ?? chosen), u = { "system.description": html(t.text) };
+    if (to) {
+      Object.assign(u, { name: to, ...srcFlag(to) });
+      if (x.optionChoice) u["system.optionChoice"] = clone(x.optionChoice);
+      have.add(to);
+    }
+    // The breath weapon's damage, a Boast's period, an option's words: only where still as the system gave them.
+    if (x.damage && sys.damage === "@level" && x.damage !== sys.damage) u["system.damage"] = x.damage;
+    if (x.uses?.per && sys.uses?.per && x.uses.per !== sys.uses.per && Number(sys.uses.max) === Number(x.uses.max)) u["system.uses.per"] = x.uses.per;
+    const acts = sys.activities ?? [];
+    if (x.activities?.length && acts.length === x.activities.length && acts.every((a, n) => a.name === x.activities[n].name) && acts.some((a, n) => a.text !== x.activities[n].text)) u["system.activities"] = acts.map((a, n) => ({ ...a, text: x.activities[n].text }));
+    const rules = sys.rules ?? [];
+    const swapped = rules.map(r => {
+      const old = TRAIT_OLD_RULES.find(([k, was]) => k === r.key && (r.when === was || String(r.value) === was));
+      const now = old ? (t.rules ?? []).find(n => n.key === r.key) : null;
+      return now ? { ...r, value: now.value, when: now.when ?? "" } : r;
+    });
+    if (!same(rules, swapped)) u["system.rules"] = swapped;
+    items.push({ _id: item.id ?? item._id, ...u });
+    names.push(to ?? item.name);
+  }
+  // Not on an unlinked token, whose copy follows its actor.
+  if (!actor.isToken) for (const name of TRAIT_NEW[packAnc.name] ?? []) {
+    const t = (s.traitList ?? []).find(x => x.name === name);
+    if (!t || have.has(name)) continue;
+    create.push({ name, type: "ability", img: anc.img, system: { description: html(t.text), kind: "ancestry", level: 1, className: anc.name, rules: clone(t.rules ?? []), ...clone(extras(t, chosen)) },
+      flags: { [SYS]: { grantedBy: anc.id, source: `${anc.id}.${name}` } } });
+    names.push(name);
+  }
+  return items.length || create.length ? { items, create, names } : null;
+}
+
+/** HB 0.10.195 (R-S125): features the book added to a kit, given to characters who have the kit already. */
+export const KIT_NEW_0215 = "0.10.215";
+const KIT_NEW = { "Compendium.arneyan.kits.Item.GARmKRgAYwPXPANC": ["Heave Together"] };
+/** The places ("<kit id>.<index>") of a kit's new features this character lacks. Pure. */
+export function newKitFeatures(actor, kit, wanted = KIT_NEW) {
+  const names = wanted[sourceOf(kit)] ?? [];
+  if (!names.length || kit.flags?.[SYS]?.keepCustom) return new Set();
+  const have = new Set([...actor.items].filter(i => i.flags?.[SYS]?.grantedBy === kit.id).map(i => i.name));
+  return new Set((kit.system?.features ?? []).map((f, n) => (names.includes(f.name) && !have.has(f.name) ? `${kit.id}.${n}` : null)).filter(Boolean));
 }
 
 /**
@@ -2104,7 +2187,45 @@ export async function runMigration({ force = false, legacy = null } = {}) {
       console.warn("Arneyan | HB 0.10.182 step", err);
     }
   }
-  // HB 0.10.190 to 0.10.193: the new words for what changed, where a copy still has an older book's.
+  // HB 0.10.195: a kit's new features (Heave Together), once the main pass has given the kit its new list.
+  if (due && newerThan(KIT_NEW_0215, from) && !newerThan(KIT_NEW_0215, version)) {
+    const P = await import("./progression.mjs");
+    for (const actor of game.actors.filter(a => a.type === "character" && (!only || only.actors.has(a.id)))) {
+      for (const kit of actor.items.filter(i => i.type === "kit")) {
+        try {
+          const places = newKitFeatures(actor, kit);
+          const added = places.size ? await P.syncKitFeatures(actor, kit, { arneyanGrant: true, arneyanNoChoice: true, arneyanQuiet: true }, { only: places }) : [];
+          if (added?.length) (notes.classAdded[actor.name] ??= []).push(...added);
+        } catch (err) { console.warn(`Arneyan | ${actor.name}: ${kit.name}`, err); }
+      }
+    }
+  }
+  // HB 0.10.196: ancestry traits.
+  if (due && newerThan(ANCESTRY_0215, from) && !newerThan(ANCESTRY_0215, version)) {
+    try {
+      const { traitExtras } = await import("./progression.mjs");
+      const pack = await game.packs.get(`${SYS}.ancestries`)?.getDocuments() ?? [];
+      const bare = n => String(n ?? "").replace(/\s*\(.*\)$/, "").trim();
+      const holders = [...game.actors, ...[...(game.scenes ?? [])].flatMap(s => [...(s.tokens ?? [])].filter(t => !t.actorLink && t.actor).map(t => t.actor))];
+      for (const actor of holders) {
+        if (actor.type !== "character") continue;
+        try {
+          const anc = actor.items.find(i => i.type === "ancestry");
+          const packAnc = anc ? pack.find(d => d.uuid === sourceOf(anc)) ?? pack.find(d => d.name === anc.name || bare(d.name) === bare(anc.name)) : null;
+          const r = ancestryTraitFixes(actor, packAnc, traitExtras);
+          if (!r) continue;
+          if (r.items.length) await actor.updateEmbeddedDocuments("Item", r.items, { arneyanMigration: true });
+          if (r.create.length) await actor.createEmbeddedDocuments("Item", r.create, { arneyanMigration: true, arneyanGrant: true, arneyanNoChoice: true });
+          if (!actor.isToken) (notes.words ??= []).push(`${actor.name}: ${nameList(r.names)} (ancestry)`);
+        } catch (err) {
+          console.warn(`Arneyan | ancestry traits: ${actor.name}`, err);
+        }
+      }
+    } catch (err) {
+      console.warn("Arneyan | HB 0.10.196 step", err);
+    }
+  }
+  // HB 0.10.190 to 0.10.197: the new words for what changed, where a copy still has an older book's.
   const wording = (due && newerThan(BOOK_WORDS, from) && !newerThan(BOOK_WORDS, version)) || (!due && !!retry?.words);
   if (wording) {
     for (const actor of game.actors) {
@@ -2168,7 +2289,7 @@ export async function runMigration({ force = false, legacy = null } = {}) {
       + (vision.length ? `<p><strong>Vision</strong> (Handbook v0.10.117: Drow, Duergar and Deep Gnomes have Deep darkvision; Bugbears, Half-Orcs, Hobgoblins and Orcs Low-Light Vision; Kobolds Darkvision 60ft; several peoples no special vision; Water Genasi Low-Light Vision; Tieflings see as their family does): ${esc(nameList(vision))}. Their ancestry, and their senses line where it still said the old vision, now match the book. Ancestry traits already on their sheets (the old sunlight lines) keep their old words: apply the ancestry again to refresh them.</p>` : "")
       + (ancestry.length ? `<p><strong>Ancestry traits</strong> (their once-a-day powers now have uses and buttons, with 1 Luck for another use where the book allows; Bite and Horns are weapons on the sheet): ${esc(nameList(ancestry))}. Uses already spent today count as full until the next rest.</p>` : "")
       + (sight.length ? `<p><strong>Low-Light Vision</strong> (Handbook v0.10.95: Aasimar, Automaton, Changeling, Dragonborn, Firbolg, Genasi, Gnome, Goliath, Lizardfolk, Mindryath and Minotaur no longer have darkvision): ${esc(nameList(sight))}. Their ancestry, and their senses line where it still said Darkvision 60ft, now give Low-Light Vision.</p>` : "")
-      + (words.length ? `<p><strong>New book wording</strong> (Handbook v0.10.190 to v0.10.193: a save against a damaging cantrip, Cloudkill or Wall of Ice halves its damage; the Sorcerer's touch-ups; Ritual Scholar). These now read as the book does; any you'd reworded, or that still carry a rule of yours, were left:</p><ul>${words.slice(0, 40).map(g => `<li>${esc(g)}</li>`).join("")}${words.length > 40 ? `<li>and ${words.length - 40} more</li>` : ""}</ul>` : "")
+      + (words.length ? `<p><strong>New book wording</strong> (Handbook v0.10.190 to v0.10.197: the gods' perks, the class, kit, ancestry and feat checks; Clerics and Druids no longer lose spell slots from 15th level). A Half-Elf's Choose Your Blood waits for its pick on the sheet. These now read as the book does; any you'd reworded, or that still carry a rule of yours, were left:</p><ul>${words.slice(0, 40).map(g => `<li>${esc(g)}</li>`).join("")}${words.length > 40 ? `<li>and ${words.length - 40} more</li>` : ""}</ul>` : "")
       + (deities.length ? `<p><strong>Gods' kits</strong> (Handbook v0.10.189: each god now gives its Domain's or Holy Order's power, twice a day from 9th, and standing, with its own perk; the god's own Granted Power is gone). Kits updated in place, new uses full:</p><ul>${deities.slice(0, 40).map(g => `<li>${esc(g)}</li>`).join("")}${deities.length > 40 ? `<li>and ${deities.length - 40} more</li>` : ""}</ul>` : "")
       + (gone.length ? `<p><strong>No longer in the books</strong> (cut, or folded into another, by a Handbook or Monsters &amp; Treasure update). Left where they are: delete them, or keep them as your own rules.</p><ul>${gone.slice(0, 40).map(g => `<li>${esc(g)}</li>`).join("")}${gone.length > 40 ? `<li>and ${gone.length - 40} more</li>` : ""}</ul>` : "")
       + (overCap.length ? `<p><strong>Above 20th level</strong> (the Handbook's cap since v0.10.86): ${esc(nameList(overCap))}. Their sheets are left as they are; level them down to 20th, or keep them as they are.</p>` : "")

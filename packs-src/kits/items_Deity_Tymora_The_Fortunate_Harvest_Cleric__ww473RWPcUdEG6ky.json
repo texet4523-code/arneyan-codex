@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Domain:</strong> The Open Road</p><p><strong>Favoured weapon:</strong> Sword, Short</p><p><strong>Tenet:</strong> Take the bold chance, but go in prepared.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on checks in games of chance.</p><p><strong>Domain Power (once per day):</strong> End the <strong>Restrained</strong>, <strong>Grappled</strong> or <strong>Paralysed</strong> condition on yourself or an ally within <strong>30ft</strong>; that creature can then move <strong>15ft</strong> without provoking Attacks of Opportunity.</p><p><strong>Standing:</strong> Wayside shrines and wayhouses of the Domain's gods give you and your companions a free night and news of the road.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7760619\">Tymora</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Domain:</strong> The Open Road</p><p><strong>Favoured weapon:</strong> Sword, Short</p><p><strong>Tenet:</strong> Take the bold chance, but go in prepared.</p><p><strong>Perk:</strong> Before you take a gamble of any kind, the GM tells you whether the odds are good, even or poor.</p><p><strong>Domain Power (once per day):</strong> End the <strong>Restrained</strong>, <strong>Grappled</strong> or <strong>Paralysed</strong> condition on yourself or an ally within <strong>30ft</strong>; that creature can then move <strong>15ft</strong> without provoking Attacks of Opportunity. You can use it on yourself even while you're <strong>Paralysed</strong>.</p><p><strong>Standing:</strong> Wayside shrines and wayhouses of the Domain's gods give you and your companions a free night and news of the road.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Chaotic Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7760619\">Tymora</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,28 +16,21 @@
    {
     "name": "Perk (Tymora)",
     "level": 1,
-    "description": "<p><strong>Tenet:</strong> Take the bold chance, but go in prepared.</p><p><strong>Advantage</strong> on checks in games of chance.</p><p><strong>Favoured weapon:</strong> Sword, Short</p>",
+    "description": "<p><strong>Tenet:</strong> Take the bold chance, but go in prepared.</p><p>Before you take a gamble of any kind, the GM tells you whether the odds are good, even or poor.</p><p><strong>Favoured weapon:</strong> Sword, Short</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.check",
-      "value": "1",
-      "when": "games of chance",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    },
    {
     "name": "Domain Power (The Open Road)",
     "level": 1,
-    "description": "<p>End the <strong>Restrained</strong>, <strong>Grappled</strong> or <strong>Paralysed</strong> condition on yourself or an ally within <strong>30ft</strong>; that creature can then move <strong>15ft</strong> without provoking Attacks of Opportunity.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "description": "<p>End the <strong>Restrained</strong>, <strong>Grappled</strong> or <strong>Paralysed</strong> condition on yourself or an ally within <strong>30ft</strong>; that creature can then move <strong>15ft</strong> without provoking Attacks of Opportunity. You can use it on yourself even while you're <strong>Paralysed</strong>.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
     "uses": {
      "value": 1,
      "max": 1,

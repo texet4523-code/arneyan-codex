@@ -202,7 +202,8 @@ def god_kit(cls, r, group):
         TENETS[short] = tenet
     gname = group["name"]
     power = group["power"]
-    dice = bool(re.search(r"\d+d\d+", power))
+    # HB 0.10.194: only a Domain Power's dice scale; an Order Power has none.
+    dice = cls == "Cleric" and bool(re.search(r"\d+d\d+", power))
     pdesc = (f"<p>{esc(power)}</p><p><strong>9th level:</strong> twice per day, but only once per encounter.</p>"
              + (f"<p>Its dice gain one more die at 5th, 11th and 17th level, as a cantrip's.</p>" if dice else ""))
     kb = HtmlBuf()

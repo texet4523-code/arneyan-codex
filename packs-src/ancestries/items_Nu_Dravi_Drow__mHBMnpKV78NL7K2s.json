@@ -5,7 +5,7 @@
  "type": "ancestry",
  "img": "systems/arneyan/assets/icons/ancestry-person.svg",
  "system": {
-  "description": "<p><strong>Size Medium • Speed 30ft • Deep darkvision 120ft • +2 Dex / +1 Int, −1 Wis</strong></p><p><strong><em>Traits</em></strong></p><ul><li><strong>Immune</strong> to magical sleep.</li><li><strong>Advantage</strong> on saves vs charm.</li><li><strong>Trance</strong> (4hr rest).</li><li><strong>Advantage on Perception</strong> (sight/hearing) in low light or darkness.</li><li><strong>Innate</strong> Dancing Lights at will; Darkness or Faerie Fire, <strong>1/day</strong> (choose one when cast; Faerie Fire allows a <strong>Reflex save</strong>, Ancestry Save DC, Charisma).</li><li><strong>Weapon training:</strong> Crossbow, Hand; Sword, Short; Sword, Rapier.</li><li><strong>Armour training:</strong> light.</li><li><strong>Sunlight:</strong> Nu'Dravi have no Sunlight Sensitivity. Drow, those who keep Lolth's faith, have Severe Sunlight Sensitivity (see Vision &amp; Light in the Codex).</li></ul>",
+  "description": "<p><strong>Size Medium • Speed 30ft • Deep darkvision 120ft • +2 Dex / +1 Int, −1 Wis</strong></p><p><strong><em>Traits</em></strong></p><ul><li><strong>Immune</strong> to magical sleep.</li><li><strong>Advantage</strong> on saves vs charm.</li><li><strong>Trance:</strong> <strong>4 hours</strong> of trance give you a long rest's benefits, in place of <strong>8 hours</strong> of sleep.</li><li><strong>Advantage on Perception</strong> (sight/hearing) in low light or darkness.</li><li><strong>Innate</strong> Dancing Lights at will; Darkness or Faerie Fire, <strong>1/day</strong> (choose one when cast; Faerie Fire allows a <strong>Reflex save</strong>, Ancestry Save DC, Charisma).</li><li><strong>Weapon training:</strong> Crossbow, Hand; Sword, Short; Sword, Rapier.</li><li><strong>Armour training:</strong> light.</li><li><strong>Sunlight:</strong> Nu'Dravi have no Sunlight Sensitivity. Drow, those who keep Lolth's faith, have Severe Sunlight Sensitivity (see Vision &amp; Light in the Codex).</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -33,7 +33,7 @@
    },
    {
     "name": "Trance",
-    "text": "Trance (4hr rest)."
+    "text": "4 hours of trance give you a long rest's benefits, in place of 8 hours of sleep."
    },
    {
     "name": "Advantage on Perception",

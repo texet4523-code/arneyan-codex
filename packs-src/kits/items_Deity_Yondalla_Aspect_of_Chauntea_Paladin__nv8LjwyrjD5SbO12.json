@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Aspect of Chauntea.</strong></p><p><strong>Holy Order:</strong> The Holy Order of the Shield</p><p><strong>Favoured weapon:</strong> Sword, Short</p><p><strong>Tenet:</strong> Keep the hearth safe and the larder full, and never run from a threat to your home.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Nature checks.</p><p><strong>Order Power (once per day):</strong> Out of turn: when an ally within your Aura of Courage is hit, you take the damage instead, reduced by your Charisma modifier.</p><p><strong>Standing:</strong> Any temple or court of the Holy Order's gods gives you and your companions shelter and a fair hearing.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10210004\">Yondalla</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> never let a halfling home burn while you can stand (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Aspect of Chauntea.</strong></p><p><strong>Holy Order:</strong> The Holy Order of the Shield</p><p><strong>Favoured weapon:</strong> Sword, Short</p><p><strong>Tenet:</strong> Keep the hearth safe and the larder full, and never run from a threat to your home.</p><p><strong>Perk:</strong> A meal for one feeds up to ten when you cook it and share it.</p><p><strong>Order Power (once per day):</strong> Out of turn: when an ally within your Aura of Courage (within <strong>10ft</strong> of you at 1st level) is hit, you take the damage instead, reduced by your Charisma modifier.</p><p><strong>Standing:</strong> Any temple or court of the Holy Order's gods gives you and your companions shelter and a fair hearing.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/10210004\">Yondalla</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> never let a halfling home burn while you can stand (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,28 +16,21 @@
    {
     "name": "Perk (Yondalla)",
     "level": 1,
-    "description": "<p><strong>Tenet:</strong> Keep the hearth safe and the larder full, and never run from a threat to your home.</p><p><strong>Advantage</strong> on Nature checks.</p><p><strong>Favoured weapon:</strong> Sword, Short</p>",
+    "description": "<p><strong>Tenet:</strong> Keep the hearth safe and the larder full, and never run from a threat to your home.</p><p>A meal for one feeds up to ten when you cook it and share it.</p><p><strong>Favoured weapon:</strong> Sword, Short</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Nature",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    },
    {
     "name": "Order Power (The Holy Order of the Shield)",
     "level": 1,
-    "description": "<p>Out of turn: when an ally within your Aura of Courage is hit, you take the damage instead, reduced by your Charisma modifier.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "description": "<p>Out of turn: when an ally within your Aura of Courage (within <strong>10ft</strong> of you at 1st level) is hit, you take the damage instead, reduced by your Charisma modifier.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
     "uses": {
      "value": 1,
      "max": 1,

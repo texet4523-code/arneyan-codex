@@ -188,15 +188,15 @@ export async function secondDie(message, dir) {
   if (!SECOND_KINDS.includes(flags.kind)) return;
   const actor = ChatMessage.getSpeakerActor(message.speaker);
   if (!(actor?.isOwner || game.user.isGM)) return ui.notifications.warn("Only the roller or the GM can do that.");
-  // Power Attack's Disadvantage already on the roll and another Disadvantage confirmed: no new die, and since HB
-  // v0.10.87 (no limits) Power Attack still counts, extra die and all.
+  // Power Attack's Disadvantage already on the roll and another Disadvantage confirmed: no new die, and Power Attack
+  // can't be used on this attack (HB 0.10.197), so its extra damage die goes.
   if (dir < 0 && flags.mode < 0 && flags.paDis) {
     const html = new DOMParser().parseFromString(message.content, "text/html");
     html.querySelectorAll(".arn-second").forEach(b => b.remove());
     const li = html.createElement("li");
-    li.textContent = "Disadvantage applies: the roll already has it (Power Attack's), and Power Attack still counts.";
+    li.textContent = "Disadvantage applies: Power Attack can't be used on this attack (no extra damage die).";
     (html.querySelector(".arn-notes") ?? html.querySelector(".arn-card-result"))?.append(li);
-    if (message.canUserModify(game.user, "update")) return message.update({ content: html.body.innerHTML, [`flags.${SYS}.secondDie`]: dir });
+    if (message.canUserModify(game.user, "update")) return message.update({ content: html.body.innerHTML, [`flags.${SYS}.noPowerAttack`]: true, [`flags.${SYS}.secondDie`]: dir });
     return;
   }
   // Already rolled with the other one: they cancel, and the roll is its first die (no new die).
@@ -581,6 +581,26 @@ export async function damageRoll({ actor, item = null, title, formula, mod = 0, 
 /** The most Luck one roll takes (HB v0.10.139, K392). */
 export const LUCK_PER_ROLL = 3;
 
+/**
+ * Fated Survivor (HB 0.10.197): once per session, burning Luck that would take Current Luck below 1 leaves it at 1.
+ * What burning `spend` leaves on this character: { value, feat } (`feat` the feat that kept it, its use still to spend).
+ */
+export function luckAfterBurn(actor, spend) {
+  const value = (Number(actor?.system?.luck?.value) || 0) - spend;
+  if (value >= 1) return { value, feat: null };
+  const feat = [...(actor?.items ?? [])].find(i => i.type === "feat" && i.name === "Fated Survivor" && i.system?.uses?.per === "session" && (Number(i.system.uses.value) || 0) > 0) ?? null;
+  return feat ? { value: 1, feat } : { value: Math.max(0, value), feat: null };
+}
+
+/** Take burned Luck off the character (Fated Survivor kept in mind), with any other changes in the same update. */
+export async function payBurnedLuck(actor, spend, more = {}) {
+  const { value, feat } = luckAfterBurn(actor, spend);
+  await actor.update({ "system.luck.value": value, ...more });
+  if (!feat) return;
+  await feat.update({ "system.uses.value": (Number(feat.system.uses.value) || 1) - 1 });
+  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>Fated Survivor: ${esc(actor.name)}'s Current Luck stays at 1 (once per session).</p>` });
+}
+
 /** Burn Luck after a roll: +1 per point, up to 3 on one roll, declared before the outcome is described. */
 export async function burnLuck(message) {
   const flags = message.getFlag(SYS, "kind") ? message.flags[SYS] : null;
@@ -602,7 +622,7 @@ export async function burnLuck(message) {
   }).catch(() => null);
   if (!amount || amount < 1) return;
   const spend = Math.min(amount, most);
-  await actor.update({ "system.luck.value": current - spend });
+  await payBurnedLuck(actor, spend);
   if (message.canUserModify(game.user, "update")) return applyBurn(message, spend);
   // A card the GM's client rolled (a contest the player resists): the GM's client rewrites it.
   if (game.users?.activeGM) return game.socket.emit(`system.${SYS}`, { action: "burnLuckCard", messageId: message.id, spend });

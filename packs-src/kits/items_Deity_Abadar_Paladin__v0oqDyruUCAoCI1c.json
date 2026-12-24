@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-shield-reflect.svg",
  "system": {
-  "description": "<p><strong>Holy Order:</strong> The Holy Order of the Shield</p><p><strong>Favoured weapon:</strong> Crossbow, Light</p><p><strong>Tenet:</strong> Honour every contract you make.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on checks to appraise, bargain or spot a forgery, and on saves against charm.</p><p><strong>Order Power (once per day):</strong> Out of turn: when an ally within your Aura of Courage is hit, you take the damage instead, reduced by your Charisma modifier.</p><p><strong>Standing:</strong> Any temple or court of the Holy Order's gods gives you and your companions shelter and a fair hearing.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7508951\">Abadar</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> keep one sworn contract or charter until its term ends (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
+  "description": "<p><strong>Holy Order:</strong> The Holy Order of the Shield</p><p><strong>Favoured weapon:</strong> Crossbow, Light</p><p><strong>Tenet:</strong> Honour every contract you make.</p><p><strong>Perk:</strong> You can value any goods or property at a glance, and you spot a forged coin, seal or document the moment you handle it.</p><p><strong>Order Power (once per day):</strong> Out of turn: when an ally within your Aura of Courage (within <strong>10ft</strong> of you at 1st level) is hit, you take the damage instead, reduced by your Charisma modifier.</p><p><strong>Standing:</strong> Any temple or court of the Holy Order's gods gives you and your companions shelter and a fair hearing.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Lawful Neutral, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7508951\">Abadar</a> in the World of Arneyan wiki.</p><p class=\"arn-note arn-b4-note\"><strong>Suggested vow:</strong> keep one sworn contract or charter until its term ends (your god's Paladin oath on the wiki; the vow you swear is yours to choose).</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,34 +16,21 @@
    {
     "name": "Perk (Abadar)",
     "level": 1,
-    "description": "<p><strong>Tenet:</strong> Honour every contract you make.</p><p><strong>Advantage</strong> on checks to appraise, bargain or spot a forgery, and on saves against charm.</p><p><strong>Favoured weapon:</strong> Crossbow, Light</p>",
+    "description": "<p><strong>Tenet:</strong> Honour every contract you make.</p><p>You can value any goods or property at a glance, and you spot a forged coin, seal or document the moment you handle it.</p><p><strong>Favoured weapon:</strong> Crossbow, Light</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.check",
-      "value": "1",
-      "when": "to appraise, bargain or spot a forgery",
-      "label": ""
-     },
-     {
-      "key": "adv.save",
-      "value": "1",
-      "when": "vs charm",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    },
    {
     "name": "Order Power (The Holy Order of the Shield)",
     "level": 1,
-    "description": "<p>Out of turn: when an ally within your Aura of Courage is hit, you take the damage instead, reduced by your Charisma modifier.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
+    "description": "<p>Out of turn: when an ally within your Aura of Courage (within <strong>10ft</strong> of you at 1st level) is hit, you take the damage instead, reduced by your Charisma modifier.</p><p><strong>9th level:</strong> <strong>twice per day</strong>, but only once per encounter.</p>",
     "uses": {
      "value": 1,
      "max": 1,

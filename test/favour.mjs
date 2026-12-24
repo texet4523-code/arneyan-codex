@@ -91,12 +91,14 @@ assert.ok(F.lostToForsaken({ system: { className: "Cleric" } }, s));
 assert.ok(F.lostToForsaken(s.kit, s));
 assert.ok(!F.lostToForsaken({ system: { className: "Fighter" } }, s));
 assert.ok(F.lostToForsaken({ system: { className: "Deity: Bane (Cleric)" } }, s), "the kit's own features");
-/* A Forsaken Cleric keeps what the god doesn't grant (Kieran, 27 Oct); a Paladin loses every class ability. */
+/* A Forsaken Cleric keeps what the god doesn't grant (Kieran, 27 Oct); a Paladin the same way (HB 0.10.194). */
 assert.ok(!F.lostToForsaken({ type: "ability", name: "Extra Attack (Battle Priest only)", system: { className: "Cleric" } }, s));
 assert.ok(!F.lostToForsaken({ type: "ability", name: "Wisdom Bonus", system: { className: "Cleric" } }, s));
 assert.ok(F.lostToForsaken({ type: "ability", name: "Turn Undead", system: { className: "Cleric" } }, s));
 const ps = F.servantOf([cls("Paladin"), torm]);
-assert.ok(F.lostToForsaken({ type: "ability", name: "Extra Attack", system: { className: "Paladin" } }, ps), "Paladins lose all");
+for (const n of ["Righteous Blow", "Charisma Bonus", "Renown: Holding", "Renown: Holy Order"]) assert.ok(!F.lostToForsaken({ type: "ability", name: n, system: { className: "Paladin" } }, ps), n);
+for (const n of ["Lay on Hands", "Auras", "Divine Mount", "Truthsense", "Renown: Name"]) assert.ok(F.lostToForsaken({ type: "ability", name: n, system: { className: "Paladin" } }, ps), n);
+for (const n of ["Divine Blow (Battle Priest only)", "Renown: Temple", "Weapon Selection"]) assert.ok(!F.lostToForsaken({ type: "ability", name: n, system: { className: "Cleric" } }, s), n);
 assert.ok(F.lostToForsaken({ type: "spell", name: "Bless", system: { className: "" } }, s, "Cleric"), "a spell with no class goes by its caster");
 /* A Cleric/Paladin serving one god. */
 const multi = F.servantOf([cls("Cleric"), cls("Paladin"), torm]);

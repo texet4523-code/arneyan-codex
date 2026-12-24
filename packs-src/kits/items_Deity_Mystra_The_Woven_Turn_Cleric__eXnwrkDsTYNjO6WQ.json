@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Domain:</strong> The Lantern</p><p><strong>Favoured weapon:</strong> Dagger</p><p><strong>Tenet:</strong> Study magic, and respect its danger.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on all Knowledge and Lore checks.</p><p><strong>Domain Power (once per day):</strong> Ask the GM one yes/no question about the current situation and receive a truthful answer (no more than once about the same matter in a day).</p><p><strong>Standing:</strong> Libraries and colleges of the Domain's faiths open their stacks to you.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Neutral Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7508928\">Mystra</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Domain:</strong> The Lantern</p><p><strong>Favoured weapon:</strong> Dagger</p><p><strong>Tenet:</strong> Study magic, and respect its danger.</p><p><strong>Perk:</strong> You feel it when a spell is cast within <strong>100ft</strong> of you, even out of sight, and roughly where it came from.</p><p><strong>Domain Power (once per day):</strong> Ask the GM one yes/no question about the current situation and receive a truthful answer (no more than once about the same matter in a day).</p><p><strong>Standing:</strong> Libraries and colleges of the Domain's faiths open their stacks to you.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Neutral Good, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7508928\">Mystra</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,21 +16,14 @@
    {
     "name": "Perk (Mystra)",
     "level": 1,
-    "description": "<p><strong>Tenet:</strong> Study magic, and respect its danger.</p><p><strong>Advantage</strong> on all Knowledge and Lore checks.</p><p><strong>Favoured weapon:</strong> Dagger</p>",
+    "description": "<p><strong>Tenet:</strong> Study magic, and respect its danger.</p><p>You feel it when a spell is cast within <strong>100ft</strong> of you, even out of sight, and roughly where it came from.</p><p><strong>Favoured weapon:</strong> Dagger</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.check",
-      "value": "1",
-      "when": "Knowledge and Lore checks",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    },

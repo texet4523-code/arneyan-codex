@@ -20,8 +20,8 @@ ABBR = {"str": "str", "dex": "dex", "con": "con", "int": "int", "wis": "wis", "c
 # Each Shifter lineage while shifted (only what its text gives as a number counts on its own; the rest are reminders).
 SHIFTED = {
     "Longtooth": [{"key": "note.attack", "value": "Longtooth: once per round, when you hit a creature an ally also threatens, it falls Prone if it is no larger than you (Fortitude save, Ancestry Save DC, Strength, negates).", "when": "", "label": ""}],
-    # HB v0.10.172: a scent trail up to a day old, with no check (was Advantage on scent and tracking).
-    "Wildhunt": [{"key": "note.check", "value": "Wildhunt (shifted): you follow a scent trail up to a day old with no check.", "when": "", "label": ""}],
+    # HB v0.10.172: a scent trail up to a day old, with no check. HB 0.10.196: shifted or not; shifted, nothing within 30ft can hide.
+    "Wildhunt": [{"key": "note.check", "value": "Wildhunt (shifted): you follow a scent trail up to a day old with no check (shifted or not), and no creature within 30ft can hide from you.", "when": "", "label": ""}],
     "Swiftstride": [{"key": "speed", "value": "15", "when": "", "label": ""}],
     # Books v0.10.38 (K45): Resistance 5 to one nonmagical weapon type, chosen when the lineage is taken (BEASTHIDE).
     # Temporary HP equal to your Constitution modifier each time you shift: given when the switch goes on (switch.temp).
@@ -34,6 +34,10 @@ SHIFTED = {
 BEASTHIDE = {"label": "Resistance", "max": "", "value": [], "options": [
     {"name": t.capitalize(), "text": f"Resistance 5 to nonmagical {t} while shifted.", "rules": [{"key": "resist", "value": f"non-magical-{t} 5", "when": "", "label": ""}]}
     for t in ("bludgeoning", "piercing", "slashing")]}
+# A Half-Elf's Choose Your Blood (HB 0.10.196): Elven, one Wizard cantrip; Human, one more skill at Trained.
+BLOOD = {"label": "Choose Your Blood", "max": "", "value": [], "options": [
+    {"name": "Elven", "text": "You know one Wizard cantrip.", "rules": [{"key": "cantrips.extra", "value": "1", "when": "", "label": ""}]},
+    {"name": "Human", "text": "You have one more skill at Trained, in addition to your 3 starting skills: add it from the Skills compendium.", "rules": []}]}
 # Each Shifter lineage's save while shifted, as a button (Ancestry Save DC of the attribute the text names).
 SHIFTED_SAVES = {
     "Longtooth": {"activities": [{"name": "Knock it Prone", "kind": "save", "save": "fort", "ability": "str", "cost": 0, "effect": "Prone (Longtooth)",
@@ -77,7 +81,7 @@ POWERS = {
             "text": "Cast Blindness/Deafness innately (Fortitude save, Ancestry Save DC, Constitution)."}]},
     },
     "Dragonborn": {
-        r"^Draconic type": {"uses": DAY(1), "save": "ref", "damage": "@level", "damageType": "@choice"},
+        r"^Draconic type": {"uses": DAY(1), "save": "ref", "damage": "1d6 + @level", "damageType": "@choice"},
     },
     "Duergar": {
         r"^Innate Invisibility": {"uses": DAY(1), "activities": [
@@ -103,12 +107,14 @@ POWERS = {
         r"^Mountain Endurance": {"uses": DAY(1), "activities": [{"name": "Mountain Endurance", "kind": "heal", "formula": "1d12 + @con.mod", "target": "self", "cost": 1,
             "text": "When hit: reduce the damage by 1d12 + your Constitution modifier (apply it as healing, no more than the hit took; the private card when you're hurt does this for you)."}]},
     },
-    "Half-Elf": {r"^Dual Heritage": {"uses": DAY(1)}},
+    "Half-Elf": {r"^Dual Heritage": {"uses": DAY(1)},
+        # HB 0.10.196 (R-S125): one or the other, asked when the trait arrives.
+        r"^Choose Your Blood": {"optionChoice": BLOOD}},
     "Half-Orc": {
         r"^Relentless Endurance": {"uses": DAY()},
         r"^Brutal Strikes": {"rules": [{"key": "crit.dice", "value": "1", "when": "", "label": "Brutal Strikes"}]},
         r"^Onslaught": {"activities": [{"name": "Onslaught", "kind": "attacks", "count": "1", "cost": 0, "luck": 1,
-            "text": "Spend 1 Luck: one more weapon attack, as part of the same action, against a creature you've just damaged."}]},
+            "text": "Once per round, spend 1 Luck: one more weapon attack, as part of the same action, against a creature you've just damaged. No daily limit."}]},
     },
     "Halfling": {r"^Lucky": {"uses": {"max": 3, "value": 3, "per": "session", "formula": "", "luck": 0}}},
     "Hobgoblin": {r"^Fortune's Favour": {"uses": DAY(1)}},
@@ -137,9 +143,9 @@ POWERS = {
 CHOICE_POWERS = {
     "Automaton": {r"^2nd Generation": {"uses": DAY(1), "activities": [{"name": "Modular Repair", "kind": "heal", "formula": "1d8 + @con.mod", "target": "self", "cost": 1,
         "text": "Field maintenance: restore 1d8 + your Constitution modifier HP."}]},
-        r"^1st Generation": {"rules": [{"key": "adv.save", "value": "1", "when": "vs forced shutdown, disable or override", "label": "1st Generation"}]}},
-    # HB v0.10.172 (R-S106): a Strongroar Goliath's Boast and an Abyssal Tiefling's Shifting Face, once a day each.
-    "Goliath": {r"^Tribe Greater Goliath": {"uses": DAY(), "activities": [{"name": "Boast", "kind": "note", "cost": 1,
+        r"^1st Generation": {"rules": [{"key": "adv.save", "value": "1", "when": "vs being Charmed or controlled", "label": "1st Generation"}]}},
+    # HB v0.10.172 (R-S106): a Strongroar Goliath's Boast (once a session from HB 0.10.196) and an Abyssal Tiefling's Shifting Face (once a day).
+    "Goliath": {r"^Tribe Greater Goliath": {"uses": {**DAY(), "per": "session"}, "activities": [{"name": "Boast", "kind": "note", "cost": 1,
         "text": "Before a fight or a feat, boast aloud what you will do; the GM decides whether it is hard enough. If you do it, every ally who saw it regains 1 Luck. If you fail, you lose 1 Luck."}]}},
     "Tiefling": {r"^Abyssal": {"uses": DAY(), "activities": [{"name": "Shifting Face", "kind": "note", "cost": 1,
         "text": "Your features twist into a different face for an hour, and anyone who saw you before doesn't recognise you."}]}},
@@ -235,7 +241,7 @@ def build():
                 folded.append((a, b))
         traits = folded
         # A trait's only rule is its cantrip at creation (Tiefling, Mindryath, Genasi): one more known.
-        s["traitList"] = [{"name": a, "text": b, **({"rules": [CANTRIP]} if CANTRIP_RE.search(b) else {})} for a, b in traits]
+        s["traitList"] = [{"name": a, "text": b, **({"rules": [CANTRIP]} if CANTRIP_RE.search(b) and not re.match(r"Choose Your Blood\b", a) else {})} for a, b in traits]
         apply_powers(d["name"], s["traitList"])
         # Subtypes, bloodlines...
         choice = None

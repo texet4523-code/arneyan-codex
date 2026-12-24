@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Domain:</strong> The Black Domain</p><p><strong>Favoured weapon:</strong> Scythe</p><p><strong>Tenet:</strong> All things end, so hasten their ending.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on death-threat Intimidation.</p><p><strong>Domain Power (once per day):</strong> One creature within <strong>30ft</strong> makes a <strong>Will save</strong> or is <strong>Stunned</strong> for <strong>1 round</strong>.</p><p><strong>Standing:</strong> Your god's cult carries a message or a small bribe for you anywhere in a city.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Neutral Evil, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7527385\">Myrkul</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Domain:</strong> The Black Domain</p><p><strong>Favoured weapon:</strong> Scythe</p><p><strong>Tenet:</strong> All things end, so hasten their ending.</p><p><strong>Perk:</strong> Mindless undead ignore you unless you attack them or their master points you out.</p><p><strong>Domain Power (once per day):</strong> One creature within <strong>30ft</strong> makes a <strong>Will save</strong> or is <strong>Stunned</strong> for <strong>1 round</strong>.</p><p><strong>Standing:</strong> Your god's cult carries a message or a small bribe for you anywhere in a city.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Neutral Evil, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7527385\">Myrkul</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,21 +16,14 @@
    {
     "name": "Perk (Myrkul)",
     "level": 1,
-    "description": "<p><strong>Tenet:</strong> All things end, so hasten their ending.</p><p><strong>Advantage</strong> on death-threat Intimidation.</p><p><strong>Favoured weapon:</strong> Scythe</p>",
+    "description": "<p><strong>Tenet:</strong> All things end, so hasten their ending.</p><p>Mindless undead ignore you unless you attack them or their master points you out.</p><p><strong>Favoured weapon:</strong> Scythe</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Intimidation using death threats",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    },

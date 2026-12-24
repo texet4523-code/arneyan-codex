@@ -16,9 +16,9 @@ assert.equal(kit("Deity: Olidammara (The Laughing Rogue) (Cleric)").system.align
 const seh = kit("Deity: Sehanine Moonbow (Aspect of Corellon) (Cleric)");
 assert.match(plain(seh.system.features[0].description), /Tenet: Guide the dying on.*Advantage on saves vs charm and sleep\..*Favoured weapon: Staff/);   // HB 0.10.189: the daily power is the Domain's   // HB 0.10.184: the Aspects' own weapons
 const ladP = plain(kit("Deity: Laduguer (Aspect of Moradin) (Paladin)").system.features[0].description);
-assert.match(ladP, /Advantage on Perception checks underground/); assert.ok(!/the stone heaves/.test(ladP), "HB 0.10.189: no per-god daily power");
+assert.match(ladP, /without sleep/); assert.ok(!/the stone heaves/.test(ladP), "HB 0.10.189: no per-god daily power");
 const yon = plain(kit("Deity: Yondalla (Aspect of Chauntea) (Cleric)").system.features[0].description);
-assert.ok(/Advantage on Nature checks/.test(yon) && /Sword, Short/.test(yon) && !/entangle/.test(yon));
+assert.ok(/feeds up to ten/.test(yon) && /Sword, Short/.test(yon) && !/entangle/.test(yon));
 // Eilistraee keeps her own weapon and passive, and her old kit's id (characters with her keep working).
 const eil = kit("Deity: Eilistraee (Aspect of Corellon) (Cleric)");
 assert.equal(eil._id, "xfKMGfy3vnGPSI8R"); assert.match(plain(eil.system.features[0].description), /Favoured weapon: Sword, Broad/);

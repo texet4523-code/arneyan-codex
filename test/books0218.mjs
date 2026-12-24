@@ -40,9 +40,9 @@ for (const [a, re, per, luck] of [["Bugbear", /^Once per encounter/, "encounter"
 assert.equal(uses("Halfling", /^Lucky/).max, 3, "a Halfling's Lucky: 3 times a session");
 assert.equal(uses("Tiefling", /^Fiendish Retort/).formula, "1:1, 11:2", "twice a day from 11th");
 assert.equal(uses("Aasimar", /^Ascension/).formula, "1:0, 5:1", "from 5th");
-// The breath weapon: Reflex for half, damage = character level, the draconic type's damage.
+// The breath weapon: Reflex for half, 1d6 + character level (HB 0.10.196), the draconic type's damage.
 const breath = trait("Dragonborn", /^Draconic type/);
-assert.deepEqual([breath.save, breath.damage, breath.damageType], ["ref", "@level", "@choice"]);
+assert.deepEqual([breath.save, breath.damage, breath.damageType], ["ref", "1d6 + @level", "@choice"]);
 assert.deepEqual(anc.Dragonborn.system.choice.options.map(o => o.damageType), ["fire", "cold", "lightning", "poison", "acid"]);
 assert.deepEqual(anc.Tiefling.system.choice.options.map(o => o.damageType), ["fire", "acid", "necrotic", "cold"], "Retort's type by bloodline");
 assert.equal(trait("Tiefling", /^Fiendish Retort/).activities[0].formula, "1:1d6, 5:1d8, 9:2d6, 13:2d8, 17:3d6");
@@ -85,7 +85,7 @@ assert.ok(!ancRules("Half-Orc").some(r => /Brutal Strikes/.test(r.value)), "the 
 const P = await import("../arneyan/module/progression.mjs");
 const x = P.traitExtras(breath, { damageType: "cold" });
 assert.deepEqual(x.uses, { value: 1, max: 1, per: "day", formula: "", luck: 1 });
-assert.deepEqual([x.save, x.damage, x.damageType], ["ref", "@level", "cold"]);
+assert.deepEqual([x.save, x.damage, x.damageType], ["ref", "1d6 + @level", "cold"]);
 assert.equal(P.traitExtras(trait("Tiefling", /^Fiendish/), { damageType: "acid" }).activities[0].damageType, "acid");
 const w = P.naturalWeapon({ name: "Horns", damage: "1d8", damageType: "piercing" }, { id: "anc9", name: "Minotaur" });
 assert.equal(w.type, "weapon"); assert.equal(w.system.damage, "1d8"); assert.equal(w.flags.arneyan.grantedBy, "anc9");

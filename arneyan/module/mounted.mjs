@@ -7,7 +7,7 @@
  * - While riding, the rider has a "Mounted" effect: Horsemanship (you and your mount both hit one creature: Fortitude or Prone; HB v0.10.166) and
  *   the mounted manoeuvres, Mounted Combatant's Advantage (a reminder: against an unmounted, smaller creature), and the
  *   saddle features' reminders (Saddle-Born, Lancer's Charge, Mounted Champion, Cavalry Strike, Mounted Dead Eye,
- *   Mounted Strike). A lance's Mounted mode is switched on (one-handed), and off again on dismounting.
+ *   Passing Strike). A lance's Mounted mode is switched on (one-handed), and off again on dismounting.
  * - The mount has a "Ridden" effect from its rider's features: Advantage on saves against fear (Saddle-Born, Cavalry
  *   Strike), can't be Frightened (Mounted Combatant), attacks as part of its rider's action (Horsemanship), and Mounted Champion's
  *   AC and saves (the rider's, when better: worked out as it mounts, and again when the rider's change).
@@ -27,7 +27,7 @@ const feature = (actor, name) => features(actor).find(i => i.name === name) ?? n
 const plain = html => String(html ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
 /** Features read out as reminders while mounted (their own text). */
-export const SADDLE_NOTES = ["Saddle-Born", "Lancer's Charge", "Mounted Champion", "Cavalry Strike", "Mounted Dead Eye", "Mounted Strike"];
+export const SADDLE_NOTES = ["Saddle-Born", "Lancer's Charge", "Mounted Champion", "Cavalry Strike", "Mounted Dead Eye", "Passing Strike"];
 
 /** The rider's "Mounted" rules, from its features. Pure. */
 export function riderRules(rider) {

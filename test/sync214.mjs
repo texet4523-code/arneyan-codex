@@ -53,7 +53,7 @@ for (const u of [`Compendium.arneyan.class-features.Item.${rs._id}`, `Compendium
   assert.equal(updates[0]["system.description"], updates[1]["system.unidentifiedDescription"], "the fake still reads as the real one");
   assert.ok(!("system.description" in updates[1]), "its true text is unchanged");
 }
-assert.equal(M.BOOK_WORDS, "0.10.214");
+assert.ok(M.newerThan(M.BOOK_WORDS, "0.10.213"));
 // No editor's note shows in a journal.
 for (const j of fs.readdirSync(path.join(root, "packs-src", "rules"))) assert.ok(!fs.readFileSync(path.join(root, "packs-src", "rules", j), "utf8").includes("&lt;!--"), j);
 console.log("sync214 ok");

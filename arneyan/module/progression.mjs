@@ -212,7 +212,7 @@ export async function syncKitFeatures(actor, kit, options = { arneyanGrant: true
         ...(f.abilityChoice?.options?.length ? { abilityChoice: foundry.utils.deepClone(f.abilityChoice) } : {}),
         // A weapon pick (as Weapon Specialisation's) goes with it, so the new feature asks which weapon.
         ...(String(f.weaponChoice?.max ?? "").trim() ? { weaponChoice: foundry.utils.deepClone(f.weaponChoice) } : {}),
-        // An aura it gives (Watchful, Fey Warding: QoL Batch E).
+        // An aura it gives (Fey Warding: QoL Batch E).
         ...(f.auras?.length ? { auras: foundry.utils.deepClone(f.auras) } : {}),
         // Options to pick (Reinforced Frame's damage type, Dragon Line), nothing picked yet: the sheet asks.
         ...(f.optionChoice?.options?.length ? { optionChoice: { ...foundry.utils.deepClone(f.optionChoice), value: [] } } : {}) },
@@ -1309,6 +1309,7 @@ export function traitExtras(t, choice = null) {
   if (t.uses) out.uses = { value: Number(t.uses.max) || 0, max: Number(t.uses.max) || 0, per: t.uses.per ?? "", formula: t.uses.formula ?? "", luck: Number(t.uses.luck) || 0 };
   if (t.activities?.length) out.activities = t.activities.map(a => ({ ...a, ...(a.damageType ? { damageType: type(a.damageType) } : {}) }));
   if (t.applies?.length) out.applies = foundry.utils.deepClone(t.applies);
+  if (t.optionChoice?.options?.length) out.optionChoice = foundry.utils.deepClone(t.optionChoice);
   if (t.save) out.save = t.save;
   if (t.damage) out.damage = t.damage;
   if (t.damageType) out.damageType = type(t.damageType);

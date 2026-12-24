@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-holy-symbol.svg",
  "system": {
-  "description": "<p><strong>Domain:</strong> The Black Domain</p><p><strong>Favoured weapon:</strong> Dagger</p><p><strong>Tenet:</strong> Kill as a sacred act, and let no death be wasted.</p><p><strong>Perk:</strong> <strong>Advantage</strong> on Perception checks against wounded or fleeing creatures.</p><p><strong>Domain Power (once per day):</strong> One creature within <strong>30ft</strong> makes a <strong>Will save</strong> or is <strong>Stunned</strong> for <strong>1 round</strong>.</p><p><strong>Standing:</strong> Your god's cult carries a message or a small bribe for you anywhere in a city.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Neutral Evil, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7241533\">Bhaal</a> in the World of Arneyan wiki.</p>",
+  "description": "<p><strong>Domain:</strong> The Black Domain</p><p><strong>Favoured weapon:</strong> Dagger</p><p><strong>Tenet:</strong> Kill as a sacred act, and let no death be wasted.</p><p><strong>Perk:</strong> You can tell how, when and with what any corpse was killed.</p><p><strong>Domain Power (once per day):</strong> One creature within <strong>30ft</strong> makes a <strong>Will save</strong> or is <strong>Stunned</strong> for <strong>1 round</strong>.</p><p><strong>Standing:</strong> Your god's cult carries a message or a small bribe for you anywhere in a city.</p><p class=\"arn-note arn-b4-note\"><strong>Allegiance:</strong> Neutral Evil, the god's alignment, held while the god favours you. <strong>Tenets:</strong> on <a href=\"https://app.kanka.io/w/198952/entities/7241533\">Bhaal</a> in the World of Arneyan wiki.</p>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,21 +16,14 @@
    {
     "name": "Perk (Bhaal)",
     "level": 1,
-    "description": "<p><strong>Tenet:</strong> Kill as a sacred act, and let no death be wasted.</p><p><strong>Advantage</strong> on Perception checks against wounded or fleeing creatures.</p><p><strong>Favoured weapon:</strong> Dagger</p>",
+    "description": "<p><strong>Tenet:</strong> Kill as a sacred act, and let no death be wasted.</p><p>You can tell how, when and with what any corpse was killed.</p><p><strong>Favoured weapon:</strong> Dagger</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
     "save": "",
-    "rules": [
-     {
-      "key": "adv.skill",
-      "value": "1",
-      "when": "Perception vs wounded or fleeing creatures",
-      "label": ""
-     }
-    ],
+    "rules": [],
     "toggle": false,
     "active": false
    },
