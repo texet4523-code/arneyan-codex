@@ -84,6 +84,17 @@ export const PROMPTS = [
 /** Has a once-a-round prompt (`once`: its key) been used this round? Outside a fight nothing is counted. Pure. */
 export const onceStamp = combat => (combat?.started ? `${combat.id}.${combat.round}` : null);
 const onceBusy = new Set();
+/**
+ * May a card's once-a-round use still be made? `stamp`: the card's round ("<combat>.<round>"), `used` the last round it was
+ * used for, `now` the round it is. A hit at the end of a round can still be answered in the next. "" or why not. Pure.
+ */
+export function onceNo(stamp, used, now) {
+  const read = s => { const m = String(s ?? "").match(/^(.*)\.(\d+)$/); return m ? { id: m[1], round: Number(m[2]) } : null; };
+  const c = read(stamp), u = read(used), n = read(now);
+  if (used === stamp || (c && u && u.id === c.id && u.round >= c.round)) return "used this round already";
+  if (c && n && (n.id !== c.id || n.round > c.round + 1)) return "that hit was rounds ago";
+  return "";
+}
 const usedOnce = (actor, key) => { const now = onceStamp(combatFor(actor)); return !!now && actor?.flags?.[SYS]?.ootOnce?.[key] === now; };
 
 /** Brace's reduction: 1d6 + half the Fighter level (round down). */
@@ -104,7 +115,8 @@ export const auraFeet = level => (level >= 20 ? 50 : level >= 15 ? 30 : 10);
  * further. At 1st level there is no aura yet, but an Order Power that reaches it works within 10ft (HB 0.10.195).
  */
 export function auraReach(actor, level = levelIn(actor, "Paladin")) {
-  const has = n => [...(actor?.items ?? [])].some(i => i?.name === n);
+  // (The Cleric's kit of the same god names its perk the same, and has no aura.)
+  const has = n => [...(actor?.items ?? [])].some(i => i?.name === n && !/\(Cleric\)/.test(String(i.system?.className ?? "")));
   if (level < 1) return 0;
   if (level < 2) return 10;
   if (has("Perk (Torm)")) return level >= 15 ? auraFeet(level) + 20 : 30;
@@ -423,8 +435,9 @@ export function registerOutOfTurn() {
         const once = btn.dataset.once;
         if (once) {
           const stamp = btn.dataset.stamp || `card.${message.id}`, busy = `${actor.uuid}|${once}|${stamp}`;
-          if (actor.flags?.[SYS]?.ootOnce?.[once] === stamp || onceBusy.has(busy)) return ui.notifications.warn(`${item.name}: ${btn.dataset.stamp ? "used this round already" : "used on this hit already"}.`);
-          if (btn.dataset.stamp && onceStamp(combatFor(actor)) !== btn.dataset.stamp) return ui.notifications.warn(`${item.name}: that hit was in an earlier round.`);
+          const used = actor.flags?.[SYS]?.ootOnce?.[once];
+          const no = onceBusy.has(busy) || used === stamp ? "used already" : btn.dataset.stamp ? onceNo(stamp, used, onceStamp(combatFor(actor))) : "";
+          if (no) return ui.notifications.warn(`${item.name}: ${no}.`);
           onceBusy.add(busy);
           try { await actor.setFlag(SYS, `ootOnce.${once}`, stamp); } catch { /* the use still counts here */ }
         }
@@ -450,8 +463,8 @@ export function registerOutOfTurn() {
         if (after < 0 && after + back <= 0) await actor.update({ "system.attributes.hp.value": after + back });
         else await actor.applyDamage(after < 0 ? after + back : back, { mult: -1 });
         // The reduced hit never took it below half HP: the Survivor's extra die it readied isn't due yet.
-        const h = actor.getFlag?.(SYS, "hardToKill");
-        if (h?.ready && h.hp === after && after + back >= (Number(actor.system?.attributes?.hp?.max) || 0) / 2) await actor.unsetFlag(SYS, "hardToKill").catch(() => null);
+        const h = actor.getFlag?.(SYS, "hardToKill"), hpNow = actor.system?.attributes?.hp ?? {};
+        if (h?.ready && h.hp === after && Number(hpNow.value) >= (Number(hpNow.max) || 0) / 2) await actor.unsetFlag(SYS, "hardToKill").catch(() => null);
         return roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(item.img)}" alt=""> <span>${esc(item.name)}</span></header><p>The hit is reduced by ${roll.total}: ${esc(actor.name)} gets ${back} HP back${back < roll.total ? ` (all the hit took)` : ""}.</p></div>` });
       }
       // An option that is part of a bigger feature (Living Shield, one of the Eldritch Invocations): a card saying it's used.

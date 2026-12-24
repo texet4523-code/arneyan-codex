@@ -55,6 +55,15 @@ for (const k of kits) for (const x of k.system.features) for (const a of x.activ
   globalThis.game.combats = old;
 }
 
+assert.equal(O.onceNo("c.3", "c.2", "c.4"), "", "a hit at the end of a round, answered in the next");
+assert.ok(O.onceNo("c.3", "c.3", "c.4") && O.onceNo("c.3", "c.4", "c.4") && O.onceNo("c.3", undefined, "c.5") && O.onceNo("c.3", "", "d.1"));
+{
+  const A = await import("../arneyan/module/auras.mjs"), auras = cf.find(x => x.name === "Auras").system.auras;
+  const pal = (lvl, perk, cls = "", defs = auras) => ({ system: {}, effects: [], items: [{ type: "class", name: "Paladin", system: { levels: lvl } }, { id: "a", type: "ability", name: "Auras", system: { className: "Paladin", auras: defs } }, ...(perk ? [{ type: "ability", name: perk, system: { className: cls } }] : [])] });
+  const at = (...a) => A.aurasOf(pal(...a)).find(x => x.def.key === "devotion")?.radius;
+  assert.deepEqual([at(9), at(9, "Perk (Torm)"), at(15, "Perk (Torm)"), at(9, "Perk (Torm)", "Deity: Torm (Cleric)"), at(9, "", "", auras.map(d => ({ ...d, radius: 5 })))], [10, 30, 50, 10, 5]);
+}
+
 /* Fated Survivor: burned Luck stops at 1, once a session. */
 {
   const feat = left => ({ type: "feat", name: "Fated Survivor", system: { uses: { per: "session", max: 1, value: left } } });
