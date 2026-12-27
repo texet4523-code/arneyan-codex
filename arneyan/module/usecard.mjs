@@ -20,6 +20,7 @@
  *   { t: "form", uuid }                  a shape it took, dropped
  */
 import { unset } from "./compat.mjs";
+import { shownName } from "./names.mjs";
 
 const SYS = "arneyan";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -27,6 +28,9 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 /* -------------------------------------------- */
 /*  The cost line, and who sees a card          */
 /* -------------------------------------------- */
+
+/** "Ingenuity Points", or "Ingenuity Point" for one. Pure. */
+const amountOf = (n, label) => (n === 1 ? String(label).replace(/ Points$/, " Point") : label);
 
 /**
  * A use card's cost line (R-F67: always shown, the same words for every pool): "Cost: 1 Patron Favour (2 left)",
@@ -38,7 +42,7 @@ export function costText(counted, cost = 0, { own = "", per = "", extra = [] } =
   const n = Number(cost) || 0;
   if (n > 0 && counted) {
     const left = Math.max(0, counted.value - n);
-    parts.push(counted.label === "uses" ? `${n} use${n === 1 ? "" : "s"} (${left} of ${counted.max} left)` : `${n} ${counted.label} (${left} left)`);
+    parts.push(counted.label === "uses" ? `${n} use${n === 1 ? "" : "s"} (${left} of ${counted.max} left)` : `${n} ${amountOf(n, counted.label)} (${left} left)`);
   } else if (own) parts.push(`its own count (${own})`);
   else if (per) parts.push(`once per ${per}`);
   parts.push(...extra.filter(Boolean));
@@ -134,7 +138,7 @@ export function undoChange(e, doc) {
     const u = sys.uses ?? {}, max = Number(u.max) || 0, now = Number(u.value) || 0;
     const to = Math.max(0, max > 0 ? Math.min(Math.max(max, now), now + n) : now + n);
     if (to === now) return null;
-    const k = Math.abs(to - now), what = e.label === "uses" || !e.label ? `${k} use${k === 1 ? "" : "s"} of ${doc.name}` : `${k} ${e.label}`;
+    const k = Math.abs(to - now), what = e.label === "uses" || !e.label ? `${k} use${k === 1 ? "" : "s"} of ${doc.name}` : `${k} ${amountOf(k, e.label)}`;
     return { update: { "system.uses.value": to }, line: to > now ? `${what} back` : `${what} taken off again` };
   }
   if (e?.t === "luck") {
@@ -156,7 +160,7 @@ export function undoChange(e, doc) {
   }
   if (e?.t === "hp" && n) {
     const hp = sys.attributes?.hp ?? {}, now = Number(hp.value) || 0, to = n > 0 ? now - n : Math.min(Math.max(now, Number(hp.max) || now), now - n);
-    return to === now ? null : { update: { "system.attributes.hp.value": to }, line: `${doc.name} back to ${to} HP` };
+    return to === now ? null : { update: { "system.attributes.hp.value": to }, line: `${shownName(doc)} back to ${to} HP` };
   }
   if (e?.t === "burn" && ["str", "dex", "con"].includes(e.key)) {
     const now = Number(get(doc?._source ?? doc, `system.abilities.${e.key}.burn`)) || 0, to = Math.max(0, now - n);
@@ -177,7 +181,7 @@ export function mayUndo(doc, user) {
 async function undoEntry(e, doc) {
   if (!doc) return "";
   if (e.t === "effect") {
-    const on = doc.parent?.name ?? "";
+    const on = doc.parent ? shownName(doc.parent) : "";
     if (doc.documentName !== "ActiveEffect") return "";
     await doc.delete();
     return `${doc.name} off${on ? ` ${on}` : ""}`;
@@ -186,7 +190,7 @@ async function undoEntry(e, doc) {
     const data = (Array.isArray(e.effects) ? e.effects : []).slice(0, 30).filter(x => x && !doc.effects?.has?.(x._id));
     if (!data.length) return "";
     await doc.createEmbeddedDocuments("ActiveEffect", data, { keepId: true });
-    return `${data.map(x => x.name).join(", ")} back on ${doc.name}`;
+    return `${data.map(x => x.name).join(", ")} back on ${shownName(doc)}`;
   }
   if (e.t === "work" || e.t === "workback") {
     const L = await import("./ledgers.mjs");

@@ -3,7 +3,7 @@
  * and a socket so players can apply damage and effects to creatures they don't own.
  */
 import { ARNEYAN } from "./config.mjs";
-import { shownName } from "./names.mjs";
+import { shownName, nameForMe } from "./names.mjs";
 import { spellTargets } from "./targeting.mjs";
 import { burnLuck, damageRoll, outcomeFor, secondDie } from "./rolls.mjs";
 import { regenerate, turnReminder } from "./qol.mjs";
@@ -224,7 +224,7 @@ export async function applyWithReport(actors, data, { caster = null, source = ""
   const undo = effectUndo(actors, was, created), took = a => undo.some(e => e.uuid === a.uuid);
   const list = immune ? actors : actors.filter(took);
   if (list.length) report({ source: caster?.name ?? source, what, speaker: ChatMessage.getSpeaker({ actor: caster }), undo, appliedBy: appliedBy ?? game.user.id, useCard: card },
-    list.map(a => (data.statuses?.length && !took(a)) ? `${a.name} is immune to ${data.name}` : `${data.name} on ${a.name}${rounds ? ` for ${rounds} round${rounds === 1 ? "" : "s"}` : ""}${data.statuses?.length ? ` (${data.statuses.map(s => ARNEYAN.conditions[s]?.name ?? s).join(", ")})` : ""}`), "wand-sparkles");
+    list.map(a => (data.statuses?.length && !took(a)) ? `${shownName(a)} is immune to ${data.name}` : `${data.name} on ${shownName(a)}${rounds ? ` for ${rounds} round${rounds === 1 ? "" : "s"}` : ""}${data.statuses?.length ? ` (${data.statuses.map(s => ARNEYAN.conditions[s]?.name ?? s).join(", ")})` : ""}`), "wand-sparkles");
   return created;
 }
 
@@ -455,7 +455,7 @@ async function undoEntries(entries) {
         const c = undoChange({ t: "stat", key, was, now }, a);
         if (c) { await a.update(c.update); off.push(c.line); }
       }
-      if (off.length) lines.push(`${a.name}: ${off.join(", ")} off`);
+      if (off.length) lines.push(`${shownName(a)}: ${off.join(", ")} off`);
       continue;
     }
     const value = Number(e.value), temp = Number(e.temp);
@@ -468,7 +468,7 @@ async function undoEntries(entries) {
       ...(e.soloPhase && Number(e.soloPhase.n) !== Number(a.flags?.[SYS]?.soloPhase?.n ?? 1) ? { [`flags.${SYS}.soloPhase`]: e.soloPhase } : {}) },
       { arneyanUndo: true });
     if (e.soloPhase) await phaseMarker(a).catch(() => null);
-    lines.push(`${a.name} back to ${value} HP`);
+    lines.push(`${shownName(a)} back to ${value} HP`);
   }
   if (lines.length) report({ source: "Undo" }, lines, "rotate-left");
 }
@@ -844,7 +844,7 @@ function goesNow(message, kinds) {
   const chosen = new Set([...(game.user.targets ?? [])].map(t => t.actor?.uuid));
   const who = (list, spell = "", own = "your selected token") => {
     const ok = spell ? spellTargets(spell, list, { notify: false }) : list;
-    return { names: ok.map(a => shownName(a)), none: list.length && !ok.length ? "the spell can't affect them" : "", how: targeted && ok.every(a => chosen.has(a.uuid)) ? "" : own };
+    return { names: ok.map(a => nameForMe(a)), none: list.length && !ok.length ? "the spell can't affect them" : "", how: targeted && ok.every(a => chosen.has(a.uuid)) ? "" : own };
   };
   const out = [];
   const picked = () => targetedThenSelected(message, { quiet: true });

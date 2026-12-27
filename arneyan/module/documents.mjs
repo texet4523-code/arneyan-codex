@@ -1505,6 +1505,9 @@ export class ArneyanActor extends Actor {
   }
 }
 
+/** Pools with a name of their own: used straight from the feature (a signature blast), the cost still says the name. */
+const POOL_NAMES = new Set(["Patron Favour", "Ingenuity Points", "Ki", "Glamour"]);
+
 /** "1st", "2nd", "13th". */
 const ordinalOf = n => `${n}${n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
 
@@ -2180,7 +2183,7 @@ export class ArneyanItem extends Item {
     const store = this.usesStore;
     const u = store?.system.uses;
     if (!store || !(Number(u?.max) > 0)) return null;
-    return { item: store, value: Number(u.value) || 0, max: Number(u.max) || 0, label: store === this ? "uses" : store.name };
+    return { item: store, value: Number(u.value) || 0, max: Number(u.max) || 0, label: store === this && !POOL_NAMES.has(this.name) ? "uses" : store.name };
   }
 
   /** A `switch.temp` rule's temporary HP, given when the switch goes on (kept if it already has more). The line for chat. */

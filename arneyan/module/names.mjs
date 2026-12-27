@@ -7,3 +7,9 @@ export function shownName(actor) {
   const tok = actor.token ?? actor.getActiveTokens?.(false, true)?.[0] ?? null;
   return (tok?.document ?? tok)?.name || actor.name || "";
 }
+
+/** The same for this user: the GM reads an unknown monster's own name, on lines only the GM's screen shows. */
+export function nameForMe(actor) {
+  const shown = shownName(actor);
+  return globalThis.game?.user?.isGM && /^Unknown\b/.test(shown) ? actor.name || shown : shown;
+}

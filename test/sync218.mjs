@@ -162,4 +162,15 @@ assert.match(src("chat.mjs"), /: effectGoes\(item, message\);[\s\S]*isContentVis
 /* Every spend has a card with its cost: no module spends a use and posts a bare line. */
 for (const f of ["artificer.mjs", "blast.mjs", "legion.mjs", "marks.mjs", "outofturn.mjs", "reroll.mjs", "riders.mjs", "transform.mjs"]) assert.match(src(f), /costHtml|spendCard/, `${f} shows what it spends`);
 assert.match(src("arneyan.mjs"), /registerMetamagic\(\);[\s\S]{0,160}registerUseFoot\(\);/, "the foot goes on last");
+/* A pool used from its own feature is called by its name; the GM reads an unknown monster's own name, the players don't. */
+{
+  const fav = Object.create(D.ArneyanItem.prototype);
+  for (const [k, v] of Object.entries({ name: "Patron Favour", type: "ability", actor, system: { uses: { value: 2, max: 2 } } })) Object.defineProperty(fav, k, { value: v });
+  assert.equal(fav._costLine(fav.usesCount, 1), "Cost: 1 Patron Favour (1 left)");
+  assert.equal(U.costText({ value: 4, max: 5, label: "Ingenuity Points" }, 1), "Cost: 1 Ingenuity Point (3 left)");
+  assert.equal(U.costText({ value: 4, max: 5, label: "Ingenuity Points" }, 2), "Cost: 2 Ingenuity Points (2 left)");
+  const N = await import("../arneyan/module/names.mjs");
+  const orc = { name: "Orc", token: { name: "Unknown creature" } };
+  globalThis.game.user = gm; assert.equal(N.nameForMe(orc), "Orc"); globalThis.game.user = me; assert.equal(N.nameForMe(orc), "Unknown creature");
+}
 console.log("sync218 ok");

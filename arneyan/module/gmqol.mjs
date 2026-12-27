@@ -23,7 +23,7 @@ import { partyMembers } from "./party.mjs";
 import { itemToChat } from "./expand.mjs";
 import { unset } from "./compat.mjs";
 import { modeFromEvent } from "./rolls.mjs";
-import { shownName } from "./names.mjs";
+import { shownName, nameForMe } from "./names.mjs";
 
 const SYS = "arneyan";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -477,9 +477,9 @@ function saveButtonOdds(message, root) {
     const parts = actors.map(a => {
       const o = saveOdds(a, key);
       if (!o) return null;
-      if (o.fail) return `${esc(shownName(a))} 0%`;
+      if (o.fail) return `${esc(nameForMe(a))} 0%`;
       const mode = forced ? (o.mode > 0 ? 0 : -1) : o.mode;
-      return `${esc(shownName(a))} ${pct(chanceOf(o.bonus, dc, mode))}`;
+      return `${esc(nameForMe(a))} ${pct(chanceOf(o.bonus, dc, mode))}`;
     }).filter(Boolean);
     if (!parts.length) continue;
     const line = document.createElement("div");
