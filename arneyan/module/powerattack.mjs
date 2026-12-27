@@ -4,9 +4,10 @@
  * switch on or declare, no Disadvantage, and not a rider, so it joins a hit that carries one.
  *
  * The attack card's damage button reads its own roll against each target's AC. The die joins the damage by itself when
- * every creature hit was beaten by 5; it is a button on the damage card when only some were, when an AC isn't known, or
- * for a one-handed Heavy weapon that may be held in two hands. Once a round is counted in a fight, by attack card: the
- * same card's critical or second roll keeps the die, a later attack's doesn't get it.
+ * the one creature hit was beaten by 5. It is a button on the damage card when an AC isn't known, when the roll hit
+ * several (the die is for one of them), or for a one-handed Heavy weapon that may be held in two hands. Once a round is
+ * counted in a fight, by attack card and by the round of the attack: the same card's critical or second roll keeps the
+ * die, a later attack's doesn't get it, and an attack that a second d20 turned into less gives the use back.
  */
 import { isTwoHanded } from "./effects.mjs";
 import { outcomeFor } from "./rolls.mjs";
@@ -17,7 +18,8 @@ const SYS = "arneyan";
 export const POWER_ATTACK = "power-attack";
 const MARGIN = 5;
 
-const feat = actor => [...(actor?.items ?? [])].find(i => i.type === "feat" && i.name === "Power Attack") ?? null;
+// (A copy kept from before, still a switch with its own Disadvantage and reminder, works its own way.)
+const feat = actor => [...(actor?.items ?? [])].find(i => i.type === "feat" && i.name === "Power Attack" && !i.system?.toggle) ?? null;
 
 /**
  * The extra die for a hit with this weapon: { formula: "1d12", held }, or null. `dice`: the weapon's own dice on this
@@ -29,54 +31,65 @@ export function powerAttackDie(actor, item, dice, { include = [] } = {}) {
   if (!size) return null;
   const held = isTwoHanded(item, { include });
   // In one hand for certain: a Lance while mounted, or a Versatile weapon until its two-handed die is asked for.
-  if (!held && (item.system?.toggle && item.system?.active || /\b(versatile|one[- ]handed)\b/i.test(item.system?.traits ?? ""))) return null;
+  if (!held && (item.system?.toggle && item.system?.active && /^mounted$/i.test(String(item.system?.modeLabel ?? "").trim()) || /\b(versatile|one[- ]handed)\b/i.test(item.system?.traits ?? ""))) return null;
   return { formula: `${(Number(actor.system?.level) || 1) >= 10 ? 2 : 1}d${size}`, held };
 }
 
 /**
- * Whether an attack roll beat the ACs it hit by 5: { state, who }. "all": every creature hit; "some": these (`who`), or
- * these whose AC isn't known; "ask": nothing to compare; "none". `f`: the attack card's flags; `only`: one target's uuid.
+ * Whether an attack roll beat the AC it hit by 5: { state, who: [{ name, uuid }] }. "all": the one creature hit; "some":
+ * several were hit, and these can take the die; "ask": nothing to compare, or Armour Piercing (up to 2 AC the card
+ * doesn't count) could make the difference; "none". `f`: the attack card's flags; `only`: one target's uuid.
  */
-export function powerAttackHit(f, only = null) {
+export function powerAttackHit(f, { only = null, item = null } = {}) {
   const targets = (f?.targets ?? []).filter(t => !only || t.uuid === only);
-  if (!targets.length) return { state: "ask", who: "" };
+  if (!targets.length) return { state: "ask", who: [] };
   const total = (Number(f.total) || 0) + (Number(f.luckBurned) || 0);
+  const slack = /armou?r piercing/i.test(String(item?.system?.traits ?? "")) ? 2 : 0;
   const known = t => t.ac !== null && t.ac !== undefined && t.ac !== "";
   const hits = targets.filter(t => !["failure", "nat1"].includes(outcomeFor(total, f.natural, t.ac, "attack")));
-  const by5 = hits.filter(t => known(t) && total - Number(t.ac) >= MARGIN), unknown = hits.filter(t => !known(t));
-  if (!by5.length && !unknown.length) return { state: "none", who: "" };
-  if (by5.length === hits.length) return { state: "all", who: "" };
-  if (!by5.length && unknown.length === hits.length) return { state: "ask", who: "" };
-  return { state: "some", who: [...by5, ...unknown].map(t => t.name).join(", ") };
+  const may = hits.filter(t => !known(t) || total - Number(t.ac) >= MARGIN - slack);
+  if (!may.length) return { state: "none", who: [] };
+  if (hits.length > 1) return { state: "some", who: may.map(({ name, uuid }) => ({ name, uuid })) };
+  return { state: known(may[0]) && total - Number(may[0].ac) >= MARGIN ? "all" : "ask", who: [] };
 }
 
 /** What a damage roll needs to know from its attack card (kept on the damage card for its second roll). */
-export const powerAttackFrom = (message, only = null) => ({ ...powerAttackHit(message?.flags?.[SYS], only), card: message?.id ?? "" });
+export const powerAttackFrom = (message, opts = {}) => ({ ...powerAttackHit(message?.flags?.[SYS], opts), card: message?.id ?? "", round: message?.flags?.[SYS]?.stamp ?? "" });
 
-const roundOf = combat => (combat?.started ? `${combat.id}.${combat.round}` : "");
-/** Has another attack this round had the die already? Outside a fight nothing is counted. */
-export function powerAttackUsed(actor, card = "") {
-  const now = roundOf(combatFor(actor)), was = actor?.flags?.[SYS]?.powerAttack;
-  return !!now && was?.round === now && was.card !== card;
+/** The round now ("<combat>.<round>"), or "" outside a fight, where nothing is counted. */
+export const roundNow = actor => { const c = combatFor(actor); return c?.started ? `${c.id}.${c.round}` : ""; };
+const usesOf = actor => { const u = actor?.flags?.[SYS]?.powerAttack; return Array.isArray(u) ? u : []; };
+/** Did an attack card that used the die stop beating the AC by 5 afterwards (a second d20)? Its use is free again. */
+const undone = card => { const m = globalThis.game?.messages?.get?.(card), f = m?.flags?.[SYS]; return f?.kind === "attack" && (f.targets ?? []).length > 0 && powerAttackHit(f, { item: { system: { traits: "Armour Piercing" } } }).state === "none"; };
+/** Has another attack made in this round had the die already? */
+export function powerAttackUsed(actor, { card = "", round = "" } = {}) {
+  return !!round && usesOf(actor).some(u => u.round === round && u.card !== card && !undone(u.card));
 }
-/** Mark this round's as used by this attack card. */
-export async function markPowerAttack(actor, card = "") {
-  const round = roundOf(combatFor(actor)), was = actor?.flags?.[SYS]?.powerAttack;
-  if (!round || !actor.isOwner || (was?.round === round && was.card === card)) return;
-  await actor.setFlag(SYS, "powerAttack", { round, card }).catch(() => null);
+/** Mark the attack's round as used by its card (the last few are kept: damage can be rolled after the round ends). */
+export async function markPowerAttack(actor, { card = "", round = "" } = {}) {
+  const uses = usesOf(actor);
+  if (!round || !actor.isOwner || uses.some(u => u.round === round && u.card === card)) return;
+  await actor.setFlag(SYS, "powerAttack", [...uses, { round, card }].slice(-6)).catch(() => null);
 }
 
 /**
- * What Power Attack does to one damage roll: { term } (the die, on the roll), { offer } (a button), { note } or {}.
- * `attack`: powerAttackFrom of the attack card, or null for damage rolled from the sheet.
+ * What Power Attack does to one damage roll: { term } (the die, on the roll; `only`, the one creature that card is then
+ * for), { offers } (buttons) or { note }. `attack`: powerAttackFrom of the attack card, or null for damage rolled from
+ * the sheet.
  */
 export function powerAttackOn(actor, item, dice, { include = [], attack = null } = {}) {
   const die = powerAttackDie(actor, item, dice, { include });
-  const { state = "ask", who = "", card = "" } = attack ?? {};
+  const { state = "ask", who = [] } = attack ?? {};
   if (!die || state === "none") return {};
-  const asked = include.includes(POWER_ATTACK), sure = state === "all" && die.held;
-  if (powerAttackUsed(actor, card)) return asked || sure ? { note: "Power Attack: already used this round, so no extra die." } : {};
-  if (asked || sure) return { term: { label: "Power Attack", value: `+${die.formula}` } };
-  const when = [...(die.held ? [] : ["held in two hands"]), ...(state === "all" ? [] : state === "some" ? [`only against ${who}, where the attack roll beat the AC by 5 or more`] : ["the attack roll beat the AC by 5 or more"])];
-  return { offer: { formula: die.formula, type: item.system.damageType, when: `Power Attack: ${when.join(", and ")}`, key: POWER_ATTACK } };
+  const asked = include.find(k => String(k).startsWith(POWER_ATTACK)), sure = state === "all" && die.held;
+  if (powerAttackUsed(actor, attack ?? {})) return asked || sure ? { note: "Power Attack: already used this round, so no extra die." } : {};
+  const term = { label: "Power Attack", value: `+${die.formula}` };
+  if (asked && state === "some") {
+    const only = who.find(w => asked === `${POWER_ATTACK}:${w.uuid}`);
+    return only ? { term, only, note: `This card is for ${only.name} alone (Power Attack). The first card's damage is for the others hit: select them and Alt-click.` } : {};
+  }
+  if (asked || sure) return { term };
+  const hands = die.held ? "" : "held in two hands", offer = (when, key) => ({ formula: die.formula, type: item.system.damageType, when: `Power Attack: ${[when, hands].filter(Boolean).join(", ")}`, key });
+  if (state === "some") return { offers: who.map(w => offer(`against ${w.name} alone`, `${POWER_ATTACK}:${w.uuid}`)) };
+  return { offers: [offer(state === "all" ? "" : "the attack roll beat the AC by 5 or more", POWER_ATTACK)] };
 }

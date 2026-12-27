@@ -36,7 +36,7 @@ Conventions used:
 - **Perceptive Grit** (Feat, General Path) - +1 Wis; Advantage reminder on Perception vs surprise. Manual: none. [high]
 - **Point-Blank Terror** (Feat, Specialist Path) - Reminder on attack cards. Manual: No key to cancel a specific Disadvantage; remove it by hand. [medium]
 - **Potent Casting** (Feat, Arcane & Devout Path) - Reminder on spell cards. Manual: Once-per-encounter use and the target's Disadvantage. [medium]
-- **Power Attack** (Feat, Martial Path, toggle) - Toggle: Disadvantage on melee attacks and a damage reminder. Manual: Extra weapon dice (die size varies); Heavy two-handed weapon only; Advantage cannot cancel it, which the engine will not enforce. [medium]
+- **Power Attack** (Feat, Martial Path, passive) - HB 0.10.198: no rules of its own; the extra die comes from the attack card (powerattack.mjs). [high]
 - **Predator** (Feat, Specialist Path) - Advantage reminder on Stealth; +1d6 reminder on Sneak Attack damage. Manual: none. [high]
 - **Shield Bash** (Feat, Martial Path, applies) - Applies Prone to the target on a failed Fortitude save. Manual: The save roll; shield and size limits. [medium]
 - **Shield Expert** (Feat, Martial Path) - +1 AC reminder with a shield; Reflex reminder. Manual: Shield bonus to Reflex (no formula for the shield's bonus); engine cannot tell if a shield is held. [medium]

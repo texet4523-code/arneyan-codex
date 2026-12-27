@@ -192,7 +192,8 @@ export async function secondDie(message, dir) {
   // A chosen Disadvantage (K89) is never cancelled.
   if (dir > 0 && flags.chosenDis) return;
   const cancel = !!flags.mode && Math.sign(flags.mode) === -Math.sign(dir) && (flags.dice ?? []).length >= 2;
-  if (flags.mode && !cancel) return;
+  // (A card from before HB 0.10.198 may still offer to turn its Power Attack off.)
+  if (flags.mode && !cancel) return flags.paDis ? ui.notifications.info("Power Attack no longer gives Disadvantage: this older card stays as it was rolled.") : undefined;
   message._arnSecond = true;  // one at a time: Advantage then Disadvantage before the card updates rolls only once
   let second = 0;
   if (!cancel) {
@@ -422,9 +423,9 @@ export async function luckCheck(actor, event) {
     flags: { [SYS]: { kind: "luck", natural: n, luck, mode, dice: (roll.dice?.[0]?.results ?? []).map(r => r.result) } } }, { rollMode: game.settings.get("core", "rollMode") });
 }
 
-/** A formula's dice alone, for a critical's second roll ("1d8 + 3" gives "1d8"; "2d6r1 + 1d4" gives "2d6r1 + 1d4"). Pure. */
+/** A formula's dice alone, for a critical's second roll ("1d8 + 3" gives "1d8"; "2d6r<=2 + 1d4" gives "2d6r<=2 + 1d4"). Pure. */
 export function critDice(formula) {
-  return [...String(formula ?? "").matchAll(/(\d*)d(\d+)((?:[a-z]+\d*)*)/gi)].map(m => m[0]).join(" + ");
+  return [...String(formula ?? "").matchAll(/(\d*)d(\d+)((?:[a-z]+(?:[<>]=?|=)?\d*)*)/gi)].map(m => m[0]).join(" + ");
 }
 
 /** Maximum of the dice in a formula, e.g. "1d8+1d6" gives 14. */
@@ -490,7 +491,7 @@ export async function damageRoll({ actor, item = null, title, formula, mod = 0, 
     if (dice) {
       let doubled = false;
       try { doubled = !!game.settings.get(SYS, "doubledCrits"); } catch { doubled = false; }
-      if (doubled) pieces[0] = { ...pieces[0], value: String(pieces[0].value).replace(/(\d*)d(\d+)((?:[a-z]+\d*)*)/gi, m => `(${m})*2`) };
+      if (doubled) pieces[0] = { ...pieces[0], value: String(pieces[0].value).replace(/(\d*)d(\d+)((?:[a-z]+(?:[<>]=?|=)?\d*)*)/gi, m => `(${m})*2`) };
       else pieces.push({ label: "Critical (weapon dice rolled again)", value: dice });
     }
   }

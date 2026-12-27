@@ -4,9 +4,9 @@ import { areaButton } from "./areas.mjs";
 import { isTouchAttack, touchLabel, touchParts, touchApplies, CURES, REVERSED_ONLY, TOUCH_THEN_SAVE, RANGED_TOUCH, thenSaveName, reverseBarred } from "./touch.mjs";
 import { ARNEYAN } from "./config.mjs";
 import { servantOf, godOf, lostToForsaken, strainedKey, highestSlotLevel, isTurnUndead, annotateAllegiance, itemNamesAlignment } from "./favour.mjs";
-import { d20Roll, luckCheck, damageRoll, modeFromEvent, resolveFormula, manualAdvantage, payBurnedLuck } from "./rolls.mjs";
+import { d20Roll, luckCheck, damageRoll, modeFromEvent, resolveFormula, payBurnedLuck } from "./rolls.mjs";
 import { applyHomeMade, homeMadeOf, homeMadeText } from "./wizard.mjs";
-import { powerAttackOn, markPowerAttack } from "./powerattack.mjs";
+import { powerAttackOn, markPowerAttack, roundNow } from "./powerattack.mjs";
 import { setClassLevel, syncKitFeatures, removeGrants, firstLevelSetup, firstLevelSetupRunning, promptSkill, ancestrySetup, LUCK_FEATS, syncLuckFeats, removeLuckFeat, newLuckRecord, levelChangeRunning } from "./progression.mjs";
 import { stampOnCreate, stampOf, tracked } from "./migrate.mjs";
 import { usesMax, effectDataFor, applyEffectTo, startConcentration, endConcentration, statusesOf, toggleCondition, immuneTo, fearEitherOr, weaponKey, weaponPickMax, featureLevel, rerollDice, rerollNote, chosenRules, levelText, optionPickMax, optionPicks, doublingUpParts, firearmForGunslinger, endOnAction } from "./effects.mjs";
@@ -1084,10 +1084,11 @@ export class ArneyanActor extends Actor {
       }
     }
     // Power Attack: an extra weapon die once a round, on a hit that beat the AC by 5 (powerattack.mjs).
-    const attack = powerAttack ?? { state: "ask", who: "", card: foundry.utils.randomID() };
+    const attack = powerAttack ?? { state: "ask", who: [], card: foundry.utils.randomID(), round: roundNow(this) };
     const pa = powerAttackOn(this, item, own.formula, { include, attack });
-    if (pa.term) { terms.push(pa.term); markPowerAttack(this, attack.card); }
-    if (pa.offer) extras.push(pa.offer);
+    if (pa.term) { terms.push(pa.term); markPowerAttack(this, attack); }
+    if (pa.only && hits) hits = hits.filter(h => h.uuid === pa.only.uuid);
+    if (pa.offers) extras.push(...pa.offers);
     if (pa.note) notes.push(pa.note);
     return damageRoll({ ammo, offhand, subdual: isSubdualWeapon(item), featureBonus: bonus, weaponDice: dice || "", powerAttack: attack,
       actor: this, item, title: `${item.name}: ${offhand ? "Off-hand " : ""}${crit ? "Critical Damage" : "Damage"}`, formula: own.formula, mod, crit, damageType: sys.damageType,

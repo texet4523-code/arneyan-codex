@@ -31,34 +31,53 @@ assert.equal(A.powerAttackHit(card(19, [15])).state, "none", "by 4");
 assert.equal(A.powerAttackHit(card(19, [15], 12, { luckBurned: 1 })).state, "all", "burned Luck counts");
 assert.equal(A.powerAttackHit(card(22, [20], 20)).state, "none", "a natural 20 still has to beat it by 5");
 assert.equal(A.powerAttackHit(card(30, [10], 1)).state, "none", "a natural 1 misses");
-assert.deepEqual(A.powerAttackHit(card(20, [15, 17, 25])), { state: "some", who: "T0" });
+assert.deepEqual(A.powerAttackHit(card(20, [15, 17, 25])), { state: "some", who: [{ name: "T0", uuid: "u0" }] });
+assert.deepEqual(A.powerAttackHit(card(20, [10, 12])).who.length, 2, "one of the two, the player's pick");
 assert.equal(A.powerAttackHit(card(20, [15, 25])).state, "all", "the one missed doesn't matter");
 assert.equal(A.powerAttackHit(card(20, [null])).state, "ask"); assert.equal(A.powerAttackHit({ total: 20, natural: 12, targets: [] }).state, "ask");
-assert.equal(A.powerAttackHit(card(20, [15, 17]), "u1").state, "none", "one target of several (Backstab)");
+assert.equal(A.powerAttackHit(card(20, [15, 17]), { only: "u1" }).state, "none", "one target of several (Backstab)");
+const pick = w("Axe, Piercing");
+assert.equal(A.powerAttackHit(card(18, [15]), { item: pick }).state, "ask", "Armour Piercing's 2 points might make it");
+assert.equal(A.powerAttackHit(card(17, [15]), { item: pick }).state, "none");
 
-const on = (a, state, c = "m1", include = [], n = "Greatsword") => A.powerAttackOn(a, w(n), w(n).system.damage, { include, attack: { state, who: "T0", card: c } });
+const on = (a, state, c = "m1", include = [], n = "Greatsword", round = "", who = [{ name: "T0", uuid: "u0" }]) => A.powerAttackOn(a, w(n), w(n).system.damage, { include, attack: { state, who, card: c, round } });
 const a = actor();
 assert.equal(on(a, "all").term.value, "+1d6");
 assert.deepEqual(on(a, "none"), {});
-assert.match(on(a, "some").offer.when, /only against T0/); assert.equal(on(a, "some", "m1", ["power-attack"]).term.value, "+1d6", "asked for");
-assert.equal(on(a, "ask").offer.key, "power-attack");
-assert.match(on(a, "all", "m1", [], "Axe, Bearded").offer?.when ?? "held in two hands", /held in two hands/);
+assert.match(on(a, "some").offers[0].when, /against T0 alone/);
+{ const r = on(a, "some", "m1", ["power-attack:u0"]); assert.ok(r.term.value === "+1d6" && r.only.uuid === "u0" && /for T0 alone/.test(r.note)); }
+assert.equal(on(a, "ask").offers[0].key, "power-attack"); assert.ok(on(a, "ask", "m1", ["power-attack"]).term);
+assert.match(on(a, "all", "m1", [], "Axe, Bearded").offers[0].when, /held in two hands/);
+const forged = { ...w("Sword, Flamberg"), system: { ...w("Sword, Flamberg").system, toggle: true, active: true, modeLabel: "Ignited" } };
+assert.equal(A.powerAttackDie(actor(), forged, "1d8")?.held, false, "a lit blade isn't a mounted lance");
+assert.equal(A.powerAttackDie({ ...actor(), items: [{ type: "feat", name: "Power Attack", system: { toggle: true } }] }, w("Greatsword"), "2d6"), null, "a copy kept from before works its own way");
 {
-  const old = globalThis.game.combats, c = { id: "c", round: 2, started: true, active: true, combatants: [{ actor: a }] };
-  globalThis.game.combats = { contents: [c] };
-  await A.markPowerAttack(a, "m1");
-  assert.deepEqual(a.flags.arneyan.powerAttack, { round: "c.2", card: "m1" });
-  assert.ok(on(a, "all", "m1").term, "the same attack's critical keeps it");
-  assert.match(on(a, "all", "m2").note, /already used this round/);
-  assert.deepEqual(on(a, "ask", "m2"), {}, "no button once used");
-  c.round = 3; assert.ok(on(a, "all", "m2").term, "back the next round");
-  globalThis.game.combats = old;
+  const msgs = {}, old = globalThis.game.messages; globalThis.game.messages = { get: id => msgs[id] };
+  await A.markPowerAttack(a, { card: "m0", round: "" }); assert.ok(!a.flags.arneyan, "outside a fight nothing is counted");
+  await A.markPowerAttack(a, { card: "m1", round: "c.2" });
+  assert.ok(on(a, "all", "m1", [], "Greatsword", "c.2").term, "the same attack's critical keeps it");
+  assert.match(on(a, "all", "m2", [], "Greatsword", "c.2").note, /already used this round/);
+  assert.deepEqual(on(a, "ask", "m2", [], "Greatsword", "c.2"), {}, "no button once used");
+  assert.ok(on(a, "all", "m3", [], "Greatsword", "c.3").term, "back the next round");
+  await A.markPowerAttack(a, { card: "m3", round: "c.3" }); await A.markPowerAttack(a, { card: "m3", round: "c.3" });
+  assert.equal(a.flags.arneyan.powerAttack.length, 2);
+  assert.match(on(a, "all", "m2", [], "Greatsword", "c.2").note, /already/, "damage rolled late belongs to its attack's round");
+  msgs.m1 = { flags: { arneyan: { kind: "attack", ...card(8, [15]) } } };
+  assert.ok(on(a, "all", "m2", [], "Greatsword", "c.2").term, "the attack that used it no longer hits: free again");
+  assert.deepEqual(A.powerAttackFrom({ id: "x", flags: { arneyan: { ...card(20, [15]), stamp: "c.4" } } }), { state: "all", who: [], card: "x", round: "c.4" });
+  globalThis.game.messages = old;
 }
+/* A critical's second roll keeps Crushing Blow's reroll of 1s and 2s. */
+const { critDice } = await import("../arneyan/module/rolls.mjs");
+assert.equal(critDice("1d12r<=2 + 3"), "1d12r<=2"); assert.equal(critDice("2d6r1 + 1d4"), "2d6r1 + 1d4");
 /* A sheet's copy: no switch, not left on, no Disadvantage; its words by their marks. */
 {
   const before = { type: "feat", name: "Power Attack", flags: {}, system: { description: "", toggle: true, active: true, rules: [{ key: "adv.attack.melee", value: "-1", when: "", label: "" }], uses: { value: 0, max: 0, per: "" } } };
   const u = M.refreshFrom(before, pa);
   assert.ok(u["system.toggle"] === false && u["system.active"] === false && !u["system.rules"].length);
+  const mine = { ...before, system: { ...before.system, rules: [{ key: "adv.attack.melee", value: "-1", when: "big foes", label: "" }] }, flags: { arneyan: { synced: M.stampOf("feat", before.system) } } };
+  const v = M.refreshFrom(mine, pa);
+  assert.ok(!("system.rules" in v) && !("system.toggle" in v) && !("system.active" in v), "edited rules keep their switch");
   assert.ok(OLD_WORDS[`Compendium.arneyan.feats.Item.${pa._id}`]?.length);
   assert.ok(!OLD_WORDS[`Compendium.arneyan.feats.Item.${pa._id}`].includes(M.textMark(pa.system.description)));
 }

@@ -8,10 +8,11 @@ Synced with the Player's Handbook 0.10.198: Power Attack reworked.
 
 - **Power Attack** has no switch and no Disadvantage now. Attack with a target selected, then roll damage from the attack card: if a Heavy melee weapon in two hands hit by 5 or more, one extra weapon damage die is already on the roll (two from 10th level).
 - **Once per round** is counted for you in a fight. The same attack's critical roll keeps the die; a later attack's doesn't get it.
-- **With no target, or several hit by different margins**, the die is a button on the damage card, under Extra damage that may apply. A one-handed Heavy weapon has the button too, for when you hold it in two hands. A Versatile one gets the die once you ask for its two-handed roll.
+- **Sometimes it's a button** on the damage card, under Extra damage that may apply: with no target, with several creatures hit by one roll (the die is for one of them), or with a one-handed Heavy weapon you may be holding in two hands. A Versatile one gets the die once you ask for its two-handed roll.
+- **Fixed:** a critical's second roll of the weapon dice rerolls 1s and 2s with Crushing Blow. It rerolled only 1s.
 - **Wording:** Home-Made Spell says an area keeps its size, and Vashtira's Curse no longer repeats itself.
 
-Characters take this when the world updates: a Power Attack left switched on is switched off.
+Characters take this when the world updates. A copy of Power Attack you edited, or marked Keep my edits, keeps its old switch: drop the new one on from the compendium to change over.
 
 ## What's new in 0.10.215
 
