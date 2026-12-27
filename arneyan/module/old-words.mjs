@@ -95,7 +95,7 @@ export const OLD_WORDS = {
   "Compendium.arneyan.classes.Item.GQalR6FyUhFXrxaR": ["xhbb91","8z26gm","rvk9sy","1rqi5q5","vkr6li","1qxisj7","zyvm18","15jsefx","1p8igul","9jei24","9bz5hs","f5tyzn","1e7vwqk","fi06wq","56a9gp","v7nmg8","811gpa","rnvgnn","1uuijsm","19ce326","m47rjl","1m029hv","vcmzcb","s89s0z","8lneuc","vvr0oo","1v2u38i","45yjsm"],   // Witch
   "Compendium.arneyan.feats.Item.MMmIKkuJpQ8V5Ss6": ["ljewro","1qg1747"],   // Fated Survivor
   "Compendium.arneyan.feats.Item.5k2IVkz5Z8nV3cuF": ["jk2nel","13uz324"],   // Iron Constitution
-  "Compendium.arneyan.feats.Item.5oQyDZyH8ZGdEct3": ["1scb9lr","1hyahx6","110v8ss","klwj9g","1orbxqt","ydsgw7","mwkjvq"],   // Power Attack
+  "Compendium.arneyan.feats.Item.5oQyDZyH8ZGdEct3": ["1scb9lr","1hyahx6","110v8ss","klwj9g","1orbxqt","ydsgw7","mwkjvq","1iu4ne8"],   // Power Attack
   "Compendium.arneyan.kits.Item.6I1hdJYStjf9OLbD": ["1dwjirb","1cu4jh7","mt3vow","u1mlis","hf4fp6","1v3jj4c","bw7svw","1mlexgm"],   // Court Mage (Wizard)
   "Compendium.arneyan.kits.Item.6I1hdJYStjf9OLbD#2": ["18ptnq1"],   // Court Mage (Wizard): Guest-Right
   "Compendium.arneyan.kits.Item.5x3tWsbSELfsrgiq": ["sbx0jw","1m0bmjf","17gn96e","nq8nm7","8kap0r","1oloqt1","aspqu4","1fj2twa"],   // Deity: Abadar (Cleric)

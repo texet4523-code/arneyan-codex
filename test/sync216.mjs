@@ -11,13 +11,23 @@ const M = await import("../arneyan/module/migrate.mjs");
 const { OLD_WORDS } = await import("../arneyan/module/old-words.mjs");
 const gear = pack("equipment"), w = n => gear.find(x => x.name === n);
 const pa = pack("feats").find(f => f.name === "Power Attack");
-assert.ok(!pa.system.toggle && !pa.system.rules.length && !/Disadvantage/.test(pa.system.description) && /two from 10th level/.test(pa.system.description));
+assert.ok(!pa.system.toggle && !pa.system.rules.length && !/Disadvantage/.test(pa.system.description) && /two from 10th level/.test(pa.system.description) && /swung or thrown with two hands/.test(pa.system.description));
 
 const actor = (level = 5, has = true) => ({ uuid: "Actor.a", isOwner: true, system: { level }, items: has ? [{ type: "feat", name: "Power Attack" }] : [], flags: {}, async setFlag(s, k, v) { (this.flags[s] ??= {})[k] = v; } });
 const die = (n, a = actor(), o = {}) => A.powerAttackDie(a, w(n), w(n).system.damage, o);
 assert.deepEqual(die("Greatsword"), { formula: "1d6", held: true });
 assert.deepEqual(die("Axe, Two-Handed", actor(10)), { formula: "2d12", held: true });
 assert.equal(die("Greatsword", actor(5, false)), null, "needs the feat");
+/* HB 0.10.199 (R-S127): what rerolls the weapon's dice rerolls the extra die: Crushing Blow, the Orc's, Great Weapon. */
+assert.equal(A.powerAttackDie(actor(10), w("Greatsword"), "2d6r<=2").formula, "2d6r<=2");
+assert.equal(A.powerAttackDie(actor(), w("Axe, Two-Handed"), "1d12r<=1").formula, "1d12r<=1");
+{
+  const E = await import("../arneyan/module/effects.mjs"), style = pack("class-features").find(f => f.name === "Blade Style").system;
+  const rules = v => E.chosenRules({ ...style, optionChoice: { ...style.optionChoice, value: v } }, 5);
+  assert.deepEqual(style.optionChoice.options.map(o => o.name), ["Duelling", "Great Weapon", "Guard"]);
+  assert.ok(!rules([]).length && !rules(["Guard"]).length);
+  const [r] = rules(["Great Weapon"]); assert.ok(r.key === "damage.reroll" && E.weaponMatches(r, w("Greatsword")) && !E.weaponMatches(r, w("Sword, Long")) && E.weaponMatches(r, w("Sword, Bastard"), { include: ["versatile"] }));
+}
 assert.equal(die("Bow, Long"), null, "melee only");
 assert.equal(die("Sword, Long"), null, "Heavy only");
 assert.equal(die("Sword, Bastard"), null, "Versatile: one hand until two-handed is asked for");

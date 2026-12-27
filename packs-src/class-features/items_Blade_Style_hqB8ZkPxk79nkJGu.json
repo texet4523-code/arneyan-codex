@@ -50,7 +50,40 @@
     "effect": "",
     "spendAny": false
    }
-  ]
+  ],
+  "rules": [],
+  "toggle": false,
+  "active": false,
+  "optionChoice": {
+   "label": "Blade Style",
+   "max": "1",
+   "options": [
+    {
+     "name": "Duelling",
+     "text": "While you wield your bonded weapon in one hand and no other weapon, its hits deal +2 damage (add it to the roll).",
+     "rules": []
+    },
+    {
+     "name": "Great Weapon",
+     "text": "While you wield your bonded weapon in two hands, 1s on its damage dice are rerolled once.",
+     "rules": [
+      {
+       "key": "damage.reroll",
+       "value": "1",
+       "when": "",
+       "label": "",
+       "weapon": "two-handed"
+      }
+     ]
+    },
+    {
+     "name": "Guard",
+     "text": "While you wield your bonded weapon, you have +1 AC (add it on the sheet).",
+     "rules": []
+    }
+   ],
+   "value": []
+  }
  },
  "effects": [],
  "folder": "UWcluhxFPVLtUddM",

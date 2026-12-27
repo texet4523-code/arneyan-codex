@@ -1,7 +1,8 @@
 /**
- * Power Attack (HB 0.10.198, K471): "Once per round, when you hit with a Heavy melee weapon held in two hands and your
- * attack roll beats the target's AC by 5 or more, roll one extra weapon damage die (two from 10th level)." Nothing to
- * switch on or declare, no Disadvantage, and not a rider, so it joins a hit that carries one.
+ * Power Attack (HB 0.10.198 and 0.10.199, K471, K472): "Once per round, when you hit a creature with a Heavy melee
+ * weapon, swung or thrown with two hands, and your attack roll beats its AC by 5 or more, roll one extra weapon damage
+ * die (two from 10th level)." What rerolls the weapon's damage dice (Crushing Blow) rerolls this one too. Nothing to
+ * switch on or declare, no Disadvantage, and not a rider, so it joins a hit that carries one. A critical rolls it once.
  *
  * The attack card's damage button reads its own roll against each target's AC. The die joins the damage by itself when
  * the one creature hit was beaten by 5. It is a button on the damage card when an AC isn't known, when the roll hit
@@ -23,16 +24,16 @@ const feat = actor => [...(actor?.items ?? [])].find(i => i.type === "feat" && i
 
 /**
  * The extra die for a hit with this weapon: { formula: "1d12", held }, or null. `dice`: the weapon's own dice on this
- * roll; `held`: whether it is known to be in two hands (else the player says so).
+ * roll, any reroll worked in ("1d12r<=2"); `held`: whether it is known to be in two hands (else the player says so).
  */
 export function powerAttackDie(actor, item, dice, { include = [] } = {}) {
   if (!feat(actor) || item?.type !== "weapon" || item.system?.ranged || !/\bheavy\b/i.test(String(item.system?.traits ?? ""))) return null;
-  const size = String(dice ?? "").match(/d(\d+)/i)?.[1];
+  const [, size, reroll = ""] = String(dice ?? "").match(/d(\d+)(r<=\d+)?/i) ?? [];
   if (!size) return null;
   const held = isTwoHanded(item, { include });
   // In one hand for certain: a Lance while mounted, or a Versatile weapon until its two-handed die is asked for.
   if (!held && (item.system?.toggle && item.system?.active && /^mounted$/i.test(String(item.system?.modeLabel ?? "").trim()) || /\b(versatile|one[- ]handed)\b/i.test(item.system?.traits ?? ""))) return null;
-  return { formula: `${(Number(actor.system?.level) || 1) >= 10 ? 2 : 1}d${size}`, held };
+  return { formula: `${(Number(actor.system?.level) || 1) >= 10 ? 2 : 1}d${size}${reroll}`, held };
 }
 
 const pierces = item => /armou?r piercing/i.test(String(item?.system?.traits ?? ""));

@@ -49,7 +49,7 @@ const anc = Object.fromEntries(pack("ancestries").map(d => [d.name, strip(d.syst
 assert.match(anc["Ysoki"], /when you Disengage, you can also Hide/);
 assert.match(anc["Changeling"], /as your action, change your appearance/);
 const pa = pack("feats").find(d => d.name === "Power Attack");
-assert.match(strip(pa.system.description), /when you hit with a Heavy melee weapon held in two hands/);
+assert.match(strip(pa.system.description), /when you hit a creature with a Heavy melee weapon, swung or thrown with two hands/);
 /* Review of 0.10.160: texts as the book words them, and Hand-to-Hand Combat's Advantage on its contests. */
 const cf = Object.fromEntries(pack("class-features").map(d => [d.name, d]));
 const acts = n => (cf[n].system.activities ?? []).map(a => a.text).join(" ");

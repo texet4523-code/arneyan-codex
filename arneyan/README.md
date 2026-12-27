@@ -1,6 +1,15 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.216 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.217 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.217
+
+Synced with the Player's Handbook 0.10.199: Power Attack's last details.
+
+- **Power Attack's extra die is rerolled** by whatever rerolls the weapon's own damage dice: the Heavy Hand's Crushing Blow (1s and 2s), the Orc's two-handed reroll and the Spellblade's Great Weapon style (1s). A critical still rolls the extra die once.
+- **Blade Style** (Spellblade) asks for its style now: Duelling, Great Weapon or Guard. Great Weapon rerolls 1s on a two-handed weapon's damage dice for you, which was done by hand before. Duelling's +2 damage and Guard's +1 AC are still yours to add, as they depend on what you're holding.
+
+Characters take this when the world updates. A Spellblade's Blade Style waits for its pick on the sheet.
 
 ## What's new in 0.10.216
 

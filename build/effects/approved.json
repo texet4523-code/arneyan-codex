@@ -13957,5 +13957,41 @@
   "summary": "HB 0.10.196 (R-S125): on a failed save, until the end of its next turn.",
   "manual": "The curse itself is roleplayed from its text.",
   "confidence": "high"
+ },
+ "class-features/hqB8ZkPxk79nkJGu": {
+  "name": "Blade Style",
+  "from": "Spellblade",
+  "container": "passive",
+  "rules": [],
+  "optionChoice": {
+   "label": "Blade Style",
+   "max": "1",
+   "options": [
+    {
+     "name": "Duelling",
+     "text": "While you wield your bonded weapon in one hand and no other weapon, its hits deal +2 damage (add it to the roll).",
+     "rules": []
+    },
+    {
+     "name": "Great Weapon",
+     "text": "While you wield your bonded weapon in two hands, 1s on its damage dice are rerolled once.",
+     "rules": [
+      {
+       "key": "damage.reroll",
+       "value": 1,
+       "weapon": "two-handed"
+      }
+     ]
+    },
+    {
+     "name": "Guard",
+     "text": "While you wield your bonded weapon, you have +1 AC (add it on the sheet).",
+     "rules": []
+    }
+   ]
+  },
+  "summary": "HB 0.10.199 (R-S127): the style is picked; Great Weapon rerolls 1s on a two-handed weapon's damage dice, Power Attack's die too.",
+  "manual": "Duelling's +2 and Guard's +1 AC depend on what is in hand: the player adds them. The bonded weapon is read as the two-handed weapon in use.",
+  "confidence": "high"
  }
 }

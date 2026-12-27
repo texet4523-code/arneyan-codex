@@ -5,7 +5,7 @@
  "type": "feat",
  "img": "systems/arneyan/assets/icons/feat-crossed-swords.svg",
  "system": {
-  "description": "<p><em>(Smash)</em></p><p>Once per round, when you hit with a Heavy melee weapon held in two hands and your attack roll beats the target's AC by 5 or more, roll one extra weapon damage die (two from 10th level). This isn't a rider, so it adds to a hit that carries one.</p><p class=\"arn-note\">Available to: Fighters, Barbarians, Knights, Paladins, Spellblades, Rangers, Archers, Gunslingers, Swashbucklers, Rogues, Assassins, and Monks.</p>",
+  "description": "<p><em>(Smash)</em></p><p>Once per round, when you hit a creature with a Heavy melee weapon, swung or thrown with two hands, and your attack roll beats its AC by 5 or more, roll one extra weapon damage die (two from 10th level).</p><ul><li>A feature that rerolls the weapon's damage dice rerolls this one too.</li><li>This isn't a rider, so it adds to a hit that carries one.</li></ul><p class=\"arn-note\">Available to: Fighters, Barbarians, Knights, Paladins, Spellblades, Rangers, Archers, Gunslingers, Swashbucklers, Rogues, Assassins, and Monks.</p>",
   "source": {
    "book": "phb",
    "page": 0
