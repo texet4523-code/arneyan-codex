@@ -418,11 +418,14 @@ export function registerOutOfTurn() {
   Hooks.on("updateActor", (actor, changed, options) => {
     const hp = foundry.utils.getProperty(changed, "system.attributes.hp.value");
     const was = Number(options?.arneyanPrevHp?.[actor.id]);
-    if (hp === undefined || !Number.isFinite(was)) return;
+    if (options?.arneyanUndo || hp === undefined || !Number.isFinite(was)) return;
     onHurt(actor, { before: was, after: Number(hp), max: actor.system?.attributes?.hp?.max }).catch(err => console.warn("Arneyan | out of turn", err));
   });
   // A once-a-round use taken back (usecard.mjs): its card can be used again.
-  Hooks.on("arneyanUndoUse", () => onceBusy.clear());
+  Hooks.on("updateChatMessage", (message, changed) => {
+    if (!changed?.flags?.[SYS]?.spentUndone) return;
+    for (const e of message.flags?.[SYS]?.spent ?? []) if (e?.t === "flag" && String(e.key).startsWith("ootOnce.")) onceBusy.delete(`${e.uuid}|${e.key.slice(8)}|${e.now}`);
+  });
   Hooks.on("moveToken", (doc, movement) => { onMove(doc, movement).catch(err => console.warn("Arneyan | out of turn", err)); });
   Hooks.on("renderChatMessageHTML", (message, html) => {
     html.querySelectorAll?.(".arn-oot-use").forEach(btn => btn.addEventListener("click", async ev => {
@@ -446,7 +449,8 @@ export function registerOutOfTurn() {
         }
         const receipt = startReceipt(item), before = item.usesCount;
         if (!(await item._spendUses(1))) { btn.disabled = false; return; }
-        if (once) noteSpend(item, { t: "flag", uuid: actor.uuid, key: `ootOnce.${once}`, was: null, now: btn.dataset.stamp || `card.${message.id}` });
+        const kept = once ? actor.flags?.[SYS]?.ootOnce?.[once] : null;
+        if (kept) noteSpend(item, { t: "flag", uuid: actor.uuid, key: `ootOnce.${once}`, was: null, now: kept });
         const cost = costHtml(item._costLine(before, before ? 1 : 0, { per: before ? "" : once ? "round" : "" }));
         const { resolveFormula } = await import("./rolls.mjs");
         const roll = await new Roll(resolveFormula(btn.dataset.reduce, actor.getRollData?.() ?? {})).evaluate();
@@ -459,7 +463,11 @@ export function registerOutOfTurn() {
           const was = Number(btn.dataset.after) || 0, to = was + back;
           let line = `${back} HP back`;
           if (was < 0 && to <= 0) {
-            if (other.isOwner) await other.update({ "system.attributes.hp.value": to });
+            if (other.isOwner) {
+              const now = Number(other.system?.attributes?.hp?.value) || 0;
+              await other.update({ "system.attributes.hp.value": to });
+              if (to !== now) noteSpend(item, { t: "hp", uuid: other.uuid, n: to - now });
+            }
             else line = `its HP should be ${to} (the GM sets it)`;
           } else await applyDamageTo([other], was < 0 ? to : back, { mult: -1 }, { source: item.name, what: `${other.name} braced` });
           return roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(item.img)}" alt=""> <span>${esc(item.name)}</span></header>${cost}<p>The hit on ${esc(other.name)} is reduced by ${roll.total}: ${line}${back < roll.total ? ` (all the hit took)` : ""}.</p></div>`, flags: { [SYS]: spentFlags(receipt) } });

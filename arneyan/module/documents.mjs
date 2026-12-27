@@ -18,7 +18,7 @@ import { metamagicHtml } from "./metamagic.mjs";
 import { combatFor, combatantsOf, confirmRestInFight } from "./fight.mjs";
 import { villainNo, villainGate, villainUsed, phasePreUpdate, isSolo as runsSolo, phaseOf } from "./solo.mjs";
 import { unset, unsetKey } from "./compat.mjs";
-import { startReceipt, noteSpend, spentFlags, attachReceipt, useTitle, costText, costHtml, cardWhisper } from "./usecard.mjs";
+import { startReceipt, noteSpend, spentFlags, attachReceipt, appendSpent, useTitle, costText, costHtml, cardWhisper } from "./usecard.mjs";
 export { costText, costHtml, cardWhisper };
 import { regenFor, stoppingType } from "./regen.mjs";
 import { attacksOf } from "./multiattack.mjs";
@@ -1559,7 +1559,8 @@ export class ArneyanItem extends Item {
     // Uses back to full (a rest, a new encounter, a new session): the uses bought with Luck this period start again.
     const usesNow = foundry.utils.getProperty(changes, "system.uses.value");
     // (Any update setting it to full counts: a rest writes full even when the free use was never spent.)
-    if (usesNow !== undefined && this.flags?.[SYS]?.luckBought && Number(usesNow) >= (Number(this.system.uses?.max) || 0))
+    // Not an Undo (usecard.mjs): it gives a use back, not a new day.
+    if (usesNow !== undefined && !options?.arneyanUndo && this.flags?.[SYS]?.luckBought && Number(usesNow) >= (Number(this.system.uses?.max) || 0))
       foundry.utils.setProperty(changes, `flags.${SYS}.luckBought`, 0);
     // A new attribute pick undoes the 18 cap's move (the new pick is checked against the cap afresh).
     const pickNow = foundry.utils.getProperty(changes, "system.abilityChoice.value");
@@ -1787,8 +1788,14 @@ export class ArneyanItem extends Item {
         if (!villainNo(this)) return this._useAbility(event);
         if (!villainGate(this)) return null;
         const before = Number(this.system.uses?.value);
+        const round = this.actor?.getFlag?.(SYS, "villainRound") ?? null;
         const out = await this._useAbility(event);
-        if (Number(this.system.uses?.value) < before) await villainUsed(this);
+        if (Number(this.system.uses?.value) < before) {
+          await villainUsed(this);
+          // Undo (usecard.mjs): its second turn comes back too.
+          const now = this.actor?.getFlag?.(SYS, "villainRound") ?? null;
+          if (out?.id && JSON.stringify(now) !== JSON.stringify(round)) await appendSpent(out, { t: "flag", uuid: this.actor.uuid, key: "villainRound", was: round, now });
+        }
         return out;
       }
       // A feat with an active use (uses, options, a switch or effects) works as an ability does; the rest post their card.
@@ -1865,12 +1872,10 @@ export class ArneyanItem extends Item {
       if (fresh && (actor.effects ?? []).some?.(x => x.origin === this.uuid && x.name === name && !x.disabled)) continue;
       created.push(...await applyEffectTo([actor], await effectDataFor(e, this, { cl, caster: actor, factor })));
     }
-    if (this.system.concentration) {
-      const conc = await startConcentration(actor, this, created);
-      if (conc?.uuid) noteSpend(this, { t: "effect", uuid: conc.uuid, label: conc.name });
-    }
+    const conc = this.system.concentration ? await startConcentration(actor, this, created) : null;
     // For Undo (usecard.mjs): what it put on its user, and temporary HP or Exhaustion given outright.
-    for (const e of created) if (e?.uuid) noteSpend(this, { t: "effect", uuid: e.uuid, label: e.name });
+    // (Concentration last: its end takes what it holds with it.)
+    for (const e of [...created, conc]) if (e?.uuid) noteSpend(this, { t: "effect", uuid: e.uuid, label: e.name });
     const now = stat();
     for (const key of ["temp", "exhaustion"]) if (now[key] !== was[key]) noteSpend(this, { t: "stat", uuid: actor.uuid, key, was: was[key], now: now[key] });
     return created;
@@ -2198,8 +2203,9 @@ export class ArneyanItem extends Item {
   _costLine(counted, cost = 0, opts = {}) {
     const via = this._spentVia;
     this._spentVia = null;
-    if (via === "hand") return `Cost: Patron's Hand, no Patron Favour${counted ? ` (${counted.value} left)` : ""}`;
-    if (via === "luck") return `Cost: 1 Luck${this._luckLeft()} for another use${counted ? ` (no ${counted.label} left)` : ""}`;
+    const more = (opts.extra ?? []).filter(Boolean).map(x => `, ${x}`).join("");
+    if (via === "hand") return `Cost: Patron's Hand, no Patron Favour${counted ? ` (${counted.value} left)` : ""}${more}`;
+    if (via === "luck") return `Cost: 1 Luck${this._luckLeft()} for another use${counted ? ` (no ${counted.label} left)` : ""}${more}`;
     const pool = this.system?.uses?.pool;
     if (Number(cost) > 0 && !counted && pool) return `Cost: ${cost} ${pool} (not tracked: ${this.actor?.name ?? "the character"} has no ${pool})`;
     return costText(counted, cost, opts);
@@ -2634,7 +2640,9 @@ export class ArneyanItem extends Item {
     if (!(await this._spendActLuck(act, { check: true }))) return null;
     const notes = [];
     if (act.text) notes.push(`${this.name}: ${act.text}`);
-    notes.push(costText(cost > 0 ? this.usesCount : null, cost, { per: cost > 0 ? "" : act.per || "", extra: Number(act.luck) > 0 ? [`${Number(act.luck)} Luck (${Math.max(0, (Number(actor.system?.luck?.value) || 0) - Number(act.luck))} left)`] : [] }));
+    // Out of uses: the one Luck is about to buy (asked once an attack has rolled).
+    const buys = cost > 0 && (this.usesCount?.value ?? cost) < cost;
+    notes.push(buys ? "Cost: 1 Luck for another use" : costText(cost > 0 ? this.usesCount : null, cost, { per: cost > 0 ? "" : act.per || "", extra: Number(act.luck) > 0 ? [`${Number(act.luck)} Luck (${Math.max(0, (Number(actor.system?.luck?.value) || 0) - Number(act.luck))} left)`] : [] }));
     // Combat Dominance: only against creatures of Level up to half yours.
     if (act.targetLevel === "half") {
       const cap = Math.floor((actor.system.level ?? lvl) / 2);
@@ -2703,7 +2711,9 @@ export class ArneyanItem extends Item {
         const act = this.availableActivities.find(a => /^re-form/i.test(a.name));
         const paid = act ? await this._useActivity(act, event) : true;
         if (!paid || (Array.isArray(paid) && !paid.length)) return null;
-        await mine.update({ "system.attributes.hp.value": Number(mine.system.attributes.hp.max) || 1 });
+        const was = Number(mine.system.attributes.hp.value) || 0, full = Number(mine.system.attributes.hp.max) || 1;
+        await mine.update({ "system.attributes.hp.value": full });
+        if (paid?.id) await appendSpent(paid, { t: "hp", uuid: mine.uuid, n: full - was });
       }
       return C.placeCompanion(mine);
     }

@@ -7,11 +7,8 @@ import { optionPicks } from "./effects.mjs";
 
 const SYS = "arneyan";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-/** How long a pick left for later still goes on its level's card. */
-const OPEN_MS = 30 * 60 * 1000;
-
-/** actor id → { ids, picks, card, info, at }: the sheet before the level, then its card. */
-const open = new Map();
+/** Level changes under way on this client: actor id → the sheet before it. The card itself keeps the rest in its flags. */
+const running = new Map();
 
 /** A character's items and picks as they stand: what the card compares with afterwards. */
 function snapshot(actor) {
@@ -36,7 +33,7 @@ export function levelGains(items, was, { feats = [], waits = () => 0 } = {}) {
   const features = fresh.filter(i => i.type === "ability").map(i => i.name);
   const spells = fresh.filter(i => i.type === "spell" && i.flags?.[SYS]?.grantedSpell).map(i => i.name);
   const taken = fresh.filter(i => i.type === "feat");
-  const picked = taken.map(i => `Feat: ${i.name}`);
+  const picked = [...fresh.filter(i => i.type === "kit").map(i => `Kit: ${i.name}`), ...taken.map(i => `Feat: ${i.name}`)];
   const left = feats.filter(l => !items.some(i => i.type === "feat" && Number(i.system?.levelTaken) === l)).map(l => `a Feat (level ${l})`);
   for (const i of items) {
     const before = was.picks.get(i.id) ?? [];
@@ -56,52 +53,56 @@ export function levelCardHtml(info, g) {
 }
 
 export function startLevelCard(actor) {
-  if (actor?.type === "character") open.set(actor.id, { ...snapshot(actor), card: null, info: null, at: Date.now() });
+  if (actor?.type === "character") running.set(actor.id, snapshot(actor));
 }
 
-async function gainsOf(actor, o) {
+async function gainsOf(actor, was, info) {
   const { needsOptionChoice, needsAbilityChoice, needsWeaponChoice } = await import("./documents.mjs");
-  return levelGains([...actor.items], o, { feats: o.info.feats, waits: i => needsOptionChoice(i) || needsAbilityChoice(i) || needsWeaponChoice(i) });
+  return levelGains([...actor.items], was, { feats: info.feats, waits: i => needsOptionChoice(i) || needsAbilityChoice(i) || needsWeaponChoice(i) });
 }
 
-/** Post the level's card, once its features and spells are on the sheet. */
+/** Post the level's card, once its features and spells are on the sheet. What it compares with goes in its flags. */
 export async function postLevelCard(actor, { cls, from, target, hp, luck, luckNow, slots, feats }, rolls = []) {
-  const o = open.get(actor.id) ?? { ...snapshot(actor), at: Date.now() };
-  open.set(actor.id, o);
+  const was = running.get(actor.id) ?? snapshot(actor);
   const name = cls.flags?.[SYS]?.displayName || cls.name;
-  o.info = { title: `${actor.name}: ${name} ${target - from > 1 ? `${from + 1} to ${target}` : target}`, hp, luck, luckNow, slots, feats };
-  const content = levelCardHtml(o.info, await gainsOf(actor, o));
-  o.card = await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), rolls, content });
-  o.shown = content;
-  return o.card;
+  const info = { title: `${actor.name}: ${name} ${target - from > 1 ? `${from + 1} to ${target}` : target}`, hp, luck, luckNow, slots, feats };
+  return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), rolls, content: levelCardHtml(info, await gainsOf(actor, was, info)),
+    flags: { [SYS]: { level: { actorId: actor.id, ids: [...was.ids], picks: [...was.picks].filter(([, v]) => v.length), info } } } });
 }
 
-/** Write the picks made since into the level's card. `done`: the level change is over (nothing left: the card is closed). */
+/** This character's last level card, while it still has something to pick; null once it's closed. */
+function openCard(actor) {
+  const m = [...(game.messages?.contents ?? [])].reverse().find(x => x.flags?.[SYS]?.level?.actorId === actor?.id);
+  return m && !m.flags[SYS].level.closed ? m : null;
+}
+
+/** Write the picks made since into the level's card. `done`: the level change is over. */
 export async function refreshLevelCard(actor, { done = false } = {}) {
-  const o = open.get(actor?.id);
-  if (!o) return;
-  if (!o.info || Date.now() - o.at > OPEN_MS || !globalThis.game?.messages?.get?.(o.card?.id)) { if (done || o.info) open.delete(actor.id); return; }
-  const g = await gainsOf(actor, o);
-  const content = levelCardHtml(o.info, g);
-  if (content !== o.shown) {
-    o.shown = content;
-    await o.card.update({ content }).catch(err => console.warn("Arneyan | level card", err));
-  }
-  if (done) o.done = true;
-  if (o.done && !g.left.length) open.delete(actor.id);
+  if (done) running.delete(actor?.id);
+  const m = openCard(actor);
+  if (!m?.canUserModify?.(game.user, "update")) return;
+  const l = m.flags[SYS].level;
+  const g = await gainsOf(actor, { ids: new Set(l.ids), picks: new Map(l.picks) }, l.info);
+  const content = levelCardHtml(l.info, g);
+  await m.update({ content, ...(g.left.length ? {} : { [`flags.${SYS}.level.closed`]: true }) }).catch(err => console.warn("Arneyan | level card", err));
 }
 
-/** A pick made later (from the sheet, or a question answered after the level): onto the card, if it's still open. */
+/**
+ * A pick made later (from the sheet, or a question answered after the level), by anyone: written by the card's author,
+ * or by the GM when the author isn't here.
+ */
 const timers = new Map();
 export function registerLevelCards() {
-  const later = (item, userId) => {
+  const later = item => {
     const actor = item?.parent;
-    if (userId !== game.user.id || !open.get(actor?.id)?.done) return;
+    if (actor?.type !== "character" || running.has(actor.id)) return;
+    const m = openCard(actor);
+    if (!m || !(m.author?.active ? m.author.id === game.user.id : game.users.activeGM?.isSelf)) return;
     clearTimeout(timers.get(actor.id));
-    timers.set(actor.id, setTimeout(() => { timers.delete(actor.id); refreshLevelCard(actor).catch(err => console.warn("Arneyan | level card", err)); }, 400));
+    timers.set(actor.id, setTimeout(() => { timers.delete(actor.id); if (!running.has(actor.id)) refreshLevelCard(actor).catch(err => console.warn("Arneyan | level card", err)); }, 400));
   };
-  Hooks.on("updateItem", (item, changes, options, userId) => {
-    if (["optionChoice", "abilityChoice", "weaponChoice"].some(k => foundry.utils.hasProperty(changes, `system.${k}`))) later(item, userId);
+  Hooks.on("updateItem", (item, changes) => {
+    if (["optionChoice", "abilityChoice", "weaponChoice"].some(k => foundry.utils.hasProperty(changes, `system.${k}`))) later(item);
   });
-  Hooks.on("createItem", (item, options, userId) => { if (item.type === "feat") later(item, userId); });
+  Hooks.on("createItem", item => { if (["feat", "kit", "ability"].includes(item.type)) later(item); });
 }

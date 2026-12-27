@@ -94,6 +94,13 @@ export async function attachReceipt(r, out) {
   await m.update({ [`flags.${SYS}.spent`]: spentFlags(r).spent }).catch(err => console.warn("Arneyan | use card", err));
 }
 
+/** Add to a card's receipt what its use changed after it was posted (a once-a-round mark, a Phantasm re-formed). */
+export async function appendSpent(message, ...entries) {
+  if (!message?.id || !message.canUserModify?.(game.user, "update")) return;
+  const now = game.messages?.get?.(message.id) ?? message;
+  await now.update({ [`flags.${SYS}.spent`]: [...(now.flags?.[SYS]?.spent ?? []), ...entries] }).catch(err => console.warn("Arneyan | use card", err));
+}
+
 /**
  * A card for something spent that has none of its own (a reroll, a mark, a rider's use): the feature's header, the cost
  * line and what it was for. `noUndo`: why it can't be taken back.
@@ -111,9 +118,9 @@ export async function spendCard(item, { title = "", cost = "", text = "", html =
 /* -------------------------------------------- */
 
 const STATS = { temp: "system.attributes.hp.temp", exhaustion: "system.attributes.exhaustion" };
-const KEY = /^[\w-]+(\.[\w-]+)*$/;
+const KEY = { test: k => /^[\w-]+(\.[\w-]+)*$/.test(k) && !/(^|\.)(__proto__|constructor|prototype)(\.|$)/.test(k) };
 const get = (o, path) => path.split(".").reduce((v, k) => v?.[k], o);
-const same = (a, b) => (a ?? null) === (b ?? null);
+const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 
 /**
  * What taking an entry back changes on its document: { update, line } (line: what the report says), or null when there
@@ -200,7 +207,8 @@ async function undoEntry(e, doc) {
   }
   const c = undoChange(e, doc);
   if (!c) return "";
-  await doc.update(c.update);
+  // Marked as an Undo: HP going down isn't a fresh hit, and uses back to full aren't a rest.
+  await doc.update(c.update, { arneyanUndo: true });
   return c.line;
 }
 
@@ -211,36 +219,73 @@ export function mayUndoCard(message, user = game.user) {
 }
 
 /**
+ * The reports of effects applied from this card, still on. Only effects (HP keeps its own Undo), and a player's own
+ * report only over creatures that player may change, so a made-up one does nothing.
+ */
+async function linkedReports(message) {
+  const out = [];
+  for (const m of game.messages.contents) {
+    const g = m.flags?.[SYS];
+    if (g?.useCard !== message.id || !g.undo?.length || g.undone || !g.undo.every(e => Array.isArray(e?.effects))) continue;
+    const on = await Promise.all(g.undo.map(e => fromUuid(String(e.uuid)).catch(() => null)));
+    if (on.every(a => mayUndo(a, m.author))) out.push({ m, on });
+  }
+  return out;
+}
+
+/** A switch used again since: this card's Undo gives its use back but leaves the later one on. */
+function switchedSince(message, uuid) {
+  const all = game.messages.contents, at = all.indexOf(message);
+  return at >= 0 && all.slice(at + 1).some(m => { const g = m.flags?.[SYS]; return !g?.spentUndone && (g?.spent ?? []).some(e => e?.t === "active" && e.uuid === uuid); });
+}
+
+/** Cards being taken back now (each is drawn twice, and the GM's client also works for the players). */
+const undoing = new Set();
+
+/**
  * Take a use back: what it spent returns, what it put on its user comes off, and the effects applied from its card
- * (their own reports) come off too. HP already applied keeps its own Undo. `by`: the user asking (a player, when the
+ * come off too (their own
+ * reports). HP already applied keeps its own Undo. `by`: the user asking (a player, when the
  * GM's client does it for them). True once done or handed to the GM.
  */
 export async function undoUse(message, { by = game.user } = {}) {
+  if (!message?.id || undoing.has(message.id)) return false;
+  undoing.add(message.id);
+  try { return await undoNow(message, by); } finally { undoing.delete(message.id); }
+}
+
+async function undoNow(message, by) {
   const f = message?.flags?.[SYS];
   if (!Array.isArray(f?.spent) || !f.spent.length || f.spentUndone || !mayUndoCard(message, by)) return false;
   const list = [];
   for (const e of f.spent.slice(0, 40)) list.push({ e, doc: await fromUuid(String(e?.uuid ?? "")).catch(() => null) });
   const barred = list.find(x => !mayUndo(x.doc, by));
-  if (barred) { if (by === game.user) ui.notifications.warn(`Only ${barred.doc.parent?.name ?? barred.doc.name}'s owner or the GM can undo this.`); return false; }
-  // The effects its Apply buttons put on others: their reports' own Undo (the GM's client takes off what isn't yours).
-  const chat = await import("./chat.mjs");
-  const linked = () => game.messages.contents.filter(m => { const g = m.flags?.[SYS]; return g?.useCard === message.id && g.undo?.length && !g.undone && (game.user.isGM || g.appliedBy === game.user.id); });
-  if (by === game.user) await chat.undoReports(linked());
-  // A card the GM's client posted (Wild Shape), or something that isn't this user's to change: the GM's client does it.
-  if (!game.user.isGM && (!message.canUserModify(game.user, "update") || list.some(x => x.doc && x.doc.isOwner === false))) {
+  if (barred) { if (by === game.user) ui.notifications.warn(`Only ${barred.doc.parent?.name ?? barred.doc.name ?? "that card"}'s owner or the GM can undo this.`); return false; }
+  // Something made and used already: its use first, or it would have been free.
+  const used = list.find(x => x.e?.t === "work" && x.doc && !(x.doc.getFlag?.(SYS, "workshop") ?? []).some(w => w.id === x.e.id));
+  if (used) { if (by === game.user) ui.notifications.warn("What it made is used or gone already. Undo its use first."); return false; }
+  // The effects its Apply buttons put on others, whoever pressed them.
+  const linked = await linkedReports(message);
+  // A card the GM's client posted (Wild Shape), or something that isn't this user's to change: the GM's client does it all.
+  if (!game.user.isGM && (!message.canUserModify(game.user, "update") || list.some(x => x.doc && x.doc.isOwner === false)
+    || linked.some(({ m, on }) => !m.canUserModify(game.user, "update") || on.some(a => a && !a.isOwner)))) {
     if (!game.users.activeGM) { ui.notifications.warn("No GM is connected to undo that."); return false; }
     game.socket.emit(`system.${SYS}`, { action: "undoUse", messageId: message.id });
     return true;
   }
+  if (message.flags?.[SYS]?.spentUndone) return false;
   // Marked first, so two clicks (or two people) can't give it back twice.
   await message.setFlag(SYS, "spentUndone", true);
+  const chat = await import("./chat.mjs");
+  if (linked.length) await chat.undoReports(linked.map(x => x.m));
   const lines = [];
   // A shape first: its use then goes back on the creature's own sheet.
   list.sort((a, b) => Number(b.e.t === "form") - Number(a.e.t === "form"));
-  for (const { e, doc } of list) {
-    try { const line = await undoEntry(e, doc); if (line) lines.push(line); } catch (err) { console.warn("Arneyan | undo", err); }
+  for (const { e } of list) {
+    if (e.t === "active" && switchedSince(message, e.uuid)) continue;
+    // Looked up afresh: taking one thing off can take another with it (concentration and what it held).
+    try { const line = await undoEntry(e, await fromUuid(String(e.uuid ?? "")).catch(() => null)); if (line) lines.push(line); } catch (err) { console.warn("Arneyan | undo", err); }
   }
-  Hooks.callAll?.("arneyanUndoUse", message);
   chat.report({ source: "Undo", what: cardTitle(message), speaker: message.speaker, whisper: message.whisper?.length ? [...message.whisper] : null }, lines.length ? lines : ["nothing left to give back"], "rotate-left");
   return true;
 }

@@ -111,11 +111,38 @@ assert.equal(U.undoChange({ t: "uses", n: 1 }, { system: { uses: { value: 3, max
 assert.match(src("documents.mjs"), /_spendActLuck\(act, \{ check: true \}\)\)\) return null;\s*if \(!\(await this\._spendFor\(act\)\)\)/);
 
 /* Who the buttons go to. */
-const who = (names, how = "") => ({ names, how });
-assert.equal(C.goesText(who(["Goblin Boss"]), null), "Goes to: Goblin Boss");
-assert.equal(C.goesText(null, who([])), "Goes to: nobody yet (target a creature)");
-assert.equal(C.goesText(who(["Vex"], "your selected token"), who(["Vex"], "your selected token")), "Goes to: Vex (your selected token)");
-assert.equal(C.goesText(who(["Goblin"], "failed the save"), who(["Goblin", "Orc"])), "Save: Goblin, Orc · Apply: Goblin (failed the save)");
+const who = (names, how = "", none = "") => ({ names, how, none });
+assert.equal(C.goesText([["Apply", who(["Goblin Boss"])]]), "Goes to: Goblin Boss");
+assert.equal(C.goesText([["Damage", who([])]]), "Goes to: nobody yet (target a creature)");
+assert.equal(C.goesText([["Save", who(["Vex"], "your selected token")], ["Apply", who(["Vex"], "your selected token")]]), "Goes to: Vex (your selected token)");
+assert.equal(C.goesText([["Save", who(["Goblin", "Orc"])], ["Apply", who(["Goblin"], "failed the save")], ["Apply", who(["Goblin"], "failed the save")]]), "Save: Goblin, Orc · Apply: Goblin (failed the save)");
+assert.equal(C.goesText([["Apply", who([], "", "everyone saved")]]), "Goes to: nobody (everyone saved)");
+assert.equal(C.goesText([]), "");
+/* The button and the line ask the same function; secret saves stay secret. */
+assert.match(src("chat.mjs"), /: effectGoes\(item, message\);[\s\S]*whoever failed the save/);
+
+/* Two clicks at once give it back once; odd keys and made-up reports do nothing; a later switch-on stays on. */
+{
+  globalThis.game.user = me; item.system.uses.value = 0; const n = posted.length;
+  const m = message("m5", { spent: [{ t: "uses", uuid: "I", n: 1 }] });
+  assert.deepEqual(await Promise.all([U.undoUse(m), U.undoUse(m)]), [true, false]);
+  assert.equal(item.system.uses.value, 1); assert.equal(posted.length, n + 1);
+  assert.equal(U.undoChange({ t: "flag", key: "__proto__.x", was: 1, now: null }, actor), null);
+  const boss = docs.B; Object.assign(boss, { system: { attributes: { hp: { value: 50, max: 50, temp: 0 } } } }); Object.setPrototypeOf(boss, Actor.prototype);
+  all.push(message("f1", { useCard: "m6", appliedBy: "me", undo: [{ uuid: "B", value: 1, temp: 0 }] }));
+  all.push(message("f2", { useCard: "m6", appliedBy: "me", undo: [{ uuid: "B", effects: [], stats: { temp: [99, 0] } }] }));
+  globalThis.game.user = gm;
+  assert.equal(await U.undoUse(message("m6", { spent: [{ t: "luck", uuid: "A", n: 1 }] })), true);
+  assert.deepEqual(boss.system.attributes.hp, { value: 50, max: 50, temp: 0 });
+  globalThis.game.user = me; item.system.active = true;
+  const c1 = message("s1", { spent: [{ t: "active", uuid: "I", was: false }, { t: "luck", uuid: "A", n: 1 }] }), c2 = message("s2", { spent: [{ t: "active", uuid: "I", was: false }] });
+  all.push(c1, c2);
+  await U.undoUse(c1); assert.equal(item.system.active, true, "the later switch-on is paid for");
+  await U.undoUse(c2); assert.equal(item.system.active, false);
+  // Made and used: the use first.
+  actor.flags.arneyan.workshop = [];
+  assert.equal(await U.undoUse(message("w1", { spent: [{ t: "work", uuid: "A", id: "x" }] })), false);
+}
 
 /* One card a level. */
 {

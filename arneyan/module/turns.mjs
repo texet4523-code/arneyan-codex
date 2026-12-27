@@ -352,7 +352,7 @@ export function registerTurns() {
   });
   // Damage taken (HP or temporary HP down).
   Hooks.on("updateActor", (actor, changed, options) => {
-    if (!isActiveGM() || !hurtBy(actor, changed, options)) return;
+    if (!isActiveGM() || options?.arneyanUndo || !hurtBy(actor, changed, options)) return;
     for (const [combat, c] of combatantsFor(actor)) writeLog(combat, log => noteHurt(log, c.id));
   });
 }

@@ -297,7 +297,8 @@ export async function makeWork(actor) {
   if (!paid) return null;
   if (pick.rapid && rapid) {
     rapid._receipt = paid.receipt;
-    await rapid._spendUses(1);
+    const quick = rapid.usesCount;
+    if (await rapid._spendUses(1)) paid.text += `, ${rapid.name}${quick ? ` (${Math.max(0, quick.value - 1)} of ${quick.max} left)` : ""}`;
   }
   // One entry, one item (a Layered Infusion's two properties share it).
   const made = [pick.name, pick.second].filter(Boolean);
@@ -423,8 +424,7 @@ function integratedArms(message, html) {
     if (message.getFlag?.(SYS, "integrated")) return ui.notifications.warn("Integrated Arms: once each time you fire.");
     const spent = await pay(actor, 1);
     if (!spent) return;
-    await message.setFlag(SYS, "integrated", true).catch(() => null);
-    spent.receipt.entries.push({ t: "flag", uuid: message.uuid, key: "integrated", was: null, now: true });
+    if (await message.setFlag(SYS, "integrated", true).catch(() => null)) spent.receipt.entries.push({ t: "flag", uuid: message.uuid, key: "integrated", was: null, now: true });
     const dc = actor.system?.classDC ?? "";
     const type = item.system?.damageType || "lightning";
     await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), flags: { [SYS]: spentFlags(spent.receipt) }, content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-hand-fist"></i> <span>Integrated Arms: the second gauntlet</span></header>${costHtml(spent.text)}

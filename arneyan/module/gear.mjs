@@ -578,7 +578,7 @@ export async function castSpellCard(actor, sp, { cl, dc, from, note = "", cost =
   const conc = s.concentration ? await startConcentration(actor, { name: sp.name, uuid: null }, created) : null;
   if (receipt) {
     receipt.card = card ?? null;
-    for (const e of [conc, ...created]) if (e?.uuid) receipt.entries.push({ t: "effect", uuid: e.uuid, label: e.name });
+    for (const e of [...created, conc]) if (e?.uuid) receipt.entries.push({ t: "effect", uuid: e.uuid, label: e.name });
   }
   return created;
 }
@@ -718,13 +718,13 @@ async function scrollEffect(message, index) {
   const entry = f.scrollSpell?.system?.applies?.[index];
   if (!entry) return;
   const caster = f.actorUuid ? await fromUuid(f.actorUuid).catch(() => null) : null;
-  const targets = [...game.user.targets].map(t => t.actor).filter(Boolean);
-  const actors = targets.length ? targets : (canvas?.tokens?.controlled ?? []).map(t => t.actor).filter(Boolean);
+  const { targetedThenSelected, applyWithReport } = await import("./chat.mjs");
+  const actors = targetedThenSelected(message);
   if (!actors.length) return ui.notifications.warn("Target the creatures to affect (or select their tokens).");
   const mine = actors.filter(a => a.isOwner);
   const others = actors.filter(a => !a.isOwner);
   const temp = new CONFIG.Item.documentClass(foundry.utils.deepClone(f.scrollSpell), { parent: caster ?? undefined });
-  if (mine.length) await applyEffectTo(mine, await effectDataFor(entry, temp, { cl: f.scrollCl || 1, caster }));
+  if (mine.length) await applyWithReport(mine, await effectDataFor(entry, temp, { cl: f.scrollCl || 1, caster }), { caster, source: game.user.name, what: f.scrollSpell.name, card: message.id, immune: true });
   if (others.length) {
     if (!game.users.activeGM) return ui.notifications.warn("Putting it on creatures you don't control needs the GM online.");
     game.socket.emit(`system.${SYS}`, { action: "scrollEffect", messageId: message.id, index, actorUuids: others.map(a => a.uuid) });
@@ -749,7 +749,7 @@ async function onScrollSocket(msg, senderId) {
     const a = await fromUuid(String(u)).catch(() => null);
     if (a instanceof Actor && !a.pack) actors.push(a);
   }
-  if (actors.length) await applyEffectTo(actors, await effectDataFor(entry, spell, { cl: Math.clamp(Number(f.scrollCl) || 1, 1, 24), caster }));
+  if (actors.length) await (await import("./chat.mjs")).applyWithReport(actors, await effectDataFor(entry, spell, { cl: Math.clamp(Number(f.scrollCl) || 1, 1, 24), caster }), { caster, source: sender.name, what: spell.name, card: message.id, appliedBy: sender.id });
 }
 
 /* -------------------------------------------- */

@@ -31,7 +31,7 @@ const names = new Set(fs.readdirSync(dir).map(f => JSON.parse(fs.readFileSync(di
 for (const n of Object.keys(T.SPELL_TARGETS)) assert.ok(names.has(n), n);
 // The buttons use it: saves, effects, damage, apply by saves.
 const chat = fs.readFileSync(new URL("../arneyan/module/chat.mjs", import.meta.url), "utf8");
-assert.equal((chat.match(/spellTargets\(/g) ?? []).length, 5);
+assert.equal((chat.match(/spellTargets\(/g) ?? []).length, 6);
 console.log("OK targeting");
 await import("./harness.mjs");
 // Readable descriptions reach copies already on sheets, unless someone reworded them.

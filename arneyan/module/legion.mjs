@@ -355,7 +355,7 @@ export function registerLegion() {
   Hooks.on("updateActor", (actor, changed, options) => {
     const hp = foundry.utils.getProperty(changed, "system.attributes.hp.value");
     const was = Number(options?.arneyanPrevHp?.[actor.id]);
-    if (hp === undefined || !Number.isFinite(was) || !(was > 0 && Number(hp) <= 0) || !isActiveGM()) return;
+    if (options?.arneyanUndo || hp === undefined || !Number.isFinite(was) || !(was > 0 && Number(hp) <= 0) || !isActiveGM()) return;
     const info = actor.flags?.[SYS]?.companion;
     if (info?.preset === "raisedUndead") {
       const c = combatFor(actor) ?? combatFor(game.actors.get(info.master));

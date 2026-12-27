@@ -16,7 +16,7 @@
  *
  * Nothing is rolled or applied without a click, except Read the Quarry's whisper (the book: "you learn").
  */
-import { startReceipt, spentFlags, spendCard, costHtml } from "./usecard.mjs";
+import { startReceipt, noteSpend, appendSpent, spentFlags, spendCard, costHtml } from "./usecard.mjs";
 import { cardHit } from "./riders.mjs";
 import { markedBy } from "./turns.mjs";
 import { applyItemEffect } from "./chat.mjs";
@@ -80,7 +80,11 @@ export function markOptions(actor, target, { hit = false, weapon = false } = {})
 async function useMark(actor, o) {
   if (o.key === "eldritch-strike") {
     const card = await useBlast(blastItem(actor), null, { strike: true, target: o.target });
-    if (card && roundKey(actor)) await actor.setFlag(SYS, "strikeRound", roundKey(actor)).catch(() => null);
+    const now = roundKey(actor), was = actor.getFlag(SYS, "strikeRound") ?? null;
+    if (card && now) {
+      await actor.setFlag(SYS, "strikeRound", now).catch(() => null);
+      await appendSpent(card, { t: "flag", uuid: actor.uuid, key: "strikeRound", was, now });
+    }
     return !!card;
   }
   const idx = appliesIndex(o.item, o.mark);
@@ -90,14 +94,17 @@ async function useMark(actor, o) {
   if (!(await o.item._spendUses(1))) return false;
   const cost = o.item._costLine(before, before ? 1 : 0);
   const cl = featureLevel(actor, o.item);
+  // The first Challenge of the fight is made (its Undo lets the next attack make it again).
+  const fight = o.key === "challenge" && actor.isOwner ? combatFor(actor)?.id : null;
+  if (fight) {
+    const was = actor.getFlag(SYS, "challengedIn") ?? null;
+    await actor.setFlag(SYS, "challengedIn", fight).catch(() => null);
+    if (was !== fight) noteSpend(o.item, { t: "flag", uuid: actor.uuid, key: "challengedIn", was, now: fight });
+  }
   // Its card first (R-F67): the cost, and Undo, which takes the mark off too.
   const card = o.key === "challenge" ? await challengeCard(actor, o.item, o.target, cl, { cost, receipt })
     : await spendCard(o.item, { title: `${o.item.name}: ${o.target.name}`, cost, text: o.text, receipt });
   await applyItemEffect(o.item, idx, cl, [o.target], { card: card?.id });
-  if (o.key === "challenge") {
-    const c = combatFor(actor);
-    if (c && actor.isOwner) await actor.setFlag(SYS, "challengedIn", c.id).catch(() => null);
-  }
   return true;
 }
 
@@ -246,7 +253,7 @@ export function registerMarks() {
   Hooks.on("updateActor", (actor, changed, options) => {
     const hp = foundry.utils.getProperty(changed, "system.attributes.hp.value");
     const was = Number(options?.arneyanPrevHp?.[actor.id]);
-    if (hp === undefined || !Number.isFinite(was) || !(was > 0 && Number(hp) <= 0) || !isActiveGM()) return;
+    if (options?.arneyanUndo || hp === undefined || !Number.isFinite(was) || !(was > 0 && Number(hp) <= 0) || !isActiveGM()) return;
     onDropped(actor).catch(err => console.warn("Arneyan | marks", err));
   });
   // Read the Quarry: on the client that made the mark.

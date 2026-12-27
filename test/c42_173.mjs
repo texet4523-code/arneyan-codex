@@ -10,7 +10,7 @@ const save = (uuid, total, ts, source = "Hold Person") => ({ timestamp: ts, flag
 const msgs = [save("A.old", 3, 1), save("A.walter", 9, 5), save("A.thimble", 18, 6), save("A.other", 3, 7, "Sleep")];
 assert.deepEqual(C.savesSince("Hold Person", 4, msgs), { failed: ["A.walter"], saved: ["A.thimble"] });
 assert.deepEqual(C.savesSince("Hold Person", 0, [...msgs, save("A.walter", 20, 8)]).failed, ["A.old"], "the latest save per creature counts");
-assert.match(read("module/chat.mjs"), /item\.system\?\.save && !ev\.altKey/);
+assert.match(read("module/chat.mjs"), /ev\.altKey \? \{ actors: targetedThenSelected\(message\) \} : effectGoes\(item, message\)/);
 // (5) Change a kit on the sheet.
 assert.match(read("module/sheets.mjs"), /changeKit: ArneyanActorSheet\.#changeKit/);
 assert.match(read("templates/actor/actor-sheet.hbs"), /data-action="changeKit"/);
