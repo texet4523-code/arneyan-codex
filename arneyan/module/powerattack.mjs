@@ -35,6 +35,7 @@ export function powerAttackDie(actor, item, dice, { include = [] } = {}) {
   return { formula: `${(Number(actor.system?.level) || 1) >= 10 ? 2 : 1}d${size}`, held };
 }
 
+const pierces = item => /armou?r piercing/i.test(String(item?.system?.traits ?? ""));
 /**
  * Whether an attack roll beat the AC it hit by 5: { state, who: [{ name, uuid }] }. "all": the one creature hit; "some":
  * several were hit, and these can take the die; "ask": nothing to compare, or Armour Piercing (up to 2 AC the card
@@ -44,7 +45,7 @@ export function powerAttackHit(f, { only = null, item = null } = {}) {
   const targets = (f?.targets ?? []).filter(t => !only || t.uuid === only);
   if (!targets.length) return { state: "ask", who: [] };
   const total = (Number(f.total) || 0) + (Number(f.luckBurned) || 0);
-  const slack = /armou?r piercing/i.test(String(item?.system?.traits ?? "")) ? 2 : 0;
+  const slack = pierces(item) ? 2 : 0;
   const known = t => t.ac !== null && t.ac !== undefined && t.ac !== "";
   const hits = targets.filter(t => !["failure", "nat1"].includes(outcomeFor(total, f.natural, t.ac, "attack")));
   const may = hits.filter(t => !known(t) || total - Number(t.ac) >= MARGIN - slack);
@@ -54,22 +55,22 @@ export function powerAttackHit(f, { only = null, item = null } = {}) {
 }
 
 /** What a damage roll needs to know from its attack card (kept on the damage card for its second roll). */
-export const powerAttackFrom = (message, opts = {}) => ({ ...powerAttackHit(message?.flags?.[SYS], opts), card: message?.id ?? "", round: message?.flags?.[SYS]?.stamp ?? "" });
+export const powerAttackFrom = (message, opts = {}) => ({ ...powerAttackHit(message?.flags?.[SYS], opts), card: message?.id ?? "", round: message?.flags?.[SYS]?.stamp ?? "", ...(pierces(opts.item) ? { pierces: true } : {}) });
 
 /** The round now ("<combat>.<round>"), or "" outside a fight, where nothing is counted. */
 export const roundNow = actor => { const c = combatFor(actor); return c?.started ? `${c.id}.${c.round}` : ""; };
 const usesOf = actor => { const u = actor?.flags?.[SYS]?.powerAttack; return Array.isArray(u) ? u : []; };
 /** Did an attack card that used the die stop beating the AC by 5 afterwards (a second d20)? Its use is free again. */
-const undone = card => { const m = globalThis.game?.messages?.get?.(card), f = m?.flags?.[SYS]; return f?.kind === "attack" && (f.targets ?? []).length > 0 && powerAttackHit(f, { item: { system: { traits: "Armour Piercing" } } }).state === "none"; };
-/** Has another attack made in this round had the die already? */
-export function powerAttackUsed(actor, { card = "", round = "" } = {}) {
-  return !!round && usesOf(actor).some(u => u.round === round && u.card !== card && !undone(u.card));
+const undone = u => { const f = globalThis.game?.messages?.get?.(u.card)?.flags?.[SYS]; return f?.kind === "attack" && (f.targets ?? []).length > 0 && powerAttackHit(f, { item: { system: { traits: u.pierces ? "Armour Piercing" : "" } } }).state === "none"; };
+/** Has another attack made in this round had the die already, or this one against another creature it hit (`uuid`)? */
+export function powerAttackUsed(actor, { card = "", round = "" } = {}, uuid = "") {
+  return !!round && usesOf(actor).some(u => u.round === round && (u.card !== card || (u.uuid ?? "") !== uuid) && !undone(u));
 }
 /** Mark the attack's round as used by its card (the last few are kept: damage can be rolled after the round ends). */
-export async function markPowerAttack(actor, { card = "", round = "" } = {}) {
+export async function markPowerAttack(actor, { card = "", round = "", pierces: ap = false } = {}, uuid = "") {
   const uses = usesOf(actor);
-  if (!round || !actor.isOwner || uses.some(u => u.round === round && u.card === card)) return;
-  await actor.setFlag(SYS, "powerAttack", [...uses, { round, card }].slice(-6)).catch(() => null);
+  if (!round || !actor.isOwner || uses.some(u => u.round === round && u.card === card && (u.uuid ?? "") === uuid)) return;
+  await actor.setFlag(SYS, "powerAttack", [...uses, { round, card, ...(uuid ? { uuid } : {}), ...(ap ? { pierces: true } : {}) }].slice(-6)).catch(() => null);
 }
 
 /**
@@ -82,14 +83,17 @@ export function powerAttackOn(actor, item, dice, { include = [], attack = null }
   const { state = "ask", who = [] } = attack ?? {};
   if (!die || state === "none") return {};
   const asked = include.find(k => String(k).startsWith(POWER_ATTACK)), sure = state === "all" && die.held;
-  if (powerAttackUsed(actor, attack ?? {})) return asked || sure ? { note: "Power Attack: already used this round, so no extra die." } : {};
+  const spent = { note: "Power Attack: already used this round, so no extra die." };
+  // Several hit by one roll: the die is for one of them, once.
+  if (state !== "some" && powerAttackUsed(actor, attack ?? {})) return asked || sure ? spent : {};
   const term = { label: "Power Attack", value: `+${die.formula}` };
   if (asked && state === "some") {
     const only = who.find(w => asked === `${POWER_ATTACK}:${w.uuid}`);
-    return only ? { term, only, note: `This card is for ${only.name} alone (Power Attack). The first card's damage is for the others hit: select them and Alt-click.` } : {};
+    if (only && powerAttackUsed(actor, attack, only.uuid)) return spent;
+    return only ? { term, only, note: `This card is for ${only.name} alone (Power Attack). The first card's damage is for the others hit: target only them, then Alt-click its apply button.` } : {};
   }
   if (asked || sure) return { term };
   const hands = die.held ? "" : "held in two hands", offer = (when, key) => ({ formula: die.formula, type: item.system.damageType, when: `Power Attack: ${[when, hands].filter(Boolean).join(", ")}`, key });
-  if (state === "some") return { offers: who.map(w => offer(`against ${w.name} alone`, `${POWER_ATTACK}:${w.uuid}`)) };
+  if (state === "some") return { offers: who.filter(w => !powerAttackUsed(actor, attack, w.uuid)).map(w => offer(`against ${w.name} alone`, `${POWER_ATTACK}:${w.uuid}`)) };
   return { offers: [offer(state === "all" ? "" : "the attack roll beat the AC by 5 or more", POWER_ATTACK)] };
 }

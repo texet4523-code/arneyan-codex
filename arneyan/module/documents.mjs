@@ -1086,7 +1086,7 @@ export class ArneyanActor extends Actor {
     // Power Attack: an extra weapon die once a round, on a hit that beat the AC by 5 (powerattack.mjs).
     const attack = powerAttack ?? { state: "ask", who: [], card: foundry.utils.randomID(), round: roundNow(this) };
     const pa = powerAttackOn(this, item, own.formula, { include, attack });
-    if (pa.term) { terms.push(pa.term); markPowerAttack(this, attack); }
+    if (pa.term) { terms.push(pa.term); markPowerAttack(this, attack, pa.only?.uuid); }
     if (pa.only && hits) hits = hits.filter(h => h.uuid === pa.only.uuid);
     if (pa.offers) extras.push(...pa.offers);
     if (pa.note) notes.push(pa.note);

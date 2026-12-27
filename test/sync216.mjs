@@ -64,6 +64,12 @@ assert.equal(A.powerAttackDie({ ...actor(), items: [{ type: "feat", name: "Power
   assert.match(on(a, "all", "m2", [], "Greatsword", "c.2").note, /already/, "damage rolled late belongs to its attack's round");
   msgs.m1 = { flags: { arneyan: { kind: "attack", ...card(8, [15]) } } };
   assert.ok(on(a, "all", "m2", [], "Greatsword", "c.2").term, "the attack that used it no longer hits: free again");
+  msgs.m1.flags.arneyan.total = 19; assert.ok(on(a, "all", "m2", [], "Greatsword", "c.2").term, "by 4 isn't enough either");
+  const two = [{ name: "T0", uuid: "u0" }, { name: "T1", uuid: "u1" }], t = k => on(a, "some", "m9", k ? [`power-attack:${k}`] : [], "Greatsword", "c.9", two);
+  assert.equal(t().offers.length, 2); assert.ok(t("u0").term);
+  await A.markPowerAttack(a, { card: "m9", round: "c.9" }, "u0");
+  assert.ok(t("u0").term, "its critical keeps it"); assert.match(t("u1").note, /already used/, "not both"); assert.deepEqual(t().offers.map(o => o.key), ["power-attack:u0"]);
+  assert.match(on(a, "all", "m10", [], "Greatsword", "c.9").note, /already used/);
   assert.deepEqual(A.powerAttackFrom({ id: "x", flags: { arneyan: { ...card(20, [15]), stamp: "c.4" } } }), { state: "all", who: [], card: "x", round: "c.4" });
   globalThis.game.messages = old;
 }
