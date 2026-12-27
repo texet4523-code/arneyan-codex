@@ -28,7 +28,7 @@ assert.equal(D.disruptName("1"), "Nalwood");
 assert.equal(D.disruptName(true), "Nalwood");
 assert.equal(D.disruptName("<b>anything</b>"), "Nalwood", "only the books' names reach a card");
 // A delivered cantrip's own damage carries Spellbreaker too (its button and a touch cantrip's straight roll).
-assert.match(src("riders.mjs"), /rollItemDamage\(\{ hits: target[^)]*disrupt: "Spellbreaker" \}\)/);
+assert.match(src("riders.mjs"), /rollItemDamage\(\{ hits: target[\s\S]{0,120}?disrupt: "Spellbreaker" \}\)/);
 assert.match(src("riders.mjs"), /_actionButtons\(\{ dc, cl, disrupt: "Spellbreaker" \}\)/);
 assert.match(src("documents.mjs"), /class="arn-item-damage" data-item-uuid="\$\{this.uuid\}"\$\{disrupt \? ` data-disrupt=/);
 assert.match(src("chat.mjs"), /rollItemDamage\(\{ disrupt: btn.dataset.disrupt \?\? "" \}\)/);
