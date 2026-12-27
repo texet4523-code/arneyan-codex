@@ -874,7 +874,6 @@ function goesLine(message, html) {
   if (!kinds.effects.length && !kinds.scroll && !kinds.damage && !kinds.save) return null;
   const el = document.createElement("span");
   el.className = "arn-goes";
-  el.dataset.messageId = message.id;
   el._arnGoes = () => { const t = goesNow(message, kinds); if (el.textContent !== t) el.textContent = t; };
   el._arnGoes();
   return el;
