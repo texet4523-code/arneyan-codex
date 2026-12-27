@@ -7,7 +7,7 @@ Version 0.10.219 · Foundry v13 and v14 · **Playtest release**
 Fixes from testing 0.10.218.
 
 - **Costs name the pool:** a signature Eldritch Blast says "Cost: 1 Patron Favour (1 left)", and an Artificer's work "Cost: 1 Ingenuity Point (3 left)".
-- **Unknown monsters stay unknown:** chat lines about an effect going on or off, and about Undo, use the name the players see. On the GM's screen, "Goes to" and the chance to save use the real one.
+- **Unknown monsters stay unknown:** chat lines about an effect going on or off, about marks, riders and Undo, use the name the players see. On the GM's screen, "Goes to" and the chance to save use the real one.
 
 ## What's new in 0.10.218
 

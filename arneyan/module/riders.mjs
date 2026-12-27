@@ -9,6 +9,7 @@
  *
  * Only the attacker's owner sees the row; it is drawn when the card is shown, so it follows what is left.
  */
+import { shownName } from "./names.mjs";
 import { startReceipt, spendCard } from "./usecard.mjs";
 import { weaponGroup, featureLevel, isFirearm, rerollDice } from "./effects.mjs";
 import { outcomeFor, damageRoll } from "./rolls.mjs";
@@ -370,11 +371,11 @@ async function useRider(message, actor, weapon, target, r, ev) {
     if (r.spend?.usesCount && r.spend.usesCount.value < 1) { ui.notifications.warn(`${r.spend.name}: no use left this encounter.`); return false; }
     const f = message.flags?.[SYS] ?? {};
     const crit = cardCrit(f);
-    done = await actor.rollDamage(weapon, { crit, include: f.include ?? [], hits: target ? [{ name: target.name, uuid: target.uuid }] : null, offhand: !!f.offhand, bonus: f.featureBonus ?? null, dice: multipliedDice(f.weaponDice || weaponDiceOf(weapon), r.mult ?? 2), powerAttack: powerAttackFrom(message, { only: target?.uuid ?? null, item: weapon }) });
+    done = await actor.rollDamage(weapon, { crit, include: f.include ?? [], hits: target ? [{ name: shownName(target), uuid: target.uuid }] : null, offhand: !!f.offhand, bonus: f.featureBonus ?? null, dice: multipliedDice(f.weaponDice || weaponDiceOf(weapon), r.mult ?? 2), powerAttack: powerAttackFrom(message, { only: target?.uuid ?? null, item: weapon }) });
     done = done !== false && done !== null && done !== undefined;
     if (done && r.spend) {
       const receipt = startReceipt(r.spend), before = r.spend.usesCount;
-      if (await r.spend._spendUses(1)) await spendCard(r.spend, { title: r.label, cost: r.spend._costLine(before, before ? 1 : 0), text: `On ${actor.name}'s hit${target ? ` on ${target.name}` : ""}: its damage card replaces the first.`, receipt });
+      if (await r.spend._spendUses(1)) await spendCard(r.spend, { title: r.label, cost: r.spend._costLine(before, before ? 1 : 0), text: `On ${actor.name}'s hit${target ? ` on ${shownName(target)}` : ""}: its damage card replaces the first.`, receipt });
     }
   } else if (r.act) { done = await r.item._useActivity(r.act, ev); if (Array.isArray(done)) done = done.length > 0; }
   else if (r.use) done = await r.use.use(ev);
@@ -398,13 +399,13 @@ async function useRider(message, actor, weapon, target, r, ev) {
     const cl = r.item ? featureLevel(actor, r.item) : 1;
     done = await damageRoll({ actor, item: r.item, title: `${r.item?.name ?? r.label}: ${r.label}`, formula: r.damage.formula, damageType: r.damage.type || "", crit: false,
       rollData: { ...(actor.getRollData?.() ?? {}), cl }, notes: [r.text, ...(r.damage.sure ? ["Cold Blood: these dice ignore Resistance to physical damage (not immunity)."] : [])],
-      hits: r.damage.other ? null : target ? [{ name: target.name, uuid: target.uuid }] : null, ...(r.damage.sure ? { weaponKind: "sure" } : {}),
+      hits: r.damage.other ? null : target ? [{ name: shownName(target), uuid: target.uuid }] : null, ...(r.damage.sure ? { weaponKind: "sure" } : {}),
       // Spellbreaker (HB 0.10.160): a creature concentrating on a spell makes the check from this hit with Disadvantage.
       ...(r.spellstrike ? { disrupt: "Spellbreaker" } : {}) });
   } else {
     const dc = r.save ? (actor.system?.classDC || "") : "";
     const save = r.save ? `<button type="button" class="arn-save-btn" data-save="${r.save}" data-dc="${dc}" data-source="${esc(r.label)}"><i class="fa-solid fa-shield-halved"></i> ${r.save === "fort" ? "Fortitude" : r.save === "will" ? "Will" : "Reflex"} save${dc ? ` DC ${dc}` : ""}</button>` : "";
-    done = await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(r.item?.img ?? weapon.img)}" alt=""> <span>${esc(r.label)}${target ? ` on ${esc(target.name)}` : ""}</span></header><p>${esc(r.text)}</p>${save}</div>` });
+    done = await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(r.item?.img ?? weapon.img)}" alt=""> <span>${esc(r.label)}${target ? ` on ${esc(shownName(target))}` : ""}</span></header><p>${esc(r.text)}</p>${save}</div>` });
   }
   // Cancelled, or not enough uses: nothing counted, and the row stays as it was.
   if (!done) return false;
@@ -447,7 +448,7 @@ function favourForAllies(message, html, f, attacker, weapon, target) {
     btn.disabled = true;
     const kf = feature(k, "Knight's Favour");
     await damageRoll({ actor: k, item: kf, title: `Knight's Favour on ${attacker.name}'s hit`, formula: `1${die}`, damageType: weapon.system.damageType || "", crit: false,
-      notes: ["Knight's Favour: one extra weapon damage die on an ally's hit (once per round)."], hits: target ? [{ name: target.name, uuid: target.uuid }] : null });
+      notes: ["Knight's Favour: one extra weapon damage die on an ally's hit (once per round)."], hits: target ? [{ name: shownName(target), uuid: target.uuid }] : null });
     const stamp = stampOf(k);
     if (stamp) { const used = usedThisRound(k); used["knights-favour"] = (used["knights-favour"] ?? 0) + 1; await k.setFlag(SYS, "riders", { stamp, used }).catch(() => null); }
   }));
@@ -526,12 +527,12 @@ async function deliverCantrip(actor, uuid, target) {
   const c = sp.caster;
   const dc = c?.dc ?? actor.system?.spellDC ?? null;
   const cl = c?.classLevel ?? actor.system?.level ?? 1;
-  const head = `<p class="arn-card-meta">Delivered by Cantrip Spellstrike${target ? ` to ${esc(target.name)}` : ""}: no attack roll or action of its own; it resolves as the cantrip normally would.</p>`;
+  const head = `<p class="arn-card-meta">Delivered by Cantrip Spellstrike${target ? ` to ${esc(shownName(target))}` : ""}: no attack roll or action of its own; it resolves as the cantrip normally would.</p>`;
   const { isTouchAttack } = await import("./touch.mjs");
   // A touch cantrip's touch is the weapon hit: no second roll, its damage straight away.
   if (isTouchAttack(sp)) {
     await sp.toChat(head);
-    return sp.rollItemDamage({ hits: target ? [{ name: target.name, uuid: target.uuid }] : null, disrupt: "Spellbreaker" });
+    return sp.rollItemDamage({ hits: target ? [{ name: shownName(target), uuid: target.uuid }] : null, disrupt: "Spellbreaker" });
   }
   return sp.toChat(head + sp._actionButtons({ dc, cl, disrupt: "Spellbreaker" }));
 }

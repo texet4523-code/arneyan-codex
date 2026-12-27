@@ -16,6 +16,7 @@
  *
  * Nothing is rolled or applied without a click, except Read the Quarry's whisper (the book: "you learn").
  */
+import { shownName } from "./names.mjs";
 import { startReceipt, noteSpend, appendSpent, spentFlags, spendCard, costHtml } from "./usecard.mjs";
 import { cardHit } from "./riders.mjs";
 import { markedBy } from "./turns.mjs";
@@ -56,7 +57,7 @@ export function markOptions(actor, target, { hit = false, weapon = false } = {})
   if (actor?.type !== "character" || !target) return out;
   const brand = feature(actor, "Hex Brand");
   if (brand && hit && !markedBy(target, actor, "Hex Brand") && usable(brand)) {
-    out.push({ key: "hex-brand", label: `Hex Brand ${target.name}`, item: brand, mark: "Hex Brand", target,
+    out.push({ key: "hex-brand", label: `Hex Brand ${shownName(target)}`, item: brand, mark: "Hex Brand", target,
       text: "As part of this hit, brand it for the encounter: your hits on it deal +1d6 necrotic and are critical on a 19 or 20, and you regain HP equal to your Warlock level when it drops." });
   }
   // Eldritch Strike (Pact of the Blade): once per round, a weapon hit on your Hex-Branded foe releases your signature
@@ -64,13 +65,13 @@ export function markOptions(actor, target, { hit = false, weapon = false } = {})
   const strike = feature(actor, "Eldritch Strike");
   if (strike && hit && weapon && markedBy(target, actor, "Hex Brand") && blastItem(actor)
     && !(roundKey(actor) && actor.getFlag?.(SYS, "strikeRound") === roundKey(actor))) {
-    out.push({ key: "eldritch-strike", label: `Eldritch Strike ${target.name}`, item: strike, target,
+    out.push({ key: "eldritch-strike", label: `Eldritch Strike ${shownName(target)}`, item: strike, target,
       text: "Release your signature blast through the blade: it takes the blast's damage with no save, and saves against its Mark as usual (once per round, 1 Patron Favour)." });
   }
   const ch = feature(actor, "Challenge");
   if (ch && !markedBy(target, actor, "Challenged") && usable(ch)) {
     const first = !challengedThisFight(actor);
-    out.push({ key: "challenge", label: `Challenge ${target.name}${first ? " (first attack: it does unless you choose another)" : ""}`, item: ch, mark: "Challenged", target,
+    out.push({ key: "challenge", label: `Challenge ${shownName(target)}${first ? " (first attack: it does unless you choose another)" : ""}`, item: ch, mark: "Challenged", target,
       text: "As part of this attack: it makes a Will save against your Class Save DC or has Disadvantage on attacks against anyone but you for the encounter. Either way you have Advantage on your first attack each round against it." });
   }
   return out;
@@ -103,7 +104,7 @@ async function useMark(actor, o) {
   }
   // Its card first (R-F67): the cost, and Undo, which takes the mark off too.
   const card = o.key === "challenge" ? await challengeCard(actor, o.item, o.target, cl, { cost, receipt })
-    : await spendCard(o.item, { title: `${o.item.name}: ${o.target.name}`, cost, text: o.text, receipt });
+    : await spendCard(o.item, { title: `${o.item.name}: ${shownName(o.target)}`, cost, text: o.text, receipt });
   await applyItemEffect(o.item, idx, cl, [o.target], { card: card?.id });
   return true;
 }
@@ -117,8 +118,8 @@ async function challengeCard(actor, item, target, cl, { cost = "No cost", receip
   const buttons = [`<button type="button" class="arn-save-btn" data-save="will" data-dc="${dc}" data-source="Challenge"><i class="fa-solid fa-shield-halved"></i> Will save DC ${dc}</button>`,
     fail >= 0 ? `<button type="button" class="arn-apply-effect" data-item-uuid="${item.uuid}" data-index="${fail}" data-cl="${cl}"><i class="fa-solid fa-wand-sparkles"></i> Failed: apply Challenged (Disadvantage on others) to targets</button>` : "",
     cowIdx >= 0 ? `<button type="button" class="arn-apply-effect" data-item-uuid="${cowed.uuid}" data-index="${cowIdx}" data-cl="${cl}"><i class="fa-solid fa-wand-sparkles"></i> Failed: apply Cowed (Champion's Reckoning) to targets</button>` : ""].join("");
-  return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), flags: { [SYS]: { itemUuid: item.uuid, ...spentFlags(receipt) } }, content: `<div class="arn-card">${item._cardHead?.(`Challenge: ${target.name}`) ?? ""}${costHtml(cost)}
-    <p>${esc(target.name)} is Challenged: you have Advantage on your first attack roll each round against it this encounter. It makes a Will save; on a failure it has Disadvantage on attack rolls against anyone but you.</p>${buttons}</div>` });
+  return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), flags: { [SYS]: { itemUuid: item.uuid, ...spentFlags(receipt) } }, content: `<div class="arn-card">${item._cardHead?.(`Challenge: ${shownName(target)}`) ?? ""}${costHtml(cost)}
+    <p>${esc(shownName(target))} is Challenged: you have Advantage on your first attack roll each round against it this encounter. It makes a Will save; on a failure it has Disadvantage on attack rolls against anyone but you.</p>${buttons}</div>` });
 }
 
 /* -------------------------------------------- */
@@ -189,7 +190,7 @@ async function readTheQuarry(effect) {
   try { maker = makerUuid ? await fromUuid(makerUuid) : null; } catch { maker = null; }
   if (!maker || !feature(maker, "Read the Quarry")) return;
   await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: maker }), whisper: readers(maker),
-    content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-magnifying-glass"></i> <span>Read the Quarry: ${esc(target.name)}</span></header><ul>${quarryText(target).map(l => `<li>${esc(l)}</li>`).join("")}</ul></div>` });
+    content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-magnifying-glass"></i> <span>Read the Quarry: ${esc(shownName(target))}</span></header><ul>${quarryText(target).map(l => `<li>${esc(l)}</li>`).join("")}</ul></div>` });
 }
 
 /* -------------------------------------------- */
