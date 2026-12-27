@@ -18,6 +18,7 @@
  * Effects written from the kits' Known lists (The Artificer's Workshop). Anything else known (a custom design) is made
  * and listed, with no effect of its own: the player applies it.
  */
+import { startReceipt, noteSpend, spentFlags, costHtml } from "./usecard.mjs";
 import { areaButton } from "./areas.mjs";
 import { addWork, endWork, kitOf, workshopLimit, knownOptions } from "./ledgers.mjs";
 import { combatFor } from "./fight.mjs";
@@ -149,18 +150,23 @@ export const overclock = dice => (dice ? `{${dice}, ${dice}}kh` : "");
 /** Overclock's extra Ingenuity Points: 2, or 1 from 15th level (Prototype Surge, HB v0.10.149). Pure. */
 export const overclockCost = level => (level >= 15 ? 1 : 2);
 
-/** Spend Ingenuity Points (or Master Artisan's use). False when there aren't enough. */
+/**
+ * Spend Ingenuity Points (or Master Artisan's use). False when there aren't enough, else what the card needs (R-F67):
+ * { text: its cost line, receipt }.
+ */
 async function pay(actor, cost, { free = false } = {}) {
   if (free) {
     const ma = feature(actor, "Master Artisan");
     if (!ma || usesLeft(ma) < 1) { ui.notifications.warn("Master Artisan is used this encounter."); return false; }
-    return !!(await ma._spendUses(1));
+    const receipt = startReceipt(ma);
+    return (await ma._spendUses(1)) ? { text: "Cost: Master Artisan, no Ingenuity Points", receipt } : false;
   }
-  if (!cost) return true;
+  if (!cost) return { text: "No cost", receipt: startReceipt() };
   const ip = feature(actor, "Ingenuity Points");
   if (!ip) { ui.notifications.warn(`${actor.name} has no Ingenuity Points.`); return false; }
   if (usesLeft(ip) < cost && !(cost === 1 && ip.luckUseLeft > 0)) { ui.notifications.warn(`${actor.name} has ${usesLeft(ip)} Ingenuity Points; that costs ${cost}.`); return false; }
-  return !!(await ip._spendUses(cost));
+  const receipt = startReceipt(ip), before = ip.usesCount;
+  return (await ip._spendUses(cost)) ? { text: ip._costLine(before, cost), receipt } : false;
 }
 
 /* -------------------------------------------- */
@@ -287,20 +293,26 @@ export async function makeWork(actor) {
     if (on >= (lvl >= 3 ? 2 : 1)) return ui.notifications.warn(`The suit carries ${lvl >= 3 ? "two mods" : "one mod"} at once: cross one off the Workshop list first.`);
   }
   const cost = pick.gift ? 0 : makeCost(kit, { damaging: !!def?.damaging, layered: !!def2, reflexive: pick.reflexive, rapid: pick.rapid, efficient: has("Efficient Brewing"), combat: pick.combat, free: pick.free });
-  if (!pick.gift && !(await pay(actor, cost, { free: pick.free }))) return null;
-  if (pick.rapid && rapid) await rapid._spendUses(1);
+  const paid = await pay(actor, cost, { free: !pick.gift && pick.free });
+  if (!paid) return null;
+  if (pick.rapid && rapid) {
+    rapid._receipt = paid.receipt;
+    await rapid._spendUses(1);
+  }
   // One entry, one item (a Layered Infusion's two properties share it).
   const made = [pick.name, pick.second].filter(Boolean);
   const lim = workshopLimit(kit, lvl, intMod(actor));
+  const had = new Set((actor.getFlag(SYS, "workshop") ?? []).map(e => e.id));
   await addWork(actor, { name: made.join(" and "), on: item?.name ?? "", itemId: item?.id ?? "", kind: mk.kind, reusable: pick.reusable, lasts: kit === "Infuser" && has("Sustained Working") ? "rest" : lim?.lasts, parts: made });
   const entry = (actor.getFlag(SYS, "workshop") ?? []).at(-1);
+  if (entry && !had.has(entry.id)) paid.receipt.entries.push({ t: "work", uuid: actor.uuid, id: entry.id });
   for (const n of made) {
     const d = mk.list[n];
     const fresh = item ? actor.items.get(item.id) : null;
     if (fresh && d && entry) await fresh.update(infusionChanges(fresh, n, d, mk.kind, entry.id));
   }
-  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-screwdriver-wrench"></i> <span>${esc(mk.verb)}</span></header>
-    <p>${esc(actor.name)} makes ${esc(made.join(" and "))}${item ? ` on ${esc(item.name)}` : ""}: ${pick.gift ? "no cost" : pick.free ? "Master Artisan, no Ingenuity Points" : `${cost} Ingenuity Point${cost === 1 ? "" : "s"}`}.</p>
+  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), flags: { [SYS]: spentFlags(paid.receipt) }, content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-screwdriver-wrench"></i> <span>${esc(mk.verb)}</span></header>${costHtml(paid.text)}
+    <p>${esc(actor.name)} makes ${esc(made.join(" and "))}${item ? ` on ${esc(item.name)}` : ""}.</p>
     ${made.map(n => mk.list[n] ? `<p class="arn-tiny">${esc(n)}: ${esc(mk.list[n].text)}</p>` : "").join("")}</div>` });
   // Combat Alchemy: used at once.
   if (pick.combat) {
@@ -332,7 +344,9 @@ export async function useWork(actor, id, { paid = false } = {}) {
       content: `<p>Spend ${overCost} more Ingenuity Point${overCost === 1 ? "" : "s"} to roll ${esc(dice)} twice and keep the higher?</p>`, rejectClose: false }).catch(() => false);
   }
   const cost = extra + (over ? overCost : 0);
-  if (cost && !(await pay(actor, cost))) return null;
+  // Made and used at once (Combat Alchemy): paid for on the making card.
+  const spent = await pay(actor, cost);
+  if (!spent) return null;
   if (over) dice = overclock(dice);
   const dc = actor.system?.classDC ?? "";
   const lines = [esc(def?.text ?? "A custom design: apply what it does.")];
@@ -349,10 +363,13 @@ export async function useWork(actor, id, { paid = false } = {}) {
   }
   if (def?.shock) lines.push(`Stunned only if its Level is ${Math.max(1, Math.floor(lvl / 2))} or lower; otherwise Shaken for 1 round.`);
   if (volatile && def?.harmful && def.dice) lines.push("Volatile Mastery: one more die.");
-  if (over) lines.push(`Overclock: the dice are rolled twice and the higher kept (${overCost} Ingenuity Point${overCost === 1 ? "" : "s"}).`);
-  if (entry.reusable) lines.push(`Reusable Chassis: it stays built${paid ? "" : " (1 Ingenuity Point spent)"}.`);
-  if (!entry.reusable) await endWork(actor, id);
-  return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-flask"></i> <span>${esc(entry.name)}</span></header><p>${lines.join("</p><p>")}</p>${buttons.join("")}</div>` });
+  if (over) lines.push("Overclock: the dice are rolled twice and the higher kept.");
+  if (entry.reusable) lines.push("Reusable Chassis: it stays built.");
+  if (!entry.reusable) {
+    await endWork(actor, id);
+    if (!entry.itemId) spent.receipt.entries.push({ t: "workback", uuid: actor.uuid, entry: foundry.utils.deepClone(entry) });
+  }
+  return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), flags: { [SYS]: spentFlags(spent.receipt) }, content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-flask"></i> <span>${esc(entry.name)}</span></header>${costHtml(cost ? spent.text : paid ? "Cost: paid when it was made" : "No cost")}<p>${lines.join("</p><p>")}</p>${buttons.join("")}</div>` });
 }
 
 /* -------------------------------------------- */
@@ -368,9 +385,10 @@ export async function constructBoost(actor) {
     content: `<p>Spend 1 Ingenuity Point as part of your action (${usesLeft(feature(actor, "Ingenuity Points"))} left):</p>`,
     buttons: [{ action: "heal", label: `Repair: ${heal} HP` }, { action: "hit", label: `One hit this round: +${extra}` }, { action: "cancel", label: "Cancel" }], rejectClose: false }).catch(() => null);
   if (pick !== "heal" && pick !== "hit") return null;
-  if (!(await pay(actor, 1))) return null;
+  const spent = await pay(actor, 1);
+  if (!spent) return null;
   const f = pick === "heal" ? heal : extra;
-  return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-robot"></i> <span>Construct: ${pick === "heal" ? "repair" : "boost"}</span></header>
+  return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), flags: { [SYS]: spentFlags(spent.receipt) }, content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-robot"></i> <span>Construct: ${pick === "heal" ? "repair" : "boost"}</span></header>${costHtml(spent.text)}
     <p>${pick === "heal" ? "Your construct regains HP (select its token, then Apply)." : "One of your construct's hits this round deals more damage."}</p>
     <button type="button" class="arn-inline arn-inline-damage" data-formula="${esc(f)}" data-type="${pick === "heal" ? "healing" : ""}"><i class="fa-solid fa-${pick === "heal" ? "heart" : "burst"}"></i> ${esc(f)}</button></div>` });
 }
@@ -403,11 +421,13 @@ function integratedArms(message, html) {
   row.querySelector("button").addEventListener("click", async ev => {
     ev.preventDefault();
     if (message.getFlag?.(SYS, "integrated")) return ui.notifications.warn("Integrated Arms: once each time you fire.");
-    if (!(await pay(actor, 1))) return;
+    const spent = await pay(actor, 1);
+    if (!spent) return;
     await message.setFlag(SYS, "integrated", true).catch(() => null);
+    spent.receipt.entries.push({ t: "flag", uuid: message.uuid, key: "integrated", was: null, now: true });
     const dc = actor.system?.classDC ?? "";
     const type = item.system?.damageType || "lightning";
-    await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-hand-fist"></i> <span>Integrated Arms: the second gauntlet</span></header>
+    await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), flags: { [SYS]: spentFlags(spent.receipt) }, content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-hand-fist"></i> <span>Integrated Arms: the second gauntlet</span></header>${costHtml(spent.text)}
       <p>The same model, at the same or another target in range. A separate save; no Intelligence modifier.</p>
       <button type="button" class="arn-save-btn" data-save="${esc(item.system?.save || "ref")}" data-dc="${dc}" data-source="Spark Caster"><i class="fa-solid fa-shield-halved"></i> Reflex save DC ${dc}</button>
       <button type="button" class="arn-inline arn-inline-damage" data-formula="${esc(dice)}" data-type="${esc(type)}"><i class="fa-solid fa-burst"></i> ${esc(dice)} ${esc(type)} (half on a success)</button>

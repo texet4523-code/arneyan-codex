@@ -79,7 +79,7 @@ assert.ok(hbs.lastIndexOf("{{/if}}", gearAt) > hbs.lastIndexOf("{{#if isCharacte
 
 // F-B21 (8): the GM's selection comes before an old target.
 const chat = fs.readFileSync(new URL("../arneyan/module/chat.mjs", import.meta.url), "utf8");
-assert.match(chat, /function targetedThenSelected\(message = null\)[\s\S]{0,600}game\.user\.isGM/);
+assert.match(chat, /function targetedThenSelected\(message = null, \{ quiet = false \} = \{\}\)[\s\S]{0,600}game\.user\.isGM/);
 // R-S78 (HB v0.10.139): at most 3 Luck on one roll.
 const rolls = fs.readFileSync(new URL("../arneyan/module/rolls.mjs", import.meta.url), "utf8");
 assert.match(rolls, /export const LUCK_PER_ROLL = 3;/);

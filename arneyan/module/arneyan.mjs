@@ -8,7 +8,7 @@ import { ArneyanActor, ArneyanItem, ArneyanCombatant } from "./documents.mjs";
 import { ArneyanActorSheet, ArneyanItemSheet, ArneyanTextEditor } from "./sheets.mjs";
 import { ArneyanPartySheet, registerParty, activeParty, gatherParty, deployParty } from "./party.mjs";
 import { openPdf } from "./rolls.mjs";
-import { registerChat, registerConditions } from "./chat.mjs";
+import { registerChat, registerConditions, registerUseFoot } from "./chat.mjs";
 import * as Effects from "./effects.mjs";
 import { ArneyanBrowser } from "./browser.mjs";
 import { registerPanel } from "./panel.mjs";
@@ -58,6 +58,7 @@ import { registerOutOfTurn } from "./outofturn.mjs";
 import { registerRiders } from "./riders.mjs";
 import { registerRerolls } from "./reroll.mjs";
 import { registerMarks } from "./marks.mjs";
+import { registerLevelCards } from "./levelcard.mjs";
 import { registerBlast } from "./blast.mjs";
 import { registerLegion } from "./legion.mjs";
 import { registerArtificer } from "./artificer.mjs";
@@ -163,6 +164,9 @@ Hooks.once("init", () => {
   registerMonk();
   registerDruid();
   registerMetamagic();
+  registerLevelCards();
+  // Last: a card's foot goes under every other button on it.
+  registerUseFoot();
   Object.assign(game.arneyan, { useItem, abilityScores, importActor: actor => importDialog(actor ?? null), calendar: () => ArneyanCalendar.open(), maps: () => ArneyanMapBrowser.open(), terrainEncounter });
 
   // Alt + right-click a token to target or untarget it (keeps other targets).

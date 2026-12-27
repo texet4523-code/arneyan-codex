@@ -16,6 +16,7 @@
  *
  * Nothing is rolled or applied without a click, except Read the Quarry's whisper (the book: "you learn").
  */
+import { startReceipt, spentFlags, spendCard, costHtml } from "./usecard.mjs";
 import { cardHit } from "./riders.mjs";
 import { markedBy } from "./turns.mjs";
 import { applyItemEffect } from "./chat.mjs";
@@ -84,19 +85,24 @@ async function useMark(actor, o) {
   }
   const idx = appliesIndex(o.item, o.mark);
   if (idx < 0) { ui.notifications.warn(`${o.item.name} has no ${o.mark} to put on.`); return false; }
+  const receipt = startReceipt(o.item);
+  const before = o.item.usesCount;
   if (!(await o.item._spendUses(1))) return false;
+  const cost = o.item._costLine(before, before ? 1 : 0);
   const cl = featureLevel(actor, o.item);
-  await applyItemEffect(o.item, idx, cl, [o.target]);
+  // Its card first (R-F67): the cost, and Undo, which takes the mark off too.
+  const card = o.key === "challenge" ? await challengeCard(actor, o.item, o.target, cl, { cost, receipt })
+    : await spendCard(o.item, { title: `${o.item.name}: ${o.target.name}`, cost, text: o.text, receipt });
+  await applyItemEffect(o.item, idx, cl, [o.target], { card: card?.id });
   if (o.key === "challenge") {
     const c = combatFor(actor);
     if (c && actor.isOwner) await actor.setFlag(SYS, "challengedIn", c.id).catch(() => null);
-    await challengeCard(actor, o.item, o.target, cl);
   }
   return true;
 }
 
 /** Challenge's card: the Will save, and the effect for a failed save (the GM, or the Knight, applies it). */
-async function challengeCard(actor, item, target, cl) {
+async function challengeCard(actor, item, target, cl, { cost = "No cost", receipt = null } = {}) {
   const dc = actor.system?.classDC ?? "";
   const fail = appliesIndex(item, "Challenged: failed save");
   const cowed = feature(actor, "Champion's Reckoning");
@@ -104,7 +110,7 @@ async function challengeCard(actor, item, target, cl) {
   const buttons = [`<button type="button" class="arn-save-btn" data-save="will" data-dc="${dc}" data-source="Challenge"><i class="fa-solid fa-shield-halved"></i> Will save DC ${dc}</button>`,
     fail >= 0 ? `<button type="button" class="arn-apply-effect" data-item-uuid="${item.uuid}" data-index="${fail}" data-cl="${cl}"><i class="fa-solid fa-wand-sparkles"></i> Failed: apply Challenged (Disadvantage on others) to targets</button>` : "",
     cowIdx >= 0 ? `<button type="button" class="arn-apply-effect" data-item-uuid="${cowed.uuid}" data-index="${cowIdx}" data-cl="${cl}"><i class="fa-solid fa-wand-sparkles"></i> Failed: apply Cowed (Champion's Reckoning) to targets</button>` : ""].join("");
-  return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(item.img)}" alt=""> <span>Challenge: ${esc(target.name)}</span></header>
+  return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), flags: { [SYS]: { itemUuid: item.uuid, ...spentFlags(receipt) } }, content: `<div class="arn-card">${item._cardHead?.(`Challenge: ${target.name}`) ?? ""}${costHtml(cost)}
     <p>${esc(target.name)} is Challenged: you have Advantage on your first attack roll each round against it this encounter. It makes a Will save; on a failure it has Disadvantage on attack rolls against anyone but you.</p>${buttons}</div>` });
 }
 

@@ -2,6 +2,7 @@
  * Levelling for The Arneyan Codex: class levels, HP, Luck, class and kit features,
  * Feat and NWP prompts, and the 1st-level setup when a character takes its first class.
  */
+import { startLevelCard, postLevelCard, refreshLevelCard } from "./levelcard.mjs";
 import { ARNEYAN } from "./config.mjs";
 import { startingWealth } from "./starting.mjs";
 import { scoresWindowFor, abilityScores } from "./chargen.mjs";
@@ -316,6 +317,8 @@ async function locked(actor, fn) {
 export function setClassLevel(actor, cls, target) {
   return locked(actor, async () => {
     const before = actor.system?.level ?? null;
+    // The level's one card (R-F67, levelcard.mjs): what came, posted with the hit points, then the picks as they're made.
+    startLevelCard(actor);
     try {
       return await changeClassLevel(actor, cls, target);
     } finally {
@@ -330,6 +333,7 @@ export function setClassLevel(actor, cls, target) {
           await promptOptionChoice(item).catch(err => console.warn("Arneyan | option choice", err));
         }
       }
+      await refreshLevelCard(actor, { done: true }).catch(err => console.warn("Arneyan | level card", err));
     }
   });
 }
@@ -582,17 +586,11 @@ async function changeClassLevel(actor, cls, target) {
   });
   if (ruleGain) lines.push(`<li>Per-level HP from feats and features: <strong>+${ruleGain} HP</strong></li>`);
 
-  const newFeatures = [...await syncClassFeatures(actor, cls)];
-  for (const kit of actor.items.filter(i => i.type === "kit" && classForKit(actor, i)?.id === cls.id)) {
-    newFeatures.push(...await syncKitFeatures(actor, kit));
-  }
+  await syncClassFeatures(actor, cls);
+  for (const kit of actor.items.filter(i => i.type === "kit" && classForKit(actor, i)?.id === cls.id)) await syncKitFeatures(actor, kit);
 
-  ChatMessage.create({
-    speaker: ChatMessage.getSpeaker({ actor }), rolls: hpRolls,
-    content: `<div class="arn-card"><header class="arn-card-title">${esc(actor.name)}: ${esc(cls.flags?.arneyan?.displayName || cls.name)} ${target}</header>
-      <ul>${lines.join("")}</ul><p>+${luckGain} Luck (now ${luckAfter}).</p>
-      ${newFeatures.length ? `<p><strong>New:</strong> ${newFeatures.map(esc).join(", ")}</p>` : ""}</div>`
-  });
+  const due = Array.from({ length: target - from }, (_, i) => otherLevels + from + i + 1).filter(l => featLevels(actor).includes(l));
+  await postLevelCard(actor, { cls, from, target, hp: lines, luck: luckGain, luckNow: luckAfter, slots: slotChanges(actor, cls, from, target), feats: due }, hpRolls);
 
   // Feats and NWPs, by character level.
   for (let charLevel = otherLevels + from + 1; charLevel <= otherLevels + target; charLevel++) {
@@ -607,6 +605,25 @@ export function rerollsHitDieOnes() {
 }
 /** One Hit Die for a level (1d4 to 1d12), with a 1 rolled again once (r1) if the setting is on. */
 export function hitDieFormula(die) { return `1d${die}${rerollsHitDieOnes() ? "r1" : ""}`; }
+
+/** What going from one class level to another changes in its slots and cantrips: ["2nd-level slots 1 to 2", ...] (HTML). */
+export function slotChanges(actor, cls, from, target) {
+  const sys = cls.system;
+  if (!sys.castingAbility || !sys.slotTable?.length) return [];
+  const a = sys.slotTable[Math.clamp(from, 1, ARNEYAN.maxLevel) - 1] ?? [];
+  const b = sys.slotTable[Math.clamp(target, 1, ARNEYAN.maxLevel) - 1] ?? [];
+  const changes = [];
+  // An ancestry's cantrip counts on the first casting class (as the sheet does).
+  let extra = 0;
+  try { extra = actor.system.casters?.[0]?.id === cls.id ? Number(actor.system.mods?.sum?.("cantrips.extra")) || 0 : 0; } catch { extra = 0; }
+  for (let n = 0; n <= 9; n++) {
+    const x = (a[n] ?? 0) + (n === 0 && (a[n] ?? 0) > 0 ? extra : 0), y = (b[n] ?? 0) + (n === 0 && (b[n] ?? 0) > 0 ? extra : 0);
+    if (y === x) continue;
+    const label = n === 0 ? "cantrips known" : `${ARNEYAN.spellLevels[n]}-level slots`;
+    changes.push(x === 0 && n > 0 ? `<strong>${label} unlocked</strong> (${y})` : `${label} ${x} to ${y}`);
+  }
+  return changes;
+}
 
 /** What a level up brings, shown before HP is rolled. */
 export function levelPreview(actor, cls, from, target, otherLevels, needsChoice, avg) {
@@ -642,21 +659,8 @@ export function levelPreview(actor, cls, from, target, otherLevels, needsChoice,
     if (kf.length) li.push(`<li><strong>${esc(kit.name)}:</strong> ${kf.join(", ")}</li>`);
   }
   // Spell slots.
-  if (sys.castingAbility && sys.slotTable?.length) {
-    const a = sys.slotTable[Math.clamp(from, 1, ARNEYAN.maxLevel) - 1] ?? [];
-    const b = sys.slotTable[Math.clamp(target, 1, ARNEYAN.maxLevel) - 1] ?? [];
-    const changes = [];
-    // An ancestry's cantrip counts on the first casting class (as the sheet does).
-    let extra = 0;
-    try { extra = actor.system.casters?.[0]?.id === cls.id ? Number(actor.system.mods?.sum?.("cantrips.extra")) || 0 : 0; } catch { extra = 0; }
-    for (let n = 0; n <= 9; n++) {
-      const x = (a[n] ?? 0) + (n === 0 && (a[n] ?? 0) > 0 ? extra : 0), y = (b[n] ?? 0) + (n === 0 && (b[n] ?? 0) > 0 ? extra : 0);
-      if (y === x) continue;
-      const label = n === 0 ? "cantrips known" : `${ARNEYAN.spellLevels[n]}-level slots`;
-      changes.push(x === 0 && n > 0 ? `<strong>${label} unlocked</strong> (${y})` : `${label} ${x} to ${y}`);
-    }
-    if (changes.length) li.push(`<li><strong>Spells:</strong> ${changes.join(", ")}</li>`);
-  }
+  const changes = slotChanges(actor, cls, from, target);
+  if (changes.length) li.push(`<li><strong>Spells:</strong> ${changes.join(", ")}</li>`);
   // Choices to make.
   const choiceFeats = Array.from({ length: charTo - charFrom }, (_, i) => charFrom + i + 1).filter(l => featLevels(actor).includes(l));
   if (choiceFeats.length) li.push(`<li><strong>Choose a feat</strong> at character level ${choiceFeats.join(" and ")}</li>`);

@@ -973,6 +973,14 @@ a.arn-inline { background: color-mix(in srgb, #2d5a27 10%, transparent); border-
 .arn-card .arn-card-cost i { color: var(--arn-gold, #9a7b2f); margin-right: 2px; }
 .arn-card .arn-card-title { position: relative; }
 .arn-card .arn-card-hide { margin-left: auto; padding: 0 4px; color: var(--arn-muted, #6b6457); cursor: pointer; }
+/* The foot of a use card (R-F67 part 3): who its buttons go to, and Undo. */
+.arn-card .arn-use-foot { display: flex; align-items: center; gap: 8px; margin-top: 6px; padding-top: 4px; border-top: 1px solid var(--arn-border, #cbbf9f); font-size: 12px; }
+.arn-card .arn-goes { flex: 1; min-width: 0; color: var(--arn-ink, #1d1b16); overflow-wrap: anywhere; }
+.arn-card .arn-use-foot button.arn-undo-use { flex: none; width: auto; margin: 0 0 0 auto; padding: 1px 8px; min-height: 0; line-height: 1.6; font-size: 12px; background: transparent; color: var(--arn-ink, #222); border: 1px dashed var(--arn-border, #cbbf9f); }
+.arn-card .arn-undone-note { margin-left: auto; color: var(--arn-muted, #6b6457); font-weight: 600; }
+.arn-card.arn-undone > :not(.arn-use-foot) { opacity: .55; }
+.arn-card.arn-undone .arn-card-title span { text-decoration: line-through; }
+.arn-card.arn-level-card ul { margin: 2px 0 4px; }
 /* The resource strip at the top of a character's sheet (R-F67). */
 .arneyan .arn-strip { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 4px 0 2px; font-size: 12px; }
 .arneyan .arn-strip-item { padding: 1px 7px; border: 1px solid var(--arn-border); border-radius: 10px; background: var(--arn-surface); color: var(--arn-ink); white-space: nowrap; }

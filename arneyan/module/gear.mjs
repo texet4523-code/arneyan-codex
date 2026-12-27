@@ -4,6 +4,7 @@
  * (magic item rules, Illuminations), Spellcasting in Arneyan (Spellbooks & Scrolls) and Character
  * Creation (Recovering Luck).
  */
+import { costHtml } from "./usecard.mjs";
 import { priceText } from "./money.mjs";
 import { SPELL_ALIASES } from "./spell-aliases.mjs";
 import { areaButton } from "./areas.mjs";
@@ -535,7 +536,7 @@ export function scrollOutsideNote(sp, cl, dc) {
  * Cast a spell from something other than a slot (a scroll, a wand, a staff): the chat card with its save,
  * damage and effect buttons, then the effects on the caster and concentration. `note`: one more line under the meta.
  */
-export async function castSpellCard(actor, sp, { cl, dc, from, note = "" }) {
+export async function castSpellCard(actor, sp, { cl, dc, from, note = "", cost = "", receipt = null }) {
   // Casting ends what ends on a cast (Invisibility), from a scroll, a wand or an innate spell alike.
   await endOnAction(actor, "cast").catch(() => null);
   const s = sp.system ?? {};
@@ -563,16 +564,22 @@ export async function castSpellCard(actor, sp, { cl, dc, from, note = "" }) {
     out.push(`<button type="button" class="arn-scroll-effect" data-index="${i}"><i class="fa-solid fa-wand-sparkles"></i> ${esc(e.name || sp.name)} on targets</button>`);
   });
   const description = await foundry.applications.ux.TextEditor.implementation.enrichHTML(s.description ?? "", { rollData: data });
-  await ChatMessage.create({
+  // An innate spell's cost line (R-F67), under its header as on every use card.
+  const paid = cost ? costHtml(cost) : "";
+  const card = await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
-    content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(sp.img)}" alt=""> <span>${esc(sp.name)}</span></header><div class="arn-card-desc">${description}</div>${out.join("")}</div>`,
+    content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(sp.img)}" alt=""> <span>${esc(sp.name)}</span></header>${paid}<div class="arn-card-desc">${description}</div>${out.join("")}</div>`,
     flags: { [SYS]: { scrollSpell: sp, scrollCl: cl, actorUuid: actor.uuid } }
   });
   // Effects the spell puts on its reader, and concentration if it needs it.
   const temp = new CONFIG.Item.documentClass(foundry.utils.deepClone(sp), { parent: actor });
   const created = [];
   for (const e of (s.applies ?? []).filter(x => x.target === "self")) created.push(...await applyEffectTo([actor], await effectDataFor(e, temp, { cl, caster: actor })));
-  if (s.concentration) await startConcentration(actor, { name: sp.name, uuid: null }, created);
+  const conc = s.concentration ? await startConcentration(actor, { name: sp.name, uuid: null }, created) : null;
+  if (receipt) {
+    receipt.card = card ?? null;
+    for (const e of [conc, ...created]) if (e?.uuid) receipt.entries.push({ t: "effect", uuid: e.uuid, label: e.name });
+  }
   return created;
 }
 

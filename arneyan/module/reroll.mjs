@@ -7,6 +7,7 @@
  * Fortune's Favour also works for an ally within 30ft: its button shows on the ally's card for the Hobgoblin's player.
  * A card only the GM's client can rewrite is rerolled there, through the socket.
  */
+import { startReceipt, spendCard } from "./usecard.mjs";
 import { outcomeFor, rerollD20, SECOND_KINDS } from "./rolls.mjs";
 import { feetBetween } from "./qol.mjs";
 
@@ -99,13 +100,21 @@ function nearEnough(a, b, feet) {
   return feetBetween(ta, tb) <= feet;
 }
 
+/** "Vex's roll", for the reroll's card. */
+const rolledBy = message => { const n = message.speaker?.alias; return n ? `${n}'s roll` : "that roll"; };
+
 /** Spend the use (or Luck, asked), then reroll the card here or on the GM's client. */
 async function useReroll(message, { src, actor, item, act }) {
   // Already rerolled by this (the card changed since it was drawn): nothing is spent.
   if (!sourceFits(src, game.messages?.get?.(message.id)?.flags?.[SYS] ?? message.flags?.[SYS])) return false;
+  startReceipt(item);
+  const n = act ? Number(act.cost ?? 1) : 1, before = item.usesCount;
   if (act) {
     if (!(await item._spendFor(act))) return false;
   } else if (!(await item._spendUses(1))) return false;
+  // What it cost, on its own card (R-F67): the card rerolled only says who rerolled it.
+  await spendCard(item, { cost: item._costLine(before, before ? n : 0), text: `${actor.name} rerolls the d20 on ${rolledBy(message)}.`, noUndo: "The die is rolled: no Undo.",
+    whisper: message.whisper?.length ? [...message.whisper] : null }).catch(err => console.warn("Arneyan | reroll", err));
   const by = actor.id === (ChatMessage.getSpeakerActor(message.speaker)?.id) ? "" : actor.name;
   if (message.canUserModify(game.user, "update")) await rerollD20(message, src.label, by);
   else if (game.users?.activeGM) game.socket.emit(SOCKET, { action: "rerollCard", messageId: message.id, source: REROLLS.indexOf(src), actorUuid: actor.uuid, itemId: item.id });

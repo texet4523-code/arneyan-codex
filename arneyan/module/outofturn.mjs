@@ -7,6 +7,7 @@
  *
  * The active GM's client sees each event once and posts the cards. A world setting turns them off.
  */
+import { startReceipt, noteSpend, spentFlags, costHtml } from "./usecard.mjs";
 import { feetBetween } from "./qol.mjs";
 import { statusesOf } from "./effects.mjs";
 import { outcomeFor } from "./rolls.mjs";
@@ -420,6 +421,8 @@ export function registerOutOfTurn() {
     if (hp === undefined || !Number.isFinite(was)) return;
     onHurt(actor, { before: was, after: Number(hp), max: actor.system?.attributes?.hp?.max }).catch(err => console.warn("Arneyan | out of turn", err));
   });
+  // A once-a-round use taken back (usecard.mjs): its card can be used again.
+  Hooks.on("arneyanUndoUse", () => onceBusy.clear());
   Hooks.on("moveToken", (doc, movement) => { onMove(doc, movement).catch(err => console.warn("Arneyan | out of turn", err)); });
   Hooks.on("renderChatMessageHTML", (message, html) => {
     html.querySelectorAll?.(".arn-oot-use").forEach(btn => btn.addEventListener("click", async ev => {
@@ -441,7 +444,10 @@ export function registerOutOfTurn() {
           onceBusy.add(busy);
           try { await actor.setFlag(SYS, `ootOnce.${once}`, stamp); } catch { /* the use still counts here */ }
         }
+        const receipt = startReceipt(item), before = item.usesCount;
         if (!(await item._spendUses(1))) { btn.disabled = false; return; }
+        if (once) noteSpend(item, { t: "flag", uuid: actor.uuid, key: `ootOnce.${once}`, was: null, now: btn.dataset.stamp || `card.${message.id}` });
+        const cost = costHtml(item._costLine(before, before ? 1 : 0, { per: before ? "" : once ? "round" : "" }));
         const { resolveFormula } = await import("./rolls.mjs");
         const roll = await new Roll(resolveFormula(btn.dataset.reduce, actor.getRollData?.() ?? {})).evaluate();
         const back = Math.max(0, Math.min(roll.total, Number(btn.dataset.cap) || 0));
@@ -456,16 +462,19 @@ export function registerOutOfTurn() {
             if (other.isOwner) await other.update({ "system.attributes.hp.value": to });
             else line = `its HP should be ${to} (the GM sets it)`;
           } else await applyDamageTo([other], was < 0 ? to : back, { mult: -1 }, { source: item.name, what: `${other.name} braced` });
-          return roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(item.img)}" alt=""> <span>${esc(item.name)}</span></header><p>The hit on ${esc(other.name)} is reduced by ${roll.total}: ${line}${back < roll.total ? ` (all the hit took)` : ""}.</p></div>` });
+          return roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(item.img)}" alt=""> <span>${esc(item.name)}</span></header>${cost}<p>The hit on ${esc(other.name)} is reduced by ${roll.total}: ${line}${back < roll.total ? ` (all the hit took)` : ""}.</p></div>`, flags: { [SYS]: spentFlags(receipt) } });
         }
         // Healing below 0 HP starts from 0 (Codex), so from there it heals to where the hit would have left it.
         const after = Number(btn.dataset.after) || 0;
+        const hpWas = Number(actor.system?.attributes?.hp?.value) || 0;
         if (after < 0 && after + back <= 0) await actor.update({ "system.attributes.hp.value": after + back });
         else await actor.applyDamage(after < 0 ? after + back : back, { mult: -1 });
         // The reduced hit never took it below half HP: the Survivor's extra die it readied isn't due yet.
         const h = actor.getFlag?.(SYS, "hardToKill"), hpNow = actor.system?.attributes?.hp ?? {};
+        const healed = (Number(hpNow.value) || 0) - hpWas;
+        if (healed) noteSpend(item, { t: "hp", uuid: actor.uuid, n: healed });
         if (h?.ready && h.hp === after && Number(hpNow.value) >= (Number(hpNow.max) || 0) / 2) await actor.unsetFlag(SYS, "hardToKill").catch(() => null);
-        return roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(item.img)}" alt=""> <span>${esc(item.name)}</span></header><p>The hit is reduced by ${roll.total}: ${esc(actor.name)} gets ${back} HP back${back < roll.total ? ` (all the hit took)` : ""}.</p></div>` });
+        return roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(item.img)}" alt=""> <span>${esc(item.name)}</span></header>${cost}<p>The hit is reduced by ${roll.total}: ${esc(actor.name)} gets ${back} HP back${back < roll.total ? ` (all the hit took)` : ""}.</p></div>`, flags: { [SYS]: spentFlags(receipt) } });
       }
       // An option that is part of a bigger feature (Living Shield, one of the Eldritch Invocations): a card saying it's used.
       if (btn.dataset.card) {

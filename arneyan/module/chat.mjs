@@ -14,6 +14,7 @@ import { skippedFor, phaseMarker, isSolo as soloRuns } from "./solo.mjs";
 import { conditionImg } from "./condart.mjs";
 import { putCondition, selectedThenTargeted } from "./gmqol.mjs";
 import { powerAttackFrom } from "./powerattack.mjs";
+import { useFoot, undoUse, undoChange, mayUndoCard } from "./usecard.mjs";
 
 const SYS = "arneyan";
 const SOCKET = `system.${SYS}`;
@@ -31,7 +32,7 @@ const creature = a => a && a.type !== "party" && a.type !== "storage";
  * Who damage, healing and effects go to: your targets if you have any (you can be moving your own token and
  * targeting someone else), otherwise the tokens you have selected (yourself, once you drop the target).
  */
-function targetedThenSelected(message = null) {
+function targetedThenSelected(message = null, { quiet = false } = {}) {
   const targets = Array.from(game.user.targets ?? []);
   const controlled = canvas?.tokens?.controlled ?? [];
   // The GM: the token selected now comes before an old target (TAC playtest, 6 Dec: "applying damage to that selected
@@ -41,7 +42,7 @@ function targetedThenSelected(message = null) {
     const picked = controlled.filter(t => t.id !== speaker);
     if (picked.length && !(targets.length && picked.every(t => targets.includes(t)))) {
       // Said once, so a token still selected from moving it isn't hit by surprise.
-      if (targets.length) ui.notifications?.info?.(`Using your selection (${picked.map(t => t.name).join(", ")}), not your target. Deselect to use the target.`);
+      if (targets.length && !quiet) ui.notifications?.info?.(`Using your selection (${picked.map(t => t.name).join(", ")}), not your target. Deselect to use the target.`);
       return picked.map(t => t.actor).filter(creature);
     }
   }
@@ -195,12 +196,24 @@ export function report(ctx, lines, icon = "burst") {
     speaker: ctx.speaker ?? ChatMessage.getSpeaker(),
     ...(ctx.whisper ? { whisper: ctx.whisper } : {}),
     ...(ctx.blind ? { blind: true, whisper: game.users.filter(u => u.isGM).map(u => u.id) } : {}),
-    content: `<div class="arn-card arn-report"><header class="arn-card-title"><i class="fa-solid fa-${icon}"></i> <span>${head}</span></header><ul>${lines.map(l => `<li>${esc(l)}</li>`).join("")}</ul>${ctx.undo?.length ? `<button type="button" class="arn-undo" data-tooltip="Put their HP back as it was (the misclick on the wrong token)"><i class="fa-solid fa-rotate-left"></i> Undo</button>` : ""}</div>`,
-    ...(ctx.undo?.length ? { flags: { [SYS]: { undo: ctx.undo, appliedBy: ctx.appliedBy ?? game.user.id, ...(ctx.group ? { undoGroup: String(ctx.group).slice(0, 32) } : {}), ...(ctx.from ? { appliedFrom: String(ctx.from).slice(0, 32), appliedMult: Number(ctx.mult) || 0 } : {}) } } } : {})
+    content: `<div class="arn-card arn-report"><header class="arn-card-title"><i class="fa-solid fa-${icon}"></i> <span>${head}</span></header><ul>${lines.map(l => `<li>${esc(l)}</li>`).join("")}</ul>${ctx.undo?.length ? `<button type="button" class="arn-undo" data-tooltip="${ctx.undo.some(e => e.effects) ? "Take it off them again" : "Put their HP back as it was (the misclick on the wrong token)"}"><i class="fa-solid fa-rotate-left"></i> Undo</button>` : ""}</div>`,
+    ...(ctx.undo?.length ? { flags: { [SYS]: { undo: ctx.undo, appliedBy: ctx.appliedBy ?? game.user.id, ...(ctx.useCard ? { useCard: String(ctx.useCard).slice(0, 32) } : {}), ...(ctx.group ? { undoGroup: String(ctx.group).slice(0, 32) } : {}), ...(ctx.from ? { appliedFrom: String(ctx.from).slice(0, 32), appliedMult: Number(ctx.mult) || 0 } : {}) } } } : {})
   });
 }
 
-export async function applyItemEffect(item, index, cl, actors) {
+/** Temporary HP and Exhaustion, which an effect can give outright (so its Undo takes them back too). */
+const statsOf = a => ({ temp: Number(a.system?.attributes?.hp?.temp) || 0, exhaustion: Number(a.system?.attributes?.exhaustion) || 0 });
+/** What Undo takes off after an effect landed: per creature, the effects made on it and the stats it changed. */
+function effectUndo(actors, was, created) {
+  return actors.map((a, i) => {
+    const now = statsOf(a), stats = Object.fromEntries(Object.keys(now).filter(k => now[k] !== was[i][k]).map(k => [k, [was[i][k], now[k]]]));
+    const effects = created.filter(e => e.parent?.uuid === a.uuid).map(e => e.uuid);
+    return effects.length || Object.keys(stats).length ? { uuid: a.uuid, name: a.name, effects, stats } : null;
+  }).filter(Boolean);
+}
+
+/** `card`: the use card it was applied from, so that card's Undo takes it off too. */
+export async function applyItemEffect(item, index, cl, actors, { card = null } = {}) {
   const entry = item.system.applies?.[index];
   if (!entry) return;
   if (!actors.length) return ui.notifications.warn("Target the creatures to affect (or select their tokens).");
@@ -213,12 +226,13 @@ export async function applyItemEffect(item, index, cl, actors) {
   const mine = actors.filter(a => a.isOwner);
   let others = actors.filter(a => !a.isOwner);
   if (others.length && !gmOnline()) others = [];
+  const was = mine.map(statsOf);
   const created = await applyEffectTo(mine, data);
   await linkToConcentration(caster, item, created.map(e => e.uuid));
   // The GM rebuilds the effect from the item itself, so nothing arbitrary travels over the socket.
-  if (others.length) game.socket.emit(SOCKET, { action: "effect", actorUuids: others.map(a => a.uuid), itemUuid: item.uuid, index, cl, factor, casterUuid: caster?.uuid });
+  if (others.length) game.socket.emit(SOCKET, { action: "effect", actorUuids: others.map(a => a.uuid), itemUuid: item.uuid, index, cl, factor, casterUuid: caster?.uuid, card });
   const rounds = data.flags?.[SYS]?.rounds;
-  if (mine.length) report({ source: caster?.name ?? game.user.name, what: item.name, speaker: ChatMessage.getSpeaker({ actor: caster }) },
+  if (mine.length) report({ source: caster?.name ?? game.user.name, what: item.name, speaker: ChatMessage.getSpeaker({ actor: caster }), undo: effectUndo(mine, was, created), useCard: card },
     mine.map(a => (data.statuses?.length && !created.some(e => e.parent?.uuid === a.uuid)) ? `${a.name} is immune to ${data.name}` : `${data.name} on ${a.name}${rounds ? ` for ${rounds} round${rounds === 1 ? "" : "s"}` : ""}${data.statuses?.length ? ` (${data.statuses.map(s => ARNEYAN.conditions[s]?.name ?? s).join(", ")})` : ""}`), "wand-sparkles");
 }
 
@@ -331,6 +345,10 @@ async function onSocket(msg, senderId) {
     if (!entries.length) return;
     await undoEntries(entries);
     for (const m of done) await m.setFlag(SYS, "undone", true);
+  } else if (msg.action === "undoUse") {
+    // A use taken back by its player, on a card or a creature only the GM can change (usecard.mjs checks who may).
+    const m = game.messages.get(String(msg.messageId));
+    if (m) await undoUse(m, { by: sender });
   } else if (msg.action === "applySaves") {
     const m = game.messages.get(String(msg.messageId));
     if (!m || m.flags?.[SYS]?.kind !== "damage") return;
@@ -361,10 +379,11 @@ async function onSocket(msg, senderId) {
     const data = await effectDataFor(entry, item, { cl: Math.clamp(Number(msg.cl) || 1, 1, 30), caster: item.actor, factor: Math.clamp(Number(msg.factor) || 1, 1, 2) });
     const all = ((await Promise.all((msg.actorUuids ?? []).slice(0, 50).map(u => fromUuid(String(u)).catch(() => null)))).filter(a => a instanceof Actor && creature(a) && !a.pack));
     const actors = item.type === "spell" ? spellTargets(item.name, all, { notify: false }) : all;
+    const was = actors.map(statsOf);
     const created = await applyEffectTo(actors, data);
     await linkToConcentration(item.actor, item, created.map(e => e.uuid));
     const rounds = data.flags?.[SYS]?.rounds;
-    if (created.length) report({ source: item.actor?.name ?? sender.name, what: item.name, speaker: ChatMessage.getSpeaker({ actor: item.actor }) },
+    if (created.length) report({ source: item.actor?.name ?? sender.name, what: item.name, speaker: ChatMessage.getSpeaker({ actor: item.actor }), undo: effectUndo(actors, was, created), appliedBy: sender.id, useCard: typeof msg.card === "string" ? msg.card : null },
       created.map(e => `${data.name} on ${e.parent?.name ?? "a creature"}${rounds ? ` for ${rounds} round${rounds === 1 ? "" : "s"}` : ""}`), "wand-sparkles");
   }
 }
@@ -415,6 +434,22 @@ async function undoEntries(entries) {
   for (const e of entries.slice(0, 50)) {
     const a = await fromUuid(String(e.uuid)).catch(() => null);
     if (!(a instanceof Actor) || !a.isOwner) continue;
+    // An effect applied from a card: off again, with the temporary HP or Exhaustion it gave (if nothing changed them since).
+    if (Array.isArray(e.effects)) {
+      const off = [];
+      for (const u of e.effects.slice(0, 20)) {
+        const x = await fromUuid(String(u)).catch(() => null);
+        if (x?.documentName !== "ActiveEffect" || x.parent?.uuid !== a.uuid) continue;
+        off.push(x.name);
+        await x.delete();
+      }
+      for (const [key, [was, now]] of Object.entries(e.stats ?? {})) {
+        const c = undoChange({ t: "stat", key, was, now }, a);
+        if (c) { await a.update(c.update); off.push(c.line); }
+      }
+      if (off.length) lines.push(`${a.name}: ${off.join(", ")} off`);
+      continue;
+    }
     const value = Number(e.value), temp = Number(e.temp);
     if (!Number.isFinite(value) || !Number.isFinite(temp)) continue;
     const sub = Number(e.subdual);
@@ -428,6 +463,33 @@ async function undoEntries(entries) {
     lines.push(`${a.name} back to ${value} HP`);
   }
   if (lines.length) report({ source: "Undo" }, lines, "rotate-left");
+}
+
+/** Take back what report cards applied (HP, effects), here or on the GM's client. False when no GM is there to do it. */
+export async function undoReports(cards) {
+  if (!cards.length) return true;
+  const mine = [], theirs = [];
+  for (const e of cards.flatMap(m => m.flags?.[SYS]?.undo ?? [])) {
+    const a = await fromUuid(e.uuid).catch(() => null);
+    if (!a) continue;
+    (a.isOwner ? mine : theirs).push(e);
+  }
+  // Creatures the player doesn't own, or a GM-written card the player can't mark as undone: the GM does it.
+  if ((theirs.length || cards.some(m => !m.isOwner)) && !game.user.isGM) {
+    if (!gmOnline()) return false;
+    // Your own cards (your own creatures) here; the GM's cards on the GM's client.
+    const own = cards.filter(m => m.isOwner);
+    if (own.length) {
+      await undoEntries(own.flatMap(m => m.flags?.[SYS]?.undo ?? []));
+      for (const m of own) await m.setFlag(SYS, "undone", true);
+    }
+    const gms = cards.filter(m => !m.isOwner);
+    if (gms.length) game.socket.emit(SOCKET, { action: "undo", messageId: gms[0].id, messageIds: gms.map(m => m.id) });
+    return true;
+  }
+  await undoEntries([...mine, ...theirs]);
+  for (const m of cards) if (m.isOwner) await m.setFlag(SYS, "undone", true);
+  return true;
 }
 
 /** This creature's latest save against a spell (by its name), in the last 60 chat messages: { saved }. */
@@ -674,29 +736,7 @@ function onRender(message, html) {
     // Every card from the same click (failed and saved, yours and the GM's), not undone yet.
     const cards = flags.undoGroup ? game.messages.contents.filter(m => m.flags?.[SYS]?.undoGroup === flags.undoGroup && !m.flags[SYS].undone) : [message];
     if (!cards.includes(message)) cards.push(message);
-    const mine = [], theirs = [];
-    for (const e of cards.flatMap(m => m.flags?.[SYS]?.undo ?? [])) {
-      const a = await fromUuid(e.uuid).catch(() => null);
-      if (!a) continue;
-      (a.isOwner ? mine : theirs).push(e);
-    }
-    // Creatures the player doesn't own, or a GM-written card the player can't mark as undone: the GM does it.
-    if ((theirs.length || cards.some(m => !m.isOwner)) && !game.user.isGM) {
-      if (!gmOnline()) return;
-      // Your own cards (your own creatures) here; the GM's cards on the GM's client.
-      const own = cards.filter(m => m.isOwner);
-      if (own.length) {
-        await undoEntries(own.flatMap(m => m.flags?.[SYS]?.undo ?? []));
-        for (const m of own) await m.setFlag(SYS, "undone", true);
-      }
-      const gms = cards.filter(m => !m.isOwner);
-      if (gms.length) game.socket.emit(SOCKET, { action: "undo", messageId: gms[0].id, messageIds: gms.map(m => m.id) });
-      btn.hidden = true;
-      return;
-    }
-    await undoEntries([...mine, ...theirs]);
-    for (const m of cards) if (m.isOwner) await m.setFlag(SYS, "undone", true);
-    btn.hidden = true;
+    if (await undoReports(cards)) btn.hidden = true;
   });
 
   // Divine Favour, Strained: the servant's check before Turn Undead or a highest-level spell (books v0.10.19, R6).
@@ -737,11 +777,11 @@ function onRender(message, html) {
       if (failed.length) {
         const actors = (await Promise.all(failed.map(u => fromUuid(u).catch(() => null)))).filter(a => a && creature(a));
         if (saved.length) ui.notifications.info(`${saved.length} saved against ${item.name}: left out.`);
-        if (actors.length) return applyItemEffect(item, Number(btn.dataset.index), Number(btn.dataset.cl) || 1, actors);
+        if (actors.length) return applyItemEffect(item, Number(btn.dataset.index), Number(btn.dataset.cl) || 1, actors, { card: message.id });
       }
       if (saved.length && !failed.length) return ui.notifications.info(`Everyone who rolled saved against ${item.name}: no effect. (Alt-click to apply it anyway.)`);
     }
-    return applyItemEffect(item, Number(btn.dataset.index), Number(btn.dataset.cl) || 1, targetedThenSelected(message));
+    return applyItemEffect(item, Number(btn.dataset.index), Number(btn.dataset.cl) || 1, targetedThenSelected(message), { card: message.id });
   });
 
   on(".arn-end-conc", async (ev, btn) => {
@@ -756,6 +796,84 @@ function onRender(message, html) {
     const failed = ["failure", "nat1", "autofail"].some(c => html.querySelector(`.arn-outcome.${c}`));
     html.querySelectorAll(".arn-end-conc").forEach(b => { b.hidden = !failed; });
   }
+}
+
+/* -------------------------------------------- */
+/*  Goes to: who a card's buttons land on       */
+/* -------------------------------------------- */
+
+/** "Goes to: Goblin Boss" from who the Apply buttons and the saves would take now ({ names, how } each, or null). Pure. */
+export function goesText(apply, save) {
+  const one = x => (x.names.length ? `${x.names.join(", ")}${x.how ? ` (${x.how})` : ""}` : "nobody yet (target a creature)");
+  if (apply && save) {
+    const a = one(apply), s = one(save);
+    return a === s ? `Goes to: ${a}` : `Save: ${s} · Apply: ${a}`;
+  }
+  return apply || save ? `Goes to: ${one(apply ?? save)}` : "";
+}
+
+/** Which of a card's buttons act on whoever is targeted (not one with its own creature, or an attack's hits). */
+function goesKinds(message, html) {
+  const hits = Array.isArray(message.flags?.[SYS]?.hits) && message.flags[SYS].hits.length > 0;
+  return { effect: [...html.querySelectorAll(".arn-apply-effect, .arn-scroll-effect")].map(b => b.dataset.itemUuid ?? "")[0] ?? null,
+    damage: !hits && !!html.querySelector(".arn-apply-dmg, .arn-apply-saves"),
+    save: [...html.querySelectorAll(".arn-save-btn")].some(b => !b.dataset.actorUuid && !b.dataset.concentration) };
+}
+
+function goesNow(message, kinds) {
+  const targeted = (game.user.targets?.size ?? 0) > 0;
+  const chosen = new Set([...(game.user.targets ?? [])].map(t => t.actor?.uuid));
+  const who = (list, own = "") => ({ names: list.map(a => shownName(a)), how: !list.length || (targeted && list.every(a => chosen.has(a.uuid))) ? "" : own || "your selected token" });
+  let apply = null;
+  if (kinds.effect !== null || kinds.damage) {
+    // A spell with a save: its effect goes to those who failed it since this card, as the button does.
+    let item = null;
+    try { item = kinds.effect ? fromUuidSync(kinds.effect) : null; } catch { item = null; }
+    const failed = item?.system?.save && !kinds.damage ? savesSince(item.name, postedAt(message)).failed : [];
+    const list = failed.map(u => { try { return fromUuidSync(u); } catch { return null; } }).filter(creature);
+    apply = list.length ? { names: list.map(a => shownName(a)), how: "failed the save" } : who(targetedThenSelected(message, { quiet: true }));
+  }
+  let save = null;
+  if (kinds.save) {
+    const list = saveRollers();
+    const mine = !targeted && !(canvas?.tokens?.controlled ?? []).length;
+    save = who(list, mine ? "your character" : "");
+  }
+  return goesText(apply, save);
+}
+
+/** The line itself, for whoever would press the buttons (the GM, the card's author or its creature's owner), or null. */
+function goesLine(message, html) {
+  if (!mayUndoCard(message)) return null;
+  const kinds = goesKinds(message, html);
+  if (kinds.effect === null && !kinds.damage && !kinds.save) return null;
+  const el = document.createElement("span");
+  el.className = "arn-goes";
+  el.dataset.messageId = message.id;
+  el._arnGoes = () => { const t = goesNow(message, kinds); if (el.textContent !== t) el.textContent = t; };
+  el._arnGoes();
+  return el;
+}
+
+/** Your targets or selection changed, or a save came in: the lines follow (once for several changes together). */
+let goesTimer = null;
+function refreshGoes() {
+  if (goesTimer) return;
+  goesTimer = setTimeout(() => {
+    goesTimer = null;
+    document.querySelectorAll(".arn-goes").forEach(el => { try { el._arnGoes?.(); } catch { /* a card whose item is gone */ } });
+  }, 80);
+}
+
+/** The foot of every use card, after everything else has put its buttons on it (registered last). */
+export function registerUseFoot() {
+  Hooks.on("renderChatMessageHTML", (message, html) => {
+    try { useFoot(message, html, { goes: goesLine(message, html) }); } catch (err) { console.warn("Arneyan | use card", err); }
+  });
+  Hooks.on("targetToken", user => { if (user?.id === game.user.id) refreshGoes(); });
+  Hooks.on("controlToken", refreshGoes);
+  Hooks.on("canvasReady", refreshGoes);
+  for (const h of ["createChatMessage", "updateChatMessage"]) Hooks.on(h, m => { if (m.flags?.[SYS]?.kind === "save") refreshGoes(); });
 }
 
 /* -------------------------------------------- */

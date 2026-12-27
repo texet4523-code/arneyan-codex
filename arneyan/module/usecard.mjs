@@ -1,0 +1,286 @@
+/**
+ * The foot of a use card (the Sheet & Card Standard, R-F67 part 3): what a use spent and changed, kept on its card, so
+ * Undo can give it back; and a plain card for a spend that has none of its own (nothing spent in silence).
+ *
+ * A use keeps a receipt: startReceipt(item) at the start of the flow; what spends (documents.mjs _spendUses and the
+ * rest) notes entries on it; the card carries them as flags.arneyan.spent. Undo reads them back. Every entry is a
+ * change to take back, not a snapshot, so a later use of the same pool isn't lost:
+ *   { t: "uses", uuid, n, label }        n uses back (n below 0: a use gained, taken off again)
+ *   { t: "luck", uuid, n }               n Luck back
+ *   { t: "count", uuid, key, n }         a count kept in the item's flags (an option's daily count) down by n
+ *   { t: "flag", uuid, key, was, now }   a flag as it was, if nothing has changed it since
+ *   { t: "active", uuid, was, label }    a switch as it was
+ *   { t: "effect", uuid, label }         an effect it put on, off
+ *   { t: "stat", uuid, key, was, now }   temporary HP or Exhaustion as it was, if nothing has changed it since
+ *   { t: "hp", uuid, n }                 HP it gave (n) or took (below 0), the other way
+ *   { t: "burn", uuid, key, n }          burned attribute points back
+ *   { t: "conditions", uuid, effects }   conditions it ended, on again
+ *   { t: "work", uuid, id }              an infusion, gadget or formula it made, off the Workshop list
+ *   { t: "workback", uuid, entry }       one it used up, on the list again
+ *   { t: "form", uuid }                  a shape it took, dropped
+ */
+import { unset } from "./compat.mjs";
+
+const SYS = "arneyan";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* -------------------------------------------- */
+/*  The cost line, and who sees a card          */
+/* -------------------------------------------- */
+
+/**
+ * A use card's cost line (R-F67: always shown, the same words for every pool): "Cost: 1 Patron Favour (2 left)",
+ * "Cost: 1 use (2 of 3 left)", "Cost: its own count (1 of 1 left this encounter)", "No cost". `counted`: the item's
+ * usesCount before spending; `extra`: other things spent ("2 Luck"). Pure, for tests.
+ */
+export function costText(counted, cost = 0, { own = "", per = "", extra = [] } = {}) {
+  const parts = [];
+  const n = Number(cost) || 0;
+  if (n > 0 && counted) {
+    const left = Math.max(0, counted.value - n);
+    parts.push(counted.label === "uses" ? `${n} use${n === 1 ? "" : "s"} (${left} of ${counted.max} left)` : `${n} ${counted.label} (${left} left)`);
+  } else if (own) parts.push(`its own count (${own})`);
+  else if (per) parts.push(`once per ${per}`);
+  parts.push(...extra.filter(Boolean));
+  return parts.length ? `Cost: ${parts.join(", ")}` : "No cost";
+}
+/** The cost line as the card shows it. */
+export const costHtml = (text) => `<p class="arn-card-cost"><i class="fa-solid fa-coins" inert></i> ${foundry.utils.escapeHTML(String(text ?? ""))}</p>`;
+
+/**
+ * Who sees a card (R-F67, K381 "Everyone, GM can hide"): public, except the GM's own monster cards, which go to the GM
+ * only; a player's summon or companion stays public.
+ */
+export function cardWhisper(actor, html = "") {
+  if (!game.user?.isGM || !actor || actor.type === "character" || actor.hasPlayerOwner) return {};
+  // A card with a save for the players to roll, or an effect for them to apply, stays public.
+  if (/arn-save-btn|arn-apply|arn-touch/.test(String(html))) return {};
+  return { whisper: ChatMessage.getWhisperRecipients("GM").map(u => u.id) };
+}
+
+/* -------------------------------------------- */
+/*  Receipts                                    */
+/* -------------------------------------------- */
+
+/** "Exploit" for an option named as its feature is, "Rally: Inspire" otherwise. Pure. */
+export function useTitle(name, option) {
+  const n = String(name ?? "").trim(), o = String(option ?? "").trim();
+  return !o || o.toLowerCase() === n.toLowerCase() ? n : `${n}: ${o}`;
+}
+
+/** A new receipt, kept on each item that spends in this use (a feature, its pool's free source). */
+export function startReceipt(...items) {
+  const r = { entries: [], card: null };
+  for (const i of items) if (i) i._receipt = r;
+  return r;
+}
+
+/** Note what a use changed on the item's open receipt (none open: nothing kept). */
+export function noteSpend(item, entry) {
+  if (entry) item?._receipt?.entries.push(entry);
+}
+
+/** The card's flags for a receipt: {} when nothing was spent or changed. */
+export const spentFlags = r => (r?.entries?.length ? { spent: r.entries.map(e => ({ ...e })) } : {});
+
+/** The first chat message in what a use returned (a card, or several attacks' cards). */
+const messageOf = out => [out].flat().find(m => m?.documentName === "ChatMessage" || (m?.id && m?.speaker)) ?? null;
+
+/** Put a use's receipt on its card, once the use is over. */
+export async function attachReceipt(r, out) {
+  const m = r?.card ?? messageOf(out);
+  if (!r?.entries.length || !m?.id || typeof m.update !== "function" || !m.canUserModify?.(game.user, "update")) return;
+  if ((m.flags?.[SYS]?.spent ?? []).length === r.entries.length) return;
+  await m.update({ [`flags.${SYS}.spent`]: spentFlags(r).spent }).catch(err => console.warn("Arneyan | use card", err));
+}
+
+/**
+ * A card for something spent that has none of its own (a reroll, a mark, a rider's use): the feature's header, the cost
+ * line and what it was for. `noUndo`: why it can't be taken back.
+ */
+export async function spendCard(item, { title = "", cost = "", text = "", html = "", receipt = null, noUndo = "", whisper = null } = {}) {
+  const actor = item?.actor;
+  const head = item?._cardHead?.(title || item.name) ?? `<header class="arn-card-title"><span>${esc(title || item?.name)}</span></header>`;
+  const body = `<div class="arn-card">${head}${costHtml(cost)}${text ? `<p>${esc(text)}</p>` : ""}${html}</div>`;
+  return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), ...(whisper ? { whisper } : cardWhisper(actor, body)), content: body,
+    flags: { [SYS]: { itemUuid: item?.uuid ?? null, ...(noUndo ? { noUndo } : spentFlags(receipt)) } } });
+}
+
+/* -------------------------------------------- */
+/*  Undo                                        */
+/* -------------------------------------------- */
+
+const STATS = { temp: "system.attributes.hp.temp", exhaustion: "system.attributes.exhaustion" };
+const KEY = /^[\w-]+(\.[\w-]+)*$/;
+const get = (o, path) => path.split(".").reduce((v, k) => v?.[k], o);
+const same = (a, b) => (a ?? null) === (b ?? null);
+
+/**
+ * What taking an entry back changes on its document: { update, line } (line: what the report says), or null when there
+ * is nothing left to take back. For the entries that are one update; the rest are in undoEntry. Pure.
+ */
+export function undoChange(e, doc) {
+  const sys = doc?.system ?? {}, flags = doc?.flags?.[SYS] ?? {};
+  const n = Number(e?.n) || 0;
+  if (e?.t === "uses") {
+    const u = sys.uses ?? {}, max = Number(u.max) || 0, now = Number(u.value) || 0;
+    const to = Math.max(0, max > 0 ? Math.min(Math.max(max, now), now + n) : now + n);
+    if (to === now) return null;
+    const k = Math.abs(to - now), what = e.label === "uses" || !e.label ? `${k} use${k === 1 ? "" : "s"} of ${doc.name}` : `${k} ${e.label}`;
+    return { update: { "system.uses.value": to }, line: to > now ? `${what} back` : `${what} taken off again` };
+  }
+  if (e?.t === "luck") {
+    const now = Number(sys.luck?.value) || 0, to = Math.min(20, now + n);
+    return to === now ? null : { update: { "system.luck.value": to }, line: `${to - now} Luck back` };
+  }
+  if (e?.t === "count" && KEY.test(String(e.key))) {
+    const now = Number(get(flags, e.key)) || 0;
+    return now > 0 ? { update: { [`flags.${SYS}.${e.key}`]: Math.max(0, now - n) }, line: "" } : null;
+  }
+  if (e?.t === "flag" && KEY.test(String(e.key))) {
+    if (!same(get(flags, e.key), e.now)) return null;
+    return { update: e.was === null || e.was === undefined ? unset(`flags.${SYS}.${e.key}`) : { [`flags.${SYS}.${e.key}`]: e.was }, line: "" };
+  }
+  if (e?.t === "active") return !!sys.active === !!e.was ? null : { update: { "system.active": !!e.was }, line: `${doc.name} switched ${e.was ? "on again" : "off"}` };
+  if (e?.t === "stat" && STATS[e.key]) {
+    if ((Number(get(doc, STATS[e.key])) || 0) !== Number(e.now)) return null;
+    return { update: { [STATS[e.key]]: Math.max(0, Number(e.was) || 0) }, line: e.key === "temp" ? `temporary HP back to ${Math.max(0, Number(e.was) || 0)}` : `Exhaustion back to ${Number(e.was) || 0}` };
+  }
+  if (e?.t === "hp" && n) {
+    const hp = sys.attributes?.hp ?? {}, now = Number(hp.value) || 0, to = n > 0 ? now - n : Math.min(Math.max(now, Number(hp.max) || now), now - n);
+    return to === now ? null : { update: { "system.attributes.hp.value": to }, line: `${doc.name} back to ${to} HP` };
+  }
+  if (e?.t === "burn" && ["str", "dex", "con"].includes(e.key)) {
+    const now = Number(get(doc?._source ?? doc, `system.abilities.${e.key}.burn`)) || 0, to = Math.max(0, now - n);
+    return to === now ? null : { update: { [`system.abilities.${e.key}.burn`]: to }, line: `${now - to} burned ${e.label || e.key} back` };
+  }
+  return null;
+}
+
+/** Whose documents a user's Undo may change: their own (an effect goes by the creature it's on; a card by its author). */
+export function mayUndo(doc, user) {
+  if (!doc || user?.isGM) return true;
+  if (doc.documentName === "ChatMessage") return doc.author?.id === user?.id;
+  const owner = doc.documentName === "ActiveEffect" ? doc.parent : doc;
+  return !!owner?.testUserPermission?.(user, "OWNER");
+}
+
+/** Take one entry back; the line for the report ("" for none). */
+async function undoEntry(e, doc) {
+  if (!doc) return "";
+  if (e.t === "effect") {
+    const on = doc.parent?.name ?? "";
+    if (doc.documentName !== "ActiveEffect") return "";
+    await doc.delete();
+    return `${doc.name} off${on ? ` ${on}` : ""}`;
+  }
+  if (e.t === "conditions") {
+    const data = (Array.isArray(e.effects) ? e.effects : []).slice(0, 30).filter(x => x && !doc.effects?.has?.(x._id));
+    if (!data.length) return "";
+    await doc.createEmbeddedDocuments("ActiveEffect", data, { keepId: true });
+    return `${data.map(x => x.name).join(", ")} back on ${doc.name}`;
+  }
+  if (e.t === "work" || e.t === "workback") {
+    const L = await import("./ledgers.mjs");
+    const list = doc.getFlag?.(SYS, "workshop") ?? [];
+    if (e.t === "work") {
+      const x = list.find(w => w.id === e.id);
+      if (!x) return "";
+      await L.endWork(doc, e.id);
+      return `${x.name} off the Workshop list`;
+    }
+    if (!e.entry?.id || list.some(w => w.id === e.entry.id)) return "";
+    await doc.setFlag(SYS, "workshop", [...list, e.entry]);
+    return `${e.entry.name} on the Workshop list again`;
+  }
+  if (e.t === "form") {
+    const { revertTransform } = await import("./transform.mjs");
+    if (doc.getFlag?.(SYS, "transform")) await revertTransform(doc);
+    return "";
+  }
+  const c = undoChange(e, doc);
+  if (!c) return "";
+  await doc.update(c.update);
+  return c.line;
+}
+
+/** May this user take the card's use back: the GM, whoever posted it, or the creature's owner. */
+export function mayUndoCard(message, user = game.user) {
+  if (user?.isGM || message.author?.id === user?.id) return true;
+  try { return !!ChatMessage.getSpeakerActor(message.speaker)?.testUserPermission?.(user, "OWNER"); } catch { return false; }
+}
+
+/**
+ * Take a use back: what it spent returns, what it put on its user comes off, and the effects applied from its card
+ * (their own reports) come off too. HP already applied keeps its own Undo. `by`: the user asking (a player, when the
+ * GM's client does it for them). True once done or handed to the GM.
+ */
+export async function undoUse(message, { by = game.user } = {}) {
+  const f = message?.flags?.[SYS];
+  if (!Array.isArray(f?.spent) || !f.spent.length || f.spentUndone || !mayUndoCard(message, by)) return false;
+  const list = [];
+  for (const e of f.spent.slice(0, 40)) list.push({ e, doc: await fromUuid(String(e?.uuid ?? "")).catch(() => null) });
+  const barred = list.find(x => !mayUndo(x.doc, by));
+  if (barred) { if (by === game.user) ui.notifications.warn(`Only ${barred.doc.parent?.name ?? barred.doc.name}'s owner or the GM can undo this.`); return false; }
+  // The effects its Apply buttons put on others: their reports' own Undo (the GM's client takes off what isn't yours).
+  const chat = await import("./chat.mjs");
+  const linked = () => game.messages.contents.filter(m => { const g = m.flags?.[SYS]; return g?.useCard === message.id && g.undo?.length && !g.undone && (game.user.isGM || g.appliedBy === game.user.id); });
+  if (by === game.user) await chat.undoReports(linked());
+  // A card the GM's client posted (Wild Shape), or something that isn't this user's to change: the GM's client does it.
+  if (!game.user.isGM && (!message.canUserModify(game.user, "update") || list.some(x => x.doc && x.doc.isOwner === false))) {
+    if (!game.users.activeGM) { ui.notifications.warn("No GM is connected to undo that."); return false; }
+    game.socket.emit(`system.${SYS}`, { action: "undoUse", messageId: message.id });
+    return true;
+  }
+  // Marked first, so two clicks (or two people) can't give it back twice.
+  await message.setFlag(SYS, "spentUndone", true);
+  const lines = [];
+  // A shape first: its use then goes back on the creature's own sheet.
+  list.sort((a, b) => Number(b.e.t === "form") - Number(a.e.t === "form"));
+  for (const { e, doc } of list) {
+    try { const line = await undoEntry(e, doc); if (line) lines.push(line); } catch (err) { console.warn("Arneyan | undo", err); }
+  }
+  Hooks.callAll?.("arneyanUndoUse", message);
+  chat.report({ source: "Undo", what: cardTitle(message), speaker: message.speaker, whisper: message.whisper?.length ? [...message.whisper] : null }, lines.length ? lines : ["nothing left to give back"], "rotate-left");
+  return true;
+}
+
+/** A card's title, from its header. */
+function cardTitle(message) {
+  const m = `${message.flavor ?? ""}${message.content ?? ""}`.match(/class="arn-card-title"[^>]*>([\s\S]*?)<\/header>/);
+  const t = m ? m[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() : "";
+  if (!t) return "";
+  const d = globalThis.document?.createElement?.("textarea");
+  if (d) d.innerHTML = t;
+  return d?.value || t;
+}
+
+/** The card's foot: who its buttons go to (chat.mjs fills it in) and Undo. */
+export function useFoot(message, html, { goes = null } = {}) {
+  const f = message.flags?.[SYS] ?? {};
+  const card = html.querySelector?.(".arn-card");
+  if (!card || html.querySelector(".arn-use-foot")) return;
+  const undo = Array.isArray(f.spent) && f.spent.length > 0 && mayUndoCard(message);
+  if (f.spentUndone) {
+    card.classList.add("arn-undone");
+    // An attack stays rolled: only its use came back.
+    if (f.kind !== "attack") card.querySelectorAll("button").forEach(b => { b.disabled = true; });
+  }
+  if (!goes && !undo && !f.spentUndone && !f.noUndo) return;
+  const foot = document.createElement("div");
+  foot.className = "arn-use-foot";
+  if (goes && !f.spentUndone) foot.append(goes);
+  if (f.spentUndone) foot.insertAdjacentHTML("beforeend", `<span class="arn-undone-note"><i class="fa-solid fa-rotate-left" inert></i> Undone</span>`);
+  else if (undo) {
+    foot.insertAdjacentHTML("beforeend", `<button type="button" class="arn-undo-use" data-tooltip="Give back what this use spent and take off what it put on. HP already applied has its own Undo."><i class="fa-solid fa-rotate-left" inert></i> Undo</button>`);
+    const b = foot.querySelector(".arn-undo-use");
+    b.addEventListener("click", async ev => {
+      ev.preventDefault();
+      b.disabled = true;
+      let ok = false;
+      try { ok = await undoUse(message); } catch (err) { console.error("Arneyan |", err); ui.notifications.error(err.message); }
+      if (!ok) b.disabled = false;
+    });
+  } else if (f.noUndo) foot.insertAdjacentHTML("beforeend", `<span class="arn-tiny arn-muted">${esc(f.noUndo)}</span>`);
+  card.append(foot);
+}

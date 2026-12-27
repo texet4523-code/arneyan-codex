@@ -1,6 +1,18 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.217 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.218 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.218
+
+The Sheet & Card Standard, third and last part of the classes group. Synced with the Player's Handbook 0.10.200 (the Codex now opens with a few lines on what the game is about).
+
+- **Undo on use cards:** press Undo to get back what the use spent (uses, Patron Favour, Luck, burned points) and take off what it put on you, along with any effect applied from that card. It works for the player who used it and for the GM. A reroll and Undying Legion can't be undone, and their cards say so. HP already applied keeps its own Undo.
+- **Undo on applied effects:** "Hexed on Goblin" now has the same Undo button that damage has.
+- **"Goes to: Goblin Boss":** a card with save or Apply buttons tells you who they will land on before you click. It follows your targets, and once saves are in it names whoever failed.
+- **One level-up card:** new features, spells and slots, the picks you made and those still to make, then hit points and Luck. A pick made later is added to the same card.
+- **Nothing spent silently:** Wild Shape, Siphon, Eldritch Blast, marks (Hex Brand, Challenge), rerolls, Champion's Blow, Hard to Kill, Undying Legion, Pact summons and everything an Artificer makes or uses now show what they cost and what's left. Luck costs show the Luck you have left.
+- **No doubled names:** a card for an option named as its feature is reads "Exploit", not "Exploit: Exploit".
+- **An option you can't afford in Luck** no longer spends the feature's use before saying so.
 
 ## What's new in 0.10.217
 

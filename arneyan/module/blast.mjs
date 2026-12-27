@@ -12,6 +12,7 @@
  * The Shapes and Marks known come from Eldritch Invocations (and a Path's own Mark, and every Shape for a Sculptor).
  * Each Mark's effect is on the Eldritch Blast feature's `applies`, named "Mark: <name>" (build/effects/approved.json).
  */
+import { startReceipt, noteSpend, spentFlags, spendCard, costHtml } from "./usecard.mjs";
 import { ARNEYAN } from "./config.mjs";
 import { areaButton } from "./areas.mjs";
 import { resolveFormula } from "./rolls.mjs";
@@ -120,14 +121,19 @@ export async function useBlast(item, event, { strike = false, target = null } = 
   // Pay: the free source's use, then the Favour.
   const freeItem = { sculpt: k.sculpt, hand: k.hand, blade: k.bladeFree }[pick.free] ?? null;
   // The Favour first (it may ask about Luck and be cancelled), then the free source (checked above to have a use).
+  const receipt = startReceipt(k.favour, freeItem);
+  const before = k.favour?.usesCount ?? null;
   if (cost && !(await k.favour._spendUses(cost))) return null;
+  // The cost line (R-F67): the Favour and what's left, or the free source that paid for the signature.
+  const paid = cost ? k.favour._costLine(before, cost, { extra: freeItem ? [`${freeItem.name} for the signature`] : [] })
+    : freeItem ? `Cost: ${freeItem.name}, no Patron Favour` : "No cost";
   if (freeItem && !(await freeItem._spendUses(1))) return null;
   // Siphon gives a Favour back once per encounter (its button on the card).
-  return blastCard(actor, item, { ...pick, marks, cost, strike, target, k });
+  return blastCard(actor, item, { ...pick, marks, cost, paid, receipt, strike, target, k });
 }
 
 /** The card: save, damage, area, and the Marks' buttons. */
-async function blastCard(actor, item, { signature, shape, marks, cost, free, dis, strike, target, k }) {
+async function blastCard(actor, item, { signature, shape, marks, paid, receipt, dis, strike, target, k }) {
   const cl = k.lvl || Number(actor.system?.level) || 1;
   const data = { ...(actor.getRollData?.() ?? {}), cl };
   const dice = resolveFormula(String(item.system.damage || "1d8"), data).replace(/\s+/g, "");
@@ -137,7 +143,6 @@ async function blastCard(actor, item, { signature, shape, marks, cost, free, dis
   const dc = actor.system?.classDC ?? "";
   const lines = [];
   if (signature) lines.push(`Signature blast${shape ? `: ${esc(shape)}` : ""}${marks.length ? `, ${marks.map(esc).join(" and ")}` : ""}.`);
-  lines.push(cost ? `${cost} Patron Favour spent${free ? " (the signature itself free)" : ""}.` : free ? "Free (no Patron Favour)." : "No Patron Favour spent.");
   if (dis) lines.push("One target of your choice makes its save with Disadvantage.");
   if (shape) {
     const t = (feature(actor, "Eldritch Invocations")?.system?.optionChoice?.options ?? []).find(o => o.name === shape)?.text;
@@ -167,8 +172,8 @@ async function blastCard(actor, item, { signature, shape, marks, cost, free, dis
   if (marks.includes("Draining")) lines.push("Draining: you gain temporary HP equal to the damage dealt to a creature that failed (the Temp HP button on the damage card, on yourself).");
   if (marks.includes("Siphon")) buttons.push(`<button type="button" class="arn-blast-siphon" data-actor-uuid="${esc(actor.uuid)}"><i class="fa-solid fa-hand-holding-droplet"></i> Siphon: regain 1 Patron Favour (once per encounter, on a failed save)</button>`);
   return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }),
-    content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(item.img)}" alt=""> <span>${strike ? "Eldritch Strike" : "Eldritch Blast"}</span></header><p>${lines.join("</p><p>")}</p>${buttons.join("")}</div>`,
-    flags: { [SYS]: { itemUuid: item.uuid, blast: { shape, marks, strike } } } });
+    content: `<div class="arn-card">${item._cardHead(strike ? "Eldritch Strike" : "Eldritch Blast")}${costHtml(paid)}${lines.length ? `<p>${lines.join("</p><p>")}</p>` : ""}${buttons.join("")}</div>`,
+    flags: { [SYS]: { itemUuid: item.uuid, blast: { shape, marks, strike }, ...spentFlags(receipt) } } });
 }
 
 /** Siphon: 1 Patron Favour back, once per encounter. */
@@ -181,9 +186,14 @@ async function siphon(actor) {
   if (stamp && actor.getFlag(SYS, "siphonIn") === stamp) return ui.notifications.info("Siphon works only once per encounter.");
   const { value, max } = fav.usesCount;
   if (value >= max) return ui.notifications.info(`${actor.name}'s Patron Favour is already full.`);
-  if (stamp) await actor.setFlag(SYS, "siphonIn", stamp);
+  const receipt = startReceipt(fav);
+  if (stamp) {
+    noteSpend(fav, { t: "flag", uuid: actor.uuid, key: "siphonIn", was: actor.getFlag(SYS, "siphonIn") ?? null, now: stamp });
+    await actor.setFlag(SYS, "siphonIn", stamp);
+  }
   await fav.update({ "system.uses.value": value + 1 });
-  return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>${esc(actor.name)} regains 1 Patron Favour (Siphon): ${value + 1} of ${max}.</p>` });
+  noteSpend(fav, { t: "uses", uuid: fav.uuid, n: -1, label: fav.usesCount?.label ?? "Patron Favour" });
+  return spendCard(fav, { title: "Siphon", cost: "No cost", text: `${actor.name} regains 1 Patron Favour (${value + 1} of ${max}). Once per encounter.`, receipt });
 }
 
 export function registerBlast() {

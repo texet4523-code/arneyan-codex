@@ -11,6 +11,7 @@
  * Returning to its own form turns the token back, with the creature's own art, size and sheet. The creature's own
  * sheet is never altered, so its HP is what it had when it changed.
  */
+import { costText, costHtml, spentFlags } from "./usecard.mjs";
 import { ARNEYAN } from "./config.mjs";
 import { unset } from "./compat.mjs";
 import { WILD_FORMS } from "./wild-forms.mjs";
@@ -223,7 +224,7 @@ export async function doTransform(original, form, opts = {}) {
   if (isChanged(original)) throw new Error(`${original.name} has already changed shape. Return to its own form first.`);
   // Wild Shape's use is spent first, on the creature's own sheet (an unlinked token's own changes are kept from here
   // and put back on return, so a use spent after the change would come back).
-  if (opts.wildShape) await spendWildShape(original);
+  const uses = opts.wildShape ? await spendWildShape(original) : null;
   const tokens = tokensOf(original);
   const data = formData(original, form, opts);
   data.flags[SYS].transform.baseActorId = original.isToken ? original.token?.actorId : original.id;
@@ -251,7 +252,9 @@ export async function doTransform(original, form, opts = {}) {
   const what = form ? `a ${esc(form.name)}` : esc(ARNEYAN.objectForms[opts.object].label);
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: original }),
-    content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(changed.img)}" alt=""> <span>${esc(original.name)} changes shape</span></header><p>${esc(original.name)} becomes ${what}${opts.wildShape ? " (Wild Shape, up to 1 hour)" : ""}.${form ? " It takes the form's stat block and keeps its own mind." : " It is helpless while it stays that way."}${opts.tempHp > 0 ? ` ${Math.round(opts.tempHp)} temporary HP (Deepened Shape).` : ""}</p></div>`
+    content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(changed.img)}" alt=""> <span>${esc(original.name)} changes shape</span></header>${opts.wildShape ? costHtml(uses ? costText(uses.before, 1) : "No cost") : ""}<p>${esc(original.name)} becomes ${what}${opts.wildShape ? " (Wild Shape, up to 1 hour)" : ""}.${form ? " It takes the form's stat block and keeps its own mind." : " It is helpless while it stays that way."}${opts.tempHp > 0 ? ` ${Math.round(opts.tempHp)} temporary HP (Deepened Shape).` : ""}</p></div>`,
+    // Undo (a character's own sheet only; an unlinked token's uuid finds the form while it lasts): its own form, and the use.
+    flags: opts.wildShape ? { [SYS]: { wildShape: true, ...(uses && !original.isToken ? spentFlags({ entries: [{ t: "form", uuid: changed.uuid }, { t: "uses", uuid: uses.uuid, n: 1, label: "uses" }] }) : {}) } } : {}
   });
   return { actor: changed, placed };
 }
@@ -650,11 +653,14 @@ export async function pickForm({ title, entries, cap = Infinity, lockTip = () =>
   return picked;
 }
 
-/** Spend a use of Wild Shape (after the change has happened). */
+/** Spend a use of Wild Shape: { uuid, before } for the card's cost line and Undo, null with nothing to spend. */
 async function spendWildShape(actor) {
   const item = actor?.items?.find?.(i => i.name === "Wild Shape");
   const u = item?.system?.uses;
-  if (u?.max > 0 && u.value > 0) await item.update({ "system.uses.value": u.value - 1 });
+  if (!(u?.max > 0 && u.value > 0)) return null;
+  const before = { value: u.value, max: u.max, label: "uses" };
+  await item.update({ "system.uses.value": u.value - 1 });
+  return { uuid: item.uuid, before };
 }
 
 /** The Wild Shape feature used (its Use button): pick a beast up to your Level cap and become it. */

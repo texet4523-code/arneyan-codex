@@ -21,6 +21,7 @@
  *
  * Nothing is rolled or applied without a click.
  */
+import { spendCard, startReceipt } from "./usecard.mjs";
 import { markedBy } from "./turns.mjs";
 import { combatFor } from "./fight.mjs";
 import { feetBetween } from "./qol.mjs";
@@ -156,14 +157,18 @@ export async function undyingLegion(item) {
   const fallen = game.actors.filter(a => a.flags?.[SYS]?.companion?.master === master.id && a.flags[SYS].companion.preset === "raisedUndead"
     && (Number(a.system?.attributes?.hp?.value) || 0) <= 0 && a.getFlag(SYS, "downIn") === c.id);
   if (!fallen.length) return ui.notifications.info(`None of ${master.name}'s undead has been destroyed this encounter.`);
+  startReceipt(item);
+  const before = item.usesCount;
   if (!(await item._spendUses(1))) return;
+  const cost = item._costLine(before, before ? 1 : 0);
   for (const a of fallen) {
     const half = Math.max(1, Math.floor((Number(a.system.attributes.hp.max) || 1) / 2));
     await a.update({ "system.attributes.hp.value": half, [`flags.${SYS}.-=downIn`]: null });
     // Only where something marked it dead (the system doesn't on its own); toggling off an absent status logs an error.
     if (a.statuses?.has?.("dead")) await a.toggleStatusEffect?.("dead", { active: false }).catch?.(() => null);
   }
-  return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: master }), content: `<div class="arn-card"><p><i class="fa-solid fa-skull"></i> Undying Legion: ${esc(fallen.map(a => a.name.replace(/\s*\(.*\)\s*$/, "")).join(", "))} rise again at half HP.</p><p class="arn-card-meta">Put any whose token is gone back on the scene from ${esc(master.name)}'s sheet.</p></div>` });
+  return spendCard(item, { cost, text: `${fallen.map(a => a.name.replace(/\s*\(.*\)\s*$/, "")).join(", ")} rise again at half HP.`,
+    html: `<p class="arn-card-meta">Put any whose token is gone back on the scene from ${esc(master.name)}'s sheet.</p>`, noUndo: "They are back up: no Undo." });
 }
 
 /** The Soul Binders who could snare this creature's soul (in its encounter, on the other side). */

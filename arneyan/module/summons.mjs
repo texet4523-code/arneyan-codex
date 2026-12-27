@@ -13,6 +13,7 @@
  * The caster keeps a record in flags.arneyan.summon: { id, name, source, kind, tier, sceneId, tokenIds, actorIds,
  * endsAt, expires: { combat, round, turn }, concentration }.
  */
+import { costHtml } from "./usecard.mjs";
 import { ARNEYAN } from "./config.mjs";
 import { formatSpan, MINUTE, HOUR, ROUND, roundSeconds } from "./worldtime.mjs";
 import { PACT_DATA } from "./pact-data.mjs";
@@ -523,7 +524,7 @@ export async function doSummonRequest(msg, senderId) {
       const used = Number(caster.getFlag(SYS, "pactBound")) || 0;
       if (used >= boundServants(lvl, pact)) throw new Error("No Persistent Summon left today.");
       await caster.setFlag(SYS, "pactBound", used + 1);
-      spent = `Persistent Summon: no slot (${boundServants(lvl, pact) - used - 1} left today).`;
+      spent = `Persistent Summon, no slot (${boundServants(lvl, pact) - used - 1} left today)`;
     } else {
       // Every other summons spends a slot of the creature's tier.
       const used = Array.from({ length: 10 }, (_, i) => lock.system.slotsUsed?.[i] ?? 0);
@@ -531,16 +532,16 @@ export async function doSummonRequest(msg, senderId) {
       if (!slot || slot.left <= 0) throw new Error(`No ${ARNEYAN.spellLevels[t.slot]}-level slot left.`);
       used[t.slot] += 1;
       await lock.update({ "system.slotsUsed": used });
-      spent = `${ARNEYAN.spellLevels[t.slot]}-level slot spent.`;
+      spent = `1 ${ARNEYAN.spellLevels[t.slot]}-level slot (${Math.max(0, slot.left - 1)} left)`;
     }
     const invs = invocationsOf(caster);
     const lasting = invs.has("Lasting Summons") && lvl >= 6;
     // Servant's Vigour: the invocation, or the Pact of the Chain's Bound Command.
     const vigour = invs.has("Servant's Vigour") || pact === "chain";
-    const notes = [spent, "It acts straight after you; if you fall unconscious it only defends itself."];
+    const notes = ["It acts straight after you; if you fall unconscious it only defends itself."];
     if (vigour) notes.push(`Servant's Vigour: ${lvl} temporary HP and +1 AC.`);
     if (pact === "chain") notes.push("Bound Command: it adds your Charisma modifier to its attack rolls, and to the damage of one hit each round.");
-    plan = { name: "Pact Summons", kind: "pact", tier: t.tier, picks: [{ entry, count: servant.count }], seconds: lasting ? LASTING[modeKey] : mode.seconds, concentration: false,
+    plan = { name: "Pact Summons", kind: "pact", cost: `Cost: ${spent}`, tier: t.tier, picks: [{ entry, count: servant.count }], seconds: lasting ? LASTING[modeKey] : mode.seconds, concentration: false,
       double: pactDoubled(t.tier, servant.level), servant, vigour: vigour ? lvl : 0, chain: pact === "chain",
       arrival: pact === "chain" && modeKey !== "ritual" ? { ...servant.arrival, greater: lvl >= 15, dc: caster.system.classDC ?? null } : null,
       note: notes.join(" ") };
@@ -572,22 +573,25 @@ export async function doSummonRequest(msg, senderId) {
     }
     // 1 Patron Favour, spent here so a refused call costs nothing.
     const favour = caster.items.find(i => ["ability", "feat"].includes(i.type) && i.name === "Patron Favour");
+    let paid = "No cost";
     if (favour && Number(favour.system.uses?.max) > 0) {
       const left = Number(favour.system.uses.value) || 0;
       if (left < 1) throw new Error("No Patron Favour left.");
       await favour.update({ "system.uses.value": left - 1 });
+      paid = `Cost: 1 Patron Favour (${left - 1} left)`;
     }
     plan = { name: "Call the Rabble", kind: "rabble", tier: 1, picks, seconds: HOUR, concentration: false, minions: true,
-      note: "1 Patron Favour spent. Minions (1 HP, attacks and Level unchanged): one squad, acting right after you. No Arrival and nothing from Bound Command. They last until the encounter ends." };
+      cost: paid, note: "Minions (1 HP, attacks and Level unchanged): one squad, acting right after you. No Arrival and nothing from Bound Command. They last until the encounter ends." };
   } else if (msg.kind === "spirit") {
     if (item.name !== "Ancestor's Call") throw new Error("Not Ancestor's Call.");
     const lvl = Number(caster.items.find(i => i.type === "class" && /^druid/i.test(i.name))?.system?.levels) || 0;
     if (!lvl) throw new Error("Ancestor's Call is a Druid's.");
     const ws = caster.items.find(i => i.name === "Wild Shape" && ["ability", "feat"].includes(i.type));
     if (!ws || (ws.usesCount && ws.usesCount.value < 1)) throw new Error("No Wild Shape use left.");
+    const was = ws.usesCount;
     await ws.update({ "system.uses.value": Math.max(0, (Number(ws.system.uses?.value) || 0) - 1) });
     plan = { name: "Ancestor's Call", kind: "spirit", picks: [{ data: spiritData(caster, lvl), count: 1 }], seconds: MINUTE, concentration: false,
-      note: "Wild Shape use spent. It acts right after you and obeys you freely. It can't be healed, and goes at 0 HP, after 1 minute, when you call another, or if you are Incapacitated." };
+      cost: was ? `Cost: 1 use of Wild Shape (${Math.max(0, was.value - 1)} of ${was.max} left)` : "No cost", note: "It acts right after you and obeys you freely. It can't be healed, and goes at 0 HP, after 1 minute, when you call another, or if you are Incapacitated." };
   } else throw new Error("Unknown summoning.");
   return placeSummon(caster, token, plan, now);
 }
@@ -842,7 +846,7 @@ async function placeSummon(caster, token, plan, now) {
   await caster.update({ [`flags.${SYS}.${key}`]: rec });
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: caster }),
-    content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-dragon"></i> <span>${esc(caster.name)} summons ${esc(rec.name)}</span></header>
+    content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-dragon"></i> <span>${esc(caster.name)} summons ${esc(rec.name)}</span></header>${plan.cost ? costHtml(plan.cost) : ""}
       <p>${esc(plan.name)}${plan.rolled ? ` (${esc(plan.rolled)} rolled: ${made.length})` : ""}. ${made.length} creature${made.length === 1 ? "" : "s"} beside ${esc(caster.name)}, ${plan.kind === "rabble" ? "until the encounter ends" : `for ${formatSpan(plan.seconds)}`}${plan.concentration ? " while concentrating" : ""}.${combat ? " They act straight after their summoner." : ""}</p>
       ${plan.note ? `<p class="arn-card-meta">${esc(plan.note)}</p>` : ""}${plan.arrival ? arrivalHtml(plan.arrival) : ""}</div>`
   });

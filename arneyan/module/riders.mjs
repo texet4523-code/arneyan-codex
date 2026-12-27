@@ -9,6 +9,7 @@
  *
  * Only the attacker's owner sees the row; it is drawn when the card is shown, so it follows what is left.
  */
+import { startReceipt, spendCard } from "./usecard.mjs";
 import { weaponGroup, featureLevel, isFirearm, rerollDice } from "./effects.mjs";
 import { outcomeFor, damageRoll } from "./rolls.mjs";
 import { combatFor } from "./fight.mjs";
@@ -371,7 +372,10 @@ async function useRider(message, actor, weapon, target, r, ev) {
     const crit = cardCrit(f);
     done = await actor.rollDamage(weapon, { crit, include: f.include ?? [], hits: target ? [{ name: target.name, uuid: target.uuid }] : null, offhand: !!f.offhand, bonus: f.featureBonus ?? null, dice: multipliedDice(f.weaponDice || weaponDiceOf(weapon), r.mult ?? 2), powerAttack: powerAttackFrom(message, { only: target?.uuid ?? null, item: weapon }) });
     done = done !== false && done !== null && done !== undefined;
-    if (done && r.spend) await r.spend._spendUses(1);
+    if (done && r.spend) {
+      const receipt = startReceipt(r.spend), before = r.spend.usesCount;
+      if (await r.spend._spendUses(1)) await spendCard(r.spend, { title: r.label, cost: r.spend._costLine(before, before ? 1 : 0), text: `On ${actor.name}'s hit${target ? ` on ${target.name}` : ""}: its damage card replaces the first.`, receipt });
+    }
   } else if (r.act) { done = await r.item._useActivity(r.act, ev); if (Array.isArray(done)) done = done.length > 0; }
   else if (r.use) done = await r.use.use(ev);
   else if (r.poison) done = await poisonHit(actor, weapon, target, r.poison);
