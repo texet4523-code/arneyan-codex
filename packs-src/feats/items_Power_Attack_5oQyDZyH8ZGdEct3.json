@@ -5,7 +5,7 @@
  "type": "feat",
  "img": "systems/arneyan/assets/icons/feat-crossed-swords.svg",
  "system": {
-  "description": "<p><em>(Smash)</em></p><p>With a Heavy melee weapon held in two hands, you can make an attack with <strong>Disadvantage</strong>. If it hits, roll one extra weapon damage die (two from 10th level). You can't use it on an attack that already has <strong>Disadvantage</strong>, such as most extra attacks.</p><p class=\"arn-note\">Available to: Fighters, Barbarians, Knights, Paladins, Spellblades, Rangers, Archers, Gunslingers, Swashbucklers, Rogues, Assassins, and Monks.</p>",
+  "description": "<p><em>(Smash)</em></p><p>Once per round, when you hit with a Heavy melee weapon held in two hands and your attack roll beats the target's AC by 5 or more, roll one extra weapon damage die (two from 10th level). This isn't a rider, so it adds to a hit that carries one.</p><p class=\"arn-note\">Available to: Fighters, Barbarians, Knights, Paladins, Spellblades, Rangers, Archers, Gunslingers, Swashbucklers, Rogues, Assassins, and Monks.</p>",
   "source": {
    "book": "phb",
    "page": 0
@@ -18,21 +18,8 @@
    "max": 0,
    "per": ""
   },
-  "rules": [
-   {
-    "key": "adv.attack.melee",
-    "value": "-1",
-    "when": "",
-    "label": ""
-   },
-   {
-    "key": "note.damage",
-    "value": "Power Attack: on a hit add one extra weapon damage die (two from 10th level).",
-    "when": "",
-    "label": ""
-   }
-  ],
-  "toggle": true,
+  "rules": [],
+  "toggle": false,
   "active": false
  },
  "effects": [],

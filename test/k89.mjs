@@ -1,4 +1,4 @@
-// K89 (books v0.10.56, R-B59): a Disadvantage you choose (Power Attack, Shield Blow, Called Shot) is never offset by
+// K89 (books v0.10.56, R-B59): a Disadvantage you choose (Shield Blow, Called Shot; Power Attack has none since HB 0.10.198) is never offset by
 // Advantage; the Fighter's Manoeuvre Mastery still rolls Shield Blow normally. Runs on its own.
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -16,7 +16,7 @@ assert.equal(R.modeFromEvent(null, set.adv("adv.attack").values), -1, "Advantage
 assert.deepEqual(set.advExcept(new Set(["Shield Blow"]), "adv.attack").values, [1], "Manoeuvre Mastery leaves it out");
 assert.equal(R.modeFromEvent({ shiftKey: true }, [-2]), -1, "nor does a Shift-click");
 
-// The pack: Shield Blow and Called Shot carry -2; Power Attack's kept Disadvantage is -2 too.
+// The pack: Shield Blow and Called Shot carry -2.
 const read = dir => fs.readdirSync(new URL(`../packs-src/${dir}/`, import.meta.url)).filter(f => f.startsWith("items_"))
   .map(f => JSON.parse(fs.readFileSync(new URL(`../packs-src/${dir}/${f}`, import.meta.url), "utf8")));
 const actions = read("actions");
@@ -25,7 +25,6 @@ for (const n of ["Shield Blow", "Called Shot"]) {
   assert.ok(a.toggle && a.rules.some(r => r.key === "adv.attack" && r.value === "-2"), n);
 }
 const docs = fs.readFileSync(new URL("../arneyan/module/documents.mjs", import.meta.url), "utf8");
-assert.ok(docs.includes('const paKeep = paOn ? { values: [-2], adv: [], dis: ["Power Attack"], keep: true } : NONE;'));
 assert.ok(docs.includes('const skip = new Set([...(mastery ? ["Shield Blow"] : []), ...(freeShot ? ["Called Shot"] : [])]);'));
 // The card: no Advantage button under a chosen Disadvantage, and the button does nothing on an older card.
 const rolls = fs.readFileSync(new URL("../arneyan/module/rolls.mjs", import.meta.url), "utf8");

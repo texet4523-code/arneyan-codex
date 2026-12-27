@@ -12,6 +12,7 @@
 import { weaponGroup, featureLevel, isFirearm } from "./effects.mjs";
 import { outcomeFor, damageRoll } from "./rolls.mjs";
 import { combatFor } from "./fight.mjs";
+import { powerAttackFrom } from "./powerattack.mjs";
 import { markedBy } from "./turns.mjs";
 import { poisonOn, lethalDoseFree, poisonHit, lethalDose } from "./poisons.mjs";
 
@@ -365,7 +366,7 @@ async function useRider(message, actor, weapon, target, r, ev) {
     if (r.spend?.usesCount && r.spend.usesCount.value < 1) { ui.notifications.warn(`${r.spend.name}: no use left this encounter.`); return false; }
     const f = message.flags?.[SYS] ?? {};
     const crit = cardCrit(f);
-    done = await actor.rollDamage(weapon, { crit, include: f.include ?? [], hits: target ? [{ name: target.name, uuid: target.uuid }] : null, offhand: !!f.offhand, bonus: f.featureBonus ?? null, dice: multipliedDice(f.weaponDice || weaponDiceOf(weapon), r.mult ?? 2), noPowerAttack: !!f.noPowerAttack });
+    done = await actor.rollDamage(weapon, { crit, include: f.include ?? [], hits: target ? [{ name: target.name, uuid: target.uuid }] : null, offhand: !!f.offhand, bonus: f.featureBonus ?? null, dice: multipliedDice(f.weaponDice || weaponDiceOf(weapon), r.mult ?? 2), powerAttack: powerAttackFrom(message, target?.uuid ?? null) });
     done = done !== false && done !== null && done !== undefined;
     if (done && r.spend) await r.spend._spendUses(1);
   } else if (r.act) { done = await r.item._useActivity(r.act, ev); if (Array.isArray(done)) done = done.length > 0; }

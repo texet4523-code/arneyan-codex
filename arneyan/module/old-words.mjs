@@ -92,10 +92,10 @@ export const OLD_WORDS = {
   "Compendium.arneyan.classes.Item.WCBELFYLAR3DqRFL": ["geovwg","c8rrfd","if1zac","121imc","1nsnd4c","uz8nly","h9gtyn","1gf8fs7","vz7i1h","1b3spzh","15txwim","1t4r2py","148jma2","zzu09k","xgq2hu","1qihrs4","1em7obp","1tdt7l4","10ksnhy","txdnp0"],   // Gunslinger
   "Compendium.arneyan.classes.Item.W4FeznCPitoIVfUu": ["5fwh9l","126b88v","12l3zwr","18n8f1s","1h23lxu","1k3froa","18bcq5c","1r9c5c7","15op0ct","8ows7a","tuc84w","eq3hdf","s8kyp0","10fxuhv","19jnrh0","qedzgb","1w19n1g","e5q1d5","prs0h3","d3g6ri","14rvy3m","u1es9a","171brri","1sn3u44","1jq5h4w","juw7m5","1pibe8","otg2si","m2ixcq","h4ga5i","1xxkq58","vesci4","16hqre"],   // Paladin
   "Compendium.arneyan.classes.Item.LvKwCIHxnmqy9ycn": ["wz226","1vbru5y","1vqniy6","1ef2gl4","1lzysq8","18lwvko","14ag6tr","1p50eqe","1cnb4tf","1hr665p","1hmituw","gtd50c","1y4zl7e","1u20cem","kj0gfx","1we5kqs","1yxqw8m","1ksrsje","162vkn0","cu2zh","t3prst","1lt9qst","1bkcyqg","cit82f","1y173y6"],   // Spellblade
-  "Compendium.arneyan.classes.Item.GQalR6FyUhFXrxaR": ["xhbb91","8z26gm","rvk9sy","1rqi5q5","vkr6li","1qxisj7","zyvm18","15jsefx","1p8igul","9jei24","9bz5hs","f5tyzn","1e7vwqk","fi06wq","56a9gp","v7nmg8","811gpa","rnvgnn","1uuijsm","19ce326","m47rjl","1m029hv","vcmzcb","s89s0z","8lneuc","vvr0oo","1v2u38i"],   // Witch
+  "Compendium.arneyan.classes.Item.GQalR6FyUhFXrxaR": ["xhbb91","8z26gm","rvk9sy","1rqi5q5","vkr6li","1qxisj7","zyvm18","15jsefx","1p8igul","9jei24","9bz5hs","f5tyzn","1e7vwqk","fi06wq","56a9gp","v7nmg8","811gpa","rnvgnn","1uuijsm","19ce326","m47rjl","1m029hv","vcmzcb","s89s0z","8lneuc","vvr0oo","1v2u38i","45yjsm"],   // Witch
   "Compendium.arneyan.feats.Item.MMmIKkuJpQ8V5Ss6": ["ljewro","1qg1747"],   // Fated Survivor
   "Compendium.arneyan.feats.Item.5k2IVkz5Z8nV3cuF": ["jk2nel","13uz324"],   // Iron Constitution
-  "Compendium.arneyan.feats.Item.5oQyDZyH8ZGdEct3": ["1scb9lr","1hyahx6","110v8ss","klwj9g","1orbxqt","ydsgw7"],   // Power Attack
+  "Compendium.arneyan.feats.Item.5oQyDZyH8ZGdEct3": ["1scb9lr","1hyahx6","110v8ss","klwj9g","1orbxqt","ydsgw7","mwkjvq"],   // Power Attack
   "Compendium.arneyan.kits.Item.6I1hdJYStjf9OLbD": ["1dwjirb","1cu4jh7","mt3vow","u1mlis","hf4fp6","1v3jj4c","bw7svw","1mlexgm"],   // Court Mage (Wizard)
   "Compendium.arneyan.kits.Item.6I1hdJYStjf9OLbD#2": ["18ptnq1"],   // Court Mage (Wizard): Guest-Right
   "Compendium.arneyan.kits.Item.5x3tWsbSELfsrgiq": ["sbx0jw","1m0bmjf","17gn96e","nq8nm7","8kap0r","1oloqt1","aspqu4","1fj2twa"],   // Deity: Abadar (Cleric)
@@ -265,9 +265,9 @@ export const OLD_WORDS = {
   "Compendium.arneyan.kits.Item.nv8LjwyrjD5SbO12#1": ["ee6wlw"],   // Deity: Yondalla (Aspect of Chauntea) (Paladin): Order Power (The Holy Order of the Shield)
   "Compendium.arneyan.kits.Item.HwCyJrrbMRhMyWQL": ["1dv4hy3","4wyapf","16etiyg","13bldfq","k252tw","1jefasm"],   // Deity: Zindel of Mournas (Son of the Watcher) (Cleric)
   "Compendium.arneyan.kits.Item.HwCyJrrbMRhMyWQL#1": ["if2d1t"],   // Deity: Zindel of Mournas (Son of the Watcher) (Cleric): Domain Power (The Open Road)
-  "Compendium.arneyan.kits.Item.iFgtDPihXQ8YCTAV": ["16gvr77","1anrurw","3vhubq","1j9g497","1lgejlb","lhsi8t","l7j7hi","1x4gdkj"],   // Hedge Wizard (Wizard)
+  "Compendium.arneyan.kits.Item.iFgtDPihXQ8YCTAV": ["16gvr77","1anrurw","3vhubq","1j9g497","1lgejlb","lhsi8t","l7j7hi","1x4gdkj","1brn2kl"],   // Hedge Wizard (Wizard)
   "Compendium.arneyan.kits.Item.iFgtDPihXQ8YCTAV#0": ["1qp3khc","1yp1auk","27lfih","1m9t8d6","ywepaa"],   // Hedge Wizard (Wizard): Reshapes
-  "Compendium.arneyan.kits.Item.iFgtDPihXQ8YCTAV#1": ["g7nslc","27lfih","1cf4pix"],   // Hedge Wizard (Wizard): Home-Made Spell
+  "Compendium.arneyan.kits.Item.iFgtDPihXQ8YCTAV#1": ["g7nslc","27lfih","1cf4pix","1oag8fj"],   // Hedge Wizard (Wizard): Home-Made Spell
   "Compendium.arneyan.kits.Item.DyMbjcXfALwSsJJ6": ["b1vi62","lwsbb7","25f2rl","1i6pn01","1upngxw","1sve589","ut4mld","1doyuu","1a5fn2z","1r5prq8"],   // Infuser (Artificer)
   "Compendium.arneyan.kits.Item.DyMbjcXfALwSsJJ6#3": ["om9z7l","x4ym6l","7nznfa","4fggna"],   // Infuser (Artificer): Reflexive Infusion
   "Compendium.arneyan.kits.Item.ipGsmIrKI3zd2kwU": ["1av06ws","w0n2vp","16qaf56","u4bj3b"],   // Pale Master (Necromancer)
@@ -282,8 +282,8 @@ export const OLD_WORDS = {
   "Compendium.arneyan.kits.Item.jhmVqBNE1mKpVm71#1": ["7cdyhi","11wromx","mf0pqx","1a422s3"],   // Patron: Old Mossmaw of the Nalwood Deep (Green Hag) (Witch): Patron Curse
   "Compendium.arneyan.kits.Item.gFHKnC3QeC92YvN8": ["nilf0w","18f0e31","kv4vjp","c2f9a9","1c5zzie"],   // Patron: The Hollow Bride (Witch)
   "Compendium.arneyan.kits.Item.gFHKnC3QeC92YvN8#1": ["ey9xnt","15tgj8o","1pjgdei"],   // Patron: The Hollow Bride (Witch): Patron Curse
-  "Compendium.arneyan.kits.Item.DSErQfoxmUaX3TLC": ["z9xo91","10s077n","1674wn7","rr35cx","h5n3p8"],   // Patron: Vashtira, the Widow of Dreams (Night Hag) (Witch)
-  "Compendium.arneyan.kits.Item.DSErQfoxmUaX3TLC#1": ["1d24p5i","1s85z3q"],   // Patron: Vashtira, the Widow of Dreams (Night Hag) (Witch): Patron Curse
+  "Compendium.arneyan.kits.Item.DSErQfoxmUaX3TLC": ["z9xo91","10s077n","1674wn7","rr35cx","h5n3p8","12to46"],   // Patron: Vashtira, the Widow of Dreams (Night Hag) (Witch)
+  "Compendium.arneyan.kits.Item.DSErQfoxmUaX3TLC#1": ["1d24p5i","1s85z3q","9gy8qx"],   // Patron: Vashtira, the Widow of Dreams (Night Hag) (Witch): Patron Curse
   "Compendium.arneyan.kits.Item.GARmKRgAYwPXPANC": ["1l136iy","1su4o02","1nh0v50","13oskbe","4bj66j","zixhf6","19m7a46"],   // Shanty-Master (Bard)
   "Compendium.arneyan.kits.Item.Rb1ZvMykda14c3cX": ["tm96l0","1tda5m9","1grp1pj","ruecbe","1vskf8e"],   // Survivor (Monk)
   "Compendium.arneyan.kits.Item.Rb1ZvMykda14c3cX#1": ["1ige0dl"],   // Survivor (Monk): Hard to Kill
@@ -302,6 +302,8 @@ export const OLD_WORDS = {
   "Compendium.arneyan.kits.Item.JiMBucFANHxAOVg1": ["q9k3z4","1gainjd","iv2ehi","ojdv0j","15c94et","1ogdhjf","zw4ykz","m9ly9l"],   // Deity: Selûne (The Moonlit Veils) (Paladin)
   "Compendium.arneyan.kits.Item.JiMBucFANHxAOVg1#0": ["uia7p9","1t6i765","1sf6fte","13j6684","1bnu0t3","nx900h"],   // Deity: Selûne (The Moonlit Veils) (Paladin): Perk (Selûne)
   "Compendium.arneyan.kits.Item.JiMBucFANHxAOVg1#1": ["wbsxdv"],   // Deity: Selûne (The Moonlit Veils) (Paladin): Order Power (The Holy Order of the Dawn)
+  "Compendium.arneyan.class-features.Item.I49NlzD8ifd82tqh": ["1fad56r","11hhftb","gyuplb","r7t2nm","2nm8pw","h2r3st","go8guu"],   // Manoeuvre Mastery
+  "Compendium.arneyan.classes.Item.YaDsez2mWHHDRSpv": ["jmux5t","ko1cu3","ii2icy","1o53e7u","1l91r7e","1eyj5wb","wlci94","o2dbgl","40ol2p","1xeryle","1s8xol5","r9ah2m","pklxaz","hmsz94","1y0tdqt","1g1gb6f","1op2t7z"],   // Fighter
 };
 export const OLD_SLOTS = {
   "Compendium.arneyan.classes.Item.8Le8ihRVsACE6YpP": ["bqrw39"],   // Sorcerer

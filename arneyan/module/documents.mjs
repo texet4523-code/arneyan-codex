@@ -6,6 +6,7 @@ import { ARNEYAN } from "./config.mjs";
 import { servantOf, godOf, lostToForsaken, strainedKey, highestSlotLevel, isTurnUndead, annotateAllegiance, itemNamesAlignment } from "./favour.mjs";
 import { d20Roll, luckCheck, damageRoll, modeFromEvent, resolveFormula, manualAdvantage, payBurnedLuck } from "./rolls.mjs";
 import { applyHomeMade, homeMadeOf, homeMadeText } from "./wizard.mjs";
+import { powerAttackOn, markPowerAttack } from "./powerattack.mjs";
 import { setClassLevel, syncKitFeatures, removeGrants, firstLevelSetup, firstLevelSetupRunning, promptSkill, ancestrySetup, LUCK_FEATS, syncLuckFeats, removeLuckFeat, newLuckRecord, levelChangeRunning } from "./progression.mjs";
 import { stampOnCreate, stampOf, tracked } from "./migrate.mjs";
 import { usesMax, effectDataFor, applyEffectTo, startConcentration, endConcentration, statusesOf, toggleCondition, immuneTo, fearEitherOr, weaponKey, weaponPickMax, featureLevel, rerollDice, rerollNote, chosenRules, levelText, optionPickMax, optionPicks, doublingUpParts, firearmForGunslinger, endOnAction } from "./effects.mjs";
@@ -104,7 +105,7 @@ function advFrom(event, ...sources) {
   const values = sources.flatMap(s => s?.values ?? []);
   const uniq = xs => [...new Set(xs)];
   const why = { adv: uniq(sources.flatMap(s => s?.adv ?? [])), dis: uniq(sources.flatMap(s => s?.dis ?? [])) };
-  // Always applied, even by hand: a source marked `keep` (Power Attack, Extra Attack's later attacks); a whole roll
+  // Always applied, even by hand: a source marked `keep` (Extra Attack's later attacks); a whole roll
   // marked `auto` (no card buttons, or used at once).
   const keepSrc = sources.filter(s => s?.keep);
   why.kept = keepSrc.flatMap(s => [...(s.adv ?? []), ...(s.dis ?? [])]);
@@ -125,24 +126,6 @@ const EARLY_OPTIONS = { "Command (Charisma)": { Embolden: ["Steadfast Courage"],
 /** Does a spell's components line ("V, S, M (a pearl)") include a somatic component? */
 export function hasSomatic(components) {
   return /(^|[\s,(])S($|[\s,)])/.test(String(components ?? "").replace(/\([^)]*\)/g, ""));
-}
-
-/**
- * Power Attack. HB 0.10.197: "You can't use it on an attack that already has Disadvantage" (no limit to one a round since
- * HB v0.10.87). `own` is the attacker's own Advantage sources (Power Attack's Disadvantage among them, labelled with its
- * name); `others` every other source of this attack. Returns { own, off }: `own` without Power Attack and the reason when
- * it doesn't count (off: "" when it does, or when it isn't on). Pure.
- */
-export function powerAttackFor(own, others = [], { label = "Power Attack", byHand = false } = {}) {
-  const i = (own?.dis ?? []).indexOf(label);
-  if (i < 0) return { own, off: "" };
-  const values = [...own.values];
-  const at = values.indexOf(-1);
-  if (at >= 0) values.splice(at, 1);
-  const without = { values, adv: [...own.adv], dis: own.dis.filter((_, k) => k !== i) };
-  // By hand, the attacker's own suggested Disadvantage (Prone, Poisoned) only might apply: just what is fixed counts.
-  const hasDis = [byHand ? { values: without.values.filter(v => v <= -2) } : without, ...others].some(x => (x?.values ?? []).some(v => v < 0));
-  return hasDis ? { own: without, off: "it already has Disadvantage" } : { own, off: "" };
 }
 
 /** Spells whose dice grow against a creature below its maximum HP: the name, the die it rolls, the die it becomes. */
@@ -880,7 +863,7 @@ export class ArneyanActor extends Actor {
     const ammoPlus = Number(ammoName.match(/\+(\d)/)?.[1] ?? 0);
     const m = this.mods;
     const ranged = !!item.system.ranged;
-    // A Disadvantage you choose (Shield Blow, Called Shot, Power Attack) is never offset (books v0.10.56, K89). Rolled
+    // A Disadvantage you choose (Shield Blow, Called Shot) is never offset (books v0.10.56, K89). Rolled
     // normally: both with the Fighter's Manoeuvre Mastery (2nd); a Called Shot for an Archer or Gunslinger from 10th,
     // and with a repeating crossbow for a Mechanist (Clockwork Precision).
     const has = n => (this.items ?? []).some(i => i.type === "ability" && i.name === n);
@@ -943,7 +926,6 @@ export class ArneyanActor extends Actor {
     }
     // Reach and range (Feature Board QoL): beyond reach or range warns; between a range and its long range (twice the
     // listed range, or the second number in "60–200 ft") the attack has Disadvantage.
-    let sitDisHint = false;
     const from = this.token?.object ?? this.getActiveTokens?.()?.[0];
     if (from && targets.length && canvas?.scene) {
       const { rangeOf, feetBetween } = await import("./qol.mjs");
@@ -956,31 +938,14 @@ export class ArneyanActor extends Actor {
         else if (worst > r.normal) {
           const longs = targets.filter(t => feetBetween(from.document, t.token.document) > r.normal).map(t => t.name);
           notes.push(`Disadvantage if it applies: long range (${targets.length > 1 ? `${longs.join(", ")}, ` : ""}${worst}ft, range ${r.normal}ft). The card's button applies it.`);
-          sitDisHint = true;
         }
       }
     }
     if (/armou?r piercing/i.test(traits)) notes.push("Armour Piercing: ignores 2 points of the target's AC from armour (not Dexterity or feats).");
     if (/\bbrace\b/i.test(traits)) notes.push("Brace: Advantage against a charging enemy.");
-    // Power Attack never goes on an attack that already has Disadvantage (HB 0.10.197). By hand: only what the roll really
-    // has turns it off (a Ctrl-click, or the attack's own Disadvantage); what might apply goes through the card's button.
-    const byHand = manualAdvantage();
-    // (Plus what applies by hand anyway: a Disadvantage nothing cancels, the off-hand attack's.)
-    const fixedOnly = s => ({ values: (s?.values ?? []).filter(v => v <= -2) });
-    const others = byHand ? [adv ?? NONE, ...[against, first, firstWith, heavy, ...sit.adv].map(fixedOnly), (event?.ctrlKey || event?.metaKey) ? { values: [-1] } : NONE]
-      : [against, first, firstWith, heavy, adv ?? NONE, ...sit.adv, (event?.ctrlKey || event?.metaKey) ? { values: [-1] } : NONE];
-    const pa = powerAttackFor(own, others, { byHand });
-    if (pa.off) notes.unshift(`Power Attack: not on this attack (${pa.off}), so no Disadvantage from it and no extra damage die.`);
-    const paOn = !pa.off && (pa.own?.dis ?? []).includes("Power Attack");
-    // Power Attack is the player's choice: its Disadvantage always applies. An attack's own (Extra Attack) too.
-    const paKeep = paOn ? { values: [-2], adv: [], dis: ["Power Attack"], keep: true } : NONE;
+    // An attack's own (Extra Attack's) applies even by hand.
     const advKeep = adv ? { ...adv, keep: true } : NONE;
-    const { mode, why } = advFrom(event, pa.own, paKeep, against, first, firstWith, heavy, advKeep, ...sit.adv);
-    // Power Attack under a Disadvantage that might apply: the card's "Disadvantage applies" button takes the extra die off
-    // instead of rolling again (the roll already has Disadvantage from Power Attack).
-    const otherDis = (why.dis ?? []).some(d => d !== "Power Attack" && !/^Ctrl-click$/.test(d));
-    const paHint = paOn && (sitDisHint || sit.disHint || (byHand && otherDis));
-    if (paHint) notes.push(`Power Attack: if that Disadvantage applies, Power Attack can't be used on this attack (no extra damage die). The card's button says so.`);
+    const { mode, why } = advFrom(event, own, against, first, firstWith, heavy, advKeep, ...sit.adv);
     notes.push(...sit.notes);
     // Smite (books v0.10.38, K44 S4; HB v0.10.98): the Paladin's first hit each encounter Smites and spends a use, unless they choose not to.
     const smite = this.firstSmite();
@@ -993,7 +958,7 @@ export class ArneyanActor extends Actor {
       actor: this, kind: "attack", mode, why, critAt: Math.min(this.system.critRange ?? 20, fw?.mods.lowest("crit.range") ?? 20, mineCrit),
       targets: targets.map(t => ({ name: t.name, ac: targetAC(t.actor, { ranged }), uuid: t.actor.uuid })),
       title: `${item.name}: ${label || `${offhand ? "Off-hand " : ""}Attack`}${ammo ? ` (${ammo.name})` : ""}`, parts: [...this.attackParts(item), ...(ammoPlus ? [{ label: ammo.name, value: ammoPlus }] : [])], notes,
-      extra: { itemId: item.id, actorUuid: this.uuid, ammoName, ...(bonus ? { featureBonus: bonus } : {}), ...(dice ? { weaponDice: dice } : {}), ...(pa.off ? { noPowerAttack: true } : {}), ...(paHint ? { paDis: true } : {}), ...sit.extra },
+      extra: { itemId: item.id, actorUuid: this.uuid, ammoName, ...(bonus ? { featureBonus: bonus } : {}), ...(dice ? { weaponDice: dice } : {}), ...sit.extra },
       // A natural 1 is a miss: no damage buttons. A critical leads with critical damage; either way both are there.
       // A gun that misfires has none either (combat.mjs).
       footer: sit.footer(({ natural, crit, outcome }) => {
@@ -1080,7 +1045,7 @@ export class ArneyanActor extends Actor {
   }
 
   /** Damage: weapon dice + the same attribute modifier as the attack (+ magic and rules). */
-  rollDamage(item, { crit = false, include = [], ammo = "", hits = null, misses = [], offhand = false, bonus = null, dice = "", noPowerAttack = false } = {}) {
+  rollDamage(item, { crit = false, include = [], ammo = "", hits = null, misses = [], offhand = false, bonus = null, dice = "", powerAttack = null } = {}) {
     const sys = item.system;
     const ammoPlus = Number(String(ammo).match(/\+(\d)/)?.[1] ?? 0);
     // Extra damage with a condition ("against undead", Versatile two-handed) joins the roll only when asked for.
@@ -1094,8 +1059,6 @@ export class ArneyanActor extends Actor {
     if (this.type === "character" && !offhand) mod += this.system.abilities[this._weaponAbility(item)].mod;
     // The weapon's dice (rerolls worked in) and the card's notes; the damage terms count rules scoped to this weapon.
     const own = this.weaponDice(item, { include, dice });
-    // The attack didn't count as a Power Attack (not the first this round, or already at Disadvantage): no extra die.
-    if (noPowerAttack) own.notes = own.notes.filter(n => !/^Power Attack\b/.test(n));
     const { terms, notes } = featureBonusTerms(this.damageTerms(item, { include }), annotateAllegiance(own.notes, allegianceTargets()), bonus);
     // Deadly Shot's Dexterity again (HB 0.10.108): only on a shot that adds Dexterity (not off-hand, not a weapon on
     // another attribute).
@@ -1120,7 +1083,13 @@ export class ArneyanActor extends Actor {
         extras.push({ formula: f, type: ty || sys.damageType, label: `${f} ${ty || ""} (${r.label})`.replace(/\s+\(/, " ("), ...(all || include.includes(key) ? {} : { when: `against ${who} (${r.label})`, key }) });
       }
     }
-    return damageRoll({ ammo, offhand, subdual: isSubdualWeapon(item), featureBonus: bonus, weaponDice: dice || "", noPowerAttack,
+    // Power Attack: an extra weapon die once a round, on a hit that beat the AC by 5 (powerattack.mjs).
+    const attack = powerAttack ?? { state: "ask", who: "", card: foundry.utils.randomID() };
+    const pa = powerAttackOn(this, item, own.formula, { include, attack });
+    if (pa.term) { terms.push(pa.term); markPowerAttack(this, attack.card); }
+    if (pa.offer) extras.push(pa.offer);
+    if (pa.note) notes.push(pa.note);
+    return damageRoll({ ammo, offhand, subdual: isSubdualWeapon(item), featureBonus: bonus, weaponDice: dice || "", powerAttack: attack,
       actor: this, item, title: `${item.name}: ${offhand ? "Off-hand " : ""}${crit ? "Critical Damage" : "Damage"}`, formula: own.formula, mod, crit, damageType: sys.damageType,
       terms, notes, extras, include, hits, misses
     });

@@ -13,6 +13,7 @@ import { effectDataFor, wardedFactor, applyEffectTo, endConcentration, onConcent
 import { skippedFor, phaseMarker, isSolo as soloRuns } from "./solo.mjs";
 import { conditionImg } from "./condart.mjs";
 import { putCondition, selectedThenTargeted } from "./gmqol.mjs";
+import { powerAttackFrom } from "./powerattack.mjs";
 
 const SYS = "arneyan";
 const SOCKET = `system.${SYS}`;
@@ -551,7 +552,7 @@ function onRender(message, html) {
       hits = res.filter(r => r.hit).map(({ name, uuid }) => ({ name, uuid }));
       misses = res.filter(r => !r.hit).map(({ name, uuid }) => ({ name, uuid }));
     }
-    return actor.rollDamage(item, { crit, ammo: flags.ammoName ?? "", hits, misses, offhand: !!flags.offhand, bonus: flags.featureBonus ?? null, dice: flags.weaponDice ?? "", noPowerAttack: !!flags.noPowerAttack });
+    return actor.rollDamage(item, { crit, ammo: flags.ammoName ?? "", hits, misses, offhand: !!flags.offhand, bonus: flags.featureBonus ?? null, dice: flags.weaponDice ?? "", powerAttack: powerAttackFrom(message) });
   });
 
   // Smite on the first hit of the encounter (books v0.10.38, K44 S4): the Paladin's Channel, spent now.
@@ -587,8 +588,8 @@ function onRender(message, html) {
     if (!actor.isOwner) return ui.notifications.warn(`Only ${actor.name}'s owner can roll its damage.`);
     return actor.rollDamage(item, opts);
   };
-  on(".arn-recrit", () => reroll({ crit: true, include: flags.include ?? [], ammo: flags.ammo ?? "", hits: flags.hits ?? null, misses: flags.misses ?? [], offhand: !!flags.offhand, bonus: flags.featureBonus ?? null, dice: flags.weaponDice ?? "", noPowerAttack: !!flags.noPowerAttack }));
-  on(".arn-reroll-with", (ev, btn) => reroll({ crit: !!flags.crit, include: [...(flags.include ?? []), btn.dataset.key], ammo: flags.ammo ?? "", hits: flags.hits ?? null, misses: flags.misses ?? [], offhand: !!flags.offhand, bonus: flags.featureBonus ?? null, dice: flags.weaponDice ?? "", noPowerAttack: !!flags.noPowerAttack }));
+  on(".arn-recrit", () => reroll({ crit: true, include: flags.include ?? [], ammo: flags.ammo ?? "", hits: flags.hits ?? null, misses: flags.misses ?? [], offhand: !!flags.offhand, bonus: flags.featureBonus ?? null, dice: flags.weaponDice ?? "", powerAttack: flags.powerAttack ?? null }));
+  on(".arn-reroll-with", (ev, btn) => reroll({ crit: !!flags.crit, include: [...(flags.include ?? []), btn.dataset.key], ammo: flags.ammo ?? "", hits: flags.hits ?? null, misses: flags.misses ?? [], offhand: !!flags.offhand, bonus: flags.featureBonus ?? null, dice: flags.weaponDice ?? "", powerAttack: flags.powerAttack ?? null }));
 
   // Touch spells (touch.mjs): the attack, then its damage or effects on the ones it hit.
   on(".arn-touch-attack", async (ev, btn) => {

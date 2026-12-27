@@ -1,6 +1,17 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.215 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.216 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.216
+
+Synced with the Player's Handbook 0.10.198: Power Attack reworked.
+
+- **Power Attack** has no switch and no Disadvantage now. Attack with a target selected, then roll damage from the attack card: if a Heavy melee weapon in two hands hit by 5 or more, one extra weapon damage die is already on the roll (two from 10th level).
+- **Once per round** is counted for you in a fight. The same attack's critical roll keeps the die; a later attack's doesn't get it.
+- **With no target, or several hit by different margins**, the die is a button on the damage card, under Extra damage that may apply. A one-handed Heavy weapon has the button too, for when you hold it in two hands. A Versatile one gets the die once you ask for its two-handed roll.
+- **Wording:** Home-Made Spell says an area keeps its size, and Vashtira's Curse no longer repeats itself.
+
+Characters take this when the world updates: a Power Attack left switched on is switched off.
 
 ## What's new in 0.10.215
 

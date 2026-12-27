@@ -995,20 +995,11 @@
  "feats/5oQyDZyH8ZGdEct3": {
   "name": "Power Attack",
   "from": "Feat",
-  "container": "toggle",
-  "rules": [
-   {
-    "key": "adv.attack.melee",
-    "value": -1
-   },
-   {
-    "key": "note.damage",
-    "value": "Power Attack: on a hit add one extra weapon damage die (two from 10th level)."
-   }
-  ],
-  "summary": "Toggle: Disadvantage on melee attacks and a damage reminder.",
-  "manual": "Extra weapon dice (die size varies); Heavy two-handed weapon only. Its Disadvantage is never offset by Advantage (K89), and it can't be used on an attack that already has Disadvantage (HB 0.10.197: documents.mjs powerAttackFor).",
-  "confidence": "medium"
+  "container": "passive",
+  "rules": [],
+  "summary": "HB 0.10.198 (R-S126): once a round, a hit by 5 or more with a Heavy two-handed melee weapon adds one weapon die, two from 10th (powerattack.mjs, from the attack card).",
+  "manual": "",
+  "confidence": "high"
  },
  "feats/m3WsthD1o620CKXN": {
   "name": "Predator",

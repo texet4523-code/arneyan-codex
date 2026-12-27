@@ -10,17 +10,7 @@ const read = (dir, prefix) => fs.readdirSync(new URL(`../packs-src/${dir}/`, imp
   .map(f => JSON.parse(fs.readFileSync(new URL(`../packs-src/${dir}/${f}`, import.meta.url), "utf8")));
 const src = p => fs.readFileSync(new URL(`../arneyan/module/${p}`, import.meta.url), "utf8");
 
-/* Power Attack: any number a round (HB v0.10.87), never on an attack that already has Disadvantage (HB 0.10.197). */
-const NONE = { values: [], adv: [], dis: [] };
-const own = { values: [-1], adv: [], dis: ["Power Attack"] };
-assert.deepEqual(D.powerAttackFor(own, [NONE], { first: true }), { own, off: "" }, "first attack, no other Disadvantage: counts");
-assert.deepEqual(D.powerAttackFor(own, [NONE], { first: false }), { own, off: "" }, "a later attack counts too");
-const paExtra = D.powerAttackFor(own, [{ values: [-2], adv: [], dis: ["Extra Attack"] }]);
-assert.ok(paExtra.off && !paExtra.own.dis.length && !paExtra.own.values.length, "not on one that already has Disadvantage");
-assert.deepEqual(D.powerAttackFor({ values: [1], adv: ["Bless"], dis: [] }, [NONE]).off, "", "not on: nothing to do");
-assert.ok(/noPowerAttack/.test(src("chat.mjs")) && /noPowerAttack\) own\.notes = own\.notes\.filter/.test(src("documents.mjs")), "no extra die on the damage card");
-const pa = read("feats", "items_Power_Attack_")[0];
-assert.ok(/you (may|can) make an attack with/.test(pa.system.description) && !/first attack each round/.test(pa.system.description), "HB v0.10.87: no limits");
+// Power Attack is worked out from the attack card since HB 0.10.198: test/sync216.mjs.
 
 /* Bloodied recharges no spells; one of Harm and Mass Harm a fight (M&T v0.10.44). */
 assert.ok(/i\.type !== "spell" && !villainNo\(i\) && \["day", "rest", "encounter"\]/.test(src("solo.mjs")));

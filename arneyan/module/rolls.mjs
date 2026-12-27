@@ -15,7 +15,7 @@ const SYS = "arneyan";
 export const manualAdvantage = () => { try { return globalThis.game?.settings?.get?.("arneyan", "advMode") === "manual"; } catch { return false; } };
 
 export function modeFromEvent(event, builtIn = 0, { auto = false, keep = [] } = {}) {
-  // By hand: only the click counts, with what the player chose (Power Attack's Disadvantage, `keep`) and what no
+  // By hand: only the click counts, with what the player chose (an attack's own Disadvantage, `keep`) and what no
   // Advantage cancels (the off-hand attack's, -2). Contests, initiative, Luck Checks, Last Chance and downtime stay
   // automatic (`auto`): their cards still have the buttons, and what they decided is worked out again (redo.mjs).
   const all = Array.isArray(builtIn) ? builtIn : [builtIn];
@@ -117,9 +117,9 @@ export async function d20Roll({ actor, title, parts = [], mode = 0, why = null, 
   // With Advantage or Disadvantage already, the other button cancels it (back to the first die); never a Disadvantage
   // nothing cancels (the off-hand attack's).
   const fixedDis = (why?.dis ?? []).some(d => /no Advantage cancels/i.test(d)) && (mode < 0 || manualAdvantage());
-  // A Disadvantage the player chose (books v0.10.56, K89: Power Attack, Shield Blow, Called Shot) is never offset: no
-  // Advantage button (Power Attack keeps its "Disadvantage applies" one).
-  const chosenDis = mode < 0 && (why?.dis ?? []).some(d => /^(Power Attack|Shield Blow|Called Shot)$/.test(d));
+  // A Disadvantage the player chose (books v0.10.56, K89: Shield Blow, Called Shot) is never offset: no
+  // Advantage button.
+  const chosenDis = mode < 0 && (why?.dis ?? []).some(d => /^(Shield Blow|Called Shot)$/.test(d));
   if (chosenDis) flags.chosenDis = true;
   // On every d20 roll (Kieran, 9 Nov): what the roll already decided (a contest's winner, a misfire, Last Chance) is
   // worked out again when a button is pressed (the arneyanRollChanged hook, redo.mjs).
@@ -135,7 +135,7 @@ export async function d20Roll({ actor, title, parts = [], mode = 0, why = null, 
   }
   // The footer can depend on the roll (an attack's damage buttons on a natural 20 or 1).
   if (typeof footer === "function") footer = footer({ natural, crit, outcome });
-  const content = await renderCard({ title, parts, mode, why, roll, natural, outcome, target: flags.target, targets, kind, footer, actor, notes, autoFail, luckBurned: 0, critAt, second, paDis: !!extra.paDis && mode < 0, chosenDis });
+  const content = await renderCard({ title, parts, mode, why, roll, natural, outcome, target: flags.target, targets, kind, footer, actor, notes, autoFail, luckBurned: 0, critAt, second, chosenDis });
   return ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
     content,
@@ -144,10 +144,10 @@ export async function d20Roll({ actor, title, parts = [], mode = 0, why = null, 
   }, { rollMode: rollMode || game.settings.get("core", "rollMode") });
 }
 
-async function renderCard({ title, parts, mode, why, roll, natural, outcome, target, targets, kind, footer, actor, notes, autoFail, luckBurned, critAt = 20, second = false, paDis = false, chosenDis = false }) {
+async function renderCard({ title, parts, mode, why, roll, natural, outcome, target, targets, kind, footer, actor, notes, autoFail, luckBurned, critAt = 20, second = false, chosenDis = false }) {
   const modeLabel = mode > 0 ? "Advantage" : mode < 0 ? "Disadvantage" : "";
   // By hand, what would apply is a suggestion (the click's own Shift or Ctrl is what was rolled).
-  // By hand: what was rolled (a click, a choice like Power Attack) apart from what only might apply.
+  // By hand: what was rolled (a click, an attack's own) apart from what only might apply.
   let whyLabel = "";
   if (why && manualAdvantage() && !why.auto) {
     const kept = new Set(why.kept ?? []);
@@ -160,7 +160,7 @@ async function renderCard({ title, parts, mode, why, roll, natural, outcome, tar
   const canBurn = actor?.type === "character" && kind !== "luck" && kind !== "damage" && !autoFail;
   // Advantage or Disadvantage the roll didn't know about (Running Shot after moving, the GM's call): one more d20.
   const canSecond = !!second;
-  const secondAdv = canSecond && mode <= 0 && !chosenDis, secondDis = canSecond && (mode >= 0 || paDis);
+  const secondAdv = canSecond && mode <= 0 && !chosenDis, secondDis = canSecond && mode >= 0;
   const total = roll.total + luckBurned;
   return foundry.applications.handlebars.renderTemplate(`systems/${SYS}/templates/chat/roll-card.hbs`, {
     title, modeLabel, whyLabel,
@@ -172,7 +172,7 @@ async function renderCard({ title, parts, mode, why, roll, natural, outcome, tar
       const o = outcomeFor(total, natural, t.ac, kind, false, critAt);
       return { ...t, outcome: o, label: outcomeLabel(o, kind) };
     }) : [],
-    notes, footer, canBurn, luckBurned, canSecond, secondAdv, secondDis, cancels: !!mode, paDis
+    notes, footer, canBurn, luckBurned, canSecond, secondAdv, secondDis, cancels: !!mode
   });
 }
 
@@ -188,17 +188,6 @@ export async function secondDie(message, dir) {
   if (!SECOND_KINDS.includes(flags.kind)) return;
   const actor = ChatMessage.getSpeakerActor(message.speaker);
   if (!(actor?.isOwner || game.user.isGM)) return ui.notifications.warn("Only the roller or the GM can do that.");
-  // Power Attack's Disadvantage already on the roll and another Disadvantage confirmed: no new die, and Power Attack
-  // can't be used on this attack (HB 0.10.197), so its extra damage die goes.
-  if (dir < 0 && flags.mode < 0 && flags.paDis) {
-    const html = new DOMParser().parseFromString(message.content, "text/html");
-    html.querySelectorAll(".arn-second").forEach(b => b.remove());
-    const li = html.createElement("li");
-    li.textContent = "Disadvantage applies: Power Attack can't be used on this attack (no extra damage die).";
-    (html.querySelector(".arn-notes") ?? html.querySelector(".arn-card-result"))?.append(li);
-    if (message.canUserModify(game.user, "update")) return message.update({ content: html.body.innerHTML, [`flags.${SYS}.noPowerAttack`]: true, [`flags.${SYS}.secondDie`]: dir });
-    return;
-  }
   // Already rolled with the other one: they cancel, and the roll is its first die (no new die).
   // A chosen Disadvantage (K89) is never cancelled.
   if (dir > 0 && flags.chosenDis) return;
@@ -485,7 +474,7 @@ export function resolveFormula(formula, data = {}) {
  * Roll damage or healing and post our own card, with Apply buttons.
  * On a critical, roll the weapon's own dice again (or double one roll, the optional rule). Advantage never applies to damage.
  */
-export async function damageRoll({ actor, item = null, title, formula, mod = 0, crit = false, damageType = "", terms = [], extra = "", rollData = null, notes = [], extras = [], include = [], ammo = "", spell = "", hits = null, misses = [], offhand = false, subdual = false, featureBonus = null, weaponDice = "", noPowerAttack = false, weaponKind = "", disrupt = "" }) {
+export async function damageRoll({ actor, item = null, title, formula, mod = 0, crit = false, damageType = "", terms = [], extra = "", rollData = null, notes = [], extras = [], include = [], ammo = "", spell = "", hits = null, misses = [], offhand = false, subdual = false, featureBonus = null, weaponDice = "", powerAttack = null, weaponKind = "", disrupt = "" }) {
   const data = rollData ?? actor?.getRollData?.() ?? {};
   const baseFormula = resolveFormula(formula || "0", data);
   const pieces = [{ label: item?.name ?? "Base", value: baseFormula }];
@@ -573,7 +562,7 @@ export async function damageRoll({ actor, item = null, title, formula, mod = 0, 
     rolls,
     flags: { [SYS]: { kind: healing ? "healing" : "damage", damageType, split: byType, weapon, crit, include, ammo, total, hits: hits ?? null, misses, spell: spell || (item?.type === "spell" ? item.name : ""), // What makes a concentration check from this damage harder: Nalwood (its trait), or Spellbreaker (HB 0.10.160: a
       // Spellstrike hit on a concentrating creature). A name, shown on the check.
-      disrupt: disrupt || (/\bnalwood\b/i.test(item?.system?.traits ?? "") ? "Nalwood" : ""), itemUuid: item?.uuid ?? null, actorUuid: actor?.uuid ?? null, offhand: !!offhand, subdual: !!subdual && !healing, featureBonus: featureBonus ?? null, weaponDice: weaponDice || "", ...(noPowerAttack ? { noPowerAttack: true } : {}),
+      disrupt: disrupt || (/\bnalwood\b/i.test(item?.system?.traits ?? "") ? "Nalwood" : ""), itemUuid: item?.uuid ?? null, actorUuid: actor?.uuid ?? null, offhand: !!offhand, subdual: !!subdual && !healing, featureBonus: featureBonus ?? null, weaponDice: weaponDice || "", ...(powerAttack ? { powerAttack } : {}),
       what: item?.name ?? String(title ?? "").replace(/:\s*(Damage|Healing)$/, "") } }
   }, { rollMode: game.settings.get("core", "rollMode") });
 }

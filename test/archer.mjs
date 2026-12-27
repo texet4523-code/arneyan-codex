@@ -86,7 +86,7 @@ console.log("OK descriptions");
   const D = await import("../arneyan/module/documents.mjs");
   const saved = game.settings;
   game.settings = { get: (s, k) => (k === "advMode" ? "manual" : undefined) };
-  assert.equal(R.modeFromEvent(null, [-1, 1], { keep: [-1] }), -1, "Power Attack's Disadvantage is the player's choice");
+  assert.equal(R.modeFromEvent(null, [-1, 1], { keep: [-1] }), -1, "an attack's own Disadvantage always applies");
   assert.equal(R.modeFromEvent({ shiftKey: true }, [-2]), -1, "the off-hand attack's Disadvantage, no Advantage cancels it");
   assert.equal(R.modeFromEvent(null, [-1], { auto: true }), -1, "a roll with no buttons works it out itself");
   game.settings = saved;
@@ -97,14 +97,3 @@ console.log("OK descriptions");
   console.log("OK kept advantage");
 }
 
-/* Power Attack by hand: the attacker's own suggested Disadvantage (Prone) doesn't turn it off; the off-hand -2 does. */
-{
-  for (const k of ["Actor", "Item", "Combatant"]) globalThis[k] ??= class {};
-  const D = await import("../arneyan/module/documents.mjs");
-  const own = { values: [-1, -1], adv: [], dis: ["Prone", "Power Attack"] };
-  // HB 0.10.197: never on an attack that already has Disadvantage.
-  assert.equal(D.powerAttackFor(own, [], { byHand: true }).off, "");
-  assert.ok(D.powerAttackFor(own, [], { byHand: false }).off);
-  assert.equal(D.powerAttackFor({ values: [-2, -1], adv: [], dis: ["Off-hand", "Power Attack"] }, [], { byHand: true }).off, "it already has Disadvantage");
-  console.log("OK Power Attack by hand");
-}

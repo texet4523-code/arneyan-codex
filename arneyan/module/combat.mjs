@@ -430,7 +430,7 @@ export async function attackSituation(actor, item, targets, { offhand = false } 
   // applied by itself: it goes on the card, and the card's Advantage or Disadvantage button applies it (Kieran, 8 Nov,
   // Jacob's Well: "everything is rolling at disadvantage"). Features and conditions still apply by themselves.
   const gun = !!firearmOf(item);
-  const maybe = (dir, why) => { out.disHint ||= dir < 0; out.notes.push(`${dir > 0 ? "Advantage" : "Disadvantage"} if it applies: ${why}. The card's button applies it.`); };
+  const maybe = (dir, why) => { out.notes.push(`${dir > 0 ? "Advantage" : "Disadvantage"} if it applies: ${why}. The card's button applies it.`); };
   const combat = combatFor(actor);
   if (combat?.started) out.extra.stamp = `${combat.id}.${combat.round}`;
 
@@ -1271,7 +1271,7 @@ export function registerCombat() {
   foundry.applications.handlebars.loadTemplates(["systems/arneyan/templates/actor/combat-tools.hbs"]);
   if (game.arneyan) game.arneyan.combat = { rollMorale, startContest, fightDefensively, unarmedStrike };
   game.settings.register(SYS, "advMode", {
-    name: "Advantage and Disadvantage", hint: "By hand: what features and conditions would give is listed on the roll card as \"Might apply\", and the player or GM applies it with the card's Advantage and Disadvantage buttons (or Shift- and Ctrl-click). Power Attack's Disadvantage, the off-hand attack's and Extra Attack's later attacks always apply. Automatic: features and conditions apply by themselves. Either way, what the map suggests (cover from walls, flanking, long range) is only suggested. Contests, initiative, Luck Checks and the Last Chance save always work the rules' own out themselves (their cards still have the buttons); downtime checks ask before rolling.",
+    name: "Advantage and Disadvantage", hint: "By hand: what features and conditions would give is listed on the roll card as \"Might apply\", and the player or GM applies it with the card's Advantage and Disadvantage buttons (or Shift- and Ctrl-click). The off-hand attack's Disadvantage and Extra Attack's later attacks' always apply. Automatic: features and conditions apply by themselves. Either way, what the map suggests (cover from walls, flanking, long range) is only suggested. Contests, initiative, Luck Checks and the Last Chance save always work the rules' own out themselves (their cards still have the buttons); downtime checks ask before rolling.",
     scope: "world", config: true, type: String, default: "manual", choices: { manual: "By hand (the card's buttons)", auto: "Automatic" }
   });
   game.settings.register(SYS, "positionalCombat", {
