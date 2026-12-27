@@ -9,7 +9,7 @@
  *
  * Only the attacker's owner sees the row; it is drawn when the card is shown, so it follows what is left.
  */
-import { weaponGroup, featureLevel, isFirearm } from "./effects.mjs";
+import { weaponGroup, featureLevel, isFirearm, rerollDice } from "./effects.mjs";
 import { outcomeFor, damageRoll } from "./rolls.mjs";
 import { combatFor } from "./fight.mjs";
 import { powerAttackFrom } from "./powerattack.mjs";
@@ -95,9 +95,12 @@ export function ridersFor(actor, weapon, target, { melee = !weapon?.system?.rang
     if (cheap) out.push({ key: "cheap-shot", label: "Cheap Shot: Dirty Trick", text: `Cheap Shot (while raging, once per round): a Dirty Trick against the creature you hit.${bl >= 9 ? " If it lands, the creature is also Dazed until the end of its next turn." : ""}`, contest: "dirty", item: cheap });
     const cf = feature(actor, "Cleaving Fury");
     if (cf && melee && weaponDiceOf(weapon)) {
+      // "A roll of your weapon's damage dice": what rerolls them (the Orc's two-handed 1s) counts.
+      const n = Number(String(actor.weaponDice?.(weapon)?.formula ?? "").match(/r<=(\d+)/)?.[1]) || 0;
+      const cfDice = rerollDice(weaponDiceOf(weapon), n);
       // From 15th it adds your Rage bonus (+4 from 15th).
       const bonus = levelIn(actor, "Barbarian") >= 15 ? "+4" : "";
-      out.push({ key: "cleaving-fury", label: "Cleaving Fury", text: `Another enemy within your reach takes ${weaponDiceOf(weapon)}${bonus ? ` + your Rage bonus` : ""} damage, no attack roll (target it first).`, damage: { formula: `${weaponDiceOf(weapon)}${bonus}`, type: weapon.system.damageType ?? "", other: true }, item: cf });
+      out.push({ key: "cleaving-fury", label: "Cleaving Fury", text: `Another enemy within your reach takes ${weaponDiceOf(weapon)}${bonus ? ` + your Rage bonus` : ""} damage, no attack roll (target it first).`, damage: { formula: `${cfDice}${bonus}`, type: weapon.system.damageType ?? "", other: true }, item: cf });
     }
   }
   // Paladin: Blessed Weapon's radiant die (it adds to a Smite).

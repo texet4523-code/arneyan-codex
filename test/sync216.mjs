@@ -21,6 +21,17 @@ assert.equal(die("Greatsword", actor(5, false)), null, "needs the feat");
 /* HB 0.10.199 (R-S127): what rerolls the weapon's dice rerolls the extra die: Crushing Blow, the Orc's, Great Weapon. */
 assert.equal(A.powerAttackDie(actor(10), w("Greatsword"), "2d6r<=2").formula, "2d6r<=2");
 assert.equal(A.powerAttackDie(actor(), w("Axe, Two-Handed"), "1d12r<=1").formula, "1d12r<=1");
+for (const [d, x] of [["1d12r1", "1d12r1"], ["1d12xr<=2", "1d12r<=2"], ["2d6x", "1d6"]]) assert.equal(A.powerAttackDie(actor(), w("Greatsword"), d).formula, x, d);
+{
+  // A one-handed Heavy weapon, once the player says it's in two hands.
+  const { isTwoHanded } = await import("../arneyan/module/effects.mjs"), fal = w("Sword, Falchion");
+  assert.ok(!isTwoHanded(fal) && isTwoHanded(fal, { include: ["power-attack"] }) && isTwoHanded(fal, { include: ["power-attack:u0"] }));
+  assert.ok(!isTwoHanded(w("Sword, Bastard"), { include: ["power-attack"] }) && !isTwoHanded(w("Sword, Long"), { include: ["power-attack"] }));
+  // Cleaving Fury rolls the weapon's dice, rerolls and all.
+  const { ridersFor } = await import("../arneyan/module/riders.mjs");
+  const orc = { type: "character", system: {}, items: [{ type: "class", name: "Barbarian", system: { levels: 5 } }, { type: "ability", name: "Rage", system: { toggle: true, active: true } }, { type: "ability", name: "Cleaving Fury", system: { activities: [] } }], weaponDice: () => ({ formula: "1d12r<=1" }) };
+  assert.equal(ridersFor(orc, w("Axe, Two-Handed"), null).find(r => r.key === "cleaving-fury")?.damage.formula, "1d12r<=1");
+}
 {
   const E = await import("../arneyan/module/effects.mjs"), style = pack("class-features").find(f => f.name === "Blade Style").system;
   const rules = v => E.chosenRules({ ...style, optionChoice: { ...style.optionChoice, value: v } }, 5);

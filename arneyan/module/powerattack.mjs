@@ -28,7 +28,7 @@ const feat = actor => [...(actor?.items ?? [])].find(i => i.type === "feat" && i
  */
 export function powerAttackDie(actor, item, dice, { include = [] } = {}) {
   if (!feat(actor) || item?.type !== "weapon" || item.system?.ranged || !/\bheavy\b/i.test(String(item.system?.traits ?? ""))) return null;
-  const [, size, reroll = ""] = String(dice ?? "").match(/d(\d+)(r<=\d+)?/i) ?? [];
+  const [, size, reroll = ""] = String(dice ?? "").match(/d(\d+)x?(r[<>=]*\d*)?/i) ?? [];
   if (!size) return null;
   const held = isTwoHanded(item, { include });
   // In one hand for certain: a Lance while mounted, or a Versatile weapon until its two-handed die is asked for.

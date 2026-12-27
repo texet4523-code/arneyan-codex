@@ -230,6 +230,8 @@ export function isTwoHanded(item, { include = [] } = {}) {
   if (/\bone[- ]handed\b/i.test(traits)) return false;
   if (/\bversatile\b/i.test(traits)) return include.includes("versatile");
   if (weaponKeys(item).includes("trident")) return false;
+  // Power Attack asked for on its damage card ("held in two hands"): the player says so (powerattack.mjs).
+  if (/\bheavy\b/i.test(traits) && !item.system?.ranged && include.some(k => /^power-attack\b/.test(k))) return true;
   return !item.system?.ranged && Number(item.system?.slots) >= 2 && !/\blight\b/i.test(traits);
 }
 
