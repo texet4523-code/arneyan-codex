@@ -18,7 +18,7 @@ import { metamagicHtml } from "./metamagic.mjs";
 import { combatFor, combatantsOf, confirmRestInFight } from "./fight.mjs";
 import { villainNo, villainGate, villainUsed, phasePreUpdate, isSolo as runsSolo, phaseOf } from "./solo.mjs";
 import { unset, unsetKey } from "./compat.mjs";
-import { startReceipt, noteSpend, spentFlags, attachReceipt, appendSpent, useTitle, costText, costHtml, cardWhisper } from "./usecard.mjs";
+import { startReceipt, noteSpend, spentFlags, attachReceipt, appendSpent, messageOf, useTitle, costText, costHtml, cardWhisper } from "./usecard.mjs";
 export { costText, costHtml, cardWhisper };
 import { regenFor, stoppingType } from "./regen.mjs";
 import { attacksOf } from "./multiattack.mjs";
@@ -1794,7 +1794,8 @@ export class ArneyanItem extends Item {
           await villainUsed(this);
           // Undo (usecard.mjs): its second turn comes back too.
           const now = this.actor?.getFlag?.(SYS, "villainRound") ?? null;
-          if (out?.id && JSON.stringify(now) !== JSON.stringify(round)) await appendSpent(out, { t: "flag", uuid: this.actor.uuid, key: "villainRound", was: round, now });
+          const used = this._receipt?.card ?? messageOf(out);
+          if (used && JSON.stringify(now) !== JSON.stringify(round)) await appendSpent(used, { t: "flag", uuid: this.actor.uuid, key: "villainRound", was: round, now });
         }
         return out;
       }

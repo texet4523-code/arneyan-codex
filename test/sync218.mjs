@@ -119,7 +119,7 @@ assert.equal(C.goesText([["Save", who(["Goblin", "Orc"])], ["Apply", who(["Gobli
 assert.equal(C.goesText([["Apply", who([], "", "everyone saved")]]), "Goes to: nobody (everyone saved)");
 assert.equal(C.goesText([]), "");
 /* The button and the line ask the same function; secret saves stay secret. */
-assert.match(src("chat.mjs"), /: effectGoes\(item, message\);[\s\S]*whoever failed the save/);
+assert.match(src("chat.mjs"), /: effectGoes\(item, message\);[\s\S]*isContentVisible !== false && !m\.blind[\s\S]*whoever failed the save/);
 
 /* Two clicks at once give it back once; odd keys and made-up reports do nothing; a later switch-on stays on. */
 {
@@ -149,7 +149,7 @@ assert.match(src("chat.mjs"), /: effectGoes\(item, message\);[\s\S]*whoever fail
   const it = (id, type, name, system = {}, flags = {}) => ({ id, type, name, system, flags });
   const inv = v => it("inv", "ability", "Eldritch Invocations", { optionChoice: { max: "9", options: ["Lance", "Beacon", "Siphon"].map(name => ({ name })), value: v } });
   const was = { ids: new Set(["inv", "old"]), picks: new Map([["inv", ["Lance"]]]) };
-  const now = [inv(["Lance", "Siphon"]), it("old", "ability", "Old"), it("n", "ability", "Pact improves"), it("s", "spell", "Darkness", {}, { arneyan: { grantedSpell: "c" } }), it("s2", "spell", "Found in a book")];
+  const now = [inv(["Lance", "Siphon"]), it("old", "ability", "Old"), it("n", "ability", "Pact improves", {}, { arneyan: { grantedBy: "k" } }), it("boon", "ability", "A boon from the GM"), it("s", "spell", "Darkness", {}, { arneyan: { grantedSpell: "c" } }), it("s2", "spell", "Found in a book")];
   const g = L.levelGains(now, was, { feats: [4], waits: i => i.name === "Pact improves" });
   assert.deepEqual(g, { features: ["Pact improves"], spells: ["Darkness"], picked: ["Eldritch Invocations: Siphon"], left: ["a Feat (level 4)", "Pact improves"] });
   const g2 = L.levelGains([...now, it("f", "feat", "Toughness", { levelTaken: 4 })], was, { feats: [4] });

@@ -30,7 +30,7 @@ function picksOf(i) {
  */
 export function levelGains(items, was, { feats = [], waits = () => 0 } = {}) {
   const fresh = items.filter(i => !was.ids.has(i.id));
-  const features = fresh.filter(i => i.type === "ability").map(i => i.name);
+  const features = fresh.filter(i => i.type === "ability" && i.flags?.[SYS]?.grantedBy).map(i => i.name);
   const spells = fresh.filter(i => i.type === "spell" && i.flags?.[SYS]?.grantedSpell).map(i => i.name);
   const taken = fresh.filter(i => i.type === "feat");
   const picked = [...fresh.filter(i => i.type === "kit").map(i => `Kit: ${i.name}`), ...taken.map(i => `Feat: ${i.name}`)];
@@ -67,13 +67,14 @@ export async function postLevelCard(actor, { cls, from, target, hp, luck, luckNo
   const name = cls.flags?.[SYS]?.displayName || cls.name;
   const info = { title: `${actor.name}: ${name} ${target - from > 1 ? `${from + 1} to ${target}` : target}`, hp, luck, luckNow, slots, feats };
   return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), rolls, content: levelCardHtml(info, await gainsOf(actor, was, info)),
-    flags: { [SYS]: { level: { actorId: actor.id, ids: [...was.ids], picks: [...was.picks].filter(([, v]) => v.length), info } } } });
+    flags: { [SYS]: { level: { actorId: actor.id, at: Number(actor.system?.level) || 0, ids: [...was.ids], picks: [...was.picks].filter(([, v]) => v.length), info } } } });
 }
 
-/** This character's last level card, while it still has something to pick; null once it's closed. */
+/** This character's last level card, while it still has something to pick and that's still its level; else null. */
 function openCard(actor) {
   const m = [...(game.messages?.contents ?? [])].reverse().find(x => x.flags?.[SYS]?.level?.actorId === actor?.id);
-  return m && !m.flags[SYS].level.closed ? m : null;
+  const l = m?.flags[SYS].level;
+  return l && !l.closed && Number(l.at) === (Number(actor.system?.level) || 0) ? m : null;
 }
 
 /** Write the picks made since into the level's card. `done`: the level change is over. */
@@ -104,5 +105,5 @@ export function registerLevelCards() {
   Hooks.on("updateItem", (item, changes) => {
     if (["optionChoice", "abilityChoice", "weaponChoice"].some(k => foundry.utils.hasProperty(changes, `system.${k}`))) later(item);
   });
-  Hooks.on("createItem", item => { if (["feat", "kit", "ability"].includes(item.type)) later(item); });
+  Hooks.on("createItem", item => { if (["feat", "kit"].includes(item.type)) later(item); });
 }

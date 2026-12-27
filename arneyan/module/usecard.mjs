@@ -84,11 +84,12 @@ export function noteSpend(item, entry) {
 export const spentFlags = r => (r?.entries?.length ? { spent: r.entries.map(e => ({ ...e })) } : {});
 
 /** The first chat message in what a use returned (a card, or several attacks' cards). */
-const messageOf = out => [out].flat().find(m => m?.documentName === "ChatMessage" || (m?.id && m?.speaker)) ?? null;
+export const messageOf = out => [out].flat().find(m => m?.documentName === "ChatMessage" || (m?.id && m?.speaker)) ?? null;
 
 /** Put a use's receipt on its card, once the use is over. */
 export async function attachReceipt(r, out) {
   const m = r?.card ?? messageOf(out);
+  if (r && m) r.card = m;
   if (!r?.entries.length || !m?.id || typeof m.update !== "function" || !m.canUserModify?.(game.user, "update")) return;
   if ((m.flags?.[SYS]?.spent ?? []).length === r.entries.length) return;
   await m.update({ [`flags.${SYS}.spent`]: spentFlags(r).spent }).catch(err => console.warn("Arneyan | use card", err));

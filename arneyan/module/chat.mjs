@@ -856,7 +856,7 @@ function goesNow(message, kinds) {
     try { item = fromUuidSync(uuid); } catch { item = null; }
     const spell = item?.type === "spell" ? item.name : "";
     // Saves the GM keeps to themselves aren't given away here: a player's line then names nobody.
-    const mine = game.user.isGM ? undefined : game.messages.contents.filter(m => m.visible !== false && !m.blind);
+    const mine = game.user.isGM ? undefined : game.messages.contents.filter(m => m.isContentVisible !== false && !m.blind);
     if (mine && item?.system?.save) {
       const a = savesSince(item.name, postedAt(message)), b = savesSince(item.name, postedAt(message), mine);
       if (JSON.stringify(a) !== JSON.stringify(b)) { out.push(["Apply", { names: ["whoever failed the save"], how: "" }]); continue; }
