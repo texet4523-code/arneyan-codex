@@ -2,7 +2,7 @@
  * Levelling for The Arneyan Codex: class levels, HP, Luck, class and kit features,
  * Feat and NWP prompts, and the 1st-level setup when a character takes its first class.
  */
-import { startLevelCard, postLevelCard, refreshLevelCard } from "./levelcard.mjs";
+import { startLevelCard, postLevelCard, refreshLevelCard, postFirstLevelCard, postAncestryCard, traitNames } from "./levelcard.mjs";
 import { ARNEYAN } from "./config.mjs";
 import { startingWealth } from "./starting.mjs";
 import { scoresWindowFor, abilityScores } from "./chargen.mjs";
@@ -283,6 +283,11 @@ export async function removeGrants(actor, source) {
     const upd = {};
     for (const [k, v] of Object.entries(applied)) if (v) upd[`system.abilities.${k}.value`] = Math.max(0, actor._source.system.abilities[k].value - v);
     if (Object.keys(upd).length) await actor.update(upd);
+    // Nothing silent (R-F67): what goes with it. One ancestry swapped for another says so on the new one's card.
+    if (!actor.items.some(i => i.type === "ancestry" && i.id !== source.id)) {
+      const back = bonusText(Object.fromEntries(Object.entries(applied).map(([k, v]) => [k, -v])));
+      ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>${esc(source.name)} removed: its traits${back ? ` and attribute changes (${esc(back)})` : ""} come off.</p>` });
+    }
   }
   const unique = [...new Set(ids)].filter(id => actor.items.has(id));
   // A kit's replacement feature leaving: the class's own comes back.
@@ -983,8 +988,7 @@ async function setUpFirstLevel(actor, cls) {
         { rollMode: game.settings.get("core", "rollMode") });
       base = r.total;
     } else if (typeof luck === "number") {
-      base = luck;
-      await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>Starting Luck (4d6, drop the lowest), rolled at the table: <strong>${luck}</strong>.</p>` });
+      base = luck;   // rolled at the table: on the level's card below
     }
     if (base !== null) {
       // A Luck feat added before the roll (Fated Survivor dropped on early) keeps its +1 on top of it.
@@ -992,6 +996,11 @@ async function setUpFirstLevel(actor, cls) {
       const plusS = recs.reduce((t, x) => t + (x.start || 0), 0), plusV = recs.reduce((t, x) => t + (x.value || 0), 0);
       await actor.update({ "system.luck.start": Math.min(20, base + plusS), "system.luck.value": Math.min(20, base + plusV) });
     }
+    // The level's card (R-F67): everything these windows added.
+    const skillNames = [...new Set(chosen.skills.filter(Boolean))].map(s => nameOf.get(s)).filter(Boolean);
+    if (chosen.knack) skillNames.push(`${nameOf.get(chosen.knack)} (Knack)`);
+    await postFirstLevelCard(actor, cls, { hp: [`<li>Hit points: <strong>${hp}</strong> (${esc(cls.system.hitDie)} maximum + Con)</li>`], start: base === null ? null : actor.system.luck.start, skills: skillNames, feats: feats.length ? [1] : [] })
+      .catch(err => console.warn("Arneyan | level card", err));
     // Then starting gold and gear (after the kit, so an Artificer's toolkit matches it), once the lock is released.
     return "gold";
   };
@@ -1469,8 +1478,9 @@ export async function ancestrySetup(actor, anc, { step = "", replacing = false }
   if (!actor.flags?.[FLAG]?.hadAncestry) upd[`flags.${FLAG}.hadAncestry`] = true;
   if (Object.keys(upd).length) await actor.update(upd);
   await anc.update({ name: label, [`flags.${FLAG}.ancestry`]: { choice: o?.name ?? "", family: res.family, applied, moved: moves.moved } });
-  const lines = [bonusText(applied) && `scores ${bonusText(applied)}`, moves.lines.length && `moved ${moves.lines.join(", ")} (no score above 18 at creation)`,
-    o && `${s.choice.label.toLowerCase()} ${o.name}`, res.family && `${res.family} family`].filter(Boolean);
-  ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>${esc(actor.name)} is ${/^[AEIOU]/i.test(anc.name) ? "an" : "a"} <strong>${esc(label)}</strong>${lines.length ? `: ${esc(lines.join("; "))}` : ""}.</p>` });
+  // Its card (R-F67: one card listing what came): attributes, the choice, its traits, and the picks they ask for.
+  await postAncestryCard(actor, anc, { title: `${actor.name}: ${label}`, scores: bonusText(applied),
+    moved: moves.lines.length ? `${moves.lines.join(", ")} (no score above 18 at creation)` : "", choice: o ? [s.choice.label, o.name] : null, family: res.family || "",
+    traits: traitNames((s.traitList ?? []).filter(t => !(res.family && t.name === "Family"))) }).catch(err => console.warn("Arneyan | ancestry card", err));
   if (moves.lost) ui.notifications.warn(`No score above 18 at creation, and every other attribute is already 18: ${pts(moves.lost)} lost.`, { permanent: true });
 }

@@ -810,7 +810,7 @@ function onRender(message, html) {
  */
 function effectGoes(item, message, { quiet = false, messages = undefined } = {}) {
   if (item?.system?.save) {
-    const { failed, saved } = savesSince(item.name, postedAt(message), messages);
+    const { failed, saved } = savesSince(item.cardName ?? item.name, postedAt(message), messages);
     const actors = failed.map(u => { try { return fromUuidSync(u); } catch { return null; } }).filter(a => a && creature(a));
     if (actors.length) return { actors, how: "failed the save", saved: saved.length };
     if (saved.length && !failed.length) return { actors: [], none: "everyone saved" };
@@ -858,7 +858,7 @@ function goesNow(message, kinds) {
     // Saves the GM keeps to themselves aren't given away here: a player's line then names nobody.
     const mine = game.user.isGM ? undefined : game.messages.contents.filter(m => m.isContentVisible !== false && !m.blind);
     if (mine && item?.system?.save) {
-      const a = savesSince(item.name, postedAt(message)), b = savesSince(item.name, postedAt(message), mine);
+      const a = savesSince(item.cardName ?? item.name, postedAt(message)), b = savesSince(item.cardName ?? item.name, postedAt(message), mine);
       if (JSON.stringify(a) !== JSON.stringify(b)) { out.push(["Apply", { names: ["whoever failed the save"], how: "" }]); continue; }
     }
     const to = effectGoes(item, message, { quiet: true, messages: mine });

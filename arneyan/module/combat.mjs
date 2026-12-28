@@ -981,7 +981,7 @@ export async function resetEncounterUses(combat, report = null) {
       await actor.updateEmbeddedDocuments("Item", updates);
       n += updates.length;
       // What came back, for the card (R-F67: nothing silent): "Aria: Rage, Second Wind".
-      if (report && actor.type === "character") report.push(`${actor.name}: ${updates.map(u => actor.items.get(u._id)?.name).filter(Boolean).join(", ")}`);
+      if (report && actor.type === "character") report.push(`${actor.name}: ${updates.map(u => { const i = actor.items.get(u._id); return i?.cardName ?? i?.name; }).filter(Boolean).join(", ")}`);
     } catch (err) { console.warn(`Arneyan | encounter uses: ${actor.name}`, err); }
   }
   return n;

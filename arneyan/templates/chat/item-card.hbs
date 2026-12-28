@@ -1,5 +1,5 @@
 <div class="arn-card item-card">
-  <header class="arn-card-title"><img src="{{item.img}}" alt=""> <span>{{item.name}}</span></header>
+  <header class="arn-card-title"><img src="{{item.img}}" alt=""> <span>{{#if title}}{{title}}{{else}}{{item.name}}{{/if}}</span></header>
   {{#if (eq item.type "spell")}}
   <div class="arn-card-meta">
     {{lookup config.spellLevels item.system.level}}{{#if item.system.school}} · {{item.system.school}}{{/if}}

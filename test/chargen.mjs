@@ -99,7 +99,7 @@ const score = (a, k) => a._source.system.abilities[k].value;
   const rec = anc.getFlag("arneyan", "ancestry");
   assert.deepEqual(rec.applied, { dex: 0, int: 2 }, "recorded with the ancestry bonuses");
   assert.deepEqual(rec.moved, { int: 2 });
-  assert.ok(chat.at(-1).content.includes("moved 2 points from Dex to Int"));
+  assert.ok(chat.at(-1).content.includes("2 points from Dex to Int"));
   // Removing the ancestry takes the moved points back too.
   await P.removeGrants(actor, anc);
   assert.deepEqual([score(actor, "dex"), score(actor, "int")], [18, 16]);

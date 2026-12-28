@@ -14,6 +14,7 @@ import { outcomeFor } from "./rolls.mjs";
 import { reachFeet, markedBy, movementFeet } from "./turns.mjs";
 import { shieldData } from "./data/actor-models.mjs";
 import { combatFor } from "./fight.mjs";
+import { shownName } from "./names.mjs";
 
 const SYS = "arneyan";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -188,6 +189,9 @@ export function promptHtml(actor, what, options) {
     <p>${esc(what)}</p>${rows}<p class="arn-card-meta">Only if you want it, and only one out-of-turn use a round unless a feature says otherwise.</p></div>`;
 }
 
+/** An ancestry trait whose use is offered when it comes up (Stonebraced, Mountain Endurance): the sheet lists it out of turn. */
+export const promptedTrait = item => item?.type === "ability" && item.system?.kind === "ancestry" && PROMPTS.some(p => p.item === item.name);
+
 async function post(actor, what, options) {
   if (!options.length) return null;
   return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), whisper: readers(actor), flags: { [SYS]: { kind: "outOfTurn" } }, content: promptHtml(actor, what, options) });
@@ -316,14 +320,14 @@ async function askOnAttack(message, before) {
     // The one attacked.
     if (target.type === "character") {
       const options = ons.flatMap(on => optionsFor(target, { ...base, on, self: true }, TESTS));
-      if (options.length) { await post(target, `${attacker?.name ?? "An attack"} ${hit ? "hit" : "missed"} you${t.ac ? ` (${total} against AC ${t.ac})` : ""}.`, options); posted++; }
+      if (options.length) { await post(target, `${shownName(attacker) || "An attack"} ${hit ? "hit" : "missed"} you${t.ac ? ` (${total} against AC ${t.ac})` : ""}.`, options); posted++; }
     }
     // Its allies nearby.
     // (A mount counts for its rider whatever its token's disposition: Mounted Combatant.)
     for (const pc of pcs(scene).filter(p => p.id !== tt.id && (sameSide(p, tt) || tt.flags?.[SYS]?.riddenBy === p.id))) {
       const feet = feetBetween(pc, tt);
       const options = ons.flatMap(on => optionsFor(pc.actor, { ...base, on, self: false, feet }, TESTS));
-      if (options.length) { await post(pc.actor, `${attacker?.name ?? "An attack"} ${hit ? "hit" : "missed"} ${target.name} (${feet}ft from you).`, options); posted++; }
+      if (options.length) { await post(pc.actor, `${shownName(attacker) || "An attack"} ${hit ? "hit" : "missed"} ${shownName(target)} (${feet}ft from you).`, options); posted++; }
     }
   }
   const entry = ootRuns.get(message.id);
@@ -351,7 +355,7 @@ export async function onHurt(actor, { before, after, max }) {
     // A reduction for an ally (Brace) works on the ally's HP, never more than this hit took.
     const options = ons(false).flatMap(on => optionsFor(pc.actor, { on, self: false, feet }, TESTS)).map(o => (o.reduce ? { ...o, cap: before - after, after, target: actor.uuid } : o));
     const what = after <= 0 && before > 0 ? "drops to 0 HP" : before >= half && after < half ? "drops below half its HP" : `takes ${before - after} damage`;
-    if (options.length) { await post(pc.actor, `${actor.name} ${what} (${feet}ft from you).`, options); posted++; }
+    if (options.length) { await post(pc.actor, `${shownName(actor)} ${what} (${feet}ft from you).`, options); posted++; }
   }
   return posted;
 }

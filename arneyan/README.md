@@ -1,6 +1,18 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.219 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.220 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.220
+
+The Sheet & Card Standard, the ancestries group.
+
+- **Ancestry powers have proper card titles:** a Bugbear's card reads "Bonus damage" with "Bugbear ancestry" under it, not "Once per encounter: Bonus damage". A Dragonborn's reads "Breath Weapon".
+- **Relentless Endurance has its own card:** it still happens by itself, and now shows its cost, with Undo to give the use back. The Gunslinger's Grit does the same.
+- **Better sorting on the Features tab:** Stonebraced, Mountain Endurance, Lucky, Dual Heritage, Clever Fallback, Fortune's Favour and Sea Legs are under Out of turn. Relentless Endurance is under Always on, with no button to press by mistake.
+- **One card for your ancestry:** attributes, subtype or family, traits, and any picks still to make. Picks are added as you make them. Removing an ancestry says what came off.
+- **One card for 1st level:** features, kit, Feats, skills, hit points and Starting Luck.
+- **Switches say what they do:** turning on a Shifter's shift, Rage or a stance shows its text on the card.
+- **Out-of-turn prompts** use the name you see for an unknown monster.
 
 ## What's new in 0.10.219
 

@@ -112,7 +112,7 @@ export async function appendSpent(message, ...entries) {
  */
 export async function spendCard(item, { title = "", cost = "", text = "", html = "", receipt = null, noUndo = "", whisper = null } = {}) {
   const actor = item?.actor;
-  const head = item?._cardHead?.(title || item.name) ?? `<header class="arn-card-title"><span>${esc(title || item?.name)}</span></header>`;
+  const head = item?._cardHead?.(title || item.cardName || item.name) ?? `<header class="arn-card-title"><span>${esc(title || item?.name)}</span></header>`;
   const body = `<div class="arn-card">${head}${costHtml(cost)}${text ? `<p>${esc(text)}</p>` : ""}${html}</div>`;
   return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), ...(whisper ? { whisper } : cardWhisper(actor, body)), content: body,
     flags: { [SYS]: { itemUuid: item?.uuid ?? null, ...(noUndo ? { noUndo } : spentFlags(receipt)) } } });
@@ -138,7 +138,7 @@ export function undoChange(e, doc) {
     const u = sys.uses ?? {}, max = Number(u.max) || 0, now = Number(u.value) || 0;
     const to = Math.max(0, max > 0 ? Math.min(Math.max(max, now), now + n) : now + n);
     if (to === now) return null;
-    const k = Math.abs(to - now), what = e.label === "uses" || !e.label ? `${k} use${k === 1 ? "" : "s"} of ${doc.name}` : `${k} ${amountOf(k, e.label)}`;
+    const k = Math.abs(to - now), what = e.label === "uses" || !e.label ? `${k} use${k === 1 ? "" : "s"} of ${doc.cardName ?? doc.name}` : `${k} ${amountOf(k, e.label)}`;
     return { update: { "system.uses.value": to }, line: to > now ? `${what} back` : `${what} taken off again` };
   }
   if (e?.t === "luck") {

@@ -17,6 +17,8 @@ import { bestiarySource, refreshFromBestiary } from "./refresh.mjs";
 import { compendiumSourceOf } from "./migrate.mjs";
 import { combatSheetContext, combatSheetActions, isLight, isReactionFeature } from "./combat.mjs";
 import { itemTables, nowLevel } from "./levelnow.mjs";
+import { promptedTrait } from "./outofturn.mjs";
+import { rerollTrait } from "./reroll.mjs";
 import { combatById, roundsLeftOf } from "./fight.mjs";
 import { itemFacts, bindItemWindows, itemToChat, hiddenFromPlayer } from "./expand.mjs";
 import { tidyDescription } from "./text.mjs";
@@ -316,6 +318,8 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
     // Options open at this level (an ability whose options have all closed, Parrying Stance from 5th, has no Use button).
     const acts = i => (i.availableActivities ?? i.system.activities ?? []).length;
     // Has a Use button (R-F67: one test for the Actions and Features tabs).
+    // It happens by itself, once a day (an Orc's and a Half-Orc's): nothing to press.
+    const selfUsed = i => i.type === "ability" && i.system.kind === "ancestry" && i.name === "Relentless Endurance";
     const actionable = i => i.system.kind === "action" || i.system.uses?.max > 0 || !!i.system.uses?.pool || i.system.save || i.system.damage || i.system.toggle || i.system.applies?.length || acts(i);
     // "2d6 at your level" beside a feature whose dice step up (R-F67, Kieran 9 Dec).
     // A bare number says what it counts ("Unarmed attacks 3"); dice read on their own ("2d6"). The tooltip has them all.
@@ -331,7 +335,7 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
       const now = /d\d/i.test(t.value) || !named ? `${t.value} at your level` : `${named} ${t.value} at your level`;
       return { now, nowAll: live.length > 1 ? live.map(x => `${x.label} ${x.value}`).join(" · ") : "" };
     };
-    const row = async i => ({ item: i, id: i.id, acts: acts(i), usable: !!actionable(i), ...nowTag(i), source: i.levelLabel ?? "", touch: isTouchAttack(i), touchSave: TOUCH_THEN_SAVE.has(i.name), usesLabel: i.type === "spell" ? innateLeft(i) : "", pool: poolLabel(i), expanded: open(i), facts: open(i) ? itemFacts(i) : [], desc: open(i) ? await enrich(i.system.description, i) : "" });
+    const row = async i => ({ item: i, id: i.id, acts: acts(i), usable: !!actionable(i) && !selfUsed(i), ...nowTag(i), source: i.levelLabel ?? "", touch: isTouchAttack(i), touchSave: TOUCH_THEN_SAVE.has(i.name), usesLabel: i.type === "spell" ? innateLeft(i) : "", pool: poolLabel(i), expanded: open(i), facts: open(i) ? itemFacts(i) : [], desc: open(i) ? await enrich(i.system.description, i) : "" });
     const rows = async list => Promise.all(list.map(row));
 
     // Weapons with their attack bonus and damage worked out.
@@ -414,7 +418,8 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
     const FOUR = { use: "Use", react: "Out of turn", auto: "Always on", note: "Reminders" };
     const groupOf = a => {
       if (!isCharacter) return a.system.className || (a.system.kind === "monster" ? "Special Abilities" : "Other Abilities");
-      if (isReactionFeature(a)) return FOUR.react;
+      if (isReactionFeature(a) || promptedTrait(a) || rerollTrait(a)) return FOUR.react;
+      if (selfUsed(a)) return FOUR.auto;
       if (actionable(a)) return FOUR.use;
       if ((a.system.rules ?? []).length) return FOUR.auto;
       return FOUR.note;
@@ -424,9 +429,9 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
       (abilityGroups[groupOf(a)] ??= []).push(a);
     }
     const groups = [];
-    const HINT = { [FOUR.use]: "Features with a Use button.", [FOUR.react]: "Used out of turn: a prompt comes up when it can be used.", [FOUR.auto]: "Applied for you, always.", [FOUR.note]: "Judgement calls: you apply these yourself." };
+    const HINT = { [FOUR.use]: "Features with a Use button.", [FOUR.react]: "Used when something happens: a prompt, or a button on the roll's card, comes up when it can be used.", [FOUR.auto]: "Applied for you, always.", [FOUR.note]: "Judgement calls: you apply these yourself." };
     for (const [name, list] of Object.entries(abilityGroups)) if (list.length) groups.push({ name, hint: HINT[name] ?? "", auto: name === FOUR.auto, rows: await rows(list) });
-    const combatAbilities = await rows([...byType("ability"), ...byType("feat")].filter(actionable));
+    const combatAbilities = await rows([...byType("ability"), ...byType("feat")].filter(i => actionable(i) && !selfUsed(i)));
 
     // Spells: one section per casting class, PF2e style, with slot pips per level.
     const spells = byType("spell");

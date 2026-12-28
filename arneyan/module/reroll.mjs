@@ -29,6 +29,9 @@ export const REROLLS = [
   { label: "Fortune's Favour", find: i => i.type === "ability" && i.name === "Fortune's Favour", kinds: ["attack", "save"], when: "fail", ally: 30 }
 ];
 
+/** An ancestry trait that is a reroll (Lucky, Dual Heritage): its button comes up on the roll's card. */
+export const rerollTrait = item => item?.system?.kind === "ancestry" && REROLLS.some(r => r.find(item));
+
 /** Did the roll fail (or miss)? true, false, or null when the card has no DC or AC to tell. */
 export function rollFailed(f) {
   const total = (Number(f.total) || 0) + (Number(f.luckBurned) || 0);

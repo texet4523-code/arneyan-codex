@@ -18,7 +18,7 @@ import { metamagicHtml } from "./metamagic.mjs";
 import { combatFor, combatantsOf, confirmRestInFight } from "./fight.mjs";
 import { villainNo, villainGate, villainUsed, phasePreUpdate, isSolo as runsSolo, phaseOf } from "./solo.mjs";
 import { unset, unsetKey } from "./compat.mjs";
-import { startReceipt, noteSpend, spentFlags, attachReceipt, appendSpent, messageOf, useTitle, costText, costHtml, cardWhisper } from "./usecard.mjs";
+import { startReceipt, noteSpend, spentFlags, attachReceipt, appendSpent, messageOf, useTitle, costText, costHtml, cardWhisper, spendCard } from "./usecard.mjs";
 export { costText, costHtml, cardWhisper };
 import { regenFor, stoppingType } from "./regen.mjs";
 import { attacksOf } from "./multiattack.mjs";
@@ -1211,7 +1211,7 @@ export class ArneyanActor extends Actor {
       ? this.items.find(i => i.type === "ability" && i.name === "Relentless Endurance" && (Number(i.system.uses?.value) || 0) > 0) : null;
     if (relentless) {
       value = 1;
-      await relentless.update({ "system.uses.value": Math.max(0, (Number(relentless.system.uses.value) || 0) - 1) });
+      await keptUp(relentless, `${this.name} drops to 1 HP instead of going down.`);
       lines.push("Relentless Endurance: drops to 1 HP instead");
     }
     // The Gunslinger's Grit (once a day): reduced to 0 HP or below, it stays at 1 HP (the Freelance kit's Stubborn: it
@@ -1224,7 +1224,7 @@ export class ArneyanActor extends Actor {
       let back = 1;
       if (stubborn) { try { back = Math.max(1, (await new Roll(gl >= 9 ? "2d6" : "1d6").evaluate()).total); } catch { back = 1; } }
       value = Math.min(back, maxHp);
-      await grit.update({ "system.uses.value": Math.max(0, (Number(grit.system.uses.value) || 0) - 1) });
+      await keptUp(grit, stubborn ? `Stubborn: ${this.name} recovers to ${value} HP instead of going down.` : `${this.name} stays at 1 HP instead of going down.`);
       lines.push(stubborn ? `Grit (Stubborn): recovers to ${value} HP instead` : "Grit: stays at 1 HP instead");
     }
     // The Armourer's Great Work, The Walking Fortress (20th): once per encounter, dropping to 0 HP, the suit keeps you
@@ -1505,6 +1505,15 @@ export class ArneyanActor extends Actor {
   }
 }
 
+/** A feature that keeps its owner up by itself (Relentless Endurance, Grit): its use spent, with its own card and Undo. */
+async function keptUp(item, text) {
+  const receipt = startReceipt(item), before = item.usesCount;
+  const left = Math.max(0, (Number(item.system.uses.value) || 0) - 1);
+  await item.update({ "system.uses.value": left });
+  noteSpend(item, { t: "uses", uuid: item.uuid, n: 1, label: "uses" });
+  await spendCard(item, { cost: costText(before, 1), text, receipt }).catch(err => console.warn("Arneyan | use card", err));
+}
+
 /** Pools with a name of their own: used straight from the feature (a signature blast), the cost still says the name. */
 const POOL_NAMES = new Set(["Patron Favour", "Ingenuity Points", "Ki", "Glamour"]);
 
@@ -1524,12 +1533,36 @@ export function sourceLine(className, level) {
   return `${cls}${lv}${kit ? ` · ${kit}` : ""}`;
 }
 
+/**
+ * An ancestry trait's source line (R-F67): "Bugbear ancestry", "Goliath ancestry · Jotunas Goliath". A bracket that is
+ * part of the ancestry's own name stays with it ("Nu'Dravi (Drow) ancestry"). Pure, for tests.
+ */
+export function ancestryLine(className) {
+  const from = String(className ?? "").trim();
+  if (!from) return "Ancestry trait";
+  const m = from.match(/^(.*?)\s*\(([^()]+)\)\s*$/);
+  return m && !/^(Nu'Dravi|Deep Gnomes?)\b/i.test(from) ? `${m[1].trim()} ancestry · ${m[2].trim()}` : `${from} ancestry`;
+}
+
+/** Ancestry traits the books name after something other than what you use: what their cards are called. */
+const TRAIT_CARDS = { "Draconic type": "Breath Weapon", "Innate Dancing Lights at will": "Innate spells" };
+
 export class ArneyanItem extends Item {
+  /**
+   * What a card calls this when it's used: its name, but an ancestry trait whose name is only its first words ("Once per
+   * encounter") goes by the one thing it does ("Bonus damage").
+   */
+  get cardName() {
+    const s = this.system ?? {};
+    if (this.type !== "ability" || s.kind !== "ancestry") return this.name;
+    return TRAIT_CARDS[this.name] ?? (!s.toggle && s.activities?.length === 1 && s.activities[0].name ? s.activities[0].name : this.name);
+  }
+
   /** Where a feature or feat comes from and the level it arrives at, for sheets and chat ("Cleric · Level 3"). */
   get levelLabel() {
     const sys = this.system ?? {};
     if (this.type === "ability") {
-      if (sys.kind === "ancestry") return "Ancestry trait";
+      if (sys.kind === "ancestry") return ancestryLine(sys.className);
       // A custom ability with no class or kit says nothing (no "Level 1" for something made by hand).
       // The standard's source line (R-F67): "Warlock 1st · Pact of the Chain", "Rogue 1st".
       return sourceLine(sys.className, sys.level);
@@ -1816,7 +1849,7 @@ export class ArneyanItem extends Item {
   async toChat(extraHtml = "", { flags = {}, cost = null, use = false, speaker = null } = {}) {
     const description = await foundry.applications.ux.TextEditor.implementation.enrichHTML(tidyDescription(this.system.description, this), { rollData: this.actor?.getRollData?.() ?? {}, relativeTo: this });
     const content = await foundry.applications.handlebars.renderTemplate("systems/arneyan/templates/chat/item-card.hbs", {
-      item: this, config: ARNEYAN, description, extraHtml, open: true, cost: cost == null ? "" : costHtml(cost), page: this.system.source?.page, book: this.system.source?.book, url: this.system.source?.url
+      item: this, title: use ? this.cardName : this.name, config: ARNEYAN, description, extraHtml, open: true, cost: cost == null ? "" : costHtml(cost), page: this.system.source?.page, book: this.system.source?.book, url: this.system.source?.url
     });
     // Whispered only as a use (never Show in chat), and never with a button the players need (a save to roll).
     return ChatMessage.create({ speaker: speaker ?? ChatMessage.getSpeaker({ actor: this.actor }), content, ...(use ? cardWhisper(this.actor, content) : {}), flags: { arneyan: { itemUuid: this.uuid, ...flags } } });
@@ -1839,7 +1872,7 @@ export class ArneyanItem extends Item {
     if (touch) out.push(`<button type="button" class="arn-touch-attack" data-item-uuid="${this.uuid}" data-cl="${cl}" data-tooltip="d20 + BtH + casting modifier against the target's AC (${TOUCH_THEN_SAVE.has(this.name) ? "on a hit, the creature then makes its save" : "no save"}). An ally is touched automatically."><i class="fa-solid fa-hand-sparkles"></i> ${esc(touchLabel(this))}</button>`);
     if (touch && !forAllies) return out.concat(sys.template?.type && this.actor ? [areaButton(this, { actor: this.actor, dc, cl, formula: sys.damage ? this.damageFormulaLabel() : "", itemUuid: this.uuid })] : []).join("");
     if (sys.save && (!touch || TOUCH_THEN_SAVE.has(this.name))) {
-      out.push(`<button type="button" class="arn-save-btn" data-save="${sys.save}" data-dc="${dc ?? ""}" data-source="${esc(this.name)}"${this.type === "spell" ? ' data-spell="1"' : ""}><i class="fa-solid fa-shield-halved"></i> ${ARNEYAN.saveTypes[sys.save]} save${dc ? ` DC ${dc}` : ""}</button>`);
+      out.push(`<button type="button" class="arn-save-btn" data-save="${sys.save}" data-dc="${dc ?? ""}" data-source="${esc(this.cardName)}"${this.type === "spell" ? ' data-spell="1"' : ""}><i class="fa-solid fa-shield-halved"></i> ${ARNEYAN.saveTypes[sys.save]} save${dc ? ` DC ${dc}` : ""}</button>`);
       if (sys.saveEffect) out.push(`<p class="arn-save-effect">On a save: ${esc(sys.saveEffect)}</p>`);
     }
     if (sys.damage) {
@@ -2504,7 +2537,8 @@ export class ArneyanItem extends Item {
     const cl = this.featureLevel;
     const self = await this._selfForActivity(cl, act);
     const rollData = { ...(actor?.getRollData?.() ?? {}), cl, spent: spent ?? cost };
-    const title = useTitle(this.name, act.name);
+    // An ancestry trait's option goes by its own name (the source line says whose): "Bonus damage", "Faerie Fire".
+    const title = sys.kind === "ancestry" ? act.name || this.cardName : useTitle(this.name, act.name);
     const counted = this.usesCount;
     // `counted` is after this use was spent; the line says what it cost and what's left.
     // (Unless Patron's Hand or Luck paid: then the count wasn't touched.)
@@ -2562,7 +2596,8 @@ export class ArneyanItem extends Item {
       const edges = saveEdges(actor, this, act, tgts.length === 1 ? tgts[0] : null);
       const dis = edges.auto.join("; ");
       const label = `${ARNEYAN.saveTypes[act.save] ?? act.save} save${dc ? ` DC ${dc}` : ""}`;
-      buttons = `<button type="button" class="arn-save-btn" data-save="${esc(act.save)}" data-dc="${dc}" data-source="${esc(this.name)}"${dis ? ` data-dis="${esc(dis)}"` : ""}><i class="fa-solid fa-shield-halved"></i> ${label}${dis ? ` (Disadvantage: ${esc(dis)})` : ""}</button>`;
+      const against = sys.kind === "ancestry" ? title : this.name;
+      buttons = `<button type="button" class="arn-save-btn" data-save="${esc(act.save)}" data-dc="${dc}" data-source="${esc(against)}"${dis ? ` data-dis="${esc(dis)}"` : ""}><i class="fa-solid fa-shield-halved"></i> ${label}${dis ? ` (Disadvantage: ${esc(dis)})` : ""}</button>`;
       for (const o of edges.optional) buttons += `<button type="button" class="arn-save-btn" data-save="${esc(act.save)}" data-dc="${dc}" data-source="${esc(this.name)}" data-dis="${esc(o.reason)}"${o.flag ? ` data-edge-flag="${esc(o.flag)}" data-edge-actor="${esc(actor?.uuid ?? "")}"` : ""}><i class="fa-solid fa-shield-halved"></i> ${label} with Disadvantage (${esc(o.label)})</button>`;
       // What the creature's features add to this save (Sanctioned Strike's Bleeding, Signature Style's reach).
       for (const n of edges.notes ?? []) buttons += `<p class="arn-card-meta">${esc(n)}</p>`;
@@ -2587,7 +2622,7 @@ export class ArneyanItem extends Item {
     // A class or kit feature's (Voice of the Grove's Barkskin) is cast at that class's level, not the character's.
     const level = (this.type === "ability" && this.system.kind === "class" ? Number(this.featureLevel) : 0) || Number(actor.system?.level) || 1;
     const dc = actor.getRollData?.()?.ancDC?.[act.ability] ?? 10 + ARNEYAN.halfLevel(level);
-    return castSpellCard(actor, sp.toObject(), { cl: level, dc, from: this.name, cost, receipt });
+    return castSpellCard(actor, sp.toObject(), { cl: level, dc, from: this.system.kind === "ancestry" ? this.levelLabel : this.name, cost, receipt });
   }
 
   /** Can this innate spell be cast now (not barred from casting, and in the Spells compendium)? Warns when not. */
@@ -2795,7 +2830,9 @@ export class ArneyanItem extends Item {
       const temp = on ? await this._switchTemp() : "";
       // R-F67: the cost line on switching on (Rage's use), "No cost" switching off.
       const cost = on ? costHtml(this._costLine(countedOn, countedOn || sys.uses?.pool ? 1 : 0)) : costHtml("No cost");
-      return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), ...cardWhisper(actor), content: `<div class="arn-card">${this._cardHead()}${cost}<p>${on ? "Switched on" : "Switched off"}.${temp ? ` ${esc(temp)}` : ""}</p></div>`, flags: { arneyan: { itemUuid: this.uuid, ...spentFlags(receipt) } } });
+      // What it does, in the book's words (R-F67), when it goes on.
+      const words = on && String(sys.description ?? "").trim() ? `<details class="arn-card-desc" open><summary>Description</summary>${await foundry.applications.ux.TextEditor.implementation.enrichHTML(tidyDescription(sys.description, this), { rollData: actor?.getRollData?.() ?? {}, relativeTo: this })}</details>` : "";
+      return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), ...cardWhisper(actor), content: `<div class="arn-card">${this._cardHead()}${cost}<p>${on ? "Switched on" : "Switched off"}.${temp ? ` ${esc(temp)}` : ""}</p>${words}</div>`, flags: { arneyan: { itemUuid: this.uuid, ...spentFlags(receipt) } } });
     }
     const receipt = startReceipt(this);
     const counted = this.usesCount;

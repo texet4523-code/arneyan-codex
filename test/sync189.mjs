@@ -25,7 +25,7 @@ assert.equal(S.resourceStrip({ system: { attributes: { hp: { value: 5, max: 30 }
 // The four groups, in order, for a character; a creature keeps its own.
 const sh = src("module/sheets.mjs");
 assert.match(sh, /const FOUR = \{ use: "Use", react: "Out of turn", auto: "Always on", note: "Reminders" \}/);
-assert.match(sh, /if \(isReactionFeature\(a\)\) return FOUR\.react;\s*if \(actionable\(a\)\) return FOUR\.use;\s*if \(\(a\.system\.rules \?\? \[\]\)\.length\) return FOUR\.auto;\s*return FOUR\.note;/);
+assert.match(sh, /if \(isReactionFeature\(a\) \|\| promptedTrait\(a\) \|\| rerollTrait\(a\)\) return FOUR\.react;\s*if \(selfUsed\(a\)\) return FOUR\.auto;\s*if \(actionable\(a\)\) return FOUR\.use;\s*if \(\(a\.system\.rules \?\? \[\]\)\.length\) return FOUR\.auto;\s*return FOUR\.note;/);
 assert.match(sh, /context\.strip = resourceStrip\(actor, spellSections\)/);
 const tpl = src("templates/actor/abilities-list.hbs");
 assert.match(tpl, /\{\{#if now\}\}<span class="arn-now-chip"/, "your level's dice beside the name");
