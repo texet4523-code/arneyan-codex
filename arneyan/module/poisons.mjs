@@ -82,14 +82,14 @@ export async function coatWeapon(item, event) {
   const weapon = actor.items.get(pick.weapon);
   if (!weapon) return null;
   const receipt = startReceipt(item), was = weapon.flags?.[SYS]?.poison ?? null;
-  const coat = coatFor(actor, { ...p, img: item.img }, game.time?.worldTime ?? 0);
+  const coat = coatFor(actor, { ...p, name: item.system.identified === false ? publicName(item) : p.name, img: item.img }, game.time?.worldTime ?? 0);
   await weapon.setFlag(SYS, "poison", coat);
   const left = (item.system.quantity ?? 1) - 1;
   noteSpend(item, { t: "flag", uuid: weapon.uuid, key: "poison", was, now: coat, must: true });
   noteSpend(item, { t: "qty", uuid: actor.uuid, item: item.toObject(), n: 1, label: publicName(item) });
   if (left > 0) await item.update({ "system.quantity": left }); else await item.delete();
   await spendCard(item, { title: `${publicName(item)} on ${publicName(weapon)}`, cost: stackCost(publicName(item), left), receipt,
-    html: `<p>${esc(actor.name)} coats ${esc(weapon.name)}. It lasts for the next ${coat.hits === 1 ? "hit" : `${coat.hits} hits`} or 1 minute.${coat.edge ? " Poisoner's Edge: the target saves with Disadvantage." : ""}</p>`
+    html: `<p>${esc(actor.name)} coats ${esc(publicName(weapon))}. It lasts for the next ${coat.hits === 1 ? "hit" : `${coat.hits} hits`} or 1 minute.${coat.edge ? " Poisoner's Edge: the target saves with Disadvantage." : ""}</p>`
   });
   return weapon;
 }
@@ -125,7 +125,7 @@ export async function poisonHit(actor, weapon, target, coat = null) {
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
     content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(p.img || weapon.img)}" alt=""> <span>${esc(p.name)}${target ? ` on ${esc(shownName(target))}` : ""}</span></header>
-      ${costHtml(`Cost: 1 hit of the poison (${left > 0 ? `${left} left on ${weapon.name}` : "used up"})`)}${html}</div>`,
+      ${costHtml(`Cost: 1 hit of the poison (${left > 0 ? `${left} left on ${publicName(weapon)}` : "used up"})`)}${html}</div>`,
     flags: { [SYS]: spentFlags({ entries: weapon.isOwner ? [entry] : [] }) }
   });
   return true;

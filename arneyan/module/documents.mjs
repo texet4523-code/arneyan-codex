@@ -1437,7 +1437,7 @@ export class ArneyanActor extends Actor {
     let heal = 0;
     let note = "";
     // (restedAt: what lasts until this creature's next long rest ends: wizardkits.mjs.)
-    const updates = { [`flags.${SYS}.restedAt`]: Date.now() };
+    const updates = { [`flags.${SYS}.restedAt`]: game.time?.serverTime ?? Date.now() };
     const rolls = [];
     if (where === "haven") {
       heal = haven;
@@ -1902,7 +1902,7 @@ export class ArneyanItem extends Item {
       if (e.target === "self") return;
       // The reversed form's effects (all of a reversed-only touch spell's: Remove Curse's curses), which this class can't cast.
       if (noRev && (REVERSED_ONLY.has(this.name) || /reversed/i.test(e.name ?? ""))) return;
-      out.push(`<button type="button" class="arn-apply-effect" data-item-uuid="${this.uuid}" data-index="${i}" data-cl="${cl}"><i class="fa-solid fa-wand-sparkles"></i> Apply ${esc(e.name || this.name)} to targets</button>`);
+      out.push(`<button type="button" class="arn-apply-effect" data-item-uuid="${this.uuid}" data-index="${i}" data-cl="${cl}"><i class="fa-solid fa-wand-sparkles"></i> Apply ${esc(sys.identified === false ? this.cardName : e.name || this.name)} to targets</button>`);
     });
     return out.join("");
   }

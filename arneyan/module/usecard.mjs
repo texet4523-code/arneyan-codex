@@ -222,7 +222,8 @@ function stillSet(e, doc) {
 
 /**
  * A long rest since the card was posted has given this back already: slots, daily and encounter uses, daily counts. (A
- * weekly use, a potion, a charge: a rest doesn't, so Undo still does.) Pure.
+ * weekly use, a potion, a charge: a rest doesn't, so Undo still does.) Only characters rest: a monster's slots are the
+ * GM's to set, so an old card of its can still give one back. Pure.
  */
 export function restedSince(e, doc, timestamp) {
   const owner = doc?.documentName === "Actor" || !doc?.actor ? doc : doc.actor, rested = Number(owner?.flags?.[SYS]?.restedAt) || 0;
@@ -400,7 +401,7 @@ async function undoNow(message, by) {
   const twice = x => ["stat", "flag"].includes(x.e.t), back = list.filter(twice).reverse();
   for (const x of list.map(y => (twice(y) ? back.shift() : y))) {
     const { e } = x;
-    if (restedSince(e, x.doc, message.timestamp)) continue;
+    if (restedSince(e, x.doc, message._stats?.createdTime ?? message.timestamp)) continue;
     if (e.t === "active" && switchedSince(message, e.uuid)) continue;
     // Looked up afresh: taking one thing off can take another with it (concentration and what it held).
     try { const line = await undoEntry(e, await fromUuid(String(e.uuid ?? "")).catch(() => null)); if (line) lines.push(line); } catch (err) { console.warn("Arneyan | undo", err); }

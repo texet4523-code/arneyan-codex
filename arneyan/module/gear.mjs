@@ -111,7 +111,7 @@ export async function consume(item) {
   const cl = actor.system.level ?? 1;
   const self = await item._applySelf(cl);
   const lines = [];
-  if (self.length) lines.push(`<p class="arn-card-meta">On ${esc(actor.name)}: ${self.map(e => esc(e.name)).join(", ")}</p>`);
+  if (self.length) lines.push(`<p class="arn-card-meta">On ${esc(actor.name)}: ${item.system.identified === false ? "it takes effect" : self.map(e => esc(e.name)).join(", ")}</p>`);
   lines.push(item._actionButtons({ cl }));
   // Healing: rolled once and taken by the one who uses it, on the same card.
   const rolls = [];
@@ -606,11 +606,15 @@ export async function castSpellCard(actor, sp, { cl, dc, from, note = "", cost =
   // Effects the spell puts on its reader, and concentration if it needs it.
   const temp = new CONFIG.Item.documentClass(foundry.utils.deepClone(sp), { parent: actor });
   const created = [];
+  const stat = () => ({ temp: Number(actor.system?.attributes?.hp?.temp) || 0, exhaustion: Number(actor.system?.attributes?.exhaustion) || 0 }), was = stat();
   for (const e of (s.applies ?? []).filter(x => x.target === "self")) created.push(...await applyEffectTo([actor], await effectDataFor(e, temp, { cl, caster: actor })));
   const conc = s.concentration ? await startConcentration(actor, { name: sp.name, uuid: null }, created) : null;
   if (receipt) {
     receipt.card = card ?? null;
     for (const e of [...created, conc]) if (e?.uuid) receipt.entries.push({ t: "effect", uuid: e.uuid, label: e.name });
+    // Temporary HP or Exhaustion given outright, as _applySelf notes it.
+    const now = stat();
+    for (const key of ["temp", "exhaustion"]) if (now[key] !== was[key]) receipt.entries.push({ t: "stat", uuid: actor.uuid, key, was: was[key], now: now[key] });
   }
   return created;
 }
