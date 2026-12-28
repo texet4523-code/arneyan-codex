@@ -72,6 +72,11 @@ export function startLevelCard(actor) {
   if (actor?.type === "character") running.set(actor.id, snapshot(actor));
 }
 
+/** A character's Starting Luck without what its Luck Feats add (Fated Survivor's +1). */
+export const baseLuck = actor => (actor?.system?.luck ? Number(actor.system.luck.start) - [...(actor.items ?? [])].reduce((t, i) => t + (Number(i.flags?.[SYS]?.luck?.start) || 0), 0) : null);
+/** Skills that fill a starting-skill place: all but a Knack of its own. */
+export const placeSkills = items => [...(items ?? [])].filter(i => i.type === "skill" && i.system?.tier !== "knack").length;
+
 /**
  * What 1st level's windows left for later (`info.first`, set by firstLevelCard) and is still missing: kits, skills, the
  * Knack, Starting Luck. Pure.
@@ -81,10 +86,10 @@ export function firstLeft(first, items, luckStart) {
   const out = [], n = t => items.filter(i => i.type === t).length;
   const kits = Math.max(0, first.kits - n("kit"));
   if (kits) out.push(...(kits >= first.kitsLeft.length ? first.kitsLeft : [first.kitsLeft.join(" or ")]));
-  const skills = Math.max(0, first.skills - (n("skill") - first.skillsHad));
+  const skills = Math.max(0, first.skills - (placeSkills(items) - first.skillsHad));
   if (skills) out.push(`${skills} starting skill${skills === 1 ? "" : "s"}`);
   if (first.knack && !items.some(i => i.type === "skill" && (i.system?.tier === "knack" || i.flags?.[SYS]?.knack))) out.push("a Knack");
-  if (first.luck !== null && Number(luckStart) === Number(first.luck)) out.push("Starting Luck");
+  if (first.luck !== null && Number(luckStart) === Number(first.luck)) out.push(`Starting Luck (${first.luck} until you set it)`);
   return out;
 }
 
@@ -95,7 +100,7 @@ async function gainsOf(actor, was, info) {
   const items = [...actor.items].filter(i => !anc.has(i.flags?.[SYS]?.grantedBy));
   const g = levelGains(items, was, { feats: info.feats, waits: i => needsOptionChoice(i) || needsAbilityChoice(i) || needsWeaponChoice(i) });
   if (info.first) {
-    g.left.push(...firstLeft(info.first, items, actor.system?.luck?.start));
+    g.left.push(...firstLeft(info.first, items, baseLuck(actor)));
     g.skills = items.filter(i => i.type === "skill" && !was.ids.has(i.id)).map(i => (i.system?.tier === "knack" || i.flags?.[SYS]?.knack ? `${i.name} (Knack)` : i.name));
   }
   return g;
@@ -164,7 +169,7 @@ async function rewrite(actor, m) {
   const l = m.flags[SYS].level, anc = l.kind === "ancestry";
   if (!anc) await kitsIn(actor);
   // Starting Luck set since: on the card now.
-  if (l.info.first && l.info.first.luck !== null && Number(actor.system?.luck?.start) !== Number(l.info.first.luck)) l.info = { ...l.info, start: actor.system.luck.start };
+  if (l.info.first && l.info.first.luck !== null && baseLuck(actor) !== Number(l.info.first.luck)) l.info = { ...l.info, start: actor.system.luck.start };
   const g = anc ? await ancestryGains(actor, l.ancId) : await gainsOf(actor, { ids: new Set(l.ids), picks: new Map(l.picks) }, l.info);
   const content = anc ? ancestryCardHtml(l.info, g) : levelCardHtml(l.info, g);
   await m.update({ content, ...(g.left.length ? {} : { [`flags.${SYS}.level.closed`]: true }) }).catch(err => console.warn("Arneyan | level card", err));

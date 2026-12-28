@@ -73,10 +73,12 @@ assert.match(L.levelCardHtml({ title: "x", hp: [], luck: 1, luckNow: 9, slots: [
 /* What was left for later stays on it until it's done. */
 const first = { kits: 2, kitsLeft: ["a Path", "a Kit"], skills: 2, skillsHad: 1, knack: true, luck: 10 };
 const thing = (type, o = {}) => ({ type, system: {}, flags: {}, ...o });
-assert.deepEqual(L.firstLeft(first, [thing("skill")], 10), ["a Path", "a Kit", "2 starting skills", "a Knack", "Starting Luck"]);
+assert.deepEqual(L.firstLeft(first, [thing("skill")], 10), ["a Path", "a Kit", "2 starting skills", "a Knack", "Starting Luck (10 until you set it)"]);
 assert.deepEqual(L.firstLeft(first, [thing("kit"), thing("skill"), thing("skill")], 13), ["a Path or a Kit", "1 starting skill", "a Knack"]);
 assert.deepEqual(L.firstLeft(first, [thing("kit"), thing("kit"), thing("skill"), thing("skill"), thing("skill", { flags: { arneyan: { knack: true } } })], 13), []);
 assert.deepEqual(L.firstLeft(null, [], 0), []);
+assert.deepEqual(L.firstLeft({ ...first, kits: 0 }, [thing("skill"), thing("skill", { system: { tier: "knack" } })], 13), ["2 starting skills"], "a Knack isn't one of the three");
+assert.equal(L.baseLuck({ system: { luck: { start: 11 } }, items: [thing("feat", { flags: { arneyan: { luck: { start: 1, value: 1 } } } })] }), 10, "Fated Survivor's +1 isn't Starting Luck being set");
 /* A Human's two 1st-level Feats: one taken leaves one. */
 const none = { ids: new Set(), picks: new Map() }, ft = n => ({ id: n, type: "feat", name: n, system: { levelTaken: 1 } });
 assert.deepEqual(L.levelGains([ft("a")], none, { feats: [1, 1] }).left, ["a Feat (level 1)"]);

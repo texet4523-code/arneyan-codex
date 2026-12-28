@@ -2,7 +2,7 @@
  * Levelling for The Arneyan Codex: class levels, HP, Luck, class and kit features,
  * Feat and NWP prompts, and the 1st-level setup when a character takes its first class.
  */
-import { startLevelCard, postLevelCard, refreshLevelCard, postFirstLevelCard, postAncestryCard, traitNames } from "./levelcard.mjs";
+import { startLevelCard, postLevelCard, refreshLevelCard, postFirstLevelCard, postAncestryCard, traitNames, baseLuck, placeSkills } from "./levelcard.mjs";
 import { ARNEYAN } from "./config.mjs";
 import { startingWealth } from "./starting.mjs";
 import { scoresWindowFor, abilityScores } from "./chargen.mjs";
@@ -966,7 +966,7 @@ async function setUpFirstLevel(actor, cls) {
     return postFirstLevelCard(actor, cls, { hp: [`<li>Hit points: <strong>${hp}</strong> (${esc(cls.system.hitDie)} maximum + Con)</li>`],
       start: base === null ? null : base.rolled && !open ? "" : actor.system?.luck?.start ?? null, skills: skillNames,
       feats: [feats.length && 1, extras.bonusFeat && feats.length && 1].filter(Boolean),
-      first: { kits: total, kitsLeft, skills: skills.length ? 3 - got : 0, skillsHad: actor.items.filter(i => i.type === "skill").length, knack: !!(extras.knack && allSkills.length && !taken.knack), luck: base === null ? actor.system?.luck?.start ?? null : null }
+      first: { kits: total, kitsLeft, skills: skills.length ? 3 - got : 0, skillsHad: placeSkills(actor.items), knack: !!(extras.knack && allSkills.length && !taken.knack), luck: base === null ? baseLuck(actor) : null }
     }).catch(err => console.warn("Arneyan | level card", err));
   };
   const NONE = { path: "", kit: "", pact: "", skills: [], knack: "" };
