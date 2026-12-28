@@ -6,6 +6,7 @@ import { ARNEYAN } from "./config.mjs";
 import { servantOf, godOf, lostToForsaken, strainedKey, highestSlotLevel, isTurnUndead, annotateAllegiance, itemNamesAlignment } from "./favour.mjs";
 import { d20Roll, luckCheck, damageRoll, modeFromEvent, resolveFormula, payBurnedLuck } from "./rolls.mjs";
 import { applyHomeMade, homeMadeOf, homeMadeText } from "./wizard.mjs";
+import { fillFromPage, slotOffers } from "./wizardkits.mjs";
 import { powerAttackOn, markPowerAttack, roundNow } from "./powerattack.mjs";
 import { setClassLevel, syncKitFeatures, removeGrants, firstLevelSetup, firstLevelSetupRunning, promptSkill, ancestrySetup, LUCK_FEATS, syncLuckFeats, removeLuckFeat, newLuckRecord, levelChangeRunning } from "./progression.mjs";
 import { stampOnCreate, stampOf, tracked } from "./migrate.mjs";
@@ -18,7 +19,7 @@ import { metamagicHtml } from "./metamagic.mjs";
 import { combatFor, combatantsOf, confirmRestInFight } from "./fight.mjs";
 import { villainNo, villainGate, villainUsed, phasePreUpdate, isSolo as runsSolo, phaseOf } from "./solo.mjs";
 import { unset, unsetKey } from "./compat.mjs";
-import { startReceipt, noteSpend, spentFlags, attachReceipt, appendSpent, messageOf, useTitle, costText, costHtml, cardWhisper, spendCard } from "./usecard.mjs";
+import { startReceipt, noteSpend, spentFlags, attachReceipt, appendSpent, messageOf, useTitle, costText, costHtml, cardWhisper, spendCard, slotCost } from "./usecard.mjs";
 export { costText, costHtml, cardWhisper };
 import { regenFor, stoppingType } from "./regen.mjs";
 import { attacksOf } from "./multiattack.mjs";
@@ -856,7 +857,7 @@ export class ArneyanActor extends Actor {
     const sit = await attackSituation(this, item, targets, { offhand });
     if (sit.block) return null;
     // A creature that can't act doesn't use up ammunition.
-    const { ok, ammo } = this.system.noAct ? { ok: true, ammo: null } : await spendAmmo(this, item);
+    const { ok, ammo, note: shotNote = "", entry: shot = null } = this.system.noAct ? { ok: true, ammo: null } : await spendAmmo(this, item);
     if (!ok) return null;
     // Attacking ends hiding (books v0.10.10, Disengage & Hide), and anything that ends on an attack (Invisibility).
     await endHiding(this, "attacks").catch(() => null);
@@ -953,6 +954,7 @@ export class ArneyanActor extends Actor {
     const smite = this.firstSmite();
     if (smite) notes.push(`Smite: your first hit this encounter Smites and spends a use, unless you choose not to (${ArneyanItem.usesLeftText(smite.item.usesCount)}).`);
     if (this.system.noAct) notes.unshift(`${this.name} cannot take actions right now.`);
+    if (shotNote) notes.unshift(shotNote);
     // A critical range on one creature for this attacker alone (Hex Brand: 19 or 20 against the branded foe).
     const mineCrit = targets.length === 1 ? Math.min(20, ...mineOn(this, targets[0].actor, "crit.against.mine").map(r => Number(r.value) || 20)) : 20;
     if (mineCrit < 20) notes.push(`${targets[0].name}: ${mineOn(this, targets[0].actor, "crit.against.mine").map(r => r.label).join(", ")} (a critical on ${mineCrit} or more)`);
@@ -960,7 +962,7 @@ export class ArneyanActor extends Actor {
       actor: this, kind: "attack", mode, why, critAt: Math.min(this.system.critRange ?? 20, fw?.mods.lowest("crit.range") ?? 20, mineCrit),
       targets: targets.map(t => ({ name: t.name, ac: targetAC(t.actor, { ranged }), uuid: t.actor.uuid })),
       title: `${item.name}: ${label || `${offhand ? "Off-hand " : ""}Attack`}${ammo ? ` (${ammo.name})` : ""}`, parts: [...this.attackParts(item), ...(ammoPlus ? [{ label: ammo.name, value: ammoPlus }] : [])], notes,
-      extra: { itemId: item.id, actorUuid: this.uuid, ammoName, ...(bonus ? { featureBonus: bonus } : {}), ...(dice ? { weaponDice: dice } : {}), ...sit.extra },
+      extra: { itemId: item.id, actorUuid: this.uuid, ammoName, ...(shot ? { spent: [shot] } : {}), ...(bonus ? { featureBonus: bonus } : {}), ...(dice ? { weaponDice: dice } : {}), ...sit.extra },
       // A natural 1 is a miss: no damage buttons. A critical leads with critical damage; either way both are there.
       // A gun that misfires has none either (combat.mjs).
       footer: sit.footer(({ natural, crit, outcome }) => {
@@ -1433,7 +1435,8 @@ export class ArneyanActor extends Actor {
     const con = this.system.abilities.con.mod;
     let heal = 0;
     let note = "";
-    const updates = {};
+    // (restedAt: what lasts until this creature's next long rest ends: wizardkits.mjs.)
+    const updates = { [`flags.${SYS}.restedAt`]: Date.now() };
     const rolls = [];
     if (where === "haven") {
       heal = haven;
@@ -1849,13 +1852,13 @@ export class ArneyanItem extends Item {
    * The item's card. `cost`: a use's cost line (R-F67), shown under the source line, before what it does; a card that
    * isn't a use (Show in chat) has none. The description is open, the buttons (`extraHtml`) under it.
    */
-  async toChat(extraHtml = "", { flags = {}, cost = null, use = false, speaker = null } = {}) {
+  async toChat(extraHtml = "", { flags = {}, cost = null, use = false, speaker = null, source = "", rolls = [] } = {}) {
     const description = await foundry.applications.ux.TextEditor.implementation.enrichHTML(tidyDescription(this.system.description, this), { rollData: this.actor?.getRollData?.() ?? {}, relativeTo: this });
     const content = await foundry.applications.handlebars.renderTemplate("systems/arneyan/templates/chat/item-card.hbs", {
-      item: this, title: use ? this.cardName : this.name, config: ARNEYAN, description, extraHtml, open: true, cost: cost == null ? "" : costHtml(cost), page: this.system.source?.page, book: this.system.source?.book, url: this.system.source?.url
+      item: this, title: use ? this.cardName : this.name, config: ARNEYAN, description, extraHtml, open: true, source, cost: cost == null ? "" : costHtml(cost), page: this.system.source?.page, book: this.system.source?.book, url: this.system.source?.url
     });
     // Whispered only as a use (never Show in chat), and never with a button the players need (a save to roll).
-    return ChatMessage.create({ speaker: speaker ?? ChatMessage.getSpeaker({ actor: this.actor }), content, ...(use ? cardWhisper(this.actor, content) : {}), flags: { arneyan: { itemUuid: this.uuid, ...flags } } });
+    return ChatMessage.create({ speaker: speaker ?? ChatMessage.getSpeaker({ actor: this.actor }), content, ...(rolls.length ? { rolls } : {}), ...(use ? cardWhisper(this.actor, content) : {}), flags: { arneyan: { itemUuid: this.uuid, ...flags } } });
   }
 
   /** A use card's header: icon, title and the source line ("Warlock 1st · Pact of the Chain"). */
@@ -1939,6 +1942,9 @@ export class ArneyanItem extends Item {
     let caster = null;
     let wizardNote = "";
     let noSlot = false;   // cast as a ritual, or by Spell Mastery
+    // What it costs, and what Undo gives back (usecard.mjs).
+    const receipt = startReceipt(this);
+    let cost = "No cost";
     if (actor?.system.noCast) return ui.notifications.warn(`${actor.name} cannot cast spells right now (${actor.mods.sources("no.cast").join(", ")}).`);
     if (this._forsakenBlocked()) return null;
     if (actor && canvas?.scene) (await import("./qol.mjs")).warnSpellRange(actor, this);
@@ -1949,7 +1955,12 @@ export class ArneyanItem extends Item {
       const W = wizCls && /^(wizard|spellblade|necromancer)\b/i.test(wizCls.name) ? await import("./wizard.mjs") : null;
       const wrote = W ? await W.castWritten(actor, wizCls, this) : null;
       if (wrote && !wrote.ok) return null;
-      if (wrote) { wizardNote = wrote.note; noSlot = !!wrote.noSlot; }
+      if (wrote) {
+        wizardNote = wrote.note;
+        noSlot = !!wrote.noSlot;
+        if (wrote.cost) cost = wrote.cost;
+        noteSpend(this, wrote.entry ?? null);
+      }
       else if (W) wizardNote = "Write your slots after a long rest (the Spells tab): until then any slot of the level is spent.";
 
       // A Ritual spell, prepared or known: without its slot, if the player wants (ritual.mjs, HB 0.10.190).
@@ -1972,16 +1983,20 @@ export class ArneyanItem extends Item {
         const used = Array.from({ length: 10 }, (_, i) => cls.system.slotsUsed?.[i] ?? 0);
         used[sys.level] += 1;
         await cls.update({ "system.slotsUsed": used });
+        cost = slotCost(sys.level, slot.left - 1);
+        noteSpend(this, { t: "slot", uuid: cls.uuid, level: sys.level });
       }
       dc = caster?.dc ?? actor.system.spellDC;
     } else if (actor?.type === "npc") {
       dc = actor.system.spellDC;
       // Innate spells: so many a day. Class spells: the monster's slots.
-      const per = String(this.getFlag(SYS, "frequency") ?? "").match(/^(\d+)\/day/i);
+      const often = String(this.getFlag(SYS, "frequency") ?? ""), per = often.match(/^(\d+)\/day/i);
       if (per) {
         const used = this.getFlag(SYS, "used") ?? 0;
         if (used >= Number(per[1])) return ui.notifications.warn(`${actor.name} has used ${this.name} ${per[1]} time${per[1] === "1" ? "" : "s"} today.`);
         await this.setFlag(SYS, "used", used + 1);
+        cost = `Cost: 1 use (${Number(per[1]) - used - 1} of ${per[1]} left today)`;
+        noteSpend(this, { t: "count", uuid: this.uuid, key: "used", n: 1, label: `1 use of ${this.name}` });
       } else if (sys.level > 0 && actor.system.casters?.[0] && !this.getFlag(SYS, "frequency")) {
         const slot = actor.system.casters[0].slots[sys.level];
         if (slot.total <= 0) return ui.notifications.warn(`${actor.name} has no ${ARNEYAN.spellLevels[sys.level]}-level slots.`);
@@ -1989,7 +2004,9 @@ export class ArneyanItem extends Item {
         const used = Array.from({ length: 10 }, (_, i) => actor.system.spellcasting.used?.[i] ?? 0);
         used[sys.level] += 1;
         await actor.update({ "system.spellcasting.used": used });
-      }
+        cost = slotCost(sys.level, slot.left - 1);
+        noteSpend(this, { t: "slot", uuid: actor.uuid, level: sys.level });
+      } else if (/^at will/i.test(often)) cost = "No cost (at will)";
     }
     // Casting ends hiding (once the spell is really cast: slots and uses checked).
     if (actor) await endHiding(actor, "casts a spell").catch(() => null);
@@ -2009,19 +2026,26 @@ export class ArneyanItem extends Item {
     const wardNote = warded ? `Warded Self: ${selfOnly ? "it lasts" : "on yourself it lasts"} twice as long.` : "";
     const self = await this._applySelf(cl, { factor: warded ? 2 : 1 });
     const lines = [];
-    if (caster) lines.push(`<p class="arn-card-meta">Cast as ${esc(caster.name)} ${caster.classLevel}${sys.level > 0 && !wizardNote ? ` · ${ARNEYAN.spellLevels[sys.level]}-level slot spent` : ""}${wizardNote ? ` · ${esc(wizardNote)}` : ""}${wardNote ? ` · ${esc(wardNote)}` : ""}</p>`);
+    // How it was cast, where that isn't plain from the cost: a ritual, an open slot filled, Warded Self.
+    const how = [wizardNote, wardNote].filter(Boolean);
+    if (how.length) lines.push(`<p class="arn-card-meta">${how.map(esc).join(" · ")}</p>`);
     // Arcane Ward (Wizard 5th, books v0.10.25): a levelled spell gives temporary HP of (rule "cast.temp") x its level,
     // keeping the higher amount (it doesn't stack). It lasts until the encounter ends: the card says so.
     // Only when a slot is spent: not on a ritual or Spell Mastery.
     const ward = actor?.type === "character" && sys.level > 0 && !noSlot ? Math.floor(Number(actor.system.mods?.sum?.("cast.temp")) || 0) * sys.level : 0;
     if (ward > 0) {
-      const now = Number(actor.system.attributes?.hp?.temp) || 0;
+      const now = Number(actor.system.attributes?.hp?.temp) || 0, had = actor.getFlag(SYS, "wardTemp") ?? null;
       // The amount is kept on the creature so the end of the encounter takes it away (effects.mjs endEncounterEffects).
       if (ward > now) await actor.update({ "system.attributes.hp.temp": ward, [`flags.${SYS}.wardTemp`]: { amount: ward, combat: combatFor(actor)?.started ? combatFor(actor).id : "next" } }).catch(() => null);
+      if (ward > now) {
+        noteSpend(this, { t: "stat", uuid: actor.uuid, key: "temp", was: now, now: ward });
+        noteSpend(this, { t: "flag", uuid: actor.uuid, key: "wardTemp", was: had, now: actor.getFlag(SYS, "wardTemp") ?? null });
+      }
       const label = (actor.system.mods?.numbers?.get?.("cast.temp") ?? [])[0]?.label || "Arcane Ward";
       lines.push(`<p class="arn-card-meta"><i class="fa-solid fa-shield-heart"></i> ${esc(label)}: ${ward > now ? `${ward} temporary HP` : `${now} temporary HP kept (it doesn't stack)`} until the encounter ends.</p>`);
     }
     const home = homeMadeOf(actor, this.id);
+    if (actor?.type === "character" && receipt.entries.some(e => e.t === "slot")) lines.push(slotOffers(actor));
     if (home.length) lines.push(`<p class="arn-card-meta"><i class="fa-solid fa-flask"></i> Home-Made Spell: ${esc(home.map(homeMadeText).join("; "))}.</p>`);
     const strained = this._strainedLine();
     if (strained) lines.push(strained);
@@ -2034,7 +2058,8 @@ export class ArneyanItem extends Item {
     lines.push(this._actionButtons({ dc, cl }));
     // A Sorcerer's Metamagic, paid from the card (metamagic.mjs, R-F50).
     if (actor?.type === "character") lines.push(metamagicHtml(actor, this));
-    return this.toChat(lines.join(""), { flags: { cast: true } });
+    const source = [caster ? `Cast as ${caster.name} ${caster.classLevel}` : "", dc && sys.save ? `DC ${dc}` : ""].filter(Boolean).join(" · ");
+    return this.toChat(lines.join(""), { flags: { cast: true, ...spentFlags(receipt) }, cost, use: true, source });
   }
 
   /**
@@ -2493,6 +2518,7 @@ export class ArneyanItem extends Item {
     const sys = this.system;
     const actor = this.actor;
     if (this._forsakenBlocked()) return null;
+    if (this.name === "Straight from the Page" && act.name === "Fill an empty slot") return fillFromPage(this);
     if (act.kind === "attacks") return this._useAttacks(act, event);
     if (act.kind === "burn") return this._useBurn(act);
     // Any number of uses (Lay on Hands' points): asked, then spent as the activity's cost; @spent in its formula.
@@ -2609,7 +2635,7 @@ export class ArneyanItem extends Item {
     const value = act.kind === "note" && act.formula ? (/d\d/i.test(act.formula) ? resolveFormula(act.formula, rollData) : String(byLevel(act.formula, cl, rollData))) : "";
     const shown = value ? `<p class="arn-card-meta"><strong>${esc(value)}</strong></p>` : "";
     const body = `<div class="arn-card">${this._cardHead(title)}${meta}${shown}${buttons}${this._applyButtons(cl, act)}</div>`;
-    return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), ...cardWhisper(actor, body), content: body, flags: { arneyan: { itemUuid: this.uuid, ...spentFlags(receipt) } } });
+    return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), ...cardWhisper(actor, body), content: body, flags: { arneyan: { itemUuid: this.uuid, act: act.name ?? "", ...spentFlags(receipt) } } });
   }
 
   /**

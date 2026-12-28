@@ -6,6 +6,7 @@
  * - Drag a weapon, spell, ability or potion from a sheet to the macro bar: clicking it uses that item for the
  *   selected token (or your character).
  */
+import { householdReach } from "./wizardkits.mjs";
 import { turnDamageFor } from "./counters.mjs";
 import { regenFor, regenStep } from "./regen.mjs";
 import { unset } from "./compat.mjs";
@@ -181,7 +182,9 @@ export function warnSpellRange(actor, spell) {
   const r = spellRange(spell);
   const from = actor?.token?.object ?? actor?.getActiveTokens?.()?.[0];
   if (!r || !from) return;
-  const far = Array.from(game.user.targets ?? []).filter(t => feetBetween(from.document, t.document) > r);
+  // A Court Mage's Touch spells reach their household from up to 60ft (HB 0.10.201).
+  const touch = /touch/i.test(String(spell?.system?.range ?? ""));
+  const far = Array.from(game.user.targets ?? []).filter(t => feetBetween(from.document, t.document) > ((touch && householdReach(actor, t.actor)) || r));
   if (far.length) ui.notifications.warn(`${spell.name} reaches ${r}ft: ${far.map(t => `${t.name} (${feetBetween(from.document, t.document)}ft)`).join(", ")} ${far.length === 1 ? "is" : "are"} out of range.`);
 }
 

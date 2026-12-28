@@ -5,6 +5,8 @@
  * (from 20th, once per day, two). The buttons use the
  * Metamagic feature's own options, so the use is spent and the card says what was paid.
  */
+import { appendSpent, messageOf } from "./usecard.mjs";
+
 const SYS = "arneyan";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const feature = (actor, name) => [...(actor?.items ?? [])].find(i => ["ability", "feat"].includes(i.type) && i.name === name) ?? null;
@@ -49,12 +51,22 @@ async function pay(message, actor, pay, option, ev) {
     if (paid && roll) await mm._useActivity(roll, ev);
   }
   if (!paid) return null;
-  const used = [...(message.flags?.[SYS]?.metamagic ?? []), option];
+  const before = message.flags?.[SYS]?.metamagic ?? null, twice = actor.getFlag(SYS, "metamagicTwice") ?? null;
+  const used = [...(before ?? []), option];
   if (message.canUserModify?.(game.user, "update")) await message.update({ [`flags.${SYS}.metamagic`]: used }).catch(() => null);
   // A second option on one spell (20th): once per day, until the next long rest.
   if (used.length >= 2) await actor.setFlag(SYS, "metamagicTwice", true).catch(() => null);
+  const what = `Metamagic: ${option} (${pay === "burn" ? "base, Spellburn" : "enhanced, Wild Surge"})`;
+  // On the card that paid for it (R-F67: one use, one card), with Undo freeing the spell's option again.
+  const card = messageOf(paid);
+  if (card?.content && /<\/div>\s*$/.test(card.content) && card.canUserModify?.(game.user, "update")) {
+    await card.update({ content: card.content.replace(/<\/div>\s*$/, `<p><strong>${esc(what)}.</strong> ${esc(text)}</p></div>`) });
+    await appendSpent(card, { t: "flag", uuid: message.uuid, key: "metamagic", was: before, now: used },
+      ...(used.length >= 2 ? [{ t: "flag", uuid: actor.uuid, key: "metamagicTwice", was: twice, now: true }] : []));
+    return card;
+  }
   return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }),
-    content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-wand-magic-sparkles"></i> <span>Metamagic: ${esc(option)} (${pay === "burn" ? "base, Spellburn" : "enhanced, Wild Surge"})</span></header><p>${esc(text)}</p></div>` });
+    content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-wand-magic-sparkles"></i> <span>${esc(what)}</span></header><p>${esc(text)}</p></div>` });
 }
 
 export function registerMetamagic() {

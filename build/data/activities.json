@@ -4923,5 +4923,97 @@
   ],
   "confidence": "high",
   "why": "HB 0.10.194 (R-S125): from 4th, Arcane Analysis takes 1 round and needs no check."
+ },
+ "Household|Court Mage (Wizard)": {
+  "activities": [
+   {
+    "name": "Name your household",
+    "kind": "note",
+    "cost": 0,
+    "minLevel": 0,
+    "text": "A 1-minute ritual. Name up to this many willing allies: target them and press Apply. Until your next long rest you whisper to each other from up to 60ft (1 mile from 9th), you know at once if one of them within that distance is poisoned, charmed or scried on, and your Touch spells reach them from up to 60ft. Naming a new household ends the last.",
+    "formula": "max(1, @int.mod + 1)"
+   }
+  ],
+  "confidence": "high",
+  "why": "HB 0.10.201 (R-S128): the count worked out; the effect marks who they are, and the range warning lets Touch spells reach them."
+ },
+ "At Your Word|Court Mage (Wizard)": {
+  "activities": [
+   {
+    "name": "At Your Word",
+    "kind": "note",
+    "cost": 1,
+    "minLevel": 0,
+    "text": "As you cast a spell from a slot, each of your household within 60ft can move up to 15ft at once, out of turn, without provoking Attacks of Opportunity. They move before the spell takes effect."
+   }
+  ],
+  "uses": {
+   "max": 1,
+   "per": "encounter",
+   "formula": "1:1, 9:2"
+  },
+  "confidence": "high",
+  "why": "HB 0.10.201 (R-S128): once per encounter, twice from 9th; offered on the card of a spell cast from a slot."
+ },
+ "Many Hands|Circle Mage (Wizard)": {
+  "activities": [
+   {
+    "name": "Many Hands",
+    "kind": "note",
+    "cost": 0,
+    "minLevel": 0,
+    "text": "As you cast a ritual, up to this many willing creatures within 10ft help for the whole casting: target them and press Apply. They are your circle until your next long rest. If the ritual is of 4th level or lower and affects only you or one willing creature, it affects each helper as well. When you lead a Great Ritual, one helper can roll their check again.",
+    "formula": "max(1, @int.mod + 1)"
+   }
+  ],
+  "confidence": "high",
+  "why": "HB 0.10.202 (R-S128): the count worked out; the effect marks the circle."
+ },
+ "Linked Voices|Circle Mage (Wizard)": {
+  "activities": [
+   {
+    "name": "Linked Voices",
+    "kind": "note",
+    "cost": 1,
+    "minLevel": 0,
+    "text": "As you cast a spell from a slot, cast it as if you stood in the space of one of your circle within 60ft."
+   }
+  ],
+  "uses": {
+   "max": 1,
+   "per": "encounter",
+   "formula": "1:1, 9:2"
+  },
+  "confidence": "high",
+  "why": "HB 0.10.202 (R-S128): once per encounter, twice from 9th; offered on the card of a spell cast from a slot."
+ },
+ "Straight from the Page|Lorehunter (Wizard)": {
+  "activities": [
+   {
+    "name": "Fill an empty slot",
+    "kind": "note",
+    "cost": 0,
+    "minLevel": 0,
+    "text": "Fill an empty slot with a spell you have deciphered in a scroll or spellbook you're carrying, as you cast it. The writing isn't used up."
+   },
+   {
+    "name": "Decipher (10 minutes)",
+    "kind": "note",
+    "cost": 0,
+    "minLevel": 0,
+    "text": "After 10 minutes with any arcane writing you can read it, and you learn which spells or effects it holds without triggering them.",
+    "maxLevel": 2
+   },
+   {
+    "name": "Decipher (1 minute)",
+    "kind": "note",
+    "cost": 0,
+    "minLevel": 3,
+    "text": "After 1 minute with any arcane writing you can read it, and you learn which spells or effects it holds without triggering them."
+   }
+  ],
+  "confidence": "high",
+  "why": "HB 0.10.202 (R-S128): the slot is picked and the spell cast from its window; Decipher from 1st, 1 minute from 3rd."
  }
 }

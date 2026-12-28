@@ -3,6 +3,7 @@
  * Opened from the sheet's book buttons it adds
  * straight to that character; rows can also be dragged onto any sheet.
  */
+import { costHtml } from "./usecard.mjs";
 import { ARNEYAN } from "./config.mjs";
 import { ArneyanEncounterBuilder } from "./encounter.mjs";
 import { refreshAllFromBestiary } from "./refresh.mjs";
@@ -126,7 +127,7 @@ export async function buyItem(actor, doc, user = game.user) {
     return false;
   }
   await actor.update(Object.fromEntries(ALL_COINS.map(k => [`system.currency.${k}`, now[k]])));
-  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>${esc(actor.name)} buys ${esc(doc.name)} for ${esc(price.text)}. ${esc(purseText(now, ALL_COINS))} left.</p>` });
+  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(doc.img)}" alt=""> <span>${esc(doc.name)}</span></header>${costHtml(`Cost: ${price.text} (${purseText(now, ALL_COINS)} left)`)}<p>${esc(actor.name)} buys ${esc(doc.name)}.</p></div>` });
   return true;
 }
 

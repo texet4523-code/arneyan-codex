@@ -30,6 +30,11 @@
 /* Picker windows (summons, companions, downtime). */
 .arneyan.arn-summon-app .window-content, .arneyan.arn-comp-app .window-content, .arneyan.arn-dt-app .window-content { padding: 10px 14px; }
 .arneyan .arn-summon-opts { display: flex; flex-direction: column; gap: 3px; border: 1px solid var(--arn-border); border-radius: 6px; padding: 6px 8px; margin: 6px 0; }
+.arneyan .arn-summon-head { margin: 0 0 8px; padding: 6px 8px; border: 1px solid var(--arn-border); border-radius: 6px; background: var(--arn-surface-2); display: grid; gap: 2px; }
+.arneyan .arn-summon-head > div { display: grid; grid-template-columns: 80px 1fr; gap: 8px; }
+.arneyan .arn-summon-head dt { font-weight: 700; margin: 0; }
+.arneyan .arn-summon-head dd { margin: 0; }
+.arn-card .arn-slot-power { width: 100%; margin-top: 6px; white-space: normal; height: auto; }
 .arneyan .arn-summon-filter { width: 100%; margin: 4px 0; }
 .arneyan .arn-summon-list { list-style: none; margin: 0; padding: 0; max-height: 320px; overflow-y: auto; border: 1px solid var(--arn-border); border-radius: 6px; }
 .arneyan .arn-summon-list li { display: flex; align-items: center; gap: 6px; padding: 3px 6px; border-top: 1px solid var(--arn-surface-2); }

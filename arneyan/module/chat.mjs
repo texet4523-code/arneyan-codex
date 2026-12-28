@@ -834,7 +834,7 @@ export function goesText(kinds) {
 function goesKinds(message, html) {
   const all = sel => [...html.querySelectorAll(sel)];
   const save = all(".arn-save-btn").filter(b => !b.dataset.actorUuid && !b.dataset.concentration);
-  return { save: save.length ? { spell: save[0].dataset.spell ? save[0].dataset.source ?? "" : "" } : null,
+  return { touch: all(".arn-touch-attack").length > 0, save: save.length ? { spell: save[0].dataset.spell ? save[0].dataset.source ?? "" : "" } : null,
     damage: !Array.isArray(message.flags?.[SYS]?.hits) && all(".arn-apply-dmg, .arn-apply-saves").length > 0,
     effects: [...new Set(all(".arn-apply-effect").map(b => b.dataset.itemUuid ?? ""))], scroll: all(".arn-scroll-effect").length > 0 };
 }
@@ -848,6 +848,7 @@ function goesNow(message, kinds) {
   };
   const out = [];
   const picked = () => targetedThenSelected(message, { quiet: true });
+  if (kinds.touch) out.push(["Attack", { names: [...(game.user.targets ?? [])].filter(t => t.actor).map(t => nameForMe(t.actor)), how: "" }]);
   if (kinds.save) out.push(["Save", who(saveRollers(), kinds.save.spell, targeted || (canvas?.tokens?.controlled ?? []).length ? undefined : "your character")]);
   if (kinds.damage) out.push(["Damage", who(picked(), message.flags?.[SYS]?.spell ?? "")]);
   if (kinds.scroll) out.push(["Apply", who(picked())]);
@@ -871,7 +872,7 @@ function goesNow(message, kinds) {
 function goesLine(message, html) {
   if (!mayUndoCard(message)) return null;
   const kinds = goesKinds(message, html);
-  if (!kinds.effects.length && !kinds.scroll && !kinds.damage && !kinds.save) return null;
+  if (!kinds.touch && !kinds.effects.length && !kinds.scroll && !kinds.damage && !kinds.save) return null;
   const el = document.createElement("span");
   el.className = "arn-goes";
   el._arnGoes = () => { const t = goesNow(message, kinds); if (el.textContent !== t) el.textContent = t; };

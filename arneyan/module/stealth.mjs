@@ -50,7 +50,7 @@ export async function setHideTier(actor, tier, total = null) {
 export async function endHiding(actor, why = "") {
   if (!actor?.isOwner || !hideState(actor)) return false;
   await setHideTier(actor, null);
-  if (why) await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>${esc(shownName(actor))} ${esc(why)} and is no longer hidden.</p>` });
+  if (why) await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-eye"></i> <span>${esc(shownName(actor))}: hidden no longer</span></header><p>${esc(shownName(actor))} ${esc(why)} and is no longer hidden.</p></div>` });
   return true;
 }
 

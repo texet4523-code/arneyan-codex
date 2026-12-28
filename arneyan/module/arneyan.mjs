@@ -36,6 +36,7 @@ import { registerTokenizer } from "./tokenizer.mjs";
 import { registerFallen } from "./fallen.mjs";
 import { registerGmQol, trueNameOf } from "./gmqol.mjs";
 import { registerWizard } from "./wizard.mjs";
+import { registerWizardKits } from "./wizardkits.mjs";
 import { registerTokenIcons } from "./tokenicons.mjs";
 import { registerTokenFx } from "./tokenfx.mjs";
 import { registerAnimations } from "./anim.mjs";
@@ -133,6 +134,7 @@ Hooks.once("init", () => {
   registerFallen();
   registerGmQol();
   registerWizard();
+  registerWizardKits();
   registerTokenIcons();
   registerTokenFx();
   registerAnimations();

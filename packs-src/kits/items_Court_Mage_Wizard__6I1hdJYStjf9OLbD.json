@@ -5,7 +5,7 @@
  "type": "kit",
  "img": "systems/arneyan/assets/icons/kit-wizard-face.svg",
  "system": {
-  "description": "<p>Trained to serve a noble house, an embassy or a merchant prince, and as useful in a council chamber as in a crisis.</p><ul><li><strong>Reshapes:</strong> your rituals (a ward of your own).</li><li><strong>Warded Table:</strong> as a 1-minute ritual, ward a meal, a drink or a small area for <strong>8 hours</strong>. Anyone partaking or inside knows at once if it is poisoned or scried on; the ward stops neither.<ul><li>9th level: the ward can cover a whole room, and you learn who tried to break it.</li></ul></li><li><strong>Guest-Right:</strong> when you ward a meal with Warded Table, up to your Intelligence modifier + 1 allies who share it (minimum 1) are your guests until their next long rest. You and your guests can whisper to each other from up to <strong>60ft</strong> away, and no one else hears. Warding another meal ends this for the last one's guests.<ul><li>9th level: from up to <strong>1 mile</strong> away.</li></ul></li><li><strong>Practised at Court:</strong> a few minutes in a room tells you who is allied with whom, and who is angry.</li></ul>",
+  "description": "<p>Trained to serve a noble house, an embassy or a merchant prince, and as useful in a council chamber as in a crisis. Wherever they go, the people they serve are in their care.</p><ul><li><strong>Reshapes:</strong> your Touch spells and your spell slots (for the people you serve).</li><li><strong>Household:</strong> as a 1-minute ritual, name up to your Intelligence modifier + 1 willing allies (minimum 1) as your household until your next long rest. Naming a new household ends the last.<ul><li>You and they can whisper to each other from up to <strong>60ft</strong> away, and no one else hears.</li><li>You know at once if one of them within that distance is poisoned, charmed or scried on. Each of them knows if their food or drink is poisoned before they swallow it.</li><li>You can cast your Touch spells on them from up to <strong>60ft</strong> away.</li><li>9th level: the whispers and warnings reach <strong>1 mile</strong>.</li></ul></li><li><strong>At Your Word:</strong> once per encounter, as you cast a spell from a slot, each of your household within <strong>60ft</strong> can move up to <strong>15ft</strong> at once, out of turn, without provoking Attacks of Opportunity. They move before the spell takes effect.<ul><li>9th level: twice per encounter.</li></ul></li><li><strong>Practised at Court:</strong> a few minutes watching any gathering, from a throne room to a bandit camp, tells you who gives the orders, who is allied with whom, and who is angry.</li></ul>",
   "source": {
    "book": "phb",
    "page": 0,
@@ -16,7 +16,7 @@
    {
     "name": "Reshapes",
     "level": 1,
-    "description": "<p>Your rituals (a ward of your own).</p>",
+    "description": "<p>Your Touch spells and your spell slots (for the people you serve).</p>",
     "uses": {
      "value": 0,
      "max": 0,
@@ -28,31 +28,102 @@
     "active": false
    },
    {
-    "name": "Warded Table",
+    "name": "Household",
     "level": 1,
-    "description": "<p>As a 1-minute ritual, ward a meal, a drink or a small area for <strong>8 hours</strong>. Anyone partaking or inside knows at once if it is poisoned or scried on; the ward stops neither.</p><p>9th level: the ward can cover a whole room, and you learn who tried to break it.</p>",
+    "description": "<p>As a 1-minute ritual, name up to your Intelligence modifier + 1 willing allies (minimum 1) as your household until your next long rest. Naming a new household ends the last.</p><p>You and they can whisper to each other from up to <strong>60ft</strong> away, and no one else hears.</p><p>You know at once if one of them within that distance is poisoned, charmed or scried on. Each of them knows if their food or drink is poisoned before they swallow it.</p><p>You can cast your Touch spells on them from up to <strong>60ft</strong> away.</p><p>9th level: the whispers and warnings reach <strong>1 mile</strong>.</p>",
     "uses": {
      "value": 0,
      "max": 0,
      "per": ""
     },
-    "save": ""
+    "save": "",
+    "activities": [
+     {
+      "name": "Name your household",
+      "kind": "note",
+      "formula": "max(1, @int.mod + 1)",
+      "damageType": "",
+      "ability": "",
+      "save": "",
+      "text": "A 1-minute ritual. Name up to this many willing allies: target them and press Apply. Until your next long rest you whisper to each other from up to 60ft (1 mile from 9th), you know at once if one of them within that distance is poisoned, charmed or scried on, and your Touch spells reach them from up to 60ft. Naming a new household ends the last.",
+      "minLevel": 0,
+      "maxLevel": 0,
+      "cost": 0,
+      "per": "",
+      "target": "",
+      "removeConditions": false,
+      "bonus": "",
+      "count": "",
+      "weapons": "",
+      "disadvantage": "",
+      "disUntil": 0,
+      "damageBonus": "",
+      "noStack": "",
+      "targetLevel": "",
+      "reaction": false,
+      "noDamage": false,
+      "effect": "",
+      "spendAny": false
+     }
+    ],
+    "applies": [
+     {
+      "name": "Household",
+      "target": "target",
+      "rounds": "0",
+      "statuses": [],
+      "rules": []
+     }
+    ]
    },
    {
-    "name": "Guest-Right",
+    "name": "At Your Word",
     "level": 1,
-    "description": "<p>When you ward a meal with Warded Table, up to your Intelligence modifier + 1 allies who share it (minimum 1) are your guests until their next long rest.</p><ul><li>You and your guests can whisper to each other from up to <strong>60ft</strong> away, and no one else hears.</li><li>Warding another meal ends this for the last one's guests.</li></ul><p>9th level: from up to <strong>1 mile</strong> away.</p>",
+    "description": "<p>Once per encounter, as you cast a spell from a slot, each of your household within <strong>60ft</strong> can move up to <strong>15ft</strong> at once, out of turn, without provoking Attacks of Opportunity. They move before the spell takes effect.</p><p>9th level: twice per encounter.</p>",
     "uses": {
-     "value": 0,
-     "max": 0,
-     "per": ""
+     "value": 1,
+     "max": 1,
+     "per": "encounter",
+     "formula": "1:1, 9:2"
     },
-    "save": ""
+    "save": "",
+    "activities": [
+     {
+      "name": "At Your Word",
+      "kind": "note",
+      "formula": "",
+      "damageType": "",
+      "ability": "",
+      "save": "",
+      "text": "As you cast a spell from a slot, each of your household within 60ft can move up to 15ft at once, out of turn, without provoking Attacks of Opportunity. They move before the spell takes effect.",
+      "minLevel": 0,
+      "maxLevel": 0,
+      "cost": 1,
+      "per": "",
+      "target": "",
+      "removeConditions": false,
+      "bonus": "",
+      "count": "",
+      "weapons": "",
+      "disadvantage": "",
+      "disUntil": 0,
+      "damageBonus": "",
+      "noStack": "",
+      "targetLevel": "",
+      "reaction": false,
+      "noDamage": false,
+      "effect": "",
+      "spendAny": false
+     }
+    ],
+    "rules": [],
+    "toggle": false,
+    "active": false
    },
    {
     "name": "Practised at Court",
     "level": 1,
-    "description": "<p>A few minutes in a room tells you who is allied with whom, and who is angry.</p>",
+    "description": "<p>A few minutes watching any gathering, from a throne room to a bandit camp, tells you who gives the orders, who is allied with whom, and who is angry.</p>",
     "uses": {
      "value": 0,
      "max": 0,

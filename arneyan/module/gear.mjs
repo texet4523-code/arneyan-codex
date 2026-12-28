@@ -4,7 +4,7 @@
  * (magic item rules, Illuminations), Spellcasting in Arneyan (Spellbooks & Scrolls) and Character
  * Creation (Recovering Luck).
  */
-import { costHtml } from "./usecard.mjs";
+import { attachReceipt, cardWhisper, chargeCost, costHtml, noteSpend, spendCard, spentFlags, stackCost, startReceipt } from "./usecard.mjs";
 import { priceText } from "./money.mjs";
 import { SPELL_ALIASES } from "./spell-aliases.mjs";
 import { areaButton } from "./areas.mjs";
@@ -18,7 +18,10 @@ import { tagDamage, show3d } from "./dsn.mjs";
 const { DialogV2 } = foundry.applications.api;
 const SYS = "arneyan";
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
-const say = (actor, html) => ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card">${html}</div>` });
+/** One of a stack, for Undo (usecard.mjs): whose, and the item to make again if it was the last. */
+const qtyEntry = (item, n = 1) => ({ t: "qty", uuid: item.actor?.uuid ?? "", item: item.toObject(), n, label: publicName(item) });
+/** A piece of gear's card (the Sheet & Card Standard, R-F67): its picture and name, what it cost and what happened. */
+const gearCard = (item, data) => spendCard(item, { cost: "No cost", ...data, title: data.title ?? publicName(item) });
 
 /* -------------------------------------------- */
 /*  Ammunition                                  */
@@ -45,9 +48,11 @@ export async function spendAmmo(actor, weapon) {
     ui.notifications.warn(`${actor.name} has no ${weapon.system.ammoType}s left for ${weapon.name}.`);
     return { ok: false, ammo: null };
   }
-  await ammo.update({ "system.quantity": ammo.system.quantity - 1 });
-  if (ammo.system.quantity <= 0) ui.notifications.info(`${actor.name}'s last ${ammo.name} is gone.`);
-  return { ok: true, ammo };
+  const entry = qtyEntry(ammo), left = Math.max(0, ammo.system.quantity - 1);
+  await ammo.update({ "system.quantity": left });
+  if (left <= 0) ui.notifications.info(`${actor.name}'s last ${ammo.name} is gone.`);
+  // On the attack's card: what it cost, and Undo's way to give it back.
+  return { ok: true, ammo, note: `${stackCost(publicName(ammo), left)}.`, entry };
 }
 
 /* -------------------------------------------- */
@@ -60,7 +65,7 @@ export async function useEquipment(item, event) {
   // Unidentified gear a player tries (a wand, a staff, a potion): the GM says what happens, so nothing on screen names
   // it (T130, 25 Oct 2026). An unknown scroll keeps its own rule (a check to read it, below). The GM's use is as usual.
   if (s.identified === false && !game.user.isGM && !s.scroll?.spell) {
-    await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: item.actor }), content: `<p>${foundry.utils.escapeHTML(item.actor?.name ?? "")} tries to use ${foundry.utils.escapeHTML(publicName(item))}. The GM says what happens.</p>` });
+    await gearCard(item, { text: `${item.actor?.name ?? "Someone"} tries to use it. The GM says what happens.` });
     return ui.notifications.info(`${publicName(item)} is unidentified: the GM decides what happens when you use it.`);
   }
   if (s.scroll?.spell) return readScroll(item, event);
@@ -90,6 +95,7 @@ export async function useEquipment(item, event) {
 
 /** Take one off the stack; the last one goes from the sheet. */
 async function useUp(item, n = 1) {
+  if (item._receipt) noteSpend(item, qtyEntry(item, n));
   const left = (item.system.quantity ?? 1) - n;
   if (left > 0) return item.update({ "system.quantity": left });
   return item.delete();
@@ -99,23 +105,31 @@ async function useUp(item, n = 1) {
 export async function consume(item) {
   const actor = item.actor;
   if (!actor) return item.toChat();
-  if ((item.system.quantity ?? 1) <= 0) return ui.notifications.warn(`${actor.name} has no ${item.name} left.`);
+  const held = item.system.quantity ?? 1;
+  if (held <= 0) return ui.notifications.warn(`${actor.name} has no ${item.name} left.`);
+  const receipt = startReceipt(item), cost = stackCost(publicName(item), held - 1);
   const cl = actor.system.level ?? 1;
   const self = await item._applySelf(cl);
   const lines = [];
   if (self.length) lines.push(`<p class="arn-card-meta">On ${esc(actor.name)}: ${self.map(e => esc(e.name)).join(", ")}</p>`);
   lines.push(item._actionButtons({ cl }));
-  await item.toChat(lines.join(""));
-  // Healing: rolled once and taken by the one who uses it.
+  // Healing: rolled once and taken by the one who uses it, on the same card.
+  const rolls = [];
   if (item.system.consumable.heal) {
     const roll = await new Roll(resolveFormula(item.system.consumable.heal, actor.getRollData?.() ?? {})).evaluate();
     const formula = roll.formula;
     tagDamage(roll, "healing");
+    const was = Number(actor.system.attributes?.hp?.value) || 0;
     const r = await actor.applyDamage(roll.total, { mult: -1 });
-    await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), rolls: [roll],
-      content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-heart"></i> <span>${esc(item.name)}</span></header><p>Rolled ${esc(formula)}: <strong>${roll.total}</strong>. ${esc(r.text)}.</p></div>` });
+    const got = (Number(actor.system.attributes?.hp?.value) || 0) - was;
+    if (got > 0) noteSpend(item, { t: "hp", uuid: actor.uuid, n: got });
+    rolls.push(roll);
+    lines.push(`<p><i class="fa-solid fa-heart"></i> Rolled ${esc(formula)}: <strong>${roll.total}</strong>. ${esc(r.text)}.</p>`);
   }
-  return useUp(item);
+  receipt.card = await item.toChat(lines.join(""), { cost, use: true, rolls, source: "Consumable" });
+  await useUp(item);
+  await attachReceipt(receipt, receipt.card);
+  return receipt.card;
 }
 
 /** Wands and staffs: spend charges; at 0, roll a d20 and on a 1 it crumbles to dust (Catalogue, magic item rules). */
@@ -134,8 +148,11 @@ export async function useCharges(item) {
     }).catch(() => null);
     if (!spend) return;
   }
-  await item.toChat(`<p class="arn-card-meta">${spend} charge${spend === 1 ? "" : "s"} spent · ${c.value - spend} of ${c.max} left</p>`);
+  const receipt = startReceipt(item);
+  receipt.card = await item.toChat(item._actionButtons({ cl: item.system.castLevel || actor?.system.level || 1 }), { cost: chargeCost(spend, c), use: true });
   await spendCharges(item, spend);
+  await attachReceipt(receipt, receipt.card);
+  return receipt.card;
 }
 
 /** Dawn (a long rest): staffs and other rechargeable items regain charges. */
@@ -220,7 +237,7 @@ export async function toggleMode(item) {
   const on = !item.system.active;
   await item.update({ "system.active": on });
   const label = item.system.modeLabel || "On";
-  say(item.actor, `<p>${esc(item.actor?.name ?? "")}'s ${esc(item.name)}: ${on ? esc(label) : `no longer ${esc(label.toLowerCase())}`}.</p>`);
+  gearCard(item, { text: `${item.actor?.name ?? ""}'s ${publicName(item)}: ${on ? label : `no longer ${label.toLowerCase()}`}.` });
 }
 
 /*
@@ -290,7 +307,7 @@ export async function toggleLight(item) {
   await item.update(on ? { "system.light.lit": true, "system.light.litAt": game.time.worldTime, ...(left > WARN_AT ? { "system.light.warned": false } : {}) } : putOutData(l));
   await syncLight(item.actor);
   const label = lightLeftLabel(left);
-  say(item.actor, `<p>${esc(item.actor?.name ?? "")} ${on ? "lights" : "puts out"} ${esc(item.name)}${label ? ` (${label})` : ""}.</p>`);
+  gearCard(item, { text: `${item.actor?.name ?? ""} ${on ? "lights" : "puts out"} ${publicName(item)}${label ? ` (${label})` : ""}.` });
 }
 
 /** The GM sets how long a light has left (seconds; null: back to its full burn time). */
@@ -335,7 +352,8 @@ async function settleLight(actor, i, left, { real = false } = {}) {
     const once = !!i.system.consumable?.use;
     // A one-use light is gone; what's left of the stack is fresh. A lantern keeps nothing.
     await i.update({ "system.light.lit": false, "system.light.litAt": 0, "system.light.left": once ? null : 0, "system.light.warned": false });
-    say(actor, `<p>${esc(actor.name)}'s ${esc(i.name)} burns out${once ? "" : ". It needs more fuel before it will light again"}.</p>`);
+    const left = (i.system.quantity ?? 1) - 1;
+    gearCard(i, { cost: once ? stackCost(publicName(i), left) : "No cost", text: `${actor.name}'s ${publicName(i)} burns out${once ? "" : ". It needs more fuel before it will light again"}.` });
     if (once) await useUp(i);
     return true;
   }
@@ -344,7 +362,7 @@ async function settleLight(actor, i, left, { real = false } = {}) {
   if (Object.keys(upd).length) await i.update(upd);
   if (warn) {
     const whisper = game.users.filter(u => actor.testUserPermission?.(u, "OWNER") ?? u.isGM).map(u => u.id);
-    ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), whisper, content: `<div class="arn-card"><p><strong>${esc(actor.name)}</strong>: ${esc(i.name)} is nearly out (${lightLeftLabel(left)}).</p></div>` });
+    ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), whisper, content: `<div class="arn-card">${i._cardHead?.(publicName(i)) ?? ""}<p>${esc(actor.name)}'s ${esc(publicName(i))} is nearly out (${lightLeftLabel(left)}).</p></div>` });
   }
   return false;
 }
@@ -458,11 +476,13 @@ export async function writeScroll(spell) {
     rejectClose: false
   });
   if (!["pay", "free"].includes(pay)) return;
+  const receipt = startReceipt(spell);
   if (pay === "pay") {
     const { payCoins, toCp, cpText } = await import("./downtime.mjs");
     const after = payCoins(actor.system.currency, cost * 10);
     if (!after) return ui.notifications.warn(`${actor.name} has ${cpText(toCp(actor.system.currency))}; the scroll needs ${priceText(cost)}.`);
     await actor.update(Object.fromEntries(Object.entries(after).map(([k, v]) => [`system.currency.${k}`, v])));
+    noteSpend(spell, { t: "coins", uuid: actor.uuid, key: "sp", n: cost });
   }
   const spellData = spell.toObject();
   delete spellData._id;
@@ -474,7 +494,8 @@ export async function writeScroll(spell) {
       source: { book: "phb", page: 0 }
     }
   }]);
-  say(actor, `<p>${esc(actor.name)} writes ${esc(made?.name)} (${time}${pay === "pay" ? `, ${priceText(cost)}` : ""}).</p>`);
+  if (made?.uuid) noteSpend(spell, { t: "made", uuid: made.uuid, label: made.name });
+  return spendCard(made ?? spell, { title: `Write a scroll: ${spell.name}`, cost: `Cost: ${pay === "pay" ? `${priceText(cost)}, ` : ""}${time}`, text: `${actor.name} writes ${made?.name ?? "a scroll"}.`, receipt });
 }
 
 /** The unknown scroll's check as its card says it: a natural 20 passes and a natural 1 fails. */
@@ -512,12 +533,20 @@ export async function readScroll(item, event) {
     const f = msg?.flags?.[SYS] ?? {};
     const ok = scrollCheckOk(f, 10 + lvl);
     if (msg?.canUserModify?.(game.user, "update")) await msg.setFlag(SYS, "scroll", { actorUuid: actor.uuid, dc: 10 + lvl, castDc: dc, cl, ok, cast: ok, spell: foundry.utils.deepClone(sp) }).catch(() => null);
-    if (!ok) return useUp(item);
+    if (!ok) {
+      const cost = stackCost(publicName(item), (item.system.quantity ?? 1) - 1);
+      const wasted = await gearCard(item, { cost, text: "The words slip away and the scroll is wasted.", noUndo: "The check is rolled: no Undo." });
+      await useUp(item);
+      return wasted;
+    }
   }
   // A scroll keeps its writer's DC; read by someone outside its tradition (arcane, or divine and nature) it uses DC 12 +
   // spell level (Spellcasting, Scrolls). Which tradition the reader has is the table's call, so the card says both.
-  await castSpellCard(actor, sp, { cl, dc, from: "a scroll", note: scrollOutsideNote(sp, cl, dc) });
-  return useUp(item);
+  const receipt = startReceipt(item), cost = stackCost(publicName(item), (item.system.quantity ?? 1) - 1);
+  await castSpellCard(actor, sp, { cl, dc, from: "a scroll", note: scrollOutsideNote(sp, cl, dc), cost, receipt });
+  await useUp(item);
+  await attachReceipt(receipt, receipt.card);
+  return receipt.card;
 }
 
 /** A scroll's caster level (HB 0.10.150): the lowest that can cast the spell, 2 x level - 1, at least 1. Pure. */
@@ -543,7 +572,7 @@ export async function castSpellCard(actor, sp, { cl, dc, from, note = "", cost =
   // Growth stops (HB 0.10.146): its power grows only to caster level 4 + twice its level (documents.mjs growthCap).
   const lvl0 = Number(s.level) || 0;
   const data = { cl: lvl0 >= 1 ? Math.min(Number(cl) || 0, 4 + 2 * lvl0) : cl, level: actor.system.level ?? cl };
-  const out = [`<p class="arn-card-meta">From ${esc(from)} · caster level ${cl}${s.save ? ` · DC ${dc}` : ""}</p>`];
+  const out = [];
   if (note) out.push(`<p class="arn-card-meta arn-muted">${esc(note)}</p>`);
   // A touch spell from a scroll or wand: an attack, not a save (touch.mjs); a cure heals an ally with neither.
   const touchy = TOUCH_ATTACK.has(sp.name) || TOUCH_OLD_NAMES.has(sp.name), thenSave = TOUCH_THEN_SAVE.has(sp.name);
@@ -564,11 +593,11 @@ export async function castSpellCard(actor, sp, { cl, dc, from, note = "", cost =
     out.push(`<button type="button" class="arn-scroll-effect" data-index="${i}"><i class="fa-solid fa-wand-sparkles"></i> ${esc(e.name || sp.name)} on targets</button>`);
   });
   const description = await foundry.applications.ux.TextEditor.implementation.enrichHTML(s.description ?? "", { rollData: data });
-  // An innate spell's cost line (R-F67), under its header as on every use card.
-  const paid = cost ? costHtml(cost) : "";
+  // The standard's order (R-F67): name, where it comes from, what it cost, what it does, the buttons.
+  const source = [`From ${from}`, `caster level ${cl}`, s.save ? `DC ${dc}` : "", lvl0 ? `${ARNEYAN.spellLevels[lvl0]} level` : "Cantrip"].filter(Boolean).join(" · ");
+  const content = `<div class="arn-card"><header class="arn-card-title"><img src="${esc(sp.img)}" alt=""> <span>${esc(sp.name)}</span></header><div class="arn-card-meta">${esc(source)}</div>${costHtml(cost || "No cost")}<div class="arn-card-desc">${description}</div>${out.join("")}</div>`;
   const card = await ChatMessage.create({
-    speaker: ChatMessage.getSpeaker({ actor }),
-    content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(sp.img)}" alt=""> <span>${esc(sp.name)}</span></header>${paid}<div class="arn-card-desc">${description}</div>${out.join("")}</div>`,
+    speaker: ChatMessage.getSpeaker({ actor }), ...cardWhisper(actor, content), content,
     flags: { [SYS]: { scrollSpell: sp, scrollCl: cl, actorUuid: actor.uuid } }
   });
   // Effects the spell puts on its reader, and concentration if it needs it.
@@ -619,8 +648,11 @@ export async function castFromItem(item, spellName) {
   const s = item.system;
   const cl = s.castLevel || own?.classLevel || s.nonCasterCl || Math.max(1, 2 * lvl - 1);
   const dc = s.castLevel ? 12 + lvl : own ? (own.dc ?? 12 + lvl) : (s.nonCasterDc || 12 + lvl);
-  await castSpellCard(actor, spell.toObject(), { cl, dc, from: `${item.name} (${entry.cost} charge${entry.cost === 1 ? "" : "s"})` });
+  const receipt = startReceipt(item);
+  await castSpellCard(actor, spell.toObject(), { cl, dc, from: publicName(item), cost: chargeCost(entry.cost, c), receipt });
   if (c.max) await spendCharges(item, entry.cost);
+  await attachReceipt(receipt, receipt.card);
+  return receipt.card;
 }
 
 /** Take charges off an item; at 0, a crumbling item rolls a d20 and is gone on a 1. */
@@ -628,6 +660,7 @@ async function spendCharges(item, spend) {
   const c = item.system.charges;
   if (!(spend > 0)) return;
   const left = Math.max(0, c.value - spend);
+  noteSpend(item, { t: "charges", uuid: item.actor?.uuid ?? "", item: item.toObject(), n: c.value - left, label: publicName(item) });
   await item.update({ "system.charges.value": left });
   if (left <= 0 && c.crumble) {
     const r = await new Roll("1d20").evaluate();
@@ -636,7 +669,7 @@ async function spendCharges(item, spend) {
       speaker: ChatMessage.getSpeaker({ actor: item.actor }), rolls: [r],
       // A second die afterwards can save it or end it (redo.mjs).
       flags: { [SYS]: { crumble: { actorUuid: item.actor?.uuid ?? "", item: item.toObject() } } },
-      content: `<div class="arn-card"><header class="arn-card-title">${esc(item.name)}: out of charges</header><p>d20: <strong>${r.total}</strong>. ${gone ? "It crumbles to dust." : "It holds together, empty."}</p></div>`
+      content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(item.img)}" alt=""> <span>${esc(publicName(item))}: out of charges</span></header><p>d20: <strong>${r.total}</strong>. ${gone ? "It crumbles to dust." : "It holds together, empty."}</p></div>`
     });
     if (gone) await item.delete();
   }
@@ -709,6 +742,7 @@ export async function inscribeScroll(item) {
     await item.actor.createEmbeddedDocuments("Item", [copy]);
     await item.update({ "system.quantity": item.system.quantity - 1 });
   } else await item.update(inscribed);
+  if (item.actor) return gearCard(item, { title: `Scroll of ${spell.name}`, text: `${item.actor.name}'s blank scroll now holds ${spell.name}.` });
   ui.notifications.info(`A scroll now holds ${spell.name}.`);
 }
 
@@ -769,8 +803,10 @@ export async function luckForDeed(actor) {
     const again = await DialogV2.confirm({ window: { title: "Luck for a tenet" }, content: `<p>${esc(actor.name)} already had Luck for a tenet today. The rule is once a session. Give it anyway?</p>`, rejectClose: false });
     if (!again) return;
   }
+  const before = actor.getFlag(SYS, "luckDeed") ?? null;
   await actor.update({ "system.luck.value": luck + 1, [`flags.${SYS}.luckDeed`]: today });
-  say(actor, `<p>${esc(actor.name)} earns <strong>+1 Luck</strong> for acting on a tenet at real cost (now ${luck + 1}).</p>`);
+  return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), flags: { [SYS]: spentFlags({ entries: [{ t: "luck", uuid: actor.uuid, n: -1 }, { t: "flag", uuid: actor.uuid, key: "luckDeed", was: before, now: today }] }) },
+    content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-clover"></i> <span>+1 Luck: a tenet kept</span></header><p>${esc(actor.name)} earns <strong>+1 Luck</strong> for acting on a tenet at real cost (now ${luck + 1}).</p></div>` });
 }
 
 /* -------------------------------------------- */
@@ -837,7 +873,9 @@ export async function splinterShield(item) {
   const yes = await DialogV2.confirm({ window: { title: "Splintered Shield" }, content: `<p>Splinter ${foundry.utils.escapeHTML?.(item.name) ?? item.name} to take no damage from this hit? The shield is destroyed.</p>`, rejectClose: false }).catch(() => false);
   if (!yes) return false;
   const actor = item.actor;
-  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p><strong>Splintered Shield.</strong> ${actor?.name ?? "Someone"} splinters their ${item.name} and takes no damage from the hit.</p>` });
+  const receipt = startReceipt(item);
+  noteSpend(item, qtyEntry(item, item.system.quantity ?? 1));
+  await spendCard(item, { title: "Splintered Shield", cost: `Cost: ${item.name}, destroyed`, text: `${actor?.name ?? "Someone"} splinters their ${item.name} and takes no damage from the hit.`, receipt });
   await item.delete();
   return true;
 }

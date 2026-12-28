@@ -1072,7 +1072,7 @@ export const GONE_0208 = new Map([["Compendium.arneyan.kits.Item.O8daK30vKLCtDu9
  * HB 0.10.194 to 0.10.197 (K466 to K469, R-S125): the class, ancestry and feat checks the same way: Clerics' and Druids'
  * slot tables, the gods' perks, kits, class features and feats; an ancestry also takes its new traits and choices.
  */
-export const BOOK_WORDS = "0.10.217";
+export const BOOK_WORDS = "0.10.222";
 // A list with its blank fields dropped: the schema fills them in on a stored copy, an entry may not have them.
 const asList = v => (v ?? []).map(x => Object.fromEntries(Object.entries(x ?? {}).filter(([, y]) => y !== "" && y !== null && y !== undefined && y !== false && y !== 0)));
 /** Does this copy do what the book's entry does now (its save, damage, uses, rules and options)? Then its words can say so. */

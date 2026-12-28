@@ -170,7 +170,7 @@ try {
     const K = { id: "k", type: "kit", name: o.name, flags: {}, _stats: { compendiumSource: `Compendium.arneyan.kits.Item.${now._id}` }, system: clone(o.system) };
     return { K, items: [K, ...o.system.features.map((x, n) => ({ id: `i${n}`, type: "ability", name: x.name, system: blank({ description: x.description, level: x.level, uses: clone(x.uses), ...Object.fromEntries(["rules", "activities", "applies", "auras", "save"].filter(k => x[k]).map(k => [k, clone(x[k])])) }), flags: { arneyan: { grantedBy: "k", source: `k.${n}` } } }))] };
   };
-  for (const [n, was, now, at] of [["Court Mage", "Watchful", "Guest-Right", 2], ["Hedge Wizard", "Hidden Talent", "Home-Made Spell", 1], ["Wandering Blade", "Mounted Strike", "Passing Strike", 1], ["Shanty-Master", "Maritime Voice", "Maritime Voice", 3]]) {
+  for (const [n, was, now, at] of [["Court Mage", "Watchful", "At Your Word", 2], ["Hedge Wizard", "Hidden Talent", "Home-Made Spell", 1], ["Wandering Blade", "Mounted Strike", "Passing Strike", 1], ["Shanty-Master", "Maritime Voice", "Maritime Voice", 3]]) {
     const h = have(n); if (!h) break;
     const list = kit(n).system.features.map(x => ({ auras: [], rules: [], activities: [], applies: [], ...clone(x) }));
     const it = h.items.find(i => i.name === was), up = M.refreshGranted(it, list);

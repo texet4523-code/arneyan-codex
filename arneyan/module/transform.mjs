@@ -336,7 +336,7 @@ export async function doRevert(changed, { dropped = false } = {}) {
   }
   await ChatMessage.create({
     speaker: back ? ChatMessage.getSpeaker({ actor: back }) : ChatMessage.getSpeaker(),
-    content: `<div class="arn-card"><p>${esc(info.originalName)} returns to its own form${dropped && !info.object ? ` as the ${esc(info.formName)} form drops` : ""}${back ? `, with ${back.system.attributes?.hp?.value ?? "?"} HP` : ""}.</p></div>`
+    content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(back?.img ?? changed.img)}" alt=""> <span>${esc(info.originalName)} returns</span></header><p>${esc(info.originalName)} returns to its own form${dropped && !info.object ? ` as the ${esc(info.formName)} form drops` : ""}${back ? `, with ${back.system.attributes?.hp?.value ?? "?"} HP` : ""}.</p></div>`
   });
   await changed.delete({ arneyanForce: true, arneyanGrant: true });
   return back;

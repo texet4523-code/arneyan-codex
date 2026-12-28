@@ -18,11 +18,19 @@
  *   { t: "work", uuid, id }              an infusion, gadget or formula it made, off the Workshop list
  *   { t: "workback", uuid, entry }       one it used up, on the list again
  *   { t: "form", uuid }                  a shape it took, dropped
+ *   { t: "slot", uuid, level, written }  a spell slot back (a class item's, or a monster's own); `written`: where a
+ *                                        Wizard's slot was written ({ kind, level, index, at, was })
+ *   { t: "qty", uuid, item, n, label }   n of a stack back (uuid: whose; the last one is made again from `item`)
+ *   { t: "charges", uuid, item, n }      a wand's or staff's charges back (crumbled since: made again)
+ *   { t: "made", uuid, label }           an item it made, gone again
+ *   { t: "coins", uuid, key, n }         coins back
+ *   { t: "summon", uuid, key, tokens }   the creatures it called, dismissed
  */
 import { unset } from "./compat.mjs";
 import { shownName } from "./names.mjs";
 
 const SYS = "arneyan";
+const ORD = ["", "1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th"];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 /* -------------------------------------------- */
@@ -48,6 +56,13 @@ export function costText(counted, cost = 0, { own = "", per = "", extra = [] } =
   parts.push(...extra.filter(Boolean));
   return parts.length ? `Cost: ${parts.join(", ")}` : "No cost";
 }
+/** What a slot costs on a card: "Cost: 1 2nd-level slot (1 left)". Pure. */
+export const slotCost = (level, left) => `Cost: 1 ${ORD[level] ?? level}-level slot (${Math.max(0, Number(left) || 0)} left)`;
+/** What using one of a stack costs: "Cost: 1 Potion of Healing (2 left)", "(the last one)". Pure. */
+const oneOf = name => String(name ?? "").replace(/\b(Arrow|Bolt|Bullet|Stone|Dart)s\b/i, "$1").replace(/\bTorches\b/i, "Torch").replace(/^Candles and Tapers$/i, "Candle");
+export const stackCost = (name, left) => `Cost: 1 ${oneOf(name)} (${left > 0 ? `${left} left` : "the last one"})`;
+/** What charges cost: "Cost: 2 charges (5 of 7 left)". Pure. */
+export const chargeCost = (n, c) => (n > 0 && c?.max ? `Cost: ${n} charge${n === 1 ? "" : "s"} (${Math.max(0, c.value - n)} of ${c.max} left)` : "No cost");
 /** The cost line as the card shows it. */
 export const costHtml = (text) => `<p class="arn-card-cost"><i class="fa-solid fa-coins" inert></i> ${foundry.utils.escapeHTML(String(text ?? ""))}</p>`;
 
@@ -58,7 +73,7 @@ export const costHtml = (text) => `<p class="arn-card-cost"><i class="fa-solid f
 export function cardWhisper(actor, html = "") {
   if (!game.user?.isGM || !actor || actor.type === "character" || actor.hasPlayerOwner) return {};
   // A card with a save for the players to roll, or an effect for them to apply, stays public.
-  if (/arn-save-btn|arn-apply|arn-touch/.test(String(html))) return {};
+  if (/arn-save-btn|arn-apply|arn-touch|arn-scroll-effect/.test(String(html))) return {};
   return { whisper: ChatMessage.getWhisperRecipients("GM").map(u => u.id) };
 }
 
@@ -143,15 +158,19 @@ export function undoChange(e, doc) {
   }
   if (e?.t === "luck") {
     const now = Number(sys.luck?.value) || 0, to = Math.min(20, now + n);
-    return to === now ? null : { update: { "system.luck.value": to }, line: `${to - now} Luck back` };
+    return to === now ? null : { update: { "system.luck.value": Math.max(0, to) }, line: to > now ? `${to - now} Luck back` : `${now - Math.max(0, to)} Luck taken off again` };
   }
   if (e?.t === "count" && KEY.test(String(e.key))) {
     const now = Number(get(flags, e.key)) || 0;
-    return now > 0 ? { update: { [`flags.${SYS}.${e.key}`]: Math.max(0, now - n) }, line: "" } : null;
+    return now > 0 ? { update: { [`flags.${SYS}.${e.key}`]: Math.max(0, now - n) }, line: e.label ? `${e.label} back` : "" } : null;
   }
   if (e?.t === "flag" && KEY.test(String(e.key))) {
     if (!same(get(flags, e.key), e.now)) return null;
     return { update: e.was === null || e.was === undefined ? unset(`flags.${SYS}.${e.key}`) : { [`flags.${SYS}.${e.key}`]: e.was }, line: "" };
+  }
+  if (e?.t === "slot") return slotBack(e, doc);
+  if (e?.t === "coins" && ["cp", "sp", "gp", "pp"].includes(e.key) && n > 0) {
+    return { update: { [`system.currency.${e.key}`]: (Number(sys.currency?.[e.key]) || 0) + n }, line: `${n} ${e.key} back` };
   }
   if (e?.t === "active") return !!sys.active === !!e.was ? null : { update: { "system.active": !!e.was }, line: `${doc.name} switched ${e.was ? "on again" : "off"}` };
   if (e?.t === "stat" && STATS[e.key]) {
@@ -167,6 +186,29 @@ export function undoChange(e, doc) {
     return to === now ? null : { update: { [`system.abilities.${e.key}.burn`]: to }, line: `${now - to} burned ${e.label || e.key} back` };
   }
   return null;
+}
+
+/**
+ * A spell slot back: one off what is spent at its level (nothing, if a rest gave it back already). A Wizard's slot also
+ * holds its spell again, if it is still the one this cast spent. Pure.
+ */
+function slotBack(e, doc) {
+  const lvl = Number(e.level), npc = doc?.type === "npc", path = npc ? "system.spellcasting.used" : "system.slotsUsed";
+  if (!(lvl >= 1 && lvl <= 9)) return null;
+  const used = Array.from({ length: 10 }, (_, i) => Number(get(doc, path)?.[i]) || 0);
+  const line = `1 ${ORD[lvl]}-level slot back`;
+  if (e.written) {
+    const w = JSON.parse(JSON.stringify(doc?.flags?.[SYS]?.written ?? null));
+    const list = e.written.kind === "school" ? w?.school : w?.levels?.[lvl], x = list?.[e.written.index];
+    if (!x?.used || Number(x.at) !== Number(e.written.at)) return null;
+    list[e.written.index] = { ...x, ...(e.written.was ?? {}), used: false, at: 0 };
+    const update = { [`flags.${SYS}.written`]: w };
+    if (e.written.kind !== "school") { used[lvl] = Math.max(0, used[lvl] - 1); update[path] = used; }
+    return { update, line };
+  }
+  if (!(used[lvl] > 0)) return null;
+  used[lvl] -= 1;
+  return { update: { [path]: used }, line };
 }
 
 /** Whose documents a user's Undo may change: their own (an effect goes by the creature it's on; a card by its author). */
@@ -205,6 +247,17 @@ async function undoEntry(e, doc) {
     await doc.setFlag(SYS, "workshop", [...list, e.entry]);
     return `${e.entry.name} on the Workshop list again`;
   }
+  if (e.t === "qty" || e.t === "charges") return itemBack(e, doc);
+  if (e.t === "made") {
+    if (doc.documentName !== "Item") return "";
+    await doc.delete();
+    return `${e.label || doc.name} gone again`;
+  }
+  if (e.t === "summon") {
+    const S = await import("./summons.mjs");
+    const name = await S.undoSummon(doc, S.recKey(e.key), Array.isArray(e.tokens) ? e.tokens : []);
+    return name ? `${name} gone` : "";
+  }
   if (e.t === "form") {
     const { revertTransform } = await import("./transform.mjs");
     if (doc.getFlag?.(SYS, "transform")) await revertTransform(doc);
@@ -215,6 +268,29 @@ async function undoEntry(e, doc) {
   // Marked as an Undo: HP going down isn't a fresh hit, and uses back to full aren't a rest.
   await doc.update(c.update, { arneyanUndo: true });
   return c.line;
+}
+
+/** Some of a stack, or a wand's charges, back on whoever used it: on the item, or on one made again if it's gone. */
+async function itemBack(e, actor) {
+  const data = e.item, n = Math.max(0, Math.floor(Number(e.n) || 0));
+  if (actor.documentName !== "Actor" || !data?._id || !n) return "";
+  const item = actor.items.get(data._id), what = e.label || data.name;
+  if (e.t === "qty") {
+    if (item) await item.update({ "system.quantity": (Number(item.system.quantity) || 0) + n }, { arneyanUndo: true });
+    else await actor.createEmbeddedDocuments("Item", [{ ...data, system: { ...data.system, quantity: n } }], { keepId: true, arneyanUndo: true });
+    return `${n} ${what} back`;
+  }
+  const max = Number((item ?? data).system?.charges?.max) || 0;
+  if (item) {
+    const now = Number(item.system.charges?.value) || 0, to = Math.min(max, now + n);
+    if (to === now) return "";
+    await item.update({ "system.charges.value": to }, { arneyanUndo: true });
+    return `${to - now} charge${to - now === 1 ? "" : "s"} of ${what} back`;
+  }
+  // It crumbled on its last charge: whole again, with the charges it had.
+  await actor.createEmbeddedDocuments("Item", [data], { keepId: true, arneyanUndo: true });
+  const had = Number(data.system?.charges?.value) || n;
+  return `${what} back, with ${had} charge${had === 1 ? "" : "s"}`;
 }
 
 /** May this user take the card's use back: the GM, whoever posted it, or the creature's owner. */
@@ -267,7 +343,7 @@ async function undoNow(message, by) {
   const barred = list.find(x => !mayUndo(x.doc, by));
   if (barred) { if (by === game.user) ui.notifications.warn(`Only ${barred.doc.parent?.name ?? barred.doc.name ?? "that card"}'s owner or the GM can undo this.`); return false; }
   // Something made and used already: its use first, or it would have been free.
-  const used = list.find(x => x.e?.t === "work" && x.doc && !(x.doc.getFlag?.(SYS, "workshop") ?? []).some(w => w.id === x.e.id));
+  const used = list.find(x => (x.e?.t === "work" && x.doc && !(x.doc.getFlag?.(SYS, "workshop") ?? []).some(w => w.id === x.e.id)) || (x.e?.t === "made" && !x.doc));
   if (used) { if (by === game.user) ui.notifications.warn("What it made is used or gone already. Undo its use first."); return false; }
   // The effects its Apply buttons put on others, whoever pressed them.
   const linked = await linkedReports(message);

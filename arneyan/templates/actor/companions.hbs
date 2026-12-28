@@ -3,6 +3,7 @@
 <section class="arn-card-block arn-companion-of">
   <div class="arn-block-label">{{companionOf.kind}}</div>
   <p class="arn-tiny">{{companionOf.label}} of {{#if companionOf.id}}<a data-action="companionMaster" data-master-id="{{companionOf.id}}">{{companionOf.name}}</a>{{else}}{{companionOf.name}}{{/if}}</p>
+  {{#if companionOf.lasts}}<p class="arn-tiny"><strong>Lasts:</strong> {{companionOf.lasts}}</p>{{/if}}
   {{#if companionOf.text}}<p class="arn-tiny arn-muted">{{companionOf.text}}</p>{{/if}}
 </section>
 {{/if}}
@@ -25,22 +26,24 @@
   {{else}}
   <p class="arn-tiny arn-muted">None. Add a familiar, companion or mount, or drop a creature here.</p>
   {{/each}}
-  {{#if summon}}
+  {{#each summons}}
   <div class="arn-comp arn-comp-summon">
     <i class="fa-solid fa-dragon"></i>
-    <div class="arn-comp-main"><div class="arn-comp-name">{{summon.name}}</div><div class="arn-tiny arn-muted">{{summon.source}}{{#if summon.left}} · {{summon.left}}{{/if}}{{#if summon.concentration}} · concentrating{{/if}}</div></div>
-    {{#if @root.editable}}<span class="arn-comp-ctl"><a data-action="summonDismiss" data-tooltip="Dismiss it"><i class="fa-solid fa-xmark"></i></a></span>{{/if}}
+    <div class="arn-comp-main"><div class="arn-comp-name">{{name}}</div><div class="arn-tiny arn-muted">{{source}}{{#if left}} · {{left}}{{/if}}{{#if concentration}} · concentrating{{/if}}</div></div>
+    {{#if @root.editable}}<span class="arn-comp-ctl"><a data-action="summonDismiss" data-key="{{key}}" data-tooltip="Dismiss it"><i class="fa-solid fa-xmark"></i></a></span>{{/if}}
   </div>
-  {{/if}}
+  {{/each}}
 </section>
 {{else}}
-{{#if summon}}
+{{#if summons.length}}
 <section class="arn-card-block">
   <div class="arn-block-label">Summoned</div>
+  {{#each summons}}
   <div class="arn-comp arn-comp-summon"><i class="fa-solid fa-dragon"></i>
-    <div class="arn-comp-main"><div class="arn-comp-name">{{summon.name}}</div><div class="arn-tiny arn-muted">{{summon.source}}{{#if summon.left}} · {{summon.left}}{{/if}}</div></div>
-    {{#if @root.editable}}<span class="arn-comp-ctl"><a data-action="summonDismiss" data-tooltip="Dismiss it"><i class="fa-solid fa-xmark"></i></a></span>{{/if}}
+    <div class="arn-comp-main"><div class="arn-comp-name">{{name}}</div><div class="arn-tiny arn-muted">{{source}}{{#if left}} · {{left}}{{/if}}</div></div>
+    {{#if @root.editable}}<span class="arn-comp-ctl"><a data-action="summonDismiss" data-key="{{key}}" data-tooltip="Dismiss it"><i class="fa-solid fa-xmark"></i></a></span>{{/if}}
   </div>
+  {{/each}}
 </section>
 {{/if}}
 {{/if}}

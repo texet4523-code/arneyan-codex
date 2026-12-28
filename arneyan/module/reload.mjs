@@ -11,6 +11,7 @@
  * the last (a 1-round reload started this turn fires next turn). Out of a fight a reload is done at once.
  */
 import { firearmOf } from "./combat.mjs";
+import { spendCard } from "./usecard.mjs";
 
 const SYS = "arneyan";
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
@@ -123,7 +124,7 @@ export async function startReload(item, { inCombat = null } = {}) {
   const rounds = reloadRounds(item, actor);
   if (!fighting || !rounds) {
     await item.setFlag(SYS, "ammo", { loaded: a.capacity, reloading: 0 });
-    await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>${esc(actor?.name ?? "")} reloads ${esc(item.name)}.</p>` });
+    await spendCard(item, { title: `Reload: ${item.name}`, cost: "No cost", text: `${actor?.name ?? ""} reloads ${item.name}.` });
     return ammoOf(item);
   }
   // Started outside the wielder's own turn: their next turn's action is the first.
@@ -133,7 +134,7 @@ export async function startReload(item, { inCombat = null } = {}) {
   const more = rounds - 1;
   const first = offTurn ? "their next turn's action" : "this turn's action";
   const then = more ? ` and ${more === 1 ? "the turn after's" : `the next ${more} turns'`}` : "";
-  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>${esc(actor?.name ?? "")} reloads ${esc(item.name)}: ${first}${then}, then it's ready to fire. Moving is still fine.</p>` });
+  await spendCard(item, { title: `Reload: ${item.name}`, cost: `Cost: ${rounds} action${rounds === 1 ? "" : "s"}`, text: `${actor?.name ?? ""} reloads ${item.name}: ${first}${then}, then it's ready to fire. Moving is still fine.` });
   return ammoOf(item);
 }
 
@@ -143,8 +144,8 @@ export async function advanceReloads(actor) {
     const a = ammoOf(item);
     const left = a.reloading - 1;
     await item.setFlag(SYS, "ammo", { loaded: left ? a.loaded : a.capacity, reloading: left });
-    await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }),
-      content: `<p>${esc(actor.name)} ${left ? `keeps reloading ${esc(item.name)}: this turn's action${left > 1 ? ` (${left - 1} more after this)` : ""}, ready to fire next turn` : `has reloaded ${esc(item.name)}: ready to fire`}.</p>` });
+    await spendCard(item, { title: `Reload: ${item.name}`, cost: left ? "Cost: this turn's action" : "No cost",
+      text: `${actor.name} ${left ? `keeps reloading ${item.name}: this turn's action${left > 1 ? ` (${left - 1} more after this)` : ""}, ready to fire next turn` : `has reloaded ${item.name}: ready to fire`}.` });
   }
 }
 

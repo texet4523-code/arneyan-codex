@@ -1,0 +1,146 @@
+{
+ "_id": "FcfSM0OpPsyOdzSt",
+ "_key": "!items!FcfSM0OpPsyOdzSt",
+ "name": "Circle Mage (Wizard)",
+ "type": "kit",
+ "img": "systems/arneyan/assets/icons/kit-wizard-face.svg",
+ "system": {
+  "description": "<p>You were taught that the strongest magic is done together: in a chanting hall, on a ship's deck, or by a village that meets on the same hill every year.</p><ul><li><strong>Reshapes:</strong> your rituals.</li><li><strong>Many Hands:</strong> when you cast a ritual, up to your Intelligence modifier + 1 willing creatures within <strong>10ft</strong> (minimum 1) can help for the whole casting. They need no magic of their own, and they are your circle until your next long rest.<ul><li>If the ritual is of 4th level or lower and affects only you or one willing creature, it affects each helper as well.</li><li>When you lead a Great Ritual, one helper can roll their check again.</li></ul></li><li><strong>Linked Voices:</strong> once per encounter, when you cast a spell from a slot, you can cast it as if you stood in the space of one of your circle within <strong>60ft</strong>.<ul><li>9th level: twice per encounter.</li></ul></li><li><strong>Old Chalk:</strong> <strong>ten minutes</strong> at the site of a ritual tells you what it was for, how many took part, and roughly how long ago.</li></ul>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/classes/wizard"
+  },
+  "className": "Wizard",
+  "features": [
+   {
+    "name": "Reshapes",
+    "level": 1,
+    "description": "<p>Your rituals.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": "",
+    "rules": [],
+    "toggle": false,
+    "active": false
+   },
+   {
+    "name": "Many Hands",
+    "level": 1,
+    "description": "<p>When you cast a ritual, up to your Intelligence modifier + 1 willing creatures within <strong>10ft</strong> (minimum 1) can help for the whole casting. They need no magic of their own, and they are your circle until your next long rest.</p><p>If the ritual is of 4th level or lower and affects only you or one willing creature, it affects each helper as well.</p><p>When you lead a Great Ritual, one helper can roll their check again.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": "",
+    "activities": [
+     {
+      "name": "Many Hands",
+      "kind": "note",
+      "formula": "max(1, @int.mod + 1)",
+      "damageType": "",
+      "ability": "",
+      "save": "",
+      "text": "As you cast a ritual, up to this many willing creatures within 10ft help for the whole casting: target them and press Apply. They are your circle until your next long rest. If the ritual is of 4th level or lower and affects only you or one willing creature, it affects each helper as well. When you lead a Great Ritual, one helper can roll their check again.",
+      "minLevel": 0,
+      "maxLevel": 0,
+      "cost": 0,
+      "per": "",
+      "target": "",
+      "removeConditions": false,
+      "bonus": "",
+      "count": "",
+      "weapons": "",
+      "disadvantage": "",
+      "disUntil": 0,
+      "damageBonus": "",
+      "noStack": "",
+      "targetLevel": "",
+      "reaction": false,
+      "noDamage": false,
+      "effect": "",
+      "spendAny": false
+     }
+    ],
+    "applies": [
+     {
+      "name": "Circle",
+      "target": "target",
+      "rounds": "0",
+      "statuses": [],
+      "rules": []
+     }
+    ]
+   },
+   {
+    "name": "Linked Voices",
+    "level": 1,
+    "description": "<p>Once per encounter, when you cast a spell from a slot, you can cast it as if you stood in the space of one of your circle within <strong>60ft</strong>.</p><p>9th level: twice per encounter.</p>",
+    "uses": {
+     "value": 1,
+     "max": 1,
+     "per": "encounter",
+     "formula": "1:1, 9:2"
+    },
+    "save": "",
+    "activities": [
+     {
+      "name": "Linked Voices",
+      "kind": "note",
+      "formula": "",
+      "damageType": "",
+      "ability": "",
+      "save": "",
+      "text": "As you cast a spell from a slot, cast it as if you stood in the space of one of your circle within 60ft.",
+      "minLevel": 0,
+      "maxLevel": 0,
+      "cost": 1,
+      "per": "",
+      "target": "",
+      "removeConditions": false,
+      "bonus": "",
+      "count": "",
+      "weapons": "",
+      "disadvantage": "",
+      "disUntil": 0,
+      "damageBonus": "",
+      "noStack": "",
+      "targetLevel": "",
+      "reaction": false,
+      "noDamage": false,
+      "effect": "",
+      "spendAny": false
+     }
+    ],
+    "rules": [],
+    "toggle": false,
+    "active": false
+   },
+   {
+    "name": "Old Chalk",
+    "level": 1,
+    "description": "<p>Ten minutes at the site of a ritual tells you what it was for, how many took part, and roughly how long ago.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": "",
+    "rules": [],
+    "toggle": false,
+    "active": false
+   }
+  ]
+ },
+ "effects": [],
+ "folder": "VgY1bC87fOK4H2sj",
+ "sort": 7,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

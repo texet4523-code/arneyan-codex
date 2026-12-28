@@ -14,7 +14,7 @@
  * Creating, placing and letting go of a companion goes through the GM (players can't create actors or tokens).
  */
 import { ARNEYAN } from "./config.mjs";
-import { freeSpots } from "./summons.mjs";
+import { freeSpots, summonHead } from "./summons.mjs";
 
 const SYS = "arneyan";
 const SOCKET = `system.${SYS}`;
@@ -58,6 +58,8 @@ export const COMPANION_PRESETS = {
     text: "Its Bestiary stat block, unchanged." }
 };
 
+/** How long a companion stays, for its sheet and its window (the Sheet & Card Standard, sections 5 and 7). Pure. */
+export const lastsText = kind => (kind === "illusion" ? "Until it is destroyed or you let it go" : kind === "undead" ? "Until it is destroyed or dismissed" : "Until it dies or you let it go");
 const KIND_LABEL = { familiar: "Familiar", companion: "Companion", mount: "Mount", construct: "Construct", pet: "Pet", undead: "Undead", illusion: "Phantasm" };
 
 /* -------------------------------------------- */
@@ -239,7 +241,8 @@ export async function addCompanion(master, dropped = null, { only = "" } = {}) {
     const names = [...new Set([...(dropped ? [dropped.name] : []), ...(p.suggest ?? [])])];
     return names.map(n => byName.get(n) ?? (dropped?.name === n ? { uuid: dropped.uuid, name: n } : null)).filter(Boolean).map(e => `<option value="${esc(e.uuid)}">${esc(e.name)}</option>`).join("");
   };
-  const content = `<div class="arn-comp-dialog"><fieldset>${presetRows}</fieldset>
+  const first = presets[0];
+  const content = `<div class="arn-comp-dialog">${summonHead({ cost: "Nothing here: pay what the spell or feature asks", many: "1", where: "On the sheet's Companions box; its map button puts it beside you", lasts: lastsText(first?.kind) })}<fieldset>${presetRows}</fieldset>
     <label>Creature <select name="creature"></select></label>
     <label class="arn-comp-count">How many (raised undead: one corpse each) <input type="number" name="count" value="1" min="1" max="20"></label>
     <p class="arn-muted">Or drag any creature from the Bestiary onto the Companions box on the sheet.</p></div>`;
@@ -251,7 +254,9 @@ export async function addCompanion(master, dropped = null, { only = "" } = {}) {
       const root = dialog?.element ?? event?.target?.element;
       const sel = root?.querySelector("select[name=creature]");
       const count = root?.querySelector(".arn-comp-count");
-      const fill = () => { const key = root.querySelector("input[name=preset]:checked")?.value; const p = COMPANION_PRESETS[key]; if (sel && p) sel.innerHTML = options(p); if (count) count.hidden = !p?.undead; };
+      const fill = () => { const key = root.querySelector("input[name=preset]:checked")?.value; const p = COMPANION_PRESETS[key]; if (sel && p) sel.innerHTML = options(p); if (count) count.hidden = !p?.undead;
+        const set = (k, t) => { const el = root.querySelector(`.arn-summon-head [data-row="${k}"]`); if (el) el.textContent = t; };
+        set("lasts", lastsText(p?.kind)); set("many", p?.undead ? "One for each corpse" : "1"); };
       root?.querySelectorAll("input[name=preset]").forEach(r => r.addEventListener("change", fill));
       if (root) fill();
     }
@@ -350,7 +355,7 @@ async function createCompanion(master, presetKey, { creatureUuid = "", chassis =
   for (const [k, v] of Object.entries(companionStats(presetKey, master, data.system, { attributes: { hp: { value: 0, max: 0 } } }))) foundry.utils.setProperty(data, k, v);
   if (presetKey === "raisedUndead" && classLevel(master, "Necromancer") >= 6) data.items = [...(data.items ?? []).filter(i => i.name !== AURA_NAME), auraItem(master)];
   const made = await Actor.create(data, { arneyanGrant: true });
-  ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: master }), content: `<div class="arn-card"><p><i class="fa-solid fa-paw"></i> ${esc(master.name)} gains ${esc(made.name)}: ${esc(preset.label)}.</p></div>` });
+  ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: master }), content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(made.img)}" alt=""> <span>${esc(made.name)}</span></header><div class="arn-card-meta">${esc(preset.label)}</div><p>${esc(master.name)} gains ${esc(made.name)}. ${esc(lastsText(preset.kind))}.</p></div>` });
   return made;
 }
 
@@ -394,11 +399,11 @@ async function onSocket(msg, senderId) {
       }
       const master = game.actors.get(comp.flags[SYS].companion.master);
       await comp.delete({ arneyanForce: true });
-      ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: master }), content: `<div class="arn-card"><p><i class="fa-solid fa-paw"></i> ${esc(comp.name)} leaves ${esc(master?.name ?? "its master")}.</p></div>` });
+      ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: master }), content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-paw"></i> <span>${esc(comp.name)} leaves</span></header><p>${esc(comp.name)} leaves ${esc(master?.name ?? "its master")}.</p></div>` });
     }
   } catch (err) {
     console.warn("Arneyan | companion", err);
-    ChatMessage.create({ whisper: [senderId, game.user.id], content: `<p>${esc(err.message)}</p>` });
+    ChatMessage.create({ whisper: [senderId, game.user.id], content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-paw"></i> <span>No companion added</span></header><p>${esc(err.message)}</p></div>` });
   }
 }
 
@@ -449,7 +454,7 @@ export function companionContext(actor) {
   if (info) {
     const master = globalThis.game?.actors?.get?.(info.master);
     const p = COMPANION_PRESETS[info.preset];
-    return { companionOf: { name: master?.name ?? "someone no longer here", id: master?.id ?? "", label: p?.label ?? KIND_LABEL[info.kind] ?? "Companion", text: p?.text ?? "", kind: KIND_LABEL[info.kind] ?? "Companion" } };
+    return { companionOf: { name: master?.name ?? "someone no longer here", id: master?.id ?? "", label: p?.label ?? KIND_LABEL[info.kind] ?? "Companion", lasts: lastsText(info.kind), text: p?.text ?? "", kind: KIND_LABEL[info.kind] ?? "Companion" } };
   }
   if (actor?.type !== "character") return {};
   const list = companionsOf(actor).map(c => {

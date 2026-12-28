@@ -123,7 +123,7 @@ assert.equal(chat.slice(before).filter(m => m.whisper).length, 1, "only once");
 await advanceTime(10 * 60); await settle();
 assert.equal(torches.system.quantity, 1, "a burnt-out torch is used up");
 assert.equal(torches.system.light.lit, false); assert.equal(torches.system.light.left, null); assert.equal(torches.system.light.warned, false);
-assert.ok(chat.at(-1).content.includes("Brannoc's Torches burns out."));
+assert.ok(chat.at(-1).content.includes("Brannoc&#39;s Torches burns out."));
 assert.equal(G.lightLeft(torches.system.light), HOUR);
 
 // A lantern just goes out, and won't light again until the GM gives it time.

@@ -390,7 +390,7 @@ for (const f of ["module/gmtools.mjs", "module/treasure.mjs", "module/hazards.mj
   assert.deepEqual(aria.items, added.items, "Buy adds exactly what Add does");
   assert.equal(aria.items[0]._stats.compendiumSource, rope.uuid);
   assert.ok(!("_id" in aria.items[0]) && aria.items[0].folder === null);
-  assert.equal(chat.at(-1).content, "<p>Aria buys Rope for 2 gp. 8 gp, 5 sp, 3 cp left.</p>");
+  assert.match(chat.at(-1).content, /Cost: 2 gp \(8 gp, 5 sp, 3 cp left\)[\s\S]*Aria buys Rope\./);
   // Gold short but platinum covers it, with change in gold.
   const plat = buyer({ pp: 1, gp: 1 });
   assert.equal(await B.buyItem(plat, entry("Lantern", "5 gp")), true);

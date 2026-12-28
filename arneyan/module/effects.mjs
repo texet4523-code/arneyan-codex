@@ -1125,6 +1125,6 @@ export async function endOnAction(actor, what) {
   if (!gone.length) return [];
   await actor.deleteEmbeddedDocuments("ActiveEffect", gone.map(e => e.id)).catch(() => null);
   const names = [...new Set(gone.map(e => e.name))];
-  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>${foundry.utils.escapeHTML(actor.name)} ${what === "cast" ? "casts" : "attacks"}: ${foundry.utils.escapeHTML(names.join(", "))} ends.</p>` }).catch(() => null);
+  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="arn-card"><header class="arn-card-title"><i class="fa-solid fa-hourglass-end"></i> <span>${foundry.utils.escapeHTML(names.join(", "))} ends</span></header><p>${foundry.utils.escapeHTML(actor.name)} ${what === "cast" ? "casts" : "attacks"}: ${foundry.utils.escapeHTML(names.join(", "))} ends.</p></div>` }).catch(() => null);
   return names;
 }

@@ -8,6 +8,9 @@
  * Only what's on the weapon is stored: flags.arneyan.poison = { name, img, dc, damage, half, poisoned, hits, edge, until }.
  */
 
+import { costHtml, noteSpend, spendCard, spentFlags, stackCost, startReceipt } from "./usecard.mjs";
+import { shownName } from "./names.mjs";
+
 const SYS = "arneyan";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const strip = html => String(html ?? "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
@@ -77,14 +80,15 @@ export async function coatWeapon(item, event) {
   if (pick.drink) { const { consume } = await import("./gear.mjs"); return consume(item); }
   const weapon = actor.items.get(pick.weapon);
   if (!weapon) return null;
+  const receipt = startReceipt(item), was = weapon.flags?.[SYS]?.poison ?? null;
   const coat = coatFor(actor, { ...p, img: item.img }, game.time?.worldTime ?? 0);
   await weapon.setFlag(SYS, "poison", coat);
   const left = (item.system.quantity ?? 1) - 1;
+  noteSpend(item, { t: "flag", uuid: weapon.uuid, key: "poison", was, now: coat });
+  noteSpend(item, { t: "qty", uuid: actor.uuid, item: item.toObject(), n: 1, label: item.name });
   if (left > 0) await item.update({ "system.quantity": left }); else await item.delete();
-  await ChatMessage.create({
-    speaker: ChatMessage.getSpeaker({ actor }),
-    content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(item.img)}" alt=""> <span>${esc(item.name)} on ${esc(weapon.name)}</span></header>
-      <p>${esc(actor.name)} coats ${esc(weapon.name)}. It lasts for the next ${coat.hits === 1 ? "hit" : `${coat.hits} hits`} or 1 minute.${coat.edge ? " Poisoner's Edge: the target saves with Disadvantage." : ""}</p></div>`
+  await spendCard(item, { title: `${item.name} on ${weapon.name}`, cost: stackCost(item.name, left), receipt,
+    html: `<p>${esc(actor.name)} coats ${esc(weapon.name)}. It lasts for the next ${coat.hits === 1 ? "hit" : `${coat.hits} hits`} or 1 minute.${coat.edge ? " Poisoner's Edge: the target saves with Disadvantage." : ""}</p>`
   });
   return weapon;
 }
@@ -111,6 +115,7 @@ export async function poisonHit(actor, weapon, target, coat = null) {
   const same = !!now && now.name === p.name && Number(now.until) === Number(p.until);
   if (!same) { ui.notifications.warn(`The ${p.name} on ${weapon?.name ?? "the weapon"} is used up or gone.`); return false; }
   const left = Number(now.hits) - 1;
+  const entry = { t: "flag", uuid: weapon.uuid, key: "poison", was: now, now: left > 0 ? { ...now, hits: left } : null };
   if (weapon.isOwner) {
     if (left > 0) await weapon.setFlag(SYS, "poison", { ...now, hits: left });
     else await weapon.unsetFlag(SYS, "poison");
@@ -118,8 +123,9 @@ export async function poisonHit(actor, weapon, target, coat = null) {
   const html = await foundry.applications.ux.TextEditor.implementation.enrichHTML(poisonCardHtml(p, target));
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
-    content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(p.img || weapon.img)}" alt=""> <span>${esc(p.name)}${target ? ` on ${esc(target.name)}` : ""}</span></header>${html}
-      <p class="arn-card-meta">${left > 0 ? `${left} more hit${left === 1 ? "" : "s"} left on ${esc(weapon.name)}.` : `The poison on ${esc(weapon.name)} is used up.`}</p></div>`
+    content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(p.img || weapon.img)}" alt=""> <span>${esc(p.name)}${target ? ` on ${esc(shownName(target))}` : ""}</span></header>
+      ${costHtml(`Cost: 1 hit of the poison (${left > 0 ? `${left} left on ${weapon.name}` : "used up"})`)}${html}</div>`,
+    flags: { [SYS]: spentFlags({ entries: weapon.isOwner ? [entry] : [] }) }
   });
   return true;
 }
@@ -136,15 +142,17 @@ export function lethalDoseFree(actor) {
 
 export async function lethalDose(actor, target) {
   const fight = game.combat?.started ? game.combat.id : "none";
+  const was = actor.getFlag?.(SYS, "lethalDose") ?? null;
   if (actor.isOwner) await actor.setFlag(SYS, "lethalDose", fight).catch(() => null);
   const dc = actor.system?.classDC || "";
   const item = features(actor).find(i => i.name === "Lethal Dose");
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
-    content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(item?.img ?? "")}" alt=""> <span>Lethal Dose${target ? ` on ${esc(target.name)}` : ""}</span></header>
+    content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(item?.img ?? "")}" alt=""> <span>Lethal Dose${target ? ` on ${esc(shownName(target))}` : ""}</span></header>${item?.levelLabel ? `<div class="arn-card-meta">${esc(item.levelLabel)}</div>` : ""}${costHtml("Cost: once per encounter")}
       <p>The first hit this encounter with a poisoned weapon: +1d6 poison damage. A Fortitude save against the Class Save DC negates it.</p>
       <div class="arn-card-buttons"><button type="button" class="arn-save-btn" data-save="fort" data-dc="${dc}" data-source="Lethal Dose"${target ? ` data-actor-uuid="${esc(target.uuid)}"` : ""}><i class="fa-solid fa-shield-halved"></i> Fortitude save${dc ? ` DC ${dc}` : ""}</button>
-      <button type="button" class="arn-env-damage" data-formula="1d6" data-type="poison" data-label="Lethal Dose"><i class="fa-solid fa-skull-crossbones"></i> 1d6 poison damage (on a failure)</button></div></div>`
+      <button type="button" class="arn-env-damage" data-formula="1d6" data-type="poison" data-label="Lethal Dose"><i class="fa-solid fa-skull-crossbones"></i> 1d6 poison damage (on a failure)</button></div></div>`,
+    flags: { [SYS]: spentFlags({ entries: actor.isOwner ? [{ t: "flag", uuid: actor.uuid, key: "lethalDose", was, now: fight }] : [] }) }
   });
   return true;
 }

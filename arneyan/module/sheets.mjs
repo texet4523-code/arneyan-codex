@@ -176,6 +176,17 @@ export function resourceStrip(actor, sections = []) {
     out.push({ label: withSlots.length > 1 ? `${c.name} slots` : "Slots", value: lv.map(l => `${ORD[l.level]} <strong>${e(l.left)}</strong>/${e(l.total)}`).join(" · "), tip: "Spell slots left today", low: lv.every(l => !l.left) });
   }
   const items = [...(actor.items ?? [])];
+  // A monster, summons or companion (section 5): what it can use so many times a day or an encounter, and no Luck.
+  if (actor.type === "npc") {
+    const when = { day: "a day", encounter: "an encounter", rest: "a long rest" };
+    for (const i of items) {
+      const s = i.system ?? {}, max = Number(s.uses?.max) || 0;
+      if (["ability", "feat"].includes(i.type) && max > 0) out.push({ label: i.name, value: `<strong>${e(s.uses.value ?? 0)}</strong>/${e(max)}`, tip: `Uses ${when[s.uses.per] ?? "left"}`, low: !(Number(s.uses.value) > 0) });
+      const per = i.type === "spell" ? Number(String(i.flags?.arneyan?.frequency ?? "").match(/^(\d+)\/day/i)?.[1]) || 0 : 0;
+      if (per) { const left = Math.max(0, per - (Number(i.flags.arneyan.used) || 0)); out.push({ label: i.name, value: `<strong>${left}</strong>/${per}`, tip: "Castings left today", low: !left }); }
+    }
+    return out;
+  }
   const pools = new Set(items.map(i => String(i.system?.uses?.pool ?? "").trim()).filter(Boolean));
   for (const name of pools) {
     const p = items.find(i => ["ability", "feat"].includes(i.type) && i.name === name && Number(i.system?.uses?.max) > 0);
@@ -644,6 +655,7 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
       // Starting gold: once rolled, only the GM sees the button (players can't farm it).
       context.canStartingGold = this.isEditable && canRunStartingWealth(actor, game.user);
     } else {
+      context.strip = resourceStrip(actor, spellSections);
       context.desc = await enrich(system.details.description);
       context.treasure = await enrich(system.details.treasure);
     }

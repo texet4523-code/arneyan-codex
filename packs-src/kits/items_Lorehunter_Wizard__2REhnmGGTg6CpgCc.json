@@ -1,0 +1,150 @@
+{
+ "_id": "2REhnmGGTg6CpgCc",
+ "_key": "!items!2REhnmGGTg6CpgCc",
+ "name": "Lorehunter (Wizard)",
+ "type": "kit",
+ "img": "systems/arneyan/assets/icons/kit-wizard-face.svg",
+ "system": {
+  "description": "<p>You learned your magic from what the dead left behind: tombs, drowned libraries, a rival's satchel. The Silver Tower pays people like you to fetch what is still up in its higher floors, and most don't come back.</p><ul><li><strong>Reshapes:</strong> your Decipher and Open Slots.</li><li><strong>Straight from the Page:</strong> you have Decipher from 1st level, and from 3rd level it takes you <strong>1 minute</strong> instead of 10. You can leave one more slot empty than other Wizards. When you fill an empty slot, you can use any spell you have deciphered in a scroll or spellbook you're carrying, if Decipher would let you copy it. The writing isn't used up.<ul><li>9th level: a spell you learn by watching it cast can fill an empty slot at once, before you've copied it.</li></ul></li><li><strong>Ruin Sense:</strong> <strong>ten minutes</strong> in a ruin, a tomb or an abandoned place tells you who built it, roughly how long ago, and whether any magic is still at work there.</li></ul>",
+  "source": {
+   "book": "phb",
+   "page": 0,
+   "url": "https://arneyan-wiki.pages.dev/#/rules/classes/wizard"
+  },
+  "className": "Wizard",
+  "features": [
+   {
+    "name": "Reshapes",
+    "level": 1,
+    "description": "<p>Your Decipher and Open Slots.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": "",
+    "rules": [],
+    "toggle": false,
+    "active": false
+   },
+   {
+    "name": "Straight from the Page",
+    "level": 1,
+    "description": "<p>You have Decipher from 1st level, and from 3rd level it takes you <strong>1 minute</strong> instead of 10.</p><ul><li>You can leave one more slot empty than other Wizards.</li><li>When you fill an empty slot, you can use any spell you have deciphered in a scroll or spellbook you're carrying, if Decipher would let you copy it.</li><li>The writing isn't used up.</li></ul><p>9th level: a spell you learn by watching it cast can fill an empty slot at once, before you've copied it.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": "",
+    "activities": [
+     {
+      "name": "Fill an empty slot",
+      "kind": "note",
+      "formula": "",
+      "damageType": "",
+      "ability": "",
+      "save": "",
+      "text": "Fill an empty slot with a spell you have deciphered in a scroll or spellbook you're carrying, as you cast it. The writing isn't used up.",
+      "minLevel": 0,
+      "maxLevel": 0,
+      "cost": 0,
+      "per": "",
+      "target": "",
+      "removeConditions": false,
+      "bonus": "",
+      "count": "",
+      "weapons": "",
+      "disadvantage": "",
+      "disUntil": 0,
+      "damageBonus": "",
+      "noStack": "",
+      "targetLevel": "",
+      "reaction": false,
+      "noDamage": false,
+      "effect": "",
+      "spendAny": false
+     },
+     {
+      "name": "Decipher (10 minutes)",
+      "kind": "note",
+      "formula": "",
+      "damageType": "",
+      "ability": "",
+      "save": "",
+      "text": "After 10 minutes with any arcane writing you can read it, and you learn which spells or effects it holds without triggering them.",
+      "minLevel": 0,
+      "maxLevel": 2,
+      "cost": 0,
+      "per": "",
+      "target": "",
+      "removeConditions": false,
+      "bonus": "",
+      "count": "",
+      "weapons": "",
+      "disadvantage": "",
+      "disUntil": 0,
+      "damageBonus": "",
+      "noStack": "",
+      "targetLevel": "",
+      "reaction": false,
+      "noDamage": false,
+      "effect": "",
+      "spendAny": false
+     },
+     {
+      "name": "Decipher (1 minute)",
+      "kind": "note",
+      "formula": "",
+      "damageType": "",
+      "ability": "",
+      "save": "",
+      "text": "After 1 minute with any arcane writing you can read it, and you learn which spells or effects it holds without triggering them.",
+      "minLevel": 3,
+      "maxLevel": 0,
+      "cost": 0,
+      "per": "",
+      "target": "",
+      "removeConditions": false,
+      "bonus": "",
+      "count": "",
+      "weapons": "",
+      "disadvantage": "",
+      "disUntil": 0,
+      "damageBonus": "",
+      "noStack": "",
+      "targetLevel": "",
+      "reaction": false,
+      "noDamage": false,
+      "effect": "",
+      "spendAny": false
+     }
+    ],
+    "rules": [],
+    "toggle": false,
+    "active": false
+   },
+   {
+    "name": "Ruin Sense",
+    "level": 1,
+    "description": "<p>Ten minutes in a ruin, a tomb or an abandoned place tells you who built it, roughly how long ago, and whether any magic is still at work there.</p>",
+    "uses": {
+     "value": 0,
+     "max": 0,
+     "per": ""
+    },
+    "save": "",
+    "rules": [],
+    "toggle": false,
+    "active": false
+   }
+  ]
+ },
+ "effects": [],
+ "folder": "VgY1bC87fOK4H2sj",
+ "sort": 6,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

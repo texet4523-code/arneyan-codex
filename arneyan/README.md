@@ -1,6 +1,37 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.221 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.222 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.222
+
+The Sheet & Card Standard, the last groups: items, spells, monsters and summons. And three Wizard kits (HB 0.10.202).
+
+**Items**
+
+- **Potions, oils and flasks post one card:** what it cost ("Cost: 1 Healing Potion (2 left)"), the healing roll and what it did. Undo gives the potion back and takes off what it did.
+- **Wands, staffs and scrolls** show their charges or the scroll as the cost, with Undo. If a wand crumbled on that charge, Undo brings it back.
+- **Arrows and bolts:** the attack card says what it cost ("Cost: 1 Arrow (19 left)"), and Undo gives the arrow back.
+- **Poisons, reloading, lights, buying from the Catalogue, writing a scroll and splintering a shield** each have a proper card.
+
+**Spells**
+
+- **Every spell card has a cost line:** "Cost: 1 2nd-level slot (1 left)", or "No cost" for a cantrip or a ritual.
+- **Undo on a spell** gives the slot back, ends its concentration and takes off what it put on you. A Wizard's slot holds its spell again.
+- **Metamagic goes on the card that paid for it,** instead of a second card.
+
+**Monsters and summons**
+
+- **A monster's sheet has the resource strip:** HP, slots, and uses left of its powers and spells.
+- **A summoned creature's sheet says who called it and how long it lasts.** A companion's says how long it stays.
+- **Every summon window starts the same way:** cost, how many, where, how long and when they act. The Pact Summons cost follows the servant you pick.
+- **Undo on a summons** sends the creatures away and gives back the slot, the Patron Favour or the use.
+- **Call the Rabble's minions** now show on the Warlock's sheet, with a button to dismiss them.
+
+**Wizard kits**
+
+- **Court Mage, reworked:** Household marks the allies you name, and the range warning lets your Touch spells reach them from up to 60ft. At Your Word is offered on the card of a spell cast from a slot. A Court Mage already in play is updated.
+- **Lorehunter, new:** one more empty slot when you write your slots, and Straight from the Page fills one from a scroll or spellbook you carry.
+- **Circle Mage, new:** Many Hands marks your circle, and Linked Voices is offered on the card of a spell cast from a slot.
 
 ## What's new in 0.10.221
 

@@ -158,7 +158,6 @@
         <div class="arn-bar"><div style="width: {{xpPct}}%"></div></div>
         {{#if levelReady}}{{#if editable}}<a class="arn-btn small arn-levelup-ready" data-action="levelUpReady" data-tooltip="Enough XP for the next level: spend it on one level"><i class="fa-solid fa-circle-up"></i> Level up</a>{{else}}<span class="arn-chip strong"><i class="fa-solid fa-circle-up"></i> Ready to level up</span>{{/if}}{{/if}}
       </div>
-      {{#if strip.length}}<div class="arn-strip" aria-label="Resources">{{#each strip}}<span class="arn-strip-item{{#if low}} low{{/if}}" {{#if tip}}data-tooltip="{{tip}}"{{/if}}><span class="arn-strip-label">{{label}}</span> {{{value}}}</span>{{/each}}</div>{{/if}}
       {{else}}
       <div class="arn-subline">
         {{#if editMode}}
@@ -177,6 +176,7 @@
         {{/if}}
       </div>
       {{/if}}
+      {{#if strip.length}}<div class="arn-strip" aria-label="Resources">{{#each strip}}<span class="arn-strip-item{{#if low}} low{{/if}}" {{#if tip}}data-tooltip="{{tip}}"{{/if}}><span class="arn-strip-label">{{label}}</span> {{{value}}}</span>{{/each}}</div>{{/if}}
       {{#if shapeOut}}<div class="arn-shape-banner"><i class="fa-solid fa-paw"></i> <span><strong>{{actor.name}}</strong> is out in another form (<strong>{{shapeOut.name}}</strong>): its token is the form until it returns. This sheet is its own form, unchanged.</span><a class="arn-btn small" data-action="openShape" data-actor-id="{{shapeOut.id}}"><i class="fa-solid fa-up-right-from-square"></i> Open the form</a>{{#if editable}}<a class="arn-btn small" data-action="revertShapeOut" data-actor-id="{{shapeOut.id}}"><i class="fa-solid fa-rotate-left"></i> Return to own form</a>{{/if}}</div>{{/if}}
       {{#if transformed}}<div class="arn-shape-banner"><i class="fa-solid fa-paw"></i> <span><strong>{{transformed.originalName}}</strong> in the form of <strong>{{transformed.formName}}</strong>. At 0 HP it returns to its own form.</span>{{#if editable}}<a class="arn-btn small" data-action="revertShape"><i class="fa-solid fa-rotate-left"></i> Return to own form</a>{{/if}}</div>{{/if}}
       {{#if noAct}}<div class="arn-warnline"><i class="fa-solid fa-ban"></i> Cannot take actions ({{noAct}})</div>{{/if}}

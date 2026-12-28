@@ -18,5 +18,5 @@ assert.match(read("templates/item/item-sheet.hbs"), /descFacts/);
 // (11) A spell level's + browses that level of the caster's class list.
 assert.match(sheets, /filters: \{ level, \.\.\.\(cls \? \{ class: cls \} : \{\}\) \}/);
 // (12) The spell summon window says where they appear.
-assert.match(read("module/summons.mjs"), /in unoccupied spaces you can see; they are placed beside you/);
+assert.match(read("module/summons.mjs"), /Unoccupied spaces you can see.*the map puts them beside you/);
 console.log("display175: ok");

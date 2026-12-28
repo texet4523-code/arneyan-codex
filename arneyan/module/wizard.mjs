@@ -31,6 +31,8 @@
  * an older character keeps working until its player writes.
  */
 import { unset } from "./compat.mjs";
+import { slotCost } from "./usecard.mjs";
+import { manyHandsNote } from "./wizardkits.mjs";
 import { askRitual, fighting, ritualNote } from "./ritual.mjs";
 
 const SYS = "arneyan";
@@ -49,7 +51,8 @@ const levelOf = cls => Number(cls?.system?.levels) || 0;
 export function openCount(actor, cls) {
   if (isSpellblade(cls)) return levelOf(cls) >= 10 ? 2 : 1;   // HB 0.10.159: two from 10th
   if (isNecromancer(cls)) return levelOf(cls) >= 10 ? 2 : 1;
-  return feature(actor, "Open Slots") ? (levelOf(cls) >= 10 ? 2 : 1) : 0;
+  // The Lorehunter's Straight from the Page (HB 0.10.202): one more.
+  return (feature(actor, "Open Slots") ? (levelOf(cls) >= 10 ? 2 : 1) : 0) + (feature(actor, "Straight from the Page") ? 1 : 0);
 }
 
 /** The School Focus schools picked (one, two from 10th); a Necromancer's Grave Slots are Necromancy's. Pure. */
@@ -382,15 +385,11 @@ export async function castWritten(actor, cls, spell) {
   const stored = writtenOf(cls);
   const lvl = Number(spell.system?.level) || 0;
   // Spell Mastery: no slot.
-  if (stored?.mastery && stored.mastery === spell.id && levelOf(cls) >= 20) return { ok: true, noSlot: true, note: "Spell Mastery: no slot spent." };
+  if (stored?.mastery && stored.mastery === spell.id && levelOf(cls) >= 20) return { ok: true, noSlot: true, note: "Spell Mastery.", cost: "No cost" };
   if (!stored?.levels) return null;
   // Slots gained since writing (a new level, more Intelligence) are open until the next long rest.
-  const written = foundry.utils.deepClone(stored);
+  const written = writtenNow(actor, cls);
   const counts = slotCounts(actor.system.casters?.find(c => c.id === cls.id));
-  for (const [l, n] of Object.entries(counts)) {
-    const list = (written.levels[l] ??= []);
-    while (list.length < n) list.push({ spell: "", used: false, open: true, at: 0 });
-  }
   // A Ritual: written in a slot, or with Ritual Scholar any in the book of a level it can cast (HB 0.10.193), casts as a
   // ritual without the slot.
   const writtenAnywhere = Object.values(written.levels).some(list => list.some(e => e.spell === spell.id)) || (written.school ?? []).some(e => e.spell === spell.id);
@@ -398,7 +397,7 @@ export async function castWritten(actor, cls, spell) {
   if (spell.system?.ritual && !fighting(actor) && (writtenAnywhere || (isScholar(actor, cls) && castable(counts, lvl)))) {
     const asRitual = await askRitual(spell, { time: (written.ritualQuick ?? []).includes(spell.id) ? "1 more minute (Ritual Study)" : "10 more minutes", slot: "its slot" });
     if (asRitual === null) return { ok: false };
-    if (asRitual) return { ok: true, noSlot: true, note: ritualNote(spell) };
+    if (asRitual) return { ok: true, noSlot: true, note: [ritualNote(spell), manyHandsNote(actor, lvl)].filter(Boolean).join(" ") };
   }
   const p = pickSlot(written, spell.id, lvl, { rote: written.rote });
   if (!p) {
@@ -407,6 +406,7 @@ export async function castWritten(actor, cls, spell) {
   }
   const now = Date.now();
   const upd = written;
+  const list = p.kind === "school" ? upd.school : upd.levels[p.level], was = { ...list[p.index] };
   if (p.kind === "school") Object.assign(upd.school[p.index], { used: true, at: now });
   else Object.assign(upd.levels[p.level][p.index], { used: true, at: now, ...(p.fill ? { spell: spell.id } : {}) });
   const changes = {};
@@ -417,7 +417,10 @@ export async function castWritten(actor, cls, spell) {
   }
   await saveWritten(cls, upd, changes);
   const where = p.kind === "school" ? (isNecromancer(cls) ? `your Grave Slot (${ORD[p.level]})` : `your ${upd.school[p.index].school} slot (${ORD[p.level]})`) : `a ${ORD[p.level]}-level slot`;
-  return { ok: true, slotLevel: p.level, note: p.fill ? `${isNecromancer(cls) ? "Open Slot" : "Open Slots"}: written into ${where} as it is cast.` : p.rote ? `Rote Learning: cast from ${where}.` : `Cast from ${where}.` };
+  // The cost line, and what Undo puts back (usecard.mjs).
+  const left = list.filter(e => !e.used && (p.kind === "level" || Number(e.level) === p.level)).length;
+  const entry = { t: "slot", uuid: cls.uuid, level: p.level, written: { kind: p.kind, level: p.level, index: p.index, at: now, was } };
+  return { ok: true, slotLevel: p.level, cost: p.kind === "school" ? `Cost: ${where}` : slotCost(p.level, left), entry, note: p.fill ? `${isNecromancer(cls) ? "Open Slot" : "Open Slots"}: written into ${where} as it is cast.` : p.rote ? `Rote Learning: cast from ${where}.` : p.kind === "level" && p.level > lvl ? `Cast from ${where}.` : "" };
 }
 
 /** What the Spells tab shows for a Wizard: each slot and its spell. Pure apart from item lookups. */
@@ -428,6 +431,35 @@ export function writtenRows(actor, cls) {
   const rows = Object.entries(w.levels).map(([l, list]) => ({ label: ORD[l], slots: list.map(e => ({ name: e.tax ? "Soul Tax" : e.spell ? name(e.spell) : "Open", id: e.spell, used: !!e.used, open: !e.spell && !e.tax })) }));
   for (const s of w.school ?? []) rows.push({ label: `${isNecromancer(cls) ? "Grave Slot" : s.school} (${ORD[s.level]})`, slots: [{ name: s.tax ? "Soul Tax" : s.spell ? name(s.spell) : "(nothing)", id: s.spell, used: !!s.used, open: !s.spell && !s.tax }] });
   return { rows, due: !!w.due };
+}
+
+/** What was written, with the slots gained since (a new level, more Intelligence) open until the next long rest. */
+function writtenNow(actor, cls) {
+  const stored = writtenOf(cls);
+  if (!stored?.levels) return null;
+  const written = foundry.utils.deepClone(stored);
+  for (const [l, n] of Object.entries(slotCounts(actor.system.casters?.find(c => c.id === cls.id)))) {
+    const list = (written.levels[l] ??= []);
+    while (list.length < n) list.push({ spell: "", used: false, open: true, at: 0 });
+  }
+  return written;
+}
+const isOpen = e => !e.used && e.open && !e.spell;
+/** The level of every empty slot still to fill, lowest first. */
+export function openSlots(actor, cls) {
+  const w = writtenNow(actor, cls);
+  return Object.entries(w?.levels ?? {}).flatMap(([l, list]) => list.filter(isOpen).map(() => Number(l))).sort((a, b) => a - b);
+}
+/** Spend an empty slot on a spell that isn't in the book (the Lorehunter's, off a page): { entry, left } or null. */
+export async function spendOpen(actor, cls, level) {
+  const w = writtenNow(actor, cls), list = w?.levels?.[level], index = (list ?? []).findIndex(isOpen);
+  if (index < 0) return null;
+  const at = Date.now(), was = { ...list[index] };
+  Object.assign(list[index], { used: true, at });
+  const used = Array.from({ length: 10 }, (_, i) => cls.system.slotsUsed?.[i] ?? 0);
+  used[level] += 1;
+  await saveWritten(cls, w, { "system.slotsUsed": used });
+  return { entry: { t: "slot", uuid: cls.uuid, level, written: { kind: "level", level, index, at, was } }, left: list.filter(e => !e.used).length };
 }
 
 /** A long rest: every slot unused, and a card asking the Wizard to write the day's slots. */

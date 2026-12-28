@@ -96,8 +96,8 @@ export const OLD_WORDS = {
   "Compendium.arneyan.feats.Item.MMmIKkuJpQ8V5Ss6": ["ljewro","1qg1747"],   // Fated Survivor
   "Compendium.arneyan.feats.Item.5k2IVkz5Z8nV3cuF": ["jk2nel","13uz324"],   // Iron Constitution
   "Compendium.arneyan.feats.Item.5oQyDZyH8ZGdEct3": ["1scb9lr","1hyahx6","110v8ss","klwj9g","1orbxqt","ydsgw7","mwkjvq","1iu4ne8"],   // Power Attack
-  "Compendium.arneyan.kits.Item.6I1hdJYStjf9OLbD": ["1dwjirb","1cu4jh7","mt3vow","u1mlis","hf4fp6","1v3jj4c","bw7svw","1mlexgm"],   // Court Mage (Wizard)
-  "Compendium.arneyan.kits.Item.6I1hdJYStjf9OLbD#2": ["18ptnq1"],   // Court Mage (Wizard): Guest-Right
+  "Compendium.arneyan.kits.Item.6I1hdJYStjf9OLbD": ["1dwjirb","1cu4jh7","mt3vow","u1mlis","hf4fp6","1v3jj4c","bw7svw","1mlexgm","1sk7wyy"],   // Court Mage (Wizard)
+  "Compendium.arneyan.kits.Item.6I1hdJYStjf9OLbD#2": ["18ptnq1","1sukscv"],   // Court Mage (Wizard): At Your Word
   "Compendium.arneyan.kits.Item.5x3tWsbSELfsrgiq": ["sbx0jw","1m0bmjf","17gn96e","nq8nm7","8kap0r","1oloqt1","aspqu4","1fj2twa"],   // Deity: Abadar (Cleric)
   "Compendium.arneyan.kits.Item.5x3tWsbSELfsrgiq#0": ["q6hkm5","k3s11o","1eatrdr","1x08bso","9foyho","11ec9va","1bbtqgd"],   // Deity: Abadar (Cleric): Perk (Abadar)
   "Compendium.arneyan.kits.Item.v0oqDyruUCAoCI1c": ["1jp4jbj","1axxwlv","zwssvm","w3vb6r","1jjyuk7","1wiw02","10hrxpf"],   // Deity: Abadar (Paladin)
@@ -304,6 +304,9 @@ export const OLD_WORDS = {
   "Compendium.arneyan.kits.Item.JiMBucFANHxAOVg1#1": ["wbsxdv"],   // Deity: Selûne (The Moonlit Veils) (Paladin): Order Power (The Holy Order of the Dawn)
   "Compendium.arneyan.class-features.Item.I49NlzD8ifd82tqh": ["1fad56r","11hhftb","gyuplb","r7t2nm","2nm8pw","h2r3st","go8guu"],   // Manoeuvre Mastery
   "Compendium.arneyan.classes.Item.YaDsez2mWHHDRSpv": ["jmux5t","ko1cu3","ii2icy","1o53e7u","1l91r7e","1eyj5wb","wlci94","o2dbgl","40ol2p","1xeryle","1s8xol5","r9ah2m","pklxaz","hmsz94","1y0tdqt","1g1gb6f","1op2t7z"],   // Fighter
+  "Compendium.arneyan.kits.Item.6I1hdJYStjf9OLbD#0": ["ccihdq","zgqr3v","13qutzc","1ms91qw"],   // Court Mage (Wizard): Reshapes
+  "Compendium.arneyan.kits.Item.6I1hdJYStjf9OLbD#1": ["13qutzc","18ptnq1","1woamnf","1oiy4nf"],   // Court Mage (Wizard): Household
+  "Compendium.arneyan.kits.Item.6I1hdJYStjf9OLbD#3": ["a4l9z1","13r2xu8"],   // Court Mage (Wizard): Practised at Court
 };
 export const OLD_SLOTS = {
   "Compendium.arneyan.classes.Item.8Le8ihRVsACE6YpP": ["bqrw39"],   // Sorcerer

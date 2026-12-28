@@ -7,7 +7,7 @@
  *   travel.mjs      the party sheet's Travel tab
  */
 import { registerWorldTime, timeLeftLabel } from "./worldtime.mjs";
-import { registerSummons, dismissSummon, summonSummary } from "./summons.mjs";
+import { registerSummons, dismissSummon, summonList, summonedBy } from "./summons.mjs";
 import { registerCompanions, companionContext, addCompanion, placeCompanion, releaseCompanion } from "./companions.mjs";
 import { downtimeContext, newDowntime, deleteDowntime, editDowntime } from "./downtime.mjs";
 import { travelContext, travelDay, refillWater, resetJourney, tableNames, registerTravel, endDayHere } from "./travel.mjs";
@@ -39,7 +39,8 @@ export function registerWorld() {
 
 /** Extra context for the actor sheet: companions, the summon, the downtime log. Safe outside Foundry. */
 export function worldSheetContext(actor) {
-  const out = { ...companionContext(actor), summon: summonSummary(actor) };
+  const by = summonedBy(actor);
+  const out = { ...companionContext(actor), ...(by ? { companionOf: by } : {}), summons: summonList(actor) };
   if (actor?.type === "character") Object.assign(out, downtimeContext(actor), ledgerContext(actor));
   return out;
 }
@@ -54,7 +55,7 @@ export const WORLD_SHEET_ACTIONS = {
   companionPlace(event, target) { return placeCompanion(companionFrom(target)); },
   companionRelease(event, target) { return releaseCompanion(companionFrom(target)); },
   companionMaster(event, target) { return globalThis.game.actors.get(target.dataset.masterId)?.sheet.render(true); },
-  summonDismiss() { return dismissSummon(this.document, summonSummary(this.document)?.key ?? "summon"); },
+  summonDismiss(event, target) { return dismissSummon(this.document, target?.dataset?.key || (summonList(this.document)[0]?.key ?? "summon")); },
   downtimeNew() { return newDowntime(this.document); },
   downtimeDelete(event, target) { return deleteDowntime(this.document, target.closest("[data-entry-id]")?.dataset.entryId); },
   downtimeEdit(event, target) { return editDowntime(this.document, target.closest("[data-entry-id]")?.dataset.entryId); }

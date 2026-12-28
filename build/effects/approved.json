@@ -9884,15 +9884,6 @@
   "confidence": "high",
   "from": "Monk"
  },
- "kits/6I1hdJYStjf9OLbD#2": {
-  "name": "Practised at Court",
-  "from": "Court Mage (Wizard)",
-  "container": "passive",
-  "rules": [],
-  "summary": "HB 0.10.171 (R-S105): the perk is the GM's at the table, so nothing to apply (it was an Advantage reminder).",
-  "manual": "",
-  "confidence": "high"
- },
  "kits/WtB20YgHDIiDxb5Q#2": {
   "name": "Wall-Forged Dread",
   "from": "Path: Castellan (Knight)",
@@ -13992,6 +13983,112 @@
   },
   "summary": "HB 0.10.199 (R-S127): the style is picked; Great Weapon rerolls 1s on a two-handed weapon's damage dice, Power Attack's die too.",
   "manual": "Duelling's +2 and Guard's +1 AC depend on what is in hand: the player adds them. The bonded weapon is read as the two-handed weapon in use.",
+  "confidence": "high"
+ },
+ "kits/6I1hdJYStjf9OLbD#1": {
+  "name": "Household",
+  "from": "Court Mage (Wizard)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Household",
+    "target": "target",
+    "rounds": 0,
+    "statuses": [],
+    "rules": []
+   }
+  ],
+  "summary": "Apply marks the allies named; it ends with your next long rest or a new household. HB 0.10.201 (R-S128).",
+  "manual": "",
+  "confidence": "high"
+ },
+ "kits/6I1hdJYStjf9OLbD#2": {
+  "name": "At Your Word",
+  "from": "Court Mage (Wizard)",
+  "container": "passive",
+  "rules": [],
+  "summary": "Offered on the card of a spell cast from a slot. HB 0.10.201 (R-S128).",
+  "manual": "The household's players move their own tokens.",
+  "confidence": "high"
+ },
+ "kits/6I1hdJYStjf9OLbD#3": {
+  "name": "Practised at Court",
+  "from": "Court Mage (Wizard)",
+  "container": "passive",
+  "rules": [],
+  "summary": "HB 0.10.201 (R-S128): the perk is the GM's at the table, so nothing to apply.",
+  "manual": "",
+  "confidence": "high"
+ },
+ "kits/FcfSM0OpPsyOdzSt#0": {
+  "name": "Reshapes",
+  "from": "Circle Mage (Wizard)",
+  "container": "passive",
+  "rules": [],
+  "summary": "The kit's Reshapes line; nothing to apply.",
+  "manual": "",
+  "confidence": "high"
+ },
+ "kits/FcfSM0OpPsyOdzSt#1": {
+  "name": "Many Hands",
+  "from": "Circle Mage (Wizard)",
+  "container": "applies",
+  "applies": [
+   {
+    "name": "Circle",
+    "target": "target",
+    "rounds": 0,
+    "statuses": [],
+    "rules": []
+   }
+  ],
+  "summary": "Apply marks the helpers as your circle; it ends with your next long rest. A ritual's card of 4th level or lower says they share it. HB 0.10.202 (R-S128).",
+  "manual": "",
+  "confidence": "high"
+ },
+ "kits/FcfSM0OpPsyOdzSt#2": {
+  "name": "Linked Voices",
+  "from": "Circle Mage (Wizard)",
+  "container": "passive",
+  "rules": [],
+  "summary": "Offered on the card of a spell cast from a slot. HB 0.10.202 (R-S128).",
+  "manual": "Judge the range from the circle member's space.",
+  "confidence": "high"
+ },
+ "kits/FcfSM0OpPsyOdzSt#3": {
+  "name": "Old Chalk",
+  "from": "Circle Mage (Wizard)",
+  "container": "passive",
+  "rules": [],
+  "summary": "HB 0.10.202 (R-S128): the perk is the GM's at the table, so nothing to apply.",
+  "manual": "",
+  "confidence": "high"
+ },
+ "kits/2REhnmGGTg6CpgCc#0": {
+  "name": "Reshapes",
+  "from": "Lorehunter (Wizard)",
+  "container": "passive",
+  "rules": [],
+  "summary": "The kit's Reshapes line; nothing to apply.",
+  "manual": "",
+  "confidence": "high"
+ },
+ "kits/2REhnmGGTg6CpgCc#1": {
+  "name": "Straight from the Page",
+  "from": "Lorehunter (Wizard)",
+  "container": "passive",
+  "rules": [],
+  "summary": "One more empty slot when you write your slots, and a window to fill one from a scroll or spellbook. HB 0.10.202 (R-S128).",
+  "manual": "The GM says which spells a found spellbook holds.",
+  "confidence": "high"
+ },
+ "kits/2REhnmGGTg6CpgCc#2": {
+  "name": "Ruin Sense",
+  "from": "Lorehunter (Wizard)",
+  "container": "passive",
+  "rules": [],
+  "summary": "HB 0.10.202 (R-S128): the perk is the GM's at the table, so nothing to apply.",
+  "manual": "",
   "confidence": "high"
  }
 }

@@ -294,7 +294,7 @@ globalThis.game.actors = { filter: fn => world.filter(fn), get: id => world.find
 const ctx = await sheetContext(ArneyanActorSheet, hero, { _activeTab: "downtime" });
 assert.ok(ctx.tabs.some(t => t.id === "downtime"));
 assert.equal(ctx.companions.length, 1);
-assert.equal(ctx.summon.left, "9 min left");
+assert.equal(ctx.summons[0].left, "9 min left");
 let html = render("templates/actor/actor-sheet.hbs", ctx);
 assert.ok(html.includes('data-tab="downtime"') && html.includes("Nightshade Nectar") && html.includes("17 vs DC 15") && html.includes('data-action="downtimeNew"'), "the downtime log");
 assert.ok(html.includes("arn-companions") && html.includes("Raven (Ilsa&#x27;s familiar)") && html.includes('data-action="companionPlace"'), "the companions box");
