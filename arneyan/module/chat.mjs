@@ -892,6 +892,8 @@ function refreshGoes() {
 /** The foot of every use card, after everything else has put its buttons on it (registered last). */
 export function registerUseFoot() {
   Hooks.on("renderChatMessageHTML", (message, html) => {
+    // Older cards: Foundry drops the "hidden" that kept an unused "+0 Luck burned" out of sight.
+    html.querySelectorAll?.(".arn-luck-burned").forEach(e => { if (/^\+0 /.test(e.textContent.trim())) e.textContent = ""; });
     try { useFoot(message, html, { goes: goesLine(message, html) }); } catch (err) { console.warn("Arneyan | use card", err); }
   });
   Hooks.on("targetToken", user => { if (user?.id === game.user.id) refreshGoes(); });

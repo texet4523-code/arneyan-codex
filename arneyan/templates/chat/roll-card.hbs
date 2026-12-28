@@ -9,7 +9,7 @@
     {{#if target}}<span class="arn-target">vs {{target}}</span>{{/if}}
   </div>
   {{#if whyLabel}}<div class="arn-why">{{whyLabel}}</div>{{/if}}
-  <div class="arn-luck-burned" {{#unless luckBurned}}hidden{{/unless}}>+{{luckBurned}} Luck burned</div>
+  <div class="arn-luck-burned">{{#if luckBurned}}+{{luckBurned}} Luck burned{{/if}}</div>
   {{#if outcomeLabel}}<div class="arn-outcome {{outcome}}">{{outcomeLabel}}</div>{{/if}}
   {{#if targets.length}}
   <ul class="arn-targets">

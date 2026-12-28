@@ -329,6 +329,7 @@
 .arn-card .arn-total { font-size: 26px; font-weight: 700; }
 .arn-card .arn-target { color: var(--arn-muted); }
 .arn-card .arn-luck-burned { font-size: 12px; color: var(--arn-gold); font-weight: 700; }
+.arn-card .arn-luck-burned:empty { display: none; }
 .arn-card .arn-outcome { font-weight: 700; text-align: center; border-radius: 4px; padding: 2px; margin: 4px 0; background: var(--arn-surface-2); }
 .arn-card .arn-outcome.success, .arn-card .arn-outcome.nat20, .arn-card .arn-outcome.crit { background: var(--arn-green-soft); color: var(--arn-accent); }
 .arn-card .arn-outcome.failure, .arn-card .arn-outcome.nat1, .arn-card .arn-outcome.autofail { background: var(--arn-red-soft); color: var(--arn-red); }

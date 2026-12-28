@@ -638,7 +638,7 @@ export async function applyBurn(message, spend, noteFor = null) {
   const totalEl = html.querySelector(".arn-total");
   if (totalEl) totalEl.textContent = total;
   const burnEl = html.querySelector(".arn-luck-burned");
-  if (burnEl) { burnEl.textContent = `+${burned} Luck burned`; burnEl.hidden = false; }
+  if (burnEl) { burnEl.textContent = `+${burned} Luck burned`; burnEl.removeAttribute?.("hidden"); }
   const outEl = html.querySelector(".arn-outcome");
   if (outEl && ["success", "failure", "crit"].includes(outcome)) {
     outEl.textContent = outcomeLabel(outcome, flags.kind);

@@ -70,6 +70,9 @@ assert.match(one, /Skills:<\/strong> Climb, Swim \(Knack\)[\s\S]*Starting Luck <
 assert.ok(!/undefined|\+undefined/.test(one));
 assert.ok(!/Luck/.test(L.levelCardHtml({ title: "x", hp: [], start: null, slots: [] }, g)), "Luck left for later isn't claimed");
 assert.match(L.levelCardHtml({ title: "x", hp: [], luck: 1, luckNow: 9, slots: [] }, g), /\+1 Luck \(now 9\)/);
+/* An unused Luck line is empty, not "+0 Luck burned" (Foundry strips "hidden" from chat). */
+assert.match(src("templates/chat/roll-card.hbs"), /<div class="arn-luck-burned">\{\{#if luckBurned\}\}/);
+for (const f of fs.readdirSync(new URL("../arneyan/templates/chat/", import.meta.url))) assert.ok(!/\shidden[\s>{]/.test(src(`templates/chat/${f}`).replace(/aria-hidden/g, "")), f);
 /* What was left for later stays on it until it's done. */
 const first = { kits: 2, kitsLeft: ["a Path", "a Kit"], skills: 2, skillsHad: 1, knack: true, luck: 10 };
 const thing = (type, o = {}) => ({ type, system: {}, flags: {}, ...o });

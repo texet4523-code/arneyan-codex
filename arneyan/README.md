@@ -1,6 +1,10 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.220 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.221 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.221
+
+- **No more "+0 Luck burned":** roll cards show the Luck line only when Luck was burned. Cards already in chat are fixed too.
 
 ## What's new in 0.10.220
 
