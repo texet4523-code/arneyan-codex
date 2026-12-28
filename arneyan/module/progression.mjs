@@ -283,11 +283,9 @@ export async function removeGrants(actor, source) {
     const upd = {};
     for (const [k, v] of Object.entries(applied)) if (v) upd[`system.abilities.${k}.value`] = Math.max(0, actor._source.system.abilities[k].value - v);
     if (Object.keys(upd).length) await actor.update(upd);
-    // Nothing silent (R-F67): what goes with it. One ancestry swapped for another says so on the new one's card.
-    if (!actor.items.some(i => i.type === "ancestry" && i.id !== source.id)) {
-      const back = bonusText(Object.fromEntries(Object.entries(applied).map(([k, v]) => [k, -v])));
-      ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>${esc(source.name)} removed: its traits${back ? ` and attribute changes (${esc(back)})` : ""} come off.</p>` });
-    }
+    // Nothing silent (R-F67): what goes with it.
+    const back = bonusText(Object.fromEntries(Object.entries(applied).map(([k, v]) => [k, -v])));
+    ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>${esc(source.name)} removed: its traits${back ? ` and attribute changes (${esc(back)})` : ""} come off.</p>` });
   }
   const unique = [...new Set(ids)].filter(id => actor.items.has(id));
   // A kit's replacement feature leaving: the class's own comes back.
@@ -955,10 +953,23 @@ async function setUpFirstLevel(actor, cls) {
   await syncClassFeatures(actor, cls);
   // A Rogue's or Assassin's Thief Skills come free (K57), so they're on the sheet before the 3 starting skills are picked.
   await syncThiefSkills(actor).catch(err => console.warn("Arneyan | Thief Skills", err));
-  if (stop === "close") return null;
-
   // Chosen so far: added at the end (Apply or Skip), nothing if a window is closed.
   const chosen = { path: "", kit: "", pact: "", feat: "", bonusFeat: "", skills: [], knack: "" };
+  // The level's card (R-F67): what's on the sheet and what the windows left for later (all of it, if one was closed).
+  const levelCard = (base = null, taken = chosen) => {
+    const skillNames = [...new Set([...taken.skills, taken.knack].filter(Boolean))].map(s => nameOf.get(s)).filter(Boolean);
+    const got = new Set(taken.skills.filter(Boolean)).size;
+    const kitsLeft = [paths.length && !taken.path && "a Path", kits.length && !taken.kit && `a ${kitWord}`, pacts.length && !taken.pact && "a Pact"].filter(Boolean);
+    const total = [paths, kits, pacts].filter(l => l.length).length;
+    // A Starting Luck roll made in private isn't given away here.
+    const open = ["publicroll", "public"].includes(game.settings.get("core", "rollMode"));
+    return postFirstLevelCard(actor, cls, { hp: [`<li>Hit points: <strong>${hp}</strong> (${esc(cls.system.hitDie)} maximum + Con)</li>`],
+      start: base === null ? null : base.rolled && !open ? "" : actor.system?.luck?.start ?? null, skills: skillNames,
+      feats: [feats.length && 1, extras.bonusFeat && feats.length && 1].filter(Boolean),
+      first: { kits: total, kitsLeft, skills: skills.length ? 3 - got : 0, skillsHad: actor.items.filter(i => i.type === "skill").length, knack: !!(extras.knack && allSkills.length && !taken.knack), luck: base === null ? actor.system?.luck?.start ?? null : null }
+    }).catch(err => console.warn("Arneyan | level card", err));
+  };
+  const NONE = { path: "", kit: "", pact: "", skills: [], knack: "" };
   const nameOf = new Map([...paths, ...kits, ...pacts, ...feats, ...allSkills].map(e => [e.value, e.name]));
   const finish = async luck => {
     if (chosen.path) await addFromUuid(actor, chosen.path);
@@ -997,13 +1008,11 @@ async function setUpFirstLevel(actor, cls) {
       await actor.update({ "system.luck.start": Math.min(20, base + plusS), "system.luck.value": Math.min(20, base + plusV) });
     }
     // The level's card (R-F67): everything these windows added.
-    const skillNames = [...new Set(chosen.skills.filter(Boolean))].map(s => nameOf.get(s)).filter(Boolean);
-    if (chosen.knack) skillNames.push(`${nameOf.get(chosen.knack)} (Knack)`);
-    await postFirstLevelCard(actor, cls, { hp: [`<li>Hit points: <strong>${hp}</strong> (${esc(cls.system.hitDie)} maximum + Con)</li>`], start: base === null ? null : actor.system.luck.start, skills: skillNames, feats: feats.length ? [1] : [] })
-      .catch(err => console.warn("Arneyan | level card", err));
+    await levelCard(base === null ? null : { rolled: luck === "roll" });
     // Then starting gold and gear (after the kit, so an Artificer's toolkit matches it), once the lock is released.
     return "gold";
   };
+  if (stop === "close") { await levelCard(null, NONE); return null; }
   if (stop === "skip") return finish(false);
 
   // The HP line and how the steps work head the first class step.
@@ -1052,7 +1061,7 @@ async function setUpFirstLevel(actor, cls) {
   ].filter(Boolean);
   for (const p of pickers) {
     const r = await p.ask();
-    if (r === null) return null;
+    if (r === null) { await levelCard(null, NONE); return null; }
     if (r === "skip") return finish(false);
     if (r !== "later") p.set(r);
   }
@@ -1100,7 +1109,7 @@ async function setUpFirstLevel(actor, cls) {
     ],
     rejectClose: false
   });
-  if (!res) return null;
+  if (!res) { await levelCard(null, NONE); return null; }
   if (res === "retry") return askFinal();
   return finish(res === "skip" ? false : res.luck);
   };

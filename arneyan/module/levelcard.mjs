@@ -36,7 +36,8 @@ export function levelGains(items, was, { feats = [], waits = () => 0 } = {}) {
   const spells = fresh.filter(i => i.type === "spell" && i.flags?.[SYS]?.grantedSpell).map(i => i.name);
   const taken = fresh.filter(i => i.type === "feat");
   const picked = [...fresh.filter(i => i.type === "kit").map(i => `Kit: ${i.name}`), ...taken.map(i => `Feat: ${i.name}`)];
-  const left = feats.filter(l => !items.some(i => i.type === "feat" && Number(i.system?.levelTaken) === l)).map(l => `a Feat (level ${l})`);
+  // (Two due at one level, a Human's class and ancestry Feats: one taken leaves one.)
+  const left = [...new Set(feats)].flatMap(l => Array(Math.max(0, feats.filter(x => x === l).length - items.filter(i => i.type === "feat" && Number(i.system?.levelTaken) === l).length)).fill(`a Feat (level ${l})`));
   for (const i of items) {
     const before = was.picks.get(i.id) ?? [];
     const now = picksOf(i).filter(p => !before.includes(p));
@@ -63,7 +64,7 @@ export function levelCardHtml(info, g) {
   const row = (label, text) => (text ? `<li><strong>${label}:</strong> ${text}</li>` : "");
   const luck = info.start !== undefined ? (info.start === null ? "" : `<p>Starting Luck <strong>${info.start}</strong>.</p>`) : `<p>+${info.luck} Luck (now ${info.luckNow}).</p>`;
   return `<div class="arn-card arn-level-card"><header class="arn-card-title"><i class="fa-solid fa-circle-up"></i> <span>${esc(info.title)}</span></header>
-    <ul>${row("New", g.features.map(esc).join(", "))}${row("Spells", g.spells.map(esc).join(", "))}${row("Slots", info.slots.join(", "))}${row("Picked", g.picked.map(esc).join("; "))}${row("Skills", (info.skills ?? []).map(esc).join(", "))}${row("Still to pick", g.left.map(esc).join(", "))}</ul>
+    <ul>${row("New", g.features.map(esc).join(", "))}${row("Spells", g.spells.map(esc).join(", "))}${row("Slots", info.slots.join(", "))}${row("Picked", g.picked.map(esc).join("; "))}${row("Skills", (g.skills ?? []).map(esc).join(", "))}${row("Still to pick", g.left.map(esc).join(", "))}</ul>
     <ul>${info.hp.join("")}</ul>${luck}</div>`;
 }
 
@@ -71,9 +72,33 @@ export function startLevelCard(actor) {
   if (actor?.type === "character") running.set(actor.id, snapshot(actor));
 }
 
+/**
+ * What 1st level's windows left for later (`info.first`, set by firstLevelCard) and is still missing: kits, skills, the
+ * Knack, Starting Luck. Pure.
+ */
+export function firstLeft(first, items, luckStart) {
+  if (!first) return [];
+  const out = [], n = t => items.filter(i => i.type === t).length;
+  const kits = Math.max(0, first.kits - n("kit"));
+  if (kits) out.push(...(kits >= first.kitsLeft.length ? first.kitsLeft : [first.kitsLeft.join(" or ")]));
+  const skills = Math.max(0, first.skills - (n("skill") - first.skillsHad));
+  if (skills) out.push(`${skills} starting skill${skills === 1 ? "" : "s"}`);
+  if (first.knack && !items.some(i => i.type === "skill" && (i.system?.tier === "knack" || i.flags?.[SYS]?.knack))) out.push("a Knack");
+  if (first.luck !== null && Number(luckStart) === Number(first.luck)) out.push("Starting Luck");
+  return out;
+}
+
 async function gainsOf(actor, was, info) {
   const { needsOptionChoice, needsAbilityChoice, needsWeaponChoice } = await import("./documents.mjs");
-  return levelGains([...actor.items], was, { feats: info.feats, waits: i => needsOptionChoice(i) || needsAbilityChoice(i) || needsWeaponChoice(i) });
+  // An ancestry's traits and picks are on its own card.
+  const anc = new Set([...actor.items].filter(i => i.type === "ancestry").map(i => i.id));
+  const items = [...actor.items].filter(i => !anc.has(i.flags?.[SYS]?.grantedBy));
+  const g = levelGains(items, was, { feats: info.feats, waits: i => needsOptionChoice(i) || needsAbilityChoice(i) || needsWeaponChoice(i) });
+  if (info.first) {
+    g.left.push(...firstLeft(info.first, items, actor.system?.luck?.start));
+    g.skills = items.filter(i => i.type === "skill" && !was.ids.has(i.id)).map(i => (i.system?.tier === "knack" || i.flags?.[SYS]?.knack ? `${i.name} (Knack)` : i.name));
+  }
+  return g;
 }
 
 /** Post the level's card, once its features and spells are on the sheet. What it compares with goes in its flags. */
@@ -82,23 +107,28 @@ export async function postLevelCard(actor, { cls, from, target, hp, luck, luckNo
   const name = cls.flags?.[SYS]?.displayName || cls.name;
   const info = { title: `${actor.name}: ${name} ${target - from > 1 ? `${from + 1} to ${target}` : target}`, hp, luck, luckNow, slots, feats };
   return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), rolls, content: levelCardHtml(info, await gainsOf(actor, was, info)),
-    flags: { [SYS]: { level: { actorId: actor.id, at: Number(actor.system?.level) || 0, ids: [...was.ids], picks: [...was.picks].filter(([, v]) => v.length), info } } } });
+    flags: { [SYS]: { level: { actorId: actor.id, clsId: cls.id, at: Number(actor.system?.level) || 0, ids: [...was.ids], picks: [...was.picks].filter(([, v]) => v.length), info } } } });
 }
 
 /**
  * 1st level's card, once its windows are done: the class's and kits' features, the Feats and skills taken, hit points
- * and Starting Luck (`start`: the number, null when it's left for later).
+ * and Starting Luck (`start`: the number, null when it's left for later, "" when its roll was private). `skills`: the
+ * names just taken; `first`: what the windows offered (firstLeft).
  */
-export async function postFirstLevelCard(actor, cls, { hp = [], start = null, skills = [], feats = [] } = {}) {
-  // A kit just added brings its features a moment later: wait for them (a kit with none: a second at most).
+export async function postFirstLevelCard(actor, cls, { hp = [], start = null, skills = [], feats = [], first = null } = {}) {
+  await kitsIn(actor);
   const kits = () => actor.items.filter(i => i.type === "kit");
-  for (let n = 0; n < 10 && kits().some(k => !actor.items.some(i => i.flags?.[SYS]?.grantedBy === k.id)); n++) await new Promise(r => setTimeout(r, 100));
   const mine = new Set([cls.id, ...kits().map(k => k.id)]);
   // New at this level: what the class and its kits gave, the kits and the Feats. The ancestry's traits have their card.
-  const ids = [...actor.items].filter(i => !["kit", "feat"].includes(i.type) && !mine.has(i.flags?.[SYS]?.grantedBy) && !(i.type === "spell" && mine.has(i.flags?.[SYS]?.grantedSpell))).map(i => i.id);
-  const info = { title: `${actor.name}: ${cls.flags?.[SYS]?.displayName || cls.name} 1`, hp, start, skills, slots: [], feats };
+  const ids = [...actor.items].filter(i => !["kit", "feat"].includes(i.type) && !(i.type === "skill" && skills.includes(i.name)) && !mine.has(i.flags?.[SYS]?.grantedBy) && !(i.type === "spell" && mine.has(i.flags?.[SYS]?.grantedSpell))).map(i => i.id);
+  const info = { title: `${actor.name}: ${cls.flags?.[SYS]?.displayName || cls.name} 1`, hp, start: start === "" ? null : start, slots: [], feats, first };
   return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: levelCardHtml(info, await gainsOf(actor, { ids: new Set(ids), picks: new Map() }, info)),
-    flags: { [SYS]: { level: { actorId: actor.id, at: 1, ids, picks: [], info } } } });
+    flags: { [SYS]: { level: { actorId: actor.id, clsId: cls.id, at: 1, ids, picks: [], info } } } });
+}
+
+/** A kit just added brings its features a moment later: wait for them (a kit with none: a second at most). */
+async function kitsIn(actor) {
+  for (let n = 0; n < 10 && actor.items.some(k => k.type === "kit" && !actor.items.some(i => i.flags?.[SYS]?.grantedBy === k.id)); n++) await new Promise(r => setTimeout(r, 100));
 }
 
 /** An ancestry's picks so far, on the features it gave: { picked, left }. */
@@ -120,7 +150,7 @@ function openCard(actor, kind = "level") {
   const m = [...(game.messages?.contents ?? [])].reverse().find(x => { const l = x.flags?.[SYS]?.level; return l?.actorId === actor?.id && (l.kind ?? "level") === kind; });
   const l = m?.flags[SYS].level;
   if (!l || l.closed) return null;
-  return (kind === "ancestry" ? actor.items.has(l.ancId) : Number(l.at) === (Number(actor.system?.level) || 0)) ? m : null;
+  return (kind === "ancestry" ? actor.items.has(l.ancId) : Number(l.at) === (Number(actor.system?.level) || 0) && (!l.clsId || actor.items.has(l.clsId))) ? m : null;
 }
 
 /** Write the picks made since into the level's card. `done`: the level change is over. */
@@ -132,6 +162,9 @@ export async function refreshLevelCard(actor, { done = false } = {}) {
 async function rewrite(actor, m) {
   if (!m?.canUserModify?.(game.user, "update")) return;
   const l = m.flags[SYS].level, anc = l.kind === "ancestry";
+  if (!anc) await kitsIn(actor);
+  // Starting Luck set since: on the card now.
+  if (l.info.first && l.info.first.luck !== null && Number(actor.system?.luck?.start) !== Number(l.info.first.luck)) l.info = { ...l.info, start: actor.system.luck.start };
   const g = anc ? await ancestryGains(actor, l.ancId) : await gainsOf(actor, { ids: new Set(l.ids), picks: new Map(l.picks) }, l.info);
   const content = anc ? ancestryCardHtml(l.info, g) : levelCardHtml(l.info, g);
   await m.update({ content, ...(g.left.length ? {} : { [`flags.${SYS}.level.closed`]: true }) }).catch(err => console.warn("Arneyan | level card", err));
@@ -154,5 +187,6 @@ export function registerLevelCards() {
   Hooks.on("updateItem", (item, changes) => {
     if (["optionChoice", "abilityChoice", "weaponChoice"].some(k => foundry.utils.hasProperty(changes, `system.${k}`))) later(item);
   });
-  Hooks.on("createItem", item => { if (["feat", "kit"].includes(item.type)) later(item); });
+  Hooks.on("createItem", item => { if (["feat", "kit", "skill"].includes(item.type)) later(item); });
+  Hooks.on("updateActor", (actor, changes) => { if (foundry.utils.hasProperty(changes, "system.luck.start")) later({ parent: actor }); });
 }

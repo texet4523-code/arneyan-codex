@@ -1207,11 +1207,12 @@ export class ArneyanActor extends Actor {
     let value = subdual ? before : before - toHp;
     // Relentless Endurance (a Half-Orc's and an Orc's, once a day): damage that would drop it to 0 HP or below drops it
     // to 1 HP instead. Not optional in the book, so it happens by itself while a use is left.
+    let kept = null;
     const relentless = this.type === "character" && value <= 0 && before > 0 && !subdual
       ? this.items.find(i => i.type === "ability" && i.name === "Relentless Endurance" && (Number(i.system.uses?.value) || 0) > 0) : null;
     if (relentless) {
       value = 1;
-      await keptUp(relentless, `${this.name} drops to 1 HP instead of going down.`);
+      kept = await keptUp(relentless, `${this.name} drops to 1 HP instead of going down.`);
       lines.push("Relentless Endurance: drops to 1 HP instead");
     }
     // The Gunslinger's Grit (once a day): reduced to 0 HP or below, it stays at 1 HP (the Freelance kit's Stubborn: it
@@ -1224,7 +1225,7 @@ export class ArneyanActor extends Actor {
       let back = 1;
       if (stubborn) { try { back = Math.max(1, (await new Roll(gl >= 9 ? "2d6" : "1d6").evaluate()).total); } catch { back = 1; } }
       value = Math.min(back, maxHp);
-      await keptUp(grit, stubborn ? `Stubborn: ${this.name} recovers to ${value} HP instead of going down.` : `${this.name} stays at 1 HP instead of going down.`);
+      kept = await keptUp(grit, stubborn ? `Stubborn: ${this.name} recovers to ${value} HP instead of going down.` : `${this.name} stays at 1 HP instead of going down.`);
       lines.push(stubborn ? `Grit (Stubborn): recovers to ${value} HP instead` : "Grit: stays at 1 HP instead");
     }
     // The Armourer's Great Work, The Walking Fortress (20th): once per encounter, dropping to 0 HP, the suit keeps you
@@ -1243,6 +1244,8 @@ export class ArneyanActor extends Actor {
     // A solo run as one (M&T v0.10.75): its phase before the hit, to word what the hit did.
     const soloNow = runsSolo(this), phaseBefore = soloNow ? phaseOf(this) : 0;
     await this.update({ "system.attributes.hp.value": value, "system.attributes.hp.temp": tempLeft, ...(subdual && toHp > 0 ? subdualUpdate(this, toHp) : {}), ...(stopsRegen ? { [`flags.${SYS}.regenStopped`]: { type: stopsRegen, combat: game.combat.id } } : {}) }, { arneyanDowned: true });
+    // Its card once the HP is written, so nothing waits on chat.
+    if (kept) kept().catch(err => console.warn("Arneyan | use card", err));
     if (stopsRegen) lines.push(`${stopsRegen} stops its regeneration next turn`);
     await this._syncDowned(before);
     // Casting Under Threat (the Codex): damage on a caster's own turn may be a response to their casting. A reminder
@@ -1505,13 +1508,13 @@ export class ArneyanActor extends Actor {
   }
 }
 
-/** A feature that keeps its owner up by itself (Relentless Endurance, Grit): its use spent, with its own card and Undo. */
+/** A feature that keeps its owner up by itself (Relentless Endurance, Grit): its use spent, what posts its card, with Undo, returned. */
 async function keptUp(item, text) {
   const receipt = startReceipt(item), before = item.usesCount;
   const left = Math.max(0, (Number(item.system.uses.value) || 0) - 1);
   await item.update({ "system.uses.value": left });
   noteSpend(item, { t: "uses", uuid: item.uuid, n: 1, label: "uses" });
-  await spendCard(item, { cost: costText(before, 1), text, receipt }).catch(err => console.warn("Arneyan | use card", err));
+  return () => spendCard(item, { cost: costText(before, 1), text, receipt });
 }
 
 /** Pools with a name of their own: used straight from the feature (a signature blast), the cost still says the name. */
@@ -2146,7 +2149,7 @@ export class ArneyanItem extends Item {
       && !(actor?.items ?? []).some(i => i.type === "ability" && i.name === "Half-Real");
     return damageRoll({
       subdual: nonlethal, disrupt: disrupt ? disruptName(disrupt) : "",
-      actor, item: this, title: `${this.name}: ${heal ? "Healing" : as === "reversed" ? "Damage (reversed)" : as === "undead" ? "Damage to the undead" : "Damage"}`,
+      actor, item: this, title: `${this.cardName}: ${heal ? "Healing" : as === "reversed" ? "Damage (reversed)" : as === "undead" ? "Damage to the undead" : "Damage"}`,
       formula: healReroll.value ? rerollDice(base, healReroll.value) : base, damageType, terms, rollData: this.damageRollData(), hits, misses, crit,
       notes: heal ? (healReroll.value ? [rerollNote(healReroll.labels, healReroll.value).replace("the weapon's damage dice", "the healing dice")] : [])
         : [...n20, ...(wounded?.note ? [wounded.note] : []), ...(actor?.mods?.notesFor("damage") ?? [])]

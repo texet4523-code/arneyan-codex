@@ -564,7 +564,7 @@ export async function damageRoll({ actor, item = null, title, formula, mod = 0, 
     flags: { [SYS]: { kind: healing ? "healing" : "damage", damageType, split: byType, weapon, crit, include, ammo, total, hits: hits ?? null, misses, spell: spell || (item?.type === "spell" ? item.name : ""), // What makes a concentration check from this damage harder: Nalwood (its trait), or Spellbreaker (HB 0.10.160: a
       // Spellstrike hit on a concentrating creature). A name, shown on the check.
       disrupt: disrupt || (/\bnalwood\b/i.test(item?.system?.traits ?? "") ? "Nalwood" : ""), itemUuid: item?.uuid ?? null, actorUuid: actor?.uuid ?? null, offhand: !!offhand, subdual: !!subdual && !healing, featureBonus: featureBonus ?? null, weaponDice: weaponDice || "", ...(powerAttack ? { powerAttack } : {}),
-      what: item?.name ?? String(title ?? "").replace(/:\s*(Damage|Healing)$/, "") } }
+      what: item?.cardName ?? item?.name ?? String(title ?? "").replace(/:\s*(Damage|Healing)$/, "") } }
   }, { rollMode: game.settings.get("core", "rollMode") });
 }
 

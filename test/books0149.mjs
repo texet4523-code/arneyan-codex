@@ -50,7 +50,7 @@ assert.equal(D.hasSomatic("V"), false);
 assert.equal(D.hasSomatic(""), false);
 assert.ok(/hasSomatic\(this\.system\.components\) && \(actor\.effects\.some\(e => !e\.disabled && e\.flags\?\.\[SYS\]\?\.grappledBy\)/.test(src("module/documents.mjs")));
 /* Review fixes (4 Nov). */
-assert.ok(/syncThiefSkills\(actor\)\.catch[^\n]*\n  if \(stop === "close"\) return null;/.test(src("module/progression.mjs")), "a new 1st-level Rogue has them before picking skills");
+assert.ok(/syncThiefSkills\(actor\)\.catch[^\n]*[\s\S]{0,3000}?const chosen = /.test(src("module/progression.mjs")), "a new 1st-level Rogue has them before picking skills");
 assert.ok(/i\.name === "Mountaineering"\)\.map\(i => \(\{ _id: i\.id, name: "Climb" \}\)\)/.test(src("module/migrate.mjs")), "the update renames Mountaineering itself");
 assert.ok(/flags\.\$\{SYS\}\.knack`\] = true/.test(src("module/progression.mjs")), "a Knack keeps its Advantage");
 assert.ok(/e\.name === "Weapon Master"\)\)/.test(src("module/progression.mjs")), "Weapon Master again at a feat level");

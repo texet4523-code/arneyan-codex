@@ -17,7 +17,7 @@ import { bestiarySource, refreshFromBestiary } from "./refresh.mjs";
 import { compendiumSourceOf } from "./migrate.mjs";
 import { combatSheetContext, combatSheetActions, isLight, isReactionFeature } from "./combat.mjs";
 import { itemTables, nowLevel } from "./levelnow.mjs";
-import { promptedTrait } from "./outofturn.mjs";
+import { promptedTrait, selfUsed } from "./outofturn.mjs";
 import { rerollTrait } from "./reroll.mjs";
 import { combatById, roundsLeftOf } from "./fight.mjs";
 import { itemFacts, bindItemWindows, itemToChat, hiddenFromPlayer } from "./expand.mjs";
@@ -318,8 +318,6 @@ export class ArneyanActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
     // Options open at this level (an ability whose options have all closed, Parrying Stance from 5th, has no Use button).
     const acts = i => (i.availableActivities ?? i.system.activities ?? []).length;
     // Has a Use button (R-F67: one test for the Actions and Features tabs).
-    // It happens by itself, once a day (an Orc's and a Half-Orc's): nothing to press.
-    const selfUsed = i => i.type === "ability" && i.system.kind === "ancestry" && i.name === "Relentless Endurance";
     const actionable = i => i.system.kind === "action" || i.system.uses?.max > 0 || !!i.system.uses?.pool || i.system.save || i.system.damage || i.system.toggle || i.system.applies?.length || acts(i);
     // "2d6 at your level" beside a feature whose dice step up (R-F67, Kieran 9 Dec).
     // A bare number says what it counts ("Unarmed attacks 3"); dice read on their own ("2d6"). The tooltip has them all.

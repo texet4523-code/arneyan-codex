@@ -42,8 +42,14 @@ assert.ok(!O.promptedTrait(anc("Perfect Mask")) && !R.rerollTrait(anc("Onslaught
 assert.ok(!O.promptedTrait({ type: "ability", name: "Stonebraced", system: { kind: "class" } }));
 
 /* Relentless Endurance and Grit spend themselves: each says so on a card with its cost. */
-assert.equal((src("module/documents.mjs").match(/await keptUp\(/g) ?? []).length, 2);
-assert.match(src("module/documents.mjs"), /async function keptUp[\s\S]{0,400}spendCard\(item, \{ cost: costText\(before, 1\), text, receipt \}\)/);
+assert.equal((src("module/documents.mjs").match(/kept = await keptUp\(/g) ?? []).length, 2);
+assert.match(src("module/documents.mjs"), /async function keptUp[\s\S]{0,400}return \(\) => spendCard\(item, \{ cost: costText\(before, 1\), text, receipt \}\)/);
+/* A breath's save button and its damage card name the same thing, so Apply by saves finds the saves. */
+assert.match(src("module/documents.mjs"), /data-source="\$\{esc\(this\.cardName\)\}"/);
+assert.match(src("module/rolls.mjs"), /what: item\?\.cardName \?\? item\?\.name/);
+/* Nothing to press for what happens by itself, on the sheet or the HUD. */
+assert.ok(O.selfUsed(anc("Relentless Endurance")) && !O.selfUsed(anc("Onslaught")));
+assert.match(src("module/tah.mjs"), /const usable = i => !selfUsed\(i\) && \(/);
 /* A switch says what it does as it goes on. */
 assert.match(src("module/documents.mjs"), /const words = on && String\(sys\.description/);
 assert.match(src("templates/chat/item-card.hbs"), /\{\{#if title\}\}\{\{title\}\}/);
@@ -59,9 +65,20 @@ assert.ok(!/Moved|Family|Picked:/.test(html));
 
 /* 1st level's card: skills and Starting Luck in place of the level's +Luck. */
 const g = { features: ["Rage"], spells: [], picked: ["Kit: Berserker", "Feat: Toughness"], left: [] };
-const one = L.levelCardHtml({ title: "Vex: Barbarian 1", hp: ["<li>x</li>"], start: 12, skills: ["Climb", "Swim (Knack)"], slots: [] }, g);
+const one = L.levelCardHtml({ title: "Vex: Barbarian 1", hp: ["<li>x</li>"], start: 12, slots: [] }, { ...g, skills: ["Climb", "Swim (Knack)"] });
 assert.match(one, /Skills:<\/strong> Climb, Swim \(Knack\)[\s\S]*Starting Luck <strong>12<\/strong>/);
 assert.ok(!/undefined|\+undefined/.test(one));
 assert.ok(!/Luck/.test(L.levelCardHtml({ title: "x", hp: [], start: null, slots: [] }, g)), "Luck left for later isn't claimed");
 assert.match(L.levelCardHtml({ title: "x", hp: [], luck: 1, luckNow: 9, slots: [] }, g), /\+1 Luck \(now 9\)/);
+/* What was left for later stays on it until it's done. */
+const first = { kits: 2, kitsLeft: ["a Path", "a Kit"], skills: 2, skillsHad: 1, knack: true, luck: 10 };
+const thing = (type, o = {}) => ({ type, system: {}, flags: {}, ...o });
+assert.deepEqual(L.firstLeft(first, [thing("skill")], 10), ["a Path", "a Kit", "2 starting skills", "a Knack", "Starting Luck"]);
+assert.deepEqual(L.firstLeft(first, [thing("kit"), thing("skill"), thing("skill")], 13), ["a Path or a Kit", "1 starting skill", "a Knack"]);
+assert.deepEqual(L.firstLeft(first, [thing("kit"), thing("kit"), thing("skill"), thing("skill"), thing("skill", { flags: { arneyan: { knack: true } } })], 13), []);
+assert.deepEqual(L.firstLeft(null, [], 0), []);
+/* A Human's two 1st-level Feats: one taken leaves one. */
+const none = { ids: new Set(), picks: new Map() }, ft = n => ({ id: n, type: "feat", name: n, system: { levelTaken: 1 } });
+assert.deepEqual(L.levelGains([ft("a")], none, { feats: [1, 1] }).left, ["a Feat (level 1)"]);
+assert.deepEqual(L.levelGains([ft("a"), ft("b")], none, { feats: [1, 1] }).left, []);
 console.log("sync220 ok");
