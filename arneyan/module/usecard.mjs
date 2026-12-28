@@ -8,7 +8,7 @@
  *   { t: "uses", uuid, n, label }        n uses back (n below 0: a use gained, taken off again)
  *   { t: "luck", uuid, n }               n Luck back
  *   { t: "count", uuid, key, n }         a count kept in the item's flags (an option's daily count) down by n
- *   { t: "flag", uuid, key, was, now }   a flag as it was, if nothing has changed it since
+ *   { t: "flag", uuid, key, was, now }   a flag as it was, if nothing has changed it since (`must`: or no Undo at all)
  *   { t: "active", uuid, was, label }    a switch as it was
  *   { t: "effect", uuid, label }         an effect it put on, off
  *   { t: "stat", uuid, key, was, now }   temporary HP or Exhaustion as it was, if nothing has changed it since
@@ -59,7 +59,8 @@ export function costText(counted, cost = 0, { own = "", per = "", extra = [] } =
 /** What a slot costs on a card: "Cost: 1 2nd-level slot (1 left)". Pure. */
 export const slotCost = (level, left) => `Cost: 1 ${ORD[level] ?? level}-level slot (${Math.max(0, Number(left) || 0)} left)`;
 /** What using one of a stack costs: "Cost: 1 Potion of Healing (2 left)", "(the last one)". Pure. */
-const oneOf = name => String(name ?? "").replace(/\b(Arrow|Bolt|Bullet|Stone|Dart)s\b/i, "$1").replace(/\bTorches\b/i, "Torch").replace(/^Candles and Tapers$/i, "Candle");
+const oneOf = name => (/\bof\b/i.test(String(name ?? "")) ? String(name) : plainOne(name));
+const plainOne = name => String(name ?? "").replace(/\b(Arrow|Bolt|Bullet|Stone|Dart)s\b/i, "$1").replace(/\bTorches\b/i, "Torch").replace(/^Candles and Tapers$/i, "Candle");
 export const stackCost = (name, left) => `Cost: 1 ${oneOf(name)} (${left > 0 ? `${left} left` : "the last one"})`;
 /** What charges cost: "Cost: 2 charges (5 of 7 left)". Pure. */
 export const chargeCost = (n, c) => (n > 0 && c?.max ? `Cost: ${n} charge${n === 1 ? "" : "s"} (${Math.max(0, c.value - n)} of ${c.max} left)` : "No cost");
@@ -110,8 +111,10 @@ export async function attachReceipt(r, out) {
   const m = r?.card ?? messageOf(out);
   if (r && m) r.card = m;
   if (!r?.entries.length || !m?.id || typeof m.update !== "function" || !m.canUserModify?.(game.user, "update")) return;
-  if ((m.flags?.[SYS]?.spent ?? []).length === r.entries.length) return;
-  await m.update({ [`flags.${SYS}.spent`]: spentFlags(r).spent }).catch(err => console.warn("Arneyan | use card", err));
+  // What the card had of its own stays (the arrow an attack spent), beside what this use spent.
+  const have = m.flags?.[SYS]?.spent ?? [], own = have.filter(h => !r.entries.some(e => same(e, h)));
+  if (!own.length && have.length === r.entries.length) return;
+  await m.update({ [`flags.${SYS}.spent`]: [...spentFlags(r).spent, ...own] }).catch(err => console.warn("Arneyan | use card", err));
 }
 
 /** Add to a card's receipt what its use changed after it was posted (a once-a-round mark, a Phantasm re-formed). */
@@ -165,7 +168,7 @@ export function undoChange(e, doc) {
     return now > 0 ? { update: { [`flags.${SYS}.${e.key}`]: Math.max(0, now - n) }, line: e.label ? `${e.label} back` : "" } : null;
   }
   if (e?.t === "flag" && KEY.test(String(e.key))) {
-    if (!same(get(flags, e.key), e.now)) return null;
+    if (e.must ? !stillSet(e, doc) : !same(get(flags, e.key), e.now)) return null;
     return { update: e.was === null || e.was === undefined ? unset(`flags.${SYS}.${e.key}`) : { [`flags.${SYS}.${e.key}`]: e.was }, line: "" };
   }
   if (e?.t === "slot") return slotBack(e, doc);
@@ -209,6 +212,27 @@ function slotBack(e, doc) {
   if (!(used[lvl] > 0)) return null;
   used[lvl] -= 1;
   return { update: { [path]: used }, line };
+}
+
+/** Is a flag still what this use made it (every part of it)? Pure. */
+function stillSet(e, doc) {
+  const now = get(doc?.flags?.[SYS] ?? {}, String(e.key));
+  return !!now && Object.entries(e.now ?? {}).every(([k, v]) => same(now[k], v));
+}
+
+/**
+ * A long rest since the card was posted has given this back already: slots, daily and encounter uses, daily counts. (A
+ * weekly use, a potion, a charge: a rest doesn't, so Undo still does.) Pure.
+ */
+export function restedSince(e, doc, timestamp) {
+  const owner = doc?.documentName === "Actor" || !doc?.actor ? doc : doc.actor, rested = Number(owner?.flags?.[SYS]?.restedAt) || 0;
+  if (!rested || !(Number(timestamp) < rested)) return false;
+  if (e?.t === "slot") return true;
+  if (e?.t === "uses") return ["day", "rest", "encounter"].includes(doc.system?.uses?.per);
+  if (e?.t !== "count") return false;
+  if (e.key === "pactBound") return true;
+  const slug = s => String(s ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  return (doc.system?.activities ?? []).some(a => a.per === "day" && String(e.key) === `actUsed.${slug(a.name)}`);
 }
 
 /** Whose documents a user's Undo may change: their own (an effect goes by the creature it's on; a card by its author). */
@@ -343,8 +367,16 @@ async function undoNow(message, by) {
   const barred = list.find(x => !mayUndo(x.doc, by));
   if (barred) { if (by === game.user) ui.notifications.warn(`Only ${barred.doc.parent?.name ?? barred.doc.name ?? "that card"}'s owner or the GM can undo this.`); return false; }
   // Something made and used already: its use first, or it would have been free.
-  const used = list.find(x => (x.e?.t === "work" && x.doc && !(x.doc.getFlag?.(SYS, "workshop") ?? []).some(w => w.id === x.e.id)) || (x.e?.t === "made" && !x.doc));
+  const used = list.find(x => (x.e?.t === "work" && x.doc && !(x.doc.getFlag?.(SYS, "workshop") ?? []).some(w => w.id === x.e.id)) || (x.e?.t === "made" && !x.doc)
+    || (x.e?.t === "flag" && x.e.must && x.doc && !stillSet(x.e, x.doc)));
   if (used) { if (by === game.user) ui.notifications.warn("What it made is used or gone already. Undo its use first."); return false; }
+  // Creatures it called, still there: only the active GM's client can send them away, so it does the whole Undo.
+  const called = list.some(x => x.e?.t === "summon" && (x.doc?.flags?.[SYS]?.[x.e.key]?.tokenIds ?? []).some(id => (x.e.tokens ?? []).includes(id)));
+  if (called && !game.users.activeGM?.isSelf) {
+    if (!game.users.activeGM) { ui.notifications.warn("No GM is connected to undo that."); return false; }
+    game.socket.emit(`system.${SYS}`, { action: "undoUse", messageId: message.id });
+    return true;
+  }
   // The effects its Apply buttons put on others, whoever pressed them.
   const linked = await linkedReports(message);
   // A card the GM's client posted (Wild Shape), or something that isn't this user's to change: the GM's client does it all.
@@ -360,9 +392,15 @@ async function undoNow(message, by) {
   const chat = await import("./chat.mjs");
   if (linked.length) await chat.undoReports(linked.map(x => x.m));
   const lines = [];
-  // A shape first: its use then goes back on the creature's own sheet.
-  list.sort((a, b) => Number(b.e.t === "form") - Number(a.e.t === "form"));
-  for (const { e } of list) {
+  // A shape first: its use then goes back on the creature's own sheet. Then the creatures it called, before the
+  // concentration that holds them.
+  const rank = x => (x.e.t === "form" ? 0 : x.e.t === "summon" ? 1 : 2);
+  list.sort((a, b) => rank(a) - rank(b));
+  // Numbers and flags changed twice in one use go back last first.
+  const twice = x => ["stat", "flag"].includes(x.e.t), back = list.filter(twice).reverse();
+  for (const x of list.map(y => (twice(y) ? back.shift() : y))) {
+    const { e } = x;
+    if (restedSince(e, x.doc, message.timestamp)) continue;
     if (e.t === "active" && switchedSince(message, e.uuid)) continue;
     // Looked up afresh: taking one thing off can take another with it (concentration and what it held).
     try { const line = await undoEntry(e, await fromUuid(String(e.uuid ?? "")).catch(() => null)); if (line) lines.push(line); } catch (err) { console.warn("Arneyan | undo", err); }

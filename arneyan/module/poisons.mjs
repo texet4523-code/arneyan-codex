@@ -10,6 +10,7 @@
 
 import { costHtml, noteSpend, spendCard, spentFlags, stackCost, startReceipt } from "./usecard.mjs";
 import { shownName } from "./names.mjs";
+import { publicName } from "./expand.mjs";
 
 const SYS = "arneyan";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -84,10 +85,10 @@ export async function coatWeapon(item, event) {
   const coat = coatFor(actor, { ...p, img: item.img }, game.time?.worldTime ?? 0);
   await weapon.setFlag(SYS, "poison", coat);
   const left = (item.system.quantity ?? 1) - 1;
-  noteSpend(item, { t: "flag", uuid: weapon.uuid, key: "poison", was, now: coat });
-  noteSpend(item, { t: "qty", uuid: actor.uuid, item: item.toObject(), n: 1, label: item.name });
+  noteSpend(item, { t: "flag", uuid: weapon.uuid, key: "poison", was, now: coat, must: true });
+  noteSpend(item, { t: "qty", uuid: actor.uuid, item: item.toObject(), n: 1, label: publicName(item) });
   if (left > 0) await item.update({ "system.quantity": left }); else await item.delete();
-  await spendCard(item, { title: `${item.name} on ${weapon.name}`, cost: stackCost(item.name, left), receipt,
+  await spendCard(item, { title: `${publicName(item)} on ${publicName(weapon)}`, cost: stackCost(publicName(item), left), receipt,
     html: `<p>${esc(actor.name)} coats ${esc(weapon.name)}. It lasts for the next ${coat.hits === 1 ? "hit" : `${coat.hits} hits`} or 1 minute.${coat.edge ? " Poisoner's Edge: the target saves with Disadvantage." : ""}</p>`
   });
   return weapon;

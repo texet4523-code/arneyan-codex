@@ -565,7 +565,7 @@ export function scrollOutsideNote(sp, cl, dc) {
  * Cast a spell from something other than a slot (a scroll, a wand, a staff): the chat card with its save,
  * damage and effect buttons, then the effects on the caster and concentration. `note`: one more line under the meta.
  */
-export async function castSpellCard(actor, sp, { cl, dc, from, note = "", cost = "", receipt = null }) {
+export async function castSpellCard(actor, sp, { cl, dc, from, note = "", cost = "", receipt = null, html = "" }) {
   // Casting ends what ends on a cast (Invisibility), from a scroll, a wand or an innate spell alike.
   await endOnAction(actor, "cast").catch(() => null);
   const s = sp.system ?? {};
@@ -574,6 +574,9 @@ export async function castSpellCard(actor, sp, { cl, dc, from, note = "", cost =
   const data = { cl: lvl0 >= 1 ? Math.min(Number(cl) || 0, 4 + 2 * lvl0) : cl, level: actor.system.level ?? cl };
   const out = [];
   if (note) out.push(`<p class="arn-card-meta arn-muted">${esc(note)}</p>`);
+  if (html) out.push(html);
+  // A summoning with no spell on the sheet to open the window from.
+  if ((await import("./summons.mjs")).SUMMON_SPELLS[sp.name]) out.push(`<p class="arn-card-meta">The GM puts the creatures on the map.</p>`);
   // A touch spell from a scroll or wand: an attack, not a save (touch.mjs); a cure heals an ally with neither.
   const touchy = TOUCH_ATTACK.has(sp.name) || TOUCH_OLD_NAMES.has(sp.name), thenSave = TOUCH_THEN_SAVE.has(sp.name);
   if (touchy) out.push(thenSave
@@ -874,8 +877,8 @@ export async function splinterShield(item) {
   if (!yes) return false;
   const actor = item.actor;
   const receipt = startReceipt(item);
-  noteSpend(item, qtyEntry(item, item.system.quantity ?? 1));
-  await spendCard(item, { title: "Splintered Shield", cost: `Cost: ${item.name}, destroyed`, text: `${actor?.name ?? "Someone"} splinters their ${item.name} and takes no damage from the hit.`, receipt });
+  noteSpend(item, qtyEntry(item, item.system.quantity || 1));
+  await spendCard(item, { title: "Splintered Shield", cost: `Cost: ${publicName(item)}, destroyed`, text: `${actor?.name ?? "Someone"} splinters their ${publicName(item)} and takes no damage from the hit.`, receipt });
   await item.delete();
   return true;
 }

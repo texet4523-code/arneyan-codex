@@ -419,7 +419,7 @@ for (const f of ["module/gmtools.mjs", "module/treasure.mjs", "module/hazards.mj
   const noCopper = buyer({ gp: 1 });
   assert.equal(await B.buyItem(noCopper, candle), true);
   assert.deepEqual(noCopper.system.currency, { pp: 0, gp: 0, sp: 9, cp: 9 });
-  assert.ok(chat.at(-1).content.includes("buys Candle for 1 cp. 9 sp, 9 cp left."));
+  assert.ok(chat.at(-1).content.includes("Cost: 1 cp (9 sp, 9 cp left)"));
   // Copper alone can pay for a gold-priced item when the bigger coins can't.
   const jar = buyer({ gp: 0, cp: 150 });
   assert.equal(await B.buyItem(jar, entry("Sack", "1 gp")), true);

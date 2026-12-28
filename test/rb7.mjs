@@ -158,7 +158,7 @@ assert.equal(E.levelText("Go. {1:, 4:Also rally.}", 4), "Go. Also rally.");
   const ward = feat("Arcane Ward", "Wizard");
   assert.deepEqual(ward.system.rules.map(r => [r.key, r.value]), [["cast.temp", "1:2, 8:3"]]);
   const docs = fs.readFileSync(new URL("../arneyan/module/documents.mjs", import.meta.url), "utf8");
-  assert.ok(docs.includes('actor.system.mods?.sum?.("cast.temp")') && docs.includes('"system.attributes.hp.temp": ward'));
+  { const ward = fs.readFileSync(new URL("../arneyan/module/wizardkits.mjs", import.meta.url), "utf8"); assert.ok(docs.includes("await arcaneWard(actor, sys.level, this)") && ward.includes('actor.system.mods?.sum?.("cast.temp")') && ward.includes('"system.attributes.hp.temp": ward')); };
 }
 
 /* Poison: 1d6 a turn, the same every turn (Codex Conditions). */

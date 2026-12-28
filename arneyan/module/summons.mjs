@@ -896,7 +896,7 @@ async function placeSummon(caster, token, plan, now) {
     speaker: ChatMessage.getSpeaker({ actor: caster }),
     flags: { [SYS]: spentFlags({ entries: [plan.called, ...(plan.entries ?? [])] }) },
     content: `<div class="arn-card">${plan.item?._cardHead?.(plan.name) ?? `<header class="arn-card-title"><i class="fa-solid fa-dragon"></i> <span>${esc(plan.name)}</span></header>`}${costHtml(plan.cost || "No cost")}
-      <p>${esc(shownName(caster))} calls ${esc(came)}${plan.rolled ? ` (${esc(plan.rolled)} rolled: ${made.length})` : ""}. ${made.length} creature${made.length === 1 ? "" : "s"} beside ${esc(caster.name)}, ${plan.kind === "rabble" ? "until the encounter ends" : `for ${formatSpan(plan.seconds)}`}${plan.concentration ? " while concentrating" : ""}.${combat ? " They act straight after their summoner." : ""}</p>
+      <p>${esc(shownName(caster))} calls ${esc(came)}${plan.rolled ? ` (${esc(plan.rolled)} rolled: ${made.length})` : ""}. ${made.length} creature${made.length === 1 ? "" : "s"} beside ${esc(shownName(caster))}, ${plan.kind === "rabble" ? "until the encounter ends" : `for ${formatSpan(plan.seconds)}`}${plan.concentration ? " while concentrating" : ""}.${combat ? " They act straight after their summoner." : ""}</p>
       ${plan.note ? `<p class="arn-card-meta">${esc(plan.note)}</p>` : ""}${plan.arrival ? arrivalHtml(plan.arrival) : ""}</div>`
   });
   return rec;
@@ -1011,7 +1011,7 @@ const summonCard = (caster, title, html) => ChatMessage.create({ speaker: ChatMe
 export async function undoSummon(caster, key, tokens = []) {
   const rec = caster?.getFlag?.(SYS, key), mine = new Set(tokens ?? []);
   if (!rec || !(rec.tokenIds ?? []).some(id => mine.has(id))) return "";
-  if (!game.users.activeGM?.isSelf) { dismissSummon(caster, key); return rec.name; }
+  if (!game.users.activeGM?.isSelf) return "";
   const parts = (rec.parts ?? []).filter(p => (p.tokenIds ?? []).some(id => mine.has(id)));
   if (parts.length && parts.length < rec.parts.length) { await endPart(caster, rec, parts, { quiet: true }); return parts.map(p => p.name).join(" and "); }
   await endSummon(caster, "undone", key);
@@ -1198,9 +1198,12 @@ export function registerSummons() {
   // Casting another spell-made attacker (a summoning, Spiritual Weapon and the like) ends the summon (GM).
   Hooks.on("createChatMessage", message => {
     if (!game.users.activeGM?.isSelf || message.flags?.[SYS]?.kind) return;
-    const item = chatItem(message);
+    let item = chatItem(message);
+    // A spell from a scroll, a wand or a page has no item of its own: its card carries it.
+    const f = message.flags?.[SYS];
+    if (!item && f?.scrollSpell && f.actorUuid) item = { type: "spell", name: f.scrollSpell.name, actor: fromUuidSync(f.actorUuid), cast: true };
     if (item?.type !== "spell" || !item.actor || !(ATTACKER_SPELLS.includes(item.name) || ATTACKER_OLD_NAMES.includes(item.name) || SUMMON_SPELLS[item.name])) return;
-    if (!message.flags?.[SYS]?.cast && !/Cast as|Concentrating/.test(message.content ?? "") && item.actor.type !== "npc") return;
+    if (!f?.cast && !item.cast && !/Cast as|Concentrating/.test(message.content ?? "") && item.actor.type !== "npc") return;
     if (item.actor.getFlag(SYS, "summon")) endSummon(item.actor, "attacker");
   });
 

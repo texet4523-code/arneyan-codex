@@ -46,7 +46,7 @@ assert.equal(it._costLine({ value: 2, max: 3, label: "Patron Favour" }, 1), "Cos
 it._spentVia = "luck";
 assert.equal(it._costLine({ value: 0, max: 2, label: "uses" }, 1), "Cost: 1 Luck for another use (no uses left)");
 assert.equal(it._costLine(null, 1), "Cost: 1 Patron Favour (not tracked: Vex has no Patron Favour)");
-assert.match(src("module/documents.mjs"), /\.\.\.\(use \? cardWhisper\(this\.actor, content\) : \{\}\)/, "Show in chat never whispers");
+assert.match(src("module/documents.mjs"), /const hide = use \? cardWhisper\(this\.actor, content\) : \{\}/, "Show in chat never whispers");
 // The GM's hide toggle and the encounter card.
 assert.match(src("module/chat.mjs"), /function hideToggle\(message, html\)[\s\S]*message\.update\(\{ whisper: hidden \? \[\] : gms,/);
 assert.match(src("module/combat.mjs"), /resetEncounterUses\(combat, report\)[\s\S]*Encounter over/);

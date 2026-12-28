@@ -21,6 +21,7 @@ assert.equal(U.stackCost("Potion of Flying", 2), "Cost: 1 Potion of Flying (2 le
 assert.equal(U.stackCost("Potion of Flying", 0), "Cost: 1 Potion of Flying (the last one)");
 assert.equal(U.stackCost("Arrows", 19), "Cost: 1 Arrow (19 left)");
 assert.equal(U.stackCost("Sling Stones", 3), "Cost: 1 Sling Stone (3 left)");
+assert.equal(U.stackCost("Scroll of Flame Arrows", 1), "Cost: 1 Scroll of Flame Arrows (1 left)");
 assert.equal(U.stackCost("Potion of Stoneskin", 1), "Cost: 1 Potion of Stoneskin (1 left)");
 assert.equal(U.chargeCost(2, { value: 7, max: 7 }), "Cost: 2 charges (5 of 7 left)");
 assert.equal(U.chargeCost(1, { value: 0, max: 0 }), "No cost");
@@ -96,6 +97,36 @@ assert.deepEqual(U.undoChange({ t: "luck", n: -1 }, { system: { luck: { value: 9
   await U.undoUse(card([{ t: "made", uuid: "S", label: "Scroll of Sleep" }])); assert.equal(gone, 1);
   globalThis.ui = { ...(globalThis.ui ?? {}), notifications: { warn() {}, info() {}, error() {} } };
   assert.equal(await U.undoUse(card([{ t: "made", uuid: "S" }, { t: "coins", uuid: "A", key: "sp", n: 100 }])), false, "read already: no money back");
+  // A coat that has hit since: no bottle back.
+  docs.D = { documentName: "Item", name: "Dagger", parent: actor, testUserPermission: () => true, flags: { arneyan: { poison: { name: "Blade Venom", hits: 2 } } }, async update() {} };
+  const coat = { t: "flag", uuid: "D", key: "poison", was: null, now: { name: "Blade Venom", hits: 3 }, must: true };
+  assert.equal(await U.undoUse(card([coat, { t: "qty", uuid: "A", item: { _id: "v", name: "Blade Venom", system: {} }, n: 1 }])), false);
+  assert.equal(held.get("v"), undefined);
+  // Temporary HP given twice in one cast goes back all the way.
+  const tmp = docs.T = { documentName: "Actor", name: "Bea", isOwner: true, system: { attributes: { hp: { temp: 15 } } }, testUserPermission: () => true, async update(d) { this.system.attributes.hp.temp = d["system.attributes.hp.temp"]; } };
+  await U.undoUse(card([{ t: "stat", uuid: "T", key: "temp", was: 0, now: 10 }, { t: "stat", uuid: "T", key: "temp", was: 10, now: 15 }]));
+  assert.equal(tmp.system.attributes.hp.temp, 0);
+  // Creatures it called: another GM's screen hands the Undo to the active GM; with none, nothing is given back.
+  const sent = []; game.socket = { emit: (c, d) => sent.push(d) };
+  docs.W = { documentName: "Actor", type: "character", name: "Merridan", isOwner: true, testUserPermission: () => true, flags: { arneyan: { summon: { tokenIds: ["t1"] } } } };
+  game.users = { activeGM: { isSelf: false } };
+  const call = card([{ t: "summon", uuid: "W", key: "summon", tokens: ["t1"] }]);
+  assert.equal(await U.undoUse(call), true); assert.equal(sent.at(-1).action, "undoUse"); assert.ok(!call.flags.arneyan.spentUndone);
+  game.users = { activeGM: null };
+  assert.equal(await U.undoUse(call), false); assert.ok(!call.flags.arneyan.spentUndone);
+  // An attack's own arrow stays on the card beside what the feature spent.
+  let put = null;
+  const shot = { id: "x", flags: { arneyan: { spent: [{ t: "qty", uuid: "A", n: 1 }] } }, canUserModify: () => true, async update(d) { put = d["flags.arneyan.spent"]; } };
+  await U.attachReceipt({ entries: [{ t: "uses", uuid: "L", n: 1 }], card: shot }, shot);
+  assert.deepEqual(put.map(e => e.t), ["uses", "qty"]);
+}
+/* A long rest since: what it gave back isn't given twice; a potion and a weekly use still come back. */
+{
+  const actor = { documentName: "Actor", flags: { arneyan: { restedAt: 1000 } } }, item = per => ({ documentName: "Item", actor, system: { uses: { per }, activities: [{ name: "Free Corpse", per: "day" }, { name: "Vision", per: "week" }] } });
+  assert.ok(U.restedSince({ t: "slot" }, item("day"), 500)); assert.ok(!U.restedSince({ t: "slot" }, item("day"), 1500));
+  assert.ok(U.restedSince({ t: "uses" }, item("encounter"), 500)); assert.ok(!U.restedSince({ t: "uses" }, item("week"), 500));
+  assert.ok(U.restedSince({ t: "count", key: "pactBound" }, actor, 500)); assert.ok(U.restedSince({ t: "count", key: "actUsed.free-corpse" }, item(""), 500)); assert.ok(!U.restedSince({ t: "count", key: "actUsed.vision" }, item(""), 500));
+  assert.ok(!U.restedSince({ t: "qty" }, actor, 500));
 }
 
 /* Summon windows and sheets. */

@@ -7,7 +7,8 @@
  * - At Your Word and Linked Voices are offered on the card of a spell cast from a slot, while a use is left.
  * - Straight from the Page fills an empty slot with a spell read from a scroll or spellbook the Wizard carries.
  */
-import { slotCost } from "./usecard.mjs";
+import { attachReceipt, noteSpend, slotCost, startReceipt } from "./usecard.mjs";
+import { combatFor } from "./fight.mjs";
 
 const SYS = "arneyan";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -58,6 +59,26 @@ export function slotOffers(actor) {
   }).join("");
 }
 
+/**
+ * Arcane Ward (Wizard 5th, books v0.10.25): a levelled spell from a slot gives temporary HP of (rule "cast.temp") x its
+ * level, keeping the higher amount (it doesn't stack). It lasts until the encounter ends: the card's line says so ("" for
+ * none). What it changed is noted on the item's receipt, for Undo.
+ */
+export async function arcaneWard(actor, level, item) {
+  const ward = actor?.type === "character" && level > 0 ? Math.floor(Number(actor.system.mods?.sum?.("cast.temp")) || 0) * level : 0;
+  if (!(ward > 0)) return "";
+  const now = Number(actor.system.attributes?.hp?.temp) || 0, had = actor.getFlag(SYS, "wardTemp") ?? null;
+  if (ward > now) {
+    // The amount is kept on the creature so the end of the encounter takes it away (effects.mjs endEncounterEffects).
+    const fight = combatFor(actor), mark = { amount: ward, combat: fight?.started ? fight.id : "next" };
+    await actor.update({ "system.attributes.hp.temp": ward, [`flags.${SYS}.wardTemp`]: mark }).catch(() => null);
+    noteSpend(item, { t: "stat", uuid: actor.uuid, key: "temp", was: now, now: ward });
+    noteSpend(item, { t: "flag", uuid: actor.uuid, key: "wardTemp", was: had, now: mark });
+  }
+  const label = (actor.system.mods?.numbers?.get?.("cast.temp") ?? [])[0]?.label || "Arcane Ward";
+  return `<p class="arn-card-meta"><i class="fa-solid fa-shield-heart"></i> ${esc(label)}: ${ward > now ? `${ward} temporary HP` : `${now} temporary HP kept (it doesn't stack)`} until the encounter ends.</p>`;
+}
+
 /* -------------------------------------------- */
 /*  Straight from the Page (Lorehunter)         */
 /* -------------------------------------------- */
@@ -86,7 +107,7 @@ export async function fillFromPage(item) {
   const scrolls = actor.items.filter(i => i.type === "equipment" && i.system.scroll?.spell && i.system.identified !== false && Number(i.system.scroll.spell.system?.level) >= 1 && Number(i.system.scroll.spell.system.level) <= top && decipherable(i.system.scroll.spell.system));
   const res = await foundry.applications.api.DialogV2.wait({
     window: { title: "Straight from the Page", icon: "fa-solid fa-book-open-reader" }, classes: ["arneyan"], position: { width: 420 },
-    content: `<p>Fill an empty slot with a spell you have deciphered in a scroll or spellbook you are carrying, as you cast it. The writing isn't used up.</p>
+    content: `<p>Fill an empty slot with a spell you have deciphered in a scroll or spellbook you are carrying, as you cast it. The writing isn't used up. From 9th level, a spell you learn by watching it cast counts at once.</p>
       <div class="form-group"><label>Slot</label><select name="slot">${[...new Set(open)].map(l => `<option value="${l}">${ORD[l]} level (${open.filter(x => x === l).length} empty)</option>`).join("")}</select></div>
       ${scrolls.length ? `<div class="form-group"><label>From a scroll</label><select name="scroll"><option value="">(none: a spellbook, below)</option>${scrolls.map(s => `<option value="${s.id}">${esc(s.system.scroll.spell.name)} (${ORD[s.system.scroll.spell.system.level]})</option>`).join("")}</select></div>` : ""}
       <div class="form-group"><label>From a spellbook</label><input type="text" name="spell" list="arn-page-spells" placeholder="Type the spell's name"></div>
@@ -102,10 +123,12 @@ export async function fillFromPage(item) {
   if (Number(sp.system.level) > res.slot) { ui.notifications.warn(`${sp.name} is ${ORD[sp.system.level]} level: it can't sit in a ${ORD[res.slot]}-level slot.`); return null; }
   const paid = await W.spendOpen(actor, cls, res.slot);
   if (!paid) return null;
-  const { startReceipt, noteSpend, attachReceipt } = await import("./usecard.mjs");
   const receipt = startReceipt(item);
   noteSpend(item, paid.entry);
-  await castSpellCard(actor, sp, { cl: caster?.classLevel ?? cls.system.levels, dc: caster?.dc ?? actor.system.spellDC, from: "a page (Straight from the Page)", cost: slotCost(res.slot, paid.left), receipt });
+  // What any spell from a slot does: hiding ends, and Arcane Ward's temporary HP.
+  await (await import("./stealth.mjs")).endHiding(actor, "casts a spell").catch(() => null);
+  const html = await arcaneWard(actor, Number(sp.system.level) || 0, item);
+  await castSpellCard(actor, sp, { cl: caster?.classLevel ?? cls.system.levels, dc: caster?.dc ?? actor.system.spellDC, from: "a page (Straight from the Page)", cost: slotCost(res.slot, paid.left), receipt, html });
   await attachReceipt(receipt, receipt.card);
   return receipt.card;
 }

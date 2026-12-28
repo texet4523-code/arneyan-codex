@@ -6,7 +6,8 @@ import { ARNEYAN } from "./config.mjs";
 import { servantOf, godOf, lostToForsaken, strainedKey, highestSlotLevel, isTurnUndead, annotateAllegiance, itemNamesAlignment } from "./favour.mjs";
 import { d20Roll, luckCheck, damageRoll, modeFromEvent, resolveFormula, payBurnedLuck } from "./rolls.mjs";
 import { applyHomeMade, homeMadeOf, homeMadeText } from "./wizard.mjs";
-import { fillFromPage, slotOffers } from "./wizardkits.mjs";
+import { publicName } from "./expand.mjs";
+import { arcaneWard, fillFromPage, slotOffers } from "./wizardkits.mjs";
 import { powerAttackOn, markPowerAttack, roundNow } from "./powerattack.mjs";
 import { setClassLevel, syncKitFeatures, removeGrants, firstLevelSetup, firstLevelSetupRunning, promptSkill, ancestrySetup, LUCK_FEATS, syncLuckFeats, removeLuckFeat, newLuckRecord, levelChangeRunning } from "./progression.mjs";
 import { stampOnCreate, stampOf, tracked } from "./migrate.mjs";
@@ -1560,6 +1561,8 @@ export class ArneyanItem extends Item {
    */
   get cardName() {
     const s = this.system ?? {};
+    // Unidentified gear used from the GM's screen: the name the players know.
+    if (s.identified === false) return publicName(this);
     if (this.type !== "ability" || s.kind !== "ancestry") return this.name;
     return TRAIT_CARDS[this.name] ?? (!s.toggle && s.activities?.length === 1 && s.activities[0].name ? s.activities[0].name : this.name);
   }
@@ -1853,12 +1856,16 @@ export class ArneyanItem extends Item {
    * isn't a use (Show in chat) has none. The description is open, the buttons (`extraHtml`) under it.
    */
   async toChat(extraHtml = "", { flags = {}, cost = null, use = false, speaker = null, source = "", rolls = [] } = {}) {
-    const description = await foundry.applications.ux.TextEditor.implementation.enrichHTML(tidyDescription(this.system.description, this), { rollData: this.actor?.getRollData?.() ?? {}, relativeTo: this });
+    // Unidentified: what the players may know, whoever posts it (the GM's screen has the true name).
+    const unknown = this.system.identified === false, words = unknown ? this.system.unidentifiedDescription || "<p>You haven't worked out what this is yet.</p>" : this.system.description;
+    const description = await foundry.applications.ux.TextEditor.implementation.enrichHTML(tidyDescription(words, this), { rollData: this.actor?.getRollData?.() ?? {}, relativeTo: this });
     const content = await foundry.applications.handlebars.renderTemplate("systems/arneyan/templates/chat/item-card.hbs", {
-      item: this, title: use ? this.cardName : this.name, config: ARNEYAN, description, extraHtml, open: true, source, cost: cost == null ? "" : costHtml(cost), page: this.system.source?.page, book: this.system.source?.book, url: this.system.source?.url
+      item: this, title: use || unknown ? this.cardName : this.name, config: ARNEYAN, description, extraHtml, open: true, source, cost: cost == null ? "" : costHtml(cost), page: unknown ? 0 : this.system.source?.page, book: this.system.source?.book, url: unknown ? "" : this.system.source?.url
     });
     // Whispered only as a use (never Show in chat), and never with a button the players need (a save to roll).
-    return ChatMessage.create({ speaker: speaker ?? ChatMessage.getSpeaker({ actor: this.actor }), content, ...(rolls.length ? { rolls } : {}), ...(use ? cardWhisper(this.actor, content) : {}), flags: { arneyan: { itemUuid: this.uuid, ...flags } } });
+    // (gmCard: whispered only because it is the GM's creature's: its animation still plays, anim.mjs.)
+    const hide = use ? cardWhisper(this.actor, content) : {};
+    return ChatMessage.create({ speaker: speaker ?? ChatMessage.getSpeaker({ actor: this.actor }), content, ...(rolls.length ? { rolls } : {}), ...hide, flags: { arneyan: { itemUuid: this.uuid, ...(hide.whisper ? { gmCard: true } : {}), ...flags } } });
   }
 
   /** A use card's header: icon, title and the source line ("Warlock 1st · Pact of the Chain"). */
@@ -2029,21 +2036,8 @@ export class ArneyanItem extends Item {
     // How it was cast, where that isn't plain from the cost: a ritual, an open slot filled, Warded Self.
     const how = [wizardNote, wardNote].filter(Boolean);
     if (how.length) lines.push(`<p class="arn-card-meta">${how.map(esc).join(" · ")}</p>`);
-    // Arcane Ward (Wizard 5th, books v0.10.25): a levelled spell gives temporary HP of (rule "cast.temp") x its level,
-    // keeping the higher amount (it doesn't stack). It lasts until the encounter ends: the card says so.
-    // Only when a slot is spent: not on a ritual or Spell Mastery.
-    const ward = actor?.type === "character" && sys.level > 0 && !noSlot ? Math.floor(Number(actor.system.mods?.sum?.("cast.temp")) || 0) * sys.level : 0;
-    if (ward > 0) {
-      const now = Number(actor.system.attributes?.hp?.temp) || 0, had = actor.getFlag(SYS, "wardTemp") ?? null;
-      // The amount is kept on the creature so the end of the encounter takes it away (effects.mjs endEncounterEffects).
-      if (ward > now) await actor.update({ "system.attributes.hp.temp": ward, [`flags.${SYS}.wardTemp`]: { amount: ward, combat: combatFor(actor)?.started ? combatFor(actor).id : "next" } }).catch(() => null);
-      if (ward > now) {
-        noteSpend(this, { t: "stat", uuid: actor.uuid, key: "temp", was: now, now: ward });
-        noteSpend(this, { t: "flag", uuid: actor.uuid, key: "wardTemp", was: had, now: actor.getFlag(SYS, "wardTemp") ?? null });
-      }
-      const label = (actor.system.mods?.numbers?.get?.("cast.temp") ?? [])[0]?.label || "Arcane Ward";
-      lines.push(`<p class="arn-card-meta"><i class="fa-solid fa-shield-heart"></i> ${esc(label)}: ${ward > now ? `${ward} temporary HP` : `${now} temporary HP kept (it doesn't stack)`} until the encounter ends.</p>`);
-    }
+    // Arcane Ward: only when a slot is spent, not on a ritual or Spell Mastery.
+    if (!noSlot) lines.push(await arcaneWard(actor, sys.level, this));
     const home = homeMadeOf(actor, this.id);
     if (actor?.type === "character" && receipt.entries.some(e => e.t === "slot")) lines.push(slotOffers(actor));
     if (home.length) lines.push(`<p class="arn-card-meta"><i class="fa-solid fa-flask"></i> Home-Made Spell: ${esc(home.map(homeMadeText).join("; "))}.</p>`);

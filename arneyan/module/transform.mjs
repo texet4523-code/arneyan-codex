@@ -11,6 +11,7 @@
  * Returning to its own form turns the token back, with the creature's own art, size and sheet. The creature's own
  * sheet is never altered, so its HP is what it had when it changed.
  */
+import { shownName } from "./names.mjs";
 import { costText, costHtml, spentFlags } from "./usecard.mjs";
 import { ARNEYAN } from "./config.mjs";
 import { unset } from "./compat.mjs";
@@ -336,7 +337,7 @@ export async function doRevert(changed, { dropped = false } = {}) {
   }
   await ChatMessage.create({
     speaker: back ? ChatMessage.getSpeaker({ actor: back }) : ChatMessage.getSpeaker(),
-    content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(back?.img ?? changed.img)}" alt=""> <span>${esc(info.originalName)} returns</span></header><p>${esc(info.originalName)} returns to its own form${dropped && !info.object ? ` as the ${esc(info.formName)} form drops` : ""}${back ? `, with ${back.system.attributes?.hp?.value ?? "?"} HP` : ""}.</p></div>`
+    content: `<div class="arn-card"><header class="arn-card-title"><img src="${esc(back?.img ?? changed.img)}" alt=""> <span>${esc(back ? shownName(back) : info.originalName)} returns</span></header><p>${esc(back ? shownName(back) : info.originalName)} returns to its own form${dropped && !info.object ? ` as the ${esc(info.formName)} form drops` : ""}${back ? `, with ${back.system.attributes?.hp?.value ?? "?"} HP` : ""}.</p></div>`
   });
   await changed.delete({ arneyanForce: true, arneyanGrant: true });
   return back;

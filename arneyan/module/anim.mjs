@@ -335,8 +335,8 @@ export function registerAnimations() {
     try {
       if (!animOn() || !(message.author?.isSelf ?? message.isAuthor)) return;
       // A GM's whispered, blind or private roll stays hidden: no animation.
-      if (message.blind || message.whisper?.length) return;
       const f = message.flags?.[SYS];
+      if (message.blind || (message.whisper?.length && !f?.gmCard)) return;
       if (!f) return;
       if (f.kind === "attack" && f.actorUuid) playAttack(message);
       else if (f.cast && f.itemUuid) playCast(message);
