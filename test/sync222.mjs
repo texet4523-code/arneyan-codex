@@ -170,6 +170,8 @@ assert.ok(f("Lorehunter", "Straight from the Page").activities.some(a => a.name 
 const ally = { effects: [{ name: "Household", flags: { arneyan: { casterUuid: "W" } } }] };
 assert.equal(K.householdReach({ uuid: "W" }, ally), 60); assert.equal(K.householdReach({ uuid: "Z" }, ally), null, "another Wizard's household"); assert.equal(K.householdReach({}, { effects: [{ name: "Household", flags: {} }] }), null);
 assert.ok(K.decipherable({ classes: ["Bard", "Cleric"], description: "" })); assert.ok(!K.decipherable({ classes: ["Cleric", "Druid"] })); assert.ok(!K.decipherable({ classes: ["Witch"], description: "<p>Witch (class-only spell, from the" }));
+{ const fx = (name, by) => ({ name, flags: { arneyan: { casterUuid: by } } }), a = fx("Circle", "W"), b = fx("Circle", "W"), other = fx("Circle", "Z"), house = fx("Household", "W");
+  assert.equal(K.firstBond([a, b], b, "W"), a, "the second press is the one to go"); assert.equal(K.firstBond([a, b], a, "W"), a); assert.equal(K.firstBond([other, house, b], b, "W"), b, "another Wizard's, or another bond, isn't the same"); }
 const power = n => ({ type: "ability", name: n, uuid: "U", usesCount: { value: 1 } });
 assert.match(K.slotOffers({ items: [power("At Your Word")] }), /At Your Word \(1 left\)/); assert.equal(K.slotOffers({ items: [{ ...power("Linked Voices"), usesCount: { value: 0 } }] }), "");
 assert.match(K.manyHandsNote({ items: [power("Many Hands")] }, 4), /each helper/); assert.equal(K.manyHandsNote({ items: [power("Many Hands")] }, 5), "");

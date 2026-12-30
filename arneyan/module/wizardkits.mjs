@@ -24,6 +24,9 @@ export const REST_BONDS = ["Household", "Circle"];
 /** Is this effect one of those, from this Wizard (any of the bonds, or the one named)? Pure. */
 export const bondFrom = (e, casterUuid, name = "") => !!casterUuid && e?.flags?.[SYS]?.casterUuid === casterUuid && REST_BONDS.includes(e.name) && (!name || e.name === name);
 
+/** The first of a creature's effects that is the same bond from the same Wizard as this one (itself, if there's no other). Pure. */
+export const firstBond = (effects, effect, casterUuid) => effects.find(e => bondFrom(e, casterUuid, effect.name)) ?? effect;
+
 /** How far a Touch spell reaches this creature: 60ft for one of the caster's household, else null (its own reach). Pure. */
 export function householdReach(caster, target) {
   return [...(target?.effects ?? [])].some(e => !e.disabled && bondFrom(e, caster?.uuid, "Household")) ? 60 : null;
@@ -140,12 +143,11 @@ export function registerWizardKits() {
   Hooks.on("updateActor", (actor, changes) => {
     if (foundry.utils.getProperty(changes, `flags.${SYS}.restedAt`) && actor.items.some(i => ["Household", "Many Hands"].includes(i.name))) endBonds(actor);
   });
-  // Applied twice to the same ally (Apply pressed again): one mark, the newer.
+  // Applied twice to the same ally (Apply pressed again): the first mark stays, so undoing the second press takes nothing away.
   Hooks.on("createActiveEffect", effect => {
     const by = effect.flags?.[SYS]?.casterUuid, on = effect.parent;
     if (!game.users.activeGM?.isSelf || on?.documentName !== "Actor" || !bondFrom(effect, by)) return;
-    const old = [...on.effects].filter(e => e.id !== effect.id && bondFrom(e, by, effect.name)).map(e => e.id);
-    if (old.length) on.deleteEmbeddedDocuments("ActiveEffect", old).catch(() => null);
+    if (firstBond([...on.effects], effect, by) !== effect) on.deleteEmbeddedDocuments("ActiveEffect", [effect.id]).catch(() => null);
   });
   // Naming a new household ends the last.
   Hooks.on("createChatMessage", message => {
