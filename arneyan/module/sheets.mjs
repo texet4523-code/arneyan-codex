@@ -181,9 +181,9 @@ export function resourceStrip(actor, sections = []) {
     const when = { day: "a day", encounter: "an encounter", rest: "a long rest" };
     for (const i of items) {
       const s = i.system ?? {}, max = Number(s.uses?.max) || 0;
-      if (["ability", "feat"].includes(i.type) && max > 0) out.push({ label: i.name, value: `<strong>${e(s.uses.value ?? 0)}</strong>/${e(max)}`, tip: `Uses ${when[s.uses.per] ?? "left"}`, low: !(Number(s.uses.value) > 0) });
+      if (["ability", "feat"].includes(i.type) && max > 0) out.push({ label: i.name.replace(/^(Villain Action \d+)\b.*$/i, "$1"), value: `<strong>${e(s.uses.value ?? 0)}</strong>/${e(max)}`, tip: `${i.name}: uses ${when[s.uses.per] ?? "left"}`, low: !(Number(s.uses.value) > 0) });
       const per = i.type === "spell" ? Number(String(i.flags?.arneyan?.frequency ?? "").match(/^(\d+)\/day/i)?.[1]) || 0 : 0;
-      if (per) { const left = Math.max(0, per - (Number(i.flags.arneyan.used) || 0)); out.push({ label: i.name, value: `<strong>${left}</strong>/${per}`, tip: "Castings left today", low: !left }); }
+      if (per) { const left = Math.max(0, per - (Number(i.flags.arneyan.used) || 0)); out.push({ label: i.name.replace(/\s*\(\d+\/day\)\s*$/i, ""), value: `<strong>${left}</strong>/${per}`, tip: "Castings left today", low: !left }); }
     }
     return out;
   }

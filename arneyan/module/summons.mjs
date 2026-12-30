@@ -318,6 +318,13 @@ export function howMany(o, cl = 1) {
 }
 const setRow = (root, key, text) => { const el = root?.querySelector?.(`.arn-summon-head [data-row="${key}"]`); if (el) el.textContent = text; };
 
+const RABBLE_FIGHT = "Call the Rabble is for a fight: add the Warlock's token to the combat first.";
+/** Is one of this creature's tokens, on any scene, in a combat? */
+function inACombat(actor) {
+  const own = game.scenes.contents.flatMap(sc => sc.tokens.filter(t => t.actorId === actor.id).map(t => t.id));
+  return (game.combats?.contents ?? []).some(c => c.combatants.some(cb => own.includes(cb.tokenId)));
+}
+
 /** Call the Rabble (Pact of the Chain): which Tier 1 servant each minion is. */
 async function pickRabble(actor, item, req) {
   const lock = warlockOf(actor);
@@ -329,6 +336,7 @@ async function pickRabble(actor, item, req) {
   if (!path) return ui.notifications.warn(`${actor.name} has no patron yet: their Path's Tier 1 servants answer the call.`);
   const favour = actor.items.find(i => ["ability", "feat"].includes(i.type) && i.name === "Patron Favour");
   if (favour && Number(favour.system.uses?.max) > 0 && (Number(favour.system.uses.value) || 0) < 1) return ui.notifications.warn(`${actor.name} has no Patron Favour left.`);
+  if (!inACombat(actor)) return ui.notifications.warn(RABBLE_FIGHT);
   const n = rabbleCount(lvl);
   const options = path.pool[0].map((sv, i) => `<option value="${i}">${esc(sv.role)}: ${esc(sv.name)} (Level ${({ 0.25: "¼", 0.5: "½" })[sv.level] ?? sv.level})</option>`).join("");
   const content = `<div class="arn-summon">${summonHead({ cost: favour && Number(favour.system.uses?.max) > 0 ? `1 Patron Favour (you have ${Number(favour.system.uses.value) || 0})` : "Nothing", many: `${n} minions`, where: "Unoccupied spaces you can see within 30ft of you", lasts: "Until the encounter ends", acts: "Right after you, as one squad" })}
@@ -352,7 +360,7 @@ async function pickSpell(actor, item, spec, req) {
   const secs = summonSeconds(spec, cl);
   const multi = o => !!(o.totalLevels || o.units);
   const content = `<div class="arn-summon">
-    ${summonHead({ cost: "Paid as you cast the spell", many: howMany(spec.options[0], cl), where: `Unoccupied spaces you can see${item.system?.range ? ` within the spell's range (${item.system.range})` : ""}; the map puts them beside you`, lasts: `${formatSpan(secs)} (caster level ${cl})${spec.concentration ? ", while you concentrate" : ""}` })}
+    ${summonHead({ cost: "Paid as you cast the spell", many: howMany(spec.options[0], cl), where: `Unoccupied spaces you can see${item.system?.range ? ` within the spell's range (${String(item.system.range).replace(/^range\s+/i, "")})` : ""}; the map puts them beside you`, lasts: `${formatSpan(secs)} (caster level ${cl})${spec.concentration ? ", while you concentrate" : ""}` })}
     ${spec.note ? `<p>${esc(spec.note)}</p>` : ""}
     ${spec.options.length > 1 ? `<fieldset class="arn-summon-opts">${spec.options.map((o, i) => `<label><input type="radio" name="option" value="${i}" ${i === 0 ? "checked" : ""}> ${esc(o.label)}</label>`).join("")}</fieldset>` : `<p class="arn-muted">${esc(spec.options[0].label)}${spec.options[0].totalLevels ? `: up to ${Math.min(cl, spec.options[0].totalLevels)} Levels in all.` : spec.options[0].units ? `: up to ${Math.max(1, Math.floor(cl / spec.options[0].units.per))} in all.` : ""}</p><input type="hidden" name="option" value="0">`}
     <input type="search" class="arn-summon-filter" placeholder="Filter by name or type">
@@ -593,8 +601,7 @@ export async function doSummonRequest(msg, senderId) {
     if (pactKind(kits) !== "chain") throw new Error("Call the Rabble is the Pact of the Chain's.");
     // They last until the encounter ends: only in a fight (the caster in a combat), so they have one to end with.
     // Token documents on every scene (the GM may be viewing another scene: no canvas).
-    const own = game.scenes.contents.flatMap(sc => sc.tokens.filter(t => t.actorId === caster.id).map(t => t.id));
-    if (!(game.combats?.contents ?? []).some(c => c.combatants.some(cb => own.includes(cb.tokenId)))) throw new Error("Call the Rabble is for a fight: add the Warlock's token to the combat first.");
+    if (!inACombat(caster)) throw new Error(RABBLE_FIGHT);
     const path = PACT_PATHS[pactPath(kits)];
     if (!path) throw new Error("No Path: give the Warlock its patron kit.");
     const n = rabbleCount(lvl);

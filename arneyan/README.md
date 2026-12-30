@@ -1,6 +1,16 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.222 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.223 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.223
+
+Small fixes from testing 0.10.222 on the live table.
+
+- **Monster sheets:** the row of uses has shorter names ("Plane Shift 2/2", "Villain Action 1"; hover for the full name). The HP box no longer spills over its edge.
+- **Summon windows:** the labels at the top are easier to read, and the range reads "within the spell's range (30ft)".
+- **Call the Rabble** says at once when you aren't in a fight, instead of after you pick your minions.
+- **Undo on writing a scroll** gives back gold for gold, not a pile of silver.
+- **Household and Many Hands:** pressing Apply twice on the same ally leaves one mark, not two.
 
 ## What's new in 0.10.222
 

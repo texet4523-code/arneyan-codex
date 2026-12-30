@@ -482,7 +482,7 @@ export async function writeScroll(spell) {
     const after = payCoins(actor.system.currency, cost * 10);
     if (!after) return ui.notifications.warn(`${actor.name} has ${cpText(toCp(actor.system.currency))}; the scroll needs ${priceText(cost)}.`);
     await actor.update(Object.fromEntries(Object.entries(after).map(([k, v]) => [`system.currency.${k}`, v])));
-    noteSpend(spell, { t: "coins", uuid: actor.uuid, key: "sp", n: cost });
+    noteSpend(spell, { t: "coins", uuid: actor.uuid, ...(cost % 10 ? { key: "sp", n: cost } : { key: "gp", n: cost / 10 }) });
   }
   const spellData = spell.toObject();
   delete spellData._id;

@@ -140,6 +140,13 @@ export function registerWizardKits() {
   Hooks.on("updateActor", (actor, changes) => {
     if (foundry.utils.getProperty(changes, `flags.${SYS}.restedAt`) && actor.items.some(i => ["Household", "Many Hands"].includes(i.name))) endBonds(actor);
   });
+  // Applied twice to the same ally (Apply pressed again): one mark, the newer.
+  Hooks.on("createActiveEffect", effect => {
+    const by = effect.flags?.[SYS]?.casterUuid, on = effect.parent;
+    if (!game.users.activeGM?.isSelf || on?.documentName !== "Actor" || !bondFrom(effect, by)) return;
+    const old = [...on.effects].filter(e => e.id !== effect.id && bondFrom(e, by, effect.name)).map(e => e.id);
+    if (old.length) on.deleteEmbeddedDocuments("ActiveEffect", old).catch(() => null);
+  });
   // Naming a new household ends the last.
   Hooks.on("createChatMessage", message => {
     const f = message.flags?.[SYS];

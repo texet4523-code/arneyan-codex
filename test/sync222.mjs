@@ -152,7 +152,9 @@ assert.match(src("module/companions.mjs"), /\$\{summonHead\(/);
   const npc = { type: "npc", system: { attributes: { hp: { value: 12, max: 40, temp: 3 } } }, items: [{ type: "ability", name: "Breath Weapon", system: { uses: { value: 0, max: 1, per: "encounter" } } }, { type: "ability", name: "Keen Smell", system: { uses: { max: 0 } } },
     { type: "spell", name: "Fear", system: {}, flags: { arneyan: { frequency: "3/day", used: 1 } } }, { type: "spell", name: "Light", system: {}, flags: { arneyan: { frequency: "At will" } } }] };
   const strip = resourceStrip(npc, []);
-  assert.deepEqual(strip.map(s => s.label), ["HP", "Breath Weapon", "Fear"]); assert.ok(strip[1].low); assert.match(strip[2].value, /2<\/strong>\/3/);
+  assert.deepEqual(strip.map(s => s.label), ["HP", "Breath Weapon", "Fear"]);
+  const named = resourceStrip({ ...npc, items: [{ type: "ability", name: "Villain Action 2 (Crowd Control): Spell Storm", system: { uses: { value: 1, max: 1, per: "encounter" } } }, { type: "spell", name: "Plane Shift (2/day)", system: {}, flags: { arneyan: { frequency: "2/day" } } }] }, []);
+  assert.deepEqual(named.map(s => s.label), ["HP", "Villain Action 2", "Plane Shift"], "short names"); assert.match(named[1].tip, /Spell Storm/); assert.ok(strip[1].low); assert.match(strip[2].value, /2<\/strong>\/3/);
 }
 
 /* Nothing silent: no bare line is left in the gear, summons and poison cards. */
