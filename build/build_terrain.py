@@ -31,7 +31,8 @@ def monsters():
 # R-F54 (K310): the Codex's Terrain table and wetland hazards (HB v0.10.95), read from the book, so the card shows the
 # "spotted at" distance and the twists that now have numbers. A twist named here takes that Codex rule.
 TWIST_RULES = {"Sucking mud": "Sucking mud", "Channels": "Hidden drop-offs and channels", "Sinking sand": "Sinking sand",
-               "Lake ice": "Lake ice and snow crust", "Snowfield": "Lake ice and snow crust"}
+               "Lake ice": "Lake ice and snow crust", "Snowfield": "Lake ice and snow crust",
+               "Wet rocks": "Slippery ground"}
 
 
 def codex_terrain():

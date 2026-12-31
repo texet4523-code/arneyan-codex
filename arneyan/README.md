@@ -1,6 +1,13 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.223 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.224 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.224
+
+The Codex's new rule for slippery ground (HB 0.10.203).
+
+- **Slippery ground** is in the Codex journal, under Environmental Hazards: move more than half your speed across ice, a wet deck or spilt oil, or Charge over it, and you make an Easy Reflex save (DC 10) or fall Prone.
+- **Encounters by terrain:** the Coast's "Wet rocks" twist now shows that rule on the GM's card.
 
 ## What's new in 0.10.223
 

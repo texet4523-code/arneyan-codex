@@ -193,7 +193,7 @@ export async function rollSpotted(terrain, { roll = foundryRoll, twist = "" } = 
   return { text: murk && !/^light/i.test(row.spotted) ? `2d4 × 5ft, for the ${twist.toLowerCase()}` : row.spotted, n, feet: n * Number(m[2]), note };
 }
 
-/** The Codex rule a twist now has numbers from (Sucking mud, Channels, Sinking sand, Lake ice, Snowfield), or null. */
+/** The Codex rule a twist now has numbers from (Sucking mud, Channels, Sinking sand, Lake ice, Snowfield, Wet rocks), or null. */
 export async function twistRule(twistName) {
   const c = (await terrainData()).codex;
   const title = c?.twistRules?.[twistName];

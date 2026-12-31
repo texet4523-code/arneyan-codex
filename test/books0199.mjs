@@ -104,11 +104,12 @@ assert.equal((await TE.rollSpotted("Swamp", { roll: async () => 5 })).feet, 50, 
 assert.equal((await TE.rollSpotted("Underground")).feet, null);
 assert.equal((await TE.rollSpotted("Swamp", { roll: async f => (f === "2d4" ? 4 : 9), twist: "Fog" })).feet, 20, "fog: 2d4 × 5ft");
 assert.equal((await TE.rollSpotted("Desert", { roll: async f => (f === "2d4" ? 4 : 9), twist: "Sandstorm" })).feet, 270, "the sandstorm rolls in later");
-for (const [twist, title] of [["Sucking mud", "Sucking mud"], ["Channels", "Hidden drop-offs and channels"], ["Sinking sand", "Sinking sand"], ["Lake ice", "Lake ice and snow crust"], ["Snowfield", "Lake ice and snow crust"]]) {
+for (const [twist, title] of [["Sucking mud", "Sucking mud"], ["Channels", "Hidden drop-offs and channels"], ["Sinking sand", "Sinking sand"], ["Lake ice", "Lake ice and snow crust"], ["Snowfield", "Lake ice and snow crust"], ["Wet rocks", "Slippery ground"]]) {
   const r = await TE.twistRule(twist);
   assert.equal(r?.title, title, twist);
 }
 assert.ok((await TE.twistRule("Sinking sand")).lines.some(l => /Strength check \(Moderate, DC 12; Hard, DC 15/.test(l)));
+assert.ok((await TE.twistRule("Wet rocks")).lines.some(l => /more than half its speed.*Reflex save \(Easy, DC 10\) or falls Prone/.test(l)), "R-S131: slippery ground");
 assert.equal(await TE.twistRule("Fog"), null);
 const html = TE.cardHtml({ terrain: "Swamp", band: "1-4", pl: 3, n: 2, deadly: false, label: "Bog", foes: [], book: false,
   twist: { n: 1, name: "Sucking mud", axis: "hazard", text: "..." }, twistRule: await TE.twistRule("Sucking mud"), spotted: { text: "2d6 × 10ft", n: 6, feet: 60, note: "x" } }, null);
