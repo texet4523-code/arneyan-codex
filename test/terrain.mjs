@@ -72,6 +72,8 @@ assert.equal(await T.rollTerrain("Nowhere", [1]), null);
 const goblins = row("Forest", "1-4", 3).options[0];
 const party = [3, 3, 3, 3];
 const hard = T.fitOption(goblins, party, false);
+// The book's own example (Monsters & Treasure 0.10.114, Setting the numbers): four 1st-level characters, an 11, goblin raiders.
+assert.deepEqual(Object.fromEntries(T.fitOption(row("Forest", "1-4", 3).options[0], [1, 1, 1, 1], false).map(f => [f.name, f.count])), { Goblin: 7, "Goblin Boss": 1 });
 const deadly = T.fitOption(goblins, party, true);
 const boss = x => x.find(y => y.name === "Goblin Boss").count;
 assert.equal(boss(hard), 1, "the boss stays one");

@@ -1,6 +1,13 @@
 # The Arneyan Codex for Foundry VTT
 
-Version 0.10.224 · Foundry v13 and v14 · **Playtest release**
+Version 0.10.225 · Foundry v13 and v14 · **Playtest release**
+
+## What's new in 0.10.225
+
+The books' new pieces (HB 0.10.204 and Monsters & Treasure 0.10.114).
+
+- **An Example of Play** is now the last part of the Codex journal: four 1st-level characters, the road and a fight, with notes on which rule is at work.
+- **Encounters by Terrain** is now in Monsters & Treasure. The Travel tab's encounters already use the same lists, so nothing there changes.
 
 ## What's new in 0.10.224
 
